@@ -7425,6 +7425,15 @@
   "v": 3,
   "checked_at": "2026-11-08T21:43:43+00:00"
  },
+ "almaty:amore mio": {
+  "name": "Amore Mio",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-28T16:42:39+00:00",
+  "instagram": "amoremio_italykz",
+  "source": "https://2gis.kz/almaty/firm/70000001104379632"
+ },
  "almaty:anajer": {
   "name": "ANAJER",
   "city": "almaty",
@@ -25914,7 +25923,7 @@
   "instagram": "zoomlion_kazakhstan",
   "website": "https://zoomlion.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001061693221",
-  "avatar_checked_at": "2026-11-21T16:42:32+00:00",
+  "avatar_checked_at": "2026-11-28T16:42:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -33636,7 +33645,7 @@
   "checked_at": "2026-10-31T15:43:32+00:00",
   "website": "https://www.medservice.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001066009845",
-  "avatar_checked_at": "2026-11-21T16:42:32+00:00",
+  "avatar_checked_at": "2026-11-28T16:42:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -37187,7 +37196,7 @@
   "instagram": "trubnoereshenie_almaty",
   "website": "https://almaty.truboproduct.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001095376731",
-  "avatar_checked_at": "2026-11-21T16:42:32+00:00",
+  "avatar_checked_at": "2026-11-28T16:42:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -39276,6 +39285,13 @@
   "avatar": "d9f3844d139bcc3c.jpg",
   "avatar_source": "website"
  },
+ "almaty:такт алматы": {
+  "name": "Такт Алматы",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-28T16:42:39+00:00"
+ },
  "almaty:тамаша": {
   "name": "ТАМАША",
   "city": "almaty",
@@ -39326,7 +39342,7 @@
   "checked_at": "2026-11-07T15:44:26+00:00",
   "website": "https://tangens.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001069923435",
-  "avatar_checked_at": "2026-11-21T16:42:32+00:00",
+  "avatar_checked_at": "2026-11-28T16:42:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -55392,6 +55408,13 @@
   "v": 3,
   "checked_at": "2026-11-04T07:44:30+00:00"
  },
+ "astana:акжол": {
+  "name": "Акжол",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-28T16:42:39+00:00"
+ },
  "astana:аккожина н о": {
   "name": "АККОЖИНА Н. О.",
   "city": "astana",
@@ -61638,7 +61661,7 @@
   "instagram": "onegeli.kz",
   "website": "http://onegeli.kz/",
   "source": "https://2gis.kz/astana/firm/70000001094707651",
-  "avatar_checked_at": "2026-11-21T16:42:32+00:00",
+  "avatar_checked_at": "2026-11-28T16:42:40+00:00",
   "avatar_tried": [
    "website"
   ]

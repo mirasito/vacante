@@ -31673,6 +31673,13 @@
   "instagram": "kgnt.kz",
   "source": "https://2gis.kz/almaty/firm/9429940000796244"
  },
+ "almaty:инкаров д м": {
+  "name": "Инкаров Д.М.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-28T19:41:51+00:00"
+ },
  "almaty:иноксазия": {
   "name": "ИноксАзия",
   "city": "almaty",
@@ -77912,6 +77919,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T11:43:29+00:00"
+ },
+ "kostanay:мухаметжанова м н": {
+  "name": "Мухаметжанова М Н",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-28T19:41:51+00:00"
  },
  "kostanay:мясная фактория": {
   "name": "Мясная фактория",

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28T16:57:33+00:00",
+ "updated_at": "2026-11-28T17:57:55+00:00",
  "reviews": {
   "astana_job_vakansii-129780": {
    "verdict": "approve",
@@ -1202,11 +1202,6 @@
    "fields": {
     "employer": "Заммлер Казахстан"
    }
-  },
-  "hh-139107964": {
-   "verdict": "reject",
-   "at": "2026-11-03T10:57:46+00:00",
-   "reason": "Нужны высшее образование и опыт преподавания, офисная должность"
   },
   "hh-139107926": {
    "verdict": "reject",
@@ -4103,22 +4098,6 @@
     "schedule": "4/2, дневные и ночные смены"
    }
   },
-  "astana_job_vakansii-130473": {
-   "verdict": "approve",
-   "at": "2026-11-14T09:57:15+00:00",
-   "fields": {
-    "title": "Торговый представитель с личным авто",
-    "employer": "Фирма «Айгерим»",
-    "schedule": "09:00–18:00"
-   }
-  },
-  "astana_job_vakansii-130630": {
-   "verdict": "approve",
-   "at": "2026-11-14T09:57:15+00:00",
-   "fields": {
-    "schedule": "6/1, 10:00–21:00"
-   }
-  },
   "aktobevakansii-44542": {
    "verdict": "approve",
    "at": "2026-11-14T09:57:15+00:00",
@@ -4132,29 +4111,10 @@
    "at": "2026-11-14T09:57:15+00:00",
    "reason": "Мало сведений: нет зарплаты, заведения и адреса"
   },
-  "astana_job_vakansii-130631": {
-   "verdict": "approve",
-   "at": "2026-11-14T10:57:31+00:00",
-   "fields": {
-    "title": "Помощник кассира, фасовщик",
-    "employer": "Магазин «Дана Маркет»",
-    "schedule": "08:00–16:00",
-    "address": "ул. Кошкарбаева, 25",
-    "perks": []
-   }
-  },
   "hh-137907123": {
    "verdict": "reject",
    "at": "2026-11-14T10:57:31+00:00",
    "reason": "Офисная должность с требованием трёх языков"
-  },
-  "astana_job_vakansii-130637": {
-   "verdict": "approve",
-   "at": "2026-11-14T11:56:46+00:00",
-   "fields": {
-    "title": "Технический персонал в кондитерский цех",
-    "schedule": "Сб–Вс, 10:00–20:30"
-   }
   },
   "zhumys_astana_kz-17482": {
    "verdict": "approve",
@@ -4181,16 +4141,6 @@
    "fields": {
     "title": "Оператор колл-центра в клинику косметологии",
     "schedule": "2/2"
-   }
-  },
-  "astana_job_vakansii-130638": {
-   "verdict": "approve",
-   "at": "2026-11-14T12:56:44+00:00",
-   "fields": {
-    "schedule": "6/1, 10:00–21:00",
-    "perks": [
-     "Питание"
-    ]
    }
   },
   "astana_hh-1881": {
@@ -4416,35 +4366,6 @@
     "title": "Уборщица офиса",
     "schedule": "2/2, 12:00–00:00"
    }
-  },
-  "astana_job_vakansii-130639": {
-   "verdict": "approve",
-   "at": "2026-11-14T17:56:47+00:00",
-   "fields": {
-    "title": "Продавец-кассир",
-    "schedule": "сменный",
-    "perks": [
-     "Питание"
-    ]
-   }
-  },
-  "astana_job_vakansii-130648": {
-   "verdict": "approve",
-   "at": "2026-11-14T17:56:47+00:00",
-   "fields": {
-    "employer": "Smart School",
-    "schedule": "Пн–Пт, 08:00–18:00"
-   }
-  },
-  "hh-139495600": {
-   "verdict": "approve",
-   "at": "2026-11-14T17:56:47+00:00",
-   "fields": {}
-  },
-  "hh-139495605": {
-   "verdict": "approve",
-   "at": "2026-11-14T17:56:47+00:00",
-   "fields": {}
   },
   "rabota_v_shymkente-1462": {
    "verdict": "reject",
@@ -5444,13 +5365,6 @@
    "verdict": "reject",
    "at": "2026-11-15T10:56:48+00:00",
    "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
-  "astana_job_vakansii-130623": {
-   "verdict": "approve",
-   "at": "2026-11-15T10:56:48+00:00",
-   "fields": {
-    "title": "Водитель на газель"
-   }
   },
   "hh-139499434": {
    "verdict": "reject",
@@ -27318,6 +27232,45 @@
   "rabota_semey_official-7083": {
    "verdict": "reject",
    "at": "2026-11-28T16:57:33+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "rabota_v_shymkente-1472": {
+   "verdict": "reject",
+   "at": "2026-11-28T17:57:55+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "rabota_v_pavlodare-7390": {
+   "verdict": "approve",
+   "at": "2026-11-28T17:57:55+00:00",
+   "fields": {
+    "title": "Автомойщик",
+    "employer": "Автомойка «Мега»",
+    "schedule": "Сменный график, 08:00–22:00",
+    "address": "ул. Торговая, 3/4",
+    "perks": [
+     "Ежедневная оплата"
+    ]
+   }
+  },
+  "rabota_semey_official-7084": {
+   "verdict": "approve",
+   "at": "2026-11-28T17:57:55+00:00",
+   "fields": {
+    "title": "Разнорабочий на базу металлоприёма",
+    "employer": null,
+    "salary_min": 280000,
+    "salary_max": null,
+    "salary_period": "month",
+    "schedule": "6/1, 09:00–18:00",
+    "address": "ул. Московская, 69 (район ул. Мичурина)",
+    "perks": [
+     "Ежедневная оплата"
+    ]
+   }
+  },
+  "rabota_v_semee-8008": {
+   "verdict": "reject",
+   "at": "2026-11-28T17:57:55+00:00",
    "reason": "Мало сведений: нет зарплаты, заведения и адреса"
   }
  }

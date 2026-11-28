@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28T17:57:55+00:00",
+ "updated_at": "2026-11-28T19:56:42+00:00",
  "reviews": {
   "astana_job_vakansii-129780": {
    "verdict": "approve",
@@ -2871,11 +2871,6 @@
     "employer": "Burger Hub"
    }
   },
-  "vakansii_rabota_atyrau-50103": {
-   "verdict": "reject",
-   "at": "2026-11-10T11:57:48+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
   "hh-138474452": {
    "verdict": "reject",
    "at": "2026-11-10T11:57:48+00:00",
@@ -4367,69 +4362,12 @@
     "schedule": "2/2, 12:00–00:00"
    }
   },
-  "rabota_v_shymkente-1462": {
-   "verdict": "reject",
-   "at": "2026-11-14T18:56:30+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
-  "rabota_v_aktobe-3022": {
-   "verdict": "reject",
-   "at": "2026-11-14T18:56:30+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
-  "hh-139495809": {
-   "verdict": "approve",
-   "at": "2026-11-14T18:56:30+00:00",
-   "fields": {
-    "employer": null,
-    "schedule": null
-   }
-  },
-  "vakansii_rabota_atyrau-50193": {
-   "verdict": "approve",
-   "at": "2026-11-14T18:56:30+00:00",
-   "fields": {
-    "title": "Администратор, кассир, официант",
-    "employer": "Кофейня «Аризона»",
-    "salary_min": 90000,
-    "salary_max": 200000,
-    "salary_period": "month",
-    "schedule": "6/1 или 2/2",
-    "address": "ТРЦ «Infinity Mall», 1 этаж",
-    "perks": [
-     "Бонусы"
-    ]
-   }
-  },
-  "rabota_v_pavlodare-7353": {
-   "verdict": "approve",
-   "at": "2026-11-14T18:56:30+00:00",
-   "fields": {
-    "employer": "Магазин «Павловский»",
-    "schedule": "2/2, 09:00–20:00",
-    "address": "ул. Павлова, 40"
-   }
-  },
   "rabota_v_semee-7968": {
    "verdict": "approve",
    "at": "2026-11-14T18:56:30+00:00",
    "fields": {
     "employer": "Магазин «Приданое»"
    }
-  },
-  "rabota_v_semee-7965": {
-   "verdict": "approve",
-   "at": "2026-11-14T18:56:30+00:00",
-   "fields": {
-    "employer": "Магазин «Глория Джинс»",
-    "schedule": "без выходных, 09:00–13:00",
-    "address": "ул. Кайыма Мухамедханова, 36, ТЦ «ЦУМ»"
-   }
-  },
-  "rabota_v_semee-7967": {
-   "verdict": "reject",
-   "at": "2026-11-14T18:56:30+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
   },
   "rabota_v_semee-7966": {
    "verdict": "approve",
@@ -4443,36 +4381,12 @@
     "address": "район Силикатного завода"
    }
   },
-  "hh-139021809": {
-   "verdict": "approve",
-   "at": "2026-11-14T19:56:59+00:00",
-   "fields": {
-    "address": "ул. Байтурсынова, 85, блок Б"
-   }
-  },
-  "hh-139495999": {
-   "verdict": "approve",
-   "at": "2026-11-14T19:56:59+00:00",
-   "fields": {
-    "title": "Электромонтёр по ремонту и обслуживанию электрооборудования 5-го разряда",
-    "address": "пр. Абая, 102/1",
-    "perks": []
-   }
-  },
   "hh-139496180": {
    "verdict": "approve",
    "at": "2026-11-15T04:57:01+00:00",
    "fields": {
     "title": "Помощник по уборке квартир",
     "schedule": "6/1"
-   }
-  },
-  "rabota_astanakz-31501": {
-   "verdict": "approve",
-   "at": "2026-11-15T04:57:01+00:00",
-   "fields": {
-    "employer": null,
-    "schedule": "5/2, 09:00–18:00"
    }
   },
   "zhumys_astana_kz-17500": {
@@ -5895,16 +5809,6 @@
     "title": "Оператор VR-студии"
    }
   },
-  "almatyvacancies-11173": {
-   "verdict": "reject",
-   "at": "2026-11-15T14:56:51+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
-  "almatyvacancies-11171": {
-   "verdict": "reject",
-   "at": "2026-11-15T14:56:51+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
   "almaty_rabota01-26090": {
    "verdict": "approve",
    "at": "2026-11-15T14:56:51+00:00",
@@ -6017,15 +5921,6 @@
     "address": "мкр. Казахфильм"
    }
   },
-  "almatyvacancies-11170": {
-   "verdict": "approve",
-   "at": "2026-11-15T15:56:33+00:00",
-   "fields": {
-    "title": "Швея",
-    "address": "район Зелёного базара",
-    "perks": []
-   }
-  },
   "rabota4almaty-6639": {
    "verdict": "approve",
    "at": "2026-11-15T15:56:33+00:00",
@@ -6034,11 +5929,6 @@
     "employer": "Салон красоты «Baki Kaya by Zakarina»",
     "address": "мкр. Аксай-5, 25"
    }
-  },
-  "almatyvacancies-11174": {
-   "verdict": "reject",
-   "at": "2026-11-15T15:56:33+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
   },
   "rabotaalmatyyyy-15364": {
    "verdict": "approve",
@@ -27272,6 +27162,16 @@
    "verdict": "reject",
    "at": "2026-11-28T17:57:55+00:00",
    "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "hh-139950016": {
+   "verdict": "reject",
+   "at": "2026-11-28T19:56:42+00:00",
+   "reason": "Адрес в Уральске, а не в Алматы"
+  },
+  "hh-139950078": {
+   "verdict": "reject",
+   "at": "2026-11-28T19:56:42+00:00",
+   "reason": "Адрес в Каркаралинске, а не в Костанае"
   }
  }
 }

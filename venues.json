@@ -38942,6 +38942,21 @@
   "v": 3,
   "checked_at": "2026-11-05T10:44:37+00:00"
  },
+ "almaty:сто service auto": {
+  "name": "СТО Service Auto",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-28T18:43:28+00:00",
+  "website": "http://serviceauto.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000915119",
+  "avatar_checked_at": "2026-11-28T18:43:29+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "c474e1913c02a074.jpg",
+  "avatar_source": "website"
+ },
  "almaty:столичный": {
   "name": "Столичный",
   "city": "almaty",

@@ -505,6 +505,13 @@
    "website"
   ]
  },
+ "aktau:fit revolution": {
+  "name": "Fit Revolution",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-28T14:43:07+00:00"
+ },
  "aktau:fume lounge": {
   "name": "Fume Lounge",
   "city": "aktau",
@@ -6998,7 +7005,7 @@
   "instagram": "almaclean.kz",
   "website": "http://almaclean.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001053490464",
-  "avatar_checked_at": "2026-11-21T14:42:27+00:00",
+  "avatar_checked_at": "2026-11-28T14:43:08+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -16403,6 +16410,13 @@
   "avatar": "7a9509ca6a9d361b.jpg",
   "avatar_source": "website"
  },
+ "almaty:khamza": {
+  "name": "Khamza",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-28T14:43:07+00:00"
+ },
  "almaty:khan perfume": {
   "name": "Khan perfume",
   "city": "almaty",
@@ -21613,7 +21627,7 @@
   "checked_at": "2026-11-07T13:43:51+00:00",
   "website": "https://alm.rossko.ru/",
   "source": "https://2gis.kz/almaty/firm/70000001069584939",
-  "avatar_checked_at": "2026-11-21T14:42:27+00:00",
+  "avatar_checked_at": "2026-11-28T14:43:08+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -60106,6 +60120,13 @@
   "v": 3,
   "checked_at": "2026-11-23T06:43:05+00:00"
  },
+ "astana:кушкенбаева": {
+  "name": "Кушкенбаева",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-28T14:43:07+00:00"
+ },
  "astana:кәусар": {
   "name": "Кәусар",
   "city": "astana",
@@ -69186,7 +69207,7 @@
   "checked_at": "2026-10-31T12:44:38+00:00",
   "website": "http://en.sepco1.com/",
   "source": "https://2gis.kz/almaty/firm/70000001089659724",
-  "avatar_checked_at": "2026-11-21T14:42:27+00:00",
+  "avatar_checked_at": "2026-11-28T14:43:08+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -80856,7 +80877,7 @@
   "instagram": "maxrazmah_official",
   "website": "https://maxrazmah.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001089189059",
-  "avatar_checked_at": "2026-11-21T14:42:27+00:00",
+  "avatar_checked_at": "2026-11-28T14:43:08+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -89460,6 +89481,13 @@
   "v": 3,
   "checked_at": "2026-11-24T04:43:35+00:00"
  },
+ "shymkent:ногаев а е": {
+  "name": "НОГАЕВ А.Е.",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-28T14:43:07+00:00"
+ },
  "shymkent:нур": {
   "name": "НУР",
   "city": "shymkent",
@@ -92613,7 +92641,7 @@
   "instagram": "sadik_babi_uralsk",
   "website": "https://babi.sad.tilda.ws/",
   "source": "https://2gis.kz/uralsk/firm/70000001043815793",
-  "avatar_checked_at": "2026-11-21T14:42:27+00:00",
+  "avatar_checked_at": "2026-11-28T14:43:08+00:00",
   "avatar_tried": [
    "website"
   ]

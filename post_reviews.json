@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-29T06:57:29+00:00",
+ "updated_at": "2026-11-29T07:59:25+00:00",
  "reviews": {
   "astana_job_vakansii-129780": {
    "verdict": "approve",
@@ -3090,22 +3090,6 @@
     "salary_period": "day"
    }
   },
-  "zhumys_astana_kz-17387": {
-   "verdict": "approve",
-   "at": "2026-11-11T08:57:28+00:00",
-   "fields": {
-    "title": "Официант, администратор, кассир",
-    "employer": "Кафе «Огонек»",
-    "salary_period": null,
-    "schedule": "6/1, 11:00–23:00",
-    "address": "ул. Бараева, 16",
-    "perks": [
-     "Питание"
-    ],
-    "salary_min": null,
-    "salary_max": null
-   }
-  },
   "hh-139356272": {
    "verdict": "reject",
    "at": "2026-11-11T08:57:28+00:00",
@@ -3167,14 +3151,6 @@
     "employer": "Торговый дом «Rokos»",
     "address": "ул. Александра Пушкина, 75",
     "perks": []
-   }
-  },
-  "astana_job_vakansii-130503": {
-   "verdict": "approve",
-   "at": "2026-11-11T11:57:31+00:00",
-   "fields": {
-    "title": "Администратор-оператор",
-    "employer": "Квесты «Teorema Quest»"
    }
   },
   "hh-139366813": {
@@ -3795,19 +3771,6 @@
    "at": "2026-11-13T09:56:53+00:00",
    "reason": "Агент по недвижимости, офисные продажи"
   },
-  "zhumys_astana_kz-17471": {
-   "verdict": "approve",
-   "at": "2026-11-13T10:56:43+00:00",
-   "fields": {
-    "title": "Помощник повара, повар, су-шеф",
-    "employer": "Ресторан «Наша дача»",
-    "salary_min": 260000,
-    "salary_max": 550000,
-    "salary_period": "month",
-    "schedule": "2/2, 09:00–00:00",
-    "address": "ТРЦ «Mega Silk Way», пр. Кабанбай Батыра, 62"
-   }
-  },
   "zhumys_astana_kz-17477": {
    "verdict": "approve",
    "at": "2026-11-13T13:57:21+00:00",
@@ -3904,19 +3867,6 @@
    "at": "2026-11-13T16:57:06+00:00",
    "reason": "Вакансия в Костанае, не в Алматы"
   },
-  "zhumys_astana_kz-17466": {
-   "verdict": "approve",
-   "at": "2026-11-13T17:56:42+00:00",
-   "fields": {
-    "employer": "«Мико»",
-    "schedule": "10:00–00:00",
-    "address": "ул. Айтматова, 36",
-    "perks": [
-     "Питание",
-     "Развозка"
-    ]
-   }
-  },
   "astana_job_vakansii-130520": {
    "verdict": "approve",
    "at": "2026-11-14T04:56:33+00:00",
@@ -3932,11 +3882,6 @@
    "verdict": "reject",
    "at": "2026-11-14T04:56:33+00:00",
    "reason": "Офисная должность: продажи в клинике эстетической медицины"
-  },
-  "zhumys_astana_kz-17375": {
-   "verdict": "reject",
-   "at": "2026-11-14T04:56:33+00:00",
-   "reason": "Набор разных вакансий в одном посте без заведения и адреса"
   },
   "astana_job_vakansii-130538": {
    "verdict": "approve",
@@ -4162,14 +4107,6 @@
     "address": "ул. Туран, 53в; ул. Кунаева, 14; ул. Байтурсынова, 29а и др."
    }
   },
-  "zhumys_astana_kz-17465": {
-   "verdict": "approve",
-   "at": "2026-11-14T13:57:18+00:00",
-   "fields": {
-    "title": "Посудомойщица-уборщица",
-    "schedule": "6/1, 12:00–22:00"
-   }
-  },
   "almaty_rabota05-11751": {
    "verdict": "approve",
    "at": "2026-11-14T13:57:18+00:00",
@@ -4180,23 +4117,6 @@
     "salary_period": "month",
     "schedule": "2/2, 10:00–23:00",
     "address": "ул. Розыбакиева, 181А, ЖК «Атамекен»"
-   }
-  },
-  "zhumys_astana_kz-17464": {
-   "verdict": "approve",
-   "at": "2026-11-14T14:56:25+00:00",
-   "fields": {
-    "schedule": "6/1, 08:00–20:00",
-    "address": "Район Коктал"
-   }
-  },
-  "zhumys_astana_kz-17397": {
-   "verdict": "approve",
-   "at": "2026-11-14T14:56:25+00:00",
-   "fields": {
-    "title": "Администратор, кассир, продавец",
-    "employer": "Магазин «А Маркет»",
-    "schedule": "2/2 и 5/2, 08:00–20:00 или 20:00–08:00"
    }
   },
   "hh-138360484": {
@@ -4376,14 +4296,6 @@
     "address": "ул. Шаймерден Қосшығұлұлы, 20"
    }
   },
-  "zhumys_astana_kz-17531": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "title": "Кладовщик-водитель",
-    "employer": "Billow"
-   }
-  },
   "astana_job_vakansii-130653": {
    "verdict": "approve",
    "at": "2026-11-15T07:56:32+00:00",
@@ -4395,70 +4307,6 @@
     ]
    }
   },
-  "astana_job_vakansii-130655": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "schedule": "6/1, 10:00–00:00",
-    "address": "ул. Мангилик Ел, 22"
-   }
-  },
-  "astana_job_vakansii-130654": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "title": "Помощник кондитера",
-    "schedule": "09:00–18:00",
-    "perks": [
-     "Развозка"
-    ]
-   }
-  },
-  "hh-139498201": {
-   "verdict": "reject",
-   "at": "2026-11-15T07:56:32+00:00",
-   "reason": "Офисная должность: продажи IT-продукта по Zoom"
-  },
-  "hh-138471501": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "employer": null,
-    "schedule": "5/2"
-   }
-  },
-  "hh-139498042": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "title": "Продавец-консультант",
-    "employer": "Peserico",
-    "schedule": "5/2",
-    "address": "ТЦ «Esentai Mall», пр. Аль-Фараби, 77/8"
-   }
-  },
-  "rabota4almaty-6640": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "title": "Помощница по дому",
-    "employer": null,
-    "salary_min": 20000,
-    "salary_max": null,
-    "salary_period": "day",
-    "schedule": "Раз в неделю",
-    "address": "ул. Рыскулова / ул. Шемякина"
-   }
-  },
-  "rabota4almaty-6641": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "employer": null,
-    "schedule": "5/2, 07:00–18:00",
-    "address": "ул. Желтоксан, 101"
-   }
-  },
   "hh-137853867": {
    "verdict": "approve",
    "at": "2026-11-15T07:56:32+00:00",
@@ -4467,61 +4315,6 @@
     "employer": "МКЦР «Persona»",
     "address": "ул. Утепова, 32А"
    }
-  },
-  "rabotaalmatyyyy-15371": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "title": "Кассир",
-    "salary_period": null,
-    "schedule": "1/1, ночные смены, 20:00–08:00",
-    "address": "Возле ТРЦ «Мерей»",
-    "salary_min": null,
-    "salary_max": null
-   }
-  },
-  "rabotaalmatyyyy-15372": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "title": "Техперсонал, посудомойщица",
-    "employer": "Кафе «Borjomi»",
-    "schedule": "2/2, 10:00–22:00",
-    "address": "с. Кыргауылды, ул. Садовая, 1",
-    "perks": [
-     "Ежедневная оплата"
-    ]
-   }
-  },
-  "hh-139498182": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "employer": "PFM",
-    "schedule": "2/2",
-    "address": "ул. Наурызбай батыра, 63"
-   }
-  },
-  "hh-139498194": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "schedule": "6/1",
-    "address": "пр. Азаттык, 17В"
-   }
-  },
-  "rabotaaktau-142731": {
-   "verdict": "approve",
-   "at": "2026-11-15T07:56:32+00:00",
-   "fields": {
-    "title": "Повар",
-    "address": "19-й мкр, 34"
-   }
-  },
-  "vakansii_oskemen-9348": {
-   "verdict": "reject",
-   "at": "2026-11-15T07:56:32+00:00",
-   "reason": "Реклама таксопарка без зарплаты"
   },
   "astana_job_vakansii-130657": {
    "verdict": "approve",
@@ -4583,15 +4376,6 @@
     "title": "Повар-универсал",
     "schedule": "ночные смены, 21:00–09:00",
     "address": "ул. Кабанбай батыра, 56"
-   }
-  },
-  "zhumys_astana_kz-17402": {
-   "verdict": "approve",
-   "at": "2026-11-15T08:56:36+00:00",
-   "fields": {
-    "title": "Официант, раннер",
-    "employer": "Кафе «Chinar»",
-    "schedule": "дневная смена, полный график"
    }
   },
   "hh-139498351": {
@@ -4860,11 +4644,6 @@
    "fields": {
     "employer": "«Экстремал»"
    }
-  },
-  "hh-136930868": {
-   "verdict": "approve",
-   "at": "2026-11-15T10:56:48+00:00",
-   "fields": {}
   },
   "almaty_rabota05-11756": {
    "verdict": "reject",
@@ -27040,6 +26819,103 @@
    "fields": {
     "schedule": "2/2, по 12 часов",
     "address": "ул. Казахстан, 65/1"
+   }
+  },
+  "astana_job_vakansii-131216": {
+   "verdict": "approve",
+   "at": "2026-11-29T07:59:25+00:00",
+   "fields": {
+    "employer": "CHIA",
+    "schedule": "5/2, до 8 часов в день",
+    "address": "ТРЦ «Mega Silk Way» и ул. Кабанбай батыра, 9",
+    "perks": [
+     "Обучение"
+    ]
+   }
+  },
+  "hh-138809805": {
+   "verdict": "approve",
+   "at": "2026-11-29T07:59:25+00:00",
+   "fields": {
+    "employer": "Magnum E-commerce",
+    "schedule": "2/2, по 12 часов",
+    "address": "ул. Жиделибайсына, 92",
+    "perks": [
+     "Без опыта"
+    ]
+   }
+  },
+  "hh-139493149": {
+   "verdict": "approve",
+   "at": "2026-11-29T07:59:25+00:00",
+   "fields": {
+    "title": "Продавец-консультант женской одежды",
+    "employer": "Omir Collection",
+    "schedule": "5/2, по 11 часов",
+    "address": "пр. Кунаева, 122"
+   }
+  },
+  "aktobevakansii-44771": {
+   "verdict": "approve",
+   "at": "2026-11-29T07:59:25+00:00",
+   "fields": {
+    "title": "Продавец-консультант в магазин парфюмерии",
+    "employer": null,
+    "schedule": "5/2, 10:00–21:00",
+    "address": "ТЦ «Далида», 1 этаж",
+    "perks": [
+     "Без опыта",
+     "Обучение"
+    ]
+   }
+  },
+  "aktobevakansii-44770": {
+   "verdict": "reject",
+   "at": "2026-11-29T07:59:25+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "vakansii_rabota_atyrau-50438": {
+   "verdict": "approve",
+   "at": "2026-11-29T07:59:25+00:00",
+   "fields": {
+    "title": "Повар, техничка на кухню, пекарь",
+    "employer": "Сеть столовых «Апорт»",
+    "salary_min": 6500,
+    "salary_max": 10000,
+    "salary_period": "day",
+    "schedule": "2/2",
+    "address": "ул. Мусы Баймуханова, 48/1",
+    "perks": []
+   }
+  },
+  "vakansii_rabota_atyrau-50440": {
+   "verdict": "approve",
+   "at": "2026-11-29T07:59:25+00:00",
+   "fields": {
+    "title": "Водитель, работник мебельного цеха",
+    "employer": null,
+    "salary_min": 150000,
+    "salary_max": 230000,
+    "salary_period": "month",
+    "schedule": "5/2, выходные пятница и суббота",
+    "address": "мкр. Томарлы",
+    "perks": [
+     "Без опыта"
+    ]
+   }
+  },
+  "vakansii_rabota_atyrau-50439": {
+   "verdict": "reject",
+   "at": "2026-11-29T07:59:25+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "hh-139952283": {
+   "verdict": "approve",
+   "at": "2026-11-29T07:59:25+00:00",
+   "fields": {
+    "title": "Водитель-экспедитор категории B, C",
+    "schedule": "5/2, по 8 часов",
+    "address": "ул. Карбышева, 4"
    }
   }
  }

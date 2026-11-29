@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-29T11:00:13+00:00",
+ "updated_at": "2026-11-29T11:57:51+00:00",
  "reviews": {
   "astana_job_vakansii-129780": {
    "verdict": "approve",
@@ -185,16 +185,6 @@
    "fields": {
     "title": "Оператор call-центра",
     "address": "пр. Абая, 23"
-   }
-  },
-  "rabota_v_nursultane1-12756": {
-   "verdict": "approve",
-   "at": "2026-10-30T06:59:47+00:00",
-   "fields": {
-    "title": "Водитель-экспедитор, торговый представитель",
-    "employer": "ТОО «Айгерим»",
-    "schedule": "6/1, 08:00–18:00",
-    "perks": []
    }
   },
   "hh-138714657": {
@@ -4321,107 +4311,6 @@
    "at": "2026-11-15T10:56:48+00:00",
    "reason": "Реклама таксопарка без зарплаты"
   },
-  "astana_job_vakansii-130672": {
-   "verdict": "approve",
-   "at": "2026-11-15T11:56:53+00:00",
-   "fields": {
-    "employer": "Магазин «Arzan Mix»",
-    "schedule": "6/1, 10:00–21:00",
-    "perks": []
-   }
-  },
-  "hh-139499872": {
-   "verdict": "approve",
-   "at": "2026-11-15T11:56:53+00:00",
-   "fields": {
-    "schedule": "2/2, по 12 часов"
-   }
-  },
-  "astana_hh-1888": {
-   "verdict": "approve",
-   "at": "2026-11-15T11:56:53+00:00",
-   "fields": {
-    "title": "Уборщица",
-    "employer": "Doff Company",
-    "schedule": "Пн–Пт, 09:00–19:00, Сб 10:00–16:00",
-    "address": "пер. Когалы, 9",
-    "perks": [
-     "Официально"
-    ]
-   }
-  },
-  "hh-139500057": {
-   "verdict": "approve",
-   "at": "2026-11-15T11:56:53+00:00",
-   "fields": {
-    "title": "Продавец-консультант",
-    "employer": "Kross Street",
-    "schedule": "5/2",
-    "address": "ул. Наурызбай батыра, 50"
-   }
-  },
-  "hh-139500046": {
-   "verdict": "approve",
-   "at": "2026-11-15T11:56:53+00:00",
-   "fields": {
-    "title": "Кладовщик на морозильный склад",
-    "employer": "ICEBERG Almaty",
-    "schedule": "5/2, по 8 часов",
-    "address": "пос. Боралдай"
-   }
-  },
-  "hh-139500033": {
-   "verdict": "reject",
-   "at": "2026-11-15T11:56:53+00:00",
-   "reason": "Офисная должность: продажи IT, 1С, переговоры с заказчиками"
-  },
-  "rabota4almaty-6643": {
-   "verdict": "approve",
-   "at": "2026-11-15T11:56:53+00:00",
-   "fields": {
-    "title": "Уборщица в офисы"
-   }
-  },
-  "hh-139026551": {
-   "verdict": "approve",
-   "at": "2026-11-15T11:56:53+00:00",
-   "fields": {
-    "title": "Администратор-кассир",
-    "schedule": "6/1, по 8 часов",
-    "address": "ул. Жамбыла, 98"
-   }
-  },
-  "rabota4almaty-6642": {
-   "verdict": "approve",
-   "at": "2026-11-15T11:56:53+00:00",
-   "fields": {
-    "employer": "Кафе «Кунжут»",
-    "schedule": "2/2",
-    "address": "ул. Макатаева, 126"
-   }
-  },
-  "almaty_rabota_work-31902": {
-   "verdict": "approve",
-   "at": "2026-11-15T11:56:53+00:00",
-   "fields": {
-    "employer": "Hot Point",
-    "schedule": "2/2 или 5/2, 08:00–20:00",
-    "address": "ул. Назарбаева, 174А",
-    "perks": [
-     "Питание",
-     "Официально"
-    ]
-   }
-  },
-  "hh-134312924": {
-   "verdict": "approve",
-   "at": "2026-11-15T11:56:53+00:00",
-   "fields": {
-    "employer": "Павлодарэнерго",
-    "schedule": "5/2, по 8 часов",
-    "address": "ул. Кривенко, 27"
-   }
-  },
   "hh-137439277": {
    "verdict": "approve",
    "at": "2026-11-15T12:57:10+00:00",
@@ -4489,14 +4378,6 @@
    "at": "2026-11-15T12:57:10+00:00",
    "fields": {}
   },
-  "hh-138461528": {
-   "verdict": "approve",
-   "at": "2026-11-15T12:57:10+00:00",
-   "fields": {
-    "employer": "Тембаев О. К.",
-    "address": "Илийский район, Промзона"
-   }
-  },
   "jobkz_1-23060": {
    "verdict": "approve",
    "at": "2026-11-15T12:57:10+00:00",
@@ -4529,36 +4410,12 @@
     ]
    }
   },
-  "almaty_rabota_work-31684": {
-   "verdict": "approve",
-   "at": "2026-11-15T12:57:10+00:00",
-   "fields": {
-    "title": "Разнорабочий в мебельный цех",
-    "salary_min": 220000,
-    "salary_max": 300000,
-    "salary_period": "month",
-    "schedule": "2/2, 08:00–20:00",
-    "address": "ГРЭС, с. Отеген батыра, пер. Жарык, 1",
-    "perks": [
-     "Официально",
-     "Без опыта"
-    ]
-   }
-  },
   "almaty_rabota01-26089": {
    "verdict": "approve",
    "at": "2026-11-15T12:57:10+00:00",
    "fields": {
     "title": "Мастер маникюра и педикюра",
     "employer": "Салон красоты «Академия»"
-   }
-  },
-  "rabota4almaty-6645": {
-   "verdict": "approve",
-   "at": "2026-11-15T12:57:10+00:00",
-   "fields": {
-    "schedule": "полная занятость",
-    "address": "Северное кольцо, 7, ряд 7, бутик 7"
    }
   },
   "astana_job_vakansii-130676": {
@@ -4755,13 +4612,6 @@
    "fields": {
     "title": "Сборщик заказов",
     "employer": "Choco"
-   }
-  },
-  "almaty_rabota_work-31931": {
-   "verdict": "approve",
-   "at": "2026-11-15T14:56:51+00:00",
-   "fields": {
-    "title": "Оператор VR-студии"
    }
   },
   "almaty_rabota01-26090": {
@@ -26712,6 +26562,24 @@
     "employer": "ИП Нейфельд А. А.",
     "schedule": null,
     "address": "пр. Нурсултана Назарбаева"
+   }
+  },
+  "hh-139953784": {
+   "verdict": "approve",
+   "at": "2026-11-29T11:57:51+00:00",
+   "fields": {
+    "employer": "Verny Bakery",
+    "schedule": "5/2, по 9 часов",
+    "address": "ЖК «Парк Сити»"
+   }
+  },
+  "hh-139953957": {
+   "verdict": "approve",
+   "at": "2026-11-29T11:57:51+00:00",
+   "fields": {
+    "title": "Менеджер по продажам",
+    "employer": "Liberty Space",
+    "schedule": "5/2"
    }
   }
  }

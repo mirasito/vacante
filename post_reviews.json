@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-29T04:59:22+00:00",
+ "updated_at": "2026-11-29T05:59:11+00:00",
  "reviews": {
   "astana_job_vakansii-129780": {
    "verdict": "approve",
@@ -2129,15 +2129,6 @@
     "employer": "Strong Tea"
    }
   },
-  "zhumys_astana_kz-17058": {
-   "verdict": "approve",
-   "at": "2026-11-07T17:57:08+00:00",
-   "fields": {
-    "title": "Продавец-консультант",
-    "schedule": "5/2, 6/1, 10:00–21:00",
-    "address": "пр. Мангилик Ел, 38"
-   }
-  },
   "hh-138257375": {
    "verdict": "approve",
    "at": "2026-11-08T05:56:39+00:00",
@@ -3308,13 +3299,6 @@
     ]
    }
   },
-  "aktobevakansii-44459": {
-   "verdict": "approve",
-   "at": "2026-11-11T15:56:57+00:00",
-   "fields": {
-    "employer": "ТРЦ «Керуен Сити»"
-   }
-  },
   "hh-138806738": {
    "verdict": "reject",
    "at": "2026-11-11T16:57:05+00:00",
@@ -4239,18 +4223,6 @@
     "address": "ул. Журавлёва, 28к1"
    }
   },
-  "almaty_rabota_work-31927": {
-   "verdict": "approve",
-   "at": "2026-11-14T14:56:25+00:00",
-   "fields": {
-    "employer": "Оптика «Рядом»",
-    "schedule": "2/2, 09:00–20:00",
-    "address": "ул. Желтоксан, 111",
-    "perks": [
-     "Обучение"
-    ]
-   }
-  },
   "zhumys_astana_kz-17445": {
    "verdict": "approve",
    "at": "2026-11-14T15:57:01+00:00",
@@ -4293,19 +4265,6 @@
     "title": "Обивщик мягкой мебели",
     "schedule": "Пн–Сб, 10:00–20:00",
     "perks": []
-   }
-  },
-  "almaty_rabota01-26087": {
-   "verdict": "approve",
-   "at": "2026-11-14T15:57:01+00:00",
-   "fields": {
-    "title": "Повар холодного цеха, официант",
-    "employer": "Ресторан «Lali by Novikov»",
-    "schedule": "5/2 или 2/2, смены по 12 часов",
-    "perks": [
-     "Питание",
-     "Спецодежда"
-    ]
    }
   },
   "hh-139445758": {
@@ -4383,151 +4342,12 @@
     "schedule": "5/2"
    }
   },
-  "hh-139497452": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "employer": "Garden Cafe",
-    "schedule": "5/2 или 2/2",
-    "address": "ул. Туркестан, 16/3"
-   }
-  },
-  "astana_hh-1887": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "title": "Повар восточной и казахской кухни",
-    "schedule": "5/2 или 6/1, 10:00–22:00",
-    "address": "ул. Аль-Фараби, 46р",
-    "perks": [
-     "Питание",
-     "Развозка"
-    ]
-   }
-  },
-  "astana_job_vakansii-130462": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "title": "Упаковщица конфет, посудомойщица-уборщица",
-    "schedule": "Пн–Пт, 09:00–15:00",
-    "perks": [
-     "Без опыта"
-    ]
-   }
-  },
-  "almatyrabota1-21378": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "title": "Повар-универсал",
-    "employer": "Ресторан «СоСо»",
-    "schedule": "2/2, 09:30–00:00",
-    "address": "ТРЦ «Dostyk Plaza», 3 этаж, фудкорт",
-    "perks": [
-     "Питание",
-     "Развозка",
-     "Официально"
-    ]
-   }
-  },
-  "hh-139497646": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "title": "Оператор колл-центра со знанием казахского языка"
-   }
-  },
-  "hh-139497580": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "schedule": "2/2",
-    "address": "ул. Жандосова, 36"
-   }
-  },
-  "hh-139497456": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "employer": "PLITKA Confectionary",
-    "address": "ул. Кабанбай батыра, 89"
-   }
-  },
-  "rabota4almaty-6635": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "employer": "Resto Bar «неПРАВДА»",
-    "salary_min": null,
-    "salary_max": null,
-    "salary_period": null,
-    "address": "10 мкр, 3в"
-   }
-  },
-  "rabota4almaty-6634": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "title": "Электрик, хаус-мастер",
-    "schedule": "2/2, 5/2 или 6/1",
-    "address": "ул. Каратаева, 94"
-   }
-  },
-  "rabota4almaty-6633": {
-   "verdict": "reject",
-   "at": "2026-11-15T05:57:12+00:00",
-   "reason": "Неправдоподобная зарплата для администратора"
-  },
-  "rabota4almaty-6632": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "title": "Няня для особенного ребёнка",
-    "employer": null
-   }
-  },
   "hh-138302996": {
    "verdict": "approve",
    "at": "2026-11-15T05:57:12+00:00",
    "fields": {
     "address": "Отрарская ул., 19Б"
    }
-  },
-  "rabotaaktau-142714": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "title": "Разнорабочий",
-    "salary_min": 300000,
-    "salary_max": null,
-    "salary_period": "month",
-    "schedule": "6/1",
-    "address": "7-я промзона",
-    "perks": [
-     "Официально",
-     "Без опыта"
-    ]
-   }
-  },
-  "rabotaaktau-142716": {
-   "verdict": "approve",
-   "at": "2026-11-15T05:57:12+00:00",
-   "fields": {
-    "title": "Барбер",
-    "employer": "Барбершоп «Batyr»",
-    "address": "12 мкр, 40"
-   }
-  },
-  "rabota_v_pavlodare-7354": {
-   "verdict": "reject",
-   "at": "2026-11-15T05:57:12+00:00",
-   "reason": "Работа в интернете"
-  },
-  "vakansii_oskemen-9347": {
-   "verdict": "reject",
-   "at": "2026-11-15T05:57:12+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
   },
   "hh-139007826": {
    "verdict": "approve",
@@ -4543,15 +4363,6 @@
    "fields": {
     "employer": "Магазин «Monaco»",
     "schedule": "6/1, 21:00–09:00"
-   }
-  },
-  "hh-139023913": {
-   "verdict": "approve",
-   "at": "2026-11-15T06:57:13+00:00",
-   "fields": {
-    "title": "Флорист",
-    "employer": "Гипермаркет «IVI Express»",
-    "schedule": "5/2"
    }
   },
   "astana_job_vakansii-130652": {
@@ -4632,13 +4443,6 @@
    "fields": {
     "title": "Администратор химчистки обуви",
     "schedule": "10:00–20:00"
-   }
-  },
-  "hh-139497765": {
-   "verdict": "approve",
-   "at": "2026-11-15T06:57:13+00:00",
-   "fields": {
-    "employer": "Бакеев"
    }
   },
   "rabotaaktau-142730": {
@@ -27266,6 +27070,93 @@
     "schedule": "2/2, 08:00–22:00",
     "perks": []
    }
+  },
+  "rabota_astanakz-31795": {
+   "verdict": "approve",
+   "at": "2026-11-29T05:59:11+00:00",
+   "fields": {
+    "employer": "Ресторан «Озюрт»",
+    "schedule": "6/1, 10:00–22:00",
+    "address": "ТРЦ «Хан Шатыр», 3 этаж"
+   }
+  },
+  "rabota_astanakz-31789": {
+   "verdict": "approve",
+   "at": "2026-11-29T05:59:11+00:00",
+   "fields": {
+    "schedule": "сутки через сутки",
+    "perks": [
+     "Ежедневная оплата"
+    ]
+   }
+  },
+  "astana_job_vakansii-131192": {
+   "verdict": "approve",
+   "at": "2026-11-29T05:59:11+00:00",
+   "fields": {
+    "title": "Кассир, официант, раздатчица",
+    "employer": "Shaurma House",
+    "salary_min": 12000,
+    "salary_max": 16000,
+    "salary_period": "day",
+    "schedule": "кассир 11:00–02:00, раздатчица 13:00–02:00, официант посменно",
+    "address": "пр. Женис, 17",
+    "perks": [
+     "Питание"
+    ]
+   }
+  },
+  "hh-139951890": {
+   "verdict": "approve",
+   "at": "2026-11-29T05:59:11+00:00",
+   "fields": {
+    "employer": null,
+    "schedule": "3/3 или 2/2",
+    "address": "с. Панфилово, ул. Кулджа, 53"
+   }
+  },
+  "hh-139951865": {
+   "verdict": "reject",
+   "at": "2026-11-29T05:59:11+00:00",
+   "reason": "Зарплата 50 000 ₸ в месяц при 5/2 ниже минимальной, адреса нет"
+  },
+  "rabota4almaty-6983": {
+   "verdict": "approve",
+   "at": "2026-11-29T05:59:11+00:00",
+   "fields": {
+    "title": "Официант в школьную столовую",
+    "employer": null,
+    "schedule": "5/2, 06:00–18:00",
+    "address": "ул. Жандосова, 94А"
+   }
+  },
+  "rabota_v_aktobe-3033": {
+   "verdict": "reject",
+   "at": "2026-11-29T05:59:11+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "rabotaaktau-143415": {
+   "verdict": "reject",
+   "at": "2026-11-29T05:59:11+00:00",
+   "reason": "Отбор только девушек, нет заведения и адреса"
+  },
+  "vakansiya_ukg-21943": {
+   "verdict": "approve",
+   "at": "2026-11-29T05:59:11+00:00",
+   "fields": {
+    "title": "Сотрудник химчистки",
+    "schedule": "2/2, 08:00–19:00",
+    "address": "ул. Бейбитшилик, 25/2",
+    "perks": [
+     "Без опыта",
+     "Обучение"
+    ]
+   }
+  },
+  "vakansii_oskemen-9481": {
+   "verdict": "reject",
+   "at": "2026-11-29T05:59:11+00:00",
+   "reason": "Работа в Серебрянске, а не в Усть-Каменогорске; госдолжность, контакт через сторонний сайт"
   }
  }
 }

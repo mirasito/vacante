@@ -624,6 +624,15 @@
   "avatar": "9e05babb8c8e2f6c.jpg",
   "avatar_source": "website"
  },
+ "aktau:jamesburger": {
+  "name": "Jamesburger",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-29T12:42:37+00:00",
+  "instagram": "jamesburger.kz",
+  "source": "https://www.instagram.com/jamesburger.kz/"
+ },
  "aktau:jamesburger 29мкр 229зд": {
   "name": "Jamesburger 29мкр 229зд",
   "city": "aktau",
@@ -2572,6 +2581,13 @@
   "checked_at": "2026-11-05T08:45:21+00:00",
   "instagram": "oasis.aktau",
   "source": "https://2gis.kz/aktau/firm/70000001059847970"
+ },
+ "aktau:одежды": {
+  "name": "ОДЕЖДЫ",
+  "city": "aktau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-29T12:42:37+00:00"
  },
  "aktau:ойл": {
   "name": "Ойл",
@@ -11748,6 +11764,21 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T06:44:38+00:00"
+ },
+ "almaty:dream design studio дрим дизайн студио": {
+  "name": "Dream Design Studio (Дрим Дизайн Студио)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-29T12:42:37+00:00",
+  "website": "http://dds-company.com/",
+  "source": "https://2gis.kz/almaty/firm/70000001069402462",
+  "avatar_checked_at": "2026-11-29T12:42:37+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "9ee8077017b1030a.jpg",
+  "avatar_source": "website"
  },
  "almaty:dream fitness": {
   "name": "DREAM FITNESS",
@@ -40994,6 +41025,15 @@
   "v": 3,
   "checked_at": "2026-11-09T17:44:21+00:00"
  },
+ "almaty:фурни тренд": {
+  "name": "Фурни тренд",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-29T12:42:37+00:00",
+  "instagram": "furni_trend",
+  "source": "https://2gis.kz/almaty/firm/70000001063537691"
+ },
  "almaty:футбольный клуб кайрат": {
   "name": "Футбольный клуб Кайрат",
   "city": "almaty",
@@ -55326,6 +55366,13 @@
   "instagram": "fortuna.group.ast",
   "source": "https://2gis.kz/astana/firm/70000001028660473"
  },
+ "astana:агимова а м": {
+  "name": "АГИМОВА А.М.",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-29T12:42:37+00:00"
+ },
  "astana:адал": {
   "name": "АДАЛ",
   "city": "astana",
@@ -66139,6 +66186,22 @@
    "website"
   ],
   "avatar": "4fab52b4bb683ac7.jpg",
+  "avatar_source": "website"
+ },
+ "astana:чк pingwin karaoke ltd": {
+  "name": "ЧК Pingwin Karaoke Ltd.",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-29T12:42:37+00:00",
+  "instagram": "pingwin_premium.karaoke",
+  "website": "http://pingwin.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001103264628",
+  "avatar_checked_at": "2026-11-29T12:42:37+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "63970663a2021910.jpg",
   "avatar_source": "website"
  },
  "astana:чк smart geophysics limited": {

@@ -5259,6 +5259,13 @@
   "avatar": "bae2fc00a0844752.jpg",
   "avatar_source": "website"
  },
+ "aktobe:комплекс": {
+  "name": "КОМПЛЕКС",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-29T07:42:27+00:00"
+ },
  "aktobe:кускулаков м н": {
   "name": "КУСКУЛАКОВ М.Н.",
   "city": "aktobe",
@@ -46359,6 +46366,13 @@
   "v": 3,
   "checked_at": "2026-11-16T13:44:52+00:00"
  },
+ "astana:evrolux drycleaning": {
+  "name": "EVROLUX DRYCLEANING",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-29T07:42:27+00:00"
+ },
  "astana:evs construction": {
   "name": "EVS Construction",
   "city": "astana",
@@ -57557,6 +57571,13 @@
   "v": 3,
   "checked_at": "2026-11-11T14:44:52+00:00"
  },
+ "astana:громова н в": {
+  "name": "Громова Н.В.",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-29T07:42:27+00:00"
+ },
  "astana:группа компаний dan": {
   "name": "Группа компаний DAN",
   "city": "astana",
@@ -68247,6 +68268,20 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-05T06:45:01+00:00"
+ },
+ "atyrau:апорт": {
+  "name": "Апорт",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-29T07:42:27+00:00",
+  "instagram": "aport_atyrau_",
+  "website": "http://aport-jelisi.kz/",
+  "source": "https://2gis.kz/atyrau/firm/70000001114087069",
+  "avatar_checked_at": "2026-11-29T07:42:28+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "atyrau:аргус атырау": {
   "name": "Аргус-Атырау",
@@ -87741,6 +87776,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-13T09:43:52+00:00"
+ },
+ "shymkent:omir collection": {
+  "name": "OMIR COLLECTION",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-29T07:42:27+00:00",
+  "instagram": "omir_shymkent",
+  "source": "https://2gis.kz/shymkent/firm/70000001113621140"
  },
  "shymkent:omir shymkent 2025": {
   "name": "OMIR SHYMKENT 2025",

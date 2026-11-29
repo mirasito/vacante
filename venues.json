@@ -25088,6 +25088,13 @@
    "website"
   ]
  },
+ "almaty:verny bakery": {
+  "name": "VERNY BAKERY",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-29T11:42:12+00:00"
+ },
  "almaty:vertebraelife": {
   "name": "VertebraeLife",
   "city": "almaty",

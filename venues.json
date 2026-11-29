@@ -16616,6 +16616,22 @@
   "v": 3,
   "checked_at": "2026-11-02T10:44:42+00:00"
  },
+ "almaty:kiran ayurveda": {
+  "name": "KIRAN AYURVEDA",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-29T16:43:10+00:00",
+  "instagram": "kiranyoga.kz",
+  "website": "http://kiran.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001048471844",
+  "avatar_checked_at": "2026-11-29T16:43:12+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "31932a80f7ca03ef.jpg",
+  "avatar_source": "website"
+ },
  "almaty:kitchen chefs китчен шефс": {
   "name": "KITCHEN CHEFS (КИТЧЕН ШЕФС)",
   "city": "almaty",
@@ -20207,7 +20223,7 @@
   "instagram": "paimon.kz",
   "telegram": "paimon_kz",
   "source": "https://2gis.kz/almaty/firm/70000001060239853",
-  "avatar_checked_at": "2026-11-22T16:42:18+00:00",
+  "avatar_checked_at": "2026-11-29T16:43:12+00:00",
   "avatar_tried": [
    "telegram"
   ]
@@ -55616,7 +55632,7 @@
   "instagram": "akcentmicrosystems",
   "website": "https://www.ak-cent.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000791812",
-  "avatar_checked_at": "2026-11-22T16:42:18+00:00",
+  "avatar_checked_at": "2026-11-29T16:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -68028,7 +68044,7 @@
   "checked_at": "2026-11-08T15:44:05+00:00",
   "website": "https://wildberries.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001038152697",
-  "avatar_checked_at": "2026-11-22T16:42:18+00:00",
+  "avatar_checked_at": "2026-11-29T16:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -87599,7 +87615,7 @@
   "instagram": "too_kes",
   "website": "https://www.kamazeuro.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001027706144",
-  "avatar_checked_at": "2026-11-22T16:42:18+00:00",
+  "avatar_checked_at": "2026-11-29T16:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -88565,6 +88581,15 @@
   ],
   "avatar": "11e842cafd55c005.jpg",
   "avatar_source": "website"
+ },
+ "shymkent:suleyman": {
+  "name": "Suleyman",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-29T16:43:10+00:00",
+  "instagram": "fitness.body_shymkent",
+  "source": "https://2gis.kz/shymkent/firm/70000001117248307"
  },
  "shymkent:suraya uniform services": {
   "name": "Suraya Uniform Services",

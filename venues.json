@@ -5496,6 +5496,13 @@
   "v": 3,
   "checked_at": "2026-11-03T23:44:09+00:00"
  },
+ "aktobe:сариева г а": {
+  "name": "Сариева Г.А",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-29T17:43:15+00:00"
+ },
  "aktobe:саяжай": {
   "name": "Саяжай",
   "city": "aktobe",
@@ -9906,6 +9913,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-13T15:43:30+00:00"
+ },
+ "almaty:bravos": {
+  "name": "BRAVOS",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-29T17:43:15+00:00",
+  "instagram": "bravoskz",
+  "source": "https://2gis.kz/almaty/firm/70000001100580734"
  },
  "almaty:breezy": {
   "name": "Breezy",
@@ -30273,6 +30289,13 @@
   "v": 3,
   "checked_at": "2026-11-24T06:44:17+00:00"
  },
+ "almaty:дай мяса": {
+  "name": "Дай Мяса",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-29T17:43:15+00:00"
+ },
  "almaty:дайана": {
   "name": "Дайана",
   "city": "almaty",
@@ -34672,6 +34695,20 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-21T09:42:15+00:00"
+ },
+ "almaty:мария клиник": {
+  "name": "Мария Клиник",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-29T17:43:15+00:00",
+  "instagram": "maria_clinic_almaty",
+  "website": "http://mariaklinic.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001041179919",
+  "avatar_checked_at": "2026-11-29T17:43:16+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:марк формэль": {
   "name": "Марк Формэль",
@@ -51551,6 +51588,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T12:45:04+00:00"
+ },
+ "astana:pro sport": {
+  "name": "PRO SPORT",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-29T17:43:15+00:00"
  },
  "astana:pro хинкали": {
   "name": "PRO.Хинкали",

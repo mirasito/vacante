@@ -19755,6 +19755,13 @@
   "v": 3,
   "checked_at": "2026-11-19T15:42:44+00:00"
  },
+ "almaty:olga çetin": {
+  "name": "Olga Çetin",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-29T09:41:31+00:00"
+ },
  "almaty:olympia fitness": {
   "name": "Olympia Fitness",
   "city": "almaty",
@@ -24896,7 +24903,7 @@
   "instagram": "valesco_kz",
   "website": "http://www.valesco.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000790908",
-  "avatar_checked_at": "2026-11-22T08:42:15+00:00",
+  "avatar_checked_at": "2026-11-29T09:41:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -49237,7 +49244,7 @@
   "checked_at": "2026-11-01T07:43:00+00:00",
   "website": "http://likedecor.kz/",
   "source": "https://2gis.kz/astana/firm/70000001044766457",
-  "avatar_checked_at": "2026-11-22T08:42:15+00:00",
+  "avatar_checked_at": "2026-11-29T09:41:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -60322,7 +60329,7 @@
   "checked_at": "2026-11-15T08:42:08+00:00",
   "website": "https://like.service.kz/",
   "source": "https://2gis.kz/astana/firm/70000001111842779",
-  "avatar_checked_at": "2026-11-22T08:42:15+00:00",
+  "avatar_checked_at": "2026-11-29T09:41:31+00:00",
   "avatar_tried": [
    "website"
   ]

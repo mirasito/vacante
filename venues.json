@@ -1489,6 +1489,13 @@
   "instagram": "aitan_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001112595919"
  },
+ "aktau:ак бекет": {
+  "name": "АК БЕКЕТ",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00"
+ },
  "aktau:ак кала молл": {
   "name": "Ак Кала Молл",
   "city": "aktau",
@@ -1693,7 +1700,7 @@
   "instagram": "barsoil.kz",
   "website": "http://barsoil.kz/",
   "source": "https://2gis.kz/aktau/firm/70000001050900645",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -4762,6 +4769,20 @@
   ],
   "avatar": "721c3af7790cf4d3.jpg",
   "avatar_source": "website"
+ },
+ "aktobe:аском": {
+  "name": "АСКОМ",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00",
+  "instagram": "askom_kz",
+  "website": "https://askom.kz/",
+  "source": "https://2gis.kz/aktobe/firm/70000001046042868",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "aktobe:аслан": {
   "name": "АСЛАН",
@@ -18449,6 +18470,15 @@
   "avatar": "39a547ee4b65930b.jpg",
   "avatar_source": "telegram"
  },
+ "almaty:mega cars": {
+  "name": "Mega Cars",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00",
+  "instagram": "mega_cars_service_almaty",
+  "source": "https://2gis.kz/almaty/firm/70000001115105481"
+ },
  "almaty:mega cement almaty": {
   "name": "Mega Cement Almaty",
   "city": "almaty",
@@ -18888,6 +18918,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T07:44:34+00:00"
+ },
+ "almaty:moli food": {
+  "name": "Moli food",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00"
  },
  "almaty:molly shine": {
   "name": "Molly Shine",
@@ -27232,6 +27269,13 @@
    "website"
   ]
  },
+ "almaty:актас": {
+  "name": "Актас",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00"
+ },
  "almaty:актуаль клуб оптика лтд": {
   "name": "Актуаль Клуб Оптика ЛТД",
   "city": "almaty",
@@ -27695,7 +27739,7 @@
   "instagram": "alprof_kz",
   "website": "http://www.alprof.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001036267503",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -28274,6 +28318,20 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-13T05:44:11+00:00"
+ },
+ "almaty:аском": {
+  "name": "АСКОМ",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00",
+  "instagram": "askom_kz",
+  "website": "https://askom.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001041448399",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:асламурзаев": {
   "name": "Асламурзаев",
@@ -32501,7 +32559,7 @@
   "instagram": "poultry_farm_kazgerkus",
   "website": "http://kazgerkus.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001044902160",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -36640,6 +36698,13 @@
   "v": 3,
   "checked_at": "2026-11-10T18:43:51+00:00"
  },
+ "almaty:оппортьюнити груп": {
+  "name": "Оппортьюнити Груп",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00"
+ },
  "almaty:оптика lens": {
   "name": "ОПТИКА - LENS",
   "city": "almaty",
@@ -36803,6 +36868,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-12T01:43:26+00:00"
+ },
+ "almaty:отбасы ломбард": {
+  "name": "Отбасы Ломбард",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00",
+  "website": "https://otbasylombard.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001116419717",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:отдел подбора персонала": {
   "name": "Отдел подбора персонала",
@@ -37350,6 +37428,20 @@
   "v": 3,
   "checked_at": "2026-11-11T04:44:03+00:00"
  },
+ "almaty:прайм тулс": {
+  "name": "Прайм Тулс",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00",
+  "instagram": "primetoolskz",
+  "website": "https://prime-tools.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001090844040",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:предприятие": {
   "name": "Предприятие",
   "city": "almaty",
@@ -37864,6 +37956,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T00:42:59+00:00"
+ },
+ "almaty:реклама казахстан рпк": {
+  "name": "РЕКЛАМА КАЗАХСТАН РПК",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00"
  },
  "almaty:рекламное агентство it profy kz": {
   "name": "Рекламное агентство IT-Profy.kz",
@@ -40736,6 +40835,22 @@
    "website"
   ],
   "avatar": "2dfdf697627b0a02.jpg",
+  "avatar_source": "website"
+ },
+ "almaty:учебный центр talent": {
+  "name": "Учебный центр TALENT",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00",
+  "instagram": "talentcentre",
+  "website": "https://talent.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001115328901",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "564cecb61e1e7e4b.jpg",
   "avatar_source": "website"
  },
  "almaty:учебный центр косметологии аравия": {
@@ -54147,6 +54262,22 @@
   "v": 3,
   "checked_at": "2026-11-18T19:42:04+00:00"
  },
+ "astana:tika cake": {
+  "name": "Tika Cake",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00",
+  "instagram": "tika.cake",
+  "website": "https://tikacake.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001101332374",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "b91ee8691306e9a3.jpg",
+  "avatar_source": "website"
+ },
  "astana:tinak": {
   "name": "TINAK",
   "city": "astana",
@@ -57225,6 +57356,13 @@
   "v": 3,
   "checked_at": "2026-11-18T07:45:53+00:00"
  },
+ "astana:брииг": {
+  "name": "БрИиГ",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00"
+ },
  "astana:брювэн": {
   "name": "Брювэн",
   "city": "astana",
@@ -58965,6 +59103,22 @@
   "status": "skip",
   "checked_at": "2026-10-28T06:51:26+00:00"
  },
+ "astana:живая вода": {
+  "name": "Живая вода",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00",
+  "instagram": "alivewater.kz",
+  "website": "https://alivewater.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001031808083",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "6bef907134e265f7.jpg",
+  "avatar_source": "website"
+ },
  "astana:жилищный строительный сберегательный банк отбасы банк": {
   "name": "Жилищный строительный сберегательный банк Отбасы банк",
   "city": "astana",
@@ -59500,7 +59654,7 @@
   "instagram": "poultry_farm_kazgerkus",
   "website": "http://kazgerkus.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001044902160",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -62649,7 +62803,7 @@
   "checked_at": "2026-11-23T06:43:05+00:00",
   "website": "http://polymerstroi.kz/",
   "source": "https://2gis.kz/astana/firm/70000001055997319",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70310,7 +70464,7 @@
   "checked_at": "2026-11-09T04:44:32+00:00",
   "website": "https://avrora.kz/",
   "source": "https://2gis.kz/karaganda/firm/11822477302828690",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70427,7 +70581,7 @@
   "instagram": "broglasses.karaganda",
   "website": "https://eyecheck.broglasses.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001066923733",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70965,7 +71119,7 @@
   "telegram": "inedkz",
   "website": "https://ined.kz/",
   "source": "https://2gis.kz/astana/firm/70000001037936351",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -72997,7 +73151,7 @@
   "instagram": "igraika_kz_",
   "website": "https://www.igraika.kz/",
   "source": "https://2gis.kz/karaganda/firm/11822477302936144",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -76872,7 +77026,7 @@
   "instagram": "kiaqazaqstan.plant",
   "website": "https://kiawork.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001105211864",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -78850,7 +79004,7 @@
   "instagram": "sequoiaservice_kz",
   "website": "https://sequoia-service.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110980544",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -79508,7 +79662,7 @@
   "instagram": "monamie.kz",
   "website": "https://monamie.kz/",
   "source": "https://2gis.kz/kyzylorda/firm/70000001066009550",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -79630,6 +79784,20 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-30T12:44:25+00:00"
+ },
+ "kyzylorda:аском": {
+  "name": "АСКОМ",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00",
+  "instagram": "askom_kz",
+  "website": "https://askom.kz/",
+  "source": "https://2gis.kz/aktobe/firm/70000001046042868",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "kyzylorda:береке торг": {
   "name": "Береке Торг",
@@ -79799,6 +79967,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kyzylorda:омега": {
+  "name": "ОМЕГА",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00"
  },
  "kyzylorda:ориент терра": {
   "name": "Ориент-Терра",
@@ -80149,7 +80324,7 @@
   "instagram": "bhkagro",
   "website": "https://bhkagro.com/",
   "source": "https://2gis.kz/pavlodar/firm/70000001045719373",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -82019,7 +82194,7 @@
   "instagram": "sequoiaservice_kz",
   "website": "https://sequoia-service.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110980544",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -84481,6 +84656,15 @@
   "v": 3,
   "checked_at": "2026-11-03T00:43:42+00:00"
  },
+ "semey:asay food": {
+  "name": "ASAY FOOD",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00",
+  "instagram": "asay.food",
+  "source": "https://2gis.kz/semej/firm/70000001118579265"
+ },
  "semey:askar company": {
   "name": "ASKAR Company",
   "city": "semey",
@@ -86911,7 +87095,7 @@
   "instagram": "askona_official.kz",
   "website": "https://askona.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001083450345",
-  "avatar_checked_at": "2026-11-23T06:43:06+00:00",
+  "avatar_checked_at": "2026-11-30T06:45:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -90268,6 +90452,13 @@
   "v": 3,
   "checked_at": "2026-11-07T21:44:30+00:00"
  },
+ "shymkent:останкинский мясоперерабатывающий холдинг": {
+  "name": "Останкинский мясоперерабатывающий холдинг",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00"
+ },
  "shymkent:охранное агентство its": {
   "name": "Охранное Агентство ITS",
   "city": "shymkent",
@@ -92829,6 +93020,13 @@
   ],
   "avatar": "242722191ccf8ddb.jpg",
   "avatar_source": "telegram"
+ },
+ "turkestan:gungir": {
+  "name": "GUNGIR",
+  "city": "turkestan",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00"
  },
  "turkestan:inclair": {
   "name": "Inclair",
@@ -96928,6 +97126,13 @@
   "checked_at": "2026-11-02T16:21:33+00:00",
   "instagram": "banka_bar_ukg",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001102312464"
+ },
+ "ust-kamenogorsk:the wolf corp": {
+  "name": "THE WOLF CORP",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T06:45:33+00:00"
  },
  "ust-kamenogorsk:trans car service": {
   "name": "TRANS CAR SERVICE",

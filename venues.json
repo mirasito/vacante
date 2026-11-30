@@ -13733,6 +13733,15 @@
    "website"
   ]
  },
+ "almaty:furni trend": {
+  "name": "Furni Trend",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T17:43:40+00:00",
+  "instagram": "furni_trend",
+  "source": "https://2gis.kz/almaty/firm/70000001063537691"
+ },
  "almaty:g and g гламур": {
   "name": "G and G Гламур",
   "city": "almaty",
@@ -21170,6 +21179,13 @@
    "website"
   ]
  },
+ "almaty:pride consulting": {
+  "name": "Pride consulting",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T17:43:40+00:00"
+ },
  "almaty:prima distribution": {
   "name": "Prima Distribution",
   "city": "almaty",
@@ -21548,6 +21564,13 @@
   "checked_at": "2026-11-04T16:44:09+00:00",
   "instagram": "qaimaq_bakery",
   "source": "https://2gis.kz/almaty/firm/70000001089668520"
+ },
+ "almaty:qalankz": {
+  "name": "QALANKZ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T17:43:40+00:00"
  },
  "almaty:qamal brand": {
   "name": "Qamal brand",
@@ -22233,7 +22256,7 @@
   "instagram": "rixosalmaty",
   "website": "https://all.accor.com/hotel/B1N9/index.ru.shtml",
   "source": "https://2gis.kz/almaty/firm/9429940000789746",
-  "avatar_checked_at": "2026-11-23T17:42:46+00:00",
+  "avatar_checked_at": "2026-11-30T17:43:42+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -27255,6 +27278,13 @@
   "v": 3,
   "checked_at": "2026-11-09T20:44:15+00:00"
  },
+ "almaty:агра company": {
+  "name": "TOO АГРА Company",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T17:43:40+00:00"
+ },
  "almaty:агрономика": {
   "name": "Агрономика",
   "city": "almaty",
@@ -29925,7 +29955,7 @@
   "checked_at": "2026-11-16T16:44:05+00:00",
   "website": "https://buhta.com/",
   "source": "https://2gis.kz/almaty/firm/70000001096791916",
-  "avatar_checked_at": "2026-11-23T17:42:46+00:00",
+  "avatar_checked_at": "2026-11-30T17:43:42+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -33764,7 +33794,7 @@
   "instagram": "kinopark_kz",
   "website": "http://kinopark.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000788177",
-  "avatar_checked_at": "2026-11-23T17:42:46+00:00",
+  "avatar_checked_at": "2026-11-30T17:43:42+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -38181,6 +38211,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-17T08:44:12+00:00"
+ },
+ "almaty:премьер": {
+  "name": "Премьер",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T17:43:40+00:00"
  },
  "almaty:премьера мини маркет": {
   "name": "Премьера мини маркет",
@@ -82584,6 +82621,13 @@
   "instagram": "ribeye.pavlodar",
   "source": "https://2gis.kz/pavlodar/firm/70000001098460726"
  },
+ "pavlodar:заря": {
+  "name": "Заря",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T17:43:40+00:00"
+ },
  "pavlodar:идеал сервис": {
   "name": "ИДЕАЛ-СЕРВИС",
   "city": "pavlodar",
@@ -84051,7 +84095,7 @@
   "instagram": "karpov.accounting",
   "website": "https://karpovaccounting.kz/",
   "source": "https://2gis.kz/petropavlovsk/firm/70000001054732993",
-  "avatar_checked_at": "2026-11-23T17:42:46+00:00",
+  "avatar_checked_at": "2026-11-30T17:43:42+00:00",
   "avatar_tried": [
    "website"
   ]

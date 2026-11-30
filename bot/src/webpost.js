@@ -70,7 +70,7 @@ export function postInfo(env) {
 // Метки формы приходят в запросе без входа, прислать любую может кто угодно. В воронку и в jobs.came_from идут
 // только свои: кнопки сайта и приложения (from) и источники визита, которые определяет сайт (via, static/via.js),
 // остальные как other. Так число строк form_events за день ограничено, сколько бы меток ни выдумали
-export const FORM_FROM = ["land", "site_header", "site_footer", "site_list", "site", "miniapp", "cabinet"];
+export const FORM_FROM = ["land", "site_header", "site_footer", "site_list", "site", "miniapp", "cabinet", "nudge"];
 export const FORM_VIAS = ["direct", "other", "google", "yandex", "bing", "ddg", "chatgpt", "perplex", "gemini", "copilot",
   "claude", "tg", "ig", "2gis"];
 const known = (list, value) => (typeof value !== "string" || !value ? "" : list.includes(value) ? value : "other");

@@ -45,8 +45,12 @@ QUERIES = [
      "WHERE j.status = 'draft' AND j.created_at >= ? ORDER BY j.created_at"),
     ("открыли анкету работодателя, но ищут работу (кнопка «Я ищу работу»), по дням и откуда",
      "SELECT day, came_from, n FROM role_switches WHERE day >= ? ORDER BY day"),
-    ("напоминания о брошенной анкете: отправлено / из них дошли до проверки или оплаты",
-     "SELECT COUNT(*) AS nudged, SUM(status != 'draft') AS finished FROM jobs WHERE nudged = 1 AND created_at >= ?"),
+    ("напоминания о незаконченной вакансии: сколько напоминаний получила анкета / анкет / из них отправили на проверку",
+     "SELECT nudged, COUNT(*) AS jobs, SUM(status NOT IN ('draft', 'payment')) AS finished FROM jobs "
+     "WHERE nudged > 0 AND created_at >= ? GROUP BY 1 ORDER BY 1"),
+    ("напоминания о незаконченной вакансии по дням: где остановились (empty, form, preview, payment), какое по счёту "
+     "с нуля, что было (sent, blocked — бот заблокирован, go — «Продолжить» или «Оплатить», drop — «Не нужно»)",
+     "SELECT day, stage, touch, action, n FROM nudges WHERE day >= ? ORDER BY day, stage, touch, action"),
     ("работодатели: откуда пришли (came_from) с периода",
      "SELECT coalesce(nullif(came_from, ''), '—') AS came_from, COUNT(*) AS jobs, COUNT(DISTINCT employer_chat) AS employers "
      "FROM jobs WHERE created_at >= ? GROUP BY 1 ORDER BY 2 DESC"),

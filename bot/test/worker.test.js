@@ -1305,36 +1305,148 @@ test("откуда пришёл работодатель: метка есть у
   assert.deepEqual(env.DB.get("SELECT came_from, n FROM role_switches"), { came_from: "cmd", n: 1 });
 });
 
-test("брошенная анкета: одно напоминание днём через час, «Продолжить» и «Не нужно»", async () => {
+// Черновик или вакансия, ждущая оплаты, сразу в базе: время в UTC, как пишет SQLite (по Казахстану +5)
+async function putJob(env, fields) {
+  const row = { kind: "vacancy", status: "draft", step: "title", city: "almaty", came_from: "cmd",
+    updated_at: "2026-11-20 05:00:00", created_at: "2026-11-20 05:00:00", ...fields };
+  const keys = Object.keys(row);
+  const { meta } = await env.DB.prepare(`INSERT INTO jobs (${keys.join(", ")}) VALUES (${keys.map(() => "?").join(", ")})`)
+    .bind(...keys.map((k) => row[k])).run();
+  return meta.last_row_id;
+}
+const utc = (s) => new Date(`${s}Z`);
+const nudgeStats = (env) => env.DB.prepare("SELECT stage, touch, action, n FROM nudges ORDER BY day, stage, touch, action").all()
+  .then((r) => r.results.map((x) => `${x.stage}:${x.touch}:${x.action}=${x.n}`).join(" "));
+
+test("незаконченная вакансия: через час, через сутки, через 3 и 7 дней, только днём и потом всё", async () => {
   const env = fakeEnv();
   const calls = [];
   globalThis.fetch = fakeFetch(calls);
   const boss = user(130, "Жанар");
   await say(env, boss, "/start post");
   await press(env, boss, "jobcity:almaty", 7);
-  await say(env, user(131, "Тимур"), "/start post"); // ничего не выбрал: возможно, нажал случайно, не пишем
-  // Одни и те же часы для базы и будильника: анкета брошена в 10:00, будильник в 12:00 и в 01:00 по Казахстану
+  // Анкета брошена 20-го в 10:00 по Казахстану (05:00 UTC)
   env.DB.prepare("UPDATE jobs SET updated_at = '2026-11-20 05:00:00', created_at = '2026-11-20 05:00:00'").run();
-  const day = new Date("2026-11-20T07:00:00Z");
-  const night = new Date("2026-11-20T20:00:00Z");
-  assert.equal(await nudgeDrafts(env, night), 0);
-  assert.equal(await nudgeDrafts(env, day), 1);
-  assert.equal(await nudgeDrafts(env, day), 0); // только один раз
-  const nudge = sentTo(calls, 130).at(-1).body;
-  assert.match(nudge.text, /не закончили. Осталось 6 из 7 вопросов/);
   const id = env.DB.get("SELECT id FROM jobs WHERE employer_chat = 130").id;
-  assert.deepEqual(nudge.reply_markup.inline_keyboard[0].map((b) => b.callback_data), [`jobresume:${id}`, `jobdrop:${id}`]);
+  const text = () => sentTo(calls, 130).at(-1).body.text;
+  const count = () => sentTo(calls, 130).length;
+  const before = count();
 
-  // Ушёл в другую команду: диалога нет, «Продолжить» его возвращает на тот же вопрос
+  assert.equal(await nudgeDrafts(env, utc("2026-11-20T05:30:00")), 0); // меньше часа
+  assert.equal(await nudgeDrafts(env, utc("2026-11-20T20:00:00")), 0); // ночь
+  assert.equal(await nudgeDrafts(env, utc("2026-11-20T06:25:00")), 1);
+  assert.equal(await nudgeDrafts(env, utc("2026-11-20T07:25:00")), 0); // в тот же день второго нет
+  assert.match(text(), /^Вы начали размещать вакансию, но не закончили. Осталось 6 из 7 вопросов/);
+  assert.deepEqual(sentTo(calls, 130).at(-1).body.reply_markup.inline_keyboard,
+    [[{ text: "▶️ Продолжить", callback_data: `nudge:go:${id}:0` }, { text: "Не нужно", callback_data: `nudge:drop:${id}:0` }]]);
+
+  // Второе — через сутки в тот же час
+  assert.equal(await nudgeDrafts(env, utc("2026-11-21T04:25:00")), 0);
+  assert.equal(await nudgeDrafts(env, utc("2026-11-21T05:25:00")), 1);
+  assert.match(text(), /^Недавно вы начали.*Если есть готовый текст объявления, пришлите его целиком/s);
+  // Третье — ещё через двое суток, с тем, где выйдет вакансия
+  assert.equal(await nudgeDrafts(env, utc("2026-11-22T05:25:00")), 0);
+  assert.equal(await nudgeDrafts(env, utc("2026-11-23T04:25:00")), 1);
+  assert.match(text(), /Вакансия выйдет на vacante.kz.*Продолжим с того же места\?$/s);
+  // Четвёртое и последнее — через неделю после первого
+  assert.equal(await nudgeDrafts(env, utc("2026-11-26T05:25:00")), 0);
+  assert.equal(await nudgeDrafts(env, utc("2026-11-27T03:25:00")), 0); // пора, но 8:25 по Казахстану — ждём девяти
+  assert.equal(await nudgeDrafts(env, utc("2026-11-27T04:25:00")), 1);
+  assert.match(text(), /Это последнее напоминание, дальше писать не буду.$/);
+  assert.equal(await nudgeDrafts(env, utc("2026-11-29T06:25:00")), 0);
+  assert.equal(count() - before, 4);
+  assert.equal(await nudgeStats(env), "form:0:sent=1 form:1:sent=1 form:2:sent=1 form:3:sent=1");
+
+  // «Продолжить» возвращает на тот же вопрос и считается
   await say(env, boss, "/myjobs");
-  await press(env, boss, `jobresume:${id}`, 8);
+  await press(env, boss, `nudge:go:${id}:3`, 8);
   assert.match(calls.at(-1).body.text, /Вопрос 2 из 7<\/i>\nКого ищете/);
   await say(env, boss, "Бариста");
   assert.equal(env.DB.get("SELECT title FROM jobs WHERE id = ?", id).title, "Бариста");
-  await press(env, user(999, "Чужой"), `jobresume:${id}`, 8);
+  await press(env, user(999, "Чужой"), `nudge:go:${id}:3`, 8);
   assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM dialogs WHERE chat_id = 999").n, 0);
-  await press(env, boss, `jobdrop:${id}`, 8);
+  await press(env, boss, `nudge:drop:${id}:3`, 8);
   assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM jobs WHERE id = ?", id).n, 0);
+  assert.match(await nudgeStats(env), /form:3:sent=1 form:3:drop=1 form:3:go=1$/);
+  // Кнопки прежнего напоминания тоже работают
+  await press(env, boss, `jobresume:${id}`, 8);
+  assert.equal(calls.at(-1).body.text, "Анкета уже закрыта. Новая вакансия: /vacancy");
+});
+
+test("незаконченная вакансия: ответил после напоминания — отсчёт заново, ничего не ответил — одно напоминание", async () => {
+  const env = fakeEnv();
+  const calls = [];
+  globalThis.fetch = fakeFetch(calls);
+  const busy = await putJob(env, { employer_chat: 140, title: "Повар", step: "company" });
+  const empty = await putJob(env, { employer_chat: 141, step: "city", city: null });
+  assert.equal(await nudgeDrafts(env, utc("2026-11-20T06:25:00")), 1); // пустой — только через три часа
+  assert.equal(await nudgeDrafts(env, utc("2026-11-20T08:25:00")), 1);
+  assert.match(sentTo(calls, 141)[0].body.text, /^Вы открыли размещение, но не начали. <b>Есть текст объявления\?<\/b>/);
+  assert.equal(sentTo(calls, 141)[0].body.reply_markup.inline_keyboard[0][0].text, "▶️ Начать");
+  assert.equal(await nudgeDrafts(env, utc("2026-11-23T08:25:00")), 1); // пустому больше не пишем, второму — по расписанию
+  assert.equal(sentTo(calls, 141).length, 1);
+
+  // После двух напоминаний ответил на вопрос в 12:00 24-го: третье — через двое суток после ответа, а не после напоминания
+  env.DB.prepare("UPDATE jobs SET updated_at = '2026-11-24 07:00:00', step = 'salary', company = 'Арман' WHERE id = ?").bind(busy).run();
+  assert.equal(await nudgeDrafts(env, utc("2026-11-25T08:25:00")), 0);
+  assert.equal(await nudgeDrafts(env, utc("2026-11-26T05:25:00")), 0);
+  assert.equal(await nudgeDrafts(env, utc("2026-11-26T06:25:00")), 1);
+  assert.match(sentTo(calls, 140).at(-1).body.text, /«Повар», но не закончили. Осталось 4 из 7 вопросов.*Вакансия выйдет/s);
+  assert.equal(env.DB.get("SELECT nudged FROM jobs WHERE id = ?", busy).nudged, 3);
+  assert.equal(empty > 0, true);
+});
+
+test("незаконченная вакансия: заполнена, не оплачена, с сайта; модераторам, заблокировавшим и старым не пишем", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "+7 700 000 00 00, Мирас Б.", POST_PRICE: "1000" };
+  const calls = [];
+  const tgFetch = fakeFetch(calls);
+  globalThis.fetch = async (url, init) => {
+    if (String(url).endsWith("/sendMessage") && JSON.parse(init.body).chat_id === 155) {
+      calls.push({ method: "blocked" });
+      return Response.json({ ok: false, error_code: 403, description: "Forbidden: bot was blocked by the user" }, { status: 403 });
+    }
+    return tgFetch(url, init);
+  };
+  const full = { title: "Повар", company: "Арман", salary: "15 000 ₸ за смену", schedule: "", address: "", details: "", step: null };
+  const site = await putJob(env, { ...full, employer_chat: 150, came_from: "web_site_header" });
+  const unpaid = await putJob(env, { ...full, employer_chat: 151, status: "payment" });
+  const checking = await putJob(env, { ...full, employer_chat: 152, status: "payment" });
+  env.DB.prepare("INSERT INTO payments (job_id, employer_chat, amount, days, kind) VALUES (?, 152, 1000, 0, 'post')").bind(checking).run();
+  await putJob(env, { employer_chat: 153, title: "Тест" });
+  env.DB.prepare("INSERT INTO admins (chat_id) VALUES (153)").run();
+  await putJob(env, { employer_chat: 154, title: "Давно", updated_at: "2026-11-05 05:00:00" });
+  await putJob(env, { employer_chat: 155, title: "Блок" });
+  // У одного работодателя две вакансии ждут оплаты: напоминание одно
+  await putJob(env, { ...full, employer_chat: 151, status: "payment", title: "Официант" });
+
+  assert.equal(await nudgeDrafts(env, utc("2026-11-20T06:25:00")), 2);
+  const card = sentTo(calls, 150)[0].body;
+  assert.match(card.text, /^Вы заполнили вакансию «Повар», осталось проверить карточку и отправить/);
+  const [[siteButton], [go, drop]] = card.reply_markup.inline_keyboard;
+  assert.equal(siteButton.text, "🌐 Продолжить на сайте");
+  assert.match(siteButton.url, /^https:\/\/vacante.kz\/app\/\?tab=post&from=nudge&utm_source=telegram&utm_medium=bot&utm_campaign=nudge&utm_content=almaty$/);
+  assert.deepEqual([go.text, drop.callback_data], ["👀 Проверить и отправить", `nudge:drop:${site}:0`]);
+  const pay = sentTo(calls, 151);
+  assert.equal(pay.length, 1);
+  assert.match(pay[0].body.text, /^Вы выбрали тариф для «Повар» №\d+, но оплата не пришла. 1 000 ₸ на Kaspi/);
+  assert.equal(pay[0].body.reply_markup.inline_keyboard[0][0].text, "💳 Оплатить 1 000 ₸");
+  for (const chat of [152, 153, 154]) assert.equal(sentTo(calls, chat).length, 0, `чат ${chat}`);
+  // Заблокировал бота: больше не пробуем
+  assert.equal(calls.filter((c) => c.method === "blocked").length, 1);
+  assert.equal(env.DB.get("SELECT nudged FROM jobs WHERE employer_chat = 155").nudged, 4);
+  assert.equal(await nudgeStats(env), "form:0:blocked=1 payment:0:sent=1 preview:0:sent=1");
+
+  // Вторая вакансия того же работодателя — не раньше чем через сутки после первого напоминания
+  assert.equal(await nudgeDrafts(env, utc("2026-11-20T09:25:00")), 0);
+  // Кнопки: «Оплатить» показывает реквизиты, «Не нужно» закрывает вакансию
+  await press(env, user(151, "Бек"), `nudge:go:${unpaid}:0`, 5);
+  assert.match(calls.at(-1).body.text, /Как оплатить: переведите <b>1 000 ₸<\/b> на Kaspi/);
+  await press(env, user(151, "Бек"), `nudge:drop:${unpaid}:0`, 5);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", unpaid).status, "closed");
+  assert.match(calls.at(-1).body.text, /^Хорошо, закрыл вакансию №\d+/);
+  // «Проверить и отправить» открывает карточку
+  await press(env, user(150, "Асель"), `nudge:go:${site}:0`, 6);
+  assert.match(calls.at(-1).body.text, /Проверьте вакансию/);
 });
 
 test("быстрое размещение: текст в чат, ссылка на hh, город словами и вставка из кабинета", async () => {

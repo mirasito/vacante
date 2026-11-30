@@ -58,16 +58,16 @@
   "almaty_rabota": 14903
  },
  "parser": "425c511acc3b",
- "hh_checked_at": "2026-11-30T18:26:08.179273+00:00",
+ "hh_checked_at": "2026-11-30T19:25:54.002798+00:00",
  "hh_backfill": "points",
  "olx_status": "inbox",
- "olx_imports_at": "2026-11-30T18:26:08.179273+00:00",
+ "olx_imports_at": "2026-11-30T19:25:54.002798+00:00",
  "olx_pages": 0,
  "olx_candidates": 0,
  "olx_contact_store_ok": true,
- "olx_checked_at": "2026-11-30T18:26:08.179273+00:00",
- "olx_hourly_status": "network error",
- "olx_hourly_at": "2026-11-30T17:35:32.870Z",
+ "olx_checked_at": "2026-11-30T19:25:54.002798+00:00",
+ "olx_hourly_status": "HTTP 403",
+ "olx_hourly_at": "2026-11-30T18:35:32.894Z",
  "olx_hourly_pages": 0,
  "olx_hourly_stored": 0
 }

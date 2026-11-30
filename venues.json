@@ -331,6 +331,15 @@
    "website"
   ]
  },
+ "aktau:caspian safety group": {
+  "name": "Caspian Safety Group",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00",
+  "instagram": "caspian.safety",
+  "source": "https://2gis.kz/aktau/firm/70000001065263453"
+ },
  "aktau:chefs": {
   "name": "Chef’s",
   "city": "aktau",
@@ -7600,6 +7609,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T02:43:14+00:00"
+ },
+ "almaty:alvend": {
+  "name": "ТОО ALVend",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00"
  },
  "almaty:alzar glass": {
   "name": "ALZAR GLASS",
@@ -15667,6 +15683,20 @@
   "instagram": "intercontinental_laser",
   "source": "https://2gis.kz/almaty/firm/70000001094285103"
  },
+ "almaty:intercosmetic trade": {
+  "name": "InterCosmetic trade",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00",
+  "instagram": "smorodina_cosmetic_kz",
+  "website": "http://smorodinacosmetic.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001083625862",
+  "avatar_checked_at": "2026-11-30T13:45:24+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:intermode интермоде": {
   "name": "Intermode (Интермоде)",
   "city": "almaty",
@@ -18898,7 +18928,7 @@
   "instagram": "metalconstructions_kz",
   "website": "http://gibka.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001085347651",
-  "avatar_checked_at": "2026-11-23T13:43:39+00:00",
+  "avatar_checked_at": "2026-11-30T13:45:24+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -44288,6 +44318,13 @@
    "website"
   ]
  },
+ "astana:an dent": {
+  "name": "AN DENT",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00"
+ },
  "astana:ana bolu": {
   "name": "Ana bolu",
   "city": "astana",
@@ -52306,6 +52343,20 @@
   "v": 3,
   "checked_at": "2026-11-17T08:44:12+00:00"
  },
+ "astana:pereplan kz": {
+  "name": "Pereplan.kz",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00",
+  "instagram": "pereplan.kz",
+  "website": "http://pereplan.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018120112",
+  "avatar_checked_at": "2026-11-30T13:45:24+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:perfect e&a": {
   "name": "Perfect E&A",
   "city": "astana",
@@ -53329,6 +53380,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:rr logistics": {
+  "name": "RR Logistics",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00"
  },
  "astana:rrs promotion": {
   "name": "RRS Promotion",
@@ -60972,6 +61030,15 @@
   "v": 3,
   "checked_at": "2026-11-03T05:44:23+00:00"
  },
+ "astana:коктем": {
+  "name": "Коктем",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00",
+  "instagram": "koktem_org",
+  "source": "https://2gis.kz/astana/firm/70000001039671940"
+ },
  "astana:комита цифровые технологии": {
   "name": "Комита Цифровые Технологии",
   "city": "astana",
@@ -61595,6 +61662,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-25T09:43:03+00:00"
+ },
+ "astana:лаборатория энергоэффективных решений казахстан": {
+  "name": "ЛАБОРАТОРИЯ ЭНЕРГОЭФФЕКТИВНЫХ РЕШЕНИЙ - КАЗАХСТАН",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00",
+  "website": "http://elaba24.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001090427430",
+  "avatar_checked_at": "2026-11-30T13:45:24+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:лаврут": {
   "name": "Лаврут",
@@ -68445,6 +68525,15 @@
   "instagram": "baldai__unique",
   "source": "https://2gis.kz/atyrau/firm/70000001086836725"
  },
+ "atyrau:bali spa": {
+  "name": "Bali Spa",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00",
+  "instagram": "bali.spa.atyrau",
+  "source": "https://2gis.kz/atyrau/firm/70000001102934419"
+ },
  "atyrau:beeline тм": {
   "name": "Beeline, ТМ",
   "city": "atyrau",
@@ -71820,6 +71909,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-11T12:45:07+00:00"
+ },
+ "karaganda:good job": {
+  "name": "Good Job",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00"
  },
  "karaganda:grand": {
   "name": "Grand",
@@ -77032,6 +77128,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-05T05:44:48+00:00"
+ },
+ "kokshetau:нурабаева и б": {
+  "name": "Нурабаева И.Б.",
+  "city": "kokshetau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00"
  },
  "kokshetau:омельян и а": {
   "name": "Омельян И.А.",
@@ -83028,6 +83131,15 @@
   "checked_at": "2026-11-01T17:43:01+00:00",
   "instagram": "rybniy_mir_pvl",
   "source": "https://2gis.kz/pavlodar/firm/70000001018977553"
+ },
+ "pavlodar:пл люченте казахстан": {
+  "name": "ПЛ-Люченте Казахстан",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00",
+  "instagram": "lucentekz",
+  "source": "https://2gis.kz/pavlodar/firm/70000001081651069"
  },
  "pavlodar:попова": {
   "name": "Попова",
@@ -89199,6 +89311,13 @@
   "v": 3,
   "checked_at": "2026-11-20T06:45:11+00:00"
  },
+ "shymkent:ma_partnership": {
+  "name": "MA_Partnership",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00"
+ },
  "shymkent:magnum": {
   "name": "MAGNUM",
   "city": "shymkent",
@@ -92535,6 +92654,13 @@
   "v": 3,
   "checked_at": "2026-11-12T10:43:50+00:00"
  },
+ "taldykorgan:sapa electro kz": {
+  "name": "Sapa-Electro.kz",
+  "city": "taldykorgan",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00"
+ },
  "taldykorgan:senim 01": {
   "name": "SENIM-01",
   "city": "taldykorgan",
@@ -93031,6 +93157,22 @@
   "v": 3,
   "checked_at": "2026-11-09T06:44:48+00:00"
  },
+ "taraz:doscar group": {
+  "name": "DOSCAR GROUP",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00",
+  "instagram": "doscargroup",
+  "website": "https://doscar.kz/",
+  "source": "https://doscar.kz/en/news/1",
+  "avatar_checked_at": "2026-11-30T13:45:24+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "36e0bce94e94c988.jpg",
+  "avatar_source": "website"
+ },
  "taraz:dunyo": {
   "name": "Dunyo",
   "city": "taraz",
@@ -93377,6 +93519,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-16T11:05:53+00:00"
+ },
+ "taraz:socar": {
+  "name": "SOCAR",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00"
  },
  "taraz:tezber company": {
   "name": "TEZBER Company",
@@ -94539,6 +94688,13 @@
   "v": 3,
   "checked_at": "2026-11-02T05:43:53+00:00"
  },
+ "uralsk:adal": {
+  "name": "ADAL",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00"
+ },
  "uralsk:alina group": {
   "name": "Alina Group",
   "city": "uralsk",
@@ -94686,6 +94842,20 @@
   "website": "https://babi.sad.tilda.ws/",
   "source": "https://2gis.kz/uralsk/firm/70000001043815793",
   "avatar_checked_at": "2026-11-28T14:43:08+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "uralsk:baby spa": {
+  "name": "BABY SPA",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00",
+  "instagram": "babyspa_oral",
+  "website": "http://babyspakz.kz/",
+  "source": "https://2gis.kz/uralsk/firm/70000001117419590",
+  "avatar_checked_at": "2026-11-30T13:45:24+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -96362,6 +96532,15 @@
   ],
   "avatar": "ad2054c78d4882a5.jpg",
   "avatar_source": "website"
+ },
+ "uralsk:молочный дворик": {
+  "name": "МОЛОЧНЫЙ ДВОРИК",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00",
+  "instagram": "molochnyi_dvorik",
+  "source": "https://2gis.kz/uralsk/firm/70000001055054958"
  },
  "uralsk:молчанова": {
   "name": "Молчанова",
@@ -99659,6 +99838,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T04:43:55+00:00"
+ },
+ "ust-kamenogorsk:оңтүстік құрылыс сервис": {
+  "name": "Оңтүстік-құрылыс сервис",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T13:45:24+00:00"
  },
  "ust-kamenogorsk:перспектива 24": {
   "name": "Перспектива 24",

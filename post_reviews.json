@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-30T08:59:45+00:00",
+ "updated_at": "2026-11-30T09:59:25+00:00",
  "reviews": {
   "astana_job_vakansii-129780": {
    "verdict": "approve",
@@ -1217,14 +1217,6 @@
    "verdict": "approve",
    "at": "2026-11-04T06:57:44+00:00",
    "fields": {}
-  },
-  "hh-139130488": {
-   "verdict": "approve",
-   "at": "2026-11-04T07:57:28+00:00",
-   "fields": {
-    "schedule": "3/3 или 2/2",
-    "address": "ул. Есет батыра, 158"
-   }
   },
   "hh-139130598": {
    "verdict": "approve",
@@ -3399,14 +3391,6 @@
     "schedule": "5/2, 08:00–16:00"
    }
   },
-  "rabota_astanakz-31484": {
-   "verdict": "approve",
-   "at": "2026-11-13T05:57:20+00:00",
-   "fields": {
-    "title": "Водитель такси",
-    "schedule": "смены по 12 часов"
-   }
-  },
   "hh-135047207": {
    "verdict": "approve",
    "at": "2026-11-13T05:57:20+00:00",
@@ -4272,23 +4256,6 @@
     "schedule": null
    }
   },
-  "hh-139523924": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Официант",
-    "employer": "Ресторан «De Zhuang»",
-    "schedule": "5/2, 12 часов"
-   }
-  },
-  "hh-139523885": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "employer": "Star Home Otelcilik",
-    "schedule": "2/2"
-   }
-  },
   "almatyfoodwork-1396": {
    "verdict": "reject",
    "at": "2026-11-16T10:56:53+00:00",
@@ -4302,130 +4269,6 @@
     "salary_max": null,
     "salary_period": "month"
    }
-  },
-  "hh-139526676": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Наполнитель баллонов, машинист компрессорных установок",
-    "employer": "Казахстанский институт стандартизации и метрологии"
-   }
-  },
-  "hh-139523574": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Продавец-консультант",
-    "employer": "Супермаркет «Аян»",
-    "schedule": "на выбор: 6/1, 5/2, 4/4, 2/2, 12 часов",
-    "perks": [
-     "Без опыта",
-     "Обучение"
-    ]
-   }
-  },
-  "hh-139523481": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Менеджер по продажам",
-    "employer": "Эталон ЛТД"
-   }
-  },
-  "hh-139525371": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "schedule": "2/2"
-   }
-  },
-  "vakansii_rabota_atyrau-50214": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "employer": "Кафе «Шахар»",
-    "schedule": "6/1, 11:00–23:00"
-   }
-  },
-  "vakansii_rabota_atyrau-50213": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Бармен, повар, техничка",
-    "salary_min": 11538,
-    "salary_max": 14615,
-    "salary_period": "day",
-    "schedule": "6/1, 11:00–02:00"
-   }
-  },
-  "vakansii_rabota_atyrau-50212": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Слесарь, автоэлектрик, шиномонтажник, автомойщик",
-    "employer": "Грузовой автосервис «А-27»",
-    "perks": [
-     "Питание",
-     "Развозка",
-     "Спецодежда"
-    ]
-   }
-  },
-  "hh-139526010": {
-   "verdict": "reject",
-   "at": "2026-11-16T10:56:53+00:00",
-   "reason": "Руководящая должность"
-  },
-  "vakansii_rabota_atyrau-50207": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Администратор, официант",
-    "employer": "Лаунж-бар «Shishka Edition»"
-   }
-  },
-  "vakansii_rabota_atyrau-50209": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Менеджер по продажам, флорист, помощник флориста",
-    "employer": "717 Flowers",
-    "schedule": "2/2, 09:00–01:00",
-    "perks": [
-     "Без опыта",
-     "Обучение"
-    ]
-   }
-  },
-  "vakansii_rabota_atyrau-50208": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Сушист, мясник-шашлычник, бариста-бармен, администратор",
-    "employer": "Кафе «Marimo»",
-    "salary_min": 180000,
-    "salary_max": 450000,
-    "salary_period": "month",
-    "schedule": "2/2 или 6/1"
-   }
-  },
-  "vakansii_rabota_atyrau-50216": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Водитель, няня, логопед",
-    "employer": "Детский сад",
-    "salary_min": 140000,
-    "salary_max": 160000,
-    "salary_period": "month",
-    "address": "район Жилгородок",
-    "perks": []
-   }
-  },
-  "vakansii_rabota_atyrau-50211": {
-   "verdict": "reject",
-   "at": "2026-11-16T10:56:53+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
   },
   "rabotaaktau-142798": {
    "verdict": "approve",
@@ -4441,39 +4284,12 @@
     "employer": "Элпроммаш"
    }
   },
-  "hh-139524277": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Торговый представитель"
-   }
-  },
-  "vakansiya_ukg-21852": {
-   "verdict": "reject",
-   "at": "2026-11-16T10:56:53+00:00",
-   "reason": "Резюме, не вакансия"
-  },
   "hh-139527135": {
    "verdict": "approve",
    "at": "2026-11-16T10:56:53+00:00",
    "fields": {
     "employer": "Алтынстом",
     "schedule": "6/1"
-   }
-  },
-  "hh-138490700": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Продавец-консультант, продавец-кассир"
-   }
-  },
-  "hh-139523785": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "employer": "Градусъ",
-    "schedule": null
    }
   },
   "vakansii_oskemen-9360": {
@@ -4484,43 +4300,6 @@
     "schedule": "5/2, 09:00–18:00"
    }
   },
-  "rabota_semey_official-6944": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Кассир в кофейню",
-    "employer": null,
-    "schedule": "2/2, 08:00–22:00"
-   }
-  },
-  "rabota_semey_official-6942": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Повар в баню",
-    "schedule": "2/2, 12:00–23:00"
-   }
-  },
-  "rabota_semey_official-6941": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Прачка в гостиницу",
-    "schedule": "6/1, 09:00–15:00",
-    "perks": [
-     "Ежедневная оплата"
-    ]
-   }
-  },
-  "rabota_semey_official-6943": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Администратор отеля",
-    "employer": "Отель «Europa»",
-    "schedule": "сутки через двое"
-   }
-  },
   "hh-139527085": {
    "verdict": "approve",
    "at": "2026-11-16T10:56:53+00:00",
@@ -4528,21 +4307,6 @@
     "employer": "Олжа Агро",
     "schedule": "5/2, 8 часов"
    }
-  },
-  "hh-139526203": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {}
-  },
-  "hh-139525030": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {}
-  },
-  "hh-139526511": {
-   "verdict": "reject",
-   "at": "2026-11-16T10:56:53+00:00",
-   "reason": "Офисная должность в банке, нужно высшее экономическое"
   },
   "hh-139533400": {
    "verdict": "approve",
@@ -4627,14 +4391,6 @@
    "verdict": "reject",
    "at": "2026-11-16T11:56:22+00:00",
    "reason": "Офисная должность: развитие бизнеса"
-  },
-  "hh-139526109": {
-   "verdict": "approve",
-   "at": "2026-11-16T11:56:22+00:00",
-   "fields": {
-    "employer": "«Инфинити Орда»",
-    "schedule": "2/2, 12 часов"
-   }
   },
   "hh-139532284": {
    "verdict": "approve",
@@ -4933,14 +4689,6 @@
     "salary_min": 290000,
     "salary_max": null,
     "salary_period": "month"
-   }
-  },
-  "hh-139523188": {
-   "verdict": "approve",
-   "at": "2026-11-16T14:56:25+00:00",
-   "fields": {
-    "title": "Водитель ГАЗ-53",
-    "address": "ул. Глинки, 73Г"
    }
   },
   "rabota_semey_official-6949": {
@@ -5256,46 +5004,12 @@
     "perks": []
    }
   },
-  "rabotaaktau-142805": {
-   "verdict": "approve",
-   "at": "2026-11-17T04:57:40+00:00",
-   "fields": {
-    "employer": "Colins",
-    "salary_min": 150000,
-    "salary_max": 210000,
-    "salary_period": "month",
-    "schedule": "5/2, 14:00–22:00",
-    "address": "ТРЦ «Ak Kala Mall»"
-   }
-  },
   "rabotaaktau-142823": {
    "verdict": "approve",
    "at": "2026-11-17T04:57:40+00:00",
    "fields": {
     "schedule": "сутки через двое",
     "address": "ТРЦ, 27-й микрорайон"
-   }
-  },
-  "rabotaaktau-142802": {
-   "verdict": "approve",
-   "at": "2026-11-17T04:57:40+00:00",
-   "fields": {
-    "title": "Кассир, грузчик, продавец",
-    "employer": "Супермаркет «Алтын Ана»",
-    "schedule": null
-   }
-  },
-  "rabotaaktau-142804": {
-   "verdict": "approve",
-   "at": "2026-11-17T04:57:40+00:00",
-   "fields": {
-    "employer": "Автомойка «Аян»",
-    "address": "21-й микрорайон, 40",
-    "schedule": "18:00–02:00",
-    "perks": [
-     "Жильё",
-     "Ежедневная оплата"
-    ]
    }
   },
   "hh-139553363": {
@@ -25991,6 +25705,159 @@
     "schedule": "5/2, по 8 часов",
     "address": "ул. Промышленная, 41"
    }
+  },
+  "zhumys_astana_kz-17993": {
+   "verdict": "approve",
+   "at": "2026-11-30T09:59:25+00:00",
+   "fields": {
+    "title": "Повар-универсал, уборщица",
+    "employer": "Кафе «Измир»",
+    "salary_min": 14000,
+    "salary_max": 18000,
+    "salary_period": "day",
+    "schedule": "2/2, повар 21:00–09:00, уборщица 10:00–00:00",
+    "address": "ул. Алихана Бокейхана, 25А"
+   }
+  },
+  "hh-139974984": {
+   "verdict": "approve",
+   "at": "2026-11-30T09:59:25+00:00",
+   "fields": {
+    "schedule": "2/2, по 12 часов",
+    "address": "ул. Сатпаева, 4А"
+   }
+  },
+  "hh-139976041": {
+   "verdict": "approve",
+   "at": "2026-11-30T09:59:25+00:00",
+   "fields": {
+    "employer": "Кофейня «ProCoffee»",
+    "schedule": "2/2, по 12 часов",
+    "address": "ул. Ташенова, 16"
+   }
+  },
+  "hh-139975406": {
+   "verdict": "reject",
+   "at": "2026-11-30T09:59:25+00:00",
+   "reason": "Работа в России (Ногинск)"
+  },
+  "hh-139973451": {
+   "verdict": "reject",
+   "at": "2026-11-30T09:59:25+00:00",
+   "reason": "Офисные B2B-продажи через рекрутинговое агентство"
+  },
+  "hh-138003341": {
+   "verdict": "reject",
+   "at": "2026-11-30T09:59:25+00:00",
+   "reason": "Офисная должность в банке, нужно высшее или среднее специальное образование"
+  },
+  "hh-139974548": {
+   "verdict": "approve",
+   "at": "2026-11-30T09:59:25+00:00",
+   "fields": {
+    "employer": "Компания «Леопард»",
+    "schedule": "6/1, по 12 часов"
+   }
+  },
+  "aktobevakansii-44795": {
+   "verdict": "approve",
+   "at": "2026-11-30T09:59:25+00:00",
+   "fields": {
+    "title": "Кассир, техничка",
+    "employer": "Jungle Park",
+    "salary_min": 135000,
+    "salary_max": null,
+    "salary_period": "month",
+    "schedule": "2/2, 09:30–22:30",
+    "address": "ТРЦ «Aqtobe Mall», ул. Санкибай батыра, 14/1"
+   }
+  },
+  "vakansii_rabota_atyrau-50463": {
+   "verdict": "approve",
+   "at": "2026-11-30T09:59:25+00:00",
+   "fields": {
+    "title": "Сборщик интернет-заказов",
+    "employer": "Family Stories",
+    "schedule": "2/2, 09:00–23:00"
+   }
+  },
+  "hh-139974952": {
+   "verdict": "reject",
+   "at": "2026-11-30T09:59:25+00:00",
+   "reason": "Мало сведений: нет зарплаты и адреса, место работы неясно"
+  },
+  "rabotaaktau-143487": {
+   "verdict": "reject",
+   "at": "2026-11-30T09:59:25+00:00",
+   "reason": "Работа в Форт-Шевченко, а не в Актау"
+  },
+  "rabotaaktau-143490": {
+   "verdict": "reject",
+   "at": "2026-11-30T09:59:25+00:00",
+   "reason": "Отбор по полу («мужчин не принимаем»), нет зарплаты и заведения"
+  },
+  "rabotaaktau-143489": {
+   "verdict": "reject",
+   "at": "2026-11-30T09:59:25+00:00",
+   "reason": "Работа в Жанаозене, а не в Актау"
+  },
+  "rabotaaktau-143485": {
+   "verdict": "approve",
+   "at": "2026-11-30T09:59:25+00:00",
+   "fields": {
+    "title": "Пекарь, кухонный работник, грузчик",
+    "salary_min": 127000,
+    "salary_max": 227000,
+    "salary_period": "month",
+    "schedule": "2/2, 07:00–19:00 или 19:00–07:00",
+    "address": "3Б мкр, 31"
+   }
+  },
+  "rabotaaktau-143491": {
+   "verdict": "reject",
+   "at": "2026-11-30T09:59:25+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "rabotaaktau-143488": {
+   "verdict": "reject",
+   "at": "2026-11-30T09:59:25+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "hh-139973665": {
+   "verdict": "approve",
+   "at": "2026-11-30T09:59:25+00:00",
+   "fields": {
+    "schedule": "5/2, по 8 часов",
+    "address": "ул. Серикбаева, 1К5"
+   }
+  },
+  "rabota_semey_official-7095": {
+   "verdict": "reject",
+   "at": "2026-11-30T09:59:25+00:00",
+   "reason": "Мало сведений: только зарплата, нет графика, заведения и адреса"
+  },
+  "hh-139976359": {
+   "verdict": "approve",
+   "at": "2026-11-30T09:59:25+00:00",
+   "fields": {
+    "title": "Техничка",
+    "schedule": "6/1, по 8 часов",
+    "address": "ул. Карбышева, 4"
+   }
+  },
+  "hh-134796100": {
+   "verdict": "approve",
+   "at": "2026-11-30T09:59:25+00:00",
+   "fields": {
+    "title": "Техник-механик сельхозтехники",
+    "schedule": "5/2, по 8 часов",
+    "address": "ул. Уральская, 42/1"
+   }
+  },
+  "hh-139975852": {
+   "verdict": "reject",
+   "at": "2026-11-30T09:59:25+00:00",
+   "reason": "Карьер в пос. Октябрьский, а не в Костанае"
   }
  }
 }

@@ -588,18 +588,77 @@ export function seekerScreen(siteUrl, kind = "vacancy") {
   };
 }
 
-// Напоминание о брошенной анкете: один раз, через час
-export const NUDGE_AFTER_MIN = 60;
+// Напоминания о незаконченной вакансии (posting.js nudgeDrafts). Пишем только днём по Казахстану и не чаще
+// раза в сутки: через час после последнего действия, потом примерно через сутки, через 3 и через 7 дней, и всё.
+// Отсчёт каждый раз от последнего: действия работодателя или прошлого напоминания. Минус час к суткам, чтобы
+// следующее пришло в тот же час, что и прошлое, а не на час позже: будильник раз в час.
+export const NUDGE_GAPS_MIN = [60, 23 * 60, 47 * 60, 95 * 60];
+// Открыл анкету и ничего не ответил (в ноябре так бросили треть анкет, многие за 0 секунд): возможно, нажал
+// случайно, поэтому одно напоминание часа через три, с подсказкой просто вставить текст
+export const NUDGE_EMPTY_AFTER_MIN = 180;
 export const NUDGE_HOURS = [9, 21]; // по времени Казахстана, ночью не пишем
+export const NUDGE_AFTER_MIN = 60; // напоминание о незаконченной подписке (index.js nudgeSubscribers): одно, через час
+export const NUDGE_MAX_DAYS = 10; // анкеты, брошенные раньше, не трогаем: напоминание через месяц уже не к месту
 
-export function nudgeScreen(job) {
-  const steps = stepsFor(job);
-  const i = steps.findIndex((s) => s.field === job.step);
-  const what = job.kind === "shift" ? "смену" : "вакансию";
-  const title = job.title ? ` «${esc(job.title)}»` : "";
-  const left = i >= 0 ? ` Осталось ${steps.length - i} из ${steps.length} вопросов, это пара минут.` : "";
-  return {
-    text: `Вы начали размещать ${what}${title}, но не закончили.${left}\n\nПродолжим с того же места?`,
-    keyboard: [[{ text: "▶️ Продолжить", callback_data: `jobresume:${job.id}` }, { text: "Не нужно", callback_data: `jobdrop:${job.id}` }]],
-  };
+/** Где остановился работодатель: empty — ничего не ответил, form — на вопросах, preview — всё заполнил,
+ * но не отправил, payment — выбрал тариф и не оплатил (не нажал «Я оплатил»). */
+export function nudgeStage(j) {
+  if (j.status === "payment") return "payment";
+  if (!j.step) return "preview";
+  return stepsFor(j).some((s) => j[s.field] != null && j[s.field] !== "") ? "form" : "empty";
+}
+
+/** Сколько всего напоминаний положено анкете на этом этапе */
+export const nudgeLimit = (stage) => (stage === "empty" ? 1 : NUDGE_GAPS_MIN.length);
+
+/** Через сколько минут после последнего действия или напоминания пора писать (touch — сколько уже было) */
+export const nudgeGap = (stage, touch) => (stage === "empty" ? NUDGE_EMPTY_AFTER_MIN : NUDGE_GAPS_MIN[touch]);
+
+/**
+ * Текст напоминания. touch — номер напоминания с нуля, price — цена размещения для payment,
+ * siteUrl — для анкет, начатых в форме на сайте: им кнопка «Продолжить на сайте».
+ */
+export function nudgeScreen(j, { touch = 0, price = 0, siteUrl = SITE } = {}) {
+  const stage = nudgeStage(j);
+  const last = touch >= nudgeLimit(stage) - 1;
+  const what = j.kind === "shift" ? "смену" : "вакансию";
+  const title = j.title ? ` «${esc(j.title)}»` : "";
+  const who = touch === 0 ? "Вы" : "Недавно вы";
+  const where = j.kind === "shift"
+    ? "Смену увидят на vacante.kz, в приложении и в подборке подписчикам бота, отклики придут сюда."
+    : "Вакансия выйдет на vacante.kz, в приложении, в подборке подписчикам бота и в Telegram-канале вашего города, отклики придут сюда.";
+  const tail = last && stage !== "empty" ? "\n\nЭто последнее напоминание, дальше писать не буду." : "";
+  const tag = `${j.id}:${touch}`;
+  const drop = { text: "Не нужно", callback_data: `nudge:drop:${tag}` };
+  let text;
+  let go;
+  if (stage === "payment") {
+    text = `${who} выбрали тариф для${title || ` ${what === "смену" ? "смены" : "вакансии"}`} №${j.id}, ` +
+      `но оплата не пришла. ${money(price)} на Kaspi, и мы проверим и опубликуем её, обычно в течение часа. Если не пропустим, деньги вернём.`;
+    if (touch > 0) text += `\n\n${where}`;
+    go = { text: `💳 Оплатить ${money(price)}`, callback_data: `nudge:go:${tag}` };
+  } else if (stage === "preview") {
+    text = `${who} заполнили ${what}${title}, осталось проверить карточку и отправить. Это одна кнопка.`;
+    if (touch > 0) text += `\n\n${where}`;
+    go = { text: "👀 Проверить и отправить", callback_data: `nudge:go:${tag}` };
+  } else if (stage === "empty") {
+    text = `Вы открыли размещение, но не начали. <b>Есть текст объявления?</b> Пост в другом канале, вакансия на hh.kz: ` +
+      "просто пришлите его сюда одним сообщением или ссылкой, я сам заполню анкету. Нет текста: ответьте на пару вопросов.";
+    go = { text: "▶️ Начать", callback_data: `nudge:go:${tag}` };
+  } else {
+    const steps = stepsFor(j);
+    const i = steps.findIndex((s) => s.field === j.step);
+    const left = i >= 0 ? ` Осталось ${steps.length - i} из ${steps.length} вопросов, это пара минут.` : "";
+    text = `${who} начали размещать ${what}${title}, но не закончили.${left}`;
+    if (touch === 1) text += "\n\nЕсли есть готовый текст объявления, пришлите его целиком: остальное заполню сам.";
+    if (touch > 1) text += `\n\n${where}`;
+    text += "\n\nПродолжим с того же места?";
+    go = { text: "▶️ Продолжить", callback_data: `nudge:go:${tag}` };
+  }
+  const keyboard = [[go, drop]];
+  // Начатую в форме на сайте можно закончить там же: форма откроет тот же черновик
+  if (String(j.came_from || "").startsWith("web") && stage !== "payment") {
+    keyboard.unshift([{ text: "🌐 Продолжить на сайте", url: utm(`${siteUrl}/app/?tab=post&from=nudge`, "nudge", j.city) }]);
+  }
+  return { text: text + tail, keyboard };
 }

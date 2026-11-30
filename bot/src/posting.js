@@ -6,6 +6,7 @@ import { sendNotice, wakeSite } from "./notices.js";
 import * as shift from "./shift.js";
 import { FIELD_NAMES, tidyJob } from "./tidy.js";
 import { answerCallback, edit, screen, send, tg } from "./telegram.js";
+import { postPay } from "./payments.js";
 import { HELP } from "./texts.js";
 
 const postIntro = (price) =>
@@ -326,18 +327,85 @@ export async function resumeButton(env, q) {
   return edit(env, chatId, q.message.message_id, text, keyboard);
 }
 
-/** Раз в час: тем, кто бросил анкету час–сутки назад после первого ответа, одно напоминание днём. */
+const sqlTime = (date) => date.toISOString().slice(0, 19).replace("T", " ");
+
+/** Считает напоминание или нажатие под ним за день по Казахстану (таблица nudges) */
+async function countNudge(env, stage, touch, action, now = new Date()) {
+  const day = new Date(now.getTime() + 5 * 3600e3).toISOString().slice(0, 10);
+  await env.DB.prepare(
+    `INSERT INTO nudges (day, stage, touch, action, n) VALUES (?, ?, ?, ?, 1)
+     ON CONFLICT (day, stage, touch, action) DO UPDATE SET n = n + 1`,
+  ).bind(day, stage, touch, action).run();
+}
+
+/**
+ * Раз в час (днём по Казахстану): напоминания тем, кто не закончил вакансию — бросил анкету, не отправил
+ * заполненную или выбрал тариф и не оплатил. Расписание и тексты в employer.js (NUDGE_GAPS_MIN, nudgeScreen):
+ * через час, через сутки, через 3 и через 7 дней, одному работодателю не чаще раза в сутки. Модераторам не пишем:
+ * их анкеты обычно проверка бота. Кто заблокировал бота, тому больше не пишем.
+ */
 export async function nudgeDrafts(env, now = new Date()) {
   const hour = (now.getUTCHours() + 5) % 24;
   if (hour < job.NUDGE_HOURS[0] || hour >= job.NUDGE_HOURS[1]) return 0;
-  const at = (min) => new Date(now.getTime() - min * 60e3).toISOString().slice(0, 19).replace("T", " ");
+  const at = (min) => sqlTime(new Date(now.getTime() - min * 60e3));
+  const boost = job.boostOffer(env);
   const { results } = await env.DB.prepare(
-    `SELECT * FROM jobs WHERE status = 'draft' AND nudged = 0 AND step IS NOT NULL AND city IS NOT NULL
-       AND updated_at <= ? AND updated_at >= ? ORDER BY id LIMIT 30`,
-  ).bind(at(job.NUDGE_AFTER_MIN), at(24 * 60)).all();
-  for (const draft of results) {
-    await env.DB.prepare("UPDATE jobs SET nudged = 1 WHERE id = ?").bind(draft.id).run();
-    await send(env, draft.employer_chat, ...screen(job.nudgeScreen(draft)));
+    `SELECT j.* FROM jobs j
+      WHERE (j.status = 'draft' OR (j.status = 'payment' AND NOT EXISTS (
+              SELECT 1 FROM payments p WHERE p.job_id = j.id AND p.kind = 'post' AND p.status = 'pending')))
+        AND j.nudged < ? AND j.updated_at >= ?
+        AND max(j.updated_at, coalesce(j.nudged_at, '')) <= ?
+        AND NOT EXISTS (SELECT 1 FROM admins a WHERE a.chat_id = j.employer_chat)
+        AND NOT EXISTS (SELECT 1 FROM jobs o WHERE o.employer_chat = j.employer_chat AND o.id != j.id AND o.nudged_at > ?)
+      ORDER BY j.id LIMIT 60`,
+  ).bind(job.NUDGE_GAPS_MIN.length, at(job.NUDGE_MAX_DAYS * 24 * 60), at(job.NUDGE_GAPS_MIN[0]), at(20 * 60)).all();
+  const done = new Set(); // одному работодателю одно напоминание за раз, даже если вакансий несколько
+  let sent = 0;
+  for (const row of results) {
+    const stage = job.nudgeStage(row);
+    if (done.has(row.employer_chat) || row.nudged >= job.nudgeLimit(stage)) continue;
+    if (stage === "payment" && !(boost && job.postPriceFor(row, boost, now))) continue; // оплата выключена
+    const base = row.nudged_at && row.nudged_at > row.updated_at ? row.nudged_at : row.updated_at;
+    if (base > at(job.nudgeGap(stage, row.nudged))) continue;
+    // Отметку ставим до отправки: сбой не даст двух напоминаний. Кто за это время что-то ответил, того пропускаем
+    const { meta } = await env.DB.prepare(
+      "UPDATE jobs SET nudged = nudged + 1, nudged_at = ? WHERE id = ? AND nudged = ? AND updated_at = ? AND status = ?",
+    ).bind(sqlTime(now), row.id, row.nudged, row.updated_at, row.status).run();
+    if (!meta.changes) continue;
+    done.add(row.employer_chat);
+    const price = stage === "payment" ? job.postPriceFor(row, boost, now) : 0;
+    try {
+      const r = await send(env, row.employer_chat, ...screen(job.nudgeScreen(row, { touch: row.nudged, price, siteUrl: env.SITE_URL })));
+      if (r && r.ok === false && r.error_code === 403) {
+        // Заблокировал бота или удалил чат: больше не пишем ни по одной его анкете
+        await env.DB.prepare("UPDATE jobs SET nudged = ? WHERE employer_chat = ? AND status IN ('draft', 'payment')")
+          .bind(job.NUDGE_GAPS_MIN.length, row.employer_chat).run();
+        await countNudge(env, stage, row.nudged, "blocked", now);
+        continue;
+      }
+      await countNudge(env, stage, row.nudged, "sent", now);
+      sent++;
+    } catch (e) {
+      // Сеть или лимит запросов: это напоминание пропало, следующее придёт по расписанию
+      console.log(`напоминание о вакансии не отправлено: ${e?.message ?? e}`);
+    }
   }
-  return results.length;
+  return sent;
+}
+
+// Кнопки под напоминанием: nudge:go|drop:<id>:<какое по счёту>
+export async function nudgeButton(env, q) {
+  const chatId = q.message.chat.id;
+  const [, action, id, touch] = q.data.split(":");
+  const found = await getJob(env, Number(id));
+  if (!found || found.employer_chat !== chatId || !["draft", "payment"].includes(found.status)) {
+    return answerCallback(env, q, "Анкета уже закрыта. Новая вакансия: /vacancy");
+  }
+  const stage = job.nudgeStage(found);
+  await countNudge(env, stage, Number(touch) || 0, action === "drop" ? "drop" : "go");
+  if (stage !== "payment") return resumeButton(env, { ...q, data: `${action === "drop" ? "jobdrop" : "jobresume"}:${found.id}` });
+  if (action !== "drop") return postPay(env, { ...q, data: `postpay:${found.id}` });
+  await closeOwnJob(env, chatId, found.id);
+  await answerCallback(env, q);
+  return edit(env, chatId, q.message.message_id, `Хорошо, закрыл вакансию №${found.id}. Если понадобятся сотрудники: /employer`);
 }

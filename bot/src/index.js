@@ -17,7 +17,7 @@ import { cleanLogins, confirmLogin, loginApi, startLogin } from "./login.js";
 import { becomeAdmin, moderate, moderationApi, reportApi } from "./moderation.js";
 import { boostFromCredit, boostJob, confirmPayment, packPaid, packPay, paid, postLater, postPaid, postPay, proReports, showPacks } from "./payments.js";
 import { postApi } from "./webpost.js";
-import { closeJob, employerButton, employerMenu, nudgeDrafts, postAnswer, postButton, resumeButton, showApplications, startPost } from "./posting.js";
+import { closeJob, employerButton, employerMenu, nudgeButton, nudgeDrafts, postAnswer, postButton, resumeButton, showApplications, startPost } from "./posting.js";
 import { relayToServer } from "./server.js";
 import { attendance, shiftCron, shiftDecision, startTake, subscribeShifts, takeAnswer } from "./taking.js";
 import { answerCallback, screen, send, tg } from "./telegram.js";
@@ -149,6 +149,7 @@ async function handle(update, env, ctx) {
   if (data.startsWith("postpaid:")) return postPaid(env, q);
   if (data.startsWith("postlater:")) return postLater(env, q);
   if (data.startsWith("jobresume:") || data.startsWith("jobdrop:")) return resumeButton(env, q);
+  if (data.startsWith("nudge:")) return nudgeButton(env, q);
   if (data.startsWith("job") || data.startsWith("skip:")) return postButton(env, q, ctx);
   if (data === "emp" || data.startsWith("emp:")) return employerButton(env, q, (u) => relayToServer(env, u));
   if (data.startsWith("apps:")) return showApplications(env, q);

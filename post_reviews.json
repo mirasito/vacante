@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-30T15:58:23+00:00",
+ "updated_at": "2026-11-30T16:57:12+00:00",
  "reviews": {
   "rabotaalmatyyyy-15229": {
    "verdict": "approve",
@@ -4129,22 +4129,10 @@
     "address": "Набережная, санаторий «Атырау»"
    }
   },
-  "hh-139548353": {
-   "verdict": "approve",
-   "at": "2026-11-16T16:56:27+00:00",
-   "fields": {}
-  },
   "hh-139547809": {
    "verdict": "approve",
    "at": "2026-11-16T16:56:27+00:00",
    "fields": {}
-  },
-  "hh-139547854": {
-   "verdict": "approve",
-   "at": "2026-11-16T16:56:27+00:00",
-   "fields": {
-    "employer": "Ибрагимов К. Д."
-   }
   },
   "hh-139548875": {
    "verdict": "approve",
@@ -25685,6 +25673,34 @@
    "verdict": "reject",
    "at": "2026-11-30T15:58:23+00:00",
    "reason": "Мало сведений: зарплата только в процентах, нет заведения и адреса"
+  },
+  "astana_job_vakansii-131249": {
+   "verdict": "approve",
+   "at": "2026-11-30T16:57:12+00:00",
+   "fields": {
+    "employer": "Алкомаркет «Солод»",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_period": null,
+    "schedule": "7/7, 09:45–23:00",
+    "perks": [
+     "Обучение",
+     "Без опыта"
+    ]
+   }
+  },
+  "hh-139994949": {
+   "verdict": "approve",
+   "at": "2026-11-30T16:57:12+00:00",
+   "fields": {
+    "employer": "ТОО «Скулбас»",
+    "schedule": "по 12 часов"
+   }
+  },
+  "vakansii_oskemen-9499": {
+   "verdict": "reject",
+   "at": "2026-11-30T16:57:12+00:00",
+   "reason": "Работа в Экибастузе, а не в Усть-Каменогорске"
   }
  }
 }

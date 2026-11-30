@@ -1534,6 +1534,15 @@
    "website"
   ]
  },
+ "aktau:zhebe": {
+  "name": "Zhebe",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T14:43:39+00:00",
+  "instagram": "zhebe.billiards",
+  "source": "https://2gis.kz/aktau/firm/70000001062403164"
+ },
  "aktau:а стом kz": {
   "name": "А стом.KZ",
   "city": "aktau",
@@ -16009,6 +16018,15 @@
   "avatar": "f6603fc98d6f4927.jpg",
   "avatar_source": "website"
  },
+ "almaty:janaco": {
+  "name": "JanaCo",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T14:43:39+00:00",
+  "instagram": "janaco_janatrend",
+  "source": "https://2gis.kz/almaty/firm/70000001093520918"
+ },
  "almaty:janamen health": {
   "name": "JanaMen Health",
   "city": "almaty",
@@ -19002,7 +19020,7 @@
   "instagram": "mfood.kz",
   "telegram": "mfoodkz",
   "source": "https://2gis.kz/almaty/firm/70000001104399225",
-  "avatar_checked_at": "2026-11-23T14:43:22+00:00",
+  "avatar_checked_at": "2026-11-30T14:43:40+00:00",
   "avatar_tried": [
    "telegram"
   ]
@@ -22477,6 +22495,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-17T15:43:17+00:00"
+ },
+ "almaty:s line motors": {
+  "name": "S Line Motors",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T14:43:39+00:00",
+  "instagram": "s_line_motors_almaty",
+  "source": "https://2gis.kz/almaty/firm/70000001035617087"
  },
  "almaty:s0ventus": {
   "name": "S0VENTUS",
@@ -27243,6 +27270,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:адиль усенов": {
+  "name": "Адиль Усенов",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-30T14:43:39+00:00"
  },
  "almaty:адлгереев санат": {
   "name": "Адлгереев Санат",
@@ -35323,7 +35357,7 @@
   "checked_at": "2026-11-09T12:45:04+00:00",
   "website": "https://maxrazmah.kz/",
   "source": "https://2gis.kz/astana/firm/70000001089187430",
-  "avatar_checked_at": "2026-11-23T14:43:22+00:00",
+  "avatar_checked_at": "2026-11-30T14:43:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -36936,7 +36970,7 @@
   "checked_at": "2026-11-23T14:43:22+00:00",
   "website": "http://nm-pharm.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001026138897",
-  "avatar_checked_at": "2026-11-23T14:43:22+00:00",
+  "avatar_checked_at": "2026-11-30T14:43:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -39960,7 +39994,7 @@
   "instagram": "studyfirst.kz",
   "website": "https://studyfirst.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001105811970",
-  "avatar_checked_at": "2026-11-23T14:43:22+00:00",
+  "avatar_checked_at": "2026-11-30T14:43:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -43094,7 +43128,7 @@
   "checked_at": "2026-11-16T13:44:52+00:00",
   "website": "https://new.elitetrade.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001020902544",
-  "avatar_checked_at": "2026-11-23T14:43:22+00:00",
+  "avatar_checked_at": "2026-11-30T14:43:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -47476,7 +47510,7 @@
   "checked_at": "2026-11-09T12:45:04+00:00",
   "website": "https://site.euroelectric.kz/ru",
   "source": "https://2gis.kz/astana/firm/70000001018066283",
-  "avatar_checked_at": "2026-11-23T14:43:22+00:00",
+  "avatar_checked_at": "2026-11-30T14:43:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -48017,7 +48051,7 @@
   "instagram": "get.education",
   "website": "https://get-edu.kz/",
   "source": "https://2gis.kz/astana/firm/70000001040421836",
-  "avatar_checked_at": "2026-11-23T14:43:22+00:00",
+  "avatar_checked_at": "2026-11-30T14:43:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -57511,7 +57545,7 @@
   "instagram": "aetz.kz",
   "website": "https://www.aetz.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018083583",
-  "avatar_checked_at": "2026-11-23T14:43:22+00:00",
+  "avatar_checked_at": "2026-11-30T14:43:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -61955,7 +61989,7 @@
   "checked_at": "2026-11-09T12:45:04+00:00",
   "website": "https://maxrazmah.kz/",
   "source": "https://2gis.kz/astana/firm/70000001089187430",
-  "avatar_checked_at": "2026-11-23T14:43:22+00:00",
+  "avatar_checked_at": "2026-11-30T14:43:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -64016,7 +64050,7 @@
   "instagram": "radugakdr.kz",
   "website": "https://kdr.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018111545",
-  "avatar_checked_at": "2026-11-23T14:43:22+00:00",
+  "avatar_checked_at": "2026-11-30T14:43:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -81550,7 +81584,7 @@
   "instagram": "bankffin.kz",
   "website": "https://freedombank.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001048739650",
-  "avatar_checked_at": "2026-11-23T14:43:22+00:00",
+  "avatar_checked_at": "2026-11-30T14:43:40+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -86972,6 +87006,15 @@
   "avatar": "b6b1b1f620b4eb8e.jpg",
   "avatar_source": "telegram"
  },
+ "semey:гульсарай": {
+  "name": "ГУЛЬСАРАЙ",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T14:43:39+00:00",
+  "instagram": "gulsarai_hall",
+  "source": "https://2gis.kz/semej/firm/70000001114532148"
+ },
  "semey:дарабоз": {
   "name": "Дарабоз",
   "city": "semey",
@@ -87449,6 +87492,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-04T18:44:42+00:00"
+ },
+ "semey:салтанат сарайы": {
+  "name": "САЛТАНАТ САРАЙЫ",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-11-30T14:43:39+00:00",
+  "instagram": "saltanat_saraiy_semey",
+  "source": "https://2gis.kz/semej/firm/70000001052140528"
  },
  "semey:сапа газ": {
   "name": "Сапа Газ",
@@ -89023,6 +89075,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-24T15:42:58+00:00"
+ },
+ "shymkent:good vibes": {
+  "name": "GOOD VIBES",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T14:43:39+00:00"
  },
  "shymkent:gtex llc": {
   "name": "GTEX LLC",
@@ -94100,6 +94159,13 @@
   "v": 3,
   "checked_at": "2026-11-10T21:43:51+00:00"
  },
+ "taraz:толеген біржан бауыржанұлы": {
+  "name": "Толеген Біржан Бауыржанұлы",
+  "city": "taraz",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-11-30T14:43:39+00:00"
+ },
  "taraz:транстелеком": {
   "name": "Транстелеком",
   "city": "taraz",
@@ -95074,6 +95140,13 @@
   "checked_at": "2026-11-13T15:43:30+00:00",
   "instagram": "inkor.company",
   "source": "https://2gis.kz/uralsk/firm/70000001025062247"
+ },
+ "uralsk:integral trans logistics asia интеграл транс логистикс азия": {
+  "name": "Integral Trans Logistics Asia (Интеграл Транс Логистикс Азия)",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-11-30T14:43:39+00:00"
  },
  "uralsk:invest project kz": {
   "name": "Invest Project KZ",

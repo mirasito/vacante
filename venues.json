@@ -3417,6 +3417,13 @@
   "v": 3,
   "checked_at": "2026-11-13T14:45:29+00:00"
  },
+ "aktobe:aitas kz": {
+  "name": "Aitas KZ",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00"
+ },
  "aktobe:akmeshit hc": {
   "name": "Akmeshit HC",
   "city": "aktobe",
@@ -24723,6 +24730,22 @@
    "website"
   ]
  },
+ "almaty:teamkit ип баянжан": {
+  "name": "TeamKit ( ИП Баянжан)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00",
+  "instagram": "teamkit.kz",
+  "website": "http://teamkit.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001103783367",
+  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "cdd99b7c63c7cfed.jpg",
+  "avatar_source": "website"
+ },
  "almaty:tech noir": {
   "name": "Tech Noir",
   "city": "almaty",
@@ -28385,6 +28408,20 @@
   "v": 3,
   "checked_at": "2026-11-05T14:43:38+00:00"
  },
+ "almaty:алмани": {
+  "name": "АЛМАНИ",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00",
+  "instagram": "almani_kz",
+  "website": "http://venezianka.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000843371",
+  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:алмас": {
   "name": "Алмас",
   "city": "almaty",
@@ -29584,6 +29621,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-07T05:43:00+00:00"
+ },
+ "almaty:балтабаева": {
+  "name": "Балтабаева",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00"
  },
  "almaty:банк bank rbk": {
   "name": "Банк Bank RBK",
@@ -32188,6 +32232,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:ерсинов": {
+  "name": "Ерсинов",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00"
  },
  "almaty:есенгельдин и б": {
   "name": "ЕСЕНГЕЛЬДИН И Б",
@@ -36720,6 +36771,20 @@
   "v": 3,
   "checked_at": "2026-10-31T07:43:27+00:00"
  },
+ "almaty:мрт лидер": {
+  "name": "МРТ Лидер",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00",
+  "instagram": "mrt_lider_almaty",
+  "website": "http://mrt-lider.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001027609200",
+  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:мсс кип автоматика": {
   "name": "МСС-КИП Автоматика",
   "city": "almaty",
@@ -40568,6 +40633,15 @@
   "v": 3,
   "checked_at": "2026-11-09T10:43:43+00:00"
  },
+ "almaty:строй комплект 7": {
+  "name": "Строй комплект-7",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00",
+  "instagram": "sk7_penoplast",
+  "source": "https://2gis.kz/almaty/firm/70000001027042840"
+ },
  "almaty:строй снабжения": {
   "name": "СТРОЙ-СНАБЖЕНИЯ",
   "city": "almaty",
@@ -42359,6 +42433,22 @@
   "v": 3,
   "checked_at": "2026-11-09T04:44:32+00:00"
  },
+ "almaty:франко": {
+  "name": "ФРАНКО",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00",
+  "instagram": "franko.kz",
+  "website": "http://franko.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001054412007",
+  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "e534d6c9a1deee3f.jpg",
+  "avatar_source": "website"
+ },
  "almaty:французский дом bsb": {
   "name": "Французский Дом BSB",
   "city": "almaty",
@@ -42947,6 +43037,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-01T18:43:47+00:00"
+ },
+ "almaty:часпик": {
+  "name": "ЧасПик",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00"
  },
  "almaty:частная компания automated communication solutions ltd": {
   "name": "Частная компания “Automated Communication Solutions Ltd.”",
@@ -46835,6 +46932,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:cocomama": {
+  "name": "COCOMAMA",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00",
+  "instagram": "cocomama_kz",
+  "source": "https://www.instagram.com/cocomama_kz/"
  },
  "astana:coffee boom": {
   "name": "Coffee Boom",
@@ -54629,6 +54735,20 @@
   "v": 3,
   "checked_at": "2026-10-31T01:43:11+00:00"
  },
+ "astana:slimway": {
+  "name": "SLIMWAY",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00",
+  "instagram": "slimway_astana",
+  "website": "http://slimway.com.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001115092365",
+  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:slon coffee": {
   "name": "Slon Coffee",
   "city": "astana",
@@ -60384,7 +60504,7 @@
   "instagram": "jantas_lombard",
   "website": "http://lomb.kz/",
   "source": "https://2gis.kz/astana/firm/70000001033199735",
-  "avatar_checked_at": "2026-11-24T09:44:14+00:00",
+  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70773,6 +70893,13 @@
   "v": 3,
   "checked_at": "2026-11-10T08:43:53+00:00"
  },
+ "atyrau:инженерные сети тс": {
+  "name": "Инженерные Сети ТС",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00"
+ },
  "atyrau:интер карго системс астана": {
   "name": "Интер Карго Системс Астана",
   "city": "atyrau",
@@ -70994,6 +71121,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T11:44:26+00:00"
+ },
+ "atyrau:мансар": {
+  "name": "МАНСАР",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00",
+  "instagram": "mansar_market_atyrau",
+  "source": "https://2gis.kz/atyrau/firm/70000001118718705"
  },
  "atyrau:мансар 2": {
   "name": "МАНСАР 2",
@@ -72803,6 +72939,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-24T06:44:17+00:00"
+ },
+ "karaganda:intersound интерсаунд": {
+  "name": "INTERSOUND (ИНТЕРСАУНД)",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00"
  },
  "karaganda:izi": {
   "name": "IZI",
@@ -81071,7 +81214,7 @@
   "instagram": "aromika.info",
   "website": "http://aromika.info/",
   "source": "https://2gis.kz/kostanaj/firm/70000001069476444",
-  "avatar_checked_at": "2026-11-24T09:44:14+00:00",
+  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -85109,6 +85252,13 @@
    "website"
   ]
  },
+ "petropavlovsk:silk way link": {
+  "name": "Silk Way Link",
+  "city": "petropavlovsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00"
+ },
  "petropavlovsk:simax trade": {
   "name": "Simax Trade",
   "city": "petropavlovsk",
@@ -87763,7 +87913,7 @@
   "checked_at": "2026-11-24T09:44:12+00:00",
   "website": "https://vep.kz/",
   "source": "https://2gis.kz/semej/firm/70000001052645565",
-  "avatar_checked_at": "2026-11-24T09:44:14+00:00",
+  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -95489,6 +95639,13 @@
   "v": 3,
   "checked_at": "2026-11-04T12:44:26+00:00"
  },
+ "turkestan:команда tobe city": {
+  "name": "Команда Tobe City",
+  "city": "turkestan",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00"
+ },
  "turkestan:ломбард белый tm": {
   "name": "Ломбард Белый TM",
   "city": "turkestan",
@@ -96286,6 +96443,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-11T15:45:20+00:00"
+ },
+ "uralsk:nkb group kazakhstan": {
+  "name": "NKB Group Kazakhstan",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T09:45:07+00:00",
+  "instagram": "nkb_kz",
+  "website": "http://nkb.kz/",
+  "source": "https://2gis.kz/uralsk/firm/70000001089760746",
+  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "eb89b33773f03236.jpg",
+  "avatar_source": "website"
  },
  "uralsk:novapos kz": {
   "name": "NovaPos.kz",

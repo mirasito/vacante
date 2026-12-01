@@ -1,20 +1,4 @@
 {
- "updated_at": "2026-12-01T16:46:39+00:00",
- "jobs": [
-  {
-   "id": 57,
-   "status": "approved",
-   "reviewed_at": null,
-   "created_at": "2026-12-01 16:34:15",
-   "city": "almaty",
-   "title": "ПОВАР в цех (бутерброды , сэндвичи)",
-   "company": "Cubanos",
-   "salary": "25 000 ₸ за смену",
-   "schedule": "2/2 или 5\\2 10:00–22:00",
-   "address": "",
-   "kind": null,
-   "city_name": "Алматы",
-   "details": "Сборка и упаковка сэндвичей"
-  }
- ]
+ "updated_at": "2026-12-01T16:57:38+00:00",
+ "jobs": []
 }

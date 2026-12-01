@@ -89,4 +89,7 @@ test("объявление одним абзацем: предложения и 
   assert.deepEqual(parseVacancy("Аспаз керек, Алматы, 15000 тг"), { title: "Аспаз", salary: "15000 тг", city: "almaty" });
   const kk = parseVacancy("«Арман» кафесіне аспаз керек, ауысымына 15 000 ₸, Алматы, 2/2 кесте");
   assert.deepEqual([kk.salary, kk.schedule, kk.city], ["ауысымына 15 000 ₸", "2/2 кесте", "almaty"]);
+  // Запятая внутри суммы не режет её на части
+  assert.deepEqual(parseVacancy("Зарплата: 250,000 тг\nДолжность: Повар\nКомпания: Арман"), { salary: "250,000 тг", title: "Повар", company: "Арман" });
+  assert.equal(parseVacancy("Требуется повар в кафе «Арман», Астана. Зарплата 250,000 тг, график 2/2").salary, "250,000 тг");
 });

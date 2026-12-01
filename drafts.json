@@ -74,6 +74,11 @@
    "date": "2026-11-30",
    "theme": "pay",
    "key": "Пекарь"
+  },
+  {
+   "date": "2026-12-01",
+   "theme": "venue",
+   "key": "almaty:ресторан paulaner brauhaus"
   }
  ]
 }

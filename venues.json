@@ -1138,6 +1138,15 @@
    "website"
   ]
  },
+ "aktau:qazstyle proboxing": {
+  "name": "QAZSTYLE PROBOXING",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00",
+  "instagram": "qazstyle.proboxing",
+  "source": "https://2gis.kz/aktau/firm/70000001039319725"
+ },
  "aktau:qqq qazaqstan qamqor qyzmet": {
   "name": "QQQ - Qazaqstan Qamqor Qyzmet",
   "city": "aktau",
@@ -15620,6 +15629,15 @@
   "v": 3,
   "checked_at": "2026-11-21T11:42:45+00:00"
  },
+ "almaty:ik management company": {
+  "name": "IK Management Company",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00",
+  "instagram": "ik.management.co",
+  "source": "https://2gis.kz/almaty/firm/70000001110738296"
+ },
  "almaty:ikomek ломбард": {
   "name": "iKomek Ломбард",
   "city": "almaty",
@@ -16152,6 +16170,15 @@
    "website"
   ]
  },
+ "almaty:isee trade & service": {
+  "name": "Isee Trade & Service",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00",
+  "instagram": "isee_optic",
+  "source": "https://2gis.kz/almaty/firm/70000001109954371"
+ },
  "almaty:ista management": {
   "name": "ISTA Management",
   "city": "almaty",
@@ -16236,6 +16263,13 @@
   "checked_at": "2026-11-13T13:43:08+00:00",
   "instagram": "izobilie.studio",
   "source": "https://2gis.kz/almaty/firm/70000001117285848"
+ },
+ "almaty:j food": {
+  "name": "J food",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00"
  },
  "almaty:jaka тм шопанова": {
   "name": "JAKA, ТМ (Шопанова)",
@@ -18188,6 +18222,15 @@
   ],
   "avatar": "aba86a32f84a43bb.jpg",
   "avatar_source": "website"
+ },
+ "almaty:little brazil": {
+  "name": "Little Brazil",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00",
+  "instagram": "littlebrazil_almaty",
+  "source": "https://2gis.kz/almaty/firm/70000001035927999"
  },
  "almaty:live advertising": {
   "name": "Live advertising",
@@ -44235,6 +44278,20 @@
    "website"
   ]
  },
+ "almaty:юридическая компания zhety zhargy": {
+  "name": "Юридическая компания Zhety Zhargy",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00",
+  "instagram": "zheti.zhargy",
+  "website": "http://7zh.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001082946688",
+  "avatar_checked_at": "2026-12-01T14:43:37+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:юридическая контора de jure & агентство недвижимости avenue": {
   "name": "Юридическая контора De jure & Агентство недвижимости Avenue",
   "city": "almaty",
@@ -54337,6 +54394,13 @@
    "website"
   ]
  },
+ "astana:rgk group": {
+  "name": "RGK Group",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00"
+ },
  "astana:riana group": {
   "name": "Riana Group",
   "city": "astana",
@@ -58036,6 +58100,13 @@
   "v": 3,
   "checked_at": "2026-11-10T16:45:28+00:00"
  },
+ "astana:алибаева": {
+  "name": "АЛИБАЕВА",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00"
+ },
  "astana:алиди казахстан": {
   "name": "АЛИДИ Казахстан",
   "city": "astana",
@@ -60372,6 +60443,13 @@
   "v": 3,
   "checked_at": "2026-11-03T02:44:10+00:00"
  },
+ "astana:джармалинов а т": {
+  "name": "ДЖАРМАЛИНОВ А. Т.",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00"
+ },
  "astana:джемка": {
   "name": "Джемка",
   "city": "astana",
@@ -62597,6 +62675,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-14T15:41:27+00:00"
+ },
+ "astana:красноярова дарья сергеевна": {
+  "name": "Красноярова Дарья Сергеевна",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00"
  },
  "astana:крендель": {
   "name": "КРЕНДЕЛЬ",
@@ -66196,6 +66281,13 @@
   "v": 3,
   "checked_at": "2026-11-11T09:44:47+00:00"
  },
+ "astana:смартлог": {
+  "name": "СМАРТЛОГ",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00"
+ },
  "astana:смартпикассо": {
   "name": "Смартпикассо",
   "city": "astana",
@@ -68780,6 +68872,13 @@
   "v": 3,
   "checked_at": "2026-11-11T21:44:27+00:00"
  },
+ "astana:шамратова с х": {
+  "name": "Шамратова С.Х.",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00"
+ },
  "astana:шапагат": {
   "name": "Шапагат",
   "city": "astana",
@@ -69607,6 +69706,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T21:43:51+00:00"
+ },
+ "atyrau:asemok": {
+  "name": "AsemOK",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00",
+  "instagram": "asemok_damhanasy",
+  "source": "https://2gis.kz/atyrau/firm/70000001061594733"
  },
  "atyrau:askona life kazakhstan аскона лайф казахстан": {
   "name": "Askona Life Kazakhstan (Аскона Лайф Казахстан)",
@@ -74736,6 +74844,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "karaganda:ака dent": {
+  "name": "АКА-DENT",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00",
+  "instagram": "akadent_stom",
+  "source": "https://2gis.kz/karaganda/firm/70000001037808641"
  },
  "karaganda:аква мастер": {
   "name": "Аква Мастер",
@@ -83740,6 +83857,15 @@
   "instagram": "atlantic._.centr",
   "source": "https://2gis.kz/pavlodar/firm/70000001078503278"
  },
+ "pavlodar:аэропорт павлодар ао": {
+  "name": "Аэропорт Павлодар, АО",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00",
+  "instagram": "airport_pavlodar",
+  "source": "https://2gis.kz/pavlodar/firm/70000001018633620"
+ },
  "pavlodar:бакулин в с": {
   "name": "Бакулин В.С.",
   "city": "pavlodar",
@@ -85206,6 +85332,13 @@
   ],
   "avatar": "d4821046ed1238e9.jpg",
   "avatar_source": "website"
+ },
+ "pavlodar:эскориал": {
+  "name": "ЭСКОРИАЛ",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00"
  },
  "petropavlovsk:agro parts sk": {
   "name": "Agro- Parts SK",
@@ -97591,6 +97724,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "uralsk:актобе dom fasad": {
+  "name": "Актобе DOM FASAD",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-01T14:43:35+00:00"
  },
  "uralsk:алау": {
   "name": "Алау",

@@ -55,13 +55,16 @@ QUERIES = [
      "SELECT coalesce(nullif(came_from, ''), '—') AS came_from, COUNT(*) AS jobs, COUNT(DISTINCT employer_chat) AS employers "
      "FROM jobs WHERE created_at >= ? GROUP BY 1 ORDER BY 2 DESC"),
     ("форма размещения на сайте: воронка по кнопке, с которой пришли (came_from), с периода: "
-     "открыли / разобрали текст / проверили оформление / завели черновик / отправили",
-     "SELECT came_from, SUM(n * (step = 'open')) AS open, SUM(n * (step = 'parse')) AS parse, SUM(n * (step = 'tidy')) AS tidy, "
+     "открыли / нажали «Я ищу работу» (seeker) / разобрали текст / проверили оформление / дошли до входа (login) / "
+     "завели черновик / отправили",
+     "SELECT came_from, SUM(n * (step = 'open')) AS open, SUM(n * (step = 'seeker')) AS seeker, SUM(n * (step = 'parse')) AS parse, "
+     "SUM(n * (step = 'tidy')) AS tidy, SUM(n * (step = 'login')) AS login, "
      "SUM(n * (step = 'draft')) AS draft, SUM(n * (step = 'submit')) AS submit "
      "FROM form_events WHERE day >= ? GROUP BY 1 ORDER BY 2 DESC, 1"),
     ("форма размещения на сайте: та же воронка по источнику визита на сайт (via) с периода",
-     "SELECT coalesce(nullif(via, ''), '—') AS via, SUM(n * (step = 'open')) AS open, SUM(n * (step = 'parse')) AS parse, "
-     "SUM(n * (step = 'tidy')) AS tidy, SUM(n * (step = 'draft')) AS draft, SUM(n * (step = 'submit')) AS submit "
+     "SELECT coalesce(nullif(via, ''), '—') AS via, SUM(n * (step = 'open')) AS open, SUM(n * (step = 'seeker')) AS seeker, "
+     "SUM(n * (step = 'parse')) AS parse, SUM(n * (step = 'tidy')) AS tidy, SUM(n * (step = 'login')) AS login, "
+     "SUM(n * (step = 'draft')) AS draft, SUM(n * (step = 'submit')) AS submit "
      "FROM form_events WHERE day >= ? GROUP BY 1 ORDER BY 2 DESC, 1"),
     ("работодатели: одобренные по дням одобрения с периода (UTC+5)",
      "SELECT date(approved_at, '+5 hours') AS day, kind, COUNT(*) AS n, SUM(pro) AS pro FROM jobs "
@@ -70,9 +73,9 @@ QUERIES = [
      "SELECT date(a.created_at, '+5 hours') AS day, coalesce(j.kind, '?') AS kind, COUNT(*) AS n, "
      "COUNT(DISTINCT a.chat_id) AS people, SUM(a.attended = 1) AS attended, SUM(a.attended = 0) AS no_show "
      "FROM applications a LEFT JOIN jobs j ON j.id = a.job_id WHERE a.created_at >= ? GROUP BY 1, 2 ORDER BY 1, 2"),
-    ("оплаты по дням с периода (UTC+5)",
-     "SELECT date(created_at, '+5 hours') AS day, kind, status, amount, COUNT(*) AS n FROM payments "
-     "WHERE created_at >= ? GROUP BY 1, 2, 3, 4 ORDER BY 1"),
+    ("оплаты по дням с периода (UTC+5; invoice 1 — счёт на компанию вместо перевода на Kaspi)",
+     "SELECT date(created_at, '+5 hours') AS day, kind, status, amount, invoice IS NOT NULL AS invoice, COUNT(*) AS n FROM payments "
+     "WHERE created_at >= ? GROUP BY 1, 2, 3, 4, 5 ORDER BY 1"),
     ("оплаты за всё время по статусу",
      "SELECT status, COUNT(*) AS n, SUM(amount) AS tenge FROM payments GROUP BY 1"),
     ("пакеты Про: куплено / осталось",

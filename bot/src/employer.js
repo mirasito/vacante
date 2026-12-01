@@ -417,7 +417,7 @@ export function packPayScreen(pack, boost) {
       `📦 <b>Пакет: ${pack.count} ${vacancies(pack.count)} Про за ${money(pack.price)}</b>\n\n` +
       `Как оплатить: переведите <b>${money(pack.price)}</b> на Kaspi\n${esc(boost.kaspi)}\n` +
       `В комментарии к переводу напишите «Пакет ${pack.count}». Потом нажмите кнопку ниже: мы сверим перевод и включим пакет.`,
-    keyboard: [[{ text: "✅ Я оплатил", callback_data: `packpaid:${pack.count}` }]],
+    keyboard: [[{ text: "✅ Я оплатил", callback_data: `packpaid:${pack.count}` }], [{ ...INVOICE_BUTTON, callback_data: `packinv:${pack.count}` }]],
   };
 }
 
@@ -457,8 +457,40 @@ export function postPayScreen(j, boost, now = new Date()) {
       `Как оплатить: переведите <b>${money(price)}</b> на Kaspi\n${esc(boost.kaspi)}\n` +
       `В комментарии к переводу напишите «№${j.id}». Потом нажмите кнопку ниже: мы сверим перевод и отправим ` +
       `${j.kind === "shift" ? "смену" : "вакансию"} на проверку. Если не пропустим, деньги вернём.`,
-    keyboard: [[{ text: "✅ Я оплатил", callback_data: `postpaid:${j.id}` }], [{ text: "Оплачу позже", callback_data: `postlater:${j.id}` }]],
+    keyboard: [
+      [{ text: "✅ Я оплатил", callback_data: `postpaid:${j.id}` }],
+      [{ ...INVOICE_BUTTON, callback_data: `postinv:${j.id}` }],
+      [{ text: "Оплачу позже", callback_data: `postlater:${j.id}` }],
+    ],
   };
+}
+
+// Счёт на компанию: ТОО и ИП платят с расчётного счёта, на личный Kaspi перевести не могут. Работодатель присылает
+// реквизиты, модератор выставляет счёт и, когда деньги пришли, жмёт ту же «Деньги пришли» (payments.invoice)
+export const INVOICE_BUTTON = { text: "🧾 Нужен счёт на ТОО или ИП" };
+export const INVOICE_MAX = 300;
+
+/** Реквизиты для счёта одной строкой или null: нужен БИН или ИИН (12 цифр) и ещё хоть что-то словами. */
+export function invoiceText(raw) {
+  const text = String(raw ?? "").replace(/\s+/g, " ").trim().slice(0, INVOICE_MAX);
+  const digits = text.replace(/(\d)[\s-](?=\d)/g, "$1");
+  return /(^|\D)\d{12}(\D|$)/.test(digits) && /\p{L}{2}/u.test(text) ? text : null;
+}
+
+export function invoiceAskText(what) {
+  return (
+    `🧾 <b>Счёт на ${what}</b>\n\nПришлите одним сообщением:\n1. БИН компании или ИИН ИП (12 цифр)\n2. Название, например ТОО «Арман»\n` +
+    "3. Почту или WhatsApp, куда прислать счёт\n\nНапример: <i>БИН 123456789012, ТОО «Арман», buh@arman.kz</i>"
+  );
+}
+
+export const INVOICE_AGAIN =
+  "Не вижу БИН или ИИН: это 12 цифр. Пришлите одним сообщением БИН или ИИН, название компании и почту или WhatsApp для счёта. " +
+  "Передумали — /myjobs";
+
+/** Счёт попросили. after — что будет, когда деньги придут. */
+export function invoiceWaitText(amount, after) {
+  return `🧾 Приняли. Счёт на ${money(amount)} пришлём в рабочее время, обычно в тот же день. Когда оплата поступит, ${after}. Напишу сюда.`;
 }
 
 export function postWaitText(j) {
@@ -538,12 +570,18 @@ export function paymentScreen(p, j) {
   const head =
     `💳 ${what} №${p.id}: <b>${money(p.amount)}</b>${p.kind === "post" && !j.pro ? "" : ` на ${p.days} дней`}\n` +
     (pack ? `От: ${esc(j.employer_name)}\n\n` : `Вакансия №${j.id} «${esc(j.title)}», ${esc(j.company)}\nОт: ${esc(j.employer_name)}\n\n`);
+  const comment = pack ? `Пакет ${p.pack}` : `№${j.id}`;
+  // Счёт на компанию: реквизиты видны, пока решения нет (после бот их стирает, в карточке они остаются)
+  const invoice = p.invoice == null ? "" : p.invoice ? `🧾 Просят счёт на компанию:\n${esc(p.invoice)}\n\n` : "🧾 Оплата по счёту\n\n";
   if (p.status !== "pending") {
     const by = p.decided_by ? `: ${esc(p.decided_by)}` : "";
-    return { text: head + (p.status === "confirmed" ? `✅ Деньги пришли${by}` : `❌ Перевод не найден${by}`), keyboard: [] };
+    const no = p.invoice == null ? "❌ Перевод не найден" : "❌ Оплата не поступила";
+    return { text: head + invoice + (p.status === "confirmed" ? `✅ Деньги пришли${by}` : `${no}${by}`), keyboard: [] };
   }
   return {
-    text: head + `Проверьте в Kaspi перевод на ${money(p.amount)} с комментарием «${pack ? `Пакет ${p.pack}` : `№${j.id}`}».`,
+    text: head + invoice + (p.invoice == null
+      ? `Проверьте в Kaspi перевод на ${money(p.amount)} с комментарием «${comment}».`
+      : `Выставьте счёт на ${money(p.amount)}, в назначении платежа «${comment}». Когда деньги придут на счёт, нажмите «Деньги пришли».`),
     keyboard: [[
       { text: "✅ Деньги пришли", callback_data: `pay:ok:${p.id}` },
       { text: "❌ Не пришли", callback_data: `pay:no:${p.id}` },
@@ -565,7 +603,10 @@ export function boostedText(j, channels = DEFAULT_CHANNELS) {
   );
 }
 
-export function paymentRejectedText(j, kind = "boost") {
+export function paymentRejectedText(j, kind = "boost", invoice = false) {
+  if (invoice) {
+    return `Оплата по счёту за №${j.id} «${esc(j.title)}» к нам не поступила. Если уже оплатили, ответьте на письмо со счётом, разберёмся. Ваши вакансии: /myjobs`;
+  }
   return (
     `Мы не нашли перевод за ${kind === "post" ? "размещение" : "вакансию"} №${j.id} «${esc(j.title)}». ` +
     "Если вы уже переводили, проверьте сумму и комментарий и нажмите «Я оплатил» ещё раз: /myjobs"

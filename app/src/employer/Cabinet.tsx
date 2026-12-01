@@ -67,6 +67,7 @@ const T = {
     copied: 'Скопировано',
     paid: 'Я оплатил',
     waiting: 'Сверяем перевод, обычно до пары часов днём. Напишем в чат с ботом.',
+    waitingInvoice: 'Счёт пришлём в рабочее время, обычно в тот же день. Когда оплата поступит, вакансия уйдёт на проверку.',
     basic: 'Базовый',
     proName: 'Про',
     packs: 'Пакеты Про',
@@ -118,6 +119,7 @@ const T = {
     copied: 'Көшірілді',
     paid: 'Төледім',
     waiting: 'Аударымды тексеріп жатырмыз, күндіз әдетте екі сағатқа дейін. Бот чатына жазамыз.',
+    waitingInvoice: 'Шотты жұмыс уақытында, әдетте сол күні жібереміз. Төлем түскенде вакансия тексеруге кетеді.',
     basic: 'Базалық',
     proName: 'Про',
     packs: 'Про пакеттері',
@@ -270,14 +272,16 @@ export function Cabinet(props: { c: Colors; lang: Lang; onClose(): void; startPo
 
               {j.pay && kaspi ? (
                 j.pay.waiting ? (
-                  <Text style={[styles.small, { color: c.quiet }]}>{t.waiting}</Text>
+                  <Text style={[styles.small, { color: c.quiet }]}>{j.pay.invoice ? t.waitingInvoice : t.waiting}</Text>
                 ) : (
                   <>
                     <Text style={[styles.strong, { color: c.ink }]}>
                       {t.payTitle(j.pay.tariff === 'pro' ? t.proName : t.basic, money(j.pay.amount))}
                     </Text>
-                    <PayBox c={c} t={t} kaspi={kaspi} comment={`№${j.id}`} busy={busy === `post:${j.id}`}
-                      onPaid={() => act(`post:${j.id}`, { action: 'paid_post', id: j.id })} />
+                    <PayBox c={c} t={t} lang={lang} kaspi={kaspi} comment={`№${j.id}`} busy={busy === `post:${j.id}`}
+                      onPaid={() => act(`post:${j.id}`, { action: 'paid_post', id: j.id })}
+                      invoiceBusy={busy === `inv:${j.id}`}
+                      onInvoice={(text) => act(`inv:${j.id}`, { action: 'invoice_post', id: j.id, text })} />
                   </>
                 )
               ) : null}
@@ -347,8 +351,10 @@ export function Cabinet(props: { c: Colors; lang: Lang; onClose(): void; startPo
                   ) : null}
                 </View>
                 {open === `pack:${p.count}` && !state.pack_waiting ? (
-                  <PayBox c={c} t={t} kaspi={kaspi} comment={`Пакет ${p.count}`} busy={busy === `pack:${p.count}`}
-                    onPaid={() => act(`pack:${p.count}`, { action: 'paid_pack', count: p.count })} />
+                  <PayBox c={c} t={t} lang={lang} kaspi={kaspi} comment={`Пакет ${p.count}`} busy={busy === `pack:${p.count}`}
+                    onPaid={() => act(`pack:${p.count}`, { action: 'paid_pack', count: p.count })}
+                    invoiceBusy={busy === `packinv:${p.count}`}
+                    onInvoice={(text) => act(`packinv:${p.count}`, { action: 'invoice_pack', count: p.count, text })} />
                 ) : null}
               </View>
             ))}

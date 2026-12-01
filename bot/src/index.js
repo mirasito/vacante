@@ -15,7 +15,9 @@ import * as job from "./employer.js";
 import * as bot from "./logic.js";
 import { cleanLogins, confirmLogin, loginApi, startLogin } from "./login.js";
 import { becomeAdmin, moderate, moderationApi, reportApi } from "./moderation.js";
-import { boostFromCredit, boostJob, confirmPayment, packPaid, packPay, paid, postLater, postPaid, postPay, proReports, showPacks } from "./payments.js";
+import {
+  askInvoice, boostFromCredit, boostJob, confirmPayment, invoiceAnswer, packPaid, packPay, paid, postLater, postPaid, postPay, proReports, showPacks,
+} from "./payments.js";
 import { postApi } from "./webpost.js";
 import { closeJob, employerButton, employerMenu, nudgeButton, nudgeDrafts, postAnswer, postButton, resumeButton, showApplications, startPost } from "./posting.js";
 import { relayToServer } from "./server.js";
@@ -148,6 +150,7 @@ async function handle(update, env, ctx) {
   if (data.startsWith("postpay:")) return postPay(env, q);
   if (data.startsWith("postpaid:")) return postPaid(env, q);
   if (data.startsWith("postlater:")) return postLater(env, q);
+  if (data.startsWith("postinv:") || data.startsWith("packinv:")) return askInvoice(env, q);
   if (data.startsWith("jobresume:") || data.startsWith("jobdrop:")) return resumeButton(env, q);
   if (data.startsWith("nudge:")) return nudgeButton(env, q);
   if (data.startsWith("job") || data.startsWith("skip:")) return postButton(env, q, ctx);
@@ -170,6 +173,7 @@ async function onMessage(m, env) {
     if (d && d.mode === "post") return postAnswer(env, m, d);
     if (d && d.mode === "apply") return applyAnswer(env, m, d);
     if (d && d.mode === "take") return takeAnswer(env, m, d);
+    if (d && d.mode === "invoice") return invoiceAnswer(env, m, d);
     return send(env, chatId, HELP);
   }
   await endDialog(env, chatId); // любая команда прерывает анкету или отклик

@@ -50,8 +50,10 @@
     {% endfor %}
   </nav>
   {% endif %}
-  {# Кнопка размещения на каждой странице, как «Разместить вакансию» у hh и «Подать объявление» у OLX: форма сразу на сайте #}
-  <a class="post-job" href="{{ root }}{{ form_url }}site_header" rel="nofollow"><span aria-hidden="true">＋</span> <span class="long">{{ t("Разместить вакансию") }}</span><span class="short">{{ t("Вакансия") }}<span class="sr-only">: {{ t("разместить") }}</span></span></a>
+  {# Кнопка размещения на каждой странице, как «Разместить вакансию» у hh и «Подать объявление» у OLX: форма сразу на сайте.
+     На телефоне «Работодателям», а не «＋ Вакансия»: короткую надпись соискатели из ChatGPT принимали за свою кнопку
+     (2026-11: 30 из 48 открытий формы с ChatGPT, ни одного черновика) #}
+  <a class="post-job" href="{{ root }}{{ form_url }}site_header" rel="nofollow"><span class="long"><span aria-hidden="true">＋</span> {{ t("Разместить вакансию") }}</span><span class="short">{{ t("Работодателям") }}<span class="sr-only">: {{ t("Разместить вакансию") }}</span></span></a>
 </header>
 <main class="wrap">
 {% block content %}{% endblock %}

@@ -216,7 +216,9 @@ const RU = {
   tomorrow: 'завтра',
   at: 'в',
   weekdays: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
-  shortText: (title: string, name: string) => `Здравствуйте! Пишу по вакансии «${title}». Меня зовут ${name}.`,
+  // Имени нет (сайт без входа): без «Меня зовут .», такое сообщение работодателю выглядит сломанным
+  shortText: (title: string, name: string) =>
+    `Здравствуйте! Пишу по вакансии «${title}».${name.trim() ? ` Меня зовут ${name.trim()}.` : ''}`,
 };
 
 const KK: typeof RU = {
@@ -418,7 +420,7 @@ const KK: typeof RU = {
   at: '',
   weekdays: ['Жс', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'],
   shortText: (title: string, name: string) =>
-    `Сәлеметсіз бе! «${title}» бос орны бойынша жазып отырмын. Менің атым ${name}.`,
+    `Сәлеметсіз бе! «${title}» бос орны бойынша жазып отырмын.${name.trim() ? ` Менің атым ${name.trim()}.` : ''}`,
 };
 
 export const A: Record<Lang, typeof RU> = { ru: RU, kk: KK };

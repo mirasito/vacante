@@ -1,6 +1,7 @@
 // Размещение вакансии целиком на сайте и в приложении (форма app/src/employer/PostForm.tsx), без анкеты в чате.
 //   GET  /api/post  — открыто всем: города, частые должности, лимиты полей, тарифы
-//   POST /api/post  — открыто всем: { action: "parse", text } (текст или ссылка → поля) и { action: "tidy", fields }
+//   POST /api/post  — открыто всем: { action: "parse", text } (текст или ссылка → поля), { action: "tidy", fields }
+//                     и шаги без данных для воронки: { action: "seeker" } и { action: "login" }
 // Черновик и отправка идут через кабинет (cabinet.js, нужен вход): действия save и submit ниже.
 // Отправка та же, что у кнопок бота (posting.submitDraft): платный тариф ставит вакансию в «ждёт оплаты»,
 // на проверку она уходит только после подтверждения перевода.
@@ -123,7 +124,8 @@ function mayCount(request, now = Date.now()) {
   return hit.n <= OPEN_STEPS_PER_MINUTE;
 }
 
-// Шаг открытой части формы: open, parse или tidy. Не считаем запрос без from и via (роботы и старая сборка
+// Шаг открытой части формы: open, parse, tidy, а ещё seeker (нажали «Я ищу работу»: на форму работодателя
+// пришёл соискатель) и login (нажали «Отправить», а вход через Telegram ещё не сделан). Не считаем запрос без from и via (роботы и старая сборка
 // приложения), не со страниц сайта и приложения (нет разрешённого Origin, его ставит браузер) и сверх предела минуты
 function countStep(env, ctx, form, step, request, headers) {
   if (!form.given || !headers["Access-Control-Allow-Origin"] || !mayCount(request)) return;
@@ -147,6 +149,10 @@ export async function postApi(request, env, headers, ctx) {
     const r = await parseForForm(text);
     if (!r.error) countStep(env, ctx, form, "parse", request, headers);
     return Response.json(r, { status: r.error ? 400 : 200, headers });
+  }
+  if (body.action === "seeker" || body.action === "login") {
+    countStep(env, ctx, form, body.action, request, headers);
+    return Response.json({ ok: true }, { headers });
   }
   if (body.action === "tidy") {
     const r = tidyForForm(body.fields || {});

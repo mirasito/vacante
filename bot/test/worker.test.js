@@ -1138,7 +1138,7 @@ test("кабинет работодателя: вход по initData, вака�
   assert.equal(res.headers.get("Access-Control-Allow-Origin"), "https://vacante.kz");
   const state = await res.json();
   assert.deepEqual(state.jobs.map((j) => [j.id, j.status, j.applications]), [[2, "payment", 0], [1, "approved", 1]]);
-  assert.deepEqual(state.jobs[0].pay, { amount: 1000, tariff: "basic", waiting: false });
+  assert.deepEqual(state.jobs[0].pay, { amount: 1000, tariff: "basic", waiting: false, invoice: false });
   assert.equal(state.jobs[1].url, "https://vacante.kz/v/bot-1/");
   assert.deepEqual(state.jobs[1].boost, { price: 4000, days: 14, shift: false, active: false, waiting: false });
   assert.deepEqual(state.tariffs, { post: 1000, pro: 4000, days: 14, shift_pro: 1000, packs: [{ count: 3, price: 10000, days: 60 }] });
@@ -1177,6 +1177,78 @@ test("кабинет работодателя: вход по initData, вака�
   r = await (await call(dana, "POST", { action: "close", id: 1 })).json();
   assert.match(r.message, /закрыта/);
   assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 1").status, "closed");
+});
+
+test("счёт на ТОО или ИП вместо перевода: в кабинете и в чате, реквизиты стираются после решения", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "+7 700 000 00 00, Мирас Б.", POST_PRICE: "1000", BOOST_PRICE: "4000", BOOST_DAYS: "14",
+    PACKS: "3:10000:60" };
+  const calls = [];
+  globalThis.fetch = fakeFetch(calls);
+  const miras = user(900, "Мирас");
+  await say(env, miras, "/admin");
+  const call = (auth, body) => worker.fetch(new Request("https://bot.example/api/cabinet", {
+    method: "POST", headers: { Authorization: `tma ${auth}`, Origin: "https://vacante.kz", "Content-Type": "application/json" },
+    body: JSON.stringify(body) }), env, ctx);
+  env.DB.prepare(`INSERT INTO jobs (employer_chat, employer_name, status, city, title, company, salary, pro)
+     VALUES (100, 'Дана', 'payment', 'almaty', 'Бариста', 'Кафе', '250 000 ₸', 0),
+            (200, 'Ерлан', 'payment', 'astana', 'Грузчик', 'Склад', '300 000 ₸', 1)`).run();
+  const dana = initData(env.TELEGRAM_BOT_TOKEN, { id: 100, first_name: "Дана", username: "dana_cafe" });
+
+  // Без БИН или ИИН счёт не просим
+  let res = await call(dana, { action: "invoice_post", id: 1, text: "ТОО Кафе, buh@cafe.kz" });
+  assert.equal(res.status, 400);
+  assert.match((await res.json()).error, /БИН или ИИН/);
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM payments").n, 0);
+
+  // Из кабинета: БИН с пробелами тоже БИН
+  let r = await (await call(dana, { action: "invoice_post", id: 1, text: "БИН 123 456 789 012, ТОО «Кафе Дана», buh@cafe.kz" })).json();
+  assert.match(r.message, /Счёт на 1 000 ₸ пришлём в рабочее время/);
+  assert.deepEqual(r.state.jobs[0].pay, { amount: 1000, tariff: "basic", waiting: true, invoice: true });
+  assert.equal(env.DB.get("SELECT invoice FROM payments").invoice, "БИН 123 456 789 012, ТОО «Кафе Дана», buh@cafe.kz");
+  const card = sentTo(calls, 900).at(-1).body;
+  assert.match(card.text, /🧾 Просят счёт на компанию:\nБИН 123 456 789 012, ТОО «Кафе Дана», buh@cafe.kz/);
+  assert.match(card.text, /Выставьте счёт на 1 000 ₸, в назначении платежа «№1»/);
+  assert.deepEqual(card.reply_markup.inline_keyboard[0].map((b) => b.callback_data), ["pay:ok:1", "pay:no:1"]);
+  assert.match(sentTo(calls, 100).at(-1).body.text, /^🧾 Приняли\. Счёт на 1 000 ₸/);
+  // Второй раз не просим: уже готовим
+  assert.match((await (await call(dana, { action: "paid_post", id: 1 })).json()).error, /Счёт уже готовим/);
+
+  // Деньги пришли: вакансия на проверку, реквизиты из базы стёрты, в карточке модератора остались
+  await press(env, miras, "pay:ok:1", 5);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 1").status, "pending");
+  assert.equal(env.DB.get("SELECT invoice FROM payments WHERE id = 1").invoice, "");
+  const decided = calls.filter((c) => c.method === "editMessageText" && c.body.chat_id === 900).at(-1).body.text;
+  assert.match(decided, /ТОО «Кафе Дана»/);
+  assert.match(decided, /✅ Деньги пришли: Мирас/);
+
+  // В чате: кнопка под реквизитами, бот ждёт реквизиты следующим сообщением
+  const erlan = user(200, "Ерлан");
+  await press(env, erlan, "postpay:2");
+  const pay = sentTo(calls, 200).at(-1).body;
+  assert.deepEqual(pay.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["postpaid:2", "postinv:2", "postlater:2"]);
+  await press(env, erlan, "postinv:2");
+  assert.match(sentTo(calls, 200).at(-1).body.text, /Счёт на вакансию №2/);
+  await say(env, erlan, "ТОО Склад, почта sklad@mail.kz");
+  assert.match(sentTo(calls, 200).at(-1).body.text, /Не вижу БИН или ИИН/);
+  await say(env, erlan, "ИИН 900101300123, ИП Ерланов, WhatsApp +7 701 111 22 33");
+  assert.match(sentTo(calls, 200).at(-1).body.text, /Счёт на 4 000 ₸ пришлём .* вакансия уйдёт на проверку/);
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM dialogs WHERE chat_id = 200").n, 0);
+  const second = env.DB.get("SELECT id, amount, days, invoice FROM payments WHERE job_id = 2");
+  assert.deepEqual({ ...second, id: undefined }, { id: undefined, amount: 4000, days: 14, invoice: "ИИН 900101300123, ИП Ерланов, WhatsApp +7 701 111 22 33" });
+  // Не пришли: работодателю про счёт, а не про перевод
+  await press(env, miras, `pay:no:${second.id}`, 6);
+  assert.match(sentTo(calls, 200).at(-1).body.text, /^Оплата по счёту за №2 «Грузчик» к нам не поступила/);
+  assert.equal(env.DB.get(`SELECT invoice FROM payments WHERE id = ${second.id}`).invoice, "");
+
+  // Пакет по счёту из чата
+  await press(env, erlan, "pack:3");
+  const packScreen = calls.filter((c) => c.method === "editMessageText" && c.body.chat_id === 200).at(-1).body;
+  assert.deepEqual(packScreen.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["packpaid:3", "packinv:3"]);
+  await press(env, erlan, "packinv:3");
+  assert.match(sentTo(calls, 200).at(-1).body.text, /Счёт на пакет «3 Про»/);
+  await say(env, erlan, "БИН 123456789012 ТОО Склад sklad@mail.kz");
+  assert.match(sentTo(calls, 200).at(-1).body.text, /Счёт на 10 000 ₸ .* включим пакет/);
+  assert.deepEqual(env.DB.get("SELECT kind, pack, amount FROM payments WHERE invoice IS NOT NULL AND invoice != ''"), { kind: "pack", pack: 3, amount: 10000 });
 });
 
 test("вход на сайт через бота: код, подтверждение кнопкой, ключ для кабинета", async () => {
@@ -1640,6 +1712,14 @@ test("воронка формы размещения: шаги числами п
   assert.equal((await api("/api/post", null, { action: "tidy", fields: { title: "повар" } })).status, 200);
   assert.deepEqual(await funnel(), ["web chatgpt open 1", "web_land other open 1", "web_other — open 1",
     "web_site_header google open 2", "web_site_header google parse 1", "web_site_header google tidy 1"]);
+  // «Я ищу работу» на форме и вход перед отправкой: шаги без данных, тоже только с метками
+  assert.deepEqual((await api("/api/post", null, { action: "seeker", from: "site_header", via: "chatgpt" })), { status: 200, ok: true });
+  await api("/api/post", null, { action: "login", ...labels });
+  await api("/api/post", null, { action: "seeker" });
+  assert.equal(counted(), 0);
+  assert.deepEqual((await funnel()).filter((row) => /seeker|login/.test(row)),
+    ["web_site_header chatgpt seeker 1", "web_site_header google login 1"]);
+  await prepare("DELETE FROM form_events WHERE step IN ('seeker', 'login')").run();
 
   // Черновик считается один раз, когда форма его завела; неудачная отправка не считается
   const dana = initData(env.TELEGRAM_BOT_TOKEN, { id: 100, first_name: "Дана" });

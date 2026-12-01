@@ -30,7 +30,7 @@ const T = {
 };
 
 /** Код берём заранее, чтобы ссылка открылась прямо по нажатию (иначе браузер её заблокирует). */
-export function Login(props: { c: Colors; lang: Lang; intro?: string; onDone?(): void }) {
+export function Login(props: { c: Colors; lang: Lang; intro?: string; /** intro уже объясняет шаги: без строки «Без пароля и SMS…» */ steps?: boolean; onDone?(): void }) {
   const { c } = props;
   const t = T[props.lang];
   const [link, setLink] = useState<{ code: string; link: string } | null>(null);
@@ -103,7 +103,7 @@ export function Login(props: { c: Colors; lang: Lang; intro?: string; onDone?():
       {props.intro && !waiting ? <Text style={[s.text, { color: c.ink }]}>{props.intro}</Text> : null}
       {/* Строка меняется на «Ждём подтверждения…»: скринридер её объявит */}
       <Text style={[s.small, { color: waiting ? c.ink : c.quiet }]} aria-live="polite">
-        {waiting ? t.wait : t.how}
+        {waiting ? t.wait : props.steps ? '' : t.how}
       </Text>
       {note ? <Text style={[s.small, { color: c.quiet }]}>{note}</Text> : null}
       <Button c={c} icon="link" label={waiting ? t.again : t.login} busy={loading} ghost={waiting} onPress={go} />

@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from vacante.collect import reparse
 from vacante.models import RawPost
 from vacante.parse import parse_post
-from vacante.store import expire, load_vacancies, merge, save_vacancies
+from vacante.store import days_on_site, expire, load_vacancies, merge, save_vacancies
 
 TEXT = "Требуется бариста в кофейню «Зерно», 2/2, 12 000 тг за смену, обучение"
 
@@ -43,6 +43,17 @@ def test_expire_and_roundtrip(tmp_path):
     assert [v.id for v in kept] == ["chan_a-2"]
     save_vacancies(tmp_path, kept)
     assert load_vacancies(tmp_path) == kept
+
+
+def test_employer_vacancies_stay_30_days_others_14():
+    now = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    channel = make("chan_a", 1, day=10)  # 2026-10-10: старше 14 дней
+    # От работодателя (бот, сайт, кабинет): Базовый обещает 30 дней на сайте
+    employer_new = replace(make("chan_a", 2, "Нужен грузчик на склад, 250 000 тг"), id="bot-1", source="bot",
+                           posted_at="2026-11-10T09:00:00+00:00")
+    employer_old = replace(employer_new, id="bot-2", posted_at="2026-10-30T09:00:00+00:00")
+    assert [v.id for v in expire([channel, employer_new, employer_old], max_age_days=14, now=now)] == ["bot-1"]
+    assert days_on_site(employer_new) == 30 and days_on_site(channel) == 14
 
 
 def test_reparse_applies_parser_fixes_to_stored_cards():

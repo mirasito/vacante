@@ -15,9 +15,9 @@ def test_build_writes_city_category_and_vacancy_pages(tmp_path):
     save_vacancies(tmp_path / "data", [parse_post(raw)])
     out = tmp_path / "public"
     count = build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
-    # главная, город, город+сфера, вакансия, конфиденциальность, «Работодателям» и две страницы «Подработка и смены» (оплата за смену):
-    # по-русски и по-казахски
-    assert count == 16
+    # главная, город, город+сфера, вакансия, конфиденциальность, «Работодателям», оферта и две страницы
+    # «Подработка и смены» (оплата за смену): по-русски и по-казахски
+    assert count == 18
     page = (out / "v" / "chan-5" / "index.html").read_text("utf-8")
     assert "Официант" in page and "14 000 – 18 000 ₸/день" in page
     assert 'href="https://t.me/chan/5"' in page
@@ -243,6 +243,53 @@ def test_privacy_page_in_both_languages_and_linked_from_footer(tmp_path):
     home = (out / "index.html").read_text("utf-8")
     assert 'href="/privacy/"' in home and 'href="/app/"' in home
     assert 'href="/kk/privacy/"' in (out / "kk" / "index.html").read_text("utf-8")
+
+
+def test_oferta_page_in_both_languages_with_prices_requisites_and_links(tmp_path):
+    raw = RawPost("telegram", "chan", 10, "https://t.me/chan/10", "Требуется повар, 300 000 тг",
+                  datetime(2026, 10, 27, tzinfo=timezone.utc), "astana")
+    save_vacancies(tmp_path / "data", [parse_post(raw)])
+    out = tmp_path / "public"
+    build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 12, 1, 12, tzinfo=timezone.utc))
+    ru = (out / "oferta" / "index.html").read_text("utf-8")
+    kk = (out / "kk" / "oferta" / "index.html").read_text("utf-8")
+    assert "<h1>Публичная оферта на размещение вакансий</h1>" in ru and "Редакция от 1 декабря 2026 года." in ru
+    assert "<h1>Вакансияларды орналастыруға арналған жария оферта</h1>" in kk and '<html lang="kk">' in kk
+    assert "2026 жылғы 1 желтоқсандағы редакция." in kk
+    # Акцепт — оплата; ссылки на статьи ГК РК о публичной оферте и акцепте
+    assert "пункта 5 статьи 395 Гражданского кодекса" in ru and "пункт 3 статьи 396" in ru
+    assert "395-бабының 5-тармағы" in kk and "396-бабының 3-тармағы" in kk
+    # Цены из настроек бота, Базовый — 30 дней, пакеты со сроком
+    prices = site.employer_prices()
+    assert f"<b>Базовый</b> — {money(prices['post'])} ₸ за одну вакансию: вакансия на сайте и в приложении 30 дней" in ru
+    assert f"<b>Про</b> — {money(prices['pro'])} ₸ за одну вакансию на {prices['days']} дней" in ru
+    for pack in prices["packs"]:
+        assert f"{money(pack['price'])} ₸, использовать в течение {pack['days']} дней" in ru
+        assert f"{money(pack['price'])} ₸, төлем расталған күннен бастап {pack['days']} күн" in kk
+    assert f"<b>Базалық</b> — бір вакансия үшін {money(prices['post'])} ₸" in kk
+    # Возврат при отказе на проверке, исполнитель и контакты; пустые реквизиты не показываются
+    assert "возвращает оплату полностью" in ru and "төлемді толық қайтарады" in kk
+    assert "ТОО «Vacante» (далее — Исполнитель)" in ru and "«Vacante» ЖШС (бұдан әрі — Орындаушы)" in kk
+    assert 'href="mailto:vacante.kz@gmail.com"' in ru and 'href="https://t.me/vacantekz_bot"' in ru
+    assert "<dt>БИН</dt><dd></dd>" not in ru and "<dt>БИН</dt>" not in ru
+    assert 'href="/privacy/"' in ru and 'href="/kk/privacy/"' in kk
+    # Ссылка из подвала каждой страницы и со страницы «Работодателям»
+    assert 'href="/oferta/"' in (out / "index.html").read_text("utf-8")
+    assert 'href="/kk/oferta/"' in (out / "kk" / "index.html").read_text("utf-8")
+    assert "условия <a href=\"/oferta/\">публичной оферты</a>" in (out / "rabotodatelyam" / "index.html").read_text("utf-8")
+    assert '<a href="/kk/oferta/">жария оферта</a>' in (out / "kk" / "rabotodatelyam" / "index.html").read_text("utf-8")
+    # Обе версии в sitemap
+    sitemap = (out / "sitemap.xml").read_text("utf-8")
+    assert "https://vacante.kz/oferta/" in sitemap and "https://vacante.kz/kk/oferta/" in sitemap
+
+
+def test_company_details_fill_requisites_and_skip_empty(tmp_path):
+    path = tmp_path / "company.yaml"
+    path.write_text('name: ТОО «Vacante»\nbin: "123456789012"\naddress: ""\nemail: a@b.kz\n', "utf-8")
+    details = site.company_details(path)
+    assert details["bin"] == "123456789012" and details["email"] == "a@b.kz" and "address" not in details
+    assert details["name_kk"] == "«Vacante» ЖШС"  # по умолчанию
+    assert site.company_details(tmp_path / "missing.yaml")["name"] == "ТОО «Vacante»"
 
 
 def test_employers_page_linked_from_header_and_feed_has_channels(tmp_path):

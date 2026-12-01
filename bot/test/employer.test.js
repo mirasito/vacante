@@ -104,3 +104,12 @@ test("форма на сайте сразу показывает те же го�
   assert.deepEqual(defaults.cities, options.cities);
   assert.deepEqual(defaults.titles, job.TITLE_CHOICES.vacancy);
 });
+
+test("на каждом экране оплаты ссылка на публичную оферту: оплата — её акцепт", () => {
+  const boost = { price: 4000, days: 14, kaspi: "+7 700 000 00 00", shiftPrice: 1000, postPrice: 1000, packs: [{ count: 3, price: 10000, days: 60 }] };
+  const offer = /Оплачивая, вы принимаете условия <a href="https:\/\/vacante\.kz\/oferta\/">публичной оферты<\/a>\.$/;
+  assert.match(job.postPayScreen(filled, boost).text, offer);
+  assert.match(job.postPayScreen({ ...filled, pro: 1 }, boost).text, offer);
+  assert.match(job.boostScreen(filled, boost).text, offer);
+  assert.match(job.packPayScreen(boost.packs[0], boost).text, offer);
+});

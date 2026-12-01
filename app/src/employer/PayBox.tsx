@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-import { copyText } from '../platform';
+import { copyText, openUrl } from '../platform';
 import type { Colors } from '../theme';
 import type { Lang } from '../types';
 import { Button } from '../ui';
@@ -16,6 +16,8 @@ const T = {
     invoiceHint: 'БИН 123456789012, ТОО «Арман», buh@arman.kz',
     invoiceSend: 'Запросить счёт',
     invoiceNeed: 'Нужен БИН или ИИН: 12 цифр',
+    offerLead: 'Оплачивая, вы принимаете условия ',
+    offer: 'публичной оферты',
   },
   kk: {
     invoice: '🧾 ЖШС немесе ЖК үшін шот керек',
@@ -23,8 +25,13 @@ const T = {
     invoiceHint: 'БСН 123456789012, «Арман» ЖШС, buh@arman.kz',
     invoiceSend: 'Шот сұрау',
     invoiceNeed: 'БСН немесе ЖСН керек: 12 сан',
+    offerLead: 'Төлей отырып, сіз ',
+    offer: 'жария оферта шарттарын қабылдайсыз',
   },
 };
+
+/** Публичная оферта на сайте (vacante/site/templates/oferta.html): оплата — её акцепт */
+export const offerUrl = (lang: Lang = 'ru') => `https://vacante.kz/${lang === 'kk' ? 'kk/' : ''}oferta/`;
 
 /** В строке есть БИН или ИИН: 12 цифр подряд (пробелы и дефисы между цифрами не мешают), как проверяет бот. */
 export const hasBin = (text: string) => /(^|\D)\d{12}(\D|$)/.test(text.replace(/(\d)[\s-](?=\d)/g, '$1'));
@@ -98,6 +105,17 @@ export function PayBox(props: {
           </Pressable>
         )
       ) : null}
+      <Text style={[styles.small, styles.offer, { color: c.quiet }]}>
+        {it.offerLead}
+        <Text
+          accessibilityRole="link"
+          onPress={() => openUrl(offerUrl(props.lang))}
+          style={[styles.offerLink, { color: c.brand }]}
+        >
+          {it.offer}
+        </Text>
+        .
+      </Text>
     </View>
   );
 }
@@ -111,5 +129,7 @@ const styles = StyleSheet.create({
   link: { fontSize: 14, fontWeight: '600' },
   center: { alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 4 },
   invoice: { borderTopWidth: 1, marginTop: 6, paddingTop: 10, gap: 8 },
+  offer: { marginTop: 4, textAlign: 'center' },
+  offerLink: { textDecorationLine: 'underline' },
   input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16, lineHeight: 21, minHeight: 64, textAlignVertical: 'top' },
 });

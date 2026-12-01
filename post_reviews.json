@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T11:59:59+00:00",
+ "updated_at": "2026-12-01T13:58:20+00:00",
  "reviews": {
   "rabotaalmatyyyy-15229": {
    "verdict": "approve",
@@ -292,15 +292,6 @@
    "verdict": "reject",
    "at": "2026-10-30T12:01:53+00:00",
    "reason": "Работа в России (Челябинская область)"
-  },
-  "hh-139014445": {
-   "verdict": "approve",
-   "at": "2026-10-30T15:20:40+00:00",
-   "fields": {
-    "title": "Продавец в магазин женской одежды",
-    "employer": "Магазин «LICHI»",
-    "address": "пр. Туран, ТРЦ «Хан Шатыр»"
-   }
   },
   "hh-137628414": {
    "verdict": "reject",
@@ -1725,14 +1716,6 @@
    "at": "2026-11-08T06:57:03+00:00",
    "fields": {
     "title": "Слесарь по ремонту грузовых автомобилей"
-   }
-  },
-  "almaty_rabota_work-31854": {
-   "verdict": "approve",
-   "at": "2026-11-08T06:57:03+00:00",
-   "fields": {
-    "title": "Продавец-консультант в магазин игрушек",
-    "address": "ТРК «Atakent Mall»"
    }
   },
   "rabota_astana-15662": {
@@ -3943,37 +3926,6 @@
     "schedule": null
    }
   },
-  "hh-139580808": {
-   "verdict": "approve",
-   "at": "2026-11-17T12:56:49+00:00",
-   "fields": {
-    "schedule": "6/1",
-    "address": "ул. Шаяхметова"
-   }
-  },
-  "hh-139579802": {
-   "verdict": "approve",
-   "at": "2026-11-17T12:56:49+00:00",
-   "fields": {
-    "title": "Администратор",
-    "employer": "Рестобар «Da Vinchi»",
-    "schedule": null,
-    "address": "пр. Назарбаева, 21"
-   }
-  },
-  "hh-139581006": {
-   "verdict": "approve",
-   "at": "2026-11-17T12:56:49+00:00",
-   "fields": {
-    "schedule": "5/2",
-    "address": "Промзона, 15"
-   }
-  },
-  "hh-139580915": {
-   "verdict": "reject",
-   "at": "2026-11-17T12:56:49+00:00",
-   "reason": "Руководящая должность (региональный менеджер)"
-  },
   "vakansii_rabota_atyrau-50243": {
    "verdict": "approve",
    "at": "2026-11-17T12:56:49+00:00",
@@ -3983,91 +3935,10 @@
     "address": "ул. Кулманова, 117а"
    }
   },
-  "rabotaaktau-142887": {
-   "verdict": "approve",
-   "at": "2026-11-17T12:56:49+00:00",
-   "fields": {
-    "title": "Горничная",
-    "employer": "Гостиница «Талисман»",
-    "schedule": "1/1, 09:00–19:00"
-   }
-  },
-  "hh-139582493": {
-   "verdict": "approve",
-   "at": "2026-11-17T13:56:16+00:00",
-   "fields": {
-    "employer": "NURTAU Distribution Company",
-    "schedule": "5/2",
-    "address": "пр. Жибек жолы, 117"
-   }
-  },
   "hh-138660305": {
    "verdict": "reject",
    "at": "2026-11-17T13:56:16+00:00",
    "reason": "Промоутер табачного бренда через агентство"
-  },
-  "hh-139582385": {
-   "verdict": "approve",
-   "at": "2026-11-17T13:56:16+00:00",
-   "fields": {
-    "employer": "Кускулаков М. Н.",
-    "schedule": "6/1",
-    "address": "ул. Аз Наурыз, 17"
-   }
-  },
-  "hh-139582110": {
-   "verdict": "approve",
-   "at": "2026-11-17T13:56:16+00:00",
-   "fields": {
-    "employer": "КаспГео",
-    "salary_min": 195000,
-    "salary_max": null,
-    "salary_period": "month",
-    "schedule": null,
-    "address": "мкр. Нурсая, ул. Нурсая, 5"
-   }
-  },
-  "vakansii_rabota_atyrau-50246": {
-   "verdict": "approve",
-   "at": "2026-11-17T13:56:16+00:00",
-   "fields": {
-    "title": "Администратор коррекционного центра",
-    "salary_min": 150000,
-    "salary_max": null,
-    "salary_period": "month"
-   }
-  },
-  "rabotaaktau-142894": {
-   "verdict": "approve",
-   "at": "2026-11-17T13:56:16+00:00",
-   "fields": {
-    "title": "Продавец-консультант в магазин женской одежды",
-    "employer": null,
-    "schedule": "5/2, 09:30–19:00 или 13:00–22:00"
-   }
-  },
-  "hh-137977678": {
-   "verdict": "approve",
-   "at": "2026-11-17T13:56:16+00:00",
-   "fields": {
-    "schedule": "5/2"
-   }
-  },
-  "vakansii_oskemen-9373": {
-   "verdict": "approve",
-   "at": "2026-11-17T13:56:16+00:00",
-   "fields": {
-    "title": "Электромонтёр дистанции ЭЦ (железная дорога)",
-    "employer": null
-   }
-  },
-  "hh-137328333": {
-   "verdict": "approve",
-   "at": "2026-11-17T13:56:16+00:00",
-   "fields": {
-    "schedule": "5/2",
-    "address": null
-   }
   },
   "hh-139585613": {
    "verdict": "approve",
@@ -4094,11 +3965,6 @@
     "employer": "Имамов",
     "schedule": "2/2"
    }
-  },
-  "hh-139581985": {
-   "verdict": "reject",
-   "at": "2026-11-17T14:57:13+00:00",
-   "reason": "Офисная должность (CRM, администратор автосалона)"
   },
   "hh-138513917": {
    "verdict": "approve",
@@ -4142,14 +4008,6 @@
     "employer": "Hit.cosmetics.kz"
    }
   },
-  "hh-139581438": {
-   "verdict": "approve",
-   "at": "2026-11-17T16:56:16+00:00",
-   "fields": {
-    "schedule": "по 11 часов в день",
-    "address": "пос. Саяк"
-   }
-  },
   "aktobevakansii-44587": {
    "verdict": "approve",
    "at": "2026-11-17T16:56:16+00:00",
@@ -4190,19 +4048,6 @@
     "schedule": "сменный, 12:00–07:00",
     "perks": [
      "Ежедневная оплата"
-    ]
-   }
-  },
-  "rabotaaktau-142897": {
-   "verdict": "approve",
-   "at": "2026-11-17T17:56:45+00:00",
-   "fields": {
-    "title": "Хостес, администратор",
-    "employer": "Tandir House",
-    "schedule": "6/1, 12:00–00:00",
-    "perks": [
-     "Питание",
-     "Развозка"
     ]
    }
   },
@@ -4306,28 +4151,6 @@
     "employer": null
    }
   },
-  "hh-139581644": {
-   "verdict": "approve",
-   "at": "2026-11-18T03:57:12+00:00",
-   "fields": {
-    "employer": null,
-    "schedule": null
-   }
-  },
-  "rabotaaktau-142889": {
-   "verdict": "approve",
-   "at": "2026-11-18T03:57:12+00:00",
-   "fields": {
-    "title": "Администратор, оператор колл-центра",
-    "employer": "Медицинский центр Пасенова",
-    "schedule": "6/1, 09:00–18:00",
-    "perks": [
-     "Официально",
-     "Обучение",
-     "Бонусы"
-    ]
-   }
-  },
   "hh-139594362": {
    "verdict": "approve",
    "at": "2026-11-18T04:56:27+00:00",
@@ -4344,26 +4167,6 @@
     "title": "Автослесарь по грузовым автомобилям",
     "employer": "«ТехАвтоКар»",
     "address": "пр. Нокина, 44"
-   }
-  },
-  "rabotaaktau-142890": {
-   "verdict": "approve",
-   "at": "2026-11-18T04:56:27+00:00",
-   "fields": {
-    "title": "Работник торгового зала",
-    "salary_min": 3230,
-    "salary_max": null,
-    "salary_period": "day",
-    "schedule": "09:00–13:30 или 13:30–18:00",
-    "address": "22-базар"
-   }
-  },
-  "rabotaaktau-142886": {
-   "verdict": "approve",
-   "at": "2026-11-18T04:56:27+00:00",
-   "fields": {
-    "title": "Повар суши и пиццы",
-    "employer": "Dayin Food"
    }
   },
   "rabotaaktau-142853": {
@@ -5851,24 +5654,6 @@
     "schedule": "5/2, по 8 часов"
    }
   },
-  "hh-139582161": {
-   "verdict": "approve",
-   "at": "2026-11-19T03:56:58+00:00",
-   "fields": {
-    "title": "Старший бармен",
-    "employer": "Орловские бани Select",
-    "schedule": null,
-    "address": "ул. Сатпаева, 29/6"
-   }
-  },
-  "hh-139071636": {
-   "verdict": "approve",
-   "at": "2026-11-19T03:56:58+00:00",
-   "fields": {
-    "schedule": "1/2, сутки",
-    "address": "ул. Каирбекова, 42"
-   }
-  },
   "hh-139624350": {
    "verdict": "reject",
    "at": "2026-11-19T03:56:58+00:00",
@@ -6012,16 +5797,6 @@
     "salary_period": "month",
     "schedule": "день/ночь, 09:00–20:00 и 20:00–09:00",
     "address": "6 мкр, 40"
-   }
-  },
-  "rabotaaktau-142898": {
-   "verdict": "approve",
-   "at": "2026-11-19T04:56:36+00:00",
-   "fields": {
-    "title": "Помощник повара, пиццамейкер",
-    "employer": "Asau Doner",
-    "schedule": "6/1, 14:00–02:00",
-    "address": "32Б, 15"
    }
   },
   "rabotaaktau-142849": {
@@ -25756,6 +25531,142 @@
     "employer": "Bacchus Trade",
     "schedule": "5/2",
     "address": "Тобыл"
+   }
+  },
+  "rabota_astanakz-31874": {
+   "verdict": "approve",
+   "at": "2026-12-01T13:58:20+00:00",
+   "fields": {
+    "employer": "Fix Price",
+    "salary_min": 11000,
+    "salary_max": 13500,
+    "salary_period": "day",
+    "schedule": "2/2, 09:00–21:00 или 5/2, 12:00–21:00",
+    "perks": [
+     "Бонусы"
+    ]
+   }
+  },
+  "hh-140045892": {
+   "verdict": "reject",
+   "at": "2026-12-01T13:58:20+00:00",
+   "reason": "Офисная должность (продажи по телефону)"
+  },
+  "hh-140045327": {
+   "verdict": "approve",
+   "at": "2026-12-01T13:58:20+00:00",
+   "fields": {
+    "employer": "Doscar Group",
+    "schedule": "2/2, по 8 часов",
+    "address": "пр. Жибек жолы, 66"
+   }
+  },
+  "hh-140044483": {
+   "verdict": "reject",
+   "at": "2026-12-01T13:58:20+00:00",
+   "reason": "Руководящая должность (управление командой менеджеров)"
+  },
+  "hh-140044110": {
+   "verdict": "approve",
+   "at": "2026-12-01T13:58:20+00:00",
+   "fields": {
+    "title": "Продавец-консультант люкс-аксессуаров",
+    "schedule": "2/2 или 2/1, по 10 часов",
+    "address": "ул. Желтоксан, 17",
+    "perks": [
+     "Без опыта"
+    ]
+   }
+  },
+  "hh-139538828": {
+   "verdict": "approve",
+   "at": "2026-12-01T13:58:20+00:00",
+   "fields": {
+    "schedule": "6/1, по 7 часов",
+    "address": "индустриальная зона «Жулдыз»"
+   }
+  },
+  "hh-140038192": {
+   "verdict": "approve",
+   "at": "2026-12-01T13:58:20+00:00",
+   "fields": {
+    "schedule": "5/2, по 8 часов",
+    "address": "ул. Ермекова, 59"
+   }
+  },
+  "hh-140039857": {
+   "verdict": "approve",
+   "at": "2026-12-01T13:58:20+00:00",
+   "fields": {
+    "title": "Оператор-кассир АЗС",
+    "schedule": "2/2, по 12 часов",
+    "address": "пр. Санкибай батыра, 40А"
+   }
+  },
+  "vakansii_rabota_atyrau-50484": {
+   "verdict": "reject",
+   "at": "2026-12-01T13:58:20+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "hh-138066100": {
+   "verdict": "approve",
+   "at": "2026-12-01T13:58:20+00:00",
+   "fields": {
+    "title": "Сотрудник ресторана",
+    "employer": "KFC",
+    "schedule": "5/2, по 8 часов",
+    "address": "ул. Камзина, 67/1А, ТЦ «Батыр Молл»",
+    "perks": [
+     "Без опыта"
+    ]
+   }
+  },
+  "hh-140043679": {
+   "verdict": "approve",
+   "at": "2026-12-01T13:58:20+00:00",
+   "fields": {
+    "title": "Продавец-консультант спортивной одежды",
+    "employer": "Магазин «Santos Shop»",
+    "schedule": "3/2, 2/2 или 2/1, по 10 часов",
+    "address": "ул. Естая, 134"
+   }
+  },
+  "hh-140037480": {
+   "verdict": "approve",
+   "at": "2026-12-01T13:58:20+00:00",
+   "fields": {
+    "employer": "Эскориал",
+    "schedule": "5/2, по 8 часов",
+    "address": "Северная промзона, 8"
+   }
+  },
+  "hh-140043954": {
+   "verdict": "approve",
+   "at": "2026-12-01T13:58:20+00:00",
+   "fields": {
+    "employer": "Автоцентр «Бавария»",
+    "schedule": "6/1, по 8 часов",
+    "address": "ул. Ракетная, 7"
+   }
+  },
+  "vakansii_oskemen-9506": {
+   "verdict": "reject",
+   "at": "2026-12-01T13:58:20+00:00",
+   "reason": "Работа в Шемонаихе, а не в Усть-Каменогорске; контакт через сторонний сайт"
+  },
+  "hh-139511320": {
+   "verdict": "reject",
+   "at": "2026-12-01T13:58:20+00:00",
+   "reason": "Офисная должность (продажи по телефону)"
+  },
+  "hh-140044409": {
+   "verdict": "approve",
+   "at": "2026-12-01T13:58:20+00:00",
+   "fields": {
+    "title": "Уборщица, уборщик офиса",
+    "employer": "Стеклоцентр-2021",
+    "schedule": "5/2, по 8 часов",
+    "address": null
    }
   }
  }

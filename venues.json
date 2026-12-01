@@ -25602,6 +25602,15 @@
   "v": 3,
   "checked_at": "2026-11-11T03:49:35+00:00"
  },
+ "almaty:usacars": {
+  "name": "UsaCars",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T02:41:46+00:00",
+  "instagram": "uscarkz",
+  "source": "https://2gis.kz/almaty/firm/70000001043992789"
+ },
  "almaty:ushatava": {
   "name": "Ushatava",
   "city": "almaty",

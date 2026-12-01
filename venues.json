@@ -60233,6 +60233,20 @@
    "website"
   ]
  },
+ "astana:завод вмп астана": {
+  "name": "Завод ВМП Астана",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-01T03:41:57+00:00",
+  "instagram": "vmp_zavod_astana",
+  "website": "https://vmp.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001060089020",
+  "avatar_checked_at": "2026-12-01T03:41:58+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:заммлер казахстан": {
   "name": "ЗАММЛЕР КАЗАХСТАН",
   "city": "astana",

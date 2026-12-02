@@ -569,3 +569,53 @@ def test_ld_json_cannot_break_out_of_script_tag():
     text = ld_json(data)
     assert "<" not in text and ">" not in text and "&" not in text
     assert json.loads(text) == data
+
+
+def test_map_view_on_lists_with_points_and_link_from_vacancy_page(tmp_path, monkeypatch):
+    monkeypatch.setattr(site, "PAGE_SIZE", 2)
+    posts = [RawPost("telegram", "chan", i, f"https://t.me/chan/{i}", f"Требуется официант в кафе Ромашка, 250 000 тг, №{i}",
+                     datetime(2026, 10, 27, i, tzinfo=timezone.utc), "almaty") for i in range(1, 5)]
+    items = [parse_post(p) for p in posts]
+    # Две вакансии в одном доме, третья в 300 м, четвёртая без адреса
+    for v, (lat, lon) in zip(items, [(43.2380, 76.9450), (43.2380, 76.9450), (43.2407, 76.9450)]):
+        v.lat, v.lon, v.geo = lat, lon, "osm"
+    items[2].approx = True
+    save_vacancies(tmp_path / "data", items)
+    out = tmp_path / "public"
+    build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
+    city = (out / "almaty" / "index.html").read_text("utf-8")
+    # Кнопки «Списком / На карте» и карта: библиотека и скрипт карты не в странице, а грузятся по нажатию
+    assert 'id="as-map"' in city and 'id="map-chip"' in city and 'id="map-view"' in city
+    assert f'data-tiles="{site.MAP_TILES}"' in city and 'data-js="/static/leaflet.js"' in city
+    assert '<script src="/static/leaflet.js"' not in city and "leaflet.css" not in city.split('id="map-view"')[0]
+    assert (out / "static" / "leaflet.js").exists() and (out / "static" / "map.js").exists()
+    # Точки в карточках страницы (на ней две новые: №4 без адреса и №3 с примерной точкой) и в строках cards.json
+    assert 'data-lat="43.2407" data-lon="76.945" data-approx="1"' in city
+    rows = {r[0]: r for r in json.loads((out / "almaty" / "cards.json").read_text("utf-8"))}
+    assert rows["chan-1"][7:] == [43.238, 76.945] and rows["chan-3"][7:] == [43.2407, 76.945, 1] and len(rows["chan-4"]) == 7
+    kk = (out / "kk" / "almaty" / "index.html").read_text("utf-8")
+    texts = json.loads(kk.split('id="map-texts">', 1)[1].split("</script>", 1)[0])
+    assert "Картада" in kk and texts["near"] == "Маған жақын" and texts["inArea"] == "Картаның осы бөлігінде: {n}"
+    # Страница вакансии: ссылка на карту города с ней и сколько вакансий рядом (примерная точка не считается)
+    page = (out / "v" / "chan-1" / "index.html").read_text("utf-8")
+    assert 'href="/almaty/#map=chan-1"' in page and "Рядом, в пределах 1 км, ещё 1 вакансия." in page
+    assert 'href="/almaty/#map=chan-4"' not in (out / "v" / "chan-4" / "index.html").read_text("utf-8")
+
+
+def test_map_hidden_when_no_vacancy_has_a_point(tmp_path):
+    raw = RawPost("telegram", "chan", 9, "https://t.me/chan/9", "Требуется повар, 300 000 тг",
+                  datetime(2026, 10, 27, tzinfo=timezone.utc), "astana")
+    save_vacancies(tmp_path / "data", [parse_post(raw)])
+    build(tmp_path / "data", tmp_path / "public", now=datetime(2026, 10, 27, tzinfo=timezone.utc))
+    city = (tmp_path / "public" / "astana" / "index.html").read_text("utf-8")
+    assert 'id="map-view"' not in city and 'id="as-map"' not in city and 'id="map-chip"' not in city
+
+
+def test_nearby_counts_within_a_kilometre_and_skips_approximate_points():
+    from types import SimpleNamespace as V
+    a = V(id="a", lat=43.2380, lon=76.9450, approx=False)
+    b = V(id="b", lat=43.2380, lon=76.9560, approx=False)  # ~890 м на восток
+    c = V(id="c", lat=43.2380, lon=76.9600, approx=False)  # ~1.2 км от a
+    d = V(id="d", lat=43.2381, lon=76.9451, approx=True)
+    e = V(id="e", lat=None, lon=None, approx=False)
+    assert site.nearby_counts([a, b, c, d, e]) == {"a": 1, "b": 2, "c": 1}

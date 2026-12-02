@@ -14,6 +14,7 @@ import tomllib
 import zlib
 from collections import defaultdict
 from datetime import date, datetime, time, timedelta, timezone
+from math import cos, radians
 from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import quote, urlparse
@@ -24,7 +25,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from vacante import channels, closed, launch, shifts
 from vacante import venues as venue_store
 from vacante.direct import BOT_USERNAME, FORM_URL, POST_URL
-from vacante.geo import MAP_WORTHY
+from vacante.geo import MAP_WORTHY, distance_km
 from vacante.localtime import LOCAL
 from vacante.models import Vacancy
 from vacante.parse import CATEGORIES, CITIES
@@ -113,6 +114,13 @@ SEARCH_TEXT = 300
 SITE_TAGS = {"google_verification": "GQjMSgo5pc-ADt2n0s-GBlVU9kMnuA9jWIZo2WQAejA",
              "yandex_verification": "5e4790f22ea3db3f", "metrika_id": "113822258"}
 _MAP_WORTHY = MAP_WORTHY
+# Подложка карты вакансий (static/map.js): стандартные растровые тайлы OpenStreetMap. Бесплатно и без ключа, по правилам
+# operations.osmfoundation.org/policies/tiles: подпись «© OpenStreetMap» на самой карте, только те тайлы, что человек
+# смотрит (без скачивания впрок), Referer браузера не прячем. Адрес здесь, а не в скрипте: если OSM попросит уйти,
+# меняем одну строку на другой источник тайлов
+MAP_TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+# «Рядом ещё N вакансий» на странице вакансии: в этом радиусе от её точки, км
+NEARBY_KM = 1.0
 
 
 def money(value: int) -> str:
@@ -260,7 +268,7 @@ def _env(lang: str = "ru") -> Environment:
                        LANG_NAME=i18n.LANG_NAME, t=lambda text, **kw: i18n.t(lang, text, **kw),
                        title=lambda v: i18n.title(v, lang), perk=lambda p: i18n.perk(p, lang),
                        # Сервер, куда static/via.js отправляет нажатия на кнопки отклика
-                       api_url=launch.GO_URL)
+                       api_url=launch.GO_URL, MAP_TILES=MAP_TILES)
     env.filters["plural"] = lambda n, *forms: plural(n, *forms, lang=lang)
     env.filters["tenge"] = lambda n: f"{money(n)} ₸"
     return env
@@ -465,6 +473,37 @@ def site_ld(base_url: str, lang: str) -> str:
     ])
 
 
+def map_point(v: Vacancy) -> list:
+    """Точка вакансии для карты на странице списка (static/map.js): [широта, долгота, 1 — точка примерная].
+    Без точки — пустой список: в cards.json строка просто короче, а на карте вакансии нет."""
+    if v.lat is None or v.lon is None:
+        return []
+    return [round(v.lat, 4), round(v.lon, 4)] + ([1] if v.approx else [])
+
+
+def nearby_counts(items: list[Vacancy], km: float = NEARBY_KM) -> dict[str, int]:
+    """Сколько других вакансий с точкой не дальше km от точки каждой вакансии: строка «Рядом ещё N вакансий» на её
+    странице. Примерные точки (середина улицы) не считаем ни с какой стороны: «рядом» с ними ничего не значит.
+    Сетка по ~1 км, чтобы не сравнивать каждую вакансию города с каждой."""
+    step = km / 111  # градусов широты в km; по долготе клетка уже, поэтому смотрим соседей шире
+    grid: dict[tuple[int, int], list[Vacancy]] = defaultdict(list)
+    exact = [v for v in items if v.lat is not None and v.lon is not None and not v.approx]
+    for v in exact:
+        grid[(int(v.lat // step), int(v.lon // step))].append(v)
+    counts: dict[str, int] = {}
+    for v in exact:
+        gy, gx = int(v.lat // step), int(v.lon // step)
+        reach = 1 + int(1 / max(0.2, cos(radians(v.lat))))  # клеток по долготе на km
+        n = 0
+        for dy in (-1, 0, 1):
+            for dx in range(-reach, reach + 1):
+                for o in grid.get((gy + dy, gx + dx), ()):
+                    if o is not v and distance_km((v.lat, v.lon), (o.lat, o.lon)) <= km:
+                        n += 1
+        counts[v.id] = n
+    return counts
+
+
 def closed_parts(archive: dict[str, dict], live: set[str], written: set[str]) -> dict[int, dict[str, list[str]]]:
     """Архив закрытых вакансий (vacante.closed) частями для страницы 404: {номер части: {id: [название,
     казахское название, если оно другое, город, страница списка]}}. Страница списка — лучшая из тех, что есть
@@ -566,7 +605,7 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         if key not in card_cache:
             card = _DATA_ATTRS.sub("", envs[lang].get_template("_card.html").render(v=v))
             card_cache[key] = [v.id, card, v.posted_at, monthly_pay(v) or 0, v.category, "|".join(shifts.perks(v)),
-                               search_text(v, lang)]
+                               search_text(v, lang), *map_point(v)]
         return card_cache[key]
 
     def write_list(path: str, items: list[Vacancy], shared: str | None = None, **ctx) -> None:
@@ -681,12 +720,13 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         stats = prof_pay[(v.city, prof)] if prof else cat_pay[(v.city, v.category)] if v.category != "other" else None
         return (prof or v.category, bool(prof), stats[0], stats[1], pay_level(pay, stats[1])) if stats else None
 
+    nearby = nearby_counts(vacancies)
     for v in vacancies:
         # Разметка для Google Jobs только на русской странице: одна вакансия — одно объявление
         job = job_posting_ld(v, base_url, venue_store.lookup(venues, v))
         similar = similar_of(by_city_cat[(v.city, v.category)], place_in[v.id])
         write(f"v/{v.id}", "vacancy.html", lastmod=v.posted_at[:10], ru_only=True, v=v, similar=similar, channels=tg_channels,
-              pay_note=pay_note(v), job=lambda lang: job if lang == "ru" else None,
+              pay_note=pay_note(v), job=lambda lang: job if lang == "ru" else None, nearby=nearby.get(v.id, 0),
               crumbs=lambda lang, v=v: vacancy_crumbs(v, base_url, lang, prof_of(v)))
 
     # Страница 404 и архив закрытых вакансий для неё: по ссылке на ушедшую вакансию она называет её и ведёт к похожим

@@ -17,6 +17,7 @@ import { applyPatch, copyOf, fromLiked, localSummary, withGoal, type GoalHistory
 import { A } from './src/applications/texts';
 import { filterCount, matches, subscribeLink, why, type Filter, type Want } from './src/feed';
 import { FeedList, type Dir } from './src/FeedList';
+import { MAP_SUPPORTED, MapView } from './src/MapView';
 import { Filters } from './src/Filters';
 import { DEFAULT_NEAR, kmFromHome, type NearKm, type Point } from './src/geo';
 import * as i18n from './src/i18n';
@@ -179,6 +180,8 @@ function Main() {
   const [picking, setPicking] = useState(false);
   const [open, setOpen] = useState<Vacancy | null>(null);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  // Карта вакансий ленты (только в вебе: Mini App и /app/ на сайте), src/MapView.tsx
+  const [mapOpen, setMapOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   // Кабинет работодателя: из настроек или по ссылке бота /app/?tab=employer
   // ?tab=post: кнопка «Разместить вакансию» на сайте сразу открывает форму (src/employer/PostForm.tsx)
@@ -411,7 +414,7 @@ function Main() {
 
   // В Telegram то же самое делает кнопка «Назад» в шапке, а ещё она закрывает карточку вакансии
   useBackButton(
-    !!pendingApply || !!quickFor || !!applying || !!open || filtersOpen || settingsOpen || cabinetOpen || !!booking || reliabilityOpen || inviteOpen || !!reportFor || (picking && !!city) || tab !== 'feed',
+    !!pendingApply || !!quickFor || !!applying || !!open || mapOpen || filtersOpen || settingsOpen || cabinetOpen || !!booking || reliabilityOpen || inviteOpen || !!reportFor || (picking && !!city) || tab !== 'feed',
     () => {
     if (cabinetOpen) setCabinetOpen(false);
     else if (reportFor) setReportFor(null);
@@ -425,6 +428,7 @@ function Main() {
     else if (quickFor) quickBack.current?.();
     else if (applying) closeApplying();
     else if (open) setOpen(null);
+    else if (mapOpen) setMapOpen(false);
     else if (picking && city) setPicking(false);
     else if (tab === 'profile' && profileBack.current?.()) return;
     else setTab('feed');
@@ -679,6 +683,17 @@ function Main() {
     if (total && (filtersOpen || filters || near || prefs.cat)) void loadAll();
   }, [total, filtersOpen, filters, near, prefs.cat, loadAll]);
   const reason = useCallback((v: Vacancy) => why(v, prefs.want, kmFromHome(homePoint, v), lang), [prefs.want, homePoint, lang]);
+  // На карте те же сфера, фильтры и «Рядом с домом», что в ленте, но и уже просмотренные: пропадают только скрытые
+  const mapItems = useMemo(
+    () =>
+      mapOpen ? (filter.roles?.length ? withExtra : (feed ?? [])).filter((v) => seen[v.id] !== 'l' && inCategory(v) && isNear(v)) : [],
+    [mapOpen, feed, withExtra, filter.roles, seen, inCategory, isNear],
+  );
+  const openMap = () => {
+    setMapOpen(true);
+    // Карта показывает весь город, а не только загруженные страницы ленты
+    void loadAll();
+  };
 
   /** «Рядом со мной»: место телефона, округлённое до ~100 м, остаётся только на телефоне. */
   const locate = async () => {
@@ -951,6 +966,7 @@ function Main() {
                 toggle={false}
                 onPress={() => setFiltersOpen(true)}
               />
+              {MAP_SUPPORTED ? <Chip c={c} active={false} toggle={false} icon="map" label={lang === 'kk' ? 'Картада' : 'На карте'} onPress={openMap} /> : null}
               <Chip
                 c={c}
                 active={!!filter.shift}
@@ -1170,6 +1186,16 @@ function Main() {
         <Tab c={c} active={tab === 'profile'} icon="user" label={P[lang].tab} onPress={() => setTab('profile')} />
       </View>
 
+      {/* Карта раньше страницы вакансии: вакансия, открытая с карты, встаёт поверх неё */}
+      {MAP_SUPPORTED ? (
+        <Modal visible={mapOpen} animationType="slide" onRequestClose={() => setMapOpen(false)} {...dialogName(lang === 'kk' ? 'Картадағы вакансиялар' : 'Вакансии на карте')}>
+          <ModalArea>
+            {mapOpen ? (
+              <MapView items={mapItems} lang={lang} c={c} home={homePoint} onOpen={setOpen} onClose={() => setMapOpen(false)} locate={locate} />
+            ) : null}
+          </ModalArea>
+        </Modal>
+      ) : null}
       <Modal visible={!!open} animationType="slide" onRequestClose={() => setOpen(null)} {...dialogName(open ? i18n.title(open, lang) : '')}>
         {/* У модального окна своя иерархия view: отступы под вырез экрана считаем заново */}
         <ModalArea>

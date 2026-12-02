@@ -147,13 +147,14 @@ def test_hourly_send_tells_google_only_about_pages_with_job_markup_and_says_whet
     with httpx.Client(transport=httpx.MockTransport(answer)) as client:
         # Google ответил 200, но на вопрос о сообщении говорит «не сообщали»: в журнале это видно
         line = searchping.google_index(client, urls)
-        assert told == ["https://vacante.kz/v/kanal-2/", "https://vacante.kz/v/kanal-1/"]
-        assert line == ("Google Indexing API: 2 адресов с разметкой JobPosting из 3 новых своих вакансий, "
+        # Свои вакансии первыми, вакансия hh — на остаток квоты
+        assert told == ["https://vacante.kz/v/kanal-2/", "https://vacante.kz/v/kanal-1/", "https://vacante.kz/v/hh-1/"]
+        assert line == ("Google Indexing API: 3 адресов с разметкой JobPosting из 4 новых вакансий, "
                         "ответы [200], сообщение Google не записал (на вопрос о сообщении ответ 404)")
         recorded["yes"] = True
         assert searchping.google_index(client, urls).endswith("ответы [200], сообщение Google записал")
         # Страниц с разметкой среди новых нет: ничего не отправляем
         told.clear()
-        assert searchping.google_index(client, urls[:4]) == (
-            "Google Indexing API: среди 1 новых своих вакансий нет страниц с разметкой JobPosting")
+        assert searchping.google_index(client, [urls[0], urls[2], urls[3]]) == (
+            "Google Indexing API: среди 1 новых вакансий нет страниц с разметкой JobPosting")
         assert told == []

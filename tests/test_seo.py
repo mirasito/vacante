@@ -71,7 +71,7 @@ def test_search_ping_records_removed_urls_for_indexnow_only(tmp_path, monkeypatc
     assert sent["indexnow"] == ["https://vacante.kz/v/a-2/", "https://vacante.kz/kk/v/a-2/", "https://vacante.kz/v/hh-5/",
                                 "https://vacante.kz/v/a-1/", "https://vacante.kz/kk/v/a-1/", "https://vacante.kz/almaty/povar/"]
     assert sent["google"] == ["https://vacante.kz/v/a-2/", "https://vacante.kz/kk/v/a-2/", "https://vacante.kz/v/hh-5/"]
-    assert searchping.google_order(sent["google"]) == ["https://vacante.kz/v/a-2/"]
+    assert searchping.google_order(sent["google"]) == ["https://vacante.kz/v/a-2/", "https://vacante.kz/v/hh-5/"]
 
 
 def test_search_ping_file_stays_compatible_both_ways(tmp_path, capsys):
@@ -306,15 +306,56 @@ def test_vacancy_without_employer_goes_to_google_jobs_as_confidential_only_when_
 
 
 def test_employment_type_only_when_known():
-    """Оплата за смену или час не значит «временно»: у многих таких вакансий график 2/2. Тип только у смены
-    на конкретный день (TEMPORARY) и у подработки (PART_TIME)."""
+    """Оплата за смену или час не значит «временно»: у многих таких вакансий график 2/2, это постоянная работа.
+    Смена на конкретный день — TEMPORARY, подработка — PART_TIME, график «N/M» — FULL_TIME (короткий день —
+    PART_TIME), вахта и график без дней — без типа."""
     base = replace(post(3, "Кафе «Зерно» ищет официанта, 12 000 тг за смену, график 2/2"), employer="Зерно")
-    assert base.salary_period == "day"
-    assert "employmentType" not in json.loads(site.job_posting_ld(base, "https://vacante.kz"))
-    part = replace(base, schedule="подработка")
-    assert json.loads(site.job_posting_ld(part, "https://vacante.kz"))["employmentType"] == "PART_TIME"
-    slot = replace(base, shift_date="2026-10-28")
-    assert json.loads(site.job_posting_ld(slot, "https://vacante.kz"))["employmentType"] == "TEMPORARY"
+    assert base.salary_period == "day" and base.schedule == "2/2"
+    kind = lambda v: json.loads(site.job_posting_ld(v, "https://vacante.kz")).get("employmentType")  # noqa: E731
+    assert kind(base) == "FULL_TIME"
+    assert kind(replace(base, schedule="подработка")) == "PART_TIME"
+    assert kind(replace(base, schedule="2/2, подработка")) == "PART_TIME"
+    assert kind(replace(base, shift_date="2026-10-28")) == "TEMPORARY"
+    # График с hh: дни и часы
+    assert kind(replace(base, schedule="5/2, 8\xa0часов")) == "FULL_TIME"
+    assert kind(replace(base, schedule="6/1, 5/2, 12\xa0часов")) == "FULL_TIME"
+    assert kind(replace(base, schedule="5/2, 4\xa0часа")) == "PART_TIME"
+    assert kind(replace(base, schedule="2/2, ночные смены")) == "FULL_TIME"
+    for unknown in (None, "", "ночные смены", "15/15, вахта", "30/30", "вахта", "Другое, 11 часов",
+                    "Свободный, По\xa0договорённости"):
+        assert kind(replace(base, schedule=unknown)) is None, unknown
+
+
+def test_job_posting_names_region_postal_code_and_single_salary():
+    """Search Console просила addressRegion и postalCode у всех вакансий и maxValue у «от 250 000»."""
+    v = replace(post(4, "Кафе «Зерно» ищет официанта, от 250 000 тг"), employer="Зерно", address="ул. Абая, 1")
+    address = json.loads(site.job_posting_ld(v, "https://vacante.kz"))["jobLocation"]["address"]
+    assert address == {"@type": "PostalAddress", "addressLocality": "Алматы", "addressCountry": "KZ",
+                       "addressRegion": "Алматы", "postalCode": "050000", "streetAddress": "ул. Абая, 1"}
+    semey = json.loads(site.job_posting_ld(replace(v, city="semey"), "https://vacante.kz"))["jobLocation"]["address"]
+    assert semey["addressRegion"] == "Абайская область" and semey["postalCode"] == "071400"
+    assert set(site.REGIONS) == set(site.POSTAL_CODES) == set(CITIES)
+    assert all(len(code) == 6 and code.isdigit() for code in site.POSTAL_CODES.values())
+    salary = lambda v: json.loads(site.job_posting_ld(v, "https://vacante.kz"))["baseSalary"]["value"]  # noqa: E731
+    assert v.salary_min == 250_000 and v.salary_max is None
+    assert salary(v) == {"@type": "QuantitativeValue", "unitText": "MONTH", "value": 250_000}
+    assert salary(replace(v, salary_max=300_000)) == {"@type": "QuantitativeValue", "unitText": "MONTH",
+                                                       "minValue": 250_000, "maxValue": 300_000}
+    assert salary(replace(v, salary_max=250_000)) == {"@type": "QuantitativeValue", "unitText": "MONTH", "value": 250_000}
+    # «До 300 000»: верх вилки суммой не выдаём
+    assert salary(replace(v, salary_min=None, salary_max=300_000)) == {"@type": "QuantitativeValue",
+                                                                        "unitText": "MONTH", "maxValue": 300_000}
+    assert "baseSalary" not in json.loads(site.job_posting_ld(replace(v, salary_min=None), "https://vacante.kz"))
+
+
+def test_kazakh_vacancy_copies_are_closed_to_crawlers(tmp_path):
+    """Казахские страницы вакансий (каноническая у них русская) закрыты от обхода, казахские списки открыты."""
+    robots = site.robots_txt("https://vacante.kz")
+    assert robots == ("User-agent: *\nAllow: /\nDisallow: /kk/v/\nSitemap: https://vacante.kz/sitemap.xml\n")
+    assert "Disallow: /vacante/kk/v/" in site.robots_txt("https://mirasito.github.io/vacante", "/vacante")
+    save_vacancies(tmp_path / "data", [replace(post(5, "Кафе «Зерно» ищет официанта, 250 000 тг"), employer="Зерно")])
+    build(tmp_path / "data", tmp_path / "out", "https://vacante.kz", now=NOW)
+    assert (tmp_path / "out" / "robots.txt").read_text("utf-8") == robots
 
 
 def test_vacancy_title_without_employer_names_salary_or_address(tmp_path):

@@ -21,7 +21,7 @@ def test_config_lists_all_main_cities():
     assert len(channels.ALL) == 18
     assert set(channels.ALL) == set(CITIES)
     # Частные каналы (без публичного имени) — по числовому id
-    assert channels.ALL["uralsk"]["chat"] == "-1004457235894"
+    assert channels.ALL["kyzylorda"]["chat"] == "-1003743071165"
     assert channels.private("-1004457235894") and not channels.private("@vacanteshymkent")
 
 

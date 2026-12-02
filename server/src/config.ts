@@ -42,6 +42,11 @@ export interface Config {
    * OLX_HOURLY=0 (или false).
    */
   olxHourly: boolean;
+  /**
+   * Telegram-аккаунты vacante, чьи личные чаты бот хранит и где отвечает через Telegram Business
+   * (server/src/business.ts): имена без @ через запятую из BUSINESS_ACCOUNTS, по умолчанию manager_vacante.
+   */
+  businessAccounts: string[];
 }
 
 type Env = Record<string, string | undefined>;
@@ -72,6 +77,10 @@ export function loadConfig(env: Env = process.env): Config {
     olxImportKey: /^[0-9a-f]{64}$/i.test(env.OLX_IMPORT_KEY ?? "") ? (env.OLX_IMPORT_KEY as string).toLowerCase() : "",
     crmKey: /^[0-9a-f]{64}$/i.test(env.CRM_KEY ?? "") ? (env.CRM_KEY as string).toLowerCase() : "",
     olxHourly: !/^(?:0|false)$/i.test((env.OLX_HOURLY ?? "").trim()),
+    businessAccounts: (env.BUSINESS_ACCOUNTS ?? "manager_vacante")
+      .split(",")
+      .map((a) => a.trim().replace(/^@/, "").toLowerCase())
+      .filter(Boolean),
   };
 }
 

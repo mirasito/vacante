@@ -4,6 +4,10 @@
 спрашивает Telegram (getChatMember), админ ли бот в канале и может ли публиковать, и записывает ответ
 в channels.json ветки data. По этому файлу сайт показывает кнопку подписки, а сбор кладёт вакансии
 города в очередь агента-модератора.
+
+Частный канал (без публичного имени: у аккаунта Telegram без Premium не больше 10 публичных ссылок)
+задаётся числовым id. Для кнопки подписки бот один раз создаёт в нём свою ссылку-приглашение
+(createChatInviteLink) и хранит её в channels.json.
 """
 
 from __future__ import annotations
@@ -29,16 +33,25 @@ RECHECK_ON = timedelta(hours=24)
 
 # Проверка канала: True — бот админ и может публиковать, False — нет, None — не удалось узнать
 Checker = Callable[[str], "bool | None"]
+# Ссылка-приглашение в частный канал или None, если не удалось создать
+Inviter = Callable[[str], "str | None"]
+INVITE_NAME = "vacante.kz"  # название ссылки бота в списке приглашений канала
 
 
 def load(config: Path = CONFIG) -> dict[str, dict]:
-    """Город → {"chat": "@username", "always": bool, "only": сфера канала или None}."""
+    """Город → {"chat": "@username" или id частного канала «-100…», "always": bool, "only": сфера или None}."""
     if not config.exists():  # запуск не из корня репозитория
         return {"astana": {"chat": "@vacanteastana", "always": True, "only": None},
                 "almaty": {"chat": "@vacantealmaty", "always": True, "only": "horeca"}}
     raw = yaml.safe_load(config.read_text("utf-8"))["channels"]
-    return {city: {"chat": "@" + c["username"].lstrip("@"), "always": bool(c.get("always")), "only": c.get("only")}
+    return {city: {"chat": str(c["id"]) if c.get("id") else "@" + c["username"].lstrip("@"),
+                   "always": bool(c.get("always")), "only": c.get("only")}
             for city, c in raw.items()}
+
+
+def private(chat: str) -> bool:
+    """Частный канал: адрес — числовой id, а не @username."""
+    return not chat.startswith("@")
 
 
 ALL = load()
@@ -57,33 +70,56 @@ def _read(data_dir: Path) -> dict:
 
 
 def live(data_dir: Path, channels: dict[str, dict] | None = None) -> dict[str, str]:
-    """Работающие каналы: город → @username."""
+    """Работающие каналы: город → адрес для Bot API (@username или id частного канала)."""
     channels = ALL if channels is None else channels
     state = _read(data_dir)
     return {city: c["chat"] for city, c in channels.items()
             if c["always"] or state.get(c["chat"], {}).get("live")}
 
 
-def refresh(data_dir: Path, check: Checker, now: datetime, channels: dict[str, dict] | None = None) -> dict[str, str]:
-    """Проверяет каналы, которым пора, сохраняет channels.json и возвращает работающие."""
+def public(data_dir: Path, channels: dict[str, dict] | None = None) -> dict[str, str]:
+    """Как показать работающий канал людям: город → «@username» или ссылка-приглашение частного канала.
+    Частный канал, для которого ссылки ещё нет, не показываем."""
+    state = _read(data_dir)
+    out = {}
+    for city, chat in live(data_dir, channels).items():
+        shown = state.get(chat, {}).get("link") if private(chat) else chat
+        if shown:
+            out[city] = shown
+    return out
+
+
+def links(data_dir: Path, channels: dict[str, dict] | None = None) -> dict[str, str]:
+    """Кнопка подписки на сайте: город → https://t.me/username или ссылка-приглашение."""
+    return {city: shown if shown.startswith("http") else f"https://t.me/{shown.lstrip('@')}"
+            for city, shown in public(data_dir, channels).items()}
+
+
+def refresh(data_dir: Path, check: Checker, now: datetime, channels: dict[str, dict] | None = None,
+            invite: Inviter | None = None) -> dict[str, str]:
+    """Проверяет каналы, которым пора, сохраняет channels.json и возвращает работающие.
+    invite: создаёт ссылку-приглашение в работающий частный канал, если её ещё нет."""
     channels = ALL if channels is None else channels
     state = _read(data_dir)
     changed = False
     for city, c in channels.items():
-        if c["always"]:
-            continue
         prev = state.get(c["chat"], {})
-        wait = RECHECK_ON if prev.get("live") else RECHECK_OFF
-        if prev.get("checked_at") and now - datetime.fromisoformat(prev["checked_at"]) < wait:
-            continue
-        ok = check(c["chat"])
-        if ok is None:  # Telegram не ответил: оставляем как было
-            continue
-        if ok and not prev.get("live"):
-            log.info("канал %s (%s) заработал", c["chat"], city)
-        state[c["chat"]] = {"city": city, "live": ok, "checked_at": now.isoformat(timespec="seconds"),
-                            **({"since": prev.get("since") or now.isoformat(timespec="seconds")} if ok else {})}
-        changed = True
+        if not c["always"]:
+            wait = RECHECK_ON if prev.get("live") else RECHECK_OFF
+            if not prev.get("checked_at") or now - datetime.fromisoformat(prev["checked_at"]) >= wait:
+                ok = check(c["chat"])
+                if ok is not None:  # None: Telegram не ответил, оставляем как было
+                    if ok and not prev.get("live"):
+                        log.info("канал %s (%s) заработал", c["chat"], city)
+                    state[c["chat"]] = prev = {
+                        "city": city, "live": ok, "checked_at": now.isoformat(timespec="seconds"),
+                        **({"since": prev.get("since") or now.isoformat(timespec="seconds")} if ok else {}),
+                        **({"link": prev["link"]} if prev.get("link") else {})}
+                    changed = True
+        wants_link = invite and private(c["chat"]) and (c["always"] or prev.get("live")) and not prev.get("link")
+        if wants_link and (link := invite(c["chat"])):
+            state[c["chat"]] = {**prev, "city": city, "link": link}
+            changed = True
     if changed:
         (data_dir / STATE).write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", "utf-8")
     return live(data_dir, channels)
@@ -105,3 +141,17 @@ def telegram_checker(client: httpx.Client, token: str) -> Checker:
         member = r.json().get("result", {})
         return member.get("status") == "administrator" and bool(member.get("can_post_messages"))
     return check
+
+
+def telegram_inviter(client: httpx.Client, token: str) -> Inviter:
+    """Своя ссылка-приглашение бота в частный канал: дополнительная, ссылки владельца не трогает."""
+    def invite(chat: str) -> str | None:
+        try:
+            r = client.post(tg.url(token, "createChatInviteLink"), data={"chat_id": chat, "name": INVITE_NAME})
+        except httpx.HTTPError:
+            return None
+        if r.status_code != 200:
+            log.warning("ссылка-приглашение в %s: %s", chat, r.text[:200])
+            return None
+        return r.json().get("result", {}).get("invite_link")
+    return invite

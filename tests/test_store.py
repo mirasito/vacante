@@ -30,6 +30,18 @@ def test_merge_glues_near_duplicates():
     assert len(merge([a], [b])) == 1
 
 
+def test_merge_glues_the_same_post_with_another_set_of_professions():
+    text = ("В кофейню «Зерно» требуется бариста. График 2/2 с 8:00 до 20:00, оплата 12 000 тг за смену, "
+            "питание, обучение, официальное оформление. Адрес: Абая 10. Звоните 8 701 123 45 67")
+    a = make("chan_a", 1, text)
+    b = make("chan_a", 2, text.replace("требуется бариста", "требуется бариста и кассир"))
+    assert a.title != b.title and "Бариста" in a.title and "Бариста" in b.title
+    assert len(merge([a], [b])) == 1
+    # Тот же шаблон заведения, но другая профессия — другая вакансия
+    c = make("chan_a", 3, text.replace("требуется бариста", "требуется повар"))
+    assert len(merge([a], [c])) == 2
+
+
 def test_merge_keeps_different_vacancies_and_ignores_known_ids():
     a = make("chan_a", 1)
     other = make("chan_a", 2, "Требуется повар в столовую, 300 000 тг, 6/1")

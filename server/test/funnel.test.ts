@@ -457,6 +457,13 @@ test("шаги окна отклика: обезличенно по виду в�
   ]);
   // Человек не записывается
   assert.equal(t.s.db.prepare("SELECT COUNT(*) AS n FROM seekers").get()!.n, 0);
+  // Сайт без входа через Telegram: тоже считается, предел — по адресу
+  const anon = (ip: string) =>
+    t.s.call("POST", "/me/sheet", { headers: { "x-forwarded-for": ip }, body: { step: "open", vkind: "channel", who: "plain", source: "web" } });
+  assert.equal((await anon("10.0.0.1")).status, 204);
+  assert.equal((await anon("10.0.0.2")).status, 204);
+  const web = t.s.db.prepare("SELECT n FROM apply_steps WHERE source = 'web' AND step = 'open'").get() as { n: number };
+  assert.equal(web.n, 2);
   await t.s.close();
 });
 

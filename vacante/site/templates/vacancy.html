@@ -13,6 +13,7 @@
   {% if v.employer %}<div class="employer">{% if place and place.avatar %}<img class="avatar" src="{{ root }}/venues/{{ place.avatar }}" alt="" width="40" height="40">{% else %}{% set ch = initial(v.employer) %}<span class="avatar initial" style="background:{{ ch[1] }}" aria-hidden="true">{{ ch[0] }}</span>{% endif %}{{ v.employer }}</div>{% endif %}
   <div class="meta">{{ city_name(v.city) }} · {{ t("опубликовано {age}", age=age(v)) }}</div>
   <div class="pills">
+    {% if top(v) %}<span class="pill top-pill">{{ t("🔥 Срочно") }}</span>{% endif %}
     {% for name in v.perks %}<span class="pill">{{ perk(name) }}</span>{% endfor %}
   </div>
   <dl class="facts">
@@ -41,6 +42,14 @@
   {% elif v.source == "bot" %}
   <a class="apply" href="{{ v.source_url }}" data-kind="bot" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ t("Откликнуться в Telegram") }}</a>
   <p class="direct">{{ t("Вакансию разместил сам работодатель на vacante.kz. Отклик придёт ему через наш Telegram-бот.") }}</p>
+  {% elif v.source in ("hh", "olx") %}
+  {# hh.kz и OLX: откликнуться можно только у них (отклик через hh для сторонних приложений закрыт с 15.12.2025),
+     поэтому их кнопка главная, а приложение — второй: там отклик отмечают и следят за ответом #}
+  <a class="apply" href="{{ v.source_url }}" data-kind="{{ source_kind }}" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{% if v.source == "olx" %}{{ t("Откликнуться на OLX") }}{% else %}{{ t("Откликнуться на hh.kz") }}{% endif %}</a>
+  {% for label, url, kind in app_replies(v) %}
+  <a class="apply second" href="{{ url }}"{% if kind %} data-kind="{{ kind }}" data-id="{{ v.id }}"{% endif %} rel="nofollow">{{ t("📋 Следить за откликом в приложении") }}</a>
+  {% endfor %}
+  <p class="direct">{% if v.source == "olx" %}{{ t("Откликаются на OLX: там чат с работодателем. В приложении Vacante отклик можно отметить, а оно напомнит о следующем шаге.") }}{% else %}{{ t("Откликаются на hh.kz, с резюме на hh.kz. В приложении Vacante отклик можно отметить, а оно напомнит о следующем шаге.") }}{% endif %}</p>
   {% else %}
   {# Главные кнопки сразу ведут к работодателю: WhatsApp с готовым текстом, звонок или Telegram (через сервер,
      где хранятся номера). Если контактов в посте нет — отклик в приложении. Оригинал остаётся второй ссылкой #}
@@ -54,7 +63,7 @@
   <a class="apply second" href="{{ with_profile }}" data-kind="pf" data-id="{{ v.id }}" rel="nofollow">{{ t("👤 Откликнуться с профилем") }}</a>
   <p class="direct">{{ t("С профилем отвечают охотнее: имя и профессия за минуту в Telegram, а работодатель получит ссылку на вас.") }}</p>
   {% endif %}
-  <a class="apply{% if replies %} second{% endif %}" href="{{ v.source_url }}" data-kind="{{ source_kind }}" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{% if v.source == "olx" %}{{ t("Откликнуться на OLX") }}{% elif v.source == "hh" %}{{ t("Откликнуться на hh.kz") }}{% else %}{{ t("Откликнуться в оригинальном объявлении") }}{% endif %}</a>
+  <a class="apply{% if replies %} second{% endif %}" href="{{ v.source_url }}" data-kind="{{ source_kind }}" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ t("Откликнуться в оригинальном объявлении") }}</a>
   {% endif %}
   <h2>{{ t("Описание") }}</h2>
   {% if lang != "ru" %}<p class="note">{{ t("Текст объявления на языке оригинала.") }}</p>{% endif %}

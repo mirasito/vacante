@@ -1356,6 +1356,12 @@ function Main() {
               resume={applying.resume}
               onTried={onTried}
               source={prefs.source}
+              anonymous={!telegram() && !account}
+              onSignedIn={() => {
+                // Вошли после отклика с сайта: дальше профиль, отклик с телефона переедет в него
+                setApplying(null);
+                setTab('profile');
+              }}
               c={c}
               lang={lang}
               vacancy={applying.copy}

@@ -103,9 +103,15 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: 12p
   .hero .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
   .hero .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; white-space: nowrap; }
-  /* Сортировка и фильтры по два в ряд, условия одной прокручиваемой строкой */
-  .filters.selects { display: grid; grid-template-columns: 1fr 1fr; }
-  .filters.selects select { width: 100%; min-width: 0; }
+  /* Сортировка, фильтры и условия — каждые одной прокручиваемой строкой */
+  /* Первая вакансия на первом экране телефона (было ниже 880 px): шапка плотнее, фильтры одной строкой */
+  .hero { padding: 18px 16px; margin-bottom: 12px; }
+  .hero h1 { margin-bottom: 10px; font-size: 24px; }
+  .subscribe { padding: 9px 14px; font-size: 14px; margin-bottom: 10px; }
+  .count-row { margin-top: 8px; padding-bottom: 8px; }
+  .filters.selects { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+  .filters.selects::-webkit-scrollbar { display: none; }
+  .filters.selects select { flex: none; }
   .filters.perks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
   .filters.perks::-webkit-scrollbar { display: none; }
   .filters.perks .toggle { flex: none; white-space: nowrap; }
@@ -122,6 +128,7 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: 12p
 /* Заглушки на месте следующих карточек, пока грузится весь список (высота средней карточки) */
 .card.skeleton{height:150px;padding:0;background:linear-gradient(var(--line),var(--line)) 0 24px/60% 14px no-repeat,linear-gradient(var(--line),var(--line)) 0 52px/40% 12px no-repeat}
 .pay-stats{margin:4px 0 10px;opacity:.8;font-size:.95em}
+.pay-block{margin:16px 0 4px}
 .similar{margin-top:28px}
 .footer .cities{margin:8px 0;line-height:1.8}
 .by-category a[aria-current="page"]{font-weight:600}

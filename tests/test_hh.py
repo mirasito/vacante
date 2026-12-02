@@ -202,6 +202,17 @@ def test_point_from_hh_address_only_inside_the_city():
         assert (v.lat, v.lon) == (None, None), address
 
 
+
+def test_point_without_house_number_is_approx():
+    # hh ставит точку адреса без номера дома в центр города или района: «рядом» по ней не считаем
+    exact = hh.to_vacancy(item(12, address={"raw": "Алматы, улица Жибек Жолы, 65", "lat": 43.2614, "lng": 76.9453}))
+    assert exact.approx is False
+    for raw in ("Алматы", "Алматы, Бостандыкский район", "Алматы, улица Жибек Жолы"):
+        v = hh.to_vacancy(item(12, address={"raw": raw, "lat": 43.2383, "lng": 76.9454}))
+        assert (v.lat, v.approx) == (43.2383, True), raw
+    assert hh.to_vacancy(item(13, address=None)).approx is False
+    assert hh.rough_point(None) and hh.rough_point("мкр. Самал") and not hh.rough_point("мкр. Самал-2, 58")
+
 def test_backfill_rereads_two_weeks_once_for_points(monkeypatch):
     monkeypatch.setenv("HH_SOURCE_ENABLED", "true")
     seen = []

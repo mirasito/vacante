@@ -74,7 +74,7 @@ test("WhatsApp: сразу в чат с номером из поста и гот
   assert.equal(r.status, 302);
   const to = new URL(String(r.headers.location));
   assert.equal(to.origin + to.pathname, "https://wa.me/77011234567");
-  assert.equal(to.searchParams.get("text"), "Здравствуйте! Пишу по вакансии «Бариста». Нашёл её на vacante.kz");
+  assert.equal(to.searchParams.get("text"), "Здравствуйте! Пишу по вакансии «Бариста» с vacante.kz.");
   assert.equal(r.headers["x-robots-tag"], "noindex, nofollow");
   assert.deepEqual(
     { ...s.db.prepare("SELECT whatsapp, phone, telegram, found FROM vacancy_contacts WHERE vacancy_id = ?").get("almatyrabota1-21258") },
@@ -121,8 +121,8 @@ test("текст отклика: название обрезается и чис
   const { s } = await server();
   const text = async (t: string) =>
     new URL(String((await s.call("GET", "/go/almatyrabota1-21258/wa?t=" + encodeURIComponent(t))).headers.location)).searchParams.get("text");
-  assert.equal(await text(""), "Здравствуйте! Пишу по вакансии. Нашёл её на vacante.kz");
-  assert.equal(await text("Повар\n<script>"), "Здравствуйте! Пишу по вакансии «Повар script». Нашёл её на vacante.kz");
+  assert.equal(await text(""), "Здравствуйте! Пишу по вакансии с vacante.kz.");
+  assert.equal(await text("Повар\n<script>"), "Здравствуйте! Пишу по вакансии «Повар script» с vacante.kz.");
   assert.ok((await text("я".repeat(300)))!.length < 160);
 });
 

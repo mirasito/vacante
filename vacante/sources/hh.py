@@ -212,6 +212,12 @@ def _address(item: dict, city: str) -> str | None:
     return raw or None
 
 
+def rough_point(address: str | None) -> bool:
+    """Точка hh по адресу без номера дома — примерная: hh ставит её в центр города, района или села, в середину
+    улицы. В одной точке центра Астаны их было 62, и у каждой «рядом, в пределах 1 км, ещё 86 вакансий»."""
+    return not re.search(r"\d", address or "")
+
+
 def _point(item: dict, city: str) -> tuple[float | None, float | None]:
     """Точка, которую hh ставит по адресу работодателя, если она в городе вакансии."""
     address = item.get("address") or {}
@@ -238,6 +244,7 @@ def to_vacancy(item: dict) -> Vacancy | None:
     # а адрес и так есть на странице отдельной строкой
     title, title_kk = split_title(_ADDRESS_IN_NAME.sub("", name[:1].upper() + name[1:]).strip() or name)
     lat, lon = _point(item, city)
+    address = _address(item, city)
     return Vacancy(
         id=f"{SOURCE}-{item['id']}",
         title=title,
@@ -255,9 +262,10 @@ def to_vacancy(item: dict) -> Vacancy | None:
         source_url=item["alternate_url"],
         posted_at=published.isoformat(),
         fingerprint=fingerprint(f"{name}\n{text}"),
-        address=_address(item, city),
+        address=address,
         lat=lat,
         lon=lon,
+        approx=lat is not None and rough_point(address),
         geo=SOURCE if lat is not None else None,
         employer_hh=str((item.get("employer") or {}).get("id") or "") or None,
     )

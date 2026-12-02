@@ -7,9 +7,11 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import * as i18n from '../i18n';
+import { Login } from '../Login';
 import { copyText, haptic, openUrl, openWhatsapp } from '../platform';
 import { phoneLabel } from '../profile/texts';
 import {
+  API_URL,
   ApiError,
   lookupContact,
   sendSheetStep,
@@ -74,6 +76,12 @@ export function ApplySheet(props: {
   resume?: Method;
   /** Метка источника для обезличенного счётчика шагов окна. */
   source?: string;
+  /**
+   * Сайт без входа через Telegram: номер из поста сервер отдаёт только по ссылке /go/ (как кнопки сайта),
+   * а после отклика окно предлагает войти через Telegram, чтобы следить за ответом. onSignedIn — вход прошёл.
+   */
+  anonymous?: boolean;
+  onSignedIn?(): void;
 }) {
   const { c, lang, vacancy, server, preset, resume } = props;
   const t = A[lang];
@@ -157,6 +165,15 @@ export function ApplySheet(props: {
     haptic();
     setNotice('');
     track('choose', m);
+    // Сайт без входа: сразу к работодателю через сервер — WhatsApp с готовым текстом, звонок или Telegram.
+    // Номер из поста приложение так и не видит; не нашёлся — сервер откроет сам пост
+    if (needsContact(m) && props.anonymous && sourceOf(vacancy.source_url) === 'channel') {
+      const kind = m === 'whatsapp' ? 'wa' : m === 'call' ? 'call' : 'tg';
+      const query = new URLSearchParams({ s: 'app', t: title.slice(0, 80) });
+      openUrl(`${API_URL}/go/${encodeURIComponent(vacancy.id)}/${kind}?${query}`);
+      opened(m);
+      return;
+    }
     if (needsContact(m)) {
       setMethod(m);
       setStep('contact');
@@ -380,6 +397,13 @@ export function ApplySheet(props: {
                 {!app ? t.doneLocal : withLink && message ? t.doneLink : t.doneNoLink}
               </Text>
               {/* Отклик ушёл без профиля: теперь, когда главное сделано, профиль за минуту и ссылка на него */}
+              {/* Сайт без входа: следить за ответом можно в Telegram, вход в одно нажатие у бота */}
+              {!app && props.anonymous && props.onSignedIn ? (
+                <View style={[s.card, s.wide, { backgroundColor: c.pill }]}>
+                  <Text style={[s.cardTitle, { color: c.ink }]}>{t.followTitle}</Text>
+                  <Login c={c} lang={lang} intro={t.followText} onDone={props.onSignedIn} />
+                </View>
+              ) : null}
               {offer ? (
                 <View style={[s.card, s.wide, { backgroundColor: c.pill }]}>
                   <Text style={[s.cardTitle, { color: c.ink }]}>{t.afterTitle}</Text>

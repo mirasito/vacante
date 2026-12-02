@@ -21,10 +21,10 @@ def test_build_writes_city_category_and_vacancy_pages(tmp_path):
     page = (out / "v" / "chan-5" / "index.html").read_text("utf-8")
     assert "Официант" in page and "14 000 – 18 000 ₸/день" in page
     assert 'href="https://t.me/chan/5"' in page
-    # Главная кнопка ведёт в приложение на эту вакансию; оригинал объявления остаётся второй ссылкой
-    assert 'class="apply" href="https://t.me/vacantekz_bot?startapp=sweb_a_almaty_chan-5"' in page
+    # Главная кнопка ведёт в веб-приложение на эту вакансию (Telegram не нужен); оригинал объявления второй ссылкой
+    assert 'class="apply" href="https://vacante.kz/app/?tgWebAppStartParam=sweb_a_almaty_chan-5"' in page
     assert 'class="apply second" href="https://t.me/chan/5"' in page
-    assert page.index('startapp=sweb_a_almaty_chan-5') < page.index('class="apply second"')
+    assert page.index('tgWebAppStartParam=sweb_a_almaty_chan-5') < page.index('class="apply second"')
     assert '"@type": "JobPosting"' in page
     assert (out / "almaty" / "horeca" / "index.html").exists()
     assert "https://vacante.kz/almaty/" in (out / "sitemap.xml").read_text("utf-8")
@@ -476,24 +476,26 @@ def test_reply_buttons_are_marked_for_click_counters(tmp_path):
         assert {i for _, _, i in found} == {vacancy_id} and page.count("data-kind=") == len(found)
         return [(kind, url) for url, kind, _ in found]
 
-    app = "https://t.me/vacantekz_bot?startapp="
+    app = "https://vacante.kz/app/?tgWebAppStartParam="
     # Смена и вакансия от работодателя: одна кнопка в бот, ссылки «Источник» нет
     assert marks("bot-9") == [("take", "https://t.me/vacantekz_bot?start=take_9")]
     assert marks("bot-8") == [("bot", "https://t.me/vacantekz_bot?start=apply_8")]
     # Пост из канала с контактами: прямые кнопки без отметки (их нажатия сервер считает на переходе /go/),
     # дальше отклик с профилем, оригинал и ссылка «Источник»
-    assert marks("chan-41") == [("pf", app + "swebpf_a_almaty_chan-41"), ("orig", "https://t.me/chan/41"),
+    # (отклик с профилем: профиль заводится в Telegram, ссылка туда)
+    assert marks("chan-41") == [("pf", "https://t.me/vacantekz_bot?startapp=swebpf_a_almaty_chan-41"), ("orig", "https://t.me/chan/41"),
                                 ("orig", "https://t.me/chan/41")]
     direct_buttons = re.findall(r'<a class="apply" href="https://api\.vacante\.kz/go/chan-41/(\w+)\?[^"]*" rel="nofollow">',
                                 (out / "v" / "chan-41" / "index.html").read_text("utf-8"))
     assert direct_buttons == ["wa", "call"]
-    # Пост из канала без контактов, hh.kz и OLX: кнопка в приложение, оригинал и ссылка «Источник»
+    # Пост из канала без контактов: кнопка в приложение, оригинал и ссылка «Источник»
     assert marks("chan-42") == [("app", app + "sweb_a_almaty_chan-42"), ("orig", "https://t.me/chan/42"),
                                 ("orig", "https://t.me/chan/42")]
-    assert marks("hh-5") == [("app", app + "sweb_a_almaty_hh-5"), ("hh", "https://hh.kz/vacancy/5"),
+    # hh.kz и OLX: откликнуться можно только там, главная кнопка туда; приложение вторым — следить за откликом
+    assert marks("hh-5") == [("hh", "https://hh.kz/vacancy/5"), ("app", app + "sweb_a_almaty_hh-5"),
                              ("hh", "https://hh.kz/vacancy/5")]
     olx_url = "https://www.olx.kz/d/obyavlenie/oficiant-ID101.html"
-    assert marks("olx-101") == [("app", app + "sweb_a_almaty_olx-101"), ("olx", olx_url), ("olx", olx_url)]
+    assert marks("olx-101") == [("olx", olx_url), ("app", app + "sweb_a_almaty_olx-101"), ("olx", olx_url)]
     # Казахская версия отмечена так же
     assert marks("hh-5", "kk") == marks("hh-5") and marks("bot-9", "kk") == marks("bot-9")
     # В списках кнопок отклика нет: карточка ведёт на страницу вакансии

@@ -156,6 +156,7 @@ def admin_data(data_dir: Path, vacancies: list[Vacancy], channels: dict[str, str
         "chats_api": f"{SERVER_URL}/admin/chats",
         "logins_api": f"{SERVER_URL}/admin/logins",  # журнал попыток входа в админку (server/src/admin-logins.ts)
         "reports_api": f"{SERVER_URL}/admin/reports",  # жалобы соискателей на вакансии (server/src/reports.ts)
+        "survey_api": f"{SERVER_URL}/admin/survey",  # опрос соискателей: ответы и тексты своими словами (server/src/survey.ts)
         "jobs_api": f"{BOT_URL}/api/jobs",  # кто размещал вакансии в боте: грузится из воркера, на GitHub не хранится
         "cities": {slug: names[0] for slug, names in CITIES.items()},
     }

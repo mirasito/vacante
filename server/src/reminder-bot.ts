@@ -28,6 +28,7 @@ import {
   type ReminderView,
 } from "./reminders.ts";
 import { RateLimit } from "./limits.ts";
+import { askText, BOT_SEGMENTS, saveAnswer, saveText, segmentOf, SURVEY_ASK, surveyOpen, type BotSegment } from "./survey.ts";
 import { getProfile, getSeeker, iso } from "./seekers.ts";
 import { goalView, type GoalView } from "./progress.ts";
 import { TelegramError } from "./telegram.ts";
@@ -127,6 +128,51 @@ const T = {
     done: "✅ Готово",
     snooze: "⏰ Через час",
     off: "🔕 Не присылать такие",
+    // Опрос (survey.ts): один вопрос за волну
+    survey: {
+      intro: "👋 Один короткий вопрос, ответ поможет сделать Vacante удобнее.",
+      questions: {
+        not_applied: "Вы сделали профиль, но пока не откликались. Что мешает?",
+        applied: "Что помогло бы быстрее получить приглашение?",
+        invited: "Вакансия совпала с тем, что сказали на собеседовании?",
+        hired: "🎉 Поздравляем с работой! Что больше всего помогло?",
+      } as Record<BotSegment, string>,
+      answers: {
+        none_fit: "Нет подходящих вакансий",
+        far: "Далеко от дома",
+        pay: "Мало платят",
+        how: "Непонятно, как откликнуться",
+        shy: "Неловко писать первым",
+        look: "Пока просто смотрю",
+        more_near: "Больше вакансий рядом",
+        answers: "Чтобы работодатели отвечали",
+        what_write: "Подсказка, что написать",
+        trusted: "Проверенные работодатели",
+        profile: "Помощь с профилем",
+        ok: "Всё и так хорошо",
+        match: "Да, всё совпало",
+        terms: "График или условия другие",
+        closed: "Вакансию уже закрыли",
+        skipped: "Не пошёл на собеседование",
+        near: "Вакансии рядом с домом",
+        fast: "Быстрый отклик",
+        reminders: "Напоминания",
+        digest: "Подборка в боте",
+        other: "Другое",
+      } as Record<string, string>,
+      // У «Мало платят» и «Зарплата другая» один код pay: подпись по этапу
+      payInvited: "Зарплата другая",
+      text: "✍️ Своими словами",
+      more: "✍️ Рассказать подробнее",
+      off: "🔕 Не спрашивать",
+      thanks: (answer: string) => `✓ ${answer}. Спасибо!`,
+      offDone: "🔕 Хорошо, больше не спросим.",
+      // Начало текста — метка SURVEY_ASK (survey.ts): по ней бот передаёт ответ серверу
+      ask: `${SURVEY_ASK.ru}: напишите его одним сообщением, его прочитает команда Vacante.`,
+      placeholder: "Ваш ответ",
+      got: "🙏 Спасибо, прочитаем!",
+      late: "Этот опрос уже закончился. Спасибо!",
+    },
     pressedNo: "Хорошо, не будем.",
     pressedOff: "🔕 Такие напоминания больше не придут. Включить их снова можно в профиле.",
     pressedStage: (label: string) => `✓ Отмечено: ${label}.`,
@@ -167,6 +213,7 @@ const T = {
       custom: "Своё",
       contact_check: "Удалось связаться?",
       digest: "Новые вакансии",
+      survey: "Опрос",
     } as Record<Kind, string>,
     stages: {
       liked: "нравится",
@@ -253,6 +300,48 @@ const T = {
     done: "✅ Дайын",
     snooze: "⏰ Бір сағаттан кейін",
     off: "🔕 Мұндайларды жібермеу",
+    survey: {
+      intro: "👋 Бір қысқа сұрақ, жауабыңыз Vacante-ті ыңғайлы етуге көмектеседі.",
+      questions: {
+        not_applied: "Профиль жасадыңыз, бірақ әлі өтінім жібермедіңіз. Не кедергі?",
+        applied: "Шақыруды тезірек алуға не көмектесер еді?",
+        invited: "Бос орын сұхбатта айтылғанмен сәйкес келді ме?",
+        hired: "🎉 Жұмысқа орналасуыңызбен құттықтаймыз! Не көбірек көмектесті?",
+      } as Record<BotSegment, string>,
+      answers: {
+        none_fit: "Лайық бос орын жоқ",
+        far: "Үйден алыс",
+        pay: "Жалақы аз",
+        how: "Өтінімді қалай жіберу түсініксіз",
+        shy: "Бірінші жазуға ыңғайсыз",
+        look: "Әзірге қарап жүрмін",
+        more_near: "Жақын жерде көбірек бос орын",
+        answers: "Жұмыс берушілер жауап берсе",
+        what_write: "Не жазу керегі туралы кеңес",
+        trusted: "Тексерілген жұмыс берушілер",
+        profile: "Профильге көмек",
+        ok: "Бәрі жақсы",
+        match: "Иә, бәрі сәйкес",
+        terms: "Кесте не шарттар басқа",
+        closed: "Бос орын жабылып қалған",
+        skipped: "Сұхбатқа бармадым",
+        near: "Үйге жақын бос орындар",
+        fast: "Жылдам өтінім",
+        reminders: "Еске салғыштар",
+        digest: "Боттағы іріктеме",
+        other: "Басқа",
+      } as Record<string, string>,
+      payInvited: "Жалақы басқа",
+      text: "✍️ Өз сөзіңізбен",
+      more: "✍️ Толығырақ айту",
+      off: "🔕 Сұрамаңыз",
+      thanks: (answer: string) => `✓ ${answer}. Рахмет!`,
+      offDone: "🔕 Жарайды, енді сұрамаймыз.",
+      ask: `${SURVEY_ASK.kk}: оны бір хабарламамен жазыңыз, оны Vacante командасы оқиды.`,
+      placeholder: "Жауабыңыз",
+      got: "🙏 Рахмет, оқимыз!",
+      late: "Бұл сауалнама аяқталды. Рахмет!",
+    },
     pressedNo: "Жарайды, керек емес.",
     pressedOff: "🔕 Мұндай еске салғыштар енді келмейді. Оларды профильде қайта қосуға болады.",
     pressedStage: (label: string) => `✓ Белгіленді: ${label}.`,
@@ -293,6 +382,7 @@ const T = {
       custom: "Өзімдікі",
       contact_check: "Байланыса алдыңыз ба?",
       digest: "Жаңа бос орындар",
+      survey: "Сауалнама",
     } as Record<Kind, string>,
     stages: {
       liked: "ұнайды",
@@ -419,6 +509,23 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
   return { text: lines.join("\n"), keyboard };
 }
 
+/** Этап в кнопках опроса одной буквой: нажатие сохраняет ответ на тот вопрос, который человек видел. */
+const SEG_CODE: Record<BotSegment, string> = { not_applied: "n", applied: "a", invited: "i", hired: "h" };
+const SEG_OF = Object.fromEntries(Object.entries(SEG_CODE).map(([s, c]) => [c, s as BotSegment])) as Record<string, BotSegment>;
+
+/** Вопрос опроса: по этапу человека сейчас, ответы кнопками по два в ряд, «Своими словами» и «Не спрашивать». */
+function surveyMessage(deps: BotDeps, r: ReminderRow, t: Texts): Message | null {
+  if (!getProfile(deps.db, r.seeker_id)) return null;
+  const segment = segmentOf(deps.db, r.seeker_id);
+  const c = SEG_CODE[segment];
+  const label = (code: string) => (code === "pay" && segment === "invited" ? t.survey.payInvited : t.survey.answers[code]!);
+  const buttons = BOT_SEGMENTS[segment].map((code) => ({ text: label(code), callback_data: cb(r, `q${c}_${code}`) }));
+  const keyboard: Button[][] = [];
+  for (let i = 0; i < buttons.length; i += 2) keyboard.push(buttons.slice(i, i + 2));
+  keyboard.push([{ text: t.survey.text, callback_data: cb(r, `t${c}`) }], [{ text: t.survey.off, callback_data: cb(r, "off") }]);
+  return { text: `${t.survey.intro}\n\n${t.survey.questions[segment]}`, keyboard };
+}
+
 export async function render(deps: BotDeps, r: ReminderRow, now: number): Promise<Message | null> {
   const seeker = getSeeker(deps.db, r.seeker_id);
   if (!seeker) return null;
@@ -525,6 +632,8 @@ export async function render(deps: BotDeps, r: ReminderRow, now: number): Promis
       return { text: t.profile, keyboard: [[{ text: t.record, callback_data: cb(r, "video") }], ...off] };
     case "digest":
       return digestMessage(deps, r, t, lang, now);
+    case "survey":
+      return surveyMessage(deps, r, t);
     case "week": {
       const monday = weekStart(Date.parse(r.due_at));
       const n = weekNumbers(deps.db, r.seeker_id, iso(monday - 7 * DAY_MS), iso(monday));
@@ -564,6 +673,8 @@ const PRIORITY: Record<Kind, number> = {
   status_check: 6,
   write_again: 7,
   profile: 8,
+  // Вопрос опроса раз за волну важнее подборки: подборка придёт и завтра
+  survey: 8.5,
   // Подборка — подсказка: в день уходит одна из них, и «Что с откликом?» по конкретной вакансии важнее
   digest: 9,
   week: 10,
@@ -583,7 +694,7 @@ export function inWindow(kind: Kind, now: number): boolean {
  * Подсказки, которые могут подождать: из них в бот уходит одна в день, чтобы второе место
  * осталось собеседованию, первому рабочему дню или своему напоминанию.
  */
-const NUDGES: readonly Kind[] = ["status_check", "write_again", "profile", "week", "digest"];
+const NUDGES: readonly Kind[] = ["status_check", "write_again", "profile", "week", "digest", "survey"];
 
 /**
  * Отправляет в бот напоминания, которым пора: по одному человеку, важные первыми, не больше двух
@@ -738,9 +849,11 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
 
   const [, rawId = "", action = ""] = (q.data ?? "").split(":");
   const r = seeker ? getReminder(db, seeker.id, Number(rawId)) : undefined;
-  // «Не присылать подборку» работает и вечером, когда сама подборка уже закрылась
+  // «Не присылать подборку» работает и вечером, когда сама подборка уже закрылась.
+  // На вопрос опроса можно ответить и после срока, а «Рассказать подробнее» — после ответа кнопкой
   const lateOff = r?.kind === "digest" && action === "off";
-  if (!r || (!isActive(r, now) && !lateOff)) {
+  const lateSurvey = r?.kind === "survey" && surveyOpen(r, now);
+  if (!r || (!isActive(r, now) && !lateOff && !lateSurvey)) {
     await answer(t.stale);
     if (q.message) await call("editMessageReplyMarkup", { chat_id: q.message.chat.id, message_id: q.message.message_id });
     return;
@@ -748,7 +861,36 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
   const close = (kind: "done" | "dismiss") => actOn(db, r.seeker_id, r.id, { kind }, now);
   const a = r.application_id ? getApplication(db, r.seeker_id, r.application_id) : undefined;
 
-  if (action === "no") {
+  const survey = r.kind === "survey" ? /^(q|t)([naih])(?:_(\w+))?$/.exec(action) : null;
+  if (survey && SEG_OF[survey[2]!]) {
+    const segment = SEG_OF[survey[2]!]!;
+    const code = survey[3];
+    if (survey[1] === "q" && code) {
+      if (!saveAnswer(db, r.seeker_id, segment, code, now)) return void (await answer());
+      if (isActive(r, now)) close("done");
+      const label = code === "pay" && segment === "invited" ? t.survey.payInvited : t.survey.answers[code]!;
+      await answer();
+      // Вопрос и выбранный ответ остаются, кнопки сменяются одной: «Рассказать подробнее»
+      if (q.message?.text) {
+        await call("editMessageText", {
+          chat_id: q.message.chat.id,
+          message_id: q.message.message_id,
+          text: `${q.message.text}\n\n${t.survey.thanks(label)}`,
+          reply_markup: { inline_keyboard: [[{ text: t.survey.more, callback_data: cb(r, `t${survey[2]}`) }]] },
+        });
+      }
+    } else if (survey[1] === "t") {
+      askText(db, r.seeker_id, segment, now);
+      if (isActive(r, now)) close("done");
+      await answer();
+      if (q.message) await call("editMessageReplyMarkup", { chat_id: q.message.chat.id, message_id: q.message.message_id });
+      await call("sendMessage", {
+        chat_id: r.seeker_id,
+        text: t.survey.ask,
+        reply_markup: { force_reply: true, input_field_placeholder: t.survey.placeholder },
+      });
+    } else await answer();
+  } else if (action === "no") {
     close("dismiss");
     await answer();
     await mark(t.pressedNo);
@@ -763,7 +905,7 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
     const group = groupOf(r.kind);
     if (group) turnOff(db, r.seeker_id, group, now);
     await answer();
-    await mark(t.pressedOff);
+    await mark(r.kind === "survey" ? t.survey.offDone : t.pressedOff);
   } else if (STAGE_OF[action] && a) {
     const stage = STAGE_OF[action]!;
     patchApplication(db, r.seeker_id, a.id, { stage }, "seeker", now);
@@ -806,6 +948,12 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
   } else {
     await answer();
   }
+}
+
+/** Ответ своими словами на сообщение «✍️ Ответ на опрос…»: сохранить и ответить, что прочитаем. */
+export function surveyReply(deps: BotDeps, userId: number, text: string, fallbackLang: Lang): string {
+  const t = T[getSeeker(deps.db, userId)?.lang ?? fallbackLang];
+  return saveText(deps.db, userId, text, deps.now()) ? t.survey.got : t.survey.late;
 }
 
 /** Пункт списка: «Официант, Кафе «Луна»». */

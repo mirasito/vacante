@@ -175,6 +175,7 @@ td.nowrap { white-space: nowrap; }
     <button type="button" role="tab" data-tab="crm" aria-selected="false">CRM заведений</button>
     <button type="button" role="tab" data-tab="jobs" aria-selected="false">Работодатели в боте</button>
     <button type="button" role="tab" data-tab="reports" aria-selected="false">Жалобы<span id="reports-badge"></span></button>
+    <button type="button" role="tab" data-tab="survey" aria-selected="false">Опрос</button>
     <button type="button" role="tab" data-tab="logins" aria-selected="false">Входы</button>
   </nav>
   <div id="tab-stats">
@@ -374,6 +375,18 @@ td.nowrap { white-space: nowrap; }
     <thead><tr><th>Когда</th><th>Повод</th><th>Вакансия</th><th>Что написал</th><th>От кого</th><th class="n">Модераторам</th><th>Статус</th></tr></thead>
     <tbody><tr><td colspan="7" class="quiet">Загружаю…</td></tr></tbody>
   </table></div>
+  </div>
+
+  <div id="tab-survey" hidden>
+  <p class="quiet">Опрос соискателей: в боте один вопрос на человека за волну, по тому, где он сейчас (профиль без откликов, отклики без приглашений, пригласили, вышел на работу). В приложении — карточка «Что помешало откликнуться?» после окна отклика, закрытого без отправки: там только числа, без людей. Ответы своими словами видны только здесь, без имён и номеров.</p>
+  <p class="err" id="survey-error" hidden></p>
+  <p id="survey-summary"></p>
+  <h2>Бот</h2>
+  <div id="survey-bot"><p class="quiet">Загружаю…</p></div>
+  <h2>Приложение: «Что помешало откликнуться?»</h2>
+  <div id="survey-app"></div>
+  <h2>Своими словами</h2>
+  <div class="scroll"><table id="survey-texts"><thead><tr><th>Когда</th><th>Вопрос</th><th>Ответ кнопкой</th><th>Что написал</th></tr></thead><tbody></tbody></table></div>
   </div>
 
   <div id="tab-jobs" hidden>
@@ -661,16 +674,17 @@ td.nowrap { white-space: nowrap; }
     }
 
     renderCrm(data.crm || [], now, data.crm_api);
-    let jobsLoaded = false, empLoaded = false, funnelLoaded = false, skLoaded = false, loginsLoaded = false, chatsLoaded = false;
+    let jobsLoaded = false, empLoaded = false, funnelLoaded = false, skLoaded = false, loginsLoaded = false, chatsLoaded = false, surveyLoaded = false;
     // Жалобы грузим сразу: число новых видно на вкладке, не открывая её
     if (data.reports_api) renderReports(data.reports_api);
     document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
       document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-      for (const tab of ["stats", "funnel", "sk", "chats", "emp", "crm", "jobs", "reports", "logins"]) $("#tab-" + tab).hidden = b.dataset.tab !== tab;
+      for (const tab of ["stats", "funnel", "sk", "chats", "emp", "crm", "jobs", "reports", "survey", "logins"]) $("#tab-" + tab).hidden = b.dataset.tab !== tab;
       if (b.dataset.tab === "funnel" && !funnelLoaded && data.funnel_api) { funnelLoaded = true; renderFunnel(data.funnel_api); }
       if (b.dataset.tab === "sk" && !skLoaded && data.seekers_api) { skLoaded = true; renderSeekers(data.seekers_api); }
       if (b.dataset.tab === "chats" && !chatsLoaded && data.chats_api) { chatsLoaded = true; renderChats(data.chats_api); }
       if (b.dataset.tab === "logins" && !loginsLoaded && data.logins_api) { loginsLoaded = true; renderLogins(data.logins_api); }
+      if (b.dataset.tab === "survey" && !surveyLoaded && data.survey_api) { surveyLoaded = true; renderSurvey(data.survey_api); }
       if (b.dataset.tab === "jobs" && !jobsLoaded && data.jobs_api) { jobsLoaded = true; renderJobs(data.jobs_api, data.cities || {}); }
       if (b.dataset.tab === "emp" && !empLoaded && data.employers_api) { empLoaded = true; renderEmployers(data.employers_api, data.cities || {}, data.crm_api); }
     }));
@@ -798,6 +812,52 @@ td.nowrap { white-space: nowrap; }
     $("#logins-table tbody").innerHTML = rows.map((r) =>
       `<tr><td>${esc(when(r.at))}</td><td>${label[r.result] || esc(r.result)}</td><td>${esc(r.ip)}</td><td>${esc(r.ua)}</td><td>${esc(r.path)}</td></tr>`).join("")
       || `<tr><td colspan="5" class="quiet">Записей пока нет</td></tr>`;
+  }
+  // Опрос соискателей (server/src/survey.ts): подписи вопросов и ответов — как в боте (server/src/reminder-bot.ts)
+  // и в карточке приложения (app/src/SurveyCard.tsx)
+  const SURVEY_Q = {
+    not_applied: "Профиль есть, откликов нет: что мешает?",
+    applied: "Откликался: что помогло бы быстрее получить приглашение?",
+    invited: "Пригласили: вакансия совпала с тем, что сказали?",
+    hired: "Вышел на работу: что больше всего помогло?",
+    sheet_close: "Закрыл окно отклика: что помешало?",
+  };
+  const SURVEY_A = {
+    none_fit: "Нет подходящих вакансий", far: "Далеко от дома", pay: "Мало платят / зарплата другая", how: "Непонятно, как откликнуться",
+    shy: "Неловко писать первым", look: "Пока просто смотрю", more_near: "Больше вакансий рядом", answers: "Чтобы работодатели отвечали",
+    what_write: "Подсказка / не знаю, что написать", trusted: "Проверенные работодатели", profile: "Помощь с профилем / профиль",
+    ok: "Всё и так хорошо", match: "Да, всё совпало", terms: "График или условия другие", closed: "Вакансию уже закрыли",
+    skipped: "Не пошёл на собеседование", near: "Вакансии рядом с домом", fast: "Быстрый отклик", reminders: "Напоминания",
+    digest: "Подборка в боте", other: "Другое", not_fit: "Вакансия не подошла", no_answer: "Всё равно не ответят",
+    no_whatsapp: "Нет номера или WhatsApp", later: "Откликнусь позже", "": "только словами",
+  };
+  function surveyBlocks(rows) {
+    const by = {};
+    for (const r of rows) (by[r.segment] ||= []).push(r);
+    return Object.entries(by).map(([seg, list]) => {
+      const total = list.reduce((s, r) => s + r.n, 0);
+      return `<p><b>${esc(SURVEY_Q[seg] || seg)}</b> <span class="quiet">ответов: ${num(total)}</span></p>
+        <ul class="list">${list.map((r) => `<li><span>${esc(SURVEY_A[r.answer] ?? r.answer)}</span><span class="num">${num(r.n)} · ${Math.round((r.n / total) * 100)}%</span></li>`).join("")}</ul>`;
+    }).join("") || `<p class="quiet">Ответов пока нет</p>`;
+  }
+  async function renderSurvey(api) {
+    let d;
+    try {
+      d = await crmFetch(api);
+    } catch (e) {
+      $("#survey-error").hidden = false;
+      $("#survey-error").textContent = `Сервер не ответил (${e.message}). Если вкладка новая, сервер ещё выкладывается: попробуйте через 10 минут.`;
+      $("#survey-bot").innerHTML = "";
+      return;
+    }
+    const answered = d.bot.filter((r) => r.answer).reduce((s, r) => s + r.n, 0);
+    $("#survey-summary").textContent = `Волна ${d.wave.from} — ${d.wave.until}: вопрос в боте ушёл ${num(d.sent)} людям, ответили кнопкой ${num(answered)}, своими словами ${num(d.texts.length)}.`;
+    $("#survey-bot").innerHTML = surveyBlocks(d.bot);
+    $("#survey-app").innerHTML = surveyBlocks(d.app);
+    const when = (iso) => new Date(iso).toLocaleString("ru-RU", { timeZone: "Asia/Almaty", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    $("#survey-texts tbody").innerHTML = d.texts.map((r) =>
+      `<tr><td class="nowrap">${esc(when(r.at))}</td><td>${esc(SURVEY_Q[r.segment] || r.segment)}</td><td>${esc(SURVEY_A[r.answer] ?? r.answer)}</td><td>${esc(r.text)}</td></tr>`).join("")
+      || `<tr><td colspan="4" class="quiet">Пока никто не написал</td></tr>`;
   }
   // Жалобы соискателей на вакансии (server/src/reports.ts): список и отметка «Разобрано» тем же ключом, что у CRM
   const REPORT_REASON = {

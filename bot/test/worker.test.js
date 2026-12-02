@@ -1099,6 +1099,11 @@ test("профиль компании /company, ответы на вопросы
   // Ответ на другое сообщение бота — не серверу
   await post(env, { message: { chat, from: boss, text: "привет", reply_to_message: { text: "Как вас зовут?" } } });
   assert.equal(relayed().length, 3);
+  // Ответ своими словами на опрос (server/src/survey.ts) — серверу, на обоих языках
+  await post(env, { message: { chat, from: boss, text: "Мало вакансий рядом", reply_to_message: { text: "✍️ Ответ на опрос: напишите…" } } });
+  await post(env, { message: { chat, from: boss, text: "Жақын жерде аз", reply_to_message: { text: "✍️ Сауалнамаға жауап: оны…" } } });
+  assert.equal(relayed().length, 5);
+  assert.equal(relayed()[4].body.message.text, "Жақын жерде аз");
 });
 
 // initData, подписанные токеном бота, как их присылает Telegram в Mini App

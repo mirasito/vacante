@@ -6,6 +6,7 @@ import { weekNumbers } from "./applications.ts";
 import { tx, type Db } from "./db.ts";
 import { HttpError } from "./http.ts";
 import { iso } from "./seekers.ts";
+import { FRESH_DAYS, WAVE } from "./survey.ts";
 import { DAY_MS, dayStartOf, localDay, localDayStart, localHour, weekStart } from "./time.ts";
 
 export const KINDS = [
@@ -20,6 +21,7 @@ export const KINDS = [
   "custom",
   "contact_check",
   "digest",
+  "survey",
 ] as const;
 export type Kind = (typeof KINDS)[number];
 
@@ -31,6 +33,8 @@ export const GROUPS = {
   profile: ["profile"],
   week: ["week"],
   digest: ["digest"],
+  // Опрос (survey.ts): «🔕 Не спрашивать» под вопросом. В приложении такой группы нет
+  survey: ["survey"],
 } as const satisfies Record<string, readonly Kind[]>;
 export type Group = keyof typeof GROUPS;
 export const GROUP_NAMES = Object.keys(GROUPS) as Group[];
@@ -242,6 +246,15 @@ function wanted(db: Db, seekerId: number, now: number): Wanted[] {
         expires: localDayStart(now) + DIGEST.until * HOUR,
         late: (DIGEST.until - DIGEST.hour) * HOUR,
       });
+    }
+    // Опрос (survey.ts): один вопрос за волну, не раньше чем через FRESH_DAYS после профиля. В первый день волны — с 10:00
+    const waveStart = Date.parse(`${WAVE.from}T10:00:00+05:00`);
+    const waveEnd = Date.parse(`${WAVE.until}T00:00:00+05:00`);
+    if (seeker.profile && now < waveEnd) {
+      const due = Math.max(created + FRESH_DAYS * DAY_MS, waveStart);
+      if (due < waveEnd) {
+        out.push({ key: `survey:${WAVE.id}`, kind: "survey", application_id: null, due, expires: Math.min(due + 7 * DAY_MS, waveEnd), late: 14 * DAY_MS });
+      }
     }
     // Итог недели: в понедельник в 10:00, если профиль появился раньше и на прошлой неделе что-то было
     const monday = weekStart(now);
@@ -473,7 +486,7 @@ export function listReminders(db: Db, seekerId: number, now: number): { reminder
   expire(db, now, seekerId);
   const rows = db
     .prepare(
-      `SELECT * FROM reminders WHERE seeker_id = ? AND kind != 'digest' AND coalesce(key, '') NOT LIKE '${DAY1}%' AND (
+      `SELECT * FROM reminders WHERE seeker_id = ? AND kind NOT IN ('digest', 'survey') AND coalesce(key, '') NOT LIKE '${DAY1}%' AND (
          (status IN ('waiting', 'sent') AND (expires_at IS NULL OR expires_at > ?))
          OR (updated_at >= ? AND NOT (status = 'dismissed' AND closed_by = 'system'))
        ) ORDER BY due_at`,

@@ -52,6 +52,7 @@ import {
   type HomeScreen,
 } from './src/platform';
 import { Onboarding } from './src/Onboarding';
+import { SURVEY_WAVE, SurveyCard, surveyOn } from './src/SurveyCard';
 import { findLaunched, findOnPages } from './src/openFromLink';
 import { dayOf, nextOpen, type Opens } from './src/opens';
 import { ProfileTab } from './src/profile/ProfileTab';
@@ -130,6 +131,8 @@ type Prefs = {
   ref?: string;
   /** Откуда человек пришёл в первый раз: метка источника из ссылки запуска (канал, реклама, видео). */
   source?: string;
+  /** Волна опроса, на карточку которой уже ответили или закрыли её (src/SurveyCard.tsx). */
+  survey?: string;
 };
 type TabName = 'feed' | 'applications' | 'reminders' | 'chats' | 'profile';
 /**
@@ -228,6 +231,14 @@ function Main() {
   const [inviteOpen, setInviteOpen] = useState(false);
   const [reportFor, setReportFor] = useState<Vacancy | null>(null);
   const seenCity = useRef<string | null>(null);
+  // Опрос: в этом окне отклика человек открыл WhatsApp, звонок или пост или отметил отправку; surveyAsk — показать карточку
+  const sheetActed = useRef(false);
+  const [surveyAsk, setSurveyAsk] = useState(false);
+  // Ответили или закрыли: на этом устройстве в эту волну больше не спрашиваем
+  const closeSurvey = useCallback(() => {
+    setSurveyAsk(false);
+    setPrefs((p) => ({ ...p, survey: SURVEY_WAVE.id }));
+  }, []);
   // Шаг назад внутри вкладки «Профиль» (анкета); null — назад некуда, уходим в ленту
   const profileBack = useRef<(() => boolean) | null>(null);
   // Вакансия из ссылки запуска: открываем один раз, когда загрузится лента города
@@ -643,12 +654,19 @@ function Main() {
   /** Закрыть окно отклика. Пришли по ссылке на отклик и не отправили — остаётся карточка вакансии, а не лента. */
   const closeApplying = () => {
     const card = applying?.fromLink ? applying.full : undefined;
+    // Закрыл, ничего не открыв и не отправив, — под лентой один раз спросим, что помешало (опрос, src/SurveyCard.tsx).
+    // Второй шанс при запуске и готовый текст из напоминания не в счёт: там человек уже пробовал
+    if (applying && !sheetActed.current && !applying.resume && !applying.preset && prefs.survey !== SURVEY_WAVE.id && surveyOn()) {
+      setSurveyAsk(true);
+    }
+    sheetActed.current = false;
     setApplying(null);
     if (card) setOpen(card);
   };
 
   const onSent = async (method: Method, app: Application | null, link: boolean) => {
     if (!applying) return;
+    sheetActed.current = true;
     // Отклик отправлен: карточку этой вакансии после окна уже не показываем
     setApplying((a) => (a ? { ...a, fromLink: false } : a));
     if (tracker === 'server' && app) {
@@ -672,6 +690,7 @@ function Main() {
    */
   const onTried = (m: Method | null, app: Application | null) => {
     if (!applying) return;
+    if (m) sheetActed.current = true;
     if (tracker === 'server') {
       if (app) markTried(app.id, m).then((r) => putApp(r.application, r.summary), () => undefined);
       return;
@@ -1140,7 +1159,9 @@ function Main() {
                 {history.length ? <Button c={c} ghost icon="undo" label={t('undo')} onPress={undo} /> : null}
               </Empty>
             )}
-            {feed && cards.length && !prefs.hint ? (
+            {surveyAsk && prefs.survey !== SURVEY_WAVE.id ? (
+              <SurveyCard c={c} lang={lang} onDone={closeSurvey} />
+            ) : feed && cards.length && !prefs.hint ? (
               <View style={[styles.hint, { backgroundColor: c.strong }]}>
                 <Text style={[styles.hintText, { color: c.onStrong }]}>{t('hint')}</Text>
                 <Pressable onPress={() => setPref({ hint: true })} hitSlop={8} accessibilityRole="button" style={styles.hintButton}>

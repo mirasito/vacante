@@ -84,7 +84,7 @@ def test_caption_has_the_rest_escaped():
 
 def test_post_is_picture_with_map_button():
     v = make(10, "Кафе «Зерно» ищет бариста, 12 000 тг за смену\n📍 Адрес: г. Алматы, ул. Жибек Жолы, 65А (Арбат)")
-    post = autopost.make_post(v, "https://vacante.kz")
+    post = autopost.make_post(v, "https://vacante.kz", now=datetime(2026, 12, 2, 6, tzinfo=timezone.utc))
     assert post.photo.startswith(b"\x89PNG")
     # Первая кнопка открывает эту вакансию в мини-приложении, с меткой «свои каналы» для воронки.
     # «Подробнее» ведёт на сайт с метками utm: по ним Метрика видит, что человек пришёл из поста в канале
@@ -100,9 +100,36 @@ def test_post_has_one_apply_button_even_when_original_post_has_contacts():
     # В посте есть WhatsApp и телефон, но под вакансией одна кнопка отклика: она ведёт в приложение, где человек
     # делает профиль и пишет работодателю в WhatsApp со ссылкой на него. Прямых кнопок мимо приложения нет
     v = replace(make(14, "Кафе «Зерно» ищет бариста"), contact=["whatsapp", "phone"])
-    assert autopost.make_post(v, "https://vacante.kz").buttons == [
-        ("✉️ Откликнуться", "https://t.me/vacantekz_bot?startapp=stg_a_almaty_chan-14"),
+    for day in (2, 10):
+        assert autopost.make_post(v, "https://vacante.kz", now=datetime(2026, 12, day, 6, tzinfo=timezone.utc)).buttons == [
+            ("✉️ Откликнуться", "https://t.me/vacantekz_bot?startapp=stg_a_almaty_chan-14"),
+            ("👆 Подробнее", "https://vacante.kz/v/chan-14/" + UTM_POST + "almaty")]
+
+
+def test_week_of_direct_buttons_in_almaty_channel_with_astana_to_compare():
+    # 03.12–09.12 под постом канала Алматы с контактами — WhatsApp и звонок через сервер и «С профилем», метка tgt;
+    # Астана в эту неделю с одной кнопкой, но своей меткой tgc. Остальные города как раньше
+    week = datetime(2026, 12, 3, 4, tzinfo=timezone.utc)  # 09:00 в Алматы
+    v = replace(make(14, "Кафе «Зерно» ищет бариста"), contact=["whatsapp", "phone"])
+    assert autopost.make_post(v, "https://vacante.kz", now=week).buttons == [
+        ("💬 WhatsApp", "https://api.vacante.kz/go/chan-14/wa?s=tgt&t=%D0%91%D0%B0%D1%80%D0%B8%D1%81%D1%82%D0%B0"),
+        ("📞 Позвонить", "https://api.vacante.kz/go/chan-14/call?s=tgt&t=%D0%91%D0%B0%D1%80%D0%B8%D1%81%D1%82%D0%B0"),
+        ("👤 С профилем", "https://t.me/vacantekz_bot?startapp=stgtpf_a_almaty_chan-14"),
         ("👆 Подробнее", "https://vacante.kz/v/chan-14/" + UTM_POST + "almaty")]
+    # Без контактов в посте — прежняя кнопка в приложение, с меткой теста
+    plain = make(17, "Кафе «Зерно» ищет бариста")
+    assert autopost.make_post(plain, "https://vacante.kz", now=week).buttons[0] == (
+        "✉️ Откликнуться", "https://t.me/vacantekz_bot?startapp=stgt_a_almaty_chan-17")
+    astana = replace(make(16, "Ресторан «Луна» ищет повара", city="astana"), contact=["whatsapp"])
+    assert autopost.make_post(astana, "https://vacante.kz", now=week).buttons[0] == (
+        "✉️ Откликнуться", "https://t.me/vacantekz_bot?startapp=stgc_a_astana_chan-16")
+    shymkent = replace(make(18, "Кафе «Зерно» ищет бариста", city="shymkent"), contact=["whatsapp"])
+    assert autopost.make_post(shymkent, "https://vacante.kz", now=week).buttons[0] == (
+        "✉️ Откликнуться", "https://t.me/vacantekz_bot?startapp=stg_a_shymkent_chan-18")
+    # Последний день теста — 09.12 по Алматы, 10.12 уже как раньше
+    assert autopost.trial_label("almaty", datetime(2026, 12, 9, 18, 59, tzinfo=timezone.utc)) == "tgt"
+    assert autopost.trial_label("almaty", datetime(2026, 12, 9, 19, 0, tzinfo=timezone.utc)) is None
+    assert autopost.trial_label("almaty", datetime(2026, 12, 2, 18, 59, tzinfo=timezone.utc)) is None
 
 
 def test_post_without_apply_button_when_link_is_too_long():

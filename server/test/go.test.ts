@@ -396,8 +396,9 @@ test("разных источников визита и мест кнопки з
   const SITE_VIAS = ["direct", "other", "google", "yandex", "bing", "ddg", "chatgpt", "perplex", "gemini", "copilot", "claude", "tg", "ig", "2gis"];
   for (const via of SITE_VIAS) await beacon(s, { id: "hh-2", kind: "hh", via, s: "web" });
   assert.deepEqual(clicks(s, "vacancy_id = 'hh-2'").map((r) => [r.via, r.source, r.n]), [...SITE_VIAS].sort().map((via) => [via, "web", 1]));
-  for (const place of ["web", "tg", "bot", "app"]) await beacon(s, { id: "hh-3", kind: "hh", s: place });
-  assert.deepEqual(clicks(s, "vacancy_id = 'hh-3'").map((r) => r.source), ["app", "bot", "tg", "web"]);
+  // tgt и tgc — неделя прямых кнопок под постами (Алматы и Астана для сравнения)
+  for (const place of ["web", "tg", "bot", "app", "tgt", "tgc"]) await beacon(s, { id: "hh-3", kind: "hh", s: place });
+  assert.deepEqual(clicks(s, "vacancy_id = 'hh-3'").map((r) => r.source), ["app", "bot", "tg", "tgc", "tgt", "web"]);
   // Всего за день: 40 источников визита (other среди них) и 40 мест кнопки, не считая other
   assert.equal(distinct("via"), LABELS_PER_DAY);
   assert.equal(distinct("source"), LABELS_PER_DAY + 1);

@@ -23,13 +23,14 @@
   {% set has_map = vacancies | selectattr("lat") | first %}
   {% if show_shifts or has_map %}
   <div class="chips">
+    {# Та же карта, что «На карте» над списком: здесь её видно сразу, рядом с поиском. Первой в ряду: на телефоне
+       обе кнопки в ширину не помещаются, и карта второй была видна только наполовину #}
+    {% if has_map %}<button type="button" id="map-chip" class="chip map-chip" hidden>🗺 {{ t("Вакансии на карте") }}</button>{% endif %}
     {% if show_shifts %}
     <nav aria-label="{{ t("Подработка и смены") }}">
       <a class="chip shifts{% if shifts_page %} on{% endif %}"{% if shifts_page %} aria-current="page"{% endif %} href="{{ home }}/{% if city %}{{ city }}/{% endif %}{% if not shifts_page %}{{ SHIFTS }}/{% endif %}">⚡ {{ t("Подработка и смены") }}</a>
     </nav>
     {% endif %}
-    {# Та же карта, что «На карте» над списком: здесь её видно сразу, рядом с поиском #}
-    {% if has_map %}<button type="button" id="map-chip" class="chip map-chip" hidden>🗺 {{ t("Вакансии на карте") }}</button>{% endif %}
   </div>
   {% endif %}
   {% if category %}

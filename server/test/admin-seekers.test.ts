@@ -43,6 +43,9 @@ test("админка видит заполненные профили с тел�
   assert.equal(one.city, "Алматы");
   assert.equal(one.phone, "+7 701 234 56 78");
   assert.equal(one.experience, "1–3 года");
+  // Полная анкета без кружка, фото, мест работы и «о себе»: 25 + детали 15 + телефон 5
+  assert.equal(one.full, true);
+  assert.equal(one.strength, 45);
   assert.equal(one.sent, 0);
   assert.equal(one.photo, false);
   assert.equal(one.video, null);
@@ -60,5 +63,23 @@ test("без секрета админки список закрыт", async () 
   const s = await startServer();
   started.push(s);
   assert.equal((await s.call("GET", "/admin/seekers", { headers: admin })).status, 503);
+  await s.close();
+});
+
+test("короткая анкета из отклика видна как короткая: без опыта, графика и выхода", async () => {
+  const s = await startServer({ now: () => NOW }, { CRM_KEY: KEY, PROFILES_OPEN: "1" });
+  started.push(s);
+  const auth = { authorization: `tma ${initDataFor(AIGERIM, NOW / 1000 - 60)}` };
+  const quick = { name: "Айгерим", city: "almaty", roles: ["Бариста"], phone: "+77012345678" };
+  const put = await s.call("PUT", "/me/profile", { headers: auth, body: { profile: quick, consent: CONSENT } });
+  assert.equal(put.status, 201, JSON.stringify(put.json));
+
+  const one = (await s.call("GET", "/admin/seekers", { headers: admin })).json.seekers[0];
+  assert.equal(one.full, false);
+  assert.equal(one.experience, null);
+  assert.equal(one.employment, null);
+  assert.equal(one.start, null);
+  assert.deepEqual(one.jobs, []);
+  assert.equal(one.strength, 30);
   await s.close();
 });

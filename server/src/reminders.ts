@@ -19,6 +19,7 @@ export const KINDS = [
   "week",
   "custom",
   "contact_check",
+  "digest",
 ] as const;
 export type Kind = (typeof KINDS)[number];
 
@@ -29,6 +30,7 @@ export const GROUPS = {
   start: ["start_eve"],
   profile: ["profile"],
   week: ["week"],
+  digest: ["digest"],
 } as const satisfies Record<string, readonly Kind[]>;
 export type Group = keyof typeof GROUPS;
 export const GROUP_NAMES = Object.keys(GROUPS) as Group[];
@@ -71,6 +73,11 @@ export const MAX_TEXT = 120;
 export const WINDOW = { from: 9, to: 21, interviewFrom: 7 };
 /** В бот не больше двух напоминаний в день. */
 export const PER_DAY = 2;
+/**
+ * Подборка новых вакансий по профессиям из профиля: раз в день в 11:00, до 20:00 ещё можно отправить.
+ * Первая — на следующий день после профиля: в день профиля человек и так листает ленту.
+ */
+export const DIGEST = { hour: 11, until: 20, fresh: 12 * HOUR };
 
 const ACTIVE: readonly Stage[] = ["liked", "sent", "seen", "invited", "interview", "offer"];
 
@@ -205,9 +212,25 @@ function wanted(db: Db, seekerId: number, now: number): Wanted[] {
     .get(seekerId) as { created_at: string; profile: number; video: number } | undefined;
   if (seeker) {
     const created = Date.parse(seeker.created_at);
-    // Кружок: на следующий день после профиля, если его так и не записали
-    if (seeker.profile && !seeker.video) {
-      out.push({ key: "profile", kind: "profile", application_id: null, due: created + DAY_MS, expires: created + 4 * DAY_MS, late: 3 * DAY_MS });
+    // Кружок: на следующий день после первого отправленного отклика, если его так и не записали. До 2026-12-02 —
+    // на следующий день после профиля: из 163 таких напоминаний кружок записали после одного, а отклика ещё не было,
+    // и кружок некому было смотреть
+    const firstSent = Math.min(...apps.filter((a) => a.sent_at).map((a) => Date.parse(a.sent_at!)));
+    if (seeker.profile && !seeker.video && Number.isFinite(firstSent)) {
+      out.push({ key: "profile", kind: "profile", application_id: null, due: firstSent + DAY_MS, expires: firstSent + 4 * DAY_MS, late: 3 * DAY_MS });
+    }
+    // Подборка вакансий: каждый день, пока человек не вышел на работу. Пустая (новых по его профессиям нет и
+    // в «Моих» ничего не ждёт отклика) не уходит: reminder-bot.ts её отменяет
+    const digestAt = localDayStart(now) + DIGEST.hour * HOUR;
+    if (seeker.profile && created <= digestAt - DIGEST.fresh && !apps.some((a) => a.stage === "hired")) {
+      out.push({
+        key: `digest:${localDay(digestAt)}`,
+        kind: "digest",
+        application_id: null,
+        due: digestAt,
+        expires: localDayStart(now) + DIGEST.until * HOUR,
+        late: (DIGEST.until - DIGEST.hour) * HOUR,
+      });
     }
     // Итог недели: в понедельник в 10:00, если профиль появился раньше и на прошлой неделе что-то было
     const monday = weekStart(now);
@@ -439,7 +462,7 @@ export function listReminders(db: Db, seekerId: number, now: number): { reminder
   expire(db, now, seekerId);
   const rows = db
     .prepare(
-      `SELECT * FROM reminders WHERE seeker_id = ? AND (
+      `SELECT * FROM reminders WHERE seeker_id = ? AND kind != 'digest' AND (
          (status IN ('waiting', 'sent') AND (expires_at IS NULL OR expires_at > ?))
          OR (updated_at >= ? AND NOT (status = 'dismissed' AND closed_by = 'system'))
        ) ORDER BY due_at`,

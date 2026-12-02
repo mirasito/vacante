@@ -279,15 +279,38 @@ def format_caption(v: Vacancy, urgent: bool = False) -> str:
     return "\n".join(lines)
 
 
+# Неделя прямых кнопок под постами канала Алматы (решение Мираса 02.12.2026; на неделю отменяет решение 16.11,
+# по которому под постом одна кнопка в приложение). Под вакансией из чужого канала с контактами — «💬 WhatsApp»,
+# «📞 Позвонить», «✈️ Telegram» через сервер (/go/, как на сайте: номер приложению и сайту не нужен) и «👤 С профилем».
+# Астана в эту неделю — для сравнения, с прежней одной кнопкой. Свои метки источника, чтобы сравнить нажатия,
+# открытия приложения и отклики: tgt — Алматы в тесте, tgc — Астана. С 10.12 всё само возвращается к одной кнопке
+DIRECT_TEST = {"from": "2026-12-03", "until": "2026-12-10", "labels": {"almaty": "tgt", "astana": "tgc"}}
+DIRECT_TEXT = {"whatsapp": "💬 WhatsApp", "phone": "📞 Позвонить", "telegram": "✈️ Telegram"}
+
+
+def trial_label(city: str | None, now: datetime) -> str | None:
+    """Метка источника поста в неделю теста прямых кнопок (tgt — тест, tgc — сравнение) или None."""
+    day = now.astimezone(LOCAL).date().isoformat()
+    if not DIRECT_TEST["from"] <= day < DIRECT_TEST["until"]:
+        return None
+    return DIRECT_TEST["labels"].get(city or "")
+
+
 def make_post(v: Vacancy, base_url: str, venue: dict | None = None, avatar: bytes | None = None,
-              urgent: bool = False) -> Post:
+              urgent: bool = False, now: datetime | None = None) -> Post:
     buttons = [("👆 Подробнее", launch.utm(f"{base_url}/v/{v.id}/", "channel", "post", v.city))]
+    label = trial_label(v.city, now or datetime.now(timezone.utc))
+    direct_keys = [(DIRECT_TEXT[kind], url) for kind, url in launch.reply_buttons(v, label) if kind in DIRECT_TEXT] \
+        if label == DIRECT_TEST["labels"]["almaty"] else []
     if v.source == direct.SOURCE:
         buttons.append(("✉️ Откликнуться", v.source_url))
+    elif direct_keys:
+        profile = launch.profile_link(v, label)
+        buttons = direct_keys + ([("👤 С профилем", profile)] if profile else []) + buttons
     else:
         # Вакансия из чужого источника: одна кнопка отклика, она открывает окно отклика в мини-приложении.
         # Там человек делает профиль и пишет работодателю в WhatsApp или Telegram со ссылкой на него
-        if url := launch.apply_link(v, launch.OWN_CHANNELS):
+        if url := launch.apply_link(v, label or launch.OWN_CHANNELS):
             buttons.insert(0, ("✉️ Откликнуться", url))
     if url := twogis_url(v):
         buttons.append(("📍 Открыть в 2ГИС", url))
@@ -466,7 +489,7 @@ def run(data_dir: Path, base_url: str, send: Sender, now: datetime | None = None
         # Сначала вакансии от работодателей: они не ждут слота и не сдвигают общую очередь
         for v in direct_due(vacancies, city, state, now):
             urgent = v.is_top(now)
-            ok, message_id = _publish(chat, v, base_url, send, state, stats, data_dir, venue_of.get(v.id), urgent)
+            ok, message_id = _publish(chat, v, base_url, send, state, stats, data_dir, venue_of.get(v.id), now, urgent)
             if ok:
                 stats["direct"] = stats.get("direct", 0) + 1
                 _remember(state, keys_of[v.id], now)
@@ -516,7 +539,7 @@ def run(data_dir: Path, base_url: str, send: Sender, now: datetime | None = None
         if current is None or state.get("slot") == current:
             continue
         v = pick(vacancies, city, state, now, known, keys_of, approved_at)
-        if v is not None and _publish(chat, v, base_url, send, state, stats, data_dir, venue_of.get(v.id))[0]:
+        if v is not None and _publish(chat, v, base_url, send, state, stats, data_dir, venue_of.get(v.id), now)[0]:
             state["slot"] = current
             state["last_at"] = now.isoformat()
             _remember(state, keys_of[v.id], now)
@@ -525,9 +548,9 @@ def run(data_dir: Path, base_url: str, send: Sender, now: datetime | None = None
 
 
 def _publish(chat: str, v: Vacancy, base_url: str, send: Sender, state: dict, stats: dict,
-             data_dir: Path, venue: dict | None, urgent: bool = False) -> tuple[bool, int | None]:
+             data_dir: Path, venue: dict | None, now: datetime, urgent: bool = False) -> tuple[bool, int | None]:
     try:
-        message_id = send(chat, make_post(v, base_url, venue, venues.avatar_bytes(data_dir, venue), urgent))
+        message_id = send(chat, make_post(v, base_url, venue, venues.avatar_bytes(data_dir, venue), urgent, now))
     except (httpx.HTTPError, RuntimeError) as exc:
         log.warning("канал %s: %s", chat, tg.error_text(exc))
         stats["failed"] += 1

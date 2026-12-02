@@ -196,7 +196,20 @@ GROUP BY 1, 2, 3 ORDER BY 1, 4 DESC;
 
 SELECT '--- путь отклика: прямые кнопки связи по дням и месту кнопки, 05.11–25.11 (до и после одной кнопки в каналах 16.11) ---' AS '';
 SELECT day, source, SUM(CASE WHEN kind IN ('wa', 'call', 'tg') THEN n ELSE 0 END) AS direct, SUM(CASE WHEN kind = 'miss' THEN n ELSE 0 END) AS miss
-FROM contact_clicks WHERE day BETWEEN '2026-11-05' AND '2026-11-25' AND source <> 'web' GROUP BY 1, 2 ORDER BY 1, 2;
+FROM contact_clicks WHERE day BETWEEN '2026-11-05' AND '2026-11-25' AND source <> 'web'
+  -- 18.11 и 23.11 — обход роботом под видом браузера (до RobotGuard): в сравнении «до и после» эти дни не считаем
+  AND day NOT IN ('2026-11-18', '2026-11-23') GROUP BY 1, 2 ORDER BY 1, 2;
+
+SELECT '--- неделя прямых кнопок под постами 03.12–09.12: Алматы tgt (WhatsApp/звонок + «С профилем») против Астаны tgc (одна кнопка в приложение) ---' AS '';
+SELECT 'кнопки связи' AS what, source, kind AS step, SUM(n) AS n FROM contact_clicks
+WHERE source IN ('tgt', 'tgc') AND day BETWEEN '2026-12-03' AND '2026-12-09' GROUP BY 1, 2, 3
+UNION ALL
+SELECT 'приложение', source, step, SUM(n) FROM funnel_counts
+WHERE source IN ('tgt', 'tgc', 'tgtpf', 'tgcpf') AND day BETWEEN '2026-12-03' AND '2026-12-09' GROUP BY 1, 2, 3
+UNION ALL
+SELECT 'окно отклика', source, step, SUM(n) FROM apply_steps
+WHERE source IN ('tgt', 'tgc', 'tgtpf', 'tgcpf') AND day BETWEEN '2026-12-03' AND '2026-12-09' GROUP BY 1, 2, 3
+ORDER BY 1, 2, 4 DESC;
 
 -- Дальше — нажатия по вакансиям (vacancy_clicks, миграция 0024). Пока сервер с этой миграцией не выложен,
 -- workflow «Статистика» отрезает файл по строке ниже и пишет об этом в лог: не меняйте её текст.

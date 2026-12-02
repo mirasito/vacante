@@ -48,7 +48,8 @@ export const HIT_VACANCIES = 60;
 export const LABELS_PER_DAY = 40;
 /** Источники визита, которые сайт определяет сам (правила — в скрипте сайта), и места кнопок: им место среди меток дня есть всегда. */
 const KNOWN_VIAS = ["direct", "other", "google", "yandex", "bing", "ddg", "chatgpt", "perplex", "gemini", "copilot", "claude", "tg", "ig", "2gis"];
-const KNOWN_PLACES = ["web", "tg", "bot", "app"];
+// tgt и tgc — неделя прямых кнопок под постами (vacante/autopost.py DIRECT_TEST): Алматы и Астана для сравнения
+const KNOWN_PLACES = ["web", "tg", "bot", "app", "tgt", "tgc"];
 /** По стольким разным вакансиям за день пишем нажатия; новые сверх этого не пишутся. */
 export const VACANCIES_PER_DAY = 5000;
 /** Сколько новых постов в минуту читаем с t.me по нажатиям: остальные нажатия уходят на исходный пост. */

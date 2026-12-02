@@ -204,6 +204,8 @@ function Main() {
   const [goalHistory, setGoalHistory] = useState<GoalHistory>([]);
   // С какими достижениями уже поздравили в этом запуске: сервер узнает об этом чуть позже
   const celebrated = useRef(new Set<string>());
+  // Свайпы вправо, которые вернули кнопкой «Вернуть», пока сервер их ещё сохранял (tracker server)
+  const undoneSaves = useRef(new Set<string>());
   // Какую карточку отклика открыть: из ссылки бота или кнопкой «Перенести» в напоминании
   const [showApp, setShowApp] = useState<{ id: number; focus: Focus } | null>(null);
   // Окно «Как откликнуться?»: копия вакансии и, если есть, вакансия из ленты целиком.
@@ -514,8 +516,22 @@ function Main() {
     }
     const tr = A[lang];
     const title = (lang === 'kk' && linkFor.copy.title_kk) || linkFor.copy.title;
-    setApplying({ copy: linkFor.copy, full: linkFor.full, preset: { kicker: tr.linkKicker, text: tr.linkText(title), link: true, textOnly: true } });
-  }, [linkFor, tracker, apps, liked, lang]);
+    // Ссылку отправили (открыли WhatsApp или Telegram): отмечаем у отклика, стадия не меняется. Без этого
+    // отклик не попадёт в «со ссылкой» и «дошли до работодателя» статистики (server/src/funnel.ts)
+    const sent = apps.find((a) => a.vacancy.id === linkFor.copy.id);
+    setApplying({
+      copy: linkFor.copy,
+      full: linkFor.full,
+      preset: { kicker: tr.linkKicker, text: tr.linkText(title), link: true, textOnly: true },
+      onDone: sent
+        ? () =>
+            void patchApplication(sent.id, { with_link: true }).then(
+              (r) => putApp(r.application, r.summary),
+              () => undefined,
+            )
+        : undefined,
+    });
+  }, [linkFor, tracker, apps, liked, lang, putApp]);
 
   // Второй шанс: в прошлый раз человек ушёл из окна отклика в WhatsApp или звонить и не сказал, ушло ли
   // сообщение (Telegram на телефоне часто перезапускает приложение после WhatsApp). Спрашиваем один раз
@@ -806,8 +822,18 @@ function Main() {
         // Свайп вправо и сердечко только сохраняют в «Мои»: откликаются кнопкой «Откликнуться».
         // Раньше свайп открывал и окно отклика, хотя многие хотели только сохранить
         if (tracker === 'server') {
+          undoneSaves.current.delete(v.id);
           startApplication(copyOf(v, city), lang).then(
-            (r) => putApp(r.application),
+            (r) => {
+              // «Вернуть» нажали, пока сервер сохранял: сохранённое убираем
+              if (!undoneSaves.current.delete(v.id)) return putApp(r.application);
+              if (r.application.stage === 'liked') {
+                deleteApplication(r.application.id).then(
+                  (d) => setSummary(d.summary),
+                  () => undefined,
+                );
+              }
+            },
             () => undefined,
           );
         } else {
@@ -820,7 +846,7 @@ function Main() {
         }
       }
     },
-    [city, tracker, lang, putApp],
+    [city, tracker, lang, putApp, setSummary],
   );
 
   const undo = () => {
@@ -835,6 +861,8 @@ function Main() {
     setLiked((list) => list.filter((x) => x.id !== id));
     // Лайк с профилем уже на сервере: убираем, если откликнуться не успели
     const app = apps?.find((a) => a.vacancy.id === id);
+    // Сервер ещё сохраняет этот свайп: уберём, когда ответит
+    if (!app && tracker === 'server' && seen[id] === 'r') undoneSaves.current.add(id);
     if (app?.stage === 'liked') {
       deleteApplication(app.id).then(
         (r) => {
@@ -1217,6 +1245,10 @@ function Main() {
           }}
           onStage={async (id, stage) => {
             const r = await patchApplication(id, { stage });
+            putApp(r.application, r.summary);
+          }}
+          onNotYet={async (id) => {
+            const r = await markTried(id, null);
             putApp(r.application, r.summary);
           }}
           onRecord={() => setTab('profile')}

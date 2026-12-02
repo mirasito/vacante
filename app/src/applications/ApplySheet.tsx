@@ -30,6 +30,9 @@ import { Button, Check, styles as ui } from '../ui';
 import { methodsFor, needsContact, sourceOf } from './model';
 import { A } from './texts';
 
+/** Длиннее текст отклика не пишется; столько же принимает /go/ (server/src/go.ts, параметр m). */
+const MESSAGE_MAX = 1000;
+
 type Step = 'choose' | 'contact' | 'confirm' | 'done';
 
 /**
@@ -170,6 +173,11 @@ export function ApplySheet(props: {
     if (needsContact(m) && props.anonymous && sourceOf(vacancy.source_url) === 'channel') {
       const kind = m === 'whatsapp' ? 'wa' : m === 'call' ? 'call' : 'tg';
       const query = new URLSearchParams({ s: 'app', t: title.slice(0, 80) });
+      // Свой текст человека: в WhatsApp сервер подставит его вместо готового приветствия,
+      // для Telegram кладём в буфер, как toTelegram
+      const own = full();
+      if (kind === 'wa' && own) query.set('m', own.slice(0, MESSAGE_MAX));
+      if (kind === 'tg' && own) setNotice(copyText(own) ? t.copied : '');
       openUrl(`${API_URL}/go/${encodeURIComponent(vacancy.id)}/${kind}?${query}`);
       opened(m);
       return;
@@ -300,7 +308,7 @@ export function ApplySheet(props: {
                   value={text}
                   onChangeText={setText}
                   multiline
-                  maxLength={1000}
+                  maxLength={MESSAGE_MAX}
                   style={[s.input, { color: c.ink, borderColor: c.line, backgroundColor: c.bg }]}
                   accessibilityLabel={t.message}
                 />
@@ -386,7 +394,8 @@ export function ApplySheet(props: {
               ) : null}
               <View style={s.buttons}>
                 <Button c={c} label={t.yes} busy={saving} disabled={loading} onPress={confirmSent} />
-                <Button c={c} ghost label={t.no} onPress={back} />
+                {/* «Ещё нет» на вопросе при запуске снимает попытку на сервере: ждём, пока отклик загрузится */}
+                <Button c={c} ghost label={t.no} disabled={loading && !!resume} onPress={back} />
               </View>
             </>
           ) : (

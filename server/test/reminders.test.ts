@@ -522,7 +522,7 @@ test("«Удалось связаться?» по-казахски", async () =>
 });
 
 /** Лента приложения vacante.kz/app/data: город и файл профессии «Бариста», остальное 404. */
-function feedFetch(): { fetcher: typeof fetch; asked: string[] } {
+function feedFetch(): { fetcher: typeof fetch; asked: string[]; city: Record<string, unknown>[] } {
   const at = (day: string, time: string) => new Date(local(day, time)).toISOString();
   const item = (id: string, title: string, posted: string, extra: Record<string, unknown> = {}) => ({ id, title, posted_at: posted, ...extra });
   const city = [
@@ -541,7 +541,7 @@ function feedFetch(): { fetcher: typeof fetch; asked: string[] } {
     if (String(url) === `https://vacante.kz/app/data/almaty/${roleKey("Бариста")}.json`) return Response.json({ role: "Бариста", vacancies: role });
     return new Response("not found", { status: 404 });
   }) as typeof fetch;
-  return { fetcher, asked };
+  return { fetcher, asked, city };
 }
 
 test("подборка: новые вакансии по профессиям раз в день, ближние к дому первыми, и что ждёт отклика в «Мои»", async () => {
@@ -594,6 +594,21 @@ test("подборка: новые вакансии по профессиям р
   assert.deepEqual((await reminders()).settings, { off: ["digest"], bot: true });
   assert.deepEqual(await run(local("2026-11-09", "11:00")), []);
   assert.equal(count(s, "SELECT COUNT(*) AS n FROM reminders WHERE kind = 'digest' AND due_at > ?", utc(local("2026-11-06", "12:00"))), 0);
+});
+
+test("подборка: вакансия, попавшая в ленту уже после подборки, приходит в следующей", async () => {
+  const feed = feedFetch();
+  await setup(undefined, feed.fetcher);
+  const r = await s.call("PUT", "/me/profile", { headers: { ...auth(), "x-vacante-beta": "1" }, body: { consent: CONSENT, profile: ANKETA, lang: "ru" } });
+  assert.equal(r.status, 201, r.text);
+  assert.equal((await run(local("2026-11-05", "11:00"))).length, 1);
+  // Вышла в 10:50, а в ленту попала со сборкой после 11:00
+  feed.city.push({ id: "almatyrabota1-50", title: "Бариста", posted_at: new Date(local("2026-11-05", "10:50")).toISOString(), employer: "Кофейня Г" });
+  const [next, ...rest] = await run(local("2026-11-06", "11:00"));
+  assert.deepEqual(rest, []);
+  assert.match(String(next?.body.text), /^🆕 За сутки 1 новая вакансия по вашим профессиям: Бариста\.\n\n• Бариста · Кофейня Г$/);
+  // И больше не повторяется
+  assert.deepEqual(await run(local("2026-11-07", "11:00")), []);
 });
 
 test("подборка уступает подсказке по отклику и по-казахски", async () => {

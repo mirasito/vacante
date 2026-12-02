@@ -69,6 +69,8 @@ export function RemindersTab(props: {
   onOpenApplication(id: number, focus: Focus): void;
   /** Ответ работодателя кнопкой напоминания: стадия отклика. */
   onStage(applicationId: number, stage: Stage): Promise<void>;
+  /** «Ещё нет» на «Удалось связаться?»: попытку снимаем, иначе при запуске приложение спросит о ней снова. */
+  onNotYet(applicationId: number): Promise<void>;
   onRecord(): void;
   onTab(tab: 'applications' | 'feed'): void;
 }) {
@@ -104,6 +106,14 @@ export function RemindersTab(props: {
       const after = await actOnReminder(r.id, 'done');
       props.onChange(after);
       if (r.application) await props.onStage(r.application.id, next);
+    });
+
+  // Как кнопка «Ещё нет» в боте (server/src/reminder-bot.ts, notyet): напоминание закрыто, попытка снята
+  const notYet = (r: Reminder) =>
+    run(r, async () => {
+      const after = await actOnReminder(r.id, 'dismiss');
+      props.onChange(after);
+      if (r.application) await props.onNotYet(r.application.id);
     });
 
   const sections: [string, Reminder[]][] = [
@@ -145,6 +155,7 @@ export function RemindersTab(props: {
                   busy={busy === r.id}
                   onAct={(action) => act(r, action)}
                   onStage={(next) => stage(r, next)}
+                  onNotYet={() => notYet(r)}
                   onWrite={(kind) => props.onWrite(r, kind)}
                   onOpenApplication={props.onOpenApplication}
                   onRecord={props.onRecord}
@@ -213,6 +224,7 @@ function Item(props: {
   busy: boolean;
   onAct(action: 'done' | 'dismiss' | 'snooze'): void;
   onStage(stage: Stage): void;
+  onNotYet(): void;
   onWrite(kind: Write): void;
   onOpenApplication(id: number, focus: Focus): void;
   onRecord(): void;
@@ -248,7 +260,7 @@ function Item(props: {
   const buttons = (() => {
     switch (r.kind) {
       case 'contact_check':
-        return [b(t.actions.sent, () => props.onStage('sent')), b(t.actions.notYet, () => props.onAct('dismiss'), true)];
+        return [b(t.actions.sent, () => props.onStage('sent')), b(t.actions.notYet, props.onNotYet, true)];
       case 'write_again':
         return [b(t.actions.write, () => props.onWrite('again'))];
       case 'status_check':

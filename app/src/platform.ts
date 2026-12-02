@@ -67,9 +67,13 @@ const isWeb = Platform.OS === 'web' && typeof window !== 'undefined';
 
 export const telegram = (): WebApp | undefined => (isWeb ? window.Telegram?.WebApp : undefined);
 
-/** Открыто ли приложение из Telegram: Telegram передаёт данные запуска в адресе страницы. */
-export const inTelegram = () =>
-  isWeb && /tgWebApp/.test(window.location.hash + window.location.search);
+const TELEGRAM_LAUNCH = /tgWebApp(Data|Version|Platform)=/;
+
+/**
+ * Открыто ли приложение из Telegram: Telegram передаёт данные запуска в адресе страницы (tgWebAppData, Version, Platform).
+ * Один ?tgWebAppStartParam= — не Telegram: так сайт открывает приложение в обычном браузере (vacante/launch.py)
+ */
+export const inTelegram = () => isWeb && TELEGRAM_LAUNCH.test(window.location.hash + window.location.search);
 
 /** Есть ли у Telegram пользователя нужная версия Mini Apps (иначе метод только пишет предупреждение). */
 const supports = (app: WebApp | undefined, version: string): app is WebApp =>

@@ -126,6 +126,16 @@ test("текст отклика: название обрезается и чис
   assert.ok((await text("я".repeat(300)))!.length < 160);
 });
 
+test("свой текст из окна отклика уходит в WhatsApp вместо готового, без управляющих знаков и не длиннее 1000", async () => {
+  const { s } = await server();
+  const text = async (m: string) =>
+    new URL(String((await s.call("GET", "/go/almatyrabota1-21258/wa?t=" + encodeURIComponent("Повар") + "&m=" + encodeURIComponent(m))).headers.location)).searchParams.get("text");
+  assert.equal(await text("Здравствуйте! Я Айгуль,\nопыт 2 года"), "Здравствуйте! Я Айгуль,\nопыт 2 года");
+  assert.equal(await text("a\u0007b"), "a b");
+  assert.equal((await text("я".repeat(1500)))!.length, 1000);
+  assert.equal(await text("   "), "Здравствуйте! Пишу по вакансии «Повар» с vacante.kz.");
+});
+
 test("нажатия считаются по дням, источникам и видам; видны в админке", async () => {
   const { s } = await server();
   await s.call("GET", "/go/almatyrabota1-21258/wa?s=web");

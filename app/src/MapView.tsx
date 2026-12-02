@@ -237,7 +237,8 @@ export function MapView(props: {
       const bounds = L.latLngBounds([lats[cut], lons[cut]], [lats[lats.length - 1 - cut], lons[lons.length - 1 - cut]]);
       m.fitBounds(bounds, { padding: [24, 24], maxZoom: 15 });
     }
-    setPlace((p) => (p && places.some((x) => x.lat === p.lat && x.lon === p.lon) ? p : null));
+    // Догрузились ещё страницы: открытое место берём из новых, иначе дозагруженные вакансии по этому адресу не видны
+    setPlace((p) => (p ? places.find((x) => x.lat === p.lat && x.lon === p.lon) ?? null : null));
   }, [state, items]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Дом из профиля — домиком на карте

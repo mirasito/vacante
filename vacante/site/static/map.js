@@ -72,8 +72,11 @@
     return `${head}<div class="pop-list">${p.items.slice(0, POPUP).map((d) => d.html).join('')}</div>${rest}`;
   }
   function openPlace(p, marker) {
-    // Сверху отступ побольше: окошко не должно заезжать под кнопку «Рядом со мной»
-    marker.bindPopup(popup(p), { maxWidth: 320, minWidth: 240, autoPanPaddingTopLeft: [16, 64], autoPanPaddingBottomRight: [16, 16],
+    // Сверху отступ побольше: окошко не должно заезжать под кнопку «Рядом со мной». На телефоне карта уже 350 точек,
+    // и окошко шириной 320 с полями вылезало бы за правый край: берём ширину карты минус отступы
+    const width = Math.max(200, Math.min(320, map.getSize().x - 64));
+    marker.bindPopup(popup(p), { maxWidth: width, minWidth: Math.min(240, width), autoPanPaddingTopLeft: [16, 64],
+      autoPanPaddingBottomRight: [16, 16],
       className: 'map-pop' }).openPopup();
     const rest = marker.getPopup().getElement().querySelector('.pop-rest');
     if (rest) rest.addEventListener('click', () => {

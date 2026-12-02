@@ -92,5 +92,19 @@
   "city": "taldykorgan",
   "live": false,
   "checked_at": "2026-12-02T11:16:18+00:00"
+ },
+ "-1003743071165": {
+  "city": "kyzylorda",
+  "live": true,
+  "checked_at": "2026-12-02T11:30:48+00:00",
+  "since": "2026-12-02T11:30:48+00:00",
+  "link": "https://t.me/+M3uZTbNxzX1mNjky"
+ },
+ "-1004371495265": {
+  "city": "taldykorgan",
+  "live": true,
+  "checked_at": "2026-12-02T11:30:48+00:00",
+  "since": "2026-12-02T11:30:48+00:00",
+  "link": "https://t.me/+_g6iHaFEACpiODUy"
  }
 }

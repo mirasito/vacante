@@ -126,6 +126,10 @@ interface Wanted {
   late: number;
 }
 
+/** Начало ключа вопроса «Работодатель ответил?» через сутки после отклика (вид status_check). */
+export const DAY1 = "answer_day1:";
+export const isDay1 = (r: { key: string | null }) => !!r.key?.startsWith(DAY1);
+
 /** Какие системные напоминания должны быть у человека сейчас, по его откликам и профилю. */
 function wanted(db: Db, seekerId: number, now: number): Wanted[] {
   const settings = getSettings(db, seekerId);
@@ -159,6 +163,13 @@ function wanted(db: Db, seekerId: number, now: number): Wanted[] {
     if (a.stage === "sent" && a.sent_at && (a.method === "whatsapp" || a.method === "telegram")) {
       const sent = Date.parse(a.sent_at);
       out.push({ key: `write_again:${a.id}`, kind: "write_again", application_id: a.id, due: sent + 2 * DAY_MS, expires: sent + 6 * DAY_MS, late: DAY_MS });
+    }
+    // «Работодатель ответил?» через сутки после отклика: сами отметку ответа почти не ставят (разбор откликов 02.12:
+    // за две недели 6 «не ответили» и 1 «пригласили»). Только в боте, во вкладке «Напоминания» его нет.
+    // После звонка не спрашиваем: ответ человек услышал сразу
+    if (a.stage === "sent" && a.sent_at && a.method !== "call") {
+      const sent = Date.parse(a.sent_at);
+      out.push({ key: `${DAY1}${a.id}`, kind: "status_check", application_id: a.id, due: sent + DAY_MS, expires: sent + 2 * DAY_MS, late: DAY_MS });
     }
     // «Что с откликом?»: неделя без перемен
     if (a.stage === "sent" || a.stage === "seen") {
@@ -462,7 +473,7 @@ export function listReminders(db: Db, seekerId: number, now: number): { reminder
   expire(db, now, seekerId);
   const rows = db
     .prepare(
-      `SELECT * FROM reminders WHERE seeker_id = ? AND kind != 'digest' AND (
+      `SELECT * FROM reminders WHERE seeker_id = ? AND kind != 'digest' AND coalesce(key, '') NOT LIKE '${DAY1}%' AND (
          (status IN ('waiting', 'sent') AND (expires_at IS NULL OR expires_at > ?))
          OR (updated_at >= ? AND NOT (status = 'dismissed' AND closed_by = 'system'))
        ) ORDER BY due_at`,

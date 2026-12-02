@@ -89,7 +89,9 @@ SELECT '--- попытки отклика без «Да» (открыл WhatsApp
 SELECT tried_method, stage, COUNT(*) AS n FROM applications WHERE tried_at >= :since GROUP BY 1, 2 ORDER BY 3 DESC;
 
 SELECT '--- прямые кнопки связи с периода ---' AS '';
-SELECT source, kind, SUM(n) AS n FROM contact_clicks WHERE day >= :since GROUP BY 1, 2 ORDER BY 3 DESC;
+-- 18.11 и 23.11 — обход роботом под видом браузера до RobotGuard (записан как люди): в суммы не берём
+SELECT source, kind, SUM(n) AS n FROM contact_clicks WHERE day >= :since AND day NOT IN ('2026-11-18', '2026-11-23')
+GROUP BY 1, 2 ORDER BY 3 DESC;
 
 SELECT '--- воронка по источникам с периода (метка из ссылки запуска; пусто — без метки) ---' AS '';
 SELECT coalesce(nullif(source, ''), '—') AS source,
@@ -217,7 +219,8 @@ ORDER BY 1, 2, 4 DESC;
 
 SELECT '--- North Star по неделям (week — понедельник недели; days — сколько её дней попало в период) ---' AS '';
 -- North Star: сколько раз за неделю человек через vacante дошёл до работодателя или до его объявления.
---   site_direct — прямые кнопки связи «WhatsApp», «Позвонить», «Telegram» (contact_clicks: wa + call + tg);
+--   site_direct — прямые кнопки связи «WhatsApp», «Позвонить», «Telegram» (contact_clicks: wa + call + tg),
+--                 без 18.11 и 23.11: в эти дни робот под видом браузера нажал 3 609 и 4 157 раз (до RobotGuard);
 --   site_out    — переходы с сайта на hh.kz, OLX и исходный пост, «Откликнуться в Telegram» и «Беру смену»
 --                 (vacancy_clicks: hh, olx, orig, bot, take; до миграции 0024 они не считались);
 --   app_sent    — отклики из приложения: с профилем (applications, без тестовых) и без профиля
@@ -230,7 +233,8 @@ WITH days(day) AS (SELECT :since UNION ALL SELECT date(day, '+1 day') FROM days 
 weeks AS (SELECT date(day, 'weekday 0', '-6 days') AS week, MIN(day) AS first_day, MAX(day) AS last_day, COUNT(*) AS days FROM days GROUP BY 1)
 SELECT week, days, site_direct, site_out, app_sent, site_direct + site_out + app_sent AS north_star, to_app FROM (
   SELECT w.week, w.days,
-    (SELECT coalesce(SUM(n), 0) FROM contact_clicks c WHERE c.day BETWEEN w.first_day AND w.last_day AND c.kind IN ('wa', 'call', 'tg')) AS site_direct,
+    (SELECT coalesce(SUM(n), 0) FROM contact_clicks c WHERE c.day BETWEEN w.first_day AND w.last_day AND c.kind IN ('wa', 'call', 'tg')
+       AND c.day NOT IN ('2026-11-18', '2026-11-23')) AS site_direct,
     (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks c WHERE c.day BETWEEN w.first_day AND w.last_day
        AND c.kind IN ('hh', 'olx', 'orig', 'bot', 'take') AND c.source <> 'app') AS site_out,
     (SELECT COUNT(*) FROM sent s WHERE s.day BETWEEN w.first_day AND w.last_day)

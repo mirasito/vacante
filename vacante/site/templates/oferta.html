@@ -117,11 +117,11 @@
   <dt>Атауы</dt><dd>{{ c.name_kk }}</dd>
   {% if c.bin %}<dt>БСН</dt><dd>{{ c.bin }}</dd>{% endif %}
   {% if c.address_kk or c.address %}<dt>Заңды мекенжайы</dt><dd>{{ c.address_kk or c.address }}</dd>{% endif %}
-  {% if c.bank %}<dt>Банк</dt><dd>{{ c.bank }}</dd>{% endif %}
+  {% if c.bank_kk or c.bank %}<dt>Банк</dt><dd>{{ c.bank_kk or c.bank }}</dd>{% endif %}
   {% if c.iik %}<dt>ЖСК</dt><dd>{{ c.iik }}</dd>{% endif %}
   {% if c.bik %}<dt>БСК</dt><dd>{{ c.bik }}</dd>{% endif %}
   {% if c.kbe %}<dt>КБе</dt><dd>{{ c.kbe }}</dd>{% endif %}
-  {% if c.director %}<dt>Директор</dt><dd>{{ c.director }}</dd>{% endif %}
+  {% if c.director %}<dt>Басшы</dt><dd>{{ c.director }}</dd>{% endif %}
   {% if c.email %}<dt>E-mail</dt><dd><a href="mailto:{{ c.email }}">{{ c.email }}</a></dd>{% endif %}
   {% if c.telegram %}<dt>Telegram</dt><dd><a href="https://t.me/{{ c.telegram | trim('@') }}">{{ c.telegram }}</a></dd>{% endif %}
   <dt>Сайт</dt><dd><a href="{{ home }}/">vacante.kz</a></dd>
@@ -239,7 +239,7 @@
   {% if c.iik %}<dt>ИИК</dt><dd>{{ c.iik }}</dd>{% endif %}
   {% if c.bik %}<dt>БИК</dt><dd>{{ c.bik }}</dd>{% endif %}
   {% if c.kbe %}<dt>КБе</dt><dd>{{ c.kbe }}</dd>{% endif %}
-  {% if c.director %}<dt>Директор</dt><dd>{{ c.director }}</dd>{% endif %}
+  {% if c.director %}<dt>Руководитель</dt><dd>{{ c.director }}</dd>{% endif %}
   {% if c.email %}<dt>E-mail</dt><dd><a href="mailto:{{ c.email }}">{{ c.email }}</a></dd>{% endif %}
   {% if c.telegram %}<dt>Telegram</dt><dd><a href="https://t.me/{{ c.telegram | trim('@') }}">{{ c.telegram }}</a></dd>{% endif %}
   <dt>Сайт</dt><dd><a href="{{ home }}/">vacante.kz</a></dd>

@@ -271,7 +271,11 @@ def test_oferta_page_in_both_languages_with_prices_requisites_and_links(tmp_path
     assert "возвращает оплату полностью" in ru and "төлемді толық қайтарады" in kk
     assert "ТОО «Vacante» (далее — Исполнитель)" in ru and "«Vacante» ЖШС (бұдан әрі — Орындаушы)" in kk
     assert 'href="mailto:vacante.kz@gmail.com"' in ru and 'href="https://t.me/vacantekz_bot"' in ru
-    assert "<dt>БИН</dt><dd></dd>" not in ru and "<dt>БИН</dt>" not in ru
+    # Реквизиты из config/company.yaml: БИН, банк и адрес на обоих языках
+    assert "<dt>БИН</dt><dd>221140001702</dd>" in ru and "<dt>БСН</dt><dd>221140001702</dd>" in kk
+    assert "<dt>ИИК</dt><dd>KZ35601A871011548041</dd>" in ru and "<dt>БСК</dt><dd>HSBKKZKX</dd>" in kk
+    assert "Народный Банк Казахстана" in ru and "Қазақстан Халық Банкі" in kk
+    assert "район Есиль" in ru and "Есіл ауданы" in kk and "<dt>Басшы</dt>" in kk
     assert 'href="/privacy/"' in ru and 'href="/kk/privacy/"' in kk
     # Ссылка из подвала каждой страницы и со страницы «Работодателям»
     assert 'href="/oferta/"' in (out / "index.html").read_text("utf-8")

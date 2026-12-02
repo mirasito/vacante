@@ -21,6 +21,7 @@ import re
 import time
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import httpx
 
@@ -86,15 +87,37 @@ def app_token(client_id: str, client_secret: str, user_agent: str | None = None,
     return r.json()["access_token"]
 
 
+# hh выдаёт новый токен приложения не чаще раза в несколько минут, иначе отвечает 403 «app token refresh too
+# early». В одном задании GitHub Actions его просят сбор, проверка открытых вакансий (recheck) и CRM работодателей
+# (crm_sync), поэтому выданный токен помним: в памяти процесса и в файле во временной папке задания (RUNNER_TEMP,
+# она есть только на сервере GitHub Actions и пропадает вместе с заданием)
+_issued: dict[str, str] = {}
+
+
+def _token_file() -> Path | None:
+    temp = os.environ.get("RUNNER_TEMP", "").strip()
+    return Path(temp) / "hh-app-token" if temp else None
+
+
 def token_from_env(transport: httpx.BaseTransport | None = None) -> str | None:
-    """HH_TOKEN, иначе токен по HH_CLIENT_ID и HH_CLIENT_SECRET, иначе None (анонимные запросы)."""
+    """HH_TOKEN, иначе токен по HH_CLIENT_ID и HH_CLIENT_SECRET (один на задание: _issued), иначе None
+    (анонимные запросы)."""
     if token := os.environ.get("HH_TOKEN", "").strip():
         return token
     client_id = os.environ.get("HH_CLIENT_ID", "").strip()
     client_secret = os.environ.get("HH_CLIENT_SECRET", "").strip()
-    if client_id and client_secret:
-        return app_token(client_id, client_secret, os.environ.get("HH_USER_AGENT") or None, transport)
-    return None
+    if not (client_id and client_secret):
+        return None
+    if client_id not in _issued:
+        path = _token_file()
+        if path is not None and path.is_file() and (saved := path.read_text("utf-8").strip()):
+            _issued[client_id] = saved
+        else:
+            _issued[client_id] = app_token(client_id, client_secret, os.environ.get("HH_USER_AGENT") or None, transport)
+            if path is not None:
+                path.touch(mode=0o600)
+                path.write_text(_issued[client_id], "utf-8")
+    return _issued[client_id]
 
 
 def make_client(token: str | None = None, user_agent: str | None = None) -> httpx.Client:

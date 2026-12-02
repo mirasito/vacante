@@ -1,6 +1,8 @@
 // Обработчик всех запросов сервера. Caddy принимает HTTPS для api.vacante.kz и p.vacante.kz
 // и передаёт запросы сюда, а здесь по имени хоста решаем, какой это сайт.
 import { recentLogins } from "./admin-logins.ts";
+import { recentReports, setReportStatus } from "./reports.ts";
+import { extractRoutes } from "./extract.ts";
 import { adminGuard } from "./auth.ts";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
@@ -15,6 +17,7 @@ import { adminSeekerRoutes } from "./admin-seekers.ts";
 import { crmRoutes } from "./crm.ts";
 import { funnelRoutes } from "./funnel.ts";
 import { goRoutes } from "./go.ts";
+import { businessRoutes, createBusiness } from "./business.ts";
 import { createCrmBot, type CrmBot } from "./crm-bot.ts";
 import { olxRoutes } from "./olx.ts";
 import { pageRoutes } from "./page.ts";
@@ -40,6 +43,8 @@ export interface Ctx extends Deps {
   auth(req: Request): InitData;
   /** Профиль работодателя в боте (/company), CRM работодателей. */
   crmBot?: CrmBot;
+  /** Чаты @manager_vacante через Telegram Business (server/src/business.ts). */
+  business?: ReturnType<typeof createBusiness>;
 }
 
 export function createApp(deps: Deps) {
@@ -63,6 +68,7 @@ export function createApp(deps: Deps) {
     },
   };
   ctx.crmBot = createCrmBot(ctx);
+  ctx.business = createBusiness(ctx);
   const routes = buildRoutes(ctx);
   const apiHost = hostOf(deps.config.apiOrigin);
   const profileHost = hostOf(deps.config.profileOrigin);
@@ -164,6 +170,22 @@ function buildRoutes(ctx: Ctx): Route[] {
       adminGuard(ctx)(req);
       return { json: { logins: recentLogins(ctx.db) } };
     }),
+    // Жалобы соискателей на вакансии (server/src/reports.ts): список и отметка «Разобрано»
+    route("GET", "api", "/admin/reports", (req) => {
+      adminGuard(ctx)(req);
+      return { json: { reports: recentReports(ctx.db) } };
+    }),
+    route("POST", "api", "/admin/reports/:id", async (req) => {
+      adminGuard(ctx)(req);
+      const id = Number(req.params.id);
+      const body = ((await req.json<Record<string, unknown>>()) ?? {}) as Record<string, unknown>;
+      if (body.status !== "new" && body.status !== "done") throw new HttpError(400, "status: new или done");
+      if (!Number.isSafeInteger(id) || id <= 0 || !setReportStatus(ctx.db, id, body.status, ctx.now())) {
+        throw new HttpError(404, "Нет такой жалобы");
+      }
+      return { json: { ok: true } };
+    }),
+    ...extractRoutes(ctx),
     ...meRoutes(ctx),
     ...v2Routes(ctx),
     ...internalRoutes(ctx),
@@ -173,6 +195,7 @@ function buildRoutes(ctx: Ctx): Route[] {
     ...crmRoutes(ctx),
     ...funnelRoutes(ctx),
     ...adminSeekerRoutes(ctx),
+    ...(ctx.business ? businessRoutes(ctx, ctx.business) : []),
     ...goRoutes(ctx),
     ...pageRoutes(ctx),
   ];

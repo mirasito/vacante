@@ -67,3 +67,29 @@ test("город по тексту: и пять городов, которых �
   assert.equal(findCity("Кассир, Кызылорда"), "kyzylorda");
   assert.equal(findCity("Кассир, Актобе"), "aktobe");
 });
+
+test("объявление одним абзацем: предложения и «…, оплата» раскладываются по полям, город не в зарплате", () => {
+  assert.deepEqual(parseVacancy(
+    "Требуется бариста в кофейню «Зерно», Астана. Зарплата 250 000 тг в месяц. График 2/2 с 8 до 20. Адрес: ул. Кенесары, 40. Обучим, питание."), {
+    title: "Бариста", company: "кофейня «Зерно»", salary: "250 000 тг в месяц", schedule: "2/2 с 8 до 20", address: "ул. Кенесары, 40",
+    city: "astana", details: "Обучим, питание.",
+  });
+  assert.deepEqual(parseVacancy("В кафе Арман требуется повар. Оплата 15000 за смену. Алматы, Абая 10"),
+    { title: "Повар", company: "кафе Арман", salary: "15000 за смену", city: "almaty", details: "Алматы, Абая 10" });
+  assert.deepEqual(parseVacancy("Нужен грузчик на склад, оплата ежедневно 12 000 тг, Алматы"),
+    { title: "Грузчик на склад", salary: "ежедневно 12 000 тг", city: "almaty" });
+  assert.deepEqual(parseVacancy("Требуется кассир в компанию «Арман» от 200 000 тг"),
+    { title: "Кассир", company: "компания «Арман»", salary: "от 200 000 тг" });
+  const shop = parseVacancy("СРОЧНО! В магазин «Small» требуются продавцы-кассиры, график 2/2, оплата 9 000 тг за смену. Караганда, ТЦ Сити Молл. Звоните +7 701 123 45 67");
+  assert.deepEqual([shop.title, shop.company, shop.salary, shop.schedule, shop.city], ["Продавцы-кассиры", "магазин «Small»", "9 000 тг за смену", "2/2", "karaganda"]);
+  assert.doesNotMatch(JSON.stringify(shop), /701/);
+  // Пример из подсказки формы на сайте, на обоих языках
+  assert.deepEqual(parseVacancy("Требуется повар в кафе «Арман», 15 000 ₸ за смену, Алматы, график 2/2"),
+    { title: "Повар", company: "кафе «Арман»", salary: "15 000 ₸ за смену", schedule: "2/2", city: "almaty" });
+  assert.deepEqual(parseVacancy("Аспаз керек, Алматы, 15000 тг"), { title: "Аспаз", salary: "15000 тг", city: "almaty" });
+  const kk = parseVacancy("«Арман» кафесіне аспаз керек, ауысымына 15 000 ₸, Алматы, 2/2 кесте");
+  assert.deepEqual([kk.salary, kk.schedule, kk.city], ["ауысымына 15 000 ₸", "2/2 кесте", "almaty"]);
+  // Запятая внутри суммы не режет её на части
+  assert.deepEqual(parseVacancy("Зарплата: 250,000 тг\nДолжность: Повар\nКомпания: Арман"), { salary: "250,000 тг", title: "Повар", company: "Арман" });
+  assert.equal(parseVacancy("Требуется повар в кафе «Арман», Астана. Зарплата 250,000 тг, график 2/2").salary, "250,000 тг");
+});

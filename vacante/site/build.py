@@ -19,6 +19,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from urllib.parse import quote, urlparse
 
+import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from vacante import channels, closed, launch, shifts
@@ -30,7 +31,7 @@ from vacante.models import Vacancy
 from vacante.parse import CATEGORIES, CITIES
 from vacante.site import appfeed, i18n
 from vacante.site.admin import admin_data, seal
-from vacante.store import MAX_AGE_DAYS, load_vacancies
+from vacante.store import EMPLOYER_DAYS, days_on_site, load_vacancies
 
 HERE = Path(__file__).parent
 # Для фильтра «Зарплата от …»: смены и часы пересчитываем в полный месяц.
@@ -50,6 +51,27 @@ def employer_prices(wrangler: Path = HERE.parents[1] / "bot" / "wrangler.toml") 
                 "instagram": str(env.get("INSTAGRAM", "")).strip()}
     except (OSError, KeyError, ValueError, tomllib.TOMLDecodeError):
         return None
+
+
+# Реквизиты исполнителя для публичной оферты: пустые поля страница не показывает
+COMPANY_DEFAULTS = {"name": "ТОО «Vacante»", "name_kk": "«Vacante» ЖШС", "email": "vacante.kz@gmail.com",
+                    "telegram": "@vacantekz_bot"}
+# Редакция оферты: меняйте дату вместе с текстом vacante/site/templates/oferta.html
+OFERTA_EDITION = date(2026, 12, 1)
+MONTHS_RU = ("января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября",
+             "ноября", "декабря")
+MONTHS_KK = ("қаңтардағы", "ақпандағы", "наурыздағы", "сәуірдегі", "мамырдағы", "маусымдағы", "шілдедегі",
+             "тамыздағы", "қыркүйектегі", "қазандағы", "қарашадағы", "желтоқсандағы")
+
+
+def company_details(path: Path = HERE.parents[1] / "config" / "company.yaml") -> dict:
+    """Реквизиты для оферты из config/company.yaml; без файла — только название и контакты."""
+    try:
+        found = yaml.safe_load(path.read_text("utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        found = {}
+    details = {k: str(v).strip() for k, v in found.items() if v is not None}
+    return {**COMPANY_DEFAULTS, **{k: v for k, v in details.items() if v}}
 
 
 def telegram_channels(data_dir: Path) -> dict[str, str]:
@@ -316,7 +338,7 @@ def profession_heading(slug: str, city: str, lang: str) -> str:
 def valid_through(v: Vacancy) -> datetime:
     """До какого времени страница вакансии будет на сайте: срок хранения от публикации (store.expire),
     оплаченное «🔥 Срочно» держит её дольше, а смена на конкретный день уходит, когда этот день прошёл."""
-    until = datetime.fromisoformat(v.posted_at) + timedelta(days=MAX_AGE_DAYS)
+    until = datetime.fromisoformat(v.posted_at) + timedelta(days=days_on_site(v))
     if v.top_until:
         until = max(until, datetime.fromisoformat(v.top_until))
     if v.shift_date:
@@ -670,7 +692,13 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     # Политика конфиденциальности: на неё ссылаются подвал сайта и страница приложения в Google Play
     write("privacy", "privacy.html")
     # Страница для работодателей: где выйдет вакансия, как придут отклики, сколько стоит. На неё ведёт кнопка в шапке
-    write("rabotodatelyam", "employers.html", channels=tg_channels, prices=employer_prices())
+    prices = employer_prices()
+    write("rabotodatelyam", "employers.html", channels=tg_channels, prices=prices)
+    # Публичная оферта для работодателей: на неё ссылаются подвал, «Работодателям», шаг оплаты в приложении и в боте
+    write("oferta", "oferta.html", lastmod=OFERTA_EDITION.isoformat(), prices=prices, post_days=EMPLOYER_DAYS,
+          company=company_details(),
+          edition_ru=f"{OFERTA_EDITION.day} {MONTHS_RU[OFERTA_EDITION.month - 1]} {OFERTA_EDITION.year} года",
+          edition_kk=f"{OFERTA_EDITION.year} жылғы {OFERTA_EDITION.day} {MONTHS_KK[OFERTA_EDITION.month - 1]}")
 
     by_city_cat: dict[tuple[str | None, str], list[Vacancy]] = defaultdict(list)
     place_in: dict[str, int] = {}  # место вакансии в списке её сферы города

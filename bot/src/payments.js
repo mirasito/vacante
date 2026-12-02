@@ -1,5 +1,5 @@
 // Оплаты на Kaspi: «🔥 Срочно» и платное размещение, подтверждение модератором.
-import { creditsLeft, getJob, getPayment, useCredit } from "./db.js";
+import { creditsLeft, endDialog, getJob, getPayment, setDialog, useCredit } from "./db.js";
 import * as job from "./employer.js";
 import { sendNotice, wakeSite } from "./notices.js";
 import { siteChannels } from "./site.js";
@@ -56,36 +56,56 @@ export async function requestBoost(env, chatId, jobId) {
   return { job: found };
 }
 
-/** «Я оплатил» за размещение (Базовый или Про) вакансии, которая ждёт оплаты. */
-export async function requestPost(env, chatId, jobId) {
+/**
+ * «Я оплатил» за размещение (Базовый или Про) вакансии, которая ждёт оплаты. invoice — реквизиты компании
+ * (job.invoiceText): вместо перевода просят счёт, модератор его выставит. → { job, amount } или { error }
+ */
+export async function requestPost(env, chatId, jobId, invoice = null) {
   const boost = job.boostOffer(env);
   const found = job.postPrice(boost) && (await getJob(env, jobId));
   if (!found || found.employer_chat !== chatId || found.status !== "payment") return { error: "Эта вакансия уже не ждёт оплаты: /myjobs" };
-  const waiting = await env.DB.prepare("SELECT id FROM payments WHERE job_id = ? AND kind = 'post' AND status = 'pending'")
+  const waiting = await env.DB.prepare("SELECT invoice FROM payments WHERE job_id = ? AND kind = 'post' AND status = 'pending'")
     .bind(found.id).first();
-  if (waiting) return { error: "Уже сверяем ваш перевод, напишу, как только придёт" };
+  if (waiting) return { error: waiting.invoice == null ? "Уже сверяем ваш перевод, напишу, как только придёт" : "Счёт уже готовим, напишу, как только оплата придёт" };
   const days = found.pro ? job.offerFor(boost, found).days : 0;
-  const { meta } = await env.DB.prepare("INSERT INTO payments (job_id, employer_chat, amount, days, kind) VALUES (?, ?, ?, ?, 'post')")
-    .bind(found.id, found.employer_chat, job.postPriceFor(found, boost), days)
-    .run();
+  const amount = job.postPriceFor(found, boost);
+  const { meta } = await env.DB.prepare(
+    "INSERT INTO payments (job_id, employer_chat, amount, days, kind, invoice) VALUES (?, ?, ?, ?, 'post', ?)",
+  ).bind(found.id, found.employer_chat, amount, days, invoice).run();
   await notifyPayment(env, await getPayment(env, meta.last_row_id), found);
-  return { job: found };
+  return { job: found, amount };
 }
 
-/** «Я оплатил» за пакет Про. */
-export async function requestPack(env, chatId, count, from) {
+/** «Я оплатил» за пакет Про, или счёт на компанию за него (invoice, как в requestPost). */
+export async function requestPack(env, chatId, count, from, invoice = null) {
   const boost = job.boostOffer(env);
   const pack = boost?.packs?.find((p) => p.count === Number(count));
   if (!pack) return { error: "Такого пакета уже нет: /employer" };
-  const waiting = await env.DB.prepare("SELECT id FROM payments WHERE employer_chat = ? AND kind = 'pack' AND status = 'pending'")
+  const waiting = await env.DB.prepare("SELECT invoice FROM payments WHERE employer_chat = ? AND kind = 'pack' AND status = 'pending'")
     .bind(chatId).first();
-  if (waiting) return { error: "Уже сверяем ваш перевод за пакет, напишу, как только включим" };
+  if (waiting) return { error: waiting.invoice == null ? "Уже сверяем ваш перевод за пакет, напишу, как только включим" : "Счёт за пакет уже готовим" };
   const name = job.employerName(from);
   const { meta } = await env.DB.prepare(
-    "INSERT INTO payments (job_id, employer_chat, amount, days, kind, pack, employer_name) VALUES (0, ?, ?, ?, 'pack', ?, ?)",
-  ).bind(chatId, pack.price, pack.days, pack.count, name).run();
+    "INSERT INTO payments (job_id, employer_chat, amount, days, kind, pack, employer_name, invoice) VALUES (0, ?, ?, ?, 'pack', ?, ?, ?)",
+  ).bind(chatId, pack.price, pack.days, pack.count, name, invoice).run();
   await notifyPayment(env, await getPayment(env, meta.last_row_id), { employer_name: name });
   return { pack };
+}
+
+export const invoiceAfter = { post: "вакансия уйдёт на проверку", pack: "включим пакет" };
+
+/**
+ * Счёт на компанию из кабинета или из чата: what — post (id вакансии) или pack (сколько Про в пакете).
+ * → { message } для кабинета или { error }. В чат бот пишет то же, чтобы осталась история.
+ */
+export async function requestInvoice(env, user, what, id, raw) {
+  const invoice = job.invoiceText(raw);
+  if (!invoice) return { error: "Напишите БИН или ИИН (12 цифр), название компании и почту или WhatsApp для счёта" };
+  const r = what === "pack" ? await requestPack(env, user.id, id, user, invoice) : await requestPost(env, user.id, id, invoice);
+  if (r.error) return r;
+  const text = job.invoiceWaitText(r.pack ? r.pack.price : r.amount, invoiceAfter[what === "pack" ? "pack" : "post"]);
+  await send(env, user.id, text);
+  return { message: text.replace(/^🧾 /, "").replace(/ Напишу сюда\.$/, " Напишем в чат с ботом.") };
 }
 
 /** Про из пакета для опубликованной вакансии: без оплаты, срок продлевается от текущего конца. */
@@ -119,6 +139,27 @@ export async function postPaid(env, q) {
   if (r.error) return answerCallback(env, q, r.error);
   await answerCallback(env, q);
   return edit(env, q.message.chat.id, q.message.message_id, job.postWaitText(r.job));
+}
+
+// «🧾 Нужен счёт на ТОО или ИП» под реквизитами: бот ждёт реквизиты следующим сообщением (dialogs.mode = invoice,
+// job_id — вакансия или минус размер пакета)
+export async function askInvoice(env, q) {
+  const [kind, raw] = q.data.split(":");
+  const pack = kind === "packinv";
+  const boost = job.boostOffer(env);
+  if (pack ? !packOf(boost, q.data) : !(job.postPrice(boost) && (await ownUnpaid(env, q)))) {
+    return answerCallback(env, q, pack ? "Такого пакета уже нет: /employer" : "Эта вакансия уже не ждёт оплаты: /myjobs");
+  }
+  await answerCallback(env, q);
+  await setDialog(env, q.message.chat.id, "invoice", pack ? -Number(raw) : Number(raw));
+  return send(env, q.message.chat.id, job.invoiceAskText(pack ? `пакет «${raw} Про»` : `вакансию №${raw}`));
+}
+
+export async function invoiceAnswer(env, m, d) {
+  if (!job.invoiceText(m.text)) return send(env, m.chat.id, job.INVOICE_AGAIN);
+  await endDialog(env, m.chat.id);
+  const r = await requestInvoice(env, m.from, d.job_id < 0 ? "pack" : "post", Math.abs(d.job_id), m.text);
+  if (r.error) return send(env, m.chat.id, r.error);
 }
 
 export async function packPaid(env, q) {
@@ -156,8 +197,10 @@ export async function confirmPayment(env, q, ctx) {
   if (!payment) return answerCallback(env, q, admin ? "Оплата не найдена" : "Только для модераторов");
   await answerCallback(env, q);
   const ok = verdict === "ok";
+  // Реквизиты компании нужны только до решения: в базе стираем, в карточке модератора они остаются
   const { meta } = await env.DB.prepare(
-    `UPDATE payments SET status = ?, decided_by = ?, decided_at = datetime('now') WHERE id = ? AND status = 'pending'`,
+    `UPDATE payments SET status = ?, decided_by = ?, decided_at = datetime('now'),
+       invoice = CASE WHEN invoice IS NULL THEN NULL ELSE '' END WHERE id = ? AND status = 'pending'`,
   )
     .bind(ok ? "confirmed" : "rejected", job.employerName(q.from), payment.id)
     .run();
@@ -181,7 +224,8 @@ export async function confirmPayment(env, q, ctx) {
       .bind(payment.days, payment.job_id)
       .run();
   }
-  const now = await getPayment(env, payment.id);
+  const decided = await getPayment(env, payment.id);
+  const now = decided.invoice === "" && payment.invoice ? { ...decided, invoice: payment.invoice } : decided;
   if (payment.kind === "pack") return packDecided(env, now, meta.changes > 0, ok);
   const found = await getJob(env, payment.job_id);
   const { results } = await env.DB.prepare("SELECT chat_id, message_id FROM payment_notices WHERE payment_id = ?").bind(now.id).all();
@@ -189,7 +233,7 @@ export async function confirmPayment(env, q, ctx) {
   for (const n of results) await edit(env, n.chat_id, n.message_id, card.text, card.keyboard);
   if (!meta.changes) return;
   if (payment.kind === "post") {
-    await send(env, found.employer_chat, ok ? job.postPaidText(found) : job.paymentRejectedText(found, "post"));
+    await send(env, found.employer_chat, ok ? job.postPaidText(found) : job.paymentRejectedText(found, "post", payment.invoice != null));
     if (!ok || found.status !== "pending") return;
     const { results: admins } = await env.DB.prepare("SELECT chat_id FROM admins").all();
     for (const a of admins) await sendNotice(env, a.chat_id, found);
@@ -226,6 +270,10 @@ async function packDecided(env, payment, changed, ok) {
   const card = job.paymentScreen(payment, { employer_name: payment.employer_name });
   for (const n of results) await edit(env, n.chat_id, n.message_id, card.text, card.keyboard);
   if (!changed) return;
+  if (!ok && payment.invoice != null) {
+    return send(env, payment.employer_chat,
+      `Оплата по счёту за пакет «${payment.pack} Про» к нам не поступила. Если уже оплатили, ответьте на письмо со счётом, разберёмся.`);
+  }
   if (!ok) {
     return send(env, payment.employer_chat,
       `Мы не нашли перевод за пакет «${payment.pack} Про». Если вы уже переводили, проверьте сумму и комментарий «Пакет ${payment.pack}» ` +

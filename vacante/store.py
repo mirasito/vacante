@@ -6,6 +6,7 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from vacante.direct import SOURCE as EMPLOYER_SOURCE
 from vacante.models import Vacancy
 from vacante.parse import word_set
 
@@ -13,6 +14,9 @@ NEAR_DUPLICATE = 0.85  # доля общих слов, начиная с кот�
 # Сколько дней вакансия живёт на сайте (expire). По этому же числу страница вакансии называет Google
 # срок объявления: validThrough в разметке JobPosting (vacante/site/build.py)
 MAX_AGE_DAYS = 14
+# Вакансия, которую работодатель разместил сам (через бота, сайт или кабинет), живёт дольше: Базовый тариф обещает
+# 30 дней на сайте и в приложении (страница «Работодателям», бот, публичная оферта /oferta/)
+EMPLOYER_DAYS = 30
 
 
 def load_vacancies(data_dir: Path) -> list[Vacancy]:
@@ -88,8 +92,13 @@ def merge(existing: list[Vacancy], incoming: list[Vacancy]) -> list[Vacancy]:
     return result
 
 
+def days_on_site(v: Vacancy, max_age_days: int = MAX_AGE_DAYS) -> int:
+    """Сколько дней вакансия живёт на сайте: от работодателя — EMPLOYER_DAYS, но не меньше общего срока."""
+    return max(max_age_days, EMPLOYER_DAYS) if v.source == EMPLOYER_SOURCE else max_age_days
+
+
 def expire(vacancies: list[Vacancy], max_age_days: int, now: datetime | None = None) -> list[Vacancy]:
     now = now or datetime.now(timezone.utc)
-    cutoff = (now - timedelta(days=max_age_days)).isoformat()
     # Оплаченное «🔥 Срочно» держит вакансию на сайте, даже если она старше срока
-    return [v for v in vacancies if v.posted_at >= cutoff or v.is_top(now)]
+    return [v for v in vacancies
+            if v.posted_at >= (now - timedelta(days=days_on_site(v, max_age_days))).isoformat() or v.is_top(now)]

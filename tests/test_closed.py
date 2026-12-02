@@ -67,8 +67,10 @@ def test_vacancy_closed_by_the_employer_is_remembered_and_forgotten_when_it_is_b
         "bot-7": {"title": "Официант", "city": "astana", "category": "horeca", "closed": "2026-10-27"}}
     assert on_site(tmp_path) == set()
     assert collect_once(tmp_path, bot=[JOB]) == {} and on_site(tmp_path) == {"bot-7"}
+    # Вакансия работодателя живёт 30 дней (Базовый тариф), а не 14, как посты из каналов
+    assert collect_once(tmp_path, bot=[JOB], now=NOW + timedelta(days=20)) == {} and on_site(tmp_path) == {"bot-7"}
     # У вакансии из бота вышел срок: это тоже «закрыта»
-    assert set(collect_once(tmp_path, bot=[JOB], now=NOW + timedelta(days=20))) == {"bot-7"}
+    assert set(collect_once(tmp_path, bot=[JOB], now=NOW + timedelta(days=31))) == {"bot-7"}
 
 
 def test_hh_vacancy_keeps_its_kazakh_title(tmp_path):

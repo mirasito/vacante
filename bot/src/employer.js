@@ -179,9 +179,21 @@ export function tariffText(kind, job, pro = null) {
 export const DEFAULT_CHANNELS = { astana: "@vacanteastana", almaty: "@vacantealmaty" };
 
 // Где выйдет вакансия этого города: «и в канале @vacantealmaty» или пусто, если своего канала там нет
-function inChannel(city, channels) {
+// Вакансии работодателей выходят в каналы с 8:00 до 22:00 по Казахстану (vacante/autopost.py, DIRECT_HOURS)
+// и только после агента-модератора, а он заходит раз в час. Поэтому днём пост выходит в течение часа, а вакансия,
+// одобренная поздно вечером или ночью, — утром. Пишем это работодателю, чтобы он не решил, что пост потерялся
+// (2026-12-01: Про одобрили в 21:42, агент закончил в 21:57, публикация запустилась в 22:00, пост вышел в 8:03).
+export function channelWhen(now = new Date()) {
+  const hour = (now.getUTCHours() + 5) % 24;
+  if (hour >= 22) return "завтра утром, после 8:00: ночью мы в каналы не публикуем";
+  if (hour === 21) return "сегодня до 22:00 или, если не успеет, завтра утром после 8:00: ночью мы в каналы не публикуем";
+  if (hour < 8) return "сегодня утром, после 8:00: ночью мы в каналы не публикуем";
+  return "в течение часа";
+}
+
+function inChannel(city, channels, now = new Date()) {
   const channel = (channels || DEFAULT_CHANNELS)[city];
-  return channel ? ` и в нашем Telegram-канале ${channel}` : "";
+  return channel ? `. Пост в нашем Telegram-канале ${channel} выйдет ${channelWhen(now)}` : "";
 }
 
 // Меню работодателя: кнопка «🏢 Ищу сотрудников» на /start, команда /employer и ссылка ?start=employer.
@@ -235,7 +247,7 @@ export function moderationScreen(job) {
 // channels: свои каналы по городам (DEFAULT_CHANNELS или из feed.json), siteUrl: адрес сайта для ссылки на вакансию
 export function approvedScreen(job, boost = null, now = new Date(), channels = DEFAULT_CHANNELS, siteUrl = SITE) {
   boost = offerFor(boost, job, now);
-  const text = approvedText(job, channels, siteUrl);
+  const text = approvedText(job, channels, siteUrl, now);
   if (!boost || isBoosted(job, now)) return { text: text + (isBoosted(job, now) ? `\n\n🔥 Тариф Про до ${localDate(job.boost_until)}.` : ""), keyboard: [] };
   const pin = (channels || DEFAULT_CHANNELS)[job.city] ? " и закреплённый пост в канале" : "";
   if (boost.shift) {
@@ -253,19 +265,19 @@ const SITE = "https://vacante.kz";
 // Ссылка на страницу вакансии на сайте: её сборка сайта делает из id вакансии бота (vacante/direct.py)
 export const jobUrl = (job, siteUrl = SITE) => `${siteUrl}/v/bot-${job.id}/`;
 
-export function approvedText(job, channels = DEFAULT_CHANNELS, siteUrl = SITE) {
+export function approvedText(job, channels = DEFAULT_CHANNELS, siteUrl = SITE, now = new Date()) {
   const link = `\n\n🌐 Страница на сайте (появится через несколько минут): ${utm(jobUrl(job, siteUrl), "approved", job.city)}`;
   if (job.kind === "shift") {
     return (
       `✅ Смена прошла проверку и публикуется:\n\n${card(job)}\n\n` +
       `Через несколько минут она будет на vacante.kz в разделе «Подработка и смены», в приложении, в подборках тем, ` +
-      `кто ищет подработку${inChannel(job.city, channels)}. Кто захочет выйти, нажмёт «Беру смену»: просьба придёт сюда, вы подтвердите одной кнопкой. ` +
+      `кто ищет подработку${inChannel(job.city, channels, now)}. Кто захочет выйти, нажмёт «Беру смену»: просьба придёт сюда, вы подтвердите одной кнопкой. ` +
       `Когда наберёте всех, смена сама уйдёт с сайта.${link}\n\nВаши смены: /myjobs`
     );
   }
   return (
     `✅ Вакансия прошла проверку и публикуется:\n\n${card(job)}\n\n` +
-    `Через несколько минут она будет на vacante.kz, в приложении, в подборках подписчикам бота${inChannel(job.city, channels)}. ` +
+    `Через несколько минут она будет на vacante.kz, в приложении, в подборках подписчикам бота${inChannel(job.city, channels, now)}. ` +
     `Отклики кандидатов придут сюда, в этот чат.${link}\n\nВсе отклики и закрыть вакансию: /myjobs`
   );
 }
@@ -369,6 +381,13 @@ export function myJobsScreen(jobs, boost = null, now = new Date()) {
       : j.status === "approved" ? `, откликов: ${j.applications}` : "") +
     (j.status === "approved" && isBoosted(j, now) ? `, 🔥 срочно до ${localDate(j.boost_until)}` : ""));
   const keyboard = [];
+  // «Разместить ещё раз»: закрытая или ушедшая с сайта по сроку вакансия копией, сразу к проверке и тарифу.
+  // Не больше трёх кнопок, одинаковые вакансии (должность, заведение, город) — одной
+  const repeat = new Map();
+  for (const j of jobs.filter((j) => canRepeat(j, now))) {
+    const key = [j.title, j.company, j.city].map((v) => String(v || "").toLowerCase()).join("|");
+    if (repeat.size < 3 && !repeat.has(key)) repeat.set(key, j);
+  }
   for (const j of jobs.filter((j) => ["approved", "pending", "payment"].includes(j.status))) {
     if (j.kind !== "shift" && j.applications > 0) {
       keyboard.push([{ text: `📩 Отклики №${j.id}: ${j.applications}`, callback_data: `apps:${j.id}` }]);
@@ -377,6 +396,7 @@ export function myJobsScreen(jobs, boost = null, now = new Date()) {
     if (j.status === "payment") keyboard.push([{ text: `💳 Оплатить №${j.id}: ${money(postPriceFor(j, boost, now))}`, callback_data: `postpay:${j.id}` }]);
     keyboard.push([{ text: `Закрыть №${j.id} ${j.title}`.slice(0, 60), callback_data: `close:${j.id}` }]);
   }
+  for (const j of repeat.values()) keyboard.push([{ text: `🔁 Ещё раз: ${j.title}`.slice(0, 60), callback_data: `again:${j.id}` }]);
   return { text: `Ваши вакансии:\n\n${lines.join("\n")}\n\nОтклики приходят сюда в чат, кнопка «📩 Отклики» покажет их ещё раз. Новая вакансия: /vacancy`, keyboard };
 }
 
@@ -416,8 +436,9 @@ export function packPayScreen(pack, boost) {
     text:
       `📦 <b>Пакет: ${pack.count} ${vacancies(pack.count)} Про за ${money(pack.price)}</b>\n\n` +
       `Как оплатить: переведите <b>${money(pack.price)}</b> на Kaspi\n${esc(boost.kaspi)}\n` +
-      `В комментарии к переводу напишите «Пакет ${pack.count}». Потом нажмите кнопку ниже: мы сверим перевод и включим пакет.`,
-    keyboard: [[{ text: "✅ Я оплатил", callback_data: `packpaid:${pack.count}` }]],
+      `В комментарии к переводу напишите «Пакет ${pack.count}». Потом нажмите кнопку ниже: мы сверим перевод и включим пакет.\n\n` +
+      OFFER_LINE,
+    keyboard: [[{ text: "✅ Я оплатил", callback_data: `packpaid:${pack.count}` }], [{ ...INVOICE_BUTTON, callback_data: `packinv:${pack.count}` }]],
   };
 }
 
@@ -456,9 +477,44 @@ export function postPayScreen(j, boost, now = new Date()) {
       `💳 <b>Размещение ${what} по тарифу ${j.pro ? "Про" : "Базовый"} за ${money(price)}</b>\n\n${card(j)}\n\n` +
       `Как оплатить: переведите <b>${money(price)}</b> на Kaspi\n${esc(boost.kaspi)}\n` +
       `В комментарии к переводу напишите «№${j.id}». Потом нажмите кнопку ниже: мы сверим перевод и отправим ` +
-      `${j.kind === "shift" ? "смену" : "вакансию"} на проверку. Если не пропустим, деньги вернём.`,
-    keyboard: [[{ text: "✅ Я оплатил", callback_data: `postpaid:${j.id}` }], [{ text: "Оплачу позже", callback_data: `postlater:${j.id}` }]],
+      `${j.kind === "shift" ? "смену" : "вакансию"} на проверку. Если не пропустим, деньги вернём.\n\n` + OFFER_LINE,
+    keyboard: [
+      [{ text: "✅ Я оплатил", callback_data: `postpaid:${j.id}` }],
+      [{ ...INVOICE_BUTTON, callback_data: `postinv:${j.id}` }],
+      [{ text: "Оплачу позже", callback_data: `postlater:${j.id}` }],
+    ],
   };
+}
+
+// Счёт на компанию: ТОО и ИП платят с расчётного счёта, на личный Kaspi перевести не могут. Работодатель присылает
+// реквизиты, модератор выставляет счёт и, когда деньги пришли, жмёт ту же «Деньги пришли» (payments.invoice)
+export const INVOICE_BUTTON = { text: "🧾 Нужен счёт на ТОО или ИП" };
+// Оплата — акцепт публичной оферты (vacante/site/templates/oferta.html): строка под реквизитами на каждом экране оплаты
+export const OFFER_URL = "https://vacante.kz/oferta/";
+export const OFFER_LINE = `Оплачивая, вы принимаете условия <a href="${OFFER_URL}">публичной оферты</a>.`;
+export const INVOICE_MAX = 300;
+
+/** Реквизиты для счёта одной строкой или null: нужен БИН или ИИН (12 цифр) и ещё хоть что-то словами. */
+export function invoiceText(raw) {
+  const text = String(raw ?? "").replace(/\s+/g, " ").trim().slice(0, INVOICE_MAX);
+  const digits = text.replace(/(\d)[\s-](?=\d)/g, "$1");
+  return /(^|\D)\d{12}(\D|$)/.test(digits) && /\p{L}{2}/u.test(text) ? text : null;
+}
+
+export function invoiceAskText(what) {
+  return (
+    `🧾 <b>Счёт на ${what}</b>\n\nПришлите одним сообщением:\n1. БИН компании или ИИН ИП (12 цифр)\n2. Название, например ТОО «Арман»\n` +
+    "3. Почту или WhatsApp, куда прислать счёт\n\nНапример: <i>БИН 123456789012, ТОО «Арман», buh@arman.kz</i>"
+  );
+}
+
+export const INVOICE_AGAIN =
+  "Не вижу БИН или ИИН: это 12 цифр. Пришлите одним сообщением БИН или ИИН, название компании и почту или WhatsApp для счёта. " +
+  "Передумали — /myjobs";
+
+/** Счёт попросили. after — что будет, когда деньги придут. */
+export function invoiceWaitText(amount, after) {
+  return `🧾 Приняли. Счёт на ${money(amount)} пришлём в рабочее время, обычно в тот же день. Когда оплата поступит, ${after}. Напишу сюда.`;
 }
 
 export function postWaitText(j) {
@@ -495,6 +551,21 @@ export function vacancies(n) {
 export const money = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₸`;
 const sqliteTime = (s) => new Date(`${String(s).replace(" ", "T")}Z`);  // datetime('now') в D1 — это UTC
 
+/** Сколько дней вакансия работодателя на сайте (Базовый; vacante/store.py EMPLOYER_DAYS). */
+export const JOB_DAYS = 30;
+
+/** Вакансию можно разместить ещё раз копией: она закрыта или уже ушла с сайта по сроку. Смены — нет, у них дата. */
+export function canRepeat(j, now = new Date()) {
+  if (j.kind === "shift" || !j.title) return false;
+  if (j.status === "closed") return true;
+  const since = j.approved_at || j.created_at;
+  return j.status === "approved" && !!since && now - sqliteTime(since) > JOB_DAYS * 86400e3;
+}
+
+/** Строка над предпросмотром копии. */
+export const repeatNote = (j) =>
+  `🔁 Скопировал вакансию №${j.id}. Проверьте карточку: если что-то поменялось (зарплата, график), нажмите «Заполнить заново».`;
+
 export function isBoosted(j, now = new Date()) {
   return Boolean(j.boost_until) && sqliteTime(j.boost_until) > now;
 }
@@ -521,7 +592,8 @@ export function boostScreen(j, boost, now = new Date(), channels = DEFAULT_CHANN
       `1. Вакансия первой в списке города на vacante.kz с пометкой «🔥 Срочно».${channel}` +
       (boost.shift || !chat ? "" : "\n3. Повторный пост в канале через неделю, в конце итог по откликам.") + "\n\n" +
       `Как оплатить: переведите <b>${money(boost.price)}</b> на Kaspi\n${esc(boost.kaspi)}\n` +
-      `В комментарии к переводу напишите «№${j.id}». Потом нажмите кнопку ниже: мы сверим перевод и поднимем вакансию.`,
+      `В комментарии к переводу напишите «№${j.id}». Потом нажмите кнопку ниже: мы сверим перевод и поднимем вакансию.\n\n` +
+      OFFER_LINE,
     keyboard: [
       [{ text: "✅ Я оплатил", callback_data: `paid:${j.id}` }],
       ...(credits > 0 && !boost.shift ? [[{ text: `🔥 Списать из пакета, осталось ${credits}`, callback_data: `usecredit:${j.id}` }]] : []),
@@ -538,12 +610,18 @@ export function paymentScreen(p, j) {
   const head =
     `💳 ${what} №${p.id}: <b>${money(p.amount)}</b>${p.kind === "post" && !j.pro ? "" : ` на ${p.days} дней`}\n` +
     (pack ? `От: ${esc(j.employer_name)}\n\n` : `Вакансия №${j.id} «${esc(j.title)}», ${esc(j.company)}\nОт: ${esc(j.employer_name)}\n\n`);
+  const comment = pack ? `Пакет ${p.pack}` : `№${j.id}`;
+  // Счёт на компанию: реквизиты видны, пока решения нет (после бот их стирает, в карточке они остаются)
+  const invoice = p.invoice == null ? "" : p.invoice ? `🧾 Просят счёт на компанию:\n${esc(p.invoice)}\n\n` : "🧾 Оплата по счёту\n\n";
   if (p.status !== "pending") {
     const by = p.decided_by ? `: ${esc(p.decided_by)}` : "";
-    return { text: head + (p.status === "confirmed" ? `✅ Деньги пришли${by}` : `❌ Перевод не найден${by}`), keyboard: [] };
+    const no = p.invoice == null ? "❌ Перевод не найден" : "❌ Оплата не поступила";
+    return { text: head + invoice + (p.status === "confirmed" ? `✅ Деньги пришли${by}` : `${no}${by}`), keyboard: [] };
   }
   return {
-    text: head + `Проверьте в Kaspi перевод на ${money(p.amount)} с комментарием «${pack ? `Пакет ${p.pack}` : `№${j.id}`}».`,
+    text: head + invoice + (p.invoice == null
+      ? `Проверьте в Kaspi перевод на ${money(p.amount)} с комментарием «${comment}».`
+      : `Выставьте счёт на ${money(p.amount)}, в назначении платежа «${comment}». Когда деньги придут на счёт, нажмите «Деньги пришли».`),
     keyboard: [[
       { text: "✅ Деньги пришли", callback_data: `pay:ok:${p.id}` },
       { text: "❌ Не пришли", callback_data: `pay:no:${p.id}` },
@@ -555,17 +633,20 @@ export function paymentWaitText(j) {
   return `⏳ Сверяем перевод за вакансию №${j.id} «${esc(j.title)}». Обычно это до пары часов днём. Напишу, как только поднимем.`;
 }
 
-export function boostedText(j, channels = DEFAULT_CHANNELS) {
+export function boostedText(j, channels = DEFAULT_CHANNELS, now = new Date()) {
   const chat = (channels || DEFAULT_CHANNELS)[j.city];
   return (
     `🔥 Тариф Про включён! Вакансия «${esc(j.title)}» отмечена «🔥 Срочно» до ${localDate(j.boost_until)}: ` +
     "через несколько минут она будет первой в списке своего города на vacante.kz." +
-    (chat ? ` А в нашем канале ${chat} выйдет пост, закреплённый до конца срока.` : "") +
+    (chat ? ` А в нашем канале ${chat} выйдет пост, закреплённый до конца срока, — ${channelWhen(now)}.` : "") +
     "\n\nВаши вакансии: /myjobs"
   );
 }
 
-export function paymentRejectedText(j, kind = "boost") {
+export function paymentRejectedText(j, kind = "boost", invoice = false) {
+  if (invoice) {
+    return `Оплата по счёту за №${j.id} «${esc(j.title)}» к нам не поступила. Если уже оплатили, ответьте на письмо со счётом, разберёмся. Ваши вакансии: /myjobs`;
+  }
   return (
     `Мы не нашли перевод за ${kind === "post" ? "размещение" : "вакансию"} №${j.id} «${esc(j.title)}». ` +
     "Если вы уже переводили, проверьте сумму и комментарий и нажмите «Я оплатил» ещё раз: /myjobs"
@@ -642,8 +723,8 @@ export function nudgeScreen(j, { touch = 0, price = 0, siteUrl = SITE } = {}) {
     if (touch > 0) text += `\n\n${where}`;
     go = { text: "👀 Проверить и отправить", callback_data: `nudge:go:${tag}` };
   } else if (stage === "empty") {
-    text = `Вы открыли размещение, но не начали. <b>Есть текст объявления?</b> Пост в другом канале, вакансия на hh.kz: ` +
-      "просто пришлите его сюда одним сообщением или ссылкой, я сам заполню анкету. Нет текста: ответьте на пару вопросов.";
+    text = `Вы открыли размещение, но не начали. <b>Есть готовое объявление?</b> Пост в другом канале, вакансия на hh.kz, ` +
+      "листовка: просто пришлите его сюда сообщением, ссылкой, PDF, Word или фото, я сам заполню анкету. Нет текста: ответьте на пару вопросов.";
     go = { text: "▶️ Начать", callback_data: `nudge:go:${tag}` };
   } else {
     const steps = stepsFor(j);

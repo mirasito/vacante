@@ -236,3 +236,60 @@ test("жалоба уходит боту с внутренним ключом", 
     await t.close();
   }
 });
+
+test("жалоба сохраняется: админка видит её, сколько модераторов получили, и отмечает «Разобрано»", async () => {
+  const KEY = "ef".repeat(32);
+  const admin = { authorization: `Bearer ${KEY}` };
+  const t = await startServer(
+    { fetch: (async () => Response.json({ ok: true, sent: 2 })) as unknown as typeof fetch },
+    { BOT_URL: "https://bot.test", CRM_KEY: KEY },
+  );
+  try {
+    const r = await t.call("POST", "/me/report", {
+      headers: auth(),
+      body: { vacancy_id: "bot-57", title: "Повар", employer: "Cubanos", reason: "nonsense", text: "  просят   деньги  ", url: "https://vacante.kz/v/bot-57/" },
+    });
+    assert.equal(r.status, 202);
+    await t.idle();
+
+    assert.equal((await t.call("GET", "/admin/reports")).status, 403);
+    const list = await t.call("GET", "/admin/reports", { headers: admin });
+    assert.equal(list.status, 200);
+    assert.equal(list.json.reports.length, 1);
+    const [rep] = list.json.reports;
+    assert.equal(rep.vacancy_id, "bot-57");
+    assert.equal(rep.reason, "other");
+    assert.equal(rep.text, "просят деньги");
+    assert.equal(rep.url, "https://vacante.kz/v/bot-57/");
+    assert.equal(rep.tg_id, AIGERIM.id);
+    assert.equal(rep.delivered, 2);
+    assert.equal(rep.status, "new");
+
+    assert.equal((await t.call("POST", `/admin/reports/${rep.id}`, { body: { status: "done" } })).status, 403);
+    assert.equal((await t.call("POST", `/admin/reports/${rep.id}`, { headers: admin, body: { status: "maybe" } })).status, 400);
+    assert.equal((await t.call("POST", "/admin/reports/999", { headers: admin, body: { status: "done" } })).status, 404);
+    assert.equal((await t.call("POST", `/admin/reports/${rep.id}`, { headers: admin, body: { status: "done" } })).status, 200);
+    const after = (await t.call("GET", "/admin/reports", { headers: admin })).json.reports[0];
+    assert.equal(after.status, "done");
+    assert.ok(after.done_at);
+  } finally {
+    await t.close();
+  }
+});
+
+test("жалоба сохраняется, даже если бот не ответил", async () => {
+  const KEY = "ef".repeat(32);
+  const t = await startServer(
+    { fetch: (async () => { throw new Error("offline"); }) as unknown as typeof fetch },
+    { BOT_URL: "https://bot.test", CRM_KEY: KEY },
+  );
+  try {
+    assert.equal((await t.call("POST", "/me/report", { headers: auth(), body: { vacancy_id: "hh-1", reason: "fraud" } })).status, 202);
+    await t.idle();
+    const [rep] = (await t.call("GET", "/admin/reports", { headers: { authorization: `Bearer ${KEY}` } })).json.reports;
+    assert.equal(rep.reason, "fraud");
+    assert.equal(rep.delivered, null);
+  } finally {
+    await t.close();
+  }
+});

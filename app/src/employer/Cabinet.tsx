@@ -16,7 +16,7 @@ import type { Lang } from '../types';
 import { Badge, Button, heading, Live, Loading, styles as ui } from '../ui';
 import { AuthError, call, money, type Action, type CabinetState } from './api';
 import { PayBox } from './PayBox';
-import { PostForm } from './PostForm';
+import { forgetLocalDraft, PostForm } from './PostForm';
 
 export type { CabinetJob, CabinetState } from './api';
 export { CABINET_URL } from './api';
@@ -48,6 +48,8 @@ const T = {
     shiftTaken: (c: number, need: number) => `Взяли ${c} из ${need}`,
     site: 'На сайте',
     close: 'Закрыть',
+    again: '🔁 Разместить ещё раз',
+    againHint: 'Откроем анкету с тем же текстом: проверьте, поменяйте, что нужно, и выберите тариф.',
     closeAsk: 'Закрыть вакансию? Она уйдёт с сайта и из приложения в течение часа.',
     yes: 'Закрыть',
     no: 'Отмена',
@@ -67,6 +69,7 @@ const T = {
     copied: 'Скопировано',
     paid: 'Я оплатил',
     waiting: 'Сверяем перевод, обычно до пары часов днём. Напишем в чат с ботом.',
+    waitingInvoice: 'Счёт пришлём в рабочее время, обычно в тот же день. Когда оплата поступит, вакансия уйдёт на проверку.',
     basic: 'Базовый',
     proName: 'Про',
     packs: 'Пакеты Про',
@@ -99,6 +102,8 @@ const T = {
     shiftTaken: (c: number, need: number) => `${need}-ден ${c} алынды`,
     site: 'Сайтта',
     close: 'Жабу',
+    again: '🔁 Қайта орналастыру',
+    againHint: 'Сол мәтінмен сауалнаманы ашамыз: тексеріп, керегін өзгертіп, тарифті таңдаңыз.',
     closeAsk: 'Вакансияны жабу керек пе? Ол бір сағат ішінде сайт пен қосымшадан кетеді.',
     yes: 'Жабу',
     no: 'Болдырмау',
@@ -118,6 +123,7 @@ const T = {
     copied: 'Көшірілді',
     paid: 'Төледім',
     waiting: 'Аударымды тексеріп жатырмыз, күндіз әдетте екі сағатқа дейін. Бот чатына жазамыз.',
+    waitingInvoice: 'Шотты жұмыс уақытында, әдетте сол күні жібереміз. Төлем түскенде вакансия тексеруге кетеді.',
     basic: 'Базалық',
     proName: 'Про',
     packs: 'Про пакеттері',
@@ -270,14 +276,16 @@ export function Cabinet(props: { c: Colors; lang: Lang; onClose(): void; startPo
 
               {j.pay && kaspi ? (
                 j.pay.waiting ? (
-                  <Text style={[styles.small, { color: c.quiet }]}>{t.waiting}</Text>
+                  <Text style={[styles.small, { color: c.quiet }]}>{j.pay.invoice ? t.waitingInvoice : t.waiting}</Text>
                 ) : (
                   <>
                     <Text style={[styles.strong, { color: c.ink }]}>
                       {t.payTitle(j.pay.tariff === 'pro' ? t.proName : t.basic, money(j.pay.amount))}
                     </Text>
-                    <PayBox c={c} t={t} kaspi={kaspi} comment={`№${j.id}`} busy={busy === `post:${j.id}`}
-                      onPaid={() => act(`post:${j.id}`, { action: 'paid_post', id: j.id })} />
+                    <PayBox c={c} t={t} lang={lang} kaspi={kaspi} comment={`№${j.id}`} busy={busy === `post:${j.id}`}
+                      onPaid={() => act(`post:${j.id}`, { action: 'paid_post', id: j.id })}
+                      invoiceBusy={busy === `inv:${j.id}`}
+                      onInvoice={(text) => act(`inv:${j.id}`, { action: 'invoice_post', id: j.id, text })} />
                   </>
                 )
               ) : null}
@@ -302,7 +310,7 @@ export function Cabinet(props: { c: Colors; lang: Lang; onClose(): void; startPo
                     {open === `boost:${j.id}` && kaspi ? (
                       <>
                         <Text style={[styles.small, { color: c.quiet }]}>{t.proWhat(j.boost.days, j.boost.shift)}</Text>
-                        <PayBox c={c} t={t} kaspi={kaspi} comment={`№${j.id}`} busy={busy === `boost:${j.id}`}
+                        <PayBox c={c} t={t} lang={lang} kaspi={kaspi} comment={`№${j.id}`} busy={busy === `boost:${j.id}`}
                           onPaid={() => act(`boost:${j.id}`, { action: 'paid_boost', id: j.id })} />
                       </>
                     ) : null}
@@ -310,7 +318,20 @@ export function Cabinet(props: { c: Colors; lang: Lang; onClose(): void; startPo
                 )
               ) : null}
 
-              {['approved', 'pending', 'payment'].includes(j.status) ? (
+              {j.again ? (
+                <>
+                  <Text style={[styles.small, { color: c.quiet }]}>{t.againHint}</Text>
+                  <Button c={c} small ghost label={t.again} busy={busy === `again:${j.id}`}
+                    onPress={async () => {
+                      // Копия становится черновиком в боте; форма берёт его, если на устройстве своего черновика нет
+                      if (await act(`again:${j.id}`, { action: 'again', id: j.id })) {
+                        await forgetLocalDraft();
+                        setPosting(true);
+                      }
+                    }} />
+                </>
+              ) : null}
+              {['approved', 'pending', 'payment'].includes(j.status) && !j.again ? (
                 <Pressable
                   accessibilityRole="button"
                   onPress={async () => {
@@ -347,8 +368,10 @@ export function Cabinet(props: { c: Colors; lang: Lang; onClose(): void; startPo
                   ) : null}
                 </View>
                 {open === `pack:${p.count}` && !state.pack_waiting ? (
-                  <PayBox c={c} t={t} kaspi={kaspi} comment={`Пакет ${p.count}`} busy={busy === `pack:${p.count}`}
-                    onPaid={() => act(`pack:${p.count}`, { action: 'paid_pack', count: p.count })} />
+                  <PayBox c={c} t={t} lang={lang} kaspi={kaspi} comment={`Пакет ${p.count}`} busy={busy === `pack:${p.count}`}
+                    onPaid={() => act(`pack:${p.count}`, { action: 'paid_pack', count: p.count })}
+                    invoiceBusy={busy === `packinv:${p.count}`}
+                    onInvoice={(text) => act(`packinv:${p.count}`, { action: 'invoice_pack', count: p.count, text })} />
                 ) : null}
               </View>
             ))}

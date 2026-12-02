@@ -42,15 +42,32 @@ export function findCity(text) {
   return null;
 }
 
+// Объявление одним абзацем («Требуется бариста в кофейню «Зерно», Астана. Зарплата 250 000 тг. График 2/2…»)
+// режем на предложения, а «…, оплата 12 000 тг» — по запятой перед подписью поля. Иначе весь абзац уходил
+// в «Зарплату», а должности не было. Точки сокращений («ул. Абая», «тыс. тг») предложение не заканчивают
+// Запятая между цифрами («250,000 тг», «1,5 млн») — часть суммы, по ней не режем
+const SENTENCE = /(?<!(?:^|[\s(])(?:ул|пр|просп|пр-т|д|мкр|г|т|тыс|им|кв|оф|р-н|обл|пос|корп|стр|мин|макс|тг|вкл|т\.е|т\.к)\.)(?<=[.!?;])\s+(?=[«"„А-ЯЁA-ZӘҒҚҢӨҰҮҺІ0-9])/u;
+const CLAUSE = /(?:(?<!\d),|,(?!\d))\s*(?=(?:оплата|зарплата|заработная плата|з\/п|зп|оклад|ставка|график|режим работы|адрес|жалақы|кесте)(?![а-яёa-zәғқңөұүһі])|[^,]*\d[\d\s]*\s*(?:₸|тг|тенге|теңге|тыс)(?![а-яё])|\s*\d\s*\/\s*\d(?!\d))/i;
+const LONG_LINE = 30;
+const split = (line) => (line.length > LONG_LINE ? line.split(SENTENCE) : [line])
+  .flatMap((part) => part.split(CLAUSE)).map((part) => part.trim()).filter(Boolean);
+
+// «В кафе «Арман» требуется повар»: должность после слова «требуется» в середине предложения, место — до него
+const INLINE_TITLE = /^(?:(?:в|во)\s+(.{2,50}?)\s+)?(?:срочно\s+)?(?:требуется|требуются|нужен|нужна|нужны|ищем|ищет)\s+(.{2,60})$/i;
+// По-казахски должность перед словом: «Аспаз керек», «Даяшылар қажет»
+const KK_TITLE = /^(?:срочно\s+|шұғыл\s+)?(.{2,40}?)\s+(?:керек|қажет)(?=[\s!.,]|$)/i;
+
 /** Текст объявления → поля анкеты, которые удалось найти (остальные не возвращаются). */
 export function parseVacancy(raw) {
   const text = String(raw ?? "").replace(/\r/g, "");
-  const lines = text.split("\n").map(clean).filter(Boolean);
+  const lines = text.split("\n").map(clean).filter(Boolean).flatMap(split);
   const out = {};
   // Строки, которые уже разложены по полям: в «Подробности» их не повторяем
   const used = new Set();
   const take = (field, value, line) => {
-    const v = clean(value).replace(/^[\s:–—-]+|[\s.,;!:]+$/g, "");
+    let v = clean(value).replace(/^[\s:–—-]+|[\s.,;!:]+$/g, "");
+    // «12 000 тг, Алматы»: город в конце уходит в поле «Город», а не в зарплату или должность
+    if (field !== "address" && field !== "details") v = v.replace(/,\s*[^,]*$/, (tail) => (findCity(tail) && !/\d/.test(tail) ? "" : tail));
     if (v && out[field] == null) {
       out[field] = cut(field === "title" ? upper(v) : v, MAX[field]);
       // Обрезанную строку оставляем и в подробностях, чтобы хвост не потерялся
@@ -61,10 +78,34 @@ export function parseVacancy(raw) {
   for (const line of lines) {
     for (const [field, re] of Object.entries(LABELS)) {
       if (re.test(line)) {
-        const rest = line.replace(re, "");
+        let rest = line.replace(re, "");
+        // «Нужен грузчик на склад, Алматы»: город после запятой в должность не берём
+        if (field === "title") rest = rest.replace(/,\s*[^,]*$/, (tail) => (findCity(tail) ? "" : tail));
+        // «Кассир в компанию «Арман» 200 000 тг»: деньги в той же строке — это зарплата, не должность
+        const pay = field === "title" && MONEY.exec(rest);
+        if (pay && pay.index > 2) {
+          const from = /(?:^|\s)(?:от|до)\s*$/i.exec(rest.slice(0, pay.index));
+          take("salary", rest.slice(from ? from.index : pay.index));
+          rest = rest.slice(0, pay.index).replace(/[\s,(–—-]*(?:от|до|зп|з\/п|зарплата|оплата)?[\s:,(–—-]*$/i, "");
+        }
         if (rest && !(field === "title" && rest.length > 60)) take(field, rest, line);
         break;
       }
+    }
+  }
+  // «В кафе «Арман» требуется повар»: подписи в начале нет, должность в середине предложения
+  if (out.title == null) {
+    for (const line of lines) {
+      const m = INLINE_TITLE.exec(line.replace(/[!.]+$/, ""));
+      const kk = !m && KK_TITLE.exec(line);
+      if (kk) {
+        take("title", kk[1], line);
+        break;
+      }
+      if (!m) continue;
+      take("title", m[2].replace(/,\s*[^,]*$/, (tail) => (findCity(tail) ? "" : tail)), line);
+      if (m[1] && out.company == null && !findCity(m[1])) take("company", m[1]);
+      break;
     }
   }
   // Без подписей: деньги, график, адрес и название заведения по виду строки
@@ -91,6 +132,11 @@ export function parseVacancy(raw) {
     const t = out.title.slice(0, out.title.toLowerCase().indexOf(out.company.toLowerCase())).replace(/\s+(?:в|во|на|для)\s*$/i, "").trim();
     if (t) out.title = upper(t.replace(/[\s,.:–—-]+$/, ""));
   }
+  // «в кофейню «Зерно»» → «кофейня «Зерно»»: заведение в именительном падеже (после того, как из должности его убрали)
+  if (out.company) {
+    out.company = out.company.replace(/^(кофейн|пекарн|столов|кондитерск|гостиниц|компани|закусочн|бургерн|шаурмичн|чайхан|аптек)(ю|ую|у)(?![а-яё])/i,
+      (_, stem, end) => stem + (/^(столов|кондитерск|закусочн|бургерн|шаурмичн)$/i.test(stem) ? "ая" : end === "у" ? "а" : "я"));
+  }
   const city = findCity(text);
   if (city) out.city = city;
   // Подробности: весь текст без телефонов и ссылок — отклики придут в бот
@@ -99,7 +145,7 @@ export function parseVacancy(raw) {
     // «Звоните: +7…» без номера и ссылки остаётся пустой подписью
     .filter((l) => l && !/^(?:звоните|звонить|пишите|писать|тел\.?|телефон|контакты|whats ?app|ватсап|вацап|обращаться)(?:\s+(?:по номеру|в whats ?app|в телеграм|сюда))?[\s:.,-]*$/i.test(l))
     .join("\n").trim();
-  if (details.length >= 20) out.details = cut(details, MAX.details);
+  if (details.length >= 12) out.details = cut(details, MAX.details);
   return out;
 }
 
@@ -170,4 +216,27 @@ export async function fetchPasted(url, fetchFn = fetch) {
     console.warn(`paste ${url.kind}: ${err}`);
   }
   return null;
+}
+
+// Файл или фото объявления в анкете: PDF, Word (.docx), текстовый файл, фото или скриншот.
+// Текст из него достаёт сервер (server/src/extract.ts), дальше он разбирается как вставленный.
+export const MAX_FILE_BYTES = 8 * 1024 * 1024;
+const FILE_TYPES = /^(?:application\/pdf|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document|text\/plain|image\/(?:jpeg|png|webp))$/;
+const FILE_EXT = /\.(?:pdf|docx|txt|jpe?g|png|webp)$/i;
+export const FILE_KIND_ERROR = "Такой файл не прочитать. Пришлите PDF, Word (.docx), фото или скриншот объявления, или вставьте текст сообщением.";
+export const FILE_SIZE_ERROR = "Файл слишком большой: до 8 МБ. Пришлите фото или PDF поменьше, или вставьте текст сообщением.";
+
+/** Файл из сообщения: { file_id, mime, name }, { error } для неподходящего файла или null, если файла нет. */
+export function fileOf(m) {
+  if (Array.isArray(m?.photo) && m.photo.length) {
+    // Telegram присылает несколько размеров одного фото, последний — самый крупный
+    const fit = m.photo.filter((p) => !p.file_size || p.file_size <= MAX_FILE_BYTES);
+    const best = fit[fit.length - 1];
+    return best ? { file_id: best.file_id, mime: "image/jpeg", name: "" } : { error: FILE_SIZE_ERROR };
+  }
+  const d = m?.document;
+  if (!d) return null;
+  if (!FILE_TYPES.test(String(d.mime_type || "").toLowerCase()) && !FILE_EXT.test(d.file_name || "")) return { error: FILE_KIND_ERROR };
+  if ((d.file_size || 0) > MAX_FILE_BYTES) return { error: FILE_SIZE_ERROR };
+  return { file_id: d.file_id, mime: d.mime_type || "", name: d.file_name || "" };
 }

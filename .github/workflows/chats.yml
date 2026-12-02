@@ -1,0 +1,80 @@
+# Чаты @manager_vacante для ассистента (.claude/skills/answer-chats). Ассистент не может сам ходить на
+# api.vacante.kz, поэтому разговоры, которые ждут ответа, забирает этот workflow. Здесь всё видно публично,
+# поэтому сервер (server/src/business.ts) отдаёт их запечатанными одноразовым ключом ассистента (input key),
+# а ответы ассистент запечатывает ключом сервера (input replies). Ключ к серверу считается из токена бота,
+# отдельный секрет не нужен. Запечатанное письмо с разговорами кладётся в ветку chats-inbox: прочитать его
+# может только тот запуск ассистента, который сделал ключ.
+name: Чаты менеджера
+
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: "Открытый ключ ассистента X25519, base64url: забрать ждущие ответа разговоры"
+        required: false
+      replies:
+        description: "Ответы ассистента: JSON письма, запечатанного ключом сервера (server_key)"
+        required: false
+
+permissions:
+  contents: write  # ветка chats-inbox
+
+concurrency:
+  group: chats
+  cancel-in-progress: false
+
+jobs:
+  chats:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      KEY: ${{ inputs.key }}          # через переменные, а не подстановкой в скрипт
+      REPLIES: ${{ inputs.replies }}
+      API: https://api.vacante.kz
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Ключ сервера
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then echo "::error::Нет секрета TELEGRAM_BOT_TOKEN"; exit 1; fi
+          # Тот же ключ считают бот и сервер (internalKey в server/src/telegram.ts)
+          auth=$(printf '%s' "vacante-server-internal" | openssl dgst -sha256 -hmac "$TELEGRAM_BOT_TOKEN" -r | cut -d' ' -f1)
+          echo "::add-mask::$auth"
+          echo "AUTH=$auth" >> "$GITHUB_ENV"
+
+      - name: Отправить ответы
+        if: inputs.replies != ''
+        run: |
+          printf '%s' "$REPLIES" | jq -ce '{box: .} | select(.box.v == 1)' > body.json \
+            || { echo "::error::replies: нужно запечатанное письмо {v, epk, iv, ct}"; exit 1; }
+          curl -sS -X POST "$API/internal/business/replies" -H "Authorization: Bearer $AUTH" \
+            -H "Content-Type: application/json" -d @body.json -o out.json -w '%{http_code}' > code.txt
+          if [ "$(cat code.txt)" != 200 ]; then
+            echo "::error title=Ответы::сервер ответил $(cat code.txt): $(jq -r '.error // empty' out.json 2>/dev/null)"
+            exit 1
+          fi
+          # Итог по каждому разговору аннотацией: ассистент читает их через REST API. Только номера и статусы
+          jq -r '"::notice title=Ответы::" + ([.results[] | "№\(.conv) \(.status)" + (if .reason then " (\(.reason))" else "" end)] | join("; ") | if . == "" then "ничего" else . end)' out.json
+
+      - name: Забрать ждущие разговоры
+        if: inputs.key != ''
+        run: |
+          jq -n --arg key "$KEY" '{key: $key}' > body.json
+          curl -sS -X POST "$API/internal/business/inbox" -H "Authorization: Bearer $AUTH" \
+            -H "Content-Type: application/json" -d @body.json -o inbox.json -w '%{http_code}' > code.txt
+          if [ "$(cat code.txt)" != 200 ]; then
+            echo "::error title=Чаты::сервер ответил $(cat code.txt): $(jq -r '.error // empty' inbox.json 2>/dev/null)"
+            exit 1
+          fi
+          count=$(jq '.count' inbox.json)
+          connected=$(jq -r 'if .connected then "да" else "нет" end' inbox.json)
+          echo "::notice title=Чаты::ждут ответа: $count; бот подключён: $connected; запуск: $GITHUB_RUN_ID"
+          [ "$count" -gt 0 ] || exit 0
+          # Письмо в отдельную ветку из одного коммита: открыть его можно только закрытым ключом этого запуска ассистента
+          mkdir box
+          jq -c --arg key "$KEY" --arg run "$GITHUB_RUN_ID" '{key: $key, run: $run, count, server_key, box}' inbox.json > box/inbox.json
+          cd box
+          git init -q -b chats-inbox
+          git add inbox.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -qm "Чаты для ассистента, запуск $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" chats-inbox

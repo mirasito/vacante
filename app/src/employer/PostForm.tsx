@@ -1,5 +1,6 @@
 // Размещение вакансии целиком здесь, на сайте и в приложении, без анкеты в чате с ботом.
-// 1. Заполнить: вставить готовый текст или ссылку (hh.kz, пост в Telegram) — поля заполнятся сами, или вписать руками.
+// 1. Заполнить: вставить готовый текст или ссылку (hh.kz, пост в Telegram), загрузить PDF, Word, фото или скриншот
+//    (текст из файла достаёт сервер, server/src/extract.ts) — поля заполнятся сами, или вписать руками.
 //    Черновик хранится на устройстве сразу, а после входа ещё и в боте (действие save): его можно дописать и в чате.
 // 2. Проверить: бот приводит текст в порядок (bot/src/tidy.js), работодатель видит карточку, как её увидят кандидаты,
 //    и выбирает тариф.
@@ -7,10 +8,12 @@
 //    после подтверждения перевода. Реквизиты Kaspi и «Я оплатил» здесь же.
 // Вход через Telegram нужен один раз перед отправкой: туда приходят отклики кандидатов.
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Icon } from '../icons';
+import { canPickPhoto, pickFile, shrinkPhoto } from '../profile/photo';
+import { API_URL } from '../server';
 import { Login } from '../Login';
 import { authHeader } from '../session';
 import { read, write } from '../storage';
@@ -23,6 +26,8 @@ import DEFAULTS from './postDefaults.json';
 import { PayBox } from './PayBox';
 
 const LOCAL = 'vacante.postDraft';
+/** Убрать черновик с устройства: форма возьмёт черновик из бота (например, копию старой вакансии). */
+export const forgetLocalDraft = () => write(LOCAL, null);
 const EMPTY: PostFields = { city: '', title: '', company: '', salary: '', schedule: '', address: '', details: '' };
 type Tariff = 'basic' | 'pro' | 'credit' | 'free';
 
@@ -32,8 +37,15 @@ const T = {
     back: 'Назад',
     steps: ['Заполнить', 'Проверить', 'Оплатить'],
     lead: 'Вакансия выйдет на vacante.kz, в приложении, в подборках тем, кто ищет работу, и в Telegram-канале вашего города.',
+    seekerQ: 'Ищете работу, а не сотрудников?',
+    seekerGo: 'Смотреть вакансии →',
+    price: (basic: string, pro: string, days: number) =>
+      `Цена: Базовый ${basic} на 30 дней, Про ${pro} на ${days} дней. Сначала заполните и посмотрите карточку, оплата в конце: Kaspi или счёт на ТОО/ИП.`,
     pasteTitle: 'Есть готовое объявление?',
     pasteLead: 'Вставьте сюда текст вакансии или ссылку на неё (hh.kz, пост в Telegram-канале). Поля ниже заполнятся сами.',
+    fileLead: 'Или загрузите объявление файлом: PDF, Word, фото или скриншот. Текст из него мы прочитаем сами.',
+    fileGo: '📎 Загрузить PDF, Word или фото',
+    fileBig: 'Файл больше 8 МБ. Пришлите фото или PDF поменьше или вставьте текст.',
     pasteHint: 'Например: Требуется повар в кафе «Арман», 15 000 ₸ за смену, Алматы, график 2/2…',
     pasteGo: '✨ Заполнить поля',
     pasted: (names: string) => `Заполнили: ${names}. Проверьте поля ниже и допишите, чего нет.`,
@@ -72,7 +84,9 @@ const T = {
     send: (price: string) => `Отправить и оплатить ${price}`,
     sendFree: 'Отправить на проверку',
     loginTitle: 'Последний шаг: вход через Telegram',
-    loginIntro: 'Туда придут отклики кандидатов. После входа вакансия отправится сама.',
+    loginIntro:
+      '1. Нажмите кнопку ниже, откроется Telegram\n2. В чате с ботом нажмите «Запустить» (Start), потом «✅ Да, войти»\n' +
+      '3. Вернитесь на эту страницу: вакансия отправится сама, а отклики кандидатов потом придут в Telegram',
     payTitle: (price: string) => `Оплатите ${price}, и вакансия уйдёт на проверку`,
     payHow: 'Переведите сумму на Kaspi и в комментарии напишите',
     copy: 'Скопировать',
@@ -80,6 +94,7 @@ const T = {
     paid: 'Я оплатил',
     payNote: 'Без оплаты вакансия не публикуется. Если не пропустим её на проверке, деньги вернём.',
     waiting: 'Спасибо! Сверяем перевод, обычно до пары часов днём. Потом проверка, обычно до часа. Напишем в Telegram.',
+    waitingInvoice: 'Спасибо! Счёт пришлём в рабочее время, обычно в тот же день. Когда оплата поступит, вакансия уйдёт на проверку. Напишем в Telegram.',
     pending: 'Отправили на проверку, обычно это до часа (с 8:00 до 22:00). Напишем в Telegram, когда опубликуем.',
     cabinet: 'Мои вакансии',
     another: 'Разместить ещё одну',
@@ -91,8 +106,15 @@ const T = {
     back: 'Артқа',
     steps: ['Толтыру', 'Тексеру', 'Төлеу'],
     lead: 'Вакансия vacante.kz сайтында, қосымшада, жұмыс іздеушілерге іріктемелерде және қалаңыздың Telegram-арнасында шығады.',
+    seekerQ: 'Қызметкер емес, жұмыс іздеп жүрсіз бе?',
+    seekerGo: 'Вакансияларды көру →',
+    price: (basic: string, pro: string, days: number) =>
+      `Бағасы: Базалық ${basic} 30 күнге, Про ${pro} ${days} күнге. Алдымен толтырып, карточканы көріңіз, төлем соңында: Kaspi немесе ЖШС/ЖК үшін шот.`,
     pasteTitle: 'Дайын хабарландыру бар ма?',
     pasteLead: 'Вакансия мәтінін немесе сілтемесін қойыңыз (hh.kz, Telegram-арнадағы пост). Төмендегі өрістер өзі толады.',
+    fileLead: 'Немесе хабарландыруды файлмен жүктеңіз: PDF, Word, фото не скриншот. Мәтінін өзіміз оқимыз.',
+    fileGo: '📎 PDF, Word не фото жүктеу',
+    fileBig: 'Файл 8 МБ-тан үлкен. Кішірек фото не PDF жіберіңіз немесе мәтінді қойыңыз.',
     pasteHint: 'Мысалы: «Арман» кафесіне аспаз керек, ауысымына 15 000 ₸, Алматы, 2/2 кесте…',
     pasteGo: '✨ Өрістерді толтыру',
     pasted: (names: string) => `Толтырдық: ${names}. Төмендегі өрістерді тексеріп, жоғын жазыңыз.`,
@@ -131,7 +153,9 @@ const T = {
     send: (price: string) => `Жіберу және ${price} төлеу`,
     sendFree: 'Тексеруге жіберу',
     loginTitle: 'Соңғы қадам: Telegram арқылы кіру',
-    loginIntro: 'Кандидаттардың жауаптары сонда келеді. Кіргеннен кейін вакансия өзі жіберіледі.',
+    loginIntro:
+      '1. Төмендегі батырманы басыңыз, Telegram ашылады\n2. Ботпен чатта «Бастау» (Start), содан соң «✅ Иә, кіру» басыңыз\n' +
+      '3. Осы бетке оралыңыз: вакансия өзі жіберіледі, ал кандидаттардың жауаптары кейін Telegram-ға келеді',
     payTitle: (price: string) => `${price} төлеңіз, вакансия тексеруге кетеді`,
     payHow: 'Соманы Kaspi-ге аударыңыз, түсініктемеге жазыңыз',
     copy: 'Көшіру',
@@ -139,6 +163,7 @@ const T = {
     paid: 'Төледім',
     payNote: 'Төлемсіз вакансия жарияланбайды. Тексеруден өтпесе, ақшаны қайтарамыз.',
     waiting: 'Рақмет! Аударымды тексеріп жатырмыз, күндіз әдетте екі сағатқа дейін. Содан соң тексеру, әдетте бір сағатқа дейін. Telegram-ға жазамыз.',
+    waitingInvoice: 'Рақмет! Шотты жұмыс уақытында, әдетте сол күні жібереміз. Төлем түскенде вакансия тексеруге кетеді. Telegram-ға жазамыз.',
     pending: 'Тексеруге жібердік, әдетте бір сағатқа дейін (8:00–22:00). Жариялағанда Telegram-ға жазамыз.',
     cabinet: 'Менің вакансияларым',
     another: 'Тағы біреуін орналастыру',
@@ -146,6 +171,10 @@ const T = {
     free_title: 'Тегін',
   },
 };
+
+/** Как на сервере (server/src/extract.ts MAX_FILE_BYTES). */
+const MAX_FILE_BYTES = 8 * 1024 * 1024;
+const FILE_ACCEPT = 'image/*,.pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain';
 
 const FIELD_ORDER: (keyof PostFields)[] = ['title', 'company', 'salary', 'schedule', 'address', 'details'];
 const REQUIRED: (keyof PostFields)[] = ['city', 'title', 'company', 'salary'];
@@ -177,7 +206,7 @@ export function PostForm(props: {
   const [tariff, setTariff] = useState<Tariff>('basic');
   const [askLogin, setAskLogin] = useState(false);
   const [result, setResult] = useState<ActionResult | null>(null);
-  const [paidSent, setPaidSent] = useState(false);
+  const [paidSent, setPaidSent] = useState<'' | 'kaspi' | 'invoice'>('');
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const title = useRef<ComponentRef<typeof Text>>(null);
   const cityGroup = useRef<ComponentRef<typeof View>>(null);
@@ -250,11 +279,11 @@ export function PostForm(props: {
     (target as unknown as { focus?(): void } | null)?.focus?.();
   };
 
-  const fill = async () => {
+  const fill = async (text = paste) => {
     setBusy('paste');
     setNote(null);
     try {
-      const r = await postApi<{ fields: Partial<PostFields>; found: (keyof PostFields)[] }>(came, { action: 'parse', text: paste });
+      const r = await postApi<{ fields: Partial<PostFields>; found: (keyof PostFields)[] }>(came, { action: 'parse', text });
       if (r.error || !r.fields) {
         setNote({ text: r.error || t.error, error: true });
         return;
@@ -267,6 +296,38 @@ export function PostForm(props: {
     } finally {
       setBusy('');
     }
+  };
+
+  // Объявление файлом: сервер достаёт текст (из фото и сканов распознаёт), он встаёт в поле вставки
+  // и сразу разбирается так же, как вставленный руками. Окно выбора открывается прямо в нажатии
+  const upload = () => {
+    pickFile(FILE_ACCEPT).then(async (file) => {
+      if (!file) return;
+      setBusy('file');
+      setNote(null);
+      try {
+        let body: Blob = file;
+        // Снимок тяжелее 8 МБ или в формате, который сервер не знает (HEIC): перерисовываем в JPEG
+        if (file.type.startsWith('image/') && (file.size > MAX_FILE_BYTES || !/jpeg|png|webp/.test(file.type))) {
+          body = (await shrinkPhoto(file)) ?? file;
+        }
+        if (body.size > MAX_FILE_BYTES) return setNote({ text: t.fileBig, error: true });
+        const res = await fetch(`${API_URL}/extract`, {
+          method: 'POST',
+          headers: { 'Content-Type': body.type || 'application/octet-stream' },
+          body,
+        });
+        const r = (await res.json().catch(() => ({}))) as { text?: string; error?: string };
+        if (!res.ok || !r.text) return setNote({ text: r.error || t.error, error: true });
+        setPaste(r.text);
+        setBusy('');
+        await fill(r.text);
+      } catch {
+        setNote({ text: t.error, error: true });
+      } finally {
+        setBusy((b) => (b === 'file' ? '' : b));
+      }
+    });
   };
 
   const check = async () => {
@@ -318,13 +379,46 @@ export function PostForm(props: {
       const r = await call({ action: 'paid_post', id: result.submitted });
       props.onState(r);
       if (r.error) setNote({ text: r.error, error: true });
-      else setPaidSent(true);
+      else setPaidSent('kaspi');
     } catch {
       setNote({ text: t.error, error: true });
     } finally {
       setBusy('');
     }
   };
+
+  // Счёт на компанию вместо перевода: модератор выставит его и подтвердит оплату той же кнопкой
+  const invoice = async (text: string) => {
+    if (!result?.submitted) return;
+    setBusy('invoice');
+    setNote(null);
+    try {
+      const r = await call({ action: 'invoice_post', id: result.submitted, text });
+      props.onState(r);
+      if (r.error) setNote({ text: r.error, error: true });
+      else setPaidSent('invoice');
+    } catch {
+      setNote({ text: t.error, error: true });
+    } finally {
+      setBusy('');
+    }
+  };
+
+  // На форму работодателя с сайта приходят и соискатели (кнопка в шапке на каждой странице): им дорога к вакансиям,
+  // а нажатие считаем в воронке формы (шаг seeker), чтобы видеть, сколько открытий формы на самом деле не работодатели
+  const seekerExit = Platform.OS === 'web' && /^(site|land)/.test(props.from);
+  const toVacancies = () => {
+    void postApi(came, { action: 'seeker' }).catch(() => undefined);
+    window.location.assign('/app/');
+  };
+
+  // Блок входа показали (нажали «Отправить», а входа нет): шаг login в воронке, один раз за форму
+  const loginCounted = useRef(false);
+  useEffect(() => {
+    if (!askLogin || loginCounted.current) return;
+    loginCounted.current = true;
+    void postApi(came, { action: 'login' }).catch(() => undefined);
+  }, [askLogin, came]);
 
   const tariffs = info?.tariffs ?? null;
   const credits = state?.credits ?? 0;
@@ -380,7 +474,16 @@ export function PostForm(props: {
   } else if (step === 'form') {
     body = (
       <View style={s.gap}>
+        {seekerExit ? (
+          <Pressable onPress={toVacancies} accessibilityRole="link" style={[s.seeker, { backgroundColor: c.pill }]}>
+            <Text style={[s.small, ui.flex, { color: c.ink }]}>{t.seekerQ}</Text>
+            <Text style={[s.link, { color: c.brand }]}>{t.seekerGo}</Text>
+          </Pressable>
+        ) : null}
         <Text style={[s.text, { color: c.quiet }]}>{t.lead}</Text>
+        {info?.tariffs ? (
+          <Text style={[s.small, { color: c.ink }]}>{t.price(money(info.tariffs.post), money(info.tariffs.pro), info.tariffs.days)}</Text>
+        ) : null}
         <View style={[s.paste, { borderColor: c.brand, backgroundColor: c.soft }]}>
           <Text style={[s.h3, { color: c.ink }]}>{t.pasteTitle}</Text>
           <Text style={[s.small, { color: c.quiet }]}>{t.pasteLead}</Text>
@@ -394,7 +497,13 @@ export function PostForm(props: {
             accessibilityLabel={t.pasteTitle}
             style={[s.input, s.area, { color: c.ink, borderColor: c.control, backgroundColor: c.card }]}
           />
-          <Button c={c} label={t.pasteGo} busy={busy === 'paste'} disabled={paste.trim().length < 10} onPress={fill} />
+          <Button c={c} label={t.pasteGo} busy={busy === 'paste'} disabled={paste.trim().length < 10} onPress={() => fill()} />
+          {canPickPhoto() ? (
+            <>
+              <Text style={[s.small, { color: c.quiet }]}>{t.fileLead}</Text>
+              <Button c={c} ghost label={t.fileGo} busy={busy === 'file'} onPress={upload} />
+            </>
+          ) : null}
         </View>
         {noteBox}
         <Text style={[s.or, { color: c.quiet }]}>{t.or}</Text>
@@ -535,6 +644,7 @@ export function PostForm(props: {
               c={c}
               lang={lang}
               intro={t.loginIntro}
+              steps
               onDone={() => {
                 setAskLogin(false);
                 props.onAuthed();
@@ -557,12 +667,22 @@ export function PostForm(props: {
         {result?.outcome === 'payment' && kaspi ? (
           paidSent || job?.pay?.waiting ? (
             <View style={[s.note, { backgroundColor: c.okBg }]}>
-              <Text style={[s.text, { color: c.okInk }]}>{t.waiting}</Text>
+              <Text style={[s.text, { color: c.okInk }]}>{paidSent === 'invoice' || job?.pay?.invoice ? t.waitingInvoice : t.waiting}</Text>
             </View>
           ) : (
             <>
               <Text style={[s.h3, { color: c.ink }]}>{t.payTitle(money(amount))}</Text>
-              <PayBox c={c} t={t} kaspi={kaspi} comment={`№${result.submitted}`} busy={busy === 'paid'} onPaid={paid} />
+              <PayBox
+                c={c}
+                t={t}
+                lang={lang}
+                kaspi={kaspi}
+                comment={`№${result.submitted}`}
+                busy={busy === 'paid'}
+                onPaid={paid}
+                invoiceBusy={busy === 'invoice'}
+                onInvoice={invoice}
+              />
               <Text style={[s.small, { color: c.quiet }]}>{t.payNote}</Text>
             </>
           )
@@ -577,7 +697,7 @@ export function PostForm(props: {
           onPress={() => {
             setFields(EMPTY);
             setResult(null);
-            setPaidSent(false);
+            setPaidSent('');
             setStep('form');
           }}
           accessibilityRole="button"
@@ -628,6 +748,7 @@ const s = StyleSheet.create({
   center: { textAlign: 'center', alignSelf: 'center', padding: 4 },
   note: { borderRadius: 12, padding: 12 },
   paste: { borderWidth: 2, borderRadius: 16, padding: 14, gap: 10 },
+  seeker: { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10 },
   input: { borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16, lineHeight: 21 },
   area: { minHeight: 110, textAlignVertical: 'top' },
   card: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 6 },

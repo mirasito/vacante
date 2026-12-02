@@ -1,6 +1,6 @@
 // Создание и правка профиля: согласие и семь экранов с кнопками.
 // Экраны с одним ответом переходят дальше сами, чтобы анкета занимала пару минут.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import * as i18n from '../i18n';
@@ -96,6 +96,10 @@ export function Wizard(props: {
   const [base, setBase] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  // Экран согласия длинный, а галочки под ним: «Создать профиль» без галочек не серая и немая, а прокручивает
+  // к ним (2026-11: из 22 человек, открывших согласие, дальше прошли 12)
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const checksY = useRef(0);
 
   const set = (patch: Partial<Draft>) => setDraft((d) => ({ ...d, ...patch }));
   const quick = !!props.quick && !existing;
@@ -205,9 +209,19 @@ export function Wizard(props: {
           <Bar c={c} value={(stepNumber / steps.length) * 100} />
         </View>
       ) : null}
-      <ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={scroll} contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
         {step === 'consent' ? (
-          <Consent c={c} lang={lang} adult={adult} agree={agree} base={base} onAdult={setAdult} onAgree={setAgree} onBase={setBase} />
+          <Consent
+            c={c}
+            lang={lang}
+            adult={adult}
+            agree={agree}
+            base={base}
+            onAdult={setAdult}
+            onAgree={setAgree}
+            onBase={setBase}
+            onChecksAt={(y) => (checksY.current = y)}
+          />
         ) : step === 'place' ? (
           <Place c={c} lang={lang} index={index} draft={draft} set={set} />
         ) : step === 'phone' ? (
@@ -297,6 +311,11 @@ export function Wizard(props: {
         </View>
       ) : (
         <View style={s.foot}>
+          {step === 'consent' && !(adult && agree) ? (
+            <Text style={[s.need, { color: c.quiet }]} nativeID="consent-need">
+              {t.consentNeed}
+            </Text>
+          ) : null}
           <Button
             c={c}
             label={
@@ -306,8 +325,16 @@ export function Wizard(props: {
                   ? t.payAny
                   : t.next
             }
-            disabled={!ready(step, draft, adult && agree)}
-            onPress={next}
+            disabled={step !== 'consent' && !ready(step, draft, adult && agree)}
+            blocked={step === 'consent' && !(adult && agree)}
+            describedBy={step === 'consent' && !(adult && agree) ? 'consent-need' : undefined}
+            onPress={() => {
+              if (step === 'consent' && !(adult && agree)) {
+                scroll.current?.scrollTo({ y: Math.max(0, checksY.current - 12), animated: true });
+                return;
+              }
+              next();
+            }}
           />
         </View>
       )}
@@ -344,6 +371,8 @@ function Consent(props: {
   onAdult(v: boolean): void;
   onAgree(v: boolean): void;
   onBase(v: boolean): void;
+  /** Где начинаются галочки: кнопка внизу прокручивает к ним. */
+  onChecksAt(y: number): void;
 }) {
   const { c, lang } = props;
   const t = P[lang];
@@ -359,7 +388,7 @@ function Consent(props: {
           </View>
         ))}
       </View>
-      <View style={s.checks}>
+      <View style={s.checks} onLayout={(e) => props.onChecksAt(e.nativeEvent.layout.y)}>
         <Check c={c} checked={props.adult} label={t.adult} onPress={() => props.onAdult(!props.adult)} />
         <Check c={c} checked={props.agree} label={t.agree} onPress={() => props.onAgree(!props.agree)} />
         <Check c={c} checked={props.base} label={t.base} hint={t.baseHint} onPress={() => props.onBase(!props.base)} />
@@ -504,6 +533,7 @@ const s = StyleSheet.create({
   pointHead: { fontSize: 15, fontWeight: '700' },
   pointText: { fontSize: 14, lineHeight: 20 },
   checks: { gap: 8 },
-  foot: { padding: 16, paddingTop: 8 },
+  foot: { padding: 16, paddingTop: 8, gap: 6 },
+  need: { fontSize: 13, lineHeight: 18, textAlign: 'center' },
   error: { fontSize: 15, textAlign: 'center' },
 });

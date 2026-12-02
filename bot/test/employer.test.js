@@ -73,6 +73,26 @@ test("«Срочно»: условия из настроек, дата по Ка
   assert.doesNotMatch(job.approvedText({ ...filled, city: "taraz" }), /канале/);
 });
 
+test("когда выйдет пост в канале: днём в течение часа, поздно вечером и ночью — утром после 8:00", () => {
+  // Время Казахстана = UTC+5
+  assert.equal(job.channelWhen(new Date("2026-12-01T05:00:00Z")), "в течение часа"); // 10:00
+  assert.equal(job.channelWhen(new Date("2026-12-01T15:59:00Z")), "в течение часа"); // 20:59
+  assert.match(job.channelWhen(new Date("2026-12-01T16:42:00Z")), /^сегодня до 22:00 или, если не успеет, завтра утром после 8:00/); // 21:42
+  assert.match(job.channelWhen(new Date("2026-12-01T17:30:00Z")), /^завтра утром, после 8:00/); // 22:30
+  assert.match(job.channelWhen(new Date("2026-12-01T20:00:00Z")), /^сегодня утром, после 8:00/); // 01:00
+  assert.match(job.channelWhen(new Date("2026-12-02T02:59:00Z")), /^сегодня утром, после 8:00/); // 7:59
+  assert.equal(job.channelWhen(new Date("2026-12-02T03:00:00Z")), "в течение часа"); // 8:00
+
+  const night = job.approvedScreen(filled, null, new Date("2026-12-01T18:00:00Z")).text; // 23:00
+  assert.match(night, /Пост в нашем Telegram-канале @vacanteastana выйдет завтра утром, после 8:00/);
+  assert.match(job.approvedScreen(filled, null, new Date("2026-12-01T06:00:00Z")).text, /канале @vacanteastana выйдет в течение часа\./);
+  const shift = { ...filled, kind: "shift", shift_date: "2026-12-03", shift_start: "10:00", shift_end: "22:00", need: 2 };
+  assert.match(job.approvedText(shift, job.DEFAULT_CHANNELS, undefined, new Date("2026-12-01T21:00:00Z")), /выйдет сегодня утром, после 8:00/);
+  assert.match(job.boostedText({ ...filled, boost_until: "2026-12-15 16:42:50" }, job.DEFAULT_CHANNELS, new Date("2026-12-01T17:10:00Z")),
+    /закреплённый до конца срока, — завтра утром, после 8:00/);
+  assert.doesNotMatch(job.approvedScreen({ ...filled, city: "taraz" }, null, new Date("2026-12-01T18:00:00Z")).text, /8:00/);
+});
+
 test("«Срочно» для смены: до дня смены", () => {
   const boost = job.boostOffer({ KASPI_DETAILS: "Kaspi 8 777 000 00 00, Мирас" });
   const now = new Date("2026-11-06T07:00:00Z");
@@ -103,4 +123,13 @@ test("форма на сайте сразу показывает те же го�
   const defaults = JSON.parse(readFileSync(new URL("../../app/src/employer/postDefaults.json", import.meta.url), "utf8"));
   assert.deepEqual(defaults.cities, options.cities);
   assert.deepEqual(defaults.titles, job.TITLE_CHOICES.vacancy);
+});
+
+test("на каждом экране оплаты ссылка на публичную оферту: оплата — её акцепт", () => {
+  const boost = { price: 4000, days: 14, kaspi: "+7 700 000 00 00", shiftPrice: 1000, postPrice: 1000, packs: [{ count: 3, price: 10000, days: 60 }] };
+  const offer = /Оплачивая, вы принимаете условия <a href="https:\/\/vacante\.kz\/oferta\/">публичной оферты<\/a>\.$/;
+  assert.match(job.postPayScreen(filled, boost).text, offer);
+  assert.match(job.postPayScreen({ ...filled, pro: 1 }, boost).text, offer);
+  assert.match(job.boostScreen(filled, boost).text, offer);
+  assert.match(job.packPayScreen(boost.packs[0], boost).text, offer);
 });

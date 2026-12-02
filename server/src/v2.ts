@@ -10,6 +10,7 @@ import { tx, type Db } from "./db.ts";
 import { HttpError, route, type Request, type Route } from "./http.ts";
 import { RateLimit } from "./limits.ts";
 import { listReminders, getSettings } from "./reminders.ts";
+import { markDelivered, REPORT_REASONS, saveReport, type Report, type ReportReason } from "./reports.ts";
 import { getSeeker, iso, listViews, profileView, randomCode } from "./seekers.ts";
 import { internalKey } from "./telegram.ts";
 import { DAY_MS } from "./time.ts";
@@ -437,15 +438,15 @@ export function v2Routes(ctx: Ctx): Route[] {
       };
     }),
 
-    // Жалоба на вакансию: уходит модераторам в бот. Профиль не нужен
+    // Жалоба на вакансию: сохраняется (видна в админке, вкладка «Жалобы») и уходит модераторам в бот. Профиль не нужен
     route("POST", "api", "/me/report", async (req) => {
       const { user } = ctx.auth(req);
       const now = ctx.now();
       if (!reports.take(String(user.id), now)) throw new HttpError(429, "Слишком часто, подождите немного");
       const b = ((await req.json<Record<string, unknown>>()) ?? {}) as Record<string, unknown>;
-      const reason = typeof b.reason === "string" && REPORT_REASONS.includes(b.reason as never) ? b.reason : "other";
+      const reason: ReportReason = typeof b.reason === "string" && REPORT_REASONS.includes(b.reason as never) ? (b.reason as ReportReason) : "other";
       const str = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
-      const report = {
+      const report: Report = {
         vacancy_id: str(b.vacancy_id, 100),
         title: str(b.title, 120),
         employer: str(b.employer, 120),
@@ -455,16 +456,18 @@ export function v2Routes(ctx: Ctx): Route[] {
         from: user.id,
       };
       if (!report.vacancy_id) throw bad("Нужна вакансия");
-      ctx.background(sendReport(ctx, report));
+      const id = saveReport(ctx.db, report, now);
+      ctx.background(sendReport(ctx, report).then((sent) => {
+        if (sent !== null) markDelivered(ctx.db, id, sent);
+      }));
       return { status: 202, json: { ok: true } };
     }),
   ];
 }
 
-export const REPORT_REASONS = ["fraud", "prepay", "contacts", "closed", "wrong", "other"] as const;
-
-/** Жалобу принимает бот на Cloudflare: только у него список модераторов. */
-async function sendReport(ctx: Ctx, report: Record<string, unknown>) {
+/** Жалобу модераторам рассылает бот на Cloudflare: только у него список модераторов. Возвращает, скольким
+ * модераторам он её отправил, или null, если бот не ответил. */
+async function sendReport(ctx: Ctx, report: Report): Promise<number | null> {
   try {
     const res = await ctx.fetch(`${ctx.config.botUrl}/internal/report`, {
       method: "POST",
@@ -472,8 +475,14 @@ async function sendReport(ctx: Ctx, report: Record<string, unknown>) {
       body: JSON.stringify(report),
       signal: AbortSignal.timeout(5000),
     });
-    if (!res.ok) console.warn(`жалоба: бот ответил ${res.status}`);
+    if (!res.ok) {
+      console.warn(`жалоба: бот ответил ${res.status}`);
+      return null;
+    }
+    const sent = Number(((await res.json().catch(() => ({}))) as { sent?: unknown }).sent);
+    return Number.isSafeInteger(sent) && sent >= 0 ? sent : null;
   } catch (err) {
     console.warn(`жалоба не ушла: ${err instanceof Error ? err.message : err}`);
+    return null;
   }
 }

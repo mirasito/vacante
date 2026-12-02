@@ -94,8 +94,10 @@ jobs:
           # Тот же секрет вычисляет бот (webhookSecret в bot/src/logic.js)
           secret=$(printf '%s' "$TELEGRAM_BOT_TOKEN" | sha256sum | cut -c1-32)
           tg="https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN"
+          # business_*: личные чаты @manager_vacante, когда он подключил бота в Telegram Business → Чат-боты
+          # (бот передаёт их серверу, server/src/business.ts). Режим Business Mode включается только в @BotFather.
           jq -n --arg url "https://vacante-bot.$sub.workers.dev/telegram" --arg secret "$secret" \
-            '{url: $url, secret_token: $secret, allowed_updates: ["message", "callback_query"]}' \
+            '{url: $url, secret_token: $secret, allowed_updates: ["message", "callback_query", "business_connection", "business_message", "edited_business_message", "deleted_business_messages"]}' \
             | curl -fsS "$tg/setWebhook" -H "Content-Type: application/json" -d @- | jq -c '{ok, description}'
           # Оформление бота из bot/profile.json: описание (видно в пустом чате до «Старт»), короткое
           # описание (профиль и пересылка ссылки) и меню команд, по умолчанию на русском и отдельно
@@ -117,5 +119,5 @@ jobs:
             | curl -fsS "$tg/setChatMenuButton" -H "Content-Type: application/json" -d @- | jq -c '{ok}'
           # Главное приложение бота (Main Mini App) включают только в @BotFather: с ним у бота появляется
           # кнопка «Открыть» в профиле и работают ссылки t.me/<бот>?startapp=<город>
-          curl -fsS "$tg/getMe" | jq -c '{main_mini_app: (.result.has_main_web_app // false)}'
+          curl -fsS "$tg/getMe" | jq -c '{main_mini_app: (.result.has_main_web_app // false), business_mode: (.result.can_connect_to_business // false)}'
           echo "Бот: https://vacante-bot.$sub.workers.dev"

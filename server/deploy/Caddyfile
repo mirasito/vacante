@@ -4,7 +4,13 @@
 
 api.vacante.kz, p.vacante.kz {
 	encode zstd gzip
-	request_body {
+	# Объявление файлом из формы на сайте (server/src/extract.ts): PDF или фото до 8 МБ, остальное до 1 МБ
+	@file path /extract
+	request_body @file {
+		max_size 9MB
+	}
+	@other not path /extract
+	request_body @other {
 		max_size 1MB
 	}
 	header {

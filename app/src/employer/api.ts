@@ -20,6 +20,8 @@ export type CabinetJob = {
   shift_date?: string;
   pro_until: string | null;
   url: string | null;
+  /** Закрыта или ушла с сайта по сроку: «Разместить ещё раз» копией (action again). */
+  again?: boolean;
   /** invoice: ждём оплату по счёту на компанию, а не перевод на Kaspi. */
   pay: { amount: number; tariff: 'basic' | 'pro'; waiting: boolean; invoice?: boolean } | null;
   boost: { price: number; days: number; shift: boolean; active?: boolean; waiting: boolean } | null;

@@ -1,6 +1,7 @@
 // Работодатель размещает вакансию или смену: анкета, предпросмотр, отправка на проверку, закрытие.
 import { creditsLeft, endDialog, getJob, myJobs, setDialog, useCredit } from "./db.js";
-import { fetchPasted, findCity, looksPasted, parseVacancy, pasteUrl } from "./paste.js";
+import { fetchPasted, fileOf, findCity, looksPasted, parseVacancy, pasteUrl } from "./paste.js";
+import { extractFile } from "./server.js";
 import * as job from "./employer.js";
 import { sendNotice, wakeSite } from "./notices.js";
 import * as shift from "./shift.js";
@@ -16,8 +17,8 @@ const postIntro = (price) =>
 // Первым делом — вставить готовый текст: из 25 брошенных в ноябре анкет 19 бросили на первых двух вопросах,
 // а текст вакансии у работодателя обычно уже есть (пост в другом канале, объявление на hh.kz)
 const PASTE_HINT =
-  "<b>Есть текст вакансии? Просто вставьте его сюда</b> или пришлите ссылку (hh.kz, пост в Telegram-канале): " +
-  "я сам заполню анкету, останется проверить.";
+  "<b>Есть готовое объявление? Просто пришлите его сюда</b>: текстом, ссылкой (hh.kz, пост в Telegram-канале), " +
+  "PDF, Word, фото или скриншотом. Я сам заполню анкету, останется проверить.";
 
 // Новый черновик вместо старого. Возвращает id черновика или текст ошибки.
 // cameFrom — откуда пришёл работодатель (jobs.came_from): его называет каждый вход в анкету, список в index.js
@@ -53,9 +54,10 @@ export async function startPost(env, m, kind, cameFrom) {
 const PASTE_FIELDS = { vacancy: ["city", "title", "company", "salary", "schedule", "address", "details"],
   shift: ["city", "title", "company", "salary", "address", "details"] };
 
-/** Разбирает вставленный текст или ссылку в черновик. → { draft } или { error } */
-export async function pasteInto(env, draft, text) {
-  const url = pasteUrl(text);
+/** Разбирает вставленный текст или ссылку в черновик. → { draft } или { error }.
+ * fromFile: текст из файла или фото, ссылки в нём не открываем, разбираем сам текст. */
+export async function pasteInto(env, draft, text, fromFile = false) {
+  const url = fromFile ? null : pasteUrl(text);
   if (url?.kind === "other") return { error: "Эту ссылку открыть не могу. Вставьте текст вакансии сообщением или ответьте на вопрос." };
   const found = url ? await fetchPasted(url) : parseVacancy(text);
   if (!found || !Object.keys(found).length) {
@@ -71,6 +73,8 @@ export async function pasteInto(env, draft, text) {
 }
 
 const PASTED = "✍️ Заполнил анкету из вашего текста. Осталось ответить на пару вопросов, а в конце проверить карточку.";
+const FROM_FILE = "📄 Заполнил анкету из вашего файла. Если чего-то не хватило, спрошу, а в конце покажу карточку для проверки.";
+const NOTHING_IN_FILE = "Прочитал файл, но не нашёл в нём вакансии. Вставьте текст сообщением или ответьте на вопрос.";
 
 /** Кабинет в приложении: вакансия из вставленного текста, дальше анкета в чате с ботом. */
 export async function pasteFromApp(env, user, text) {
@@ -162,6 +166,18 @@ export async function postAnswer(env, m, d) {
     return send(env, chatId, HELP);
   }
   if (!draft.step) return send(env, chatId, ...screen(await preview(env, chatId, draft))); // анкета заполнена, ждём кнопку
+  const askAgain = () => job.askScreen(job.stepsFor(draft).find((s) => s.field === draft.step)).keyboard;
+  // Объявление файлом или фото: на любом вопросе. Текст достаёт сервер, дальше как вставленный текст
+  const file = fileOf(m);
+  if (file) {
+    if (file.error) return send(env, chatId, file.error, askAgain());
+    await tg(env, "sendChatAction", { chat_id: chatId, action: "typing" }).catch(() => undefined);
+    const got = await extractFile(env, file);
+    if (got.error) return send(env, chatId, got.error, askAgain());
+    const r = await pasteInto(env, draft, [m.caption, got.text].filter(Boolean).join("\n\n"), true);
+    if (r.draft && r.found) return advance(env, chatId, r.draft, undefined, FROM_FILE);
+    return send(env, chatId, NOTHING_IN_FILE, askAgain());
+  }
   const text = m.text || m.caption || "";
   // В начале анкеты можно вставить объявление целиком или ссылку на него
   if ((draft.step === "city" || draft.step === "title") && looksPasted(text)) {
@@ -302,6 +318,35 @@ export async function closeOwnJob(env, chatId, id) {
     .bind(id, chatId)
     .run();
   return meta.changes > 0;
+}
+
+/** «Разместить ещё раз»: новый черновик — копия своей закрытой или ушедшей с сайта вакансии, анкета уже
+ * заполнена, дальше предпросмотр и тариф. cameFrom: again (кнопка в /myjobs) или web_again (кабинет). → { draft } или { error } */
+export async function repeatJob(env, chatId, from, id, cameFrom) {
+  const old = await getJob(env, id);
+  if (!old || old.employer_chat !== chatId || !job.canRepeat(old)) return { error: "Эту вакансию нельзя разместить ещё раз. Новая: /vacancy" };
+  const created = await newDraft(env, chatId, from, "vacancy", cameFrom);
+  if (created.error) return created;
+  // Обязательные поля на месте, поэтому анкета сразу заполнена; tidy.js поправит оформление при предпросмотре
+  const copy = { ...job.newJob("vacancy"), id: created.id, kind: "vacancy", status: "draft", employer_chat: chatId };
+  for (const field of PASTE_FIELDS.vacancy) copy[field] = old[field] ?? null;
+  const step = job.nextStep(copy);
+  const draft = step ? { ...copy, step: step.field } : tidyJob({ ...copy, step: null }).job;
+  await env.DB.prepare(
+    `UPDATE jobs SET step = ?, city = ?, title = ?, company = ?, salary = ?, schedule = ?, address = ?, details = ?,
+       updated_at = datetime('now') WHERE id = ?`,
+  ).bind(draft.step ?? null, draft.city, draft.title, draft.company, draft.salary, draft.schedule, draft.address, draft.details, draft.id).run();
+  return { draft, from: old };
+}
+
+export async function repeatButton(env, q) {
+  const chatId = q.message.chat.id;
+  const r = await repeatJob(env, chatId, q.from, Number(q.data.split(":")[1]), "again");
+  if (r.error) return answerCallback(env, q, r.error);
+  await answerCallback(env, q);
+  const step = r.draft.step && job.stepsFor(r.draft).find((s) => s.field === r.draft.step);
+  const { text, keyboard } = step ? job.askScreen(step) : await preview(env, chatId, r.draft);
+  return send(env, chatId, `${job.repeatNote(r.from)}\n\n${text}`, keyboard);
 }
 
 // Платная услуга «🔥 Срочно»: работодатель переводит деньги на Kaspi и жмёт «Я оплатил»,

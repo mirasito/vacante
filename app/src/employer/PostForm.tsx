@@ -1,5 +1,6 @@
 // Размещение вакансии целиком здесь, на сайте и в приложении, без анкеты в чате с ботом.
-// 1. Заполнить: вставить готовый текст или ссылку (hh.kz, пост в Telegram) — поля заполнятся сами, или вписать руками.
+// 1. Заполнить: вставить готовый текст или ссылку (hh.kz, пост в Telegram), загрузить PDF, Word, фото или скриншот
+//    (текст из файла достаёт сервер, server/src/extract.ts) — поля заполнятся сами, или вписать руками.
 //    Черновик хранится на устройстве сразу, а после входа ещё и в боте (действие save): его можно дописать и в чате.
 // 2. Проверить: бот приводит текст в порядок (bot/src/tidy.js), работодатель видит карточку, как её увидят кандидаты,
 //    и выбирает тариф.
@@ -11,6 +12,8 @@ import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } fr
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Icon } from '../icons';
+import { canPickPhoto, pickFile, shrinkPhoto } from '../profile/photo';
+import { API_URL } from '../server';
 import { Login } from '../Login';
 import { authHeader } from '../session';
 import { read, write } from '../storage';
@@ -23,6 +26,8 @@ import DEFAULTS from './postDefaults.json';
 import { PayBox } from './PayBox';
 
 const LOCAL = 'vacante.postDraft';
+/** Убрать черновик с устройства: форма возьмёт черновик из бота (например, копию старой вакансии). */
+export const forgetLocalDraft = () => write(LOCAL, null);
 const EMPTY: PostFields = { city: '', title: '', company: '', salary: '', schedule: '', address: '', details: '' };
 type Tariff = 'basic' | 'pro' | 'credit' | 'free';
 
@@ -38,6 +43,9 @@ const T = {
       `Цена: Базовый ${basic} на 30 дней, Про ${pro} на ${days} дней. Сначала заполните и посмотрите карточку, оплата в конце: Kaspi или счёт на ТОО/ИП.`,
     pasteTitle: 'Есть готовое объявление?',
     pasteLead: 'Вставьте сюда текст вакансии или ссылку на неё (hh.kz, пост в Telegram-канале). Поля ниже заполнятся сами.',
+    fileLead: 'Или загрузите объявление файлом: PDF, Word, фото или скриншот. Текст из него мы прочитаем сами.',
+    fileGo: '📎 Загрузить PDF, Word или фото',
+    fileBig: 'Файл больше 8 МБ. Пришлите фото или PDF поменьше или вставьте текст.',
     pasteHint: 'Например: Требуется повар в кафе «Арман», 15 000 ₸ за смену, Алматы, график 2/2…',
     pasteGo: '✨ Заполнить поля',
     pasted: (names: string) => `Заполнили: ${names}. Проверьте поля ниже и допишите, чего нет.`,
@@ -104,6 +112,9 @@ const T = {
       `Бағасы: Базалық ${basic} 30 күнге, Про ${pro} ${days} күнге. Алдымен толтырып, карточканы көріңіз, төлем соңында: Kaspi немесе ЖШС/ЖК үшін шот.`,
     pasteTitle: 'Дайын хабарландыру бар ма?',
     pasteLead: 'Вакансия мәтінін немесе сілтемесін қойыңыз (hh.kz, Telegram-арнадағы пост). Төмендегі өрістер өзі толады.',
+    fileLead: 'Немесе хабарландыруды файлмен жүктеңіз: PDF, Word, фото не скриншот. Мәтінін өзіміз оқимыз.',
+    fileGo: '📎 PDF, Word не фото жүктеу',
+    fileBig: 'Файл 8 МБ-тан үлкен. Кішірек фото не PDF жіберіңіз немесе мәтінді қойыңыз.',
     pasteHint: 'Мысалы: «Арман» кафесіне аспаз керек, ауысымына 15 000 ₸, Алматы, 2/2 кесте…',
     pasteGo: '✨ Өрістерді толтыру',
     pasted: (names: string) => `Толтырдық: ${names}. Төмендегі өрістерді тексеріп, жоғын жазыңыз.`,
@@ -160,6 +171,10 @@ const T = {
     free_title: 'Тегін',
   },
 };
+
+/** Как на сервере (server/src/extract.ts MAX_FILE_BYTES). */
+const MAX_FILE_BYTES = 8 * 1024 * 1024;
+const FILE_ACCEPT = 'image/*,.pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain';
 
 const FIELD_ORDER: (keyof PostFields)[] = ['title', 'company', 'salary', 'schedule', 'address', 'details'];
 const REQUIRED: (keyof PostFields)[] = ['city', 'title', 'company', 'salary'];
@@ -264,11 +279,11 @@ export function PostForm(props: {
     (target as unknown as { focus?(): void } | null)?.focus?.();
   };
 
-  const fill = async () => {
+  const fill = async (text = paste) => {
     setBusy('paste');
     setNote(null);
     try {
-      const r = await postApi<{ fields: Partial<PostFields>; found: (keyof PostFields)[] }>(came, { action: 'parse', text: paste });
+      const r = await postApi<{ fields: Partial<PostFields>; found: (keyof PostFields)[] }>(came, { action: 'parse', text });
       if (r.error || !r.fields) {
         setNote({ text: r.error || t.error, error: true });
         return;
@@ -281,6 +296,38 @@ export function PostForm(props: {
     } finally {
       setBusy('');
     }
+  };
+
+  // Объявление файлом: сервер достаёт текст (из фото и сканов распознаёт), он встаёт в поле вставки
+  // и сразу разбирается так же, как вставленный руками. Окно выбора открывается прямо в нажатии
+  const upload = () => {
+    pickFile(FILE_ACCEPT).then(async (file) => {
+      if (!file) return;
+      setBusy('file');
+      setNote(null);
+      try {
+        let body: Blob = file;
+        // Снимок тяжелее 8 МБ или в формате, который сервер не знает (HEIC): перерисовываем в JPEG
+        if (file.type.startsWith('image/') && (file.size > MAX_FILE_BYTES || !/jpeg|png|webp/.test(file.type))) {
+          body = (await shrinkPhoto(file)) ?? file;
+        }
+        if (body.size > MAX_FILE_BYTES) return setNote({ text: t.fileBig, error: true });
+        const res = await fetch(`${API_URL}/extract`, {
+          method: 'POST',
+          headers: { 'Content-Type': body.type || 'application/octet-stream' },
+          body,
+        });
+        const r = (await res.json().catch(() => ({}))) as { text?: string; error?: string };
+        if (!res.ok || !r.text) return setNote({ text: r.error || t.error, error: true });
+        setPaste(r.text);
+        setBusy('');
+        await fill(r.text);
+      } catch {
+        setNote({ text: t.error, error: true });
+      } finally {
+        setBusy((b) => (b === 'file' ? '' : b));
+      }
+    });
   };
 
   const check = async () => {
@@ -450,7 +497,13 @@ export function PostForm(props: {
             accessibilityLabel={t.pasteTitle}
             style={[s.input, s.area, { color: c.ink, borderColor: c.control, backgroundColor: c.card }]}
           />
-          <Button c={c} label={t.pasteGo} busy={busy === 'paste'} disabled={paste.trim().length < 10} onPress={fill} />
+          <Button c={c} label={t.pasteGo} busy={busy === 'paste'} disabled={paste.trim().length < 10} onPress={() => fill()} />
+          {canPickPhoto() ? (
+            <>
+              <Text style={[s.small, { color: c.quiet }]}>{t.fileLead}</Text>
+              <Button c={c} ghost label={t.fileGo} busy={busy === 'file'} onPress={upload} />
+            </>
+          ) : null}
         </View>
         {noteBox}
         <Text style={[s.or, { color: c.quiet }]}>{t.or}</Text>

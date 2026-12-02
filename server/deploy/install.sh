@@ -28,6 +28,10 @@ apt-get update -q
 apt-get install -y -q --no-install-recommends \
   ca-certificates curl gnupg openssl sqlite3 xz-utils tar gzip \
   ufw fail2ban python3-systemd unattended-upgrades
+# Текст объявления из PDF и фото для анкеты вакансии (server/src/extract.ts): pdftotext и pdftoppm,
+# распознавание на русском, казахском и английском
+apt-get install -y -q --no-install-recommends \
+  poppler-utils tesseract-ocr tesseract-ocr-rus tesseract-ocr-kaz tesseract-ocr-eng
 cat > /etc/apt/apt.conf.d/20auto-upgrades <<'EOF'
 APT::Periodic::Update-Package-Lists "1";
 APT::Periodic::Unattended-Upgrade "1";
@@ -86,8 +90,10 @@ log "Службы systemd и Caddy"
 install -m 644 "$here/vacante-api.service" /etc/systemd/system/vacante-api.service
 install -m 644 "$here/vacante-backup.service" /etc/systemd/system/vacante-backup.service
 install -m 644 "$here/vacante-backup.timer" /etc/systemd/system/vacante-backup.timer
+# Сначала проверяем новый Caddyfile, и только потом кладём на место: с ошибкой в нём выкладка
+# остановится, а работающий Caddy и его файл останутся прежними
+caddy validate --config "$here/Caddyfile" --adapter caddyfile >/dev/null
 install -m 644 "$here/Caddyfile" /etc/caddy/Caddyfile
-caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null
 systemctl daemon-reload
 systemctl enable vacante-api.service vacante-backup.timer caddy.service
 systemctl start vacante-backup.timer

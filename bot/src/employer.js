@@ -381,6 +381,13 @@ export function myJobsScreen(jobs, boost = null, now = new Date()) {
       : j.status === "approved" ? `, откликов: ${j.applications}` : "") +
     (j.status === "approved" && isBoosted(j, now) ? `, 🔥 срочно до ${localDate(j.boost_until)}` : ""));
   const keyboard = [];
+  // «Разместить ещё раз»: закрытая или ушедшая с сайта по сроку вакансия копией, сразу к проверке и тарифу.
+  // Не больше трёх кнопок, одинаковые вакансии (должность, заведение, город) — одной
+  const repeat = new Map();
+  for (const j of jobs.filter((j) => canRepeat(j, now))) {
+    const key = [j.title, j.company, j.city].map((v) => String(v || "").toLowerCase()).join("|");
+    if (repeat.size < 3 && !repeat.has(key)) repeat.set(key, j);
+  }
   for (const j of jobs.filter((j) => ["approved", "pending", "payment"].includes(j.status))) {
     if (j.kind !== "shift" && j.applications > 0) {
       keyboard.push([{ text: `📩 Отклики №${j.id}: ${j.applications}`, callback_data: `apps:${j.id}` }]);
@@ -389,6 +396,7 @@ export function myJobsScreen(jobs, boost = null, now = new Date()) {
     if (j.status === "payment") keyboard.push([{ text: `💳 Оплатить №${j.id}: ${money(postPriceFor(j, boost, now))}`, callback_data: `postpay:${j.id}` }]);
     keyboard.push([{ text: `Закрыть №${j.id} ${j.title}`.slice(0, 60), callback_data: `close:${j.id}` }]);
   }
+  for (const j of repeat.values()) keyboard.push([{ text: `🔁 Ещё раз: ${j.title}`.slice(0, 60), callback_data: `again:${j.id}` }]);
   return { text: `Ваши вакансии:\n\n${lines.join("\n")}\n\nОтклики приходят сюда в чат, кнопка «📩 Отклики» покажет их ещё раз. Новая вакансия: /vacancy`, keyboard };
 }
 
@@ -542,6 +550,21 @@ export function vacancies(n) {
 
 export const money = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ")} ₸`;
 const sqliteTime = (s) => new Date(`${String(s).replace(" ", "T")}Z`);  // datetime('now') в D1 — это UTC
+
+/** Сколько дней вакансия работодателя на сайте (Базовый; vacante/store.py EMPLOYER_DAYS). */
+export const JOB_DAYS = 30;
+
+/** Вакансию можно разместить ещё раз копией: она закрыта или уже ушла с сайта по сроку. Смены — нет, у них дата. */
+export function canRepeat(j, now = new Date()) {
+  if (j.kind === "shift" || !j.title) return false;
+  if (j.status === "closed") return true;
+  const since = j.approved_at || j.created_at;
+  return j.status === "approved" && !!since && now - sqliteTime(since) > JOB_DAYS * 86400e3;
+}
+
+/** Строка над предпросмотром копии. */
+export const repeatNote = (j) =>
+  `🔁 Скопировал вакансию №${j.id}. Проверьте карточку: если что-то поменялось (зарплата, график), нажмите «Заполнить заново».`;
 
 export function isBoosted(j, now = new Date()) {
   return Boolean(j.boost_until) && sqliteTime(j.boost_until) > now;
@@ -700,8 +723,8 @@ export function nudgeScreen(j, { touch = 0, price = 0, siteUrl = SITE } = {}) {
     if (touch > 0) text += `\n\n${where}`;
     go = { text: "👀 Проверить и отправить", callback_data: `nudge:go:${tag}` };
   } else if (stage === "empty") {
-    text = `Вы открыли размещение, но не начали. <b>Есть текст объявления?</b> Пост в другом канале, вакансия на hh.kz: ` +
-      "просто пришлите его сюда одним сообщением или ссылкой, я сам заполню анкету. Нет текста: ответьте на пару вопросов.";
+    text = `Вы открыли размещение, но не начали. <b>Есть готовое объявление?</b> Пост в другом канале, вакансия на hh.kz, ` +
+      "листовка: просто пришлите его сюда сообщением, ссылкой, PDF, Word или фото, я сам заполню анкету. Нет текста: ответьте на пару вопросов.";
     go = { text: "▶️ Начать", callback_data: `nudge:go:${tag}` };
   } else {
     const steps = stepsFor(j);

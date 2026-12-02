@@ -6,14 +6,15 @@
 //   POST /api/cabinet   — { action, id?, count? }: close, apps, credit, paid_boost, paid_post, paid_pack,
 //                         счёт на компанию вместо перевода: invoice_post { id, text } и invoice_pack { count, text },
 //                         а форма размещения на сайте: save { fields } (черновик) и submit { fields, tariff } (webpost.js),
-//                         оба с метками from и via: откуда пришли на форму
+//                         оба с метками from и via: откуда пришли на форму; again { id }: черновик-копия старой
+//                         вакансии (posting.js repeatJob), форма открывается уже заполненной
 // Отклики бот не хранит (только номера сообщений), поэтому «Отклики» присылает их ещё раз в чат с ботом.
 import options from "./options.json" with { type: "json" };
 import { creditsLeft, myJobs } from "./db.js";
 import * as job from "./employer.js";
 import { verifySession } from "./login.js";
 import { boostWithCredit, requestBoost, requestInvoice, requestPack, requestPost } from "./payments.js";
-import { closeOwnJob, pasteFromApp, resendApplications } from "./posting.js";
+import { closeOwnJob, pasteFromApp, repeatJob, resendApplications } from "./posting.js";
 import { send } from "./telegram.js";
 import { countForm, currentDraft, draftView, formLabels, saveDraft, submitForm } from "./webpost.js";
 
@@ -87,7 +88,9 @@ export async function cabinetState(env, user, now = new Date()) {
       need: j.kind === "shift" ? j.need : undefined,
       shift_date: j.shift_date || undefined,
       pro_until: job.isBoosted(j, now) ? job.localDate(j.boost_until) : null,
-      url: j.status === "approved" ? job.jobUrl(j, env.SITE_URL) : null,
+      url: j.status === "approved" && !job.canRepeat(j, now) ? job.jobUrl(j, env.SITE_URL) : null,
+      // Закрыта или ушла с сайта по сроку: можно разместить ещё раз копией
+      again: job.canRepeat(j, now),
       // Ждёт оплаты размещения: сумма и комментарий к переводу
       // invoice: ждём не перевод, а оплату по счёту на компанию
       pay: j.status === "payment" && boost ? { amount: job.postPriceFor(j, boost, now), tariff: j.pro ? "pro" : "basic",
@@ -165,6 +168,10 @@ async function act(env, user, body, ctx) {
       const r = await submitForm(env, user, body.fields || {}, body.tariff, form, ctx);
       countForm(env, ctx, form);
       return r;
+    }
+    case "again": {
+      const r = await repeatJob(env, chatId, user, id, "web_again");
+      return r.error ? r : { message: "", again: r.draft.id };
     }
     case "paste": {
       // Быстрое размещение: текст или ссылка из кабинета, анкета продолжается в чате с ботом

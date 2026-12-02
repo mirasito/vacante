@@ -24,11 +24,16 @@ export const canPickPhoto = () => Platform.OS === 'web' && typeof document !== '
  * окно не откроет. null, если человек ничего не выбрал (тогда обещание может и не завершиться).
  */
 export function pickPhoto(): Promise<File | null> {
+  return pickFile('image/*');
+}
+
+/** Окно выбора файла с фильтром accept (например, «image/*,.pdf»). Те же правила, что у pickPhoto. */
+export function pickFile(accept: string): Promise<File | null> {
   if (!canPickPhoto()) return Promise.resolve(null);
   return new Promise((resolve) => {
     const input = document.createElement('input');
     input.type = 'file';
-    input.accept = 'image/*';
+    input.accept = accept;
     input.style.position = 'fixed';
     input.style.left = '-1000px';
     input.style.opacity = '0';

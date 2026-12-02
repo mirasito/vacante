@@ -79,6 +79,11 @@
    "date": "2026-12-01",
    "theme": "venue",
    "key": "almaty:ресторан paulaner brauhaus"
+  },
+  {
+   "date": "2026-12-02",
+   "theme": "tip",
+   "key": "pay"
   }
  ]
 }

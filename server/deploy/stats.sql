@@ -216,6 +216,18 @@ SELECT 'окно отклика', source, step, SUM(n) FROM apply_steps
 WHERE source IN ('tgt', 'tgc', 'tgtpf', 'tgcpf') AND day BETWEEN '2026-12-03' AND '2026-12-09' GROUP BY 1, 2, 3
 ORDER BY 1, 2, 4 DESC;
 
+SELECT '--- опрос соискателей, волна 03.12–16.12 (server/src/survey.ts): ответы числами, тексты — только в админке ---' AS '';
+-- bot: один вопрос на человека по его этапу, answer пусто — ответил только словами (words — сколько написали словами).
+-- app: карточка «Что помешало откликнуться?» после окна отклика, закрытого без отправки
+SELECT 'бот: вопрос ушёл' AS what, '' AS segment, '' AS answer, COUNT(*) AS n, 0 AS words FROM reminders
+WHERE kind = 'survey' AND key = 'survey:2612' AND sent_at IS NOT NULL AND seeker_id NOT IN (SELECT id FROM testers)
+UNION ALL
+SELECT 'бот', segment, coalesce(answer, ''), COUNT(*), SUM(text IS NOT NULL) FROM survey_answers
+WHERE wave = '2612' AND seeker_id NOT IN (SELECT id FROM testers) GROUP BY 2, 3
+UNION ALL
+SELECT 'приложение', segment, answer, SUM(n), 0 FROM survey_counts WHERE wave = '2612' GROUP BY 2, 3
+ORDER BY 1, 2, 4 DESC;
+
 -- Дальше — нажатия по вакансиям (vacancy_clicks, миграция 0024). Пока сервер с этой миграцией не выложен,
 -- workflow «Статистика» отрезает файл по строке ниже и пишет об этом в лог: не меняйте её текст.
 -- ==== нужна таблица vacancy_clicks ====

@@ -261,6 +261,20 @@ export const sendSheetStep = (
     () => undefined,
   );
 
+/** Ответы карточки «Что помешало откликнуться?» (APP_SEGMENTS в server/src/survey.ts). */
+export type SheetCloseAnswer = 'not_fit' | 'no_answer' | 'what_write' | 'no_whatsapp' | 'later';
+
+/** Ответ карточки опроса: сервер прибавляет его к числу за день, человека не записывает. Без входа тоже. */
+export const sendSurvey = (segment: 'sheet_close', answer: SheetCloseAnswer): Promise<void> =>
+  fetch(`${API_URL}/me/survey`, {
+    method: 'POST',
+    headers: { ...(authHeader() ? authHeaders(authHeader()!) : {}), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ segment, answer }),
+  }).then(
+    () => undefined,
+    () => undefined,
+  );
+
 /** Экраны полной анкеты по порядку; сервер знает тот же список (FORM_SCREENS в server/src/funnel.ts). */
 export type FormScreen = 'consent' | 'place' | 'phone' | 'roles' | 'experience' | 'employment' | 'pay' | 'home' | 'start';
 /** Экраны короткой анкеты (после отклика или по кнопке «С профилем») считаются отдельно от полной. */

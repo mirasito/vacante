@@ -16,6 +16,7 @@ import { olxImportRoutes } from "./olx-import.ts";
 import { adminSeekerRoutes } from "./admin-seekers.ts";
 import { crmRoutes } from "./crm.ts";
 import { funnelRoutes } from "./funnel.ts";
+import { surveyRoutes } from "./survey.ts";
 import { goRoutes } from "./go.ts";
 import { businessRoutes, createBusiness } from "./business.ts";
 import { createCrmBot, type CrmBot } from "./crm-bot.ts";
@@ -194,6 +195,7 @@ function buildRoutes(ctx: Ctx): Route[] {
     ...olxHourlyRoutes(ctx),
     ...crmRoutes(ctx),
     ...funnelRoutes(ctx),
+    ...surveyRoutes(ctx),
     ...adminSeekerRoutes(ctx),
     ...(ctx.business ? businessRoutes(ctx, ctx.business) : []),
     ...goRoutes(ctx),

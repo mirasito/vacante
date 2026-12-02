@@ -13,7 +13,8 @@ import { isBusinessUpdate, type BizUpdate } from "./business.ts";
 import { HttpError, route, type Route } from "./http.ts";
 import { videoScript } from "./labels.ts";
 import { normalizePhone } from "./profile.ts";
-import { applicationsMessage, pressReminder, remindersMessage } from "./reminder-bot.ts";
+import { applicationsMessage, pressReminder, remindersMessage, surveyReply } from "./reminder-bot.ts";
+import { isSurveyReply } from "./survey.ts";
 import {
   dropVideo,
   getProfile,
@@ -37,7 +38,7 @@ export interface TgMessage {
   from?: { id: number; first_name: string; language_code?: string };
   chat: { id: number; type: string };
   text?: string;
-  /** Ответ на наше сообщение с принудительным ответом (CRM: «🏠 Новое заведение», «🔎 Поиск компании»). */
+  /** Ответ на наше сообщение с принудительным ответом (CRM: «🏠 Новое заведение», «🔎 Поиск компании»; опрос). */
   reply_to_message?: { text?: string };
   contact?: { phone_number: string; user_id?: number; first_name?: string };
   video_note?: {
@@ -289,6 +290,10 @@ export function internalRoutes(ctx: Ctx): Route[] {
           const t = textsFor(m.from);
           if (!hasProfile(m.from.id)) await reply(m.chat.id, t.videoNoProfile, [[appButton(t)]]);
           else await reply(m.chat.id, videoPrompt(m.from.id, langFor(m.from)));
+          handled = true;
+        } else if (m.text?.trim() && isSurveyReply(m.reply_to_message?.text)) {
+          // Ответ своими словами на вопрос опроса (survey.ts): виден только в админке
+          await reply(m.chat.id, surveyReply(ctx, m.from.id, m.text, m.from.language_code === "kk" ? "kk" : "ru"));
           handled = true;
         } else if (APPLICATIONS.test(m.text?.trim() ?? "") || REMINDERS.test(m.text?.trim() ?? "")) {
           const lang = m.from.language_code === "kk" ? "kk" : "ru";

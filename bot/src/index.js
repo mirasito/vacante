@@ -62,8 +62,9 @@ const VIDEO_START = /^\/start(@\w+)?\s+video$/;
 // Профиль работодателя /company тоже на сервере: там CRM работодателей и их заведения (server/src/crm-bot.ts)
 const SERVER_COMMAND = /^\/(otkliki|napominaniya|company)(@\w+)?$/;
 
-// Ответы на вопросы сервера о компании: «🏠 Новое заведение» и «🔎 Поиск компании»
-const SERVER_REPLY = /^(🏠 Новое заведение|🔎 Поиск компании)/;
+// Ответы на вопросы сервера: о компании («🏠 Новое заведение», «🔎 Поиск компании») и на опрос своими словами
+// (SURVEY_ASK в server/src/survey.ts)
+const SERVER_REPLY = /^(🏠 Новое заведение|🔎 Поиск компании|✍️ Ответ на опрос|✍️ Сауалнамаға жауап)/;
 
 export default {
   async fetch(request, env, ctx) {

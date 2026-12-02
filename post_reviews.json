@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T21:57:50+00:00",
+ "updated_at": "2026-12-02T22:56:56+00:00",
  "reviews": {
   "rabotaalmatyyyy-15229": {
    "verdict": "approve",
@@ -28383,6 +28383,19 @@
    "verdict": "reject",
    "at": "2026-12-02T21:57:50+00:00",
    "reason": "Работа в России (пос. Шушары, Санкт-Петербург)"
+  },
+  "rabota_uralsk-74867": {
+   "verdict": "approve",
+   "at": "2026-12-02T22:56:56+00:00",
+   "fields": {
+    "title": "Хостес, кассир",
+    "employer": "Антикафе «Loft Park»",
+    "schedule": "4/2",
+    "address": "ул. Абулхаир хана, 58",
+    "perks": [
+     "Без опыта"
+    ]
+   }
   }
  }
 }

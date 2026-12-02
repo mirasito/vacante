@@ -27,8 +27,25 @@ import { DAY_MS, localDay } from "./time.ts";
 export const STEPS = ["open", "profile_start", "sent_plain"] as const;
 export type Step = (typeof STEPS)[number];
 
-/** Экраны полной анкеты по порядку, как в приложении (app/src/profile/Wizard.tsx). */
-export const FORM_SCREENS = ["consent", "place", "phone", "roles", "experience", "employment", "pay", "home", "start"] as const;
+/**
+ * Экраны анкеты по порядку, как в приложении (app/src/profile/Wizard.tsx): сначала полной, потом короткой
+ * (приставка q_). Короткую с 2026-12-02 предлагают после отклика без профиля и по кнопке «С профилем».
+ */
+export const FORM_SCREENS = [
+  "consent",
+  "place",
+  "phone",
+  "roles",
+  "experience",
+  "employment",
+  "pay",
+  "home",
+  "start",
+  "q_consent",
+  "q_place",
+  "q_phone",
+  "q_roles",
+] as const;
 export type FormScreen = (typeof FORM_SCREENS)[number];
 export const FORM_STEPS = ["form_reach", "form_pass"] as const;
 export type FormStep = (typeof FORM_STEPS)[number];

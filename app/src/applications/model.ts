@@ -39,9 +39,12 @@ export function methodsFor(v: VacancyCopy): Method[] {
   if (source !== 'channel') return ['post'];
   const kinds = v.contact;
   const out: Method[] = [];
-  // Номер без пометки «WhatsApp» почти всегда мобильный, а WhatsApp есть почти у всех
-  if (kinds.includes('whatsapp') || kinds.includes('phone')) out.push('whatsapp');
+  // Пометка «WhatsApp» в посте: первым WhatsApp. Номер без пометки: первым звонок, WhatsApp вторым.
+  // 18.11–02.12 по номеру без пометки отклик отправили 37% открывших окно, с пометкой 55%:
+  // на номере без пометки WhatsApp часто не открывается, и человек бросает отклик
+  if (kinds.includes('whatsapp')) out.push('whatsapp');
   if (kinds.includes('phone')) out.push('call');
+  if (kinds.includes('phone') && !kinds.includes('whatsapp')) out.push('whatsapp');
   if (kinds.includes('telegram')) out.push('telegram');
   out.push('post');
   return out;

@@ -14,6 +14,7 @@ import {
   type Employment,
   type Experience,
   type FormScreen,
+  type QuickScreen,
   type PayPeriod,
   type Profile,
   type ProfileView,
@@ -111,15 +112,15 @@ export function Wizard(props: {
   }, []);
   const at = order.indexOf(step);
 
-  // Воронка: до какого экрана полной анкеты человек дошёл и какой прошёл. По этим числам в админке видно,
-  // где анкету бросают (шаг с домом обязательный). Короткая анкета перед откликом сюда не входит.
+  // Воронка: до какого экрана анкеты человек дошёл и какой прошёл. По этим числам в админке видно,
+  // где анкету бросают (шаг с домом обязательный). Экраны короткой анкеты считаются отдельно, с приставкой q_.
   // Каждый экран сообщаем один раз за анкету: «Назад» и снова «Дальше» ничего не добавляют
   const reported = useRef(new Set<string>());
   const report = (kind: 'form_reach' | 'form_pass', screen: Step) => {
     const key = `${kind}:${screen}`;
-    if (quick || reported.current.has(key)) return;
+    if (reported.current.has(key)) return;
     reported.current.add(key);
-    void sendFormStep(kind, screen, props.source);
+    void sendFormStep(kind, quick ? (`q_${screen}` as QuickScreen) : screen, props.source);
   };
   useEffect(() => {
     report('form_reach', step);

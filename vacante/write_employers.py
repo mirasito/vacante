@@ -8,15 +8,29 @@ nudged_at, как обычное напоминание: так автомати
 без названий, имён и chat_id. Модераторам (таблица admins) не пишем: их анкеты обычно проверка бота.
 Одному работодателю одно сообщение, по последней его вакансии. Кому бот уже писал за последние сутки, пропускаем.
 Под сообщением те же кнопки, что под обычным напоминанием (nudge:go / nudge:drop в bot/src/posting.js);
-«какое по счёту» = 9, чтобы в статистике напоминаний эти нажатия было видно отдельно."""
+«какое по счёту» = 9, чтобы в статистике напоминаний эти нажатия было видно отдельно.
+
+Режим «подробности» (KEY — открытый ключ X25519 в base64): бот ничего не отправляет, а workflow печатает
+вакансии с их платежами (кто начал, где остановился, тариф) одной зашифрованной строкой. Открыть её может
+только владелец закрытого ключа: так менеджер пишет работодателю лично из @manager_vacante, а имена и
+@username в открытый лог не попадают. Ключ — на один запуск (keypair()), расшифровка — unseal()."""
 
 from __future__ import annotations
 
+import base64
 import html
+import json
 import os
 import sys
 
 import httpx
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric.x25519 import (
+    X25519PrivateKey,
+    X25519PublicKey,
+)
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 from vacante import tg
 from vacante.digest import D1
@@ -122,12 +136,71 @@ def select(db: D1, ids: str | list[int]) -> list[dict]:
     return db.query(sql + f"WHERE j.id IN ({marks}) ORDER BY j.id", ids)
 
 
+SEAL_INFO = b"vacante-employers-v1"
+RAW = serialization.Encoding.Raw
+
+
+def _box_key(shared: bytes, ephemeral: bytes, recipient: bytes) -> bytes:
+    return HKDF(algorithm=hashes.SHA256(), length=32, salt=ephemeral + recipient, info=SEAL_INFO).derive(shared)
+
+
+def keypair() -> tuple[str, str]:
+    """Ключ на один запуск: (закрытый, открытый), оба base64."""
+    private = X25519PrivateKey.generate()
+    raw = private.private_bytes(RAW, serialization.PrivateFormat.Raw, serialization.NoEncryption())
+    return base64.b64encode(raw).decode(), base64.b64encode(private.public_key().public_bytes(RAW, serialization.PublicFormat.Raw)).decode()
+
+
+def seal(payload, public_key: str) -> str:
+    """Шифрует для одного получателя: X25519 с ключом на один раз + HKDF-SHA256 + AES-GCM.
+    Строка base64: эфемерный открытый ключ (32 байта), nonce (12), шифротекст с тегом."""
+    recipient = base64.b64decode(public_key.strip())
+    ephemeral = X25519PrivateKey.generate()
+    ephemeral_pub = ephemeral.public_key().public_bytes(RAW, serialization.PublicFormat.Raw)
+    key = _box_key(ephemeral.exchange(X25519PublicKey.from_public_bytes(recipient)), ephemeral_pub, recipient)
+    nonce = os.urandom(12)
+    data = AESGCM(key).encrypt(nonce, json.dumps(payload, ensure_ascii=False, default=str).encode(), None)
+    return base64.b64encode(ephemeral_pub + nonce + data).decode()
+
+
+def unseal(box: str, private_key: str):
+    raw = base64.b64decode(box.strip())
+    private = X25519PrivateKey.from_private_bytes(base64.b64decode(private_key.strip()))
+    recipient = private.public_key().public_bytes(RAW, serialization.PublicFormat.Raw)
+    ephemeral_pub, nonce, data = raw[:32], raw[32:44], raw[44:]
+    key = _box_key(private.exchange(X25519PublicKey.from_public_bytes(ephemeral_pub)), ephemeral_pub, recipient)
+    return json.loads(AESGCM(key).decrypt(nonce, data, None))
+
+
+def details(db: D1, ids: str | list[int]) -> list[dict]:
+    """Вакансии целиком и их платежи — для режима «подробности»."""
+    where = {"payment": "j.status = 'payment'", "unfinished": "j.status IN ('draft', 'payment')"}
+    if isinstance(ids, list):
+        cond, args = f"j.id IN ({', '.join('?' for _ in ids)})", ids
+    else:
+        cond, args = where[ids], []
+    jobs = db.query("SELECT j.*, EXISTS (SELECT 1 FROM admins a WHERE a.chat_id = j.employer_chat) AS admin "
+                    f"FROM jobs j WHERE {cond} ORDER BY j.id", args)
+    if jobs:
+        found = [job["id"] for job in jobs]
+        pays = db.query(f"SELECT * FROM payments WHERE job_id IN ({', '.join('?' for _ in found)}) ORDER BY id", found)
+        for job in jobs:
+            job["payments"] = [p for p in pays if p.get("job_id") == job["id"]]
+    return jobs
+
+
 def main() -> int:
     ids = parse_jobs(os.environ.get("JOBS", "payment"))
     send = os.environ.get("SEND", "false").lower() == "true"
+    public_key = os.environ.get("KEY", "").strip()
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     with httpx.Client(timeout=30) as client:
         db = D1(client, os.environ["CLOUDFLARE_ACCOUNT_ID"], os.environ["CLOUDFLARE_API_TOKEN"])
+        if public_key:
+            jobs = details(db, ids)
+            print(f"Подробности: вакансий {len(jobs)}, ничего не отправляю. Зашифровано для переданного ключа:")
+            print(seal(jobs, public_key))
+            return 0
         rows = select(db, ids)
         if not rows:
             print("Вакансий не нашлось")

@@ -378,13 +378,16 @@ def test_job_posting_escapes_text_and_adds_address():
     assert data["jobLocation"]["address"]["streetAddress"] == "ул. Сыганак, 2" and data["workHours"] == "5/2"
 
 
-def test_search_ping_sends_only_new_urls_and_own_vacancies_to_google():
+def test_search_ping_sends_only_new_urls_and_own_vacancies_first_to_google():
     from vacante import searchping
     old = "<url><loc>https://vacante.kz/</loc></url><url><loc>https://vacante.kz/v/a-1/</loc></url>"
-    new = old + "".join(f"<url><loc>https://vacante.kz/{p}/</loc></url>" for p in ["v/a-2", "kk/v/a-2", "v/hh-5"])
+    new = old + "".join(f"<url><loc>https://vacante.kz/{p}/</loc></url>"
+                        for p in ["v/hh-5", "v/a-2", "kk/v/a-2", "v/olx-7"])
     urls = searchping.new_urls(old, new)
-    assert urls == ["https://vacante.kz/v/a-2/", "https://vacante.kz/kk/v/a-2/", "https://vacante.kz/v/hh-5/"]
-    assert searchping.google_order(urls) == ["https://vacante.kz/v/a-2/"]
+    assert urls == ["https://vacante.kz/v/hh-5/", "https://vacante.kz/v/a-2/", "https://vacante.kz/kk/v/a-2/",
+                    "https://vacante.kz/v/olx-7/"]
+    # Свои вакансии первыми, на остаток квоты — hh; OLX и казахские копии не отправляем
+    assert searchping.google_order(urls) == ["https://vacante.kz/v/a-2/", "https://vacante.kz/v/hh-5/"]
 
 
 def test_index_check_samples_every_kind_of_page_and_gives_spare_quota_to_vacancies():

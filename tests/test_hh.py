@@ -235,3 +235,77 @@ def test_saved_hh_point_gets_its_source(tmp_path):
     save_vacancies(data, [found])
     collect.run(config, data, fetch=None, now=NOW, from_hh=lambda state, now: None)
     assert load_vacancies(data)[0].geo == "hh"
+
+
+def card_handler(cards: dict, seen: list | None = None):
+    """Карточки hh по id: dict с полями карточки, число — код ответа (404, 403)."""
+    def handler(request):
+        id_ = request.url.path.rsplit("/", 1)[1]
+        if seen is not None:
+            seen.append(id_)
+        answer = cards[id_]
+        if isinstance(answer, int):
+            return httpx.Response(answer, json={"errors": [{"type": "not_found"}]})
+        return httpx.Response(200, json={"id": id_, **answer})
+    return handler
+
+
+def saved(id_: int, days_ago: float, checked_days_ago: float | None = None):
+    v = hh.to_vacancy(item(id_))
+    v.posted_at = (NOW - timedelta(days=days_ago)).isoformat()
+    if checked_days_ago is not None:
+        v.checked_at = (NOW - timedelta(days=checked_days_ago)).isoformat()
+    return v
+
+
+def test_recheck_asks_hh_only_about_vacancies_due_and_reads_only_status(monkeypatch):
+    """Проверяем вакансии старше 13 дней без свежего подтверждения, раньше опубликованные первыми. Открытая
+    отдаёт дату публикации (поднятая — новую), в архиве и удалённая — None."""
+    monkeypatch.setenv("HH_SOURCE_ENABLED", "true")
+    young, fresh_check = saved(1, 5), saved(2, 20, checked_days_ago=1)
+    open_, archived, deleted, raised = saved(3, 13.5), saved(4, 14), saved(5, 25, checked_days_ago=3.5), saved(6, 16)
+    seen = []
+    cards = {"3": {"archived": False, "published_at": "2026-10-14T14:00:00+0500"},
+             "4": {"archived": True, "published_at": "2026-10-14T10:00:00+0500"}, "5": 404,
+             "6": {"archived": False, "published_at": "2026-10-27T10:00:00+0500", "contacts": {"name": "Анна"}}}
+    found = hh.recheck([young, fresh_check, open_, archived, deleted, raised], NOW, client(card_handler(cards, seen)),
+                       no_sleep)
+    assert seen == ["5", "6", "4", "3"]
+    assert found == {"hh-3": "2026-10-14T09:00:00+00:00", "hh-4": None, "hh-5": None,
+                     "hh-6": "2026-10-27T05:00:00+00:00"}
+    # Выключенный источник ничего не спрашивает
+    monkeypatch.setenv("HH_SOURCE_ENABLED", "false")
+    assert hh.recheck([open_], NOW, client(card_handler({})), no_sleep) is None
+
+
+def test_recheck_stops_on_403_and_keeps_what_it_learned(monkeypatch, caplog):
+    monkeypatch.setenv("HH_SOURCE_ENABLED", "true")
+    cards = {"3": {"archived": False, "published_at": "2026-10-14T14:00:00+0500"}, "4": 403}
+    found = hh.recheck([saved(3, 20), saved(4, 14), saved(5, 13.5)], NOW, client(card_handler(cards)), no_sleep)
+    assert found == {"hh-3": "2026-10-14T09:00:00+00:00"} and "403" in caplog.text
+    assert len(hh.due_for_recheck([saved(i, 14) for i in range(hh.RECHECK_LIMIT + 5)], NOW)) == hh.RECHECK_LIMIT
+
+
+def test_pipeline_keeps_open_hh_vacancies_past_two_weeks_and_drops_closed_ones(tmp_path):
+    """Открытая на hh вакансия живёт дольше 14 дней, закрытая уходит сразу и попадает в архив закрытых для 404;
+    без ответа hh вакансия живёт по общему сроку."""
+    from vacante import closed
+    config = tmp_path / "channels.yaml"
+    config.write_text("channels: []\n", "utf-8")
+    data = tmp_path / "data"
+    start = NOW - timedelta(days=13, hours=1)
+    first = [hh.to_vacancy(item(i, name=name)) for i, name in ((1, "Официант"), (2, "Повар"), (3, "Бармен"))]
+    for v in first:
+        v.posted_at = start.isoformat()
+    collect.run(config, data, fetch=None, now=NOW, from_hh=lambda state, now: first, check_hh=lambda vs, now: {})
+    answers = {"hh-1": start.isoformat(), "hh-2": None}  # hh-3 hh не ответил
+    stats = collect.run(config, data, fetch=None, now=NOW, from_hh=lambda state, now: [],
+                        check_hh=lambda vs, now: answers)
+    assert stats["hh_checked"] == {"open": 1, "closed": 1}
+    kept = {v.id: v for v in load_vacancies(data)}
+    assert set(kept) == {"hh-1", "hh-3"} and kept["hh-1"].checked_at == NOW.isoformat()
+    assert "hh-2" in closed.load(data)
+    # Через два дня (15 дней от публикации) остаётся только подтверждённая
+    later = NOW + timedelta(days=2)
+    collect.run(config, data, fetch=None, now=later, from_hh=lambda state, now: [], check_hh=lambda vs, now: None)
+    assert [v.id for v in load_vacancies(data)] == ["hh-1"]

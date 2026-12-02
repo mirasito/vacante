@@ -9,7 +9,8 @@
 
 IndexNow (Bing, а через него поиск ChatGPT, Яндекс, Seznam и др.) работает без регистрации: ключ публичный,
 лежит файлом в корне сайта (INDEXNOW_KEY в vacante/site/build.py). Google Indexing API принимает только
-страницы с разметкой JobPosting, поэтому send сообщает ему о новых своих вакансиях, у которых она есть.
+страницы с разметкой JobPosting, поэтому send сообщает ему о новых вакансиях, у которых она есть: сначала
+о своих, на остаток квоты — о вакансиях hh (google_order).
 Нужен сервисный аккаунт Google: JSON-ключ в секрете GSC_SERVICE_ACCOUNT, а почта аккаунта добавлена
 владельцем сайта в Search Console. Без секрета шаги Google пропускаются.
 
@@ -80,11 +81,13 @@ def split_urls(text: str) -> tuple[list[str], list[str]]:
 
 
 def google_order(urls: list[str]) -> list[str]:
-    """Для Google сначала свои вакансии: из Telegram и от работодателей. Копии hh.kz и OLX Google
-    и так найдёт у первоисточника, на них квоту не тратим. Казахские версии — по hreflang из карты сайта."""
+    """Для Google сначала свои вакансии: из Telegram и от работодателей, за ними вакансии hh.kz. Своих с разметкой
+    за прогон обычно меньше квоты, а в Google Jobs в декабре 2026 из 10 наших объявлений 9 были как раз страницами
+    вакансий hh: Google их берёт, и остаток квоты идёт на них. OLX не отправляем. Казахские версии не нужны:
+    каноническая у них русская страница."""
     vacancies = [u for u in urls if "/v/" in u and "/kk/" not in u]
     own = [u for u in vacancies if not re.search(r"/v/(hh|olx)-", u)]
-    return own
+    return own + [u for u in vacancies if "/v/hh-" in u]
 
 
 def indexnow(client: httpx.Client, urls: list[str]) -> str:
@@ -129,12 +132,12 @@ def google_index(client: httpx.Client, urls: list[str]) -> str:
         return "Google Indexing API: нет секрета GSC_SERVICE_ACCOUNT, пропускаю"
     own = google_order(urls)
     if not own:
-        return "Google Indexing API: новых своих вакансий нет"
+        return "Google Indexing API: новых вакансий нет"
     # Indexing API принимает только страницы с разметкой JobPosting, а она есть не у каждой своей вакансии
     # (build.job_posting_ld). Смотрим саму выложенную страницу: сайт к этому шагу уже обновлён
     picked = [url for url in own[:MARKUP_LOOK] if _has_job_markup(client, url)][:GOOGLE_PER_RUN]
     if not picked:
-        return f"Google Indexing API: среди {len(own)} новых своих вакансий нет страниц с разметкой JobPosting"
+        return f"Google Indexing API: среди {len(own)} новых вакансий нет страниц с разметкой JobPosting"
     auth = {"Authorization": f"Bearer {google_token(client, account)}"}
     codes = []
     for url in picked:
@@ -147,11 +150,11 @@ def google_index(client: httpx.Client, urls: list[str]) -> str:
     # Ответ 200 значит только, что запрос принят. Записал ли Google сообщение, видно по вопросу о первой странице
     code, stamp = _notified(client, auth, picked[0], pause=RECORD_PAUSE)
     recorded = "записал" if code == 200 and stamp else f"не записал (на вопрос о сообщении ответ {code or 'не пришёл'})"
-    return (f"Google Indexing API: {len(codes)} адресов с разметкой JobPosting из {len(own)} новых своих вакансий, "
+    return (f"Google Indexing API: {len(codes)} адресов с разметкой JobPosting из {len(own)} новых вакансий, "
             f"ответы {sorted(set(codes))}, сообщение Google {recorded}")
 
 
-MARKUP_LOOK = 60  # на стольких новых своих вакансиях за прогон проверяем разметку
+MARKUP_LOOK = 60  # на стольких новых вакансиях за прогон проверяем разметку
 RECORD_PAUSE = 2  # через сколько секунд после отправки спрашиваем Google, записал ли он сообщение
 
 

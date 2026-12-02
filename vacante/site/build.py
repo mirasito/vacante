@@ -104,6 +104,28 @@ PROFESSION_SKIP = {"Сотрудник", "Рабочий", "Оператор"}
 SIMILAR = 6
 # Текст объявления без работодателя, с которого оно идёт в Google Jobs как «confidential» (job_posting_ld)
 CONFIDENTIAL_TEXT = 200
+# Область города для адреса в разметке JobPosting (addressRegion): Search Console просит её у каждой вакансии.
+# Алматы, Астана и Шымкент — города республиканского значения, сами себе регион. Семей с 2022 года центр
+# Абайской области, Талдыкорган — Жетысуской
+REGIONS = {"almaty": "Алматы", "astana": "Астана", "shymkent": "Шымкент", "karaganda": "Карагандинская область",
+           "aktobe": "Актюбинская область", "atyrau": "Атырауская область", "aktau": "Мангистауская область",
+           "pavlodar": "Павлодарская область", "ust-kamenogorsk": "Восточно-Казахстанская область",
+           "semey": "Абайская область", "kostanay": "Костанайская область", "uralsk": "Западно-Казахстанская область",
+           "taraz": "Жамбылская область", "turkestan": "Туркестанская область",
+           "petropavlovsk": "Северо-Казахстанская область", "kyzylorda": "Кызылординская область",
+           "kokshetau": "Акмолинская область", "taldykorgan": "Жетысуская область"}
+# Общий почтовый индекс города (postalCode в той же разметке): индекс отделения по адресу вакансии из текста
+# не узнать, а общий город называет верно
+POSTAL_CODES = {"almaty": "050000", "astana": "010000", "shymkent": "160000", "karaganda": "100000",
+                "aktobe": "030000", "atyrau": "060000", "aktau": "130000", "pavlodar": "140000",
+                "ust-kamenogorsk": "070000", "semey": "071400", "kostanay": "110000", "uralsk": "090000",
+                "taraz": "080000", "turkestan": "161200", "petropavlovsk": "150000", "kyzylorda": "120000",
+                "kokshetau": "020000", "taldykorgan": "040000"}
+# График «5/2», «2/2», «6/1», «1/2»: постоянная работа по графику. «15/15» и «30/30» — вахта, ей тип не ставим
+_WORK_DAYS = re.compile(r"(?<![\d/])[1-7]/[1-7](?![\d/])")
+_WORK_HOURS = re.compile(r"(\d{1,2})\s*час")
+# Смена короче стольких часов — неполный день («5/2, 4 часа»)
+FULL_DAY_HOURS = 6
 # Ключ IndexNow: публичный, лежит файлом в корне сайта (vacante/indexnow.py)
 INDEXNOW_KEY = "5f0c2a7e9b3d4c18a6e1f7d2b9c4a3e8"
 # Сколько первых символов текста объявления попадает в поиск на странице списка: страница
@@ -346,6 +368,37 @@ def valid_through(v: Vacancy) -> datetime:
     return until
 
 
+def employment_type(v: Vacancy) -> str | None:
+    """Тип занятости для Google Jobs, только когда он ясен. Смена на конкретный день — TEMPORARY, «подработка» —
+    PART_TIME. Дальше по графику: «5/2», «2/2», «6/1» и т. п. — FULL_TIME, а при смене короче FULL_DAY_HOURS часов
+    («5/2, 4 часа») — PART_TIME. Оплата за смену или час сама по себе ничего не говорит: у многих таких вакансий
+    график 2/2 или 5/2, и это обычная постоянная работа. Вахта, «свободный» и «по договорённости» — без типа."""
+    kind = shifts.kind(v)
+    if kind in ("slot", "part"):
+        return {"slot": "TEMPORARY", "part": "PART_TIME"}[kind]
+    schedule = (v.schedule or "").lower()
+    if "вахт" in schedule or not _WORK_DAYS.search(schedule):
+        return None
+    hours = [int(h) for h in _WORK_HOURS.findall(schedule)]
+    return "PART_TIME" if hours and max(hours) < FULL_DAY_HOURS else "FULL_TIME"
+
+
+def salary_value(v: Vacancy) -> dict | None:
+    """Зарплата для baseSalary.value. Вилка — minValue и maxValue, одно число («250 000», «от 250 000») — value:
+    Google Jobs показывает его как сумму и не жалуется на пустой maxValue. «До 300 000» остаётся maxValue:
+    выдавать верх вилки за саму зарплату было бы неправдой."""
+    if not (v.salary_min or v.salary_max):
+        return None
+    value: dict = {"@type": "QuantitativeValue", "unitText": {"month": "MONTH", "day": "DAY", "hour": "HOUR"}[v.salary_period]}
+    if v.salary_min and v.salary_max and v.salary_min != v.salary_max:
+        value.update(minValue=v.salary_min, maxValue=v.salary_max)
+    elif v.salary_min:
+        value["value"] = v.salary_min
+    else:
+        value["maxValue"] = v.salary_max
+    return value
+
+
 def job_posting_ld(v: Vacancy, base_url: str, venue: dict | None = None) -> str | None:
     """Разметка JobPosting для Google Jobs. Google требует работодателя; если он не назван, Google разрешает
     «confidential», но такое объявление размечаем, только когда в нём есть суть: город, зарплата и текст
@@ -354,6 +407,10 @@ def job_posting_ld(v: Vacancy, base_url: str, venue: dict | None = None) -> str 
         return None
     posted = datetime.fromisoformat(v.posted_at)
     address = {"@type": "PostalAddress", "addressLocality": city_name(v.city), "addressCountry": "KZ"}
+    if v.city in REGIONS:
+        address["addressRegion"] = REGIONS[v.city]
+    if v.city in POSTAL_CODES:
+        address["postalCode"] = POSTAL_CODES[v.city]
     if v.address:
         address["streetAddress"] = v.address
     place: dict = {"@type": "Place", "address": address}
@@ -375,21 +432,13 @@ def job_posting_ld(v: Vacancy, base_url: str, venue: dict | None = None) -> str 
     }
     if v.schedule:
         data["workHours"] = v.schedule
-    # Тип занятости только когда он точно известен: смена на конкретный день — TEMPORARY, «подработка» — PART_TIME.
-    # Оплата за день или час сама по себе ничего не говорит о занятости: у многих таких вакансий график 2/2 или 5/2
-    if employment := {"slot": "TEMPORARY", "part": "PART_TIME"}.get(shifts.kind(v) or ""):
+    if employment := employment_type(v):
         data["employmentType"] = employment
     if venue and venue.get("avatar"):
         data["hiringOrganization"]["logo"] = f"{base_url}/{venue_store.AVATARS}/{venue['avatar']}"
     if same := [u for u in (instagram_url(venue), venue and venue.get("website")) if u]:
         data["hiringOrganization"]["sameAs"] = same[0] if len(same) == 1 else same
-    if v.salary_min or v.salary_max:
-        unit = {"month": "MONTH", "day": "DAY", "hour": "HOUR"}[v.salary_period]
-        value = {"@type": "QuantitativeValue", "unitText": unit}
-        if v.salary_min:
-            value["minValue"] = v.salary_min
-        if v.salary_max:
-            value["maxValue"] = v.salary_max
+    if value := salary_value(v):
         data["baseSalary"] = {"@type": "MonetaryAmount", "currency": "KZT", "value": value}
     return ld_json(data)
 
@@ -755,7 +804,7 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     if admin_password:
         sealed = seal(admin_data(data_dir, vacancies, tg_channels, now), admin_password)
         (out / "admin" / "sealed.json").write_text(json.dumps(sealed), "utf-8")
-    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n", "utf-8")
+    (out / "robots.txt").write_text(robots_txt(base_url, root), "utf-8")
     (out / "sitemap.xml").write_text(env.get_template("sitemap.xml").render(pages=pages, lang_path=lang_path),
                                      "utf-8")
     # IndexNow (Bing, Yandex и др.): файл с ключом в корне подтверждает, что адреса присылаем мы (vacante/indexnow.py)
@@ -763,6 +812,16 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     if base_url.startswith("https://") and "github.io" not in base_url:
         (out / "CNAME").write_text(base_url.removeprefix("https://") + "\n", "utf-8")
     return len(pages) * len(i18n.LANGS)
+
+
+def robots_txt(base_url: str, root: str = "") -> str:
+    """robots.txt. Казахские страницы вакансий (/kk/v/…) поисковикам не нужны: текст на них тот же русский,
+    каноническая — русская страница, в карте сайта их нет (PR #198). Но списки на казахском ссылаются на них,
+    и в ноябре 2026 треть обходов Google уходила на эти копии, а пятая часть его заходов на 404 — на их
+    закрытые адреса. Закрываем их от обхода, чтобы Google тратил обход на русские страницы вакансий.
+    Казахские списки (города, сферы, профессии) остаются открытыми: это свои страницы с hreflang."""
+    return (f"User-agent: *\nAllow: /\nDisallow: {root}/{i18n.PREFIX['kk']}/v/\n"
+            f"Sitemap: {base_url}/sitemap.xml\n")
 
 
 def vacancy_crumbs(v: Vacancy, base_url: str, lang: str, prof: str | None) -> str:

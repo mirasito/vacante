@@ -6,8 +6,10 @@
 Если hh отвечает 403, источник пропускает этот запуск с понятным логом, остальной сбор идёт как обычно.
 
 Берём из поисковой выдачи только саму вакансию: название, компанию, зарплату, город, адрес и его точку
-на карте, короткое описание и ссылку на hh.kz. Карточку вакансии с контактами рекрутера не запрашиваем
-и контакты не храним.
+на карте, короткое описание и ссылку на hh.kz. Контакты рекрутера не берём и не храним.
+
+Открыта ли ещё вакансия, которой пора уходить с сайта, спрашиваем у hh её карточку (recheck): из ответа читаем
+только «в архиве ли» и дату публикации, остальное не смотрим.
 """
 
 from __future__ import annotations
@@ -44,6 +46,13 @@ OVERLAP = timedelta(hours=1)  # окно следующего запуска н�
 BACKFILL = timedelta(days=14)
 BACKFILL_TAG = "points"
 USER_AGENT = "vacante.kz/1.0 (+https://vacante.kz)"
+# Вакансия hh открыта до 30 дней с последней публикации (store.HH_DAYS), работодатель может закрыть её раньше.
+# Общий срок на сайте 14 дней (store.MAX_AGE_DAYS), дольше она остаётся, только пока hh подтверждает, что она
+# открыта (store.leaves_at). Проверяем её с RECHECK_AGE от публикации и потом раз в RECHECK_EVERY
+RECHECK_AGE = timedelta(days=13)
+RECHECK_EVERY = timedelta(days=3)
+# Карточек за прогон: прогонов около 25 в сутки, проверок в сутки до ~2500, первыми те, кому раньше уходить
+RECHECK_LIMIT = 100
 PERIODS = {"MONTH": "month", "SHIFT": "day", "HOUR": "hour"}
 _TAG = re.compile(r"<[^>]+>")
 
@@ -231,22 +240,79 @@ def to_vacancy(item: dict) -> Vacancy | None:
     )
 
 
+def client_from_env() -> httpx.Client | None:
+    """Клиент hh с токеном приложения из секретов; None (с понятным логом), если токен получить не удалось."""
+    try:
+        token = token_from_env()
+    except TokenError as exc:
+        log.warning("%s. Проверьте секреты HH_CLIENT_ID и HH_CLIENT_SECRET, источник пропускает этот запуск", exc)
+        return None
+    except httpx.HTTPError as exc:
+        log.warning("hh: токен приложения не получен (%s), источник пропускает этот запуск", type(exc).__name__)
+        return None
+    return make_client(token, os.environ.get("HH_USER_AGENT") or None)
+
+
+def due_for_recheck(vacancies: list[Vacancy], now: datetime, limit: int = RECHECK_LIMIT) -> list[Vacancy]:
+    """Вакансии hh, которые пора проверить: старше RECHECK_AGE и без подтверждения за RECHECK_EVERY.
+    Первыми — опубликованные раньше: им раньше уходить с сайта."""
+    due = [v for v in vacancies if v.source == SOURCE and now - datetime.fromisoformat(v.posted_at) >= RECHECK_AGE
+           and (v.checked_at is None or now - datetime.fromisoformat(v.checked_at) >= RECHECK_EVERY)]
+    return sorted(due, key=lambda v: v.posted_at)[:limit]
+
+
+def card(client: httpx.Client, vacancy_id: str, sleep: Callable[[float], None] = time.sleep) -> str | None:
+    """Открыта ли вакансия на hh: дата её публикации (UTC, ISO), если открыта; None, если она в архиве или удалена.
+    Из карточки читаем только archived и published_at."""
+    try:
+        data = get(client, f"/vacancies/{vacancy_id.removeprefix(SOURCE + '-')}", {"host": "hh.kz"}, sleep)
+    except httpx.HTTPStatusError as exc:
+        if exc.response.status_code in (404, 410):
+            return None
+        raise
+    if data.get("archived"):
+        return None
+    return datetime.fromisoformat(data["published_at"]).astimezone(timezone.utc).isoformat()
+
+
+def recheck(vacancies: list[Vacancy], now: datetime, client: httpx.Client | None = None,
+            sleep: Callable[[float], None] = time.sleep) -> dict[str, str | None] | None:
+    """Открыты ли ещё на hh вакансии, которым пора проверки (due_for_recheck): {id: дата публикации на hh или
+    None, если вакансию закрыли}. Вакансии, про которые hh не ответил, в ответ не попадают: они живут по общему
+    сроку. None — источник выключен или hh недоступен с самого начала."""
+    if not enabled():
+        return None
+    due = due_for_recheck(vacancies, now)
+    if not due:
+        return {}
+    own = client is None
+    if own and (client := client_from_env()) is None:
+        return None
+    found: dict[str, str | None] = {}
+    try:
+        for v in due:
+            found[v.id] = card(client, v.id, sleep)
+    except Forbidden as exc:
+        log.warning("hh: доступ к карточкам запрещён (403), проверено %s из %s. Ответ hh: %s", len(found), len(due), exc)
+    except httpx.HTTPError as exc:
+        log.warning("hh: %s, проверено %s из %s", exc if isinstance(exc, httpx.HTTPStatusError) else type(exc).__name__,
+                    len(found), len(due))
+    finally:
+        if own:
+            client.close()
+    log.info("hh: проверили %s вакансий, открыты %s, закрыты %s", len(found),
+             sum(at is not None for at in found.values()), sum(at is None for at in found.values()))
+    return found
+
+
 def collect(state: dict, now: datetime, client: httpx.Client | None = None,
             sleep: Callable[[float], None] = time.sleep) -> list[Vacancy] | None:
     """Новые вакансии hh с прошлого запуска. None, если источник выключен или hh недоступен (403, сеть)."""
     if not enabled():
         return None
     own = client is None
-    if own:
-        try:
-            token = token_from_env()
-        except TokenError as exc:
-            log.warning("%s. Проверьте секреты HH_CLIENT_ID и HH_CLIENT_SECRET, источник пропускает этот запуск", exc)
-            return None
-        except httpx.HTTPError as exc:
-            log.warning("hh: токен приложения не получен (%s), источник пропускает этот запуск", type(exc).__name__)
-            return None
-        client = make_client(token, os.environ.get("HH_USER_AGENT") or None)
+    if own and (client := client_from_env()) is None:
+        return None
     last = state.get("hh_checked_at")
     date_from = datetime.fromisoformat(last) - OVERLAP if last else now - FIRST_RUN
     if last and state.get("hh_backfill") != BACKFILL_TAG:

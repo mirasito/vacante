@@ -73,3 +73,32 @@ def test_merge_fills_hh_employer_id_on_known_vacancy():
     old = make("chan_a", 1)
     again = replace(make("chan_a", 1), employer_hh="12345")
     assert merge([old], [again])[0].employer_hh == "12345"
+
+
+def test_hh_vacancy_stays_while_hh_confirms_it_is_open():
+    """Вакансия hh уходит через 14 дней, как все, если hh не подтвердил, что она открыта. Подтверждение держит её
+    ещё CHECKED_DAYS, но не дольше 30 дней от публикации: столько hh держит вакансию открытой."""
+    from datetime import timedelta
+
+    from vacante.store import CHECKED_DAYS, HH_DAYS, leaves_at
+    posted = datetime(2026, 11, 1, 9, tzinfo=timezone.utc)
+    v = replace(make("chan_a", 1), id="hh-1", source="hh", posted_at=posted.isoformat())
+    assert leaves_at(v) == posted + timedelta(days=14) and days_on_site(v) == HH_DAYS == 30
+    day = lambda n: posted + timedelta(days=n)  # noqa: E731
+    checked = replace(v, checked_at=day(13).isoformat())
+    assert leaves_at(checked) == day(13 + CHECKED_DAYS)
+    assert [x.id for x in expire([v, replace(checked, id="hh-2")], 14, now=day(15))] == ["hh-2"]
+    assert expire([checked], 14, now=day(13 + CHECKED_DAYS) + timedelta(hours=1)) == []
+    # Подтверждение на 28-й день не держит дольше 30 дней
+    assert leaves_at(replace(v, checked_at=day(28).isoformat())) == day(30)
+    # Подтверждение у вакансии из канала ничего не меняет
+    channel = replace(v, id="chan_a-1", source="telegram", checked_at=day(13).isoformat())
+    assert leaves_at(channel) == day(14) and days_on_site(channel) == 14
+
+
+def test_merge_takes_the_new_date_when_the_same_vacancy_is_published_again():
+    """Работодатель поднял вакансию на hh: та же вакансия с новой датой публикации — место ещё открыто."""
+    old = replace(make("chan_a", 1), id="hh-1", source="hh", posted_at="2026-11-01T09:00:00+00:00")
+    again = replace(old, posted_at="2026-11-10T09:00:00+00:00")
+    assert merge([old], [again])[0].posted_at == "2026-11-10T09:00:00+00:00"
+    assert merge([again], [old])[0].posted_at == "2026-11-10T09:00:00+00:00"

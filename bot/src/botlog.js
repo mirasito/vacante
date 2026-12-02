@@ -118,6 +118,44 @@ const fromName = (from) => [from.first_name, from.last_name].filter(Boolean).joi
 
 // D1 принимает до 100 параметров в запросе
 const CHUNK = 90;
+// Сервер принимает тело до 64 КБ и до 100 чатов за раз (server/src/http.ts, botchats.ts): шлём пачками с запасом
+const BATCH_BYTES = 48 * 1024;
+const BATCH_CHATS = 50;
+const bytes = (value) => new TextEncoder().encode(JSON.stringify(value)).length;
+
+/** Чаты → пачки для /internal/botlog. Чат больше пачки делим по сообщениям: сервер склеит части по chat_id. */
+export function batches(chats, limit = BATCH_BYTES, most = BATCH_CHATS) {
+  const out = [];
+  let current = [];
+  let size = 0;
+  const add = (chat) => {
+    const n = bytes(chat);
+    if (current.length && (size + n > limit || current.length >= most)) {
+      out.push(current);
+      current = [];
+      size = 0;
+    }
+    current.push(chat);
+    size += n;
+  };
+  for (const chat of chats) {
+    if (bytes(chat) <= limit) {
+      add(chat);
+      continue;
+    }
+    let part = [];
+    for (const m of chat.messages) {
+      if (part.length && bytes({ ...chat, messages: [...part, m] }) > limit) {
+        add({ ...chat, messages: part });
+        part = [];
+      }
+      part.push(m);
+    }
+    if (part.length) add({ ...chat, messages: part });
+  }
+  if (current.length) out.push(current);
+  return out;
+}
 
 /** Вакансии этих чатов (последние первыми) и кто из них модератор. */
 async function employers(env, ids) {
@@ -181,8 +219,17 @@ export async function flushLog(env) {
     });
   }
   if (!chats.length) return 0;
-  await toServer(env, "/internal/botlog", { chats }, 8000);
-  return chats.length;
+  let failed = 0;
+  for (const batch of batches(chats)) {
+    try {
+      await toServer(env, "/internal/botlog", { chats: batch }, 8000);
+    } catch (err) {
+      failed += batch.length;
+      console.warn(`переписка бота: ${err?.message ?? err}`);
+    }
+  }
+  if (failed === chats.length) throw new Error("сервер не принял переписку");
+  return chats.length - failed;
 }
 
 /**

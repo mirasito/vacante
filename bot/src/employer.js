@@ -179,9 +179,21 @@ export function tariffText(kind, job, pro = null) {
 export const DEFAULT_CHANNELS = { astana: "@vacanteastana", almaty: "@vacantealmaty" };
 
 // Где выйдет вакансия этого города: «и в канале @vacantealmaty» или пусто, если своего канала там нет
-function inChannel(city, channels) {
+// Вакансии работодателей выходят в каналы с 8:00 до 22:00 по Казахстану (vacante/autopost.py, DIRECT_HOURS)
+// и только после агента-модератора, а он заходит раз в час. Поэтому днём пост выходит в течение часа, а вакансия,
+// одобренная поздно вечером или ночью, — утром. Пишем это работодателю, чтобы он не решил, что пост потерялся
+// (2026-12-01: Про одобрили в 21:42, агент закончил в 21:57, публикация запустилась в 22:00, пост вышел в 8:03).
+export function channelWhen(now = new Date()) {
+  const hour = (now.getUTCHours() + 5) % 24;
+  if (hour >= 22) return "завтра утром, после 8:00: ночью мы в каналы не публикуем";
+  if (hour === 21) return "сегодня до 22:00 или, если не успеет, завтра утром после 8:00: ночью мы в каналы не публикуем";
+  if (hour < 8) return "сегодня утром, после 8:00: ночью мы в каналы не публикуем";
+  return "в течение часа";
+}
+
+function inChannel(city, channels, now = new Date()) {
   const channel = (channels || DEFAULT_CHANNELS)[city];
-  return channel ? ` и в нашем Telegram-канале ${channel}` : "";
+  return channel ? `. Пост в нашем Telegram-канале ${channel} выйдет ${channelWhen(now)}` : "";
 }
 
 // Меню работодателя: кнопка «🏢 Ищу сотрудников» на /start, команда /employer и ссылка ?start=employer.
@@ -235,7 +247,7 @@ export function moderationScreen(job) {
 // channels: свои каналы по городам (DEFAULT_CHANNELS или из feed.json), siteUrl: адрес сайта для ссылки на вакансию
 export function approvedScreen(job, boost = null, now = new Date(), channels = DEFAULT_CHANNELS, siteUrl = SITE) {
   boost = offerFor(boost, job, now);
-  const text = approvedText(job, channels, siteUrl);
+  const text = approvedText(job, channels, siteUrl, now);
   if (!boost || isBoosted(job, now)) return { text: text + (isBoosted(job, now) ? `\n\n🔥 Тариф Про до ${localDate(job.boost_until)}.` : ""), keyboard: [] };
   const pin = (channels || DEFAULT_CHANNELS)[job.city] ? " и закреплённый пост в канале" : "";
   if (boost.shift) {
@@ -253,19 +265,19 @@ const SITE = "https://vacante.kz";
 // Ссылка на страницу вакансии на сайте: её сборка сайта делает из id вакансии бота (vacante/direct.py)
 export const jobUrl = (job, siteUrl = SITE) => `${siteUrl}/v/bot-${job.id}/`;
 
-export function approvedText(job, channels = DEFAULT_CHANNELS, siteUrl = SITE) {
+export function approvedText(job, channels = DEFAULT_CHANNELS, siteUrl = SITE, now = new Date()) {
   const link = `\n\n🌐 Страница на сайте (появится через несколько минут): ${utm(jobUrl(job, siteUrl), "approved", job.city)}`;
   if (job.kind === "shift") {
     return (
       `✅ Смена прошла проверку и публикуется:\n\n${card(job)}\n\n` +
       `Через несколько минут она будет на vacante.kz в разделе «Подработка и смены», в приложении, в подборках тем, ` +
-      `кто ищет подработку${inChannel(job.city, channels)}. Кто захочет выйти, нажмёт «Беру смену»: просьба придёт сюда, вы подтвердите одной кнопкой. ` +
+      `кто ищет подработку${inChannel(job.city, channels, now)}. Кто захочет выйти, нажмёт «Беру смену»: просьба придёт сюда, вы подтвердите одной кнопкой. ` +
       `Когда наберёте всех, смена сама уйдёт с сайта.${link}\n\nВаши смены: /myjobs`
     );
   }
   return (
     `✅ Вакансия прошла проверку и публикуется:\n\n${card(job)}\n\n` +
-    `Через несколько минут она будет на vacante.kz, в приложении, в подборках подписчикам бота${inChannel(job.city, channels)}. ` +
+    `Через несколько минут она будет на vacante.kz, в приложении, в подборках подписчикам бота${inChannel(job.city, channels, now)}. ` +
     `Отклики кандидатов придут сюда, в этот чат.${link}\n\nВсе отклики и закрыть вакансию: /myjobs`
   );
 }
@@ -598,12 +610,12 @@ export function paymentWaitText(j) {
   return `⏳ Сверяем перевод за вакансию №${j.id} «${esc(j.title)}». Обычно это до пары часов днём. Напишу, как только поднимем.`;
 }
 
-export function boostedText(j, channels = DEFAULT_CHANNELS) {
+export function boostedText(j, channels = DEFAULT_CHANNELS, now = new Date()) {
   const chat = (channels || DEFAULT_CHANNELS)[j.city];
   return (
     `🔥 Тариф Про включён! Вакансия «${esc(j.title)}» отмечена «🔥 Срочно» до ${localDate(j.boost_until)}: ` +
     "через несколько минут она будет первой в списке своего города на vacante.kz." +
-    (chat ? ` А в нашем канале ${chat} выйдет пост, закреплённый до конца срока.` : "") +
+    (chat ? ` А в нашем канале ${chat} выйдет пост, закреплённый до конца срока, — ${channelWhen(now)}.` : "") +
     "\n\nВаши вакансии: /myjobs"
   );
 }

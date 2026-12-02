@@ -217,3 +217,26 @@ export async function fetchPasted(url, fetchFn = fetch) {
   }
   return null;
 }
+
+// Файл или фото объявления в анкете: PDF, Word (.docx), текстовый файл, фото или скриншот.
+// Текст из него достаёт сервер (server/src/extract.ts), дальше он разбирается как вставленный.
+export const MAX_FILE_BYTES = 8 * 1024 * 1024;
+const FILE_TYPES = /^(?:application\/pdf|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document|text\/plain|image\/(?:jpeg|png|webp))$/;
+const FILE_EXT = /\.(?:pdf|docx|txt|jpe?g|png|webp)$/i;
+export const FILE_KIND_ERROR = "Такой файл не прочитать. Пришлите PDF, Word (.docx), фото или скриншот объявления, или вставьте текст сообщением.";
+export const FILE_SIZE_ERROR = "Файл слишком большой: до 8 МБ. Пришлите фото или PDF поменьше, или вставьте текст сообщением.";
+
+/** Файл из сообщения: { file_id, mime, name }, { error } для неподходящего файла или null, если файла нет. */
+export function fileOf(m) {
+  if (Array.isArray(m?.photo) && m.photo.length) {
+    // Telegram присылает несколько размеров одного фото, последний — самый крупный
+    const fit = m.photo.filter((p) => !p.file_size || p.file_size <= MAX_FILE_BYTES);
+    const best = fit[fit.length - 1];
+    return best ? { file_id: best.file_id, mime: "image/jpeg", name: "" } : { error: FILE_SIZE_ERROR };
+  }
+  const d = m?.document;
+  if (!d) return null;
+  if (!FILE_TYPES.test(String(d.mime_type || "").toLowerCase()) && !FILE_EXT.test(d.file_name || "")) return { error: FILE_KIND_ERROR };
+  if ((d.file_size || 0) > MAX_FILE_BYTES) return { error: FILE_SIZE_ERROR };
+  return { file_id: d.file_id, mime: d.mime_type || "", name: d.file_name || "" };
+}

@@ -16,7 +16,7 @@ import type { Lang } from '../types';
 import { Badge, Button, heading, Live, Loading, styles as ui } from '../ui';
 import { AuthError, call, money, type Action, type CabinetState } from './api';
 import { PayBox } from './PayBox';
-import { PostForm } from './PostForm';
+import { forgetLocalDraft, PostForm } from './PostForm';
 
 export type { CabinetJob, CabinetState } from './api';
 export { CABINET_URL } from './api';
@@ -48,6 +48,8 @@ const T = {
     shiftTaken: (c: number, need: number) => `Взяли ${c} из ${need}`,
     site: 'На сайте',
     close: 'Закрыть',
+    again: '🔁 Разместить ещё раз',
+    againHint: 'Откроем анкету с тем же текстом: проверьте, поменяйте, что нужно, и выберите тариф.',
     closeAsk: 'Закрыть вакансию? Она уйдёт с сайта и из приложения в течение часа.',
     yes: 'Закрыть',
     no: 'Отмена',
@@ -100,6 +102,8 @@ const T = {
     shiftTaken: (c: number, need: number) => `${need}-ден ${c} алынды`,
     site: 'Сайтта',
     close: 'Жабу',
+    again: '🔁 Қайта орналастыру',
+    againHint: 'Сол мәтінмен сауалнаманы ашамыз: тексеріп, керегін өзгертіп, тарифті таңдаңыз.',
     closeAsk: 'Вакансияны жабу керек пе? Ол бір сағат ішінде сайт пен қосымшадан кетеді.',
     yes: 'Жабу',
     no: 'Болдырмау',
@@ -314,7 +318,20 @@ export function Cabinet(props: { c: Colors; lang: Lang; onClose(): void; startPo
                 )
               ) : null}
 
-              {['approved', 'pending', 'payment'].includes(j.status) ? (
+              {j.again ? (
+                <>
+                  <Text style={[styles.small, { color: c.quiet }]}>{t.againHint}</Text>
+                  <Button c={c} small ghost label={t.again} busy={busy === `again:${j.id}`}
+                    onPress={async () => {
+                      // Копия становится черновиком в боте; форма берёт его, если на устройстве своего черновика нет
+                      if (await act(`again:${j.id}`, { action: 'again', id: j.id })) {
+                        await forgetLocalDraft();
+                        setPosting(true);
+                      }
+                    }} />
+                </>
+              ) : null}
+              {['approved', 'pending', 'payment'].includes(j.status) && !j.again ? (
                 <Pressable
                   accessibilityRole="button"
                   onPress={async () => {

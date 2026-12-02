@@ -2,6 +2,7 @@
 // и передаёт запросы сюда, а здесь по имени хоста решаем, какой это сайт.
 import { recentLogins } from "./admin-logins.ts";
 import { recentReports, setReportStatus } from "./reports.ts";
+import { extractRoutes } from "./extract.ts";
 import { adminGuard } from "./auth.ts";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
@@ -184,6 +185,7 @@ function buildRoutes(ctx: Ctx): Route[] {
       }
       return { json: { ok: true } };
     }),
+    ...extractRoutes(ctx),
     ...meRoutes(ctx),
     ...v2Routes(ctx),
     ...internalRoutes(ctx),

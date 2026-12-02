@@ -19,7 +19,7 @@ import {
   askInvoice, boostFromCredit, boostJob, confirmPayment, invoiceAnswer, packPaid, packPay, paid, postLater, postPaid, postPay, proReports, showPacks,
 } from "./payments.js";
 import { postApi } from "./webpost.js";
-import { closeJob, employerButton, employerMenu, nudgeButton, nudgeDrafts, postAnswer, postButton, resumeButton, showApplications, startPost } from "./posting.js";
+import { closeJob, employerButton, employerMenu, nudgeButton, nudgeDrafts, postAnswer, postButton, repeatButton, resumeButton, showApplications, startPost } from "./posting.js";
 import { relayToServer } from "./server.js";
 import { attendance, shiftCron, shiftDecision, startTake, subscribeShifts, takeAnswer } from "./taking.js";
 import { answerCallback, screen, send, tg } from "./telegram.js";
@@ -39,14 +39,15 @@ const GREETING =
 const SUBSCRIBE_BUTTON = { text: "🔔 Присылать вакансии", callback_data: "settings" };
 
 // Откуда работодатель пришёл в анкету → jobs.came_from, заполнено всегда. Команды /vacancy и /smena: cmd,
-// кнопки внутри бота: menu (posting.js), вставка из кабинета: app, форма на сайте: web и web_<from> (webpost.js).
+// кнопки внутри бота: menu (posting.js), вставка из кабинета: app, форма на сайте: web и web_<from> (webpost.js),
+// «Разместить ещё раз» копией старой вакансии: again в /myjobs, web_again в кабинете (posting.js repeatJob).
 // Ссылки ?start=post_<метка> и ?start=smena_<метка>: сама метка (site, land, tg, app и любая новая до 12 букв,
 // код для неё менять не нужно), без метки link. У двух меток в базе своё имя: pf — кнопка на странице профиля
 // кандидата (server/src/page.ts), ch — разовый пост для работодателей в наших каналах (vacante/announce.py)
 const ENTRY = /^(post|smena)(?:_([a-z]+))?$/;
 const ENTRY_FROM = { pf: "profile", ch: "channel" };
 // Так называются входы не по ссылке: ссылке эти имена не отдаём, иначе её не отличить от команды или кнопки
-const NOT_LINKS = ["cmd", "menu", "web"];
+const NOT_LINKS = ["cmd", "menu", "web", "again"];
 const entryFrom = (label = "") =>
   Object.hasOwn(ENTRY_FROM, label) ? ENTRY_FROM[label] : /^[a-z]{1,12}$/.test(label) && !NOT_LINKS.includes(label) ? label : "link";
 
@@ -148,6 +149,7 @@ async function handle(update, env, ctx) {
   if (data.startsWith("sh:")) return shiftDecision(env, q, ctx);
   if (data.startsWith("att:")) return attendance(env, q);
   if (data.startsWith("close:")) return closeJob(env, q);
+  if (data.startsWith("again:")) return repeatButton(env, q);
   if (data.startsWith("boost:")) return boostJob(env, q);
   if (data.startsWith("paid:")) return paid(env, q);
   if (data.startsWith("pay:")) return confirmPayment(env, q, ctx);

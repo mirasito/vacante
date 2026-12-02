@@ -203,9 +203,12 @@ test("в бот: с 9 до 21, не больше двух в день, за дв
   await application(3, { stage: "interview", interview_at: utc(local("2026-11-06", "08:00")) });
   await api("POST", "/me/reminders", { text: "Позвонить в кафе", at: utc(local("2026-11-06", "14:00")) });
 
-  // Четверг: кружок для профиля утром, собеседование вечером
+  // Четверг: утром «Работодатель ответил?» по первому отклику (кружок ждёт: подсказка в день одна), собеседование вечером
   assert.deepEqual(await run(local("2026-11-05", "08:59")), []);
-  assert.deepEqual((await run(local("2026-11-05", "11:00"))).map((m) => buttons(m)[0]?.text), ["🎥 Записать кружок"]);
+  const [day1, ...more] = await run(local("2026-11-05", "11:00"));
+  assert.deepEqual(more, []);
+  assert.equal(day1?.body.text, "❓ Работодатель ответил на отклик «Бариста 1» (Кафе «Зерно»)? Пригласили — отметьте, и Vacante напомнит о собеседовании.");
+  assert.deepEqual(buttons(day1!).map((b) => b.text).slice(0, 3), ["🎉 Пригласили", "Отказали", "Пока нет"]);
   const [eve] = await run(local("2026-11-05", "19:00"));
   assert.ok(eve);
   assert.match(String(eve.body.text), /^📅 Завтра в 08:00 собеседование: «Бариста 3» \(Кафе «Зерно»\)\.\nАдрес: ул\. Сыганак, 2\.$/);
@@ -241,8 +244,13 @@ test("в бот: с 9 до 21, не больше двух в день, за дв
     saturday.map((m) => String(m.body.text).slice(0, 2)),
     ["🤝", "✉️"],
   );
-  // Подборка тоже подсказка: место дня занято «Написать ещё раз», она ждёт до 20:00 и закроется
-  assert.equal(count(s, "SELECT COUNT(*) AS n FROM reminders WHERE status = 'waiting' AND due_at <= ? AND kind != 'digest'", utc(clock)), 0);
+  // Подборка тоже подсказка: место дня занято «Написать ещё раз», она ждёт до 20:00 и закроется.
+  // Ждёт и кружок: он придёт в воскресенье утром, до конца своего срока (4 дня после первого отклика)
+  assert.deepEqual(
+    count(s, "SELECT COUNT(*) AS n FROM reminders WHERE status = 'waiting' AND due_at <= ? AND kind != 'digest' AND kind != 'profile'", utc(clock)),
+    0,
+  );
+  assert.deepEqual((await run(local("2026-11-08", "09:00"))).map((m) => buttons(m)[0]?.text), ["🎥 Записать кружок"]);
 });
 
 test("«Написать ещё раз»: WhatsApp с вежливым текстом и ссылкой на профиль, номер нигде не записан", async () => {
@@ -519,6 +527,35 @@ test("«Удалось связаться?» по-казахски", async () =>
   const [m] = (await run(local("2026-11-04", "12:05"))).filter((x) => String(x.body.text).startsWith("📨"));
   assert.equal(m?.body.text, "📨 «Бариста 1» (Кафе «Зерно») бос орны бойынша hh.kz-тегі өтінімді аштыңыз. Жұмыс берушімен байланыса алдыңыз ба?");
   assert.deepEqual(buttons(m!).slice(0, 3).map((b) => b.text), ["✅ Иә, өтінім жіберілді", "Әлі жоқ", "📋 Өтінімді ашу"]);
+});
+
+test("«Работодатель ответил?» через сутки после отклика: только в боте, «Пока нет» стадию не меняет", async () => {
+  await setup();
+  await createProfile();
+  const a = await application(1, { stage: "sent", method: "whatsapp" });
+  await application(2, { stage: "sent", method: "call" });
+  // Во вкладке «Напоминания» его нет: там только недельные «Что с откликом?» по обоим откликам
+  assert.equal((await reminders()).reminders.filter((r: View) => r.kind === "status_check").length, 2);
+  assert.equal(count(s, "SELECT COUNT(*) AS n FROM reminders WHERE key LIKE 'answer_day1:%'"), 1);
+  const [ask, ...rest] = await run(local("2026-11-05", "11:00"));
+  assert.deepEqual(rest, []); // после звонка не спрашиваем
+  assert.match(String(ask?.body.text), /^❓ Работодатель ответил на отклик «Бариста 1»/);
+  const pressed = await press(ask!, callbackOf(ask!, "wait"));
+  assert.match(String(pressed.find((m) => m.method === "editMessageText")?.body.text), /✓ Хорошо, ждём ответа\.$/);
+  assert.equal((await api("GET", `/me/applications/${a}`)).stage, "sent");
+  // Недельный вопрос остался
+  assert.equal((await active()).filter((r) => r.startsWith("status_check")).length, 2);
+
+  // По-казахски и «Пригласили»
+  const kk = { id: 7003, first_name: "Ерлан", language_code: "kk" };
+  clock = NOW;
+  await createProfile(kk, "kk");
+  const b = await application(3, { stage: "sent", method: "telegram" }, kk);
+  const [kkAsk] = (await run(local("2026-11-05", "12:00"))).filter((m) => String(m.body.text).startsWith("❓"));
+  assert.match(String(kkAsk?.body.text), /жұмыс беруші жауап берді ме\?/);
+  assert.deepEqual(buttons(kkAsk!).slice(0, 3).map((x) => x.text), ["🎉 Шақырды", "Бас тартты", "Әзірге жоқ"]);
+  await press(kkAsk!, callbackOf(kkAsk!, "invited"), kk);
+  assert.equal((await api("GET", `/me/applications/${b}`, undefined, kk)).stage, "invited");
 });
 
 /** Лента приложения vacante.kz/app/data: город и файл профессии «Бариста», остальное 404. */

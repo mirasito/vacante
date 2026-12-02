@@ -15,6 +15,7 @@ import {
   getReminder,
   groupOf,
   isActive,
+  isDay1,
   listReminders,
   PER_DAY,
   planAll,
@@ -62,6 +63,9 @@ const T = {
     no: "Не надо",
     statusCheck: (title: string, who: string) =>
       `❓ Что с откликом на «${title}»${who}? Прошла неделя. Отметьте ответ, и Vacante подскажет следующий шаг.`,
+    answerCheck: (title: string, who: string) =>
+      `❓ Работодатель ответил на отклик «${title}»${who}? Пригласили — отметьте, и Vacante напомнит о собеседовании.`,
+    notYetAnswer: "Пока нет",
     contactCheck: (how: string, title: string, who: string) =>
       `📨 Вы ${how} по вакансии «${title}»${who}. Удалось связаться с работодателем?`,
     tried: {
@@ -189,6 +193,9 @@ const T = {
     no: "Керек емес",
     statusCheck: (title: string, who: string) =>
       `❓ «${title}»${who} өтінімі қалай? Бір апта өтті. Жауапты белгілеңіз, Vacante келесі қадамды айтады.`,
+    answerCheck: (title: string, who: string) =>
+      `❓ «${title}»${who} өтінімі бойынша жұмыс беруші жауап берді ме? Шақырса, белгілеңіз: Vacante сұхбат туралы еске салады.`,
+    notYetAnswer: "Әзірге жоқ",
     contactCheck: (how: string, title: string, who: string) =>
       `📨 «${title}»${who} бос орны бойынша ${how}. Жұмыс берушімен байланыса алдыңыз ба?`,
     tried: {
@@ -448,6 +455,20 @@ export async function render(deps: BotDeps, r: ReminderRow, now: number): Promis
         ],
       };
     case "status_check":
+      // Через сутки рано говорить «Тишина»: третья кнопка — «Пока нет», стадия не меняется
+      if (isDay1(r)) {
+        return {
+          text: t.answerCheck(titleOf(a!, lang), whoOf(a!)),
+          keyboard: [
+            [{ text: t.invited, callback_data: cb(r, "invited") }],
+            [
+              { text: t.rejected, callback_data: cb(r, "rejected") },
+              { text: t.notYetAnswer, callback_data: cb(r, "wait") },
+            ],
+            ...off,
+          ],
+        };
+      }
       return {
         text: t.statusCheck(titleOf(a!, lang), whoOf(a!)),
         keyboard: [
@@ -548,6 +569,10 @@ const PRIORITY: Record<Kind, number> = {
   week: 10,
 };
 
+// «Работодатель ответил?» через сутки уступает «Написать ещё раз» (тот уже на второй день), но идёт раньше кружка:
+// в первый день после отклика — про отклик (разбор откликов 02.12)
+const priority = (r: ReminderRow) => (isDay1(r) ? PRIORITY.write_again + 0.5 : PRIORITY[r.kind]);
+
 /** Можно ли отправить напоминание такого типа сейчас: окно 9–21, за два часа до собеседования — с 7:00. */
 export function inWindow(kind: Kind, now: number): boolean {
   const h = localHour(now);
@@ -584,7 +609,7 @@ export async function sendDue(deps: BotDeps, now: number): Promise<number> {
     const sent = (counted.all(seekerId, today) as { kind: Kind }[]).map((r) => r.kind);
     let sentToday = sent.length;
     let nudgesToday = sent.filter((k) => NUDGES.includes(k)).length;
-    list.sort((a, b) => PRIORITY[a.kind] - PRIORITY[b.kind] || (a.due_at < b.due_at ? -1 : 1));
+    list.sort((a, b) => priority(a) - priority(b) || (a.due_at < b.due_at ? -1 : 1));
     for (const r of list) {
       if (!inWindow(r.kind, now)) continue;
       const exempt = r.kind === "interview_soon" || r.sent_at !== null;

@@ -1,6 +1,7 @@
 // Обработчик всех запросов сервера. Caddy принимает HTTPS для api.vacante.kz и p.vacante.kz
 // и передаёт запросы сюда, а здесь по имени хоста решаем, какой это сайт.
 import { recentLogins } from "./admin-logins.ts";
+import { recentReports, setReportStatus } from "./reports.ts";
 import { adminGuard } from "./auth.ts";
 import type { IncomingMessage, ServerResponse } from "node:http";
 
@@ -163,6 +164,21 @@ function buildRoutes(ctx: Ctx): Route[] {
     route("GET", "api", "/admin/logins", (req) => {
       adminGuard(ctx)(req);
       return { json: { logins: recentLogins(ctx.db) } };
+    }),
+    // Жалобы соискателей на вакансии (server/src/reports.ts): список и отметка «Разобрано»
+    route("GET", "api", "/admin/reports", (req) => {
+      adminGuard(ctx)(req);
+      return { json: { reports: recentReports(ctx.db) } };
+    }),
+    route("POST", "api", "/admin/reports/:id", async (req) => {
+      adminGuard(ctx)(req);
+      const id = Number(req.params.id);
+      const body = ((await req.json<Record<string, unknown>>()) ?? {}) as Record<string, unknown>;
+      if (body.status !== "new" && body.status !== "done") throw new HttpError(400, "status: new или done");
+      if (!Number.isSafeInteger(id) || id <= 0 || !setReportStatus(ctx.db, id, body.status, ctx.now())) {
+        throw new HttpError(404, "Нет такой жалобы");
+      }
+      return { json: { ok: true } };
     }),
     ...meRoutes(ctx),
     ...v2Routes(ctx),

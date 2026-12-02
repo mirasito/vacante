@@ -114,6 +114,11 @@ SELECT '--- входы в админку по дням (без адресов) -
 SELECT date(at, '+5 hours') AS day, result, COUNT(*) AS n, COUNT(DISTINCT ip) AS addresses FROM admin_logins
 WHERE at >= (SELECT cut FROM t) GROUP BY 1, 2 ORDER BY 1, 2;
 
+SELECT '--- жалобы соискателей на вакансии по дням (UTC+5; delivered — скольким модераторам ушло в бот, done — разобрано) ---' AS '';
+SELECT date(at, '+5 hours') AS day, reason, COUNT(*) AS n, SUM(status = 'done') AS done, SUM(delivered) AS delivered,
+  SUM(delivered IS NULL) AS bot_silent FROM reports
+WHERE at >= (SELECT cut FROM t) GROUP BY 1, 2 ORDER BY 1, 2;
+
 SELECT '--- возвраты в приложение с периода: сколько дней прошло с прошлого открытия (давнее 90 дней не хранится) ---' AS '';
 WITH buckets(ord, gap, lo, hi) AS (VALUES (1, '1 день', 1, 1), (2, '2–3 дня', 2, 3), (3, '4–7 дней', 4, 7), (4, '8–30 дней', 8, 30), (5, '31–90 дней', 31, 90))
 SELECT b.gap, coalesce(SUM(r.n), 0) AS returns

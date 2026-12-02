@@ -54,7 +54,8 @@ export type FormStep = (typeof FORM_STEPS)[number];
 /**
  * Шаги окна отклика (app/src/applications/ApplySheet.tsx): открыл окно, выбрал способ, нашли контакт
  * или нет, открыл WhatsApp или звонок (попытка), ответил «Да» или «Нет», закрыл на таком-то шаге,
- * увидел вопрос «Отправили?» при следующем запуске (resume), увидел предложение профиля после отклика и нажал его.
+ * увидел вопрос «Отправили?» при следующем запуске (resume), увидел предложение профиля после отклика и нажал его,
+ * увидел вопрос «Где вы работали раньше?» после отклика с профилем и что ответил (jobs_*).
  */
 export const SHEET_STEPS = [
   "open",
@@ -71,6 +72,10 @@ export const SHEET_STEPS = [
   "resume",
   "offer",
   "offer_tap",
+  "jobs_ask",
+  "jobs_saved",
+  "jobs_none",
+  "jobs_skip",
 ] as const;
 export type SheetStep = (typeof SHEET_STEPS)[number];
 /** Вид вакансии: пост в канале, hh.kz, наш бот, OLX или другое (как sourceOf в приложении). */

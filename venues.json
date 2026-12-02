@@ -5282,6 +5282,13 @@
   "v": 3,
   "checked_at": "2026-11-01T13:43:27+00:00"
  },
+ "aktobe:вест моторс сервис": {
+  "name": "Вест Моторс Сервис",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
+ },
  "aktobe:вибро мастер казахстан": {
   "name": "Вибро Мастер Казахстан",
   "city": "aktobe",
@@ -5947,6 +5954,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-23T05:43:56+00:00"
+ },
+ "aktobe:радченко д т": {
+  "name": "ИП Радченко Д.Т",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
  },
  "aktobe:разумова светлана анатольевна": {
   "name": "Разумова Светлана Анатольевна",
@@ -64879,6 +64893,13 @@
   "v": 3,
   "checked_at": "2026-11-10T11:44:07+00:00"
  },
+ "astana:минимаркет росинка": {
+  "name": "Минимаркет Росинка",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
+ },
  "astana:мир": {
   "name": "Мир",
   "city": "astana",
@@ -66683,6 +66704,13 @@
   "v": 3,
   "checked_at": "2026-10-28T15:44:53+00:00"
  },
+ "astana:ремонт квартир": {
+  "name": "ИП Ремонт квартир",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
+ },
  "astana:респект сауда астана": {
   "name": "Респект Сауда Астана",
   "city": "astana",
@@ -67917,6 +67945,20 @@
   "v": 3,
   "checked_at": "2026-10-28T18:44:37+00:00"
  },
+ "astana:стройдекор": {
+  "name": "СтройДекор",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00",
+  "instagram": "stroydecor_astana",
+  "website": "http://stroydecor.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001022551145",
+  "avatar_checked_at": "2026-12-02T21:45:29+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:стройтехметалл": {
   "name": "Стройтехметалл",
   "city": "astana",
@@ -68551,6 +68593,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-21T15:42:46+00:00"
+ },
+ "astana:токарь": {
+  "name": "ИП Токарь",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
  },
  "astana:токбаева дм": {
   "name": "Токбаева ДМ",
@@ -71594,6 +71643,13 @@
   "v": 3,
   "checked_at": "2026-10-31T20:44:52+00:00"
  },
+ "atyrau:gurman food": {
+  "name": "ИП Gurman Food",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
+ },
  "atyrau:haiat": {
   "name": "Haiat",
   "city": "atyrau",
@@ -71942,6 +71998,13 @@
   "checked_at": "2026-11-09T09:44:49+00:00",
   "instagram": "terracotta_atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001083574576"
+ },
+ "atyrau:powercon": {
+  "name": "POWERCON",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
  },
  "atyrau:prima distribution": {
   "name": "Prima Distribution",
@@ -72705,6 +72768,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "atyrau:водник фреш": {
+  "name": "Водник Фреш",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
  },
  "atyrau:газелью": {
   "name": "Газелью",
@@ -76501,6 +76571,13 @@
   "v": 3,
   "checked_at": "2026-10-29T15:45:22+00:00"
  },
+ "karaganda:аныр": {
+  "name": "Аныр",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
+ },
  "karaganda:асбк казахстан тм ispace": {
   "name": "АСБК КАЗАХСТАН (ТМ iSpace).",
   "city": "karaganda",
@@ -77381,6 +77458,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "karaganda:карагандинский мясокомбинат 1": {
+  "name": "КАРАГАНДИНСКИЙ МЯСОКОМБИНАТ №1",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00",
+  "instagram": "kmk.krg",
+  "source": "https://2gis.kz/karaganda/firm/11822477302831779"
  },
  "karaganda:карагандинский турбомеханический завод тоо": {
   "name": "Карагандинский турбомеханический завод, ТОО",
@@ -78605,6 +78691,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T17:44:46+00:00"
+ },
+ "karaganda:транспромстрой": {
+  "name": "Транспромстрой",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
  },
  "karaganda:транстелеком": {
   "name": "Транстелеком",
@@ -81604,6 +81697,15 @@
   "v": 3,
   "checked_at": "2026-10-31T18:42:42+00:00"
  },
+ "kostanay:salon shukyurova anzhela": {
+  "name": "Salon Shukyurova Anzhela",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00",
+  "instagram": "salon_shukyurova_anzhela",
+  "source": "https://2gis.kz/kostanaj/firm/70000001066737358"
+ },
  "kostanay:saruzhan kz": {
   "name": "Saruzhan KZ",
   "city": "kostanay",
@@ -82750,6 +82852,13 @@
   "v": 3,
   "checked_at": "2026-11-05T11:45:55+00:00"
  },
+ "kostanay:касиет 2017": {
+  "name": "Касиет 2017",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
+ },
  "kostanay:кдм": {
   "name": "КДМ",
   "city": "kostanay",
@@ -83505,6 +83614,13 @@
   "avatar": "dd41bdc87c15d255.jpg",
   "avatar_source": "website"
  },
+ "kostanay:свободы 62": {
+  "name": "Свободы 62",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
+ },
  "kostanay:связьпром": {
   "name": "Связьпром",
   "city": "kostanay",
@@ -83747,6 +83863,19 @@
   "checked_at": "2026-11-06T00:44:08+00:00",
   "instagram": "tsvetservis",
   "source": "https://2gis.kz/kostanaj/firm/70000001036622048"
+ },
+ "kostanay:текстильная компания техноткань": {
+  "name": "Текстильная компания Техноткань",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00",
+  "website": "http://tktt.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001035996684",
+  "avatar_checked_at": "2026-12-02T21:45:29+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "kostanay:технотон": {
   "name": "Технотон",
@@ -86326,6 +86455,15 @@
   "checked_at": "2026-11-30T11:45:20+00:00",
   "instagram": "centr_krovi_pavlodar",
   "source": "https://2gis.kz/pavlodar/firm/70000001018643938"
+ },
+ "pavlodar:кинотеатр иртыш": {
+  "name": "Кинотеатр Иртыш",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00",
+  "instagram": "irtysh_cinema",
+  "source": "https://2gis.kz/pavlodar/firm/70000001018645189"
  },
  "pavlodar:кип technology": {
   "name": "КИП Technology",
@@ -91069,6 +91207,13 @@
   "v": 3,
   "checked_at": "2026-11-24T12:44:10+00:00"
  },
+ "semey:дошкольный мини центр аружан": {
+  "name": "Дошкольный мини-центр Аружан",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
+ },
  "semey:ерсақанов а т": {
   "name": "ЕРСАҚАНОВ А.Т.",
   "city": "semey",
@@ -92826,6 +92971,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T21:44:39+00:00"
+ },
+ "shymkent:credit consult group": {
+  "name": "CREDIT CONSULT GROUP",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
  },
  "shymkent:crn group": {
   "name": "CRN GROUP",
@@ -97764,6 +97916,13 @@
   "checked_at": "2026-12-02T19:44:48+00:00",
   "instagram": "gp1_januia",
   "source": "https://2gis.kz/taraz/firm/70000001051517878"
+ },
+ "taraz:jersu company жерсу компани": {
+  "name": "Jersu Company (Жерсу Компани)",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T21:45:28+00:00"
  },
  "taraz:k a a n сеть супермаркетов firkaan": {
   "name": "K A A N (сеть супермаркетов FIRKAAN)",

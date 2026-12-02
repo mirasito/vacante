@@ -25,8 +25,9 @@ import {
   type VacancyCopy,
 } from '../server';
 import type { Colors } from '../theme';
-import type { Lang } from '../types';
+import type { Index, Lang } from '../types';
 import { Button, Check, styles as ui } from '../ui';
+import { AskJobs } from './AskJobs';
 import { methodsFor, needsContact, sourceOf } from './model';
 import { A } from './texts';
 
@@ -85,6 +86,8 @@ export function ApplySheet(props: {
    */
   anonymous?: boolean;
   onSignedIn?(): void;
+  /** Казахские названия профессий для вопроса «Где вы работали раньше?». */
+  index?: Index | null;
 }) {
   const { c, lang, vacancy, server, preset, resume } = props;
   const t = A[lang];
@@ -101,6 +104,7 @@ export function ApplySheet(props: {
   const [searching, setSearching] = useState(false);
   const [notice, setNotice] = useState('');
   const [saving, setSaving] = useState(false);
+  const [askingJobs, setAskingJobs] = useState(false);
   const started = useRef(props.onStarted);
 
   // Шаги окна обезличенным числом: где окно бросают. Готовые тексты из напоминаний не считаем
@@ -413,6 +417,8 @@ export function ApplySheet(props: {
                   <Login c={c} lang={lang} intro={t.followText} onDone={props.onSignedIn} />
                 </View>
               ) : null}
+              {/* Отклик с профилем ушёл: теперь спрашиваем, где человек работал (на 02.12 указали 0 из 199) */}
+              {app && !preset ? <AskJobs c={c} lang={lang} index={props.index} track={track} onAsking={setAskingJobs} /> : null}
               {offer ? (
                 <View style={[s.card, s.wide, { backgroundColor: c.pill }]}>
                   <Text style={[s.cardTitle, { color: c.ink }]}>{t.afterTitle}</Text>
@@ -421,7 +427,7 @@ export function ApplySheet(props: {
                 </View>
               ) : null}
               <View style={[s.buttons, s.wide]}>
-                <Button c={c} ghost={offer} label={t.ok} onPress={props.onClose} />
+                <Button c={c} ghost={offer || askingJobs} label={t.ok} onPress={props.onClose} />
                 <Button c={c} ghost label={t.openTracker} onPress={props.onOpenTracker} />
               </View>
             </View>

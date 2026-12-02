@@ -220,12 +220,14 @@ export const sendSentPlain = (vacancyId: string, method: Method, source?: string
 
 /** Экраны полной анкеты по порядку; сервер знает тот же список (FORM_SCREENS в server/src/funnel.ts). */
 export type FormScreen = 'consent' | 'place' | 'phone' | 'roles' | 'experience' | 'employment' | 'pay' | 'home' | 'start';
+/** Экраны короткой анкеты (после отклика или по кнопке «С профилем») считаются отдельно от полной. */
+export type QuickScreen = 'q_consent' | 'q_place' | 'q_phone' | 'q_roles';
 
 /**
  * Шаг полной анкеты для воронки: человек дошёл до экрана (form_reach) или прошёл его (form_pass).
  * Тоже обезличенное число за день: по нему видно, на каком экране анкету бросают.
  */
-export const sendFormStep = (step: 'form_reach' | 'form_pass', screen: FormScreen, source?: string): Promise<void> =>
+export const sendFormStep = (step: 'form_reach' | 'form_pass', screen: FormScreen | QuickScreen, source?: string): Promise<void> =>
   api<unknown>('/me/events', { method: 'POST', body: { step, screen, ...(source ? { source } : {}) } }).then(
     () => undefined,
     () => undefined,

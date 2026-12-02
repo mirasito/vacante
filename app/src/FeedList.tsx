@@ -1,5 +1,5 @@
 // Лента «Рядом» из макета vacante 2.0: список карточек. Карточку можно смахнуть:
-// вправо — сохранить (и откликнуться), влево — скрыть. Те же действия есть кнопками.
+// вправо — сохранить в «Мои», влево — скрыть. Те же действия есть кнопками.
 import { useMemo, useRef, type ReactElement } from 'react';
 import { Animated, FlatList, PanResponder, Platform, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 

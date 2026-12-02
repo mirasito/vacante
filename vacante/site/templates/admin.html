@@ -691,8 +691,8 @@ td.nowrap { white-space: nowrap; }
       return `<td class="num">${num(r[f])}${part}</td>`;
     }).join("");
   }
-  // Экраны полной анкеты (app/src/profile/Wizard.tsx), порядок задаёт сервер
-  const FORM_SCREENS = { consent: "Согласие", place: "Имя и город", phone: "Телефон", roles: "Профессии", experience: "Опыт", employment: "График", pay: "Зарплата", home: "Где вы живёте (дом)", start: "Когда выйдете" };
+  // Экраны анкеты (app/src/profile/Wizard.tsx), порядок задаёт сервер; q_ — короткая анкета после отклика
+  const FORM_SCREENS = { consent: "Согласие", place: "Имя и город", phone: "Телефон", roles: "Профессии", experience: "Опыт", employment: "График", pay: "Зарплата", home: "Где вы живёте (дом)", start: "Когда выйдете", q_consent: "Короткая: согласие", q_place: "Короткая: имя и город", q_phone: "Короткая: телефон", q_roles: "Короткая: профессии" };
   function formRows(form) {
     const share = (n, of) => (of > 0 ? `<br><span class="quiet">${Math.round((n / of) * 100)}%</span>` : "");
     return form.map((r, i) => {

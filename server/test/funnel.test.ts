@@ -316,6 +316,13 @@ test("шаги полной анкеты: дошёл и прошёл по каж
   }
   await step("form_reach", "home", OTHER);
   await step("form_reach", "home", OTHER); // вернулся назад и снова пришёл: тот же человек, тот же день
+  // Короткая анкета после отклика: свои экраны, полную не задевают. Третий человек дошёл до телефона
+  const THIRD = { id: 7003, first_name: "Дана" };
+  for (const screen of ["q_consent", "q_place"]) {
+    await step("form_reach", screen, THIRD);
+    await step("form_pass", screen, THIRD);
+  }
+  await step("form_reach", "q_phone", THIRD);
   assert.equal(t.s.db.prepare("SELECT COUNT(*) AS n FROM seekers").get()!.n, 0);
 
   const r = (await t.s.call("GET", "/admin/funnel?days=7", { headers: admin })).json;
@@ -329,6 +336,10 @@ test("шаги полной анкеты: дошёл и прошёл по каж
     { screen: "pay", reached: 2, passed: 2 },
     { screen: "home", reached: 2, passed: 1 },
     { screen: "start", reached: 1, passed: 1 },
+    { screen: "q_consent", reached: 1, passed: 1 },
+    { screen: "q_place", reached: 1, passed: 1 },
+    { screen: "q_phone", reached: 1, passed: 0 },
+    { screen: "q_roles", reached: 0, passed: 0 },
   ]);
   // В основную воронку шаги анкеты не попадают
   assert.deepEqual(r.rows, []);
@@ -342,7 +353,7 @@ test("шаг анкеты без экрана или с неизвестным �
   assert.equal((await t.event({ step: "form_reach", screen: "home'; DROP TABLE funnel_form; --" })).status, 400);
   assert.equal(t.s.db.prepare("SELECT COUNT(*) AS n FROM funnel_form").get()!.n, 0);
   const r = (await t.s.call("GET", "/admin/funnel?days=7", { headers: admin })).json;
-  assert.equal(r.form.length, 9);
+  assert.equal(r.form.length, 13);
   assert.ok(r.form.every((x: { reached: number; passed: number }) => x.reached === 0 && x.passed === 0));
   await t.s.close();
 });

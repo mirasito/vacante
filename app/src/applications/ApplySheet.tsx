@@ -36,6 +36,8 @@ export interface Preset {
   text: string;
   /** Добавить строку со ссылкой на профиль. */
   link: boolean;
+  /** Только способы, которыми уходит текст (WhatsApp, Telegram): ссылку на профиль голосом не передать. */
+  textOnly?: boolean;
 }
 
 export function ApplySheet(props: {
@@ -51,7 +53,11 @@ export function ApplySheet(props: {
   /** link — текст ушёл со ссылкой на профиль. */
   onSent(method: Method, app: Application | null, link: boolean): Promise<void>;
   onClose(): void;
-  onMakeProfile(): void;
+  /**
+   * Отклик ушёл без профиля: «Сделать профиль за минуту» на последнем экране. Потом приложение откроет
+   * окно со ссылкой на профиль для этой же вакансии. Нет — профиль сделать нельзя или он уже есть.
+   */
+  onMakeProfile?(): void;
   onOpenTracker(): void;
   preset?: Preset;
   /** С готовым текстом: человек открыл чат с работодателем. */
@@ -102,7 +108,7 @@ export function ApplySheet(props: {
 
   const full = () => (message && withLink ? `${text.trim()}\n${message.link_text}` : text.trim());
   const postUrl = vacancy.source_url ?? vacancy.url ?? '';
-  const methods = methodsFor(vacancy);
+  const methods = methodsFor(vacancy).filter((m) => !preset?.textOnly || m === 'whatsapp' || m === 'telegram');
   const other = sourceOf(vacancy.source_url) === 'other';
 
   const opened = (m: Method) => {
@@ -164,6 +170,18 @@ export function ApplySheet(props: {
     opened('telegram');
   };
 
+  // Найденные контакты: первым тот способ, который человек выбрал. Номер без пометки WhatsApp в посте
+  // идёт под «Позвонить» первым (model.methodsFor), и звонок тогда тоже первый
+  const reach: { m: Method; label: string; go(): void }[] = contact
+    ? [
+        contact.whatsapp ? { m: 'whatsapp' as const, label: t.openWhatsapp, go: toWhatsapp } : null,
+        contact.phone && !preset?.textOnly ? { m: 'call' as const, label: t.callNow, go: toPhone } : null,
+        contact.telegram ? { m: 'telegram' as const, label: t.openChat(contact.telegram), go: toTelegram } : null,
+      ]
+        .filter((r) => r !== null)
+        .sort((a, b) => Number(b.m === method) - Number(a.m === method))
+    : [];
+
   const confirmSent = async () => {
     if (!method) return;
     setSaving(true);
@@ -202,15 +220,6 @@ export function ApplySheet(props: {
 
           {step === 'choose' ? (
             <>
-              {!server ? (
-                <View style={[s.card, { backgroundColor: c.pill }]}>
-                  <Text style={[s.cardTitle, { color: c.ink }]}>🎥 {t.noProfileTitle}</Text>
-                  <Text style={[s.small, { color: c.ink }]}>{t.noProfileText}</Text>
-                  <View style={ui.row}>
-                    <Button c={c} small label={t.makeProfile} onPress={props.onMakeProfile} />
-                  </View>
-                </View>
-              ) : null}
               <Text style={[s.label, { color: c.ink }]}>{t.message}</Text>
               {loading ? (
                 <View style={[s.input, s.loading, { borderColor: c.line }]}>
@@ -272,18 +281,9 @@ export function ApplySheet(props: {
                     </Text>
                   ) : null}
                   <View style={s.buttons}>
-                    {contact.whatsapp ? <Button c={c} label={t.openWhatsapp} onPress={toWhatsapp} /> : null}
-                    {contact.phone ? (
-                      <Button c={c} ghost={!!contact.whatsapp} label={t.callNow} onPress={toPhone} />
-                    ) : null}
-                    {contact.telegram ? (
-                      <Button
-                        c={c}
-                        ghost={!!(contact.whatsapp || contact.phone)}
-                        label={t.openChat(contact.telegram)}
-                        onPress={toTelegram}
-                      />
-                    ) : null}
+                    {reach.map((r, i) => (
+                      <Button key={r.m} c={c} ghost={i > 0} label={r.label} onPress={r.go} />
+                    ))}
                     {contact.phone ? (
                       <Button
                         c={c}
@@ -326,8 +326,16 @@ export function ApplySheet(props: {
               <Text style={[s.small, { color: c.quiet, textAlign: 'center' }]}>
                 {!app ? t.doneLocal : withLink && message ? t.doneLink : t.doneNoLink}
               </Text>
+              {/* Отклик ушёл без профиля: теперь, когда главное сделано, профиль за минуту и ссылка на него */}
+              {!app && props.onMakeProfile ? (
+                <View style={[s.card, s.wide, { backgroundColor: c.pill }]}>
+                  <Text style={[s.cardTitle, { color: c.ink }]}>{t.afterTitle}</Text>
+                  <Text style={[s.small, { color: c.ink }]}>{t.afterText}</Text>
+                  <Button c={c} label={t.makeProfile} onPress={props.onMakeProfile} />
+                </View>
+              ) : null}
               <View style={[s.buttons, s.wide]}>
-                <Button c={c} label={t.ok} onPress={props.onClose} />
+                <Button c={c} ghost={!app && !!props.onMakeProfile} label={t.ok} onPress={props.onClose} />
                 <Button c={c} ghost label={t.openTracker} onPress={props.onOpenTracker} />
               </View>
             </View>

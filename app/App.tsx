@@ -6,14 +6,14 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { loadCity, loadIds, loadIndex, loadPage } from './src/api';
 import { ApplicationsTab, type Focus } from './src/applications/ApplicationsTab';
 import { ApplySheet, type Preset } from './src/applications/ApplySheet';
-import { applyGate } from './src/applications/gate';
+import { applyGate, offerProfileAfter, withProfileSource } from './src/applications/gate';
 import { Celebrate } from './src/applications/Celebrate';
 import { Details } from './src/Details';
 import { Booking } from './src/Booking';
 import { ChatsTab } from './src/Chats';
 import { Empty } from './src/Empty';
 import { InviteSheet, Locked, ReliabilityCard, ReliabilityPage, ReportSheet } from './src/Extras';
-import { applyPatch, copyOf, fromLiked, localSummary, withGoal, type GoalHistory } from './src/applications/model';
+import { applyPatch, copyOf, fromLiked, localSummary, methodsFor, withGoal, type GoalHistory } from './src/applications/model';
 import { A } from './src/applications/texts';
 import { filterCount, matches, subscribeLink, why, type Filter, type Want } from './src/feed';
 import { FeedList, type Dir } from './src/FeedList';
@@ -68,6 +68,7 @@ import {
   putGoal,
   seenAchievements,
   setBeta,
+  startApplication,
   useReferral,
   sendEvent,
   sendSentPlain,
@@ -130,8 +131,11 @@ type Prefs = {
   source?: string;
 };
 type TabName = 'feed' | 'applications' | 'reminders' | 'chats' | 'profile';
-/** На что откликаемся. fromLink — пришли по ссылке на отклик из канала, с сайта или из подборки бота. */
-type ApplyTarget = { copy: VacancyCopy; full?: Vacancy; fromLink?: boolean };
+/**
+ * На что откликаемся. fromLink — пришли по ссылке на отклик из канала, с сайта или из подборки бота.
+ * withProfile — кнопка сайта «Откликнуться с профилем»: у кого профиля нет, сначала короткая анкета.
+ */
+type ApplyTarget = { copy: VacancyCopy; full?: Vacancy; fromLink?: boolean; withProfile?: boolean };
 type Seen = Record<string, 'l' | 'r'>;
 
 const samePoint = (a: Point | null, b: Point | null) => a?.lat === b?.lat && a?.lon === b?.lon;
@@ -226,11 +230,13 @@ function Main() {
   // Ссылка вела на отклик (кнопка «Откликнуться» или «С профилем»): вместо карточки сразу окно отклика
   const launchedApply = useRef(launchApply());
   const langRef = useRef<Lang>('ru');
-  // Короткая анкета перед первым откликом: кому откликаемся после неё. quickSkipped — человек отказался
-  const [quickFor, setQuickFor] = useState<ApplyTarget | null>(null);
+  // Короткая анкета: before — до отклика (кнопка «С профилем»), after — после отправленного без профиля
+  // отклика, чтобы отправить работодателю ссылку на профиль
+  const [quickFor, setQuickFor] = useState<(ApplyTarget & { after?: boolean }) | null>(null);
+  // Профиль сделан после отклика: окно со ссылкой на него для этой вакансии, когда отклик переедет на сервер
+  const [linkFor, setLinkFor] = useState<ApplyTarget | null>(null);
   // Нажали «Откликнуться»: ждём, пока станет известно, есть ли профиль, и только потом решаем, что открыть
   const [pendingApply, setPendingApply] = useState<ApplyTarget | null>(null);
-  const quickSkipped = useRef(false);
   const quickBack = useRef<(() => boolean) | null>(null);
   const tabsRef = useRef<ComponentRef<typeof View>>(null);
 
@@ -348,10 +354,12 @@ function Main() {
         const wanted = launchedVacancy.current;
         const launched = findLaunched(items, wanted);
         launchedVacancy.current = undefined;
-        // Ссылка на отклик открывает сразу окно отклика (перед ним короткая анкета, если профиля нет),
-        // остальные ссылки на вакансию — её карточку. Смену на день берут в боте, а не в окне отклика
+        // Ссылка на отклик открывает сразу окно отклика (кнопка «С профилем» — сначала короткая анкета,
+        // если профиля нет), остальные ссылки на вакансию — её карточку. Смену на день берут в боте
         const show = (v: Vacancy) =>
-          launchedApply.current && v.shift !== 'slot' ? setPendingApply({ copy: copyOf(v, city), full: v, fromLink: true }) : setOpen(v);
+          launchedApply.current && v.shift !== 'slot'
+            ? setPendingApply({ copy: copyOf(v, city), full: v, fromLink: true, withProfile: withProfileSource(launchSource()) })
+            : setOpen(v);
         if (launched.vacancy) show(launched.vacancy);
         else if (launched.closed && wanted) {
           // В большом городе вакансия недельной давности уже не в первых 400: берём её страницу по списку id
@@ -441,11 +449,17 @@ function Main() {
   // «Мои» есть у всех: без профиля отклики и стадии хранятся на телефоне
   const tracker: 'off' | 'local' | 'server' = account?.profile ? 'server' : 'local';
 
-  // «Откликнуться»: у кого профиля нет, сначала короткая анкета. Решаем здесь, а не в момент нажатия:
-  // нажатие в первую секунду после запуска приходит раньше ответа сервера о профиле и раньше шло мимо анкеты
+  // «Откликнуться»: сразу окно отклика, профиль предлагается после отправки (applications/gate.ts).
+  // Решаем здесь, а не в момент нажатия: нажатие в первую секунду после запуска приходит раньше ответа
+  // сервера о профиле, а от него зависит, где хранится отклик
   useEffect(() => {
     if (!pendingApply) return;
-    const gate = applyGate({ known: accountKnown, canProfile: showProfile, hasProfile: !!account?.profile, skipped: quickSkipped.current });
+    const gate = applyGate({
+      known: accountKnown,
+      canProfile: showProfile,
+      hasProfile: !!account?.profile,
+      withProfile: !!pendingApply.withProfile,
+    });
     if (gate === 'wait') return;
     setPendingApply(null);
     if (gate === 'quick') setQuickFor(pendingApply);
@@ -481,6 +495,21 @@ function Main() {
     refreshReminders,
     putApp,
   } = useServerTracker(tracker, liked, setLiked, goalHistory, setGoalHistory);
+
+  // Профиль сделан сразу после отклика: когда отклик с телефона переехал на сервер (там он уже «Отправлен»),
+  // открываем окно с готовым текстом и ссылкой на профиль. Раньше нельзя: окно заведёт отклик заново,
+  // со стадией «Нравится», и перенос его уже не тронет. Ссылку можно отправить только в WhatsApp или Telegram
+  useEffect(() => {
+    if (!linkFor || tracker !== 'server' || !apps || liked.some((l) => l.id === linkFor.copy.id)) return;
+    setLinkFor(null);
+    if (!methodsFor(linkFor.copy).some((m) => m === 'whatsapp' || m === 'telegram')) {
+      setTab('applications');
+      return;
+    }
+    const tr = A[lang];
+    const title = (lang === 'kk' && linkFor.copy.title_kk) || linkFor.copy.title;
+    setApplying({ copy: linkFor.copy, full: linkFor.full, preset: { kicker: tr.linkKicker, text: tr.linkText(title), link: true, textOnly: true } });
+  }, [linkFor, tracker, apps, liked, lang]);
 
   // Друг пригласил по ссылке: сервер запишет это один раз, когда появится профиль
   useEffect(() => {
@@ -620,8 +649,8 @@ function Main() {
 
   // Смена на день: «Беру смену» сразу в боте, там номер, подтверждение работодателя и напоминание
   /**
-   * Отклик на вакансию. У кого профиля ещё нет, сначала короткая анкета (согласие, имя, профессии),
-   * и сразу после неё — окно отклика на эту же вакансию. Отказался от анкеты — отклик коротким текстом.
+   * Отклик на вакансию: сразу окно отклика. Без профиля — короткий текст, а после отправки окно
+   * предлагает профиль за минуту и потом отправить работодателю ссылку на него.
    */
   const beginApply = (target: ApplyTarget) => setPendingApply(target);
   const startApply = (v: Vacancy) =>
@@ -731,8 +760,14 @@ function Main() {
       setSeen((s) => ({ ...s, [v.id]: dir === 'right' ? 'r' : 'l' }));
       setHistory((h) => [...h.slice(-49), v.id]);
       if (dir === 'right' && city) {
-        // С профилем лайк сразу становится откликом на сервере (окно «Как откликнуться?» его заводит)
-        if (tracker !== 'server') {
+        // Свайп вправо и сердечко только сохраняют в «Мои»: откликаются кнопкой «Откликнуться».
+        // Раньше свайп открывал и окно отклика, хотя многие хотели только сохранить
+        if (tracker === 'server') {
+          startApplication(copyOf(v, city), lang).then(
+            (r) => putApp(r.application),
+            () => undefined,
+          );
+        } else {
           setLiked((list) =>
             [{ ...v, city, liked_at: new Date().toISOString() }, ...list.filter((x) => x.id !== v.id)].slice(
               0,
@@ -740,10 +775,9 @@ function Main() {
             ),
           );
         }
-        beginApply({ copy: copyOf(v, city), full: v });
       }
     },
-    [city, tracker, showProfile, account?.profile],
+    [city, tracker, lang, putApp],
   );
 
   const undo = () => {
@@ -1252,14 +1286,16 @@ function Main() {
               source={prefs.source}
               backRef={quickBack}
               onCancel={() => {
-                // Без анкеты отклик тоже возможен: коротким текстом без ссылки, как раньше
-                quickSkipped.current = true;
-                setApplying(quickFor);
+                // До отклика: без анкеты отклик тоже возможен, коротким текстом без ссылки.
+                // После отклика: отклик уже отправлен, просто закрываем
+                if (!quickFor.after) setApplying(quickFor);
                 setQuickFor(null);
               }}
               onDone={() => {
                 setAccount((a) => (a ? { ...a, profile: true } : a));
-                setApplying(quickFor);
+                // После отклика: окно со ссылкой на профиль откроется, когда отклик переедет на сервер
+                if (quickFor.after) setLinkFor(quickFor);
+                else setApplying(quickFor);
                 setQuickFor(null);
               }}
             />
@@ -1282,10 +1318,14 @@ function Main() {
               onStarted={(a) => putApp(a)}
               onSent={onSent}
               onClose={closeApplying}
-              onMakeProfile={() => {
-                setApplying(null);
-                setTab('profile');
-              }}
+              onMakeProfile={
+                !applying.preset && offerProfileAfter({ canProfile: showProfile, hasProfile: !!account?.profile })
+                  ? () => {
+                      setQuickFor({ copy: applying.copy, full: applying.full, after: true });
+                      setApplying(null);
+                    }
+                  : undefined
+              }
               onOpenTracker={() => {
                 setApplying(null);
                 setTab('applications');

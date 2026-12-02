@@ -1,4 +1,17 @@
-from vacante.write_employers import MANUAL_TOUCH, message, one_per_employer, parse_jobs, reason_to_skip, stage
+import pytest
+from cryptography.exceptions import InvalidTag
+
+from vacante.write_employers import (
+    MANUAL_TOUCH,
+    keypair,
+    message,
+    one_per_employer,
+    parse_jobs,
+    reason_to_skip,
+    seal,
+    stage,
+    unseal,
+)
 
 
 def test_parse_jobs():
@@ -69,3 +82,14 @@ def test_one_message_per_employer_by_newest_job():
     targets, older = one_per_employer(rows)
     assert sorted(r["id"] for r in targets) == [4, 9]
     assert [r["id"] for r in older] == [3]
+
+
+def test_seal_roundtrip_only_for_key_owner():
+    private, public = keypair()
+    jobs = [{"id": 58, "employer_name": "Айгерим @shop", "payments": [{"kind": "post", "status": "pending"}]}]
+    box = seal(jobs, public)
+    assert "Айгерим" not in box and "shop" not in box
+    assert unseal(box, private) == jobs
+    other, _ = keypair()
+    with pytest.raises(InvalidTag):  # чужой ключ не открывает
+        unseal(box, other)

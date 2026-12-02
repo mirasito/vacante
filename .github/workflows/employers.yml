@@ -1,6 +1,8 @@
 # Разовое сообщение от бота работодателям, которые начали вакансию и не закончили (vacante/write_employers.py).
 # Только вручную: Actions → «Написать работодателям» → Run workflow. Без галочки «Отправить» только показывает,
 # кому бот напишет. В логе номер вакансии и итог, без названий, имён и chat_id.
+# С открытым ключом в поле key бот не пишет никому: в логе одна зашифрованная строка с подробностями вакансий
+# (кто начал и где остановился), её открывает только владелец закрытого ключа (write_employers.unseal).
 name: Написать работодателям
 
 on:
@@ -13,6 +15,9 @@ on:
         description: "Отправить"
         type: boolean
         default: false
+      key:
+        description: "Открытый ключ: не отправлять, а напечатать подробности вакансий зашифрованными для него"
+        default: ""
 
 permissions:
   contents: read
@@ -35,4 +40,5 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           JOBS: ${{ inputs.jobs }}
           SEND: ${{ inputs.send }}
+          KEY: ${{ inputs.key }}
         run: python -m vacante.write_employers

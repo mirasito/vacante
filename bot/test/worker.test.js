@@ -429,7 +429,8 @@ test("работодатель размещает вакансию, модера
   assert.match(intro.text, /Отклик на вакансию/);
   assert.equal(intro.reply_markup.keyboard[0][0].request_contact, true);
   await post(env, { message: { chat: { id: 300, type: "private" }, from: candidate, contact: { phone_number: "+77010000000" } } });
-  assert.equal(calls.filter((c) => c.method === "server").length, 1); // сервер номер не ждал: он для отклика
+  // Сервер спросили про профиль (его нет) и про номер (не ждал): номер для отклика
+  assert.deepEqual(calls.filter((c) => c.method === "server").map((c) => c.url.split("/").pop()), ["apply-card", "telegram"]);
   const application = sentTo(calls, 100).at(-1).body.text;
   assert.match(application, /Отклик на «Официант»/);
   assert.match(application, /Ерлан, 📱 \+77010000000/);
@@ -1926,4 +1927,71 @@ test("«Разместить ещё раз»: закрытая или ушедш
   assert.equal(r.state.draft.address, "ул. Абая, 10");
   assert.equal(env.DB.get("SELECT came_from FROM jobs WHERE id = ?", r.again).came_from, "web_again");
   assert.match((await call({ action: "again", id: fresh })).error, /нельзя разместить ещё раз/);
+});
+
+test("отклик профилем одним касанием: сервер даёт текст со ссылкой, работодатель получает, повтор не уходит", async () => {
+  const env = fakeEnv();
+  const calls = [];
+  const telegram = fakeFetch(calls);
+  // Сервер: у 300 есть профиль, у 301 нет; на записи (commit) у 302 сервер падает
+  globalThis.fetch = async (url, init) => {
+    if (String(url) === "https://api.vacante.kz/internal/apply-card") {
+      const body = JSON.parse(init.body);
+      calls.push({ method: "server", url: String(url), body });
+      if (body.user_id === 301 || (body.user_id === 302 && body.commit)) return Response.json({ card: null });
+      const card = "Здравствуйте! Пишу по вакансии «Официант». Меня зовут Ерлан. Опыт 1–3 года.";
+      return Response.json({ card: body.commit ? `${card}\nМой профиль: https://p.vacante.kz/abc12345` : card, phone: "+77010000000", video: true });
+    }
+    return telegram(url, init);
+  };
+  env.DB.prepare(
+    `INSERT INTO jobs (employer_chat, employer_name, status, city, title, company, salary, address, approved_at)
+     VALUES (100, 'Дана', 'approved', 'almaty', 'Официант', 'Кафе «Зерно»', '300 000 ₸', 'Абая, 10', datetime('now'))`,
+  ).run();
+  const candidate = user(300, "Ерлан");
+
+  await say(env, candidate, "/start apply_1");
+  const ask = calls.find((c) => c.method === "server");
+  assert.deepEqual(ask.body, {
+    user_id: 300,
+    commit: false,
+    job: { id: 1, title: "Официант", employer: "Кафе «Зерно»", city: "almaty", address: "Абая, 10" },
+  });
+  const intro = sentTo(calls, 300).at(-1).body;
+  assert.match(intro.text, /У вас есть профиль Vacante\. Работодатель получит сообщение:\n\n<i>Здравствуйте! Пишу по вакансии «Официант»/);
+  assert.match(intro.text, /и ссылку на профиль с кружком и номер \+77010000000\.$/);
+  assert.deepEqual(intro.reply_markup.inline_keyboard.flat().map((b) => b.callback_data), ["ap:1", "aw:1"]);
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM dialogs").n, 0);
+
+  await press(env, candidate, "ap:1", 77);
+  assert.equal(calls.filter((c) => c.method === "server").at(-1).body.commit, true);
+  const notice = sentTo(calls, 100).at(-1).body.text;
+  assert.match(notice, /^📩 Отклик на «Официант»\n\nЗдравствуйте! Пишу по вакансии «Официант»\. Меня зовут Ерлан\. Опыт 1–3 года\.\nМой профиль: https:\/\/p\.vacante\.kz\/abc12345/);
+  assert.match(notice, /Ерлан, 📱 \+77010000000/);
+  const done = calls.filter((c) => c.method === "editMessageText").at(-1).body;
+  assert.equal(done.message_id, 77);
+  assert.match(done.text, /^✅ Профиль отправлен работодателю/);
+  assert.deepEqual(env.DB.get("SELECT job_id, chat_id, notice_id IS NOT NULL AS notice FROM applications"), { job_id: 1, chat_id: 300, notice: 1 });
+
+  // Второе нажатие и повторная ссылка: отклик уже есть, работодателю ничего не уходит
+  const before = sentTo(calls, 100).length;
+  await press(env, candidate, "ap:1", 77);
+  assert.match(calls.filter((c) => c.method === "answerCallbackQuery").at(-1).body.text, /уже откликнулись/);
+  await say(env, candidate, "/start apply_1");
+  assert.match(sentTo(calls, 300).at(-1).body.text, /уже откликнулись/);
+  assert.equal(sentTo(calls, 100).length, before);
+
+  // Без профиля — как раньше, текстом и номером
+  await say(env, user(301, "Асель"), "/start apply_1");
+  assert.equal(sentTo(calls, 301).at(-1).body.reply_markup.keyboard[0][0].request_contact, true);
+
+  // «Написать о себе» и сбой сервера при записи: отклик текстом, строка отклика не остаётся
+  const third = user(302, "Дана");
+  await say(env, third, "/start apply_1");
+  await press(env, third, "aw:1");
+  assert.match(sentTo(calls, 302).at(-1).body.text, /Напишите одним сообщением о себе/);
+  await press(env, third, "ap:1");
+  assert.match(calls.filter((c) => c.method === "answerCallbackQuery").at(-1).body.text, /Профиль сейчас не отправить/);
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM applications WHERE chat_id = 302").n, 0);
+  assert.equal(env.DB.get("SELECT mode FROM dialogs WHERE chat_id = 302").mode, "apply");
 });

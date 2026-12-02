@@ -6,7 +6,7 @@
 // а подборки каждый час рассылает `python -m vacante digest` из GitHub Actions.
 // Ещё воркер раз в час будит это обновление, если расписание GitHub его пропустило (cron.js).
 // Профили соискателей хранит сервер в Казахстане: что касается профиля, бот передаёт ему (server.js).
-import { applyAnswer, startApply } from "./applying.js";
+import { applyAnswer, applyButton, startApply } from "./applying.js";
 import { cabinetApi, cors } from "./cabinet.js";
 import { cleanTries, crmApi, jobsApi } from "./crm.js";
 import { wakeDaily, wakeUpdate } from "./cron.js";
@@ -162,6 +162,7 @@ async function handle(update, env, ctx) {
   if (data.startsWith("job") || data.startsWith("skip:")) return postButton(env, q, ctx);
   if (data === "emp" || data.startsWith("emp:")) return employerButton(env, q, (u) => relayToServer(env, u));
   if (data.startsWith("apps:")) return showApplications(env, q);
+  if (data.startsWith("ap:") || data.startsWith("aw:")) return applyButton(env, q);
   if (data === "packs") return showPacks(env, q);
   if (data.startsWith("pack:")) return packPay(env, q);
   if (data.startsWith("packpaid:")) return packPaid(env, q);

@@ -620,3 +620,37 @@ test("подборка уступает подсказке по отклику �
   assert.doesNotMatch(String(kkDigest?.body.text), /үйден/); // дома в профиле нет: и расстояний нет
   assert.equal(buttons(kkDigest!).at(-1)?.text, "🔕 Іріктемені жібермеу");
 });
+
+test("отклик профилем в боте: что увидит работодатель, запись в «Мои» отправленным через бота", async () => {
+  await setup();
+  const card = (body: unknown, headers: Record<string, string> = { authorization: `Bearer ${internalKey(TOKEN)}` }) =>
+    s.call("POST", "/internal/apply-card", { headers, body });
+  const job = { id: 12, title: "Официант", employer: "Кафе «Зерно»", city: "almaty", address: "Абая, 10" };
+  assert.equal((await card({ user_id: AIGERIM.id, job }, {})).status, 403);
+  assert.equal((await card({ user_id: AIGERIM.id, job: { id: "x" } })).status, 400);
+  // Профиля нет — бот ведёт отклик текстом, как раньше
+  assert.deepEqual((await card({ user_id: AIGERIM.id, job })).json, { card: null });
+
+  await createProfile();
+  const preview = await card({ user_id: AIGERIM.id, job, commit: false });
+  assert.deepEqual(preview.json, {
+    card: "Здравствуйте! Пишу по вакансии «Официант». Меня зовут Айгерим. Опыт 1–3 года. Могу выйти на этой неделе.",
+    phone: "+77011112233",
+    video: false,
+  });
+  // Пока человек не нажал «Отправить профиль», отклика нет
+  assert.equal((await api("GET", "/me/applications")).applications.length, 0);
+
+  const sent = await card({ user_id: AIGERIM.id, job, commit: true });
+  assert.match(sent.json.card, /^Здравствуйте! Пишу по вакансии «Официант»\. Меня зовут Айгерим\..*\nМой профиль: https:\/\/p\.vacante\.kz\/\w{8}$/);
+  const [application, ...rest] = (await api("GET", "/me/applications")).applications;
+  assert.deepEqual(rest, []);
+  assert.equal(application.id, sent.json.application_id);
+  assert.deepEqual(
+    [application.vacancy.id, application.vacancy.employer, application.vacancy.source_url, application.stage, application.method],
+    ["bot-12", "Кафе «Зерно»", "https://t.me/vacantekz_bot?start=apply_12", "sent", "bot"],
+  );
+  // Повтор не заводит второй отклик
+  await card({ user_id: AIGERIM.id, job, commit: true });
+  assert.equal((await api("GET", "/me/applications")).applications.length, 1);
+});

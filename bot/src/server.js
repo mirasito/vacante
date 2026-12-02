@@ -61,3 +61,34 @@ export async function extractFile(env, file) {
     return { error: FILE_DOWN };
   }
 }
+
+/**
+ * Профиль соискателя для отклика одним касанием на вакансию от работодателя (server/src/internal.ts,
+ * /internal/apply-card). commit=false — что увидит работодатель; commit=true — сервер записывает отклик в «Мои»
+ * отправленным через бота и отдаёт текст со ссылкой на профиль. → { card, phone, video } или null: профиля нет
+ * или сервер недоступен, тогда отклик идёт как раньше, текстом.
+ */
+export async function applyCard(env, from, job, commit) {
+  if (!env.SERVER_URL) return null;
+  try {
+    const res = await fetch(`${env.SERVER_URL}/internal/apply-card`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${await serverKey(env.TELEGRAM_BOT_TOKEN)}` },
+      body: JSON.stringify({
+        user_id: from.id,
+        commit,
+        job: { id: job.id, title: job.title, employer: job.company || null, city: job.city || null, address: job.address || null },
+      }),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) {
+      console.warn(`server /internal/apply-card: ${res.status}`);
+      return null;
+    }
+    const data = await res.json().catch(() => ({}));
+    return typeof data.card === "string" && data.card ? data : null;
+  } catch (err) {
+    console.warn(`server /internal/apply-card: ${err}`);
+    return null;
+  }
+}

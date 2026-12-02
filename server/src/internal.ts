@@ -8,8 +8,9 @@ import { join } from "node:path";
 
 import type { Ctx } from "./app.ts";
 import { internalGuard } from "./auth.ts";
+import { applicationText, ensureLink, parseVacancy, patchApplication, upsertApplication } from "./applications.ts";
 import { isBusinessUpdate, type BizUpdate } from "./business.ts";
-import { route, type Route } from "./http.ts";
+import { HttpError, route, type Route } from "./http.ts";
 import { videoScript } from "./labels.ts";
 import { normalizePhone } from "./profile.ts";
 import { applicationsMessage, pressReminder, remindersMessage } from "./reminder-bot.ts";
@@ -307,6 +308,48 @@ export function internalRoutes(ctx: Ctx): Route[] {
         handled = q.data?.startsWith("c:") && ctx.crmBot ? await ctx.crmBot.onCallback(q) : await onCallback(q);
       }
       return { json: { ok: true, handled } };
+    }),
+
+    // Отклик профилем на вакансию от работодателя в боте (bot/src/applying.js). Сначала бот спрашивает, есть ли
+    // у человека профиль и что увидит работодатель (commit: false), после «Отправить профиль» (commit: true) сервер
+    // записывает отклик в «Мои» отправленным через бота и отдаёт текст со ссылкой на профиль. Кому отправить,
+    // знает только бот: сервер чат работодателя не видит, бот профиль не хранит.
+    route("POST", "api", "/internal/apply-card", async (req) => {
+      check(req);
+      const body = (await req.json<{ user_id?: unknown; commit?: unknown; job?: Record<string, unknown> }>()) ?? {};
+      const job = body.job ?? {};
+      const userId = Number(body.user_id);
+      const jobId = Number(job.id);
+      if (!Number.isSafeInteger(userId) || !Number.isSafeInteger(jobId) || jobId <= 0 || typeof job.title !== "string") {
+        throw new HttpError(400, "Нужны user_id и job {id, title}");
+      }
+      const seeker = getSeeker(ctx.db, userId);
+      const profile = seeker && getProfile(ctx.db, userId);
+      if (!seeker || !profile) return { json: { card: null } };
+      const optional = (v: unknown) => (typeof v === "string" && v.trim() ? v : null);
+      const vacancy = parseVacancy({
+        id: `bot-${jobId}`,
+        title: job.title,
+        employer: optional(job.employer),
+        city: optional(job.city),
+        address: optional(job.address),
+        map: null,
+        url: `${ctx.config.siteUrl}/v/bot-${jobId}/`,
+        source_url: `https://t.me/${ctx.config.botUsername}?start=apply_${jobId}`,
+        contact: [],
+      });
+      const lang = seeker.lang;
+      const video = !!getVideo(ctx.db, userId)?.file;
+      const now = ctx.now();
+      if (body.commit !== true) {
+        const preview = applicationText(profile, vacancy.title, "", video, lang);
+        return { json: { card: preview.text, phone: profile.phone, video } };
+      }
+      const { id } = upsertApplication(ctx.db, userId, vacancy, now);
+      patchApplication(ctx.db, userId, id, { stage: "sent", method: "bot", link: true }, "seeker", now);
+      const code = ensureLink(ctx.db, userId, id, now);
+      const message = applicationText(profile, vacancy.title, `${ctx.config.profileOrigin}/${code}`, video, lang);
+      return { json: { card: `${message.text}\n${message.link_text}`, phone: profile.phone, video, application_id: id } };
     }),
   ];
 }

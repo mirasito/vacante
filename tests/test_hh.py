@@ -2,12 +2,20 @@ import json
 from datetime import datetime, timedelta, timezone
 
 import httpx
+import pytest
 
 from vacante import collect
 from vacante.sources import hh
 from vacante.store import load_vacancies, save_vacancies
 
 NOW = datetime(2026, 10, 28, 8, tzinfo=timezone.utc)
+
+
+@pytest.fixture(autouse=True)
+def fresh_app_token(monkeypatch):
+    """Каждый тест просит токен приложения заново: выданный в прошлом тесте не в счёт."""
+    monkeypatch.setattr(hh, "_issued", {})
+    monkeypatch.delenv("RUNNER_TEMP", raising=False)
 
 
 def item(id_, name="Официант", area="Алматы", salary=None, **extra):
@@ -309,3 +317,20 @@ def test_pipeline_keeps_open_hh_vacancies_past_two_weeks_and_drops_closed_ones(t
     later = NOW + timedelta(days=2)
     collect.run(config, data, fetch=None, now=later, from_hh=lambda state, now: [], check_hh=lambda vs, now: None)
     assert [v.id for v in load_vacancies(data)] == ["hh-1"]
+
+
+def test_one_app_token_per_job(monkeypatch, tmp_path):
+    """hh не выдаёт новый токен приложения сразу после прошлого (403 «app token refresh too early»): сбор, проверка
+    вакансий и CRM в одном задании берут один токен — из памяти процесса или из файла во временной папке задания."""
+    monkeypatch.delenv("HH_TOKEN", raising=False)
+    monkeypatch.setenv("HH_CLIENT_ID", "id")
+    monkeypatch.setenv("HH_CLIENT_SECRET", "secret")
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
+    seen = []
+    assert hh.token_from_env(token_transport(seen=seen)) == "APP"
+    assert hh.token_from_env(token_transport(403, {"error": "app token refresh too early"}, seen)) == "APP"
+    assert len(seen) == 1
+    # Следующий процесс того же задания (python -m vacante crm) берёт токен из файла
+    monkeypatch.setattr(hh, "_issued", {})
+    assert hh.token_from_env(token_transport(403, {"error": "app token refresh too early"}, seen)) == "APP"
+    assert len(seen) == 1 and (tmp_path / "hh-app-token").stat().st_mode & 0o077 == 0

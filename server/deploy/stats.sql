@@ -50,7 +50,10 @@ SELECT coalesce(method, '—') AS method, COUNT(*) AS n FROM sent GROUP BY 1 ORD
 
 SELECT '--- профили: что заполнено (без тестовых, все) ---' AS '';
 SELECT 'всего' AS what, COUNT(*) AS n FROM prof
-UNION ALL SELECT 'короткая анкета (опыт не указан)', (SELECT COUNT(*) FROM profiles p WHERE p.seeker_id IN (SELECT id FROM prof) AND p.experience IS NULL)
+-- Короткая анкета сохраняет опыт пустой строкой (server/src/seekers.ts), поэтому не IS NULL
+UNION ALL SELECT 'короткая анкета (опыт не указан)', (SELECT COUNT(*) FROM profiles p WHERE p.seeker_id IN (SELECT id FROM prof) AND coalesce(p.experience, '') = '')
+UNION ALL SELECT 'с местами работы', (SELECT COUNT(*) FROM profiles p WHERE p.seeker_id IN (SELECT id FROM prof) AND p.jobs NOT IN ('', '[]'))
+UNION ALL SELECT 'с навыками', (SELECT COUNT(*) FROM profiles p WHERE p.seeker_id IN (SELECT id FROM prof) AND p.skills NOT IN ('', '[]'))
 UNION ALL SELECT 'с телефоном', (SELECT COUNT(*) FROM profiles p WHERE p.seeker_id IN (SELECT id FROM prof) AND p.phone IS NOT NULL)
 UNION ALL SELECT 'с фото', (SELECT COUNT(*) FROM photos f WHERE f.seeker_id IN (SELECT id FROM prof))
 UNION ALL SELECT 'с кружком', (SELECT COUNT(*) FROM videos v WHERE v.seeker_id IN (SELECT id FROM prof))
@@ -186,9 +189,9 @@ FROM profiles pr JOIN prof p ON p.id = pr.seeker_id WHERE p.created_at >= (SELEC
 GROUP BY 1 ORDER BY 2 DESC LIMIT 15;
 
 SELECT '--- путь отклика: опыт и график в профилях за период ---' AS '';
-SELECT 'опыт ' || pr.experience AS what, COUNT(*) AS n FROM profiles pr JOIN prof p ON p.id = pr.seeker_id
+SELECT 'опыт ' || coalesce(nullif(pr.experience, ''), 'не указан') AS what, COUNT(*) AS n FROM profiles pr JOIN prof p ON p.id = pr.seeker_id
 WHERE p.created_at >= (SELECT cut FROM t) GROUP BY 1
-UNION ALL SELECT 'выйти ' || pr.start, COUNT(*) FROM profiles pr JOIN prof p ON p.id = pr.seeker_id
+UNION ALL SELECT 'выйти ' || coalesce(nullif(pr.start, ''), 'не указано'), COUNT(*) FROM profiles pr JOIN prof p ON p.id = pr.seeker_id
 WHERE p.created_at >= (SELECT cut FROM t) GROUP BY 1;
 
 SELECT '--- путь отклика: напоминания соискателям за период (вид, статус, кто закрыл) ---' AS '';

@@ -13,7 +13,7 @@ import {
   cityName, documentsLabel, employmentLabel, experienceLabel, jobTermLabel, languagesLabel, payLabel,
   phoneLabel, skillLabel, startLabel,
 } from "./labels.ts";
-import { fromRow, isLooking } from "./profile.ts";
+import { fromRow, isLooking, strength } from "./profile.ts";
 import { getPhoto, getVideo } from "./seekers.ts";
 import { fileReply } from "./video.ts";
 
@@ -51,6 +51,7 @@ export function adminSeekerRoutes(ctx: Ctx): Route[] {
       const now = ctx.now();
       const seekers = (list.all() as Record<string, unknown>[]).map((r) => {
         const p = fromRow(r);
+        const video = r.video === null || r.video === undefined ? null : Number(r.video);
         return {
           id: Number(r.id),
           name: p.name,
@@ -71,6 +72,10 @@ export function adminSeekerRoutes(ctx: Ctx): Route[] {
           jobs: p.jobs.map((j) => ({ place: j.place, role: j.role, term: jobTermLabel(j.term, "ru") || j.term })),
           about: p.about,
           home: !!p.home,
+          // Короткую анкету человек заполняет при первом отклике: только город, телефон и профессии.
+          // Опыт, график, зарплату и выход спрашивает полная анкета, места работы и навыки — карточка профиля
+          full: !!p.experience,
+          strength: strength(p, { video: video !== null, photo: !!r.photo }).percent,
           lang: r.lang,
           base: !!r.base_consent_at,
           source: r.source ?? null,
@@ -80,7 +85,7 @@ export function adminSeekerRoutes(ctx: Ctx): Route[] {
           sent: Number(r.sent),
           invited: Number(r.invited),
           last_sent: r.last_sent ?? null,
-          video: r.video === null || r.video === undefined ? null : Number(r.video),
+          video,
           photo: !!r.photo,
         };
       });

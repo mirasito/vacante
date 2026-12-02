@@ -289,12 +289,13 @@ td.nowrap { white-space: nowrap; }
   </div>
 
   <div id="tab-sk" hidden>
-  <p class="quiet">Все, кто заполнил профиль в приложении: анкета, телефон, фото, кружок и отклики. Данные берутся прямо с сервера api.vacante.kz в Казахстане при открытии вкладки и на GitHub не хранятся; точка дома сюда не попадает. Нажмите на строку, чтобы открыть профиль. Открытие здесь человеку не приходит, в отличие от ссылки p.vacante.kz. «В базе» — человек разрешил показывать профиль работодателям базы.</p>
+  <p class="quiet">Все, кто заполнил профиль в приложении: анкета, телефон, фото, кружок и отклики. Данные берутся прямо с сервера api.vacante.kz в Казахстане при открытии вкладки и на GitHub не хранятся; точка дома сюда не попадает. Нажмите на строку, чтобы открыть профиль. Открытие здесь человеку не приходит, в отличие от ссылки p.vacante.kz. «В базе» — человек разрешил показывать профиль работодателям базы. «Короткая анкета» — человек заполнил профиль при первом отклике: только город, телефон и профессии; опыт, график, места работы и навыки он добавляет потом сам в приложении.</p>
   <p class="err" id="sk-error" hidden></p>
   <div class="filters">
     <div class="seg" id="sk-has">
       <button type="button" data-v="" aria-pressed="true">Все</button>
       <button type="button" data-v="sent" aria-pressed="false">С откликами</button>
+      <button type="button" data-v="full" aria-pressed="false">Полная анкета</button>
       <button type="button" data-v="phone" aria-pressed="false">Есть телефон</button>
       <button type="button" data-v="video" aria-pressed="false">Есть кружок</button>
       <button type="button" data-v="looking" aria-pressed="false">Ищут сейчас</button>
@@ -878,6 +879,7 @@ td.nowrap { white-space: nowrap; }
       const list = rows.filter((r) => {
         if (city && r.city !== city) return false;
         if (has === "sent" && !r.sent) return false;
+        if (has === "full" && !r.full && !(r.jobs || []).length) return false;
         if (has === "phone" && !r.phone) return false;
         if (has === "video" && r.video === null) return false;
         if (has === "looking" && !r.looking) return false;
@@ -893,7 +895,7 @@ td.nowrap { white-space: nowrap; }
         <td>${esc(r.city)}${r.district ? `<br><span class="quiet">${esc(r.district)}</span>` : ""}</td>
         <td>${esc(r.roles.join(", "))}</td>
         <td>${r.phone ? `<a href="tel:${esc(r.phone_raw)}">${esc(r.phone)}</a> · <a href="${esc(waLink(r.phone_raw))}" target="_blank" rel="noopener">WA</a>` : `<span class="quiet">нет</span>`}</td>
-        <td>${esc([r.experience, r.employment].filter(Boolean).join("; ") || "—")}</td>
+        <td>${r.full ? esc([r.experience, r.employment].filter(Boolean).join("; ")) : `<span class="quiet">короткая анкета</span>`}${(r.jobs || []).length ? `<br><span class="quiet">мест работы: ${num(r.jobs.length)}</span>` : ""}</td>
         <td class="n">${num(r.sent)}${r.invited ? `<br><span class="quiet">приглашений: ${num(r.invited)}</span>` : ""}</td>
         <td>${[r.video !== null ? `🎥 ${r.video} с` : "", r.photo ? "📷" : ""].filter(Boolean).join(" ") || `<span class="quiet">—</span>`}</td>
         <td>${esc(ago(r.seen_at, now))}</td>
@@ -909,6 +911,11 @@ td.nowrap { white-space: nowrap; }
       close();
       open = r.id;
       const line = (label, value) => (value ? `<dt>${esc(label)}</dt><dd>${value}</dd>` : "");
+      // Поля анкеты видны всегда: пустое значит «человек не заполнил», а не «админка не показывает»
+      const field = (label, value) => `<dt>${esc(label)}</dt><dd>${value || `<span class="quiet">не заполнено</span>`}</dd>`;
+      const kind = r.full
+        ? `полная, профиль заполнен на ${num(r.strength)}%`
+        : `короткая, заполнена при отклике (город, телефон, профессии) · профиль заполнен на ${num(r.strength)}%`;
       const jobs = (r.jobs || []).map((j) => `${esc(j.role)} — ${esc(j.place)}${j.term ? ` <span class="quiet">(${esc(j.term)})</span>` : ""}`).join("<br>");
       $("#sk-card").hidden = false;
       $("#sk-card").innerHTML = `
@@ -922,16 +929,17 @@ td.nowrap { white-space: nowrap; }
           <button type="button" class="more" id="sk-close" style="margin:0">Закрыть</button>
         </div>
         <dl>
-          ${line("Опыт", esc(r.experience))}
-          ${line("График", esc(r.employment))}
-          ${line("Зарплата", esc(r.pay))}
-          ${line("Выйдет", esc(r.start))}
-          ${line("Где работал", jobs)}
-          ${line("Навыки", esc((r.skills || []).join(", ")))}
-          ${line("Языки", esc(r.languages))}
-          ${line("Документы", esc(r.documents))}
+          ${line("Анкета", esc(kind))}
+          ${field("Где работал", jobs)}
+          ${field("Опыт", esc(r.experience))}
+          ${field("Навыки", esc((r.skills || []).join(", ")))}
+          ${field("График", esc(r.employment))}
+          ${field("Зарплата", esc(r.pay))}
+          ${field("Выйдет", esc(r.start))}
+          ${field("Языки", esc(r.languages))}
+          ${field("Документы", esc(r.documents))}
           ${line("Пробная смена", r.trial ? "готов" : "")}
-          ${line("О себе", esc(r.about))}
+          ${field("О себе", esc(r.about))}
           ${line("Ищет сейчас", r.looking ? "да" : "")}
           ${line("Дом указан", r.home ? "да (точку видит только сам человек)" : "")}
           ${line("В базе для работодателей", r.base ? "да" : "нет")}

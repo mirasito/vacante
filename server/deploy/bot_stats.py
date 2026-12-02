@@ -78,6 +78,19 @@ QUERIES = [
      "WHERE created_at >= ? GROUP BY 1, 2, 3, 4, 5 ORDER BY 1"),
     ("оплаты за всё время по статусу",
      "SELECT status, COUNT(*) AS n, SUM(amount) AS tenge FROM payments GROUP BY 1"),
+    ("путь оплаченных вакансий за всё время (время UTC, в Казахстане +5): откуда пришёл (came_from), когда начал анкету "
+     "(created), последнее изменение (updated), напоминаний (nudged), «Я оплатил» (paid_pressed), деньги подтвердили "
+     "(confirmed), опубликована (approved), агент оформил (reviewed), кто опубликовал (by), Про до (boost_until), "
+     "карточек модераторам (cards), откликов в боте (apps), всего анкет у этого работодателя (employer_jobs). "
+     "Без имён и Telegram id",
+     "SELECT j.id, j.kind, coalesce(nullif(j.came_from, ''), '—') AS came_from, j.pro, p.kind AS pay, p.amount, "
+     "p.invoice IS NOT NULL AS invoice, j.created_at AS created, j.updated_at AS updated, j.nudged, "
+     "p.created_at AS paid_pressed, p.decided_at AS confirmed, j.approved_at AS approved, j.reviewed_at AS reviewed, "
+     "CASE WHEN j.decided_by IS NULL THEN NULL WHEN j.decided_by = 'агент' THEN 'агент' ELSE 'модератор' END AS by, "
+     "j.status, j.boost_until, (SELECT COUNT(*) FROM payment_notices n WHERE n.payment_id = p.id) AS cards, "
+     "(SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id) AS apps, "
+     "(SELECT COUNT(*) FROM jobs o WHERE o.employer_chat = j.employer_chat) AS employer_jobs "
+     "FROM payments p JOIN jobs j ON j.id = p.job_id WHERE p.status = 'confirmed' ORDER BY p.id"),
     ("пакеты Про: куплено / осталось",
      "SELECT COUNT(*) AS packs, SUM(total) AS total, SUM(left) AS left FROM credits"),
     ("входы на сайт через бота с периода (UTC+5): кодов / подтверждено",

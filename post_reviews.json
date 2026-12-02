@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T08:59:10+00:00",
+ "updated_at": "2026-12-02T10:01:18+00:00",
  "reviews": {
   "rabotaalmatyyyy-15229": {
    "verdict": "approve",
@@ -212,11 +212,6 @@
    "verdict": "reject",
    "at": "2026-10-30T10:00:11+00:00",
    "reason": "Офисная должность"
-  },
-  "hh-138780304": {
-   "verdict": "reject",
-   "at": "2026-10-30T10:00:11+00:00",
-   "reason": "Работа в России (Нижневартовск)"
   },
   "hh-138924927": {
    "verdict": "reject",
@@ -3848,22 +3843,6 @@
    "at": "2026-11-18T09:56:38+00:00",
    "reason": "Офисная должность: B2B-продажи автозапчастей"
   },
-  "rabotaaktau-142938": {
-   "verdict": "approve",
-   "at": "2026-11-18T09:56:38+00:00",
-   "fields": {
-    "title": "Продавец-кассир, раннер",
-    "employer": "Qazaq Ramen",
-    "salary_min": 140000,
-    "salary_max": 150000,
-    "salary_period": "month",
-    "schedule": "5/2, 09:30–18:00",
-    "address": "16 мкр., 85",
-    "perks": [
-     "Бонусы"
-    ]
-   }
-  },
   "hh-139607723": {
    "verdict": "reject",
    "at": "2026-11-18T09:56:38+00:00",
@@ -4070,11 +4049,6 @@
    "fields": {
     "employer": "Школа «Таным»"
    }
-  },
-  "rabotaaktau-142937": {
-   "verdict": "reject",
-   "at": "2026-11-18T12:57:06+00:00",
-   "reason": "Ограничения по полу и возрасту, нет зарплаты и заведения"
   },
   "hh-139620071": {
    "verdict": "approve",
@@ -4552,13 +4526,6 @@
     "schedule": "14:00–00:00"
    }
   },
-  "hh-139638847": {
-   "verdict": "approve",
-   "at": "2026-11-19T04:56:36+00:00",
-   "fields": {
-    "schedule": "5/2"
-   }
-  },
   "hh-139638273": {
    "verdict": "reject",
    "at": "2026-11-19T04:56:36+00:00",
@@ -4570,13 +4537,6 @@
    "fields": {
     "title": "Сотрудник пункта выдачи, сборщик заказов",
     "schedule": "5/2"
-   }
-  },
-  "hh-139638634": {
-   "verdict": "approve",
-   "at": "2026-11-19T04:56:36+00:00",
-   "fields": {
-    "schedule": "смены по 12 часов"
    }
   },
   "rabotaaktau-142849": {
@@ -4694,11 +4654,6 @@
    "at": "2026-11-19T05:56:38+00:00",
    "reason": "Офисная должность (страховые продажи)"
   },
-  "hh-139639804": {
-   "verdict": "reject",
-   "at": "2026-11-19T05:56:38+00:00",
-   "reason": "Непонятно, кого ищут: флорист или садовник, без зарплаты"
-  },
   "rabotaaktau-142966": {
    "verdict": "approve",
    "at": "2026-11-19T05:56:38+00:00",
@@ -4729,14 +4684,6 @@
    "verdict": "reject",
    "at": "2026-11-19T05:56:38+00:00",
    "reason": "Руководящая должность"
-  },
-  "hh-139639734": {
-   "verdict": "approve",
-   "at": "2026-11-19T05:56:38+00:00",
-   "fields": {
-    "schedule": "1/2, сутки",
-    "address": "ул. Малайсары Батыра, 87"
-   }
   },
   "hh-139639867": {
    "verdict": "approve",
@@ -4835,16 +4782,6 @@
     ]
    }
   },
-  "hh-139641208": {
-   "verdict": "approve",
-   "at": "2026-11-19T06:56:54+00:00",
-   "fields": {
-    "title": "Администратор фитнес-клуба",
-    "employer": "Papa Gym",
-    "schedule": "2/2",
-    "address": "ул. Тохтарова, 56/4"
-   }
-  },
   "hh-139641104": {
    "verdict": "approve",
    "at": "2026-11-19T06:56:54+00:00",
@@ -4861,16 +4798,6 @@
     "employer": "Шанырак",
     "schedule": "6/1",
     "address": "пр. Шоже Каржаубайулы, 1/2"
-   }
-  },
-  "hh-139641022": {
-   "verdict": "approve",
-   "at": "2026-11-19T06:56:54+00:00",
-   "fields": {
-    "title": "Торговый представитель (HoReCa)",
-    "employer": null,
-    "schedule": "5/2",
-    "perks": []
    }
   },
   "hh-139641025": {
@@ -5261,15 +5188,6 @@
    "verdict": "reject",
    "at": "2026-11-19T10:56:30+00:00",
    "reason": "Офисная должность: кадровый делопроизводитель"
-  },
-  "hh-139651864": {
-   "verdict": "approve",
-   "at": "2026-11-19T10:56:30+00:00",
-   "fields": {
-    "employer": null,
-    "schedule": "5/2",
-    "address": "пр. Аль-Фараби, 48"
-   }
   },
   "astana_job_vakansii-130867": {
    "verdict": "approve",
@@ -7634,11 +7552,6 @@
    "fields": {
     "address": "пр. Абая, 1С"
    }
-  },
-  "hh-139640600": {
-   "verdict": "approve",
-   "at": "2026-11-21T03:57:05+00:00",
-   "fields": {}
   },
   "astana_job_vakansii-130922": {
    "verdict": "approve",
@@ -25602,6 +25515,792 @@
     "schedule": "6/1, по 8 часов",
     "address": "пр. Кобыланды батыра, 11"
    }
+  },
+  "zhumys_astana_kz-18065": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Официант, техперсонал, раннер",
+    "employer": "Ресторан «Meat Point»",
+    "schedule": "официанты 6/1, по 12 часов; раннеры и техперсонал 2/2",
+    "address": "пр. Улы Дала, 45",
+    "perks": [
+     "Питание"
+    ]
+   }
+  },
+  "rabota4shymkent-4848": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Мастер мебельного цеха (кровати, диваны)",
+    "employer": "FormaSoft",
+    "address": "Самал-3"
+   }
+  },
+  "hh-140074935": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Продавец-консультант",
+    "employer": "Askona",
+    "schedule": "5/2, по 8 часов",
+    "address": "пр. Байдибек би, 392/1, «Отау Март»"
+   }
+  },
+  "rabota4shymkent-4847": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Без оклада, только процент от продаж, завышенная вилка до 1 000 000 ₸"
+  },
+  "rabota4shymkent-4839": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Оператор станка ЧПУ",
+    "employer": "ДониСтрой",
+    "perks": [
+     "Официально"
+    ]
+   }
+  },
+  "rabota4shymkent-4861": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений: агент по продажам без описания работы"
+  },
+  "rabota4shymkent-4851": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений: только должность, место работы не названо (адрес офиса)"
+  },
+  "rabota4shymkent-4852": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "Медакадемия ЮКМА",
+    "address": "пл. Аль-Фараби, 1"
+   }
+  },
+  "rabota4shymkent-4838": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Сборщик мебели, мастер по ремонту мебели",
+    "employer": "Позитив Трэнд Z",
+    "address": "ул. Акпан батыра, 111"
+   }
+  },
+  "rabota4shymkent-4834": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений: обязанности не похожи на мерчендайзера, в очереди есть вакансии полнее"
+  },
+  "rabota4shymkent-4833": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений: только должность, в очереди есть вакансии полнее"
+  },
+  "rabota4shymkent-4832": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Зарплата на уровне минимальной, мало сведений"
+  },
+  "rabota4shymkent-4828": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Посудомойщица, официант, техперсонал",
+    "employer": "Военный колледж им. С. Рахымова",
+    "salary_min": 160000,
+    "salary_max": 240000,
+    "salary_period": "month"
+   }
+  },
+  "rabota4shymkent-4819": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Сомнительно: администратор за 500 000–800 000 ₸ без адреса и описания работы"
+  },
+  "rabota4shymkent-4817": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Водитель автокрана (SANY, 32 м)",
+    "employer": "ДСК-17",
+    "salary_min": 500000,
+    "salary_max": 650000,
+    "salary_period": "month",
+    "address": "мкр. Бозарык"
+   }
+  },
+  "rabota4shymkent-4816": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Продавец-консультант",
+    "employer": "Sulpak"
+   }
+  },
+  "rabota4shymkent-4824": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Оператор пункта выдачи",
+    "employer": "Пункт выдачи «Ozon»",
+    "salary_min": 5000,
+    "salary_max": null,
+    "salary_period": "day",
+    "schedule": "2/2, 10:00–20:00",
+    "address": "Зердели, 51",
+    "perks": [
+     "Ежедневная оплата"
+    ]
+   }
+  },
+  "hh-140068963": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "schedule": "1/3, по 24 часа"
+   }
+  },
+  "hh-140074486": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "Торговый дом «Rokos»",
+    "schedule": null,
+    "address": "пр. Абилкайыр хана, 55"
+   }
+  },
+  "rabota4aktobe-2219": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Продавец-кассир",
+    "employer": "Sulpak",
+    "address": "Новый город"
+   }
+  },
+  "rabota4aktobe-2212": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Помощница в торговый зал",
+    "employer": "Минимаркет «Хадиша»",
+    "address": "тупик Жагалау, 5А"
+   }
+  },
+  "rabota4aktobe-2203": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "Магазин «Комек»",
+    "perks": [
+     "Питание"
+    ]
+   }
+  },
+  "rabota4aktobe-2198": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "salary_min": null,
+    "salary_max": 180000,
+    "salary_period": "month",
+    "schedule": "5/2, 07:00–17:00",
+    "address": "Юго-Запад-1",
+    "perks": [
+     "Питание",
+     "Официально"
+    ]
+   }
+  },
+  "rabota4aktobe-2196": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Водитель грузового автомобиля (кат. CE)",
+    "employer": "Миржан и К",
+    "address": "41 разъезд, 263А"
+   }
+  },
+  "rabota4aktobe-2194": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Бетонщик",
+    "employer": "Саулет Құрылыс Сервис-2007",
+    "salary_min": 306000,
+    "salary_max": null,
+    "salary_period": "month",
+    "address": "мкр. Алтын Орда, 48В"
+   }
+  },
+  "rabota4aktobe-2189": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Учётная работа с накладными, ближе к офисной"
+  },
+  "rabota4aktobe-2188": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Офисная должность, мало сведений"
+  },
+  "rabota4aktobe-2186": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Электрик участка",
+    "employer": "Ali Group",
+    "address": "12 мкр, 45Д"
+   }
+  },
+  "rabota4aktobe-2182": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений и низкая оплата, в очереди есть вакансии полнее"
+  },
+  "rabota4aktobe-2179": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Водитель автобуса",
+    "salary_min": 451000,
+    "salary_max": null,
+    "salary_period": "month",
+    "address": "ул. Бурабай, 130"
+   }
+  },
+  "rabota4aktobe-2176": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Мастер по замене масла",
+    "employer": "Автосервис «Avtoklimat04»",
+    "address": "Ломоносова, у автовокзала (Курмыш)"
+   }
+  },
+  "rabota4aktobe-2183": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Продавец в продуктовый магазин",
+    "schedule": "2/2, 08:00–20:00 или 12:00–00:00",
+    "address": "ул. Бокенбай батыра, 129/2 и ул. Бауыржана Жубанова, 291/1Б"
+   }
+  },
+  "rabota4aktobe-2177": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Повтор: та же вакансия уборщицы, что rabota4aktobe-2198 (Юго-Запад), оставлена более полная"
+  },
+  "rabota4aktobe-2221": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений: нет заведения, адреса и графика"
+  },
+  "hh-139061536": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Риелтор (ЭТАЖИ), работа на процентах, офисная"
+  },
+  "rabota4atyrau-2178": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Сварщик (аргон, электрод)",
+    "address": "ул. Марата Темирханова, 6А"
+   }
+  },
+  "rabota4atyrau-2198": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "address": "мкр. Жулдыз, трасса Атырау — Доссор, 101",
+    "title": "Водитель-экспедитор"
+   }
+  },
+  "rabota4atyrau-2217": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Продавец-консультант",
+    "employer": "Matras.kz",
+    "address": "Авангард, Курмангазы, 26"
+   }
+  },
+  "rabota4atyrau-2206": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "Шынгыс-Сервис Трейд",
+    "address": "ул. Каныша Сатпаева, 8А"
+   }
+  },
+  "rabota4atyrau-2193": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Бригадир подсобных рабочих",
+    "address": "ул. Махамбета Утемисулы, 34"
+   }
+  },
+  "rabota4atyrau-2187": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Сомнительная зарплата: 481 000 ₸ электрику школы, мало сведений"
+  },
+  "rabota4atyrau-2182": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "Gurman Food",
+    "address": "ул. Кулманова, 154А"
+   }
+  },
+  "rabota4atyrau-2180": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Низкая оплата и мало сведений, в очереди есть вакансии полнее"
+  },
+  "rabota4atyrau-2177": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "Магазин «Водник Фреш»",
+    "schedule": "2/2"
+   }
+  },
+  "rabota4atyrau-2211": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений: вахта без места работы и работодателя"
+  },
+  "rabotaaktau-143601": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Администратор ресепшн, ночная смена",
+    "employer": "Гостиница «Рауан»",
+    "schedule": "6/1, 21:00–09:00",
+    "address": "28 мкр, 48/1"
+   }
+  },
+  "rabotaaktau-143595": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "Ресторан «Livadi»",
+    "schedule": "07:30–17:00 или 16:00–01:00",
+    "address": "18А мкр, 2",
+    "perks": [
+     "Развозка",
+     "Обучение"
+    ]
+   }
+  },
+  "hh-140067794": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Водитель категории CE",
+    "schedule": null,
+    "address": null
+   }
+  },
+  "rabotaaktau-143544": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Официант, курьер",
+    "employer": "Ресторан «Tauman Shayhana»",
+    "schedule": "6/1, 11:00–00:00",
+    "address": "21 мкр, 12/1"
+   }
+  },
+  "rabota4pavlodar-2150": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "Теннисный центр «Энергетик»",
+    "schedule": "сменный график",
+    "address": "пл. Конституции, 1/1"
+   }
+  },
+  "rabota4pavlodar-2117": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Работа в пос. Солнечный (под Экибастузом), а не в Павлодаре"
+  },
+  "rabota4pavlodar-2151": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Продавец-консультант",
+    "employer": "Музыкальный магазин «Лира»",
+    "address": "Едыге би, 61"
+   }
+  },
+  "rabota4pavlodar-2149": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Парикмахер (дамский или универсал)",
+    "employer": "Парикмахерская «Ника»",
+    "schedule": "2/2",
+    "address": "Камзина, 164"
+   }
+  },
+  "rabota4pavlodar-2138": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "Turan-pv",
+    "address": "ул. Кабдеша Нуркина, 46/1"
+   }
+  },
+  "rabota4pavlodar-2134": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Водитель фуры (кат. CE)",
+    "employer": "ТК «Базальт»",
+    "address": "Центральная промзона, 265/1"
+   }
+  },
+  "rabota4pavlodar-2132": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "salary_min": 230000,
+    "salary_max": null,
+    "salary_period": "month",
+    "address": "ул. Мукагали Макатаева, 35/12"
+   }
+  },
+  "rabota4pavlodar-2130": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "ПАИР-PV",
+    "address": "ул. Абая, 115"
+   }
+  },
+  "rabota4pavlodar-2129": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Низкая оплата и мало сведений, в очереди есть вакансии полнее"
+  },
+  "rabota4pavlodar-2125": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Аппаратчик-гидрометаллург, водитель",
+    "salary_min": 280000,
+    "salary_max": 330000,
+    "salary_period": "month",
+    "address": "Восточная промзона, 60/1"
+   }
+  },
+  "rabota4pavlodar-2122": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Торговый представитель (PepsiCo)",
+    "address": "ул. Ломова, 162/8"
+   }
+  },
+  "rabota4pavlodar-2119": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Администратор (контролёр)",
+    "employer": "Кинотеатр «Иртыш»",
+    "schedule": "2/2",
+    "address": "Каирбаева, 70"
+   }
+  },
+  "rabota4pavlodar-2145": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений и невысокая оплата, в очереди есть вакансии полнее"
+  },
+  "rabota4pavlodar-2143": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений и невысокая оплата, в очереди есть вакансии полнее"
+  },
+  "rabota4pavlodar-2141": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Сомнительно: зарплата «от минималки», точная сумма не названа"
+  },
+  "rabota4pavlodar-2139": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Руководящая должность (главный технолог проекта)"
+  },
+  "hh-140074410": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Приёмщик техники в сервисный центр",
+    "employer": "Сервисный центр «Сервис com kz»",
+    "address": "пр. Каныша Сатпаева, 4"
+   }
+  },
+  "vakansii_oskemen-9513": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений: нет заведения и адреса, контакт на стороннем сайте"
+  },
+  "rabota_semey_official-7127": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса; «мальчиков не беспокоить»"
+  },
+  "rabota_semey_official-7126": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Помощница в зал, менеджер по продажам",
+    "employer": "Магазин «Береке»",
+    "schedule": "09:00–19:00, посменно",
+    "address": "ул. Театральная, 37А (район «Океан»)"
+   }
+  },
+  "rabota4semey-1774": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Повтор: та же вакансия пекаря вышла в канал 02.12 (rabota_v_semee-8016)"
+  },
+  "rabota4semey-1787": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Рабочий пельменного цеха (замес фарша)",
+    "schedule": "07:00–16:00",
+    "address": "Красный Кордон, Боровая, 9А"
+   }
+  },
+  "rabota4semey-1785": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Оператор-кассир АЗС",
+    "employer": "АЗС «Gas&Мұнай»",
+    "address": "Северный промузел, 1А"
+   }
+  },
+  "rabota4semey-1780": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Зарплата «от минималки», фермерское хозяйство, мало сведений"
+  },
+  "rabota4semey-1779": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "AQ Niet",
+    "address": "35 квартал, 24"
+   }
+  },
+  "rabota4semey-1778": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Оператор экструдера (опрессовщик)",
+    "employer": "Казэлектромаш",
+    "address": "Северный промузел, 14А"
+   }
+  },
+  "rabota4semey-1773": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "Фудмастер-Трэйд",
+    "address": "ул. Шоже Каржаубайулы, 249"
+   }
+  },
+  "rabota4semey-1771": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "Aqua Trade Semey",
+    "address": "ул. Николая Силина, 19"
+   }
+  },
+  "rabota4semey-1766": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Сторож",
+    "employer": "Мини-центр «Аружан»",
+    "address": "ул. 2-я Линия, 22"
+   }
+  },
+  "rabota4semey-1775": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Вахта, место работы не указано"
+  },
+  "rabota4semey-1786": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Не вакансия: няня предлагает свои услуги"
+  },
+  "rabota4semey-1784": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Электросварщик ручной сварки",
+    "employer": "Имсталькон",
+    "address": "ул. Би Боранбай, 83/1"
+   }
+  },
+  "rabota4semey-1769": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Низкая оплата и мало сведений, в очереди есть вакансии полнее"
+  },
+  "rabota4semey-1788": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений: ферма без адреса и оплаты"
+  },
+  "rabota4kostanay-2579": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Помощница по дому",
+    "salary_min": 300000,
+    "salary_max": null,
+    "salary_period": "month",
+    "schedule": "5/2, 09:00–18:00",
+    "address": "Каирбекова, 31"
+   }
+  },
+  "rabota4kostanay-2596": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Заправщик АГЗС",
+    "employer": null,
+    "schedule": "двое суток через двое",
+    "perks": [
+     "Ежедневная оплата"
+    ]
+   }
+  },
+  "hh-140075199": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "ИП Белкин А. С.",
+    "schedule": "5/2, по 8 часов",
+    "address": "пр. Нурсултана Назарбаева, 193"
+   }
+  },
+  "rabota4kostanay-2610": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Сторож на производственную базу",
+    "employer": "Агрофирма «Ирина и К»",
+    "schedule": "сутки через двое",
+    "address": "пер. Уральский, 2А"
+   }
+  },
+  "rabota4kostanay-2603": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Водитель грузового автомобиля",
+    "employer": "Auto Sila",
+    "address": "Карбышева, 8"
+   }
+  },
+  "rabota4kostanay-2600": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Упаковщица",
+    "employer": null,
+    "address": "Лермонтова, 28а"
+   }
+  },
+  "rabota4kostanay-2576": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "employer": "ИП Забирова А. М.",
+    "schedule": "6/1, 09:30–17:30",
+    "address": "ул. Складская, 10",
+    "perks": []
+   }
+  },
+  "rabota4kostanay-2611": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Мебельщик (обтяжка диванов)",
+    "employer": "ИП Ксёнз",
+    "address": "Киевская, 35/3"
+   }
+  },
+  "rabota4kostanay-2612": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Мало сведений: нет работодателя, адреса и графика"
+  },
+  "rabota4kostanay-2608": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Сторож",
+    "employer": "Межрегионэнерготранзит",
+    "address": "ул. Киевская, 28"
+   }
+  },
+  "rabota4kostanay-2607": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Описание не совпадает с должностью, мало сведений"
+  },
+  "rabota4kostanay-2606": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Водитель погрузчика",
+    "employer": "Унагро",
+    "address": "ул. Складская, 12"
+   }
+  },
+  "rabota4kostanay-2605": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Офисные продажи, мало сведений"
+  },
+  "rabota4kostanay-2598": {
+   "verdict": "approve",
+   "at": "2026-12-02T10:01:18+00:00",
+   "fields": {
+    "title": "Сборщик, монтажник окон ПВХ",
+    "employer": "Статус Пласт",
+    "address": "ул. Полевая, 7/3"
+   }
+  },
+  "rabota4kostanay-2599": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Повтор: Мегаполис-Казахстан, торговый представитель, вышел в канал 30.11"
+  },
+  "rabota4kostanay-2595": {
+   "verdict": "reject",
+   "at": "2026-12-02T10:01:18+00:00",
+   "reason": "Офисные продажи и сервис (Алма ТВ)"
   }
  }
 }

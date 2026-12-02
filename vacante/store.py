@@ -93,14 +93,22 @@ def merge(existing: list[Vacancy], incoming: list[Vacancy]) -> list[Vacancy]:
             for old in result:
                 if old.city != new.city:
                     continue
-                share = old.title == new.title or bool(set(old.title.split(", ")) & set(new.title.split(", ")))
-                if not share:
+                # Другой набор профессий клеим, только если один целиком входит в другой: «Бариста» и «Бариста,
+                # Кассир» — один пост, а «Бариста, Повар» и «Бариста, Кассир» — две разные вакансии
+                old_roles, new_roles = set(old.title.split(", ")), set(new.title.split(", "))
+                if old.title != new.title and not (old_roles <= new_roles or new_roles <= old_roles):
                     continue
                 similar = _jaccard(words[old.id], new_words)
                 if similar >= (NEAR_DUPLICATE if old.title == new.title else SAME_POST):
                     twin = old
                     break
         if twin is not None:
+            # В повторе профессий больше: карточке достаются его название и текст, иначе лишняя профессия
+            # пропала бы из фильтров и страниц профессий (они смотрят на название)
+            if set(new.title.split(", ")) > set(twin.title.split(", ")):
+                twin.title, twin.title_kk, twin.text = new.title, new.title_kk, new.text
+                words[twin.id] = word_set(twin.text)
+                by_fp[new.fingerprint] = twin
             if new.source_url != twin.source_url and new.source_url not in twin.also_seen_in:
                 twin.also_seen_in.append(new.source_url)
             twin.posted_at = max(twin.posted_at, new.posted_at)

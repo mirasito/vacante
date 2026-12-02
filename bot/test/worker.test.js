@@ -1994,4 +1994,31 @@ test("отклик профилем одним касанием: сервер д
   assert.match(calls.filter((c) => c.method === "answerCallbackQuery").at(-1).body.text, /Профиль сейчас не отправить/);
   assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM applications WHERE chat_id = 302").n, 0);
   assert.equal(env.DB.get("SELECT mode FROM dialogs WHERE chat_id = 302").mode, "apply");
+
+  // «Написать о себе», потом всё же «Отправить профиль»: следующее сообщение — не второй отклик
+  const fourth = user(303, "Айгуль");
+  await say(env, fourth, "/start apply_1");
+  await press(env, fourth, "aw:1");
+  await press(env, fourth, "ap:1", 78);
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM dialogs WHERE chat_id = 303").n, 0);
+  const toEmployer = sentTo(calls, 100).length;
+  await say(env, fourth, "Спасибо!");
+  assert.equal(sentTo(calls, 100).length, toEmployer);
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM applications WHERE chat_id = 303").n, 1);
+
+  // Работодателю не ушло (сеть упала): отклик не числится отправленным, второе нажатие отправляет
+  const fifth = user(304, "Марат");
+  await say(env, fifth, "/start apply_1");
+  const working = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).endsWith("/sendMessage") && JSON.parse(init.body).chat_id === 100) throw new TypeError("fetch failed");
+    return working(url, init);
+  };
+  await press(env, fifth, "ap:1", 79);
+  globalThis.fetch = working;
+  assert.match(calls.filter((c) => c.method === "answerCallbackQuery").at(-1).body.text, /Не получилось отправить/);
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM applications WHERE chat_id = 304").n, 0);
+  await press(env, fifth, "ap:1", 79);
+  assert.match(sentTo(calls, 100).at(-1).body.text, /^📩 Отклик на «Официант»/);
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM applications WHERE chat_id = 304 AND notice_id IS NOT NULL").n, 1);
 });

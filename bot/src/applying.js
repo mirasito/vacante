@@ -53,12 +53,24 @@ export async function applyButton(env, q) {
     await answerCallback(env, q, "Профиль сейчас не отправить. Напишите о себе сообщением.");
     return writeYourself(env, chatId, found);
   }
-  const sent = await send(env, found.employer_chat, job.applicationText(found, q.from, result.card, result.phone));
+  // Работодателю не ушло (сеть или Telegram ответил ошибкой): строку отклика снимаем, чтобы можно было нажать ещё раз
+  const sent = await send(env, found.employer_chat, job.applicationText(found, q.from, result.card, result.phone)).catch((err) => {
+    console.warn(`отклик ${id}: ${err instanceof Error ? err.message : err}`);
+    return null;
+  });
+  if (!sent?.ok) {
+    await env.DB.prepare("DELETE FROM applications WHERE job_id = ? AND chat_id = ? AND notice_id IS NULL").bind(id, chatId).run();
+    return answerCallback(env, q, NOT_DELIVERED);
+  }
   await env.DB.prepare("UPDATE applications SET notice_id = ? WHERE job_id = ? AND chat_id = ?")
-    .bind(sent?.result?.message_id ?? null, id, chatId).run();
+    .bind(sent.result?.message_id ?? null, id, chatId).run();
+  // Сначала нажали «Написать о себе», потом передумали: следующее сообщение — уже не отклик
+  await env.DB.prepare("DELETE FROM dialogs WHERE chat_id = ? AND mode = 'apply' AND job_id = ?").bind(chatId, id).run();
   await answerCallback(env, q);
   return edit(env, chatId, q.message.message_id, job.PROFILE_SENT);
 }
+
+const NOT_DELIVERED = "Не получилось отправить отклик работодателю. Нажмите ещё раз через минуту.";
 
 export async function applyAnswer(env, m, d) {
   const chatId = m.chat.id;

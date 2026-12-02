@@ -36,7 +36,16 @@ def test_merge_glues_the_same_post_with_another_set_of_professions():
     a = make("chan_a", 1, text)
     b = make("chan_a", 2, text.replace("требуется бариста", "требуется бариста и кассир"))
     assert a.title != b.title and "Бариста" in a.title and "Бариста" in b.title
-    assert len(merge([a], [b])) == 1
+    merged = merge([a], [b])
+    assert len(merged) == 1
+    # Кассир не пропадает: у карточки название и текст поста, где профессий больше
+    assert merged[0].id == a.id and set(merged[0].title.split(", ")) == set(b.title.split(", "))
+    assert "кассир" in merged[0].text
+    # Обратный порядок: узкий повтор широкую карточку не сужает
+    assert merge([b], [a])[0].title == b.title
+    # Наборы пересекаются, но ни один не входит в другой — разные вакансии
+    d = make("chan_a", 4, text.replace("требуется бариста", "требуется бариста и повар"))
+    assert len(merge([b], [d])) == 2
     # Тот же шаблон заведения, но другая профессия — другая вакансия
     c = make("chan_a", 3, text.replace("требуется бариста", "требуется повар"))
     assert len(merge([a], [c])) == 2

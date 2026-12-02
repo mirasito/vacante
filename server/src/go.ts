@@ -236,6 +236,14 @@ function cleanTitle(raw: string | null): string {
     .trim();
 }
 
+/** Текст отклика из приложения: без управляющих знаков, не длиннее 1000 (как поле в окне отклика). */
+function cleanMessage(raw: string | null): string {
+  return (raw ?? "")
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ")
+    .slice(0, 1000)
+    .trim();
+}
+
 // Без «нашёл/нашла»: пишут и мужчины, и женщины, а текст человек обычно не правит
 const greeting = (title: string) =>
   title ? `Здравствуйте! Пишу по вакансии «${title}» с vacante.kz.` : "Здравствуйте! Пишу по вакансии с vacante.kz.";
@@ -320,7 +328,9 @@ export function goRoutes(ctx: Ctx): Route[] {
       press(kind);
       const title = cleanTitle(req.query.get("t"));
       if (kind === "wa") {
-        const to = `https://wa.me/${value.replace(/\D/g, "")}?text=${encodeURIComponent(greeting(title))}`;
+        // Свой текст человека из окна отклика (параметр m) — вместо готового приветствия
+        const text = cleanMessage(req.query.get("m")) || greeting(title);
+        const to = `https://wa.me/${value.replace(/\D/g, "")}?text=${encodeURIComponent(text)}`;
         return { status: 302, headers: { ...noindex, Location: to } };
       }
       if (kind === "tg") return { status: 302, headers: { ...noindex, Location: `https://t.me/${encodeURIComponent(value)}` } };

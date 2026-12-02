@@ -355,10 +355,16 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
   const profile = getProfile(deps.db, r.seeker_id);
   if (!profile?.roles.length) return null;
   const db = deps.db;
-  const last = db
-    .prepare("SELECT MAX(sent_at) AS at FROM reminders WHERE seeker_id = ? AND kind = 'digest' AND sent_at IS NOT NULL AND id != ?")
-    .get(r.seeker_id, r.id) as { at: string | null };
-  const since = Math.max(last.at ? Date.parse(last.at) : now - DAY_MS, now - 3 * DAY_MS);
+  // Новые — свежее, чем лента на момент прошлой подборки (migrations/0029_digest_feed.sql), а не время её отправки:
+  // вакансия, вышедшая за полчаса до подборки, попадает в ленту позже и иначе пропала бы
+  const last = (db
+    .prepare(
+      `SELECT sent_at AS at, feed_until FROM reminders WHERE seeker_id = ? AND kind = 'digest' AND sent_at IS NOT NULL AND id != ?
+       ORDER BY sent_at DESC LIMIT 1`,
+    )
+    .get(r.seeker_id, r.id) ?? { at: null, feed_until: null }) as { at: string | null; feed_until: string | null };
+  const lastSeen = last.feed_until ?? last.at;
+  const since = Math.max(lastSeen ? Date.parse(lastSeen) : now - DAY_MS, now - 3 * DAY_MS);
   const apps = db.prepare("SELECT vacancy_id, stage, tried_at FROM applications WHERE seeker_id = ?").all(r.seeker_id) as {
     vacancy_id: string;
     stage: Stage;
@@ -370,6 +376,9 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
   try {
     const feed = await cityFeed(deps.fetch, deps.config.siteUrl, profile.city, profile.roles, now);
     picked = pickNew(feed, { roles: profile.roles, since, home: profile.home, skip: new Set(apps.map((a) => a.vacancy_id)) });
+    // Самая свежая вакансия ленты — граница для следующей подборки. Пишется и до отправки: берётся только у отправленных
+    const newest = Math.min(now, feed.reduce((m, v) => Math.max(m, Date.parse(v.posted_at) || 0), since));
+    db.prepare("UPDATE reminders SET feed_until = ? WHERE id = ?").run(new Date(newest).toISOString(), r.id);
   } catch (err) {
     console.warn(`подборка ${r.id}: лента ${profile.city}: ${err instanceof Error ? err.message : err}`);
     return null;

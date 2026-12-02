@@ -21,8 +21,10 @@
     <meta name="color-scheme" content="light dark" />
     <script>
       // В Telegram скрипт Mini App грузим сразу, вместе с бандлом, а не после него (app/src/platform.ts
-      // ждёт этот же тег). onerror ставит флаг, чтобы приложение не ждало ответа, которого не будет
-      if (/tgWebApp/.test(location.hash + location.search)) {
+      // ждёт этот же тег). onerror ставит флаг, чтобы приложение не ждало ответа, которого не будет.
+      // Признак Telegram — данные запуска в адресе (tgWebAppData/Version/Platform). Одного ?tgWebAppStartParam=
+      // мало: с ним сайт открывает приложение в обычном браузере
+      if (/tgWebApp(Data|Version|Platform)=/.test(location.hash + location.search)) {
         var tg = document.createElement('script');
         tg.src = 'https://telegram.org/js/telegram-web-app.js';
         tg.async = true;

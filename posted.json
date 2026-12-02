@@ -12320,10 +12320,17 @@
   "digest_on": "2026-12-02"
  },
  "uralsk": {
-  "ids": [],
-  "titles": [],
-  "last_at": null,
-  "employers": {},
+  "ids": [
+   "rabota_uralsk-74851"
+  ],
+  "titles": [
+   "Официант, раннер, кассир"
+  ],
+  "last_at": "2026-12-02T13:06:57.869205+00:00",
+  "employers": {
+   "uralsk:maida": "2026-12-02T13:06:57.869205+00:00",
+   "uralsk:ресторан maida": "2026-12-02T13:06:57.869205+00:00"
+  },
   "pins": [],
   "app_on": "2026-12-02",
   "app_pin": {
@@ -12342,13 +12349,20 @@
     "views": null,
     "share": null
    }
-  ]
+  ],
+  "slot": "2026-12-02T18"
  },
  "petropavlovsk": {
-  "ids": [],
-  "titles": [],
-  "last_at": null,
-  "employers": {},
+  "ids": [
+   "hh-140067758"
+  ],
+  "titles": [
+   "Менеджер по продажам автомобилей"
+  ],
+  "last_at": "2026-12-02T13:06:57.869205+00:00",
+  "employers": {
+   "petropavlovsk:aster автомобили": "2026-12-02T13:06:57.869205+00:00"
+  },
   "pins": [],
   "app_on": "2026-12-02",
   "app_pin": {
@@ -12367,13 +12381,20 @@
     "views": null,
     "share": null
    }
-  ]
+  ],
+  "slot": "2026-12-02T18"
  },
  "taraz": {
-  "ids": [],
-  "titles": [],
-  "last_at": null,
-  "employers": {},
+  "ids": [
+   "hh-140002699"
+  ],
+  "titles": [
+   "Кладовщик"
+  ],
+  "last_at": "2026-12-02T13:06:57.869205+00:00",
+  "employers": {
+   "taraz:алиди казахстан": "2026-12-02T13:06:57.869205+00:00"
+  },
   "pins": [],
   "app_on": "2026-12-02",
   "app_pin": {
@@ -12392,13 +12413,20 @@
     "views": null,
     "share": null
    }
-  ]
+  ],
+  "slot": "2026-12-02T18"
  },
  "turkestan": {
-  "ids": [],
-  "titles": [],
-  "last_at": null,
-  "employers": {},
+  "ids": [
+   "hh-139288170"
+  ],
+  "titles": [
+   "Экспедитор"
+  ],
+  "last_at": "2026-12-02T13:06:57.869205+00:00",
+  "employers": {
+   "turkestan:масло дел": "2026-12-02T13:06:57.869205+00:00"
+  },
   "pins": [],
   "app_on": "2026-12-02",
   "app_pin": {
@@ -12417,13 +12445,20 @@
     "views": null,
     "share": null
    }
-  ]
+  ],
+  "slot": "2026-12-02T18"
  },
  "kokshetau": {
-  "ids": [],
-  "titles": [],
-  "last_at": null,
-  "employers": {},
+  "ids": [
+   "hh-139287231"
+  ],
+  "titles": [
+   "Менеджер по продажам (салон матрасов)"
+  ],
+  "last_at": "2026-12-02T13:06:57.869205+00:00",
+  "employers": {
+   "kokshetau:matras kz": "2026-12-02T13:06:57.869205+00:00"
+  },
   "pins": [],
   "app_on": "2026-12-02",
   "app_pin": {
@@ -12442,13 +12477,20 @@
     "views": null,
     "share": null
    }
-  ]
+  ],
+  "slot": "2026-12-02T18"
  },
  "kyzylorda": {
-  "ids": [],
-  "titles": [],
-  "last_at": null,
-  "employers": {},
+  "ids": [
+   "hh-140065877"
+  ],
+  "titles": [
+   "Кладовщик-грузчик"
+  ],
+  "last_at": "2026-12-02T13:06:57.869205+00:00",
+  "employers": {
+   "kyzylorda:эйкос": "2026-12-02T13:06:57.869205+00:00"
+  },
   "pins": [],
   "app_on": "2026-12-02",
   "app_pin": {
@@ -12467,13 +12509,20 @@
     "views": null,
     "share": null
    }
-  ]
+  ],
+  "slot": "2026-12-02T18"
  },
  "taldykorgan": {
-  "ids": [],
-  "titles": [],
-  "last_at": null,
-  "employers": {},
+  "ids": [
+   "hh-140085259"
+  ],
+  "titles": [
+   "Торговый представитель (Ferrero)"
+  ],
+  "last_at": "2026-12-02T13:06:57.869205+00:00",
+  "employers": {
+   "taldykorgan:алтын алма": "2026-12-02T13:06:57.869205+00:00"
+  },
   "pins": [],
   "app_on": "2026-12-02",
   "app_pin": {
@@ -12492,6 +12541,7 @@
     "views": null,
     "share": null
    }
-  ]
+  ],
+  "slot": "2026-12-02T18"
  }
 }

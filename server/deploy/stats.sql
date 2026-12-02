@@ -187,7 +187,7 @@ CREATE TEMP VIEW known AS
   SELECT v.id AS vacancy_id, v.title, e.id AS employer_id, e.name AS employer, p.name AS venue
   FROM employer_vacancies v JOIN venues p ON p.id = v.venue_id JOIN employers e ON e.id = p.employer_id;
 
-SELECT '--- топ-30 вакансий по контактам за 7 дней (total = direct + out + to_app; with_profile — из них отклики с профилем) ---' AS '';
+SELECT '--- топ-100 вакансий по контактам за 7 дней (total = direct + out + to_app; with_profile — из них отклики с профилем) ---' AS '';
 -- direct — написали или позвонили работодателю напрямую (wa, call, tg); out — ушли к его объявлению на hh.kz,
 -- OLX, в исходный пост или в бота (hh, olx, orig, bot, take); to_app — перешли с сайта в приложение (app, pf).
 -- «—» вместо названий — вакансии нет в CRM.
@@ -202,7 +202,7 @@ SELECT x.vacancy_id,
   coalesce(substr(k.venue, 1, 40), '—') AS venue
 FROM touches x LEFT JOIN known k ON k.vacancy_id = x.vacancy_id
 WHERE x.day >= date('now', '+5 hours', '-6 days')
-GROUP BY x.vacancy_id ORDER BY total DESC, x.vacancy_id LIMIT 30;
+GROUP BY x.vacancy_id ORDER BY total DESC, x.vacancy_id LIMIT 100;
 
 SELECT '--- топ-30 работодателей по контактам за 14 дней (те же столбцы; только вакансии, которые есть в CRM) ---' AS '';
 -- Кому из работодателей звонить первым: direct — число для разговора «через vacante вам написали или

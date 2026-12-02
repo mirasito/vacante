@@ -347,6 +347,25 @@ export function applyIntro(job) {
   );
 }
 
+// Есть профиль Vacante: отклик одним касанием. preview — что сервер отдал по /internal/apply-card без записи
+export function profileApplyIntro(job, preview) {
+  const extra = [preview.video ? "ссылку на профиль с кружком" : "ссылку на профиль", preview.phone ? `номер ${esc(preview.phone)}` : null]
+    .filter(Boolean)
+    .join(" и ");
+  return (
+    `Отклик на вакансию:\n\n${card(job)}\n\n` +
+    `У вас есть профиль Vacante. Работодатель получит сообщение:\n\n<i>${esc(preview.card)}</i>\n\nи ${extra}.`
+  );
+}
+
+export const profileApplyKeyboard = (id) => [
+  [{ text: "👤 Отправить профиль", callback_data: `ap:${id}` }],
+  [{ text: "✍️ Написать о себе", callback_data: `aw:${id}` }],
+];
+
+export const PROFILE_SENT =
+  "✅ Профиль отправлен работодателю, он свяжется с вами сам.\n\nОтклик сохранён в приложении Vacante, во вкладке «Мои»: там видно, открыл ли работодатель профиль.";
+
 export const CONTACT_KEYBOARD = {
   keyboard: [[{ text: "📱 Отправить мой номер", request_contact: true }]],
   resize_keyboard: true,

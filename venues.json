@@ -4958,6 +4958,13 @@
   "avatar": "c97819f85d9909d4.jpg",
   "avatar_source": "website"
  },
+ "aktobe:актобе саулет": {
+  "name": "Актобе-Саулет",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
+ },
  "aktobe:актюбинская медная компания": {
   "name": "Актюбинская Медная Компания",
   "city": "aktobe",
@@ -5331,6 +5338,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-08T12:43:42+00:00"
+ },
+ "aktobe:джумагазина": {
+  "name": "ДЖУМАГАЗИНА",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
  },
  "aktobe:джусупов с н": {
   "name": "ДЖУСУПОВ С.Н.",
@@ -5708,6 +5722,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T06:45:02+00:00"
+ },
+ "aktobe:минимаркет хадиша": {
+  "name": "Минимаркет Хадиша",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00",
+  "instagram": "minimarket_hadisha",
+  "source": "https://2gis.kz/aktobe/firm/70000001039328044"
  },
  "aktobe:мир телевизоров": {
   "name": "Мир телевизоров",
@@ -25118,6 +25141,15 @@
   "v": 3,
   "checked_at": "2026-10-29T10:46:00+00:00"
  },
+ "almaty:suleon auto": {
+  "name": "SULEON AUTO",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00",
+  "instagram": "suleon.auto",
+  "source": "https://2gis.kz/almaty/firm/70000001080282545"
+ },
  "almaty:suleyman": {
   "name": "Suleyman",
   "city": "almaty",
@@ -26692,6 +26724,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:valmo kz валмо кз": {
+  "name": "Valmo KZ (Валмо КЗ)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00",
+  "instagram": "valmo_kazakhstan",
+  "source": "https://2gis.kz/almaty/firm/70000001090234004"
  },
  "almaty:vanilla collection": {
   "name": "Vanilla Collection",
@@ -46093,6 +46134,13 @@
   "v": 3,
   "checked_at": "2026-11-05T08:45:21+00:00"
  },
+ "astana:arlan": {
+  "name": "Arlan",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
+ },
  "astana:arlan gts": {
   "name": "Arlan GTS",
   "city": "astana",
@@ -49174,6 +49222,20 @@
   "website": "https://site.euroelectric.kz/ru",
   "source": "https://2gis.kz/astana/firm/70000001018066283",
   "avatar_checked_at": "2026-11-30T14:43:40+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "astana:europa furs": {
+  "name": "EUROPA FURS",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00",
+  "instagram": "europafurs_astana",
+  "website": "https://europafurs.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001044513989",
+  "avatar_checked_at": "2026-12-02T16:44:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -58522,6 +58584,13 @@
   "v": 3,
   "checked_at": "2026-11-12T03:44:21+00:00"
  },
+ "astana:адал 2010": {
+  "name": "ТОО Адал 2010",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
+ },
  "astana:адвокат игубаев дастан хасенович": {
   "name": "Адвокат Игубаев Дастан Хасенович",
   "city": "astana",
@@ -66734,6 +66803,13 @@
   "v": 3,
   "checked_at": "2026-11-04T00:43:58+00:00"
  },
+ "astana:сактаганов касымхан киикбаевич": {
+  "name": "САКТАГАНОВ КАСЫМХАН КИИКБАЕВИЧ",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
+ },
  "astana:салават": {
   "name": "Салават",
   "city": "astana",
@@ -73542,6 +73618,13 @@
    "website"
   ]
  },
+ "atyrau:шынгыс сервис трейд": {
+  "name": "Шынгыс - Сервис Трейд",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
+ },
  "atyrau:щадилов м в": {
   "name": "Щадилов М.В.",
   "city": "atyrau",
@@ -77696,6 +77779,13 @@
   "v": 3,
   "checked_at": "2026-11-27T07:46:33+00:00"
  },
+ "karaganda:охранная фирма барс астана 7": {
+  "name": "Охранная фирма Барс- Астана 7",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
+ },
  "karaganda:пакт": {
   "name": "ПАКТ",
   "city": "karaganda",
@@ -79964,6 +80054,22 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-30T13:45:24+00:00"
+ },
+ "kokshetau:обувная фабрика альби": {
+  "name": "Обувная фабрика Альби",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00",
+  "instagram": "albe_shoes",
+  "website": "https://albe.kz/",
+  "source": "https://2gis.kz/kokshetau/firm/70000001033361006",
+  "avatar_checked_at": "2026-12-02T16:44:50+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "79da71ef145d6dbc.jpg",
+  "avatar_source": "website"
  },
  "kokshetau:омельян и а": {
   "name": "Омельян И.А.",
@@ -82638,6 +82744,21 @@
   "v": 3,
   "checked_at": "2026-11-12T17:43:50+00:00"
  },
+ "kostanay:межрегионэнерготранзит": {
+  "name": "Межрегионэнерготранзит",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00",
+  "website": "https://mret.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001035179388",
+  "avatar_checked_at": "2026-12-02T16:44:50+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "4e7c6f7ab04c07a4.jpg",
+  "avatar_source": "website"
+ },
  "kostanay:мжэк prestige": {
   "name": "МжэК Prestige",
   "city": "kostanay",
@@ -83113,6 +83234,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kostanay:сск": {
+  "name": "ССК",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
  },
  "kostanay:стеклоцентр 2021": {
   "name": "СТЕКЛОЦЕНТР-2021",
@@ -85239,6 +85367,13 @@
   "instagram": "zmk_trade.pvl",
   "source": "https://2gis.kz/pavlodar/firm/70000001044403245"
  },
+ "pavlodar:автобусный парк 1": {
+  "name": "Автобусный парк №1",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
+ },
  "pavlodar:автоцентр бавария павлодар": {
   "name": "Автоцентр Бавария Павлодар",
   "city": "pavlodar",
@@ -86587,6 +86722,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-05T03:44:22+00:00"
+ },
+ "pavlodar:торайгыров университет": {
+  "name": "Торайгыров университет",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00",
+  "instagram": "toraighyrov.university",
+  "website": "https://tou.edu.kz/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001018654542",
+  "avatar_checked_at": "2026-12-02T16:44:50+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "pavlodar:торг инфо kz": {
   "name": "Торг-Инфо KZ",
@@ -93227,6 +93376,13 @@
   "v": 3,
   "checked_at": "2026-11-08T08:43:15+00:00"
  },
+ "shymkent:omniserv": {
+  "name": "Omniserv",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
+ },
  "shymkent:optimus kz": {
   "name": "Optimus kz",
   "city": "shymkent",
@@ -94578,6 +94734,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-01T13:46:28+00:00"
+ },
+ "shymkent:ескендирова молдир": {
+  "name": "ИП ЕСКЕНДИРОВА МОЛДИР",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
  },
  "shymkent:есть сыр сыроварня": {
   "name": "“Есть сыр” сыроварня",
@@ -97221,6 +97384,15 @@
   "v": 3,
   "checked_at": "2026-11-01T20:43:30+00:00"
  },
+ "taraz:sinsay": {
+  "name": "SinSay",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00",
+  "instagram": "sinsaykz",
+  "source": "https://2gis.kz/taraz/firm/70000001051429320"
+ },
  "taraz:skill hub": {
   "name": "Skill Hub",
   "city": "taraz",
@@ -97853,6 +98025,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "taraz:средняя школа 14 имени м макатаева": {
+  "name": "Средняя школа №14 имени М.Макатаева",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T16:44:49+00:00"
  },
  "taraz:табер трейд кз сеть магазинов подружка": {
   "name": "ТАБЕР ТРЕЙД КЗ (сеть магазинов Подружка)",

@@ -233,7 +233,11 @@ export type SheetStep =
   | 'close_done'
   | 'resume'
   | 'offer'
-  | 'offer_tap';
+  | 'offer_tap'
+  | 'jobs_ask'
+  | 'jobs_saved'
+  | 'jobs_none'
+  | 'jobs_skip';
 export type SheetKind = 'channel' | 'hh' | 'bot' | 'olx' | 'other';
 
 /**

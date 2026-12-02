@@ -1389,6 +1389,7 @@ function Main() {
               onTried={onTried}
               source={prefs.source}
               anonymous={!telegram() && !account}
+              index={index}
               onSignedIn={() => {
                 // Вошли после отклика с сайта: дальше профиль, отклик с телефона переедет в него
                 setApplying(null);

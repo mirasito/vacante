@@ -19,6 +19,7 @@ import { funnelRoutes } from "./funnel.ts";
 import { surveyRoutes } from "./survey.ts";
 import { goRoutes } from "./go.ts";
 import { businessRoutes, createBusiness } from "./business.ts";
+import { botChatRoutes, createBotChats, type BotChats } from "./botchats.ts";
 import { createCrmBot, type CrmBot } from "./crm-bot.ts";
 import { olxRoutes } from "./olx.ts";
 import { pageRoutes } from "./page.ts";
@@ -46,6 +47,8 @@ export interface Ctx extends Deps {
   crmBot?: CrmBot;
   /** Чаты @manager_vacante через Telegram Business (server/src/business.ts). */
   business?: ReturnType<typeof createBusiness>;
+  /** Переписка бота с работодателями и ответы менеджера им (server/src/botchats.ts). */
+  botChats?: BotChats;
 }
 
 export function createApp(deps: Deps) {
@@ -70,6 +73,7 @@ export function createApp(deps: Deps) {
   };
   ctx.crmBot = createCrmBot(ctx);
   ctx.business = createBusiness(ctx);
+  ctx.botChats = createBotChats(ctx);
   const routes = buildRoutes(ctx);
   const apiHost = hostOf(deps.config.apiOrigin);
   const profileHost = hostOf(deps.config.profileOrigin);
@@ -198,6 +202,7 @@ function buildRoutes(ctx: Ctx): Route[] {
     ...surveyRoutes(ctx),
     ...adminSeekerRoutes(ctx),
     ...(ctx.business ? businessRoutes(ctx, ctx.business) : []),
+    ...(ctx.botChats ? botChatRoutes(ctx, ctx.botChats) : []),
     ...goRoutes(ctx),
     ...pageRoutes(ctx),
   ];

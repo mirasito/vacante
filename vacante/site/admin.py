@@ -154,6 +154,8 @@ def admin_data(data_dir: Path, vacancies: list[Vacancy], channels: dict[str, str
         "seekers_api": f"{SERVER_URL}/admin/seekers",
         # Чаты @manager_vacante через Telegram Business: тоже только с сервера (server/src/business.ts)
         "chats_api": f"{SERVER_URL}/admin/chats",
+        # Переписка бота с работодателями: тоже только с сервера (server/src/botchats.ts)
+        "botchats_api": f"{SERVER_URL}/admin/botchats",
         "logins_api": f"{SERVER_URL}/admin/logins",  # журнал попыток входа в админку (server/src/admin-logins.ts)
         "reports_api": f"{SERVER_URL}/admin/reports",  # жалобы соискателей на вакансии (server/src/reports.ts)
         "survey_api": f"{SERVER_URL}/admin/survey",  # опрос соискателей: ответы и тексты своими словами (server/src/survey.ts)

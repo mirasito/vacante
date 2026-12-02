@@ -8,7 +8,7 @@ import * as shift from "./shift.js";
 import { FIELD_NAMES, tidyJob } from "./tidy.js";
 import { answerCallback, edit, screen, send, tg } from "./telegram.js";
 import { postPay } from "./payments.js";
-import { HELP } from "./texts.js";
+import { freeText } from "./botlog.js";
 
 const postIntro = (price) =>
   `Нет текста — ответьте на вопросы ниже, это пара минут. Вакансия выйдет${price ? ` за ${job.money(price)}` : ""} ` +
@@ -162,8 +162,9 @@ export async function postAnswer(env, m, d) {
   const chatId = m.chat.id;
   const draft = await getJob(env, d.job_id);
   if (!draft || draft.status !== "draft") {
+    // Анкета уже отправлена (ждёт оплаты или проверки): это вопрос своими словами, его видит менеджер (botlog.js)
     await endDialog(env, chatId);
-    return send(env, chatId, HELP);
+    return freeText(env, m);
   }
   if (!draft.step) return send(env, chatId, ...screen(await preview(env, chatId, draft))); // анкета заполнена, ждём кнопку
   const askAgain = () => job.askScreen(job.stepsFor(draft).find((s) => s.field === draft.step)).keyboard;

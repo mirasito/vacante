@@ -1,0 +1,171 @@
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import { after, test } from "node:test";
+
+import { ACK_EVERY_MS, FORWARD_MARK, jobLine } from "../src/botchats.ts";
+import { NOW, startServer, TOKEN, type TestServer } from "./helpers.ts";
+
+const KEY = "cd".repeat(32);
+const admin = { authorization: `Bearer ${KEY}` };
+const internal = { authorization: `Bearer ${createHmac("sha256", TOKEN).update("vacante-server-internal").digest("hex")}` };
+const OWNER = { id: 500, is_bot: false, first_name: "Vacante", username: "manager_vacante" };
+const EMPLOYER = 7058;
+const JOBS = [
+  { id: 59, title: "Воспитатель", status: "draft", step: "address", pro: 0, kind: "vacancy" },
+  { id: 58, title: "Воспитатель", status: "payment", step: null, pro: 0, kind: "vacancy" },
+];
+
+const started: TestServer[] = [];
+after(async () => {
+  for (const s of started) await s.close().catch(() => undefined);
+});
+
+async function setup({ connected = true } = {}) {
+  let clock = NOW;
+  const s = await startServer({ now: () => clock }, { CRM_KEY: KEY });
+  started.push(s);
+  const tg = async (update: unknown) => {
+    const r = await s.call("POST", "/internal/telegram", { headers: internal, body: update });
+    await s.idle();
+    return r;
+  };
+  if (connected) {
+    await tg({ business_connection: { id: "conn1", user: OWNER, user_chat_id: OWNER.id, date: NOW / 1000, rights: { can_reply: true }, is_enabled: true } });
+  }
+  return {
+    s,
+    tg,
+    tick: (ms: number) => void (clock += ms),
+    log: (body: unknown) => s.call("POST", "/internal/botlog", { headers: internal, body }),
+    forward: (body: Record<string, unknown>) =>
+      s.call("POST", "/internal/botforward", { headers: internal, body: { chat_id: EMPLOYER, name: "Айгуль", jobs: JOBS, ...body } }),
+    list: async () => (await s.call("GET", "/admin/botchats", { headers: admin })).json,
+    chat: async (id: number) => (await s.call("GET", `/admin/botchats/${id}`, { headers: admin })).json,
+    sentTo: (chatId: number) => s.sent.filter((x) => x.method === "sendMessage" && x.body.chat_id === chatId),
+  };
+}
+
+test("переписка бота с работодателем сохраняется и видна в админке по порядку", async () => {
+  const t = await setup();
+  const at = (sec: number) => new Date(NOW - 60_000 + sec * 1000).toISOString();
+  const r = await t.log({
+    chats: [
+      {
+        chat_id: EMPLOYER,
+        name: "Айгуль",
+        username: "aigul_sad",
+        jobs: JOBS,
+        messages: [
+          { author: "employer", kind: "button", text: "💳 Оплатить 1 000 ₸", at: at(1) },
+          { author: "bot", kind: "text", text: "Переведите 1 000 ₸ на Kaspi", buttons: "Я оплатил · Назад", at: at(2) },
+          { author: "employer", kind: "text", text: "а можно счёт?", at: at(3) },
+          { author: "nobody", text: "не пишем" },
+        ],
+      },
+      { chat_id: -100123, messages: [{ author: "bot", text: "канал не пишем" }] },
+    ],
+  });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json, { chats: 1, messages: 3 });
+  // Второй раз без имени и вакансий: старые не затираются
+  await t.log({ chats: [{ chat_id: EMPLOYER, messages: [{ author: "bot", kind: "edit", text: "Ждём оплату", at: at(4) }] }] });
+
+  const list = await t.list();
+  assert.equal(list.connected, true);
+  assert.equal(list.chats.length, 1);
+  const row = list.chats[0];
+  assert.equal(row.name, "Айгуль");
+  assert.equal(row.username, "aigul_sad");
+  assert.equal(row.count, 4);
+  assert.deepEqual(row.jobs.map((j: { id: number }) => j.id), [59, 58]);
+  assert.deepEqual(row.last, { author: "bot", kind: "edit", text: "Ждём оплату" });
+  assert.equal(row.last_in_at, at(3));
+  assert.equal(row.waiting, false);
+
+  const { messages } = await t.chat(row.id);
+  assert.deepEqual(messages.map((m: { author: string; kind: string }) => `${m.author}:${m.kind}`), [
+    "employer:button", "bot:text", "employer:text", "bot:edit",
+  ]);
+  assert.equal(messages[1].buttons, "Я оплатил · Назад");
+
+  // Без пароля админки и без ключа бота — нельзя
+  assert.equal((await t.s.call("GET", "/admin/botchats")).status, 403);
+  assert.equal((await t.s.call("POST", "/internal/botlog", { body: { chats: [] } })).status, 403);
+});
+
+test("сообщение работодателя своими словами уходит в @manager_vacante, ответ менеджера — работодателю", async () => {
+  const t = await setup();
+  const r = await t.forward({ kind: "text", text: "Я оплатил, когда выйдет?", message_id: 41 });
+  assert.deepEqual(r.json, { forwarded: true, ack: true });
+  const card = t.sentTo(OWNER.id).at(-1)!;
+  const text = String(card.body.text);
+  assert.ok(text.startsWith(FORWARD_MARK));
+  assert.match(text, /Айгуль/);
+  assert.match(text, /№59 «Воспитатель», черновик, остановился на вопросе «адрес»/);
+  assert.match(text, /№58 «Воспитатель», ждёт оплаты/);
+  assert.match(text, /Я оплатил, когда выйдет\?/);
+  const cardId = t.s.sent.indexOf(card) + 1; // поддельный Telegram выдаёт message_id по порядку вызовов
+
+  // Второе сообщение подряд тоже пересылается, но «Передал менеджеру» работодателю повторно не нужно
+  assert.deepEqual((await t.forward({ kind: "text", text: "Алло" })).json, { forwarded: true, ack: false });
+  t.tick(ACK_EVERY_MS);
+  assert.deepEqual((await t.forward({ kind: "text", text: "Ау" })).json, { forwarded: true, ack: true });
+
+  let row = (await t.list()).chats[0];
+  assert.equal(row.waiting, true);
+
+  // Чужой отвечает на пересланное — не передаём
+  await t.tg({ message: { message_id: 900, from: { id: 777, first_name: "Кто-то" }, chat: { id: 777, type: "private" }, text: "привет", reply_to_message: { message_id: cardId, text } } });
+  assert.equal(t.sentTo(EMPLOYER).length, 0);
+  assert.match(String(t.sentTo(777).at(-1)!.body.text), /только аккаунт @manager_vacante/);
+
+  // Менеджер отвечает: работодателю приходит от бота, в админке — ответ менеджера
+  const res = await t.tg({
+    message: { message_id: 901, from: { id: OWNER.id, first_name: "Vacante" }, chat: { id: OWNER.id, type: "private" }, text: "Здравствуйте! Оплату видим, выйдет сегодня.", reply_to_message: { message_id: cardId, text } },
+  });
+  assert.equal(res.json.handled, true);
+  const delivered = t.sentTo(EMPLOYER);
+  assert.equal(delivered.length, 1);
+  assert.equal(delivered[0]!.body.text, "💬 Менеджер vacante.kz:\n\nЗдравствуйте! Оплату видим, выйдет сегодня.");
+  assert.match(String(t.sentTo(OWNER.id).at(-1)!.body.text), /^✅ Отправил: Айгуль/);
+  row = (await t.list()).chats[0];
+  assert.equal(row.waiting, false);
+  assert.deepEqual(row.last, { author: "manager", kind: "text", text: "Здравствуйте! Оплату видим, выйдет сегодня." });
+
+  // Ответ не на пересланное и без карточки — не наш
+  const other = await t.tg({ message: { message_id: 902, from: { id: OWNER.id, first_name: "Vacante" }, chat: { id: OWNER.id, type: "private" }, text: "просто текст" } });
+  assert.equal(other.json.handled, false);
+});
+
+test("фото от работодателя: карточка и копия под ней", async () => {
+  const t = await setup();
+  await t.forward({ kind: "photo", text: "чек", message_id: 55 });
+  const copy = t.s.sent.find((x) => x.method === "copyMessage")!;
+  assert.equal(copy.body.chat_id, OWNER.id);
+  assert.equal(copy.body.from_chat_id, EMPLOYER);
+  assert.equal(copy.body.message_id, 55);
+  assert.match(String(t.sentTo(OWNER.id).at(-1)!.body.text), /\[photo\] чек \(ниже\)/);
+});
+
+test("без подключённого @manager_vacante бот отвечает сам, как раньше", async () => {
+  const t = await setup({ connected: false });
+  assert.deepEqual((await t.forward({ kind: "text", text: "здравствуйте" })).json, { forwarded: false });
+  assert.equal(t.s.sent.length, 0);
+});
+
+test("ответ работодателю из админки", async () => {
+  const t = await setup();
+  await t.log({ chats: [{ chat_id: EMPLOYER, name: "Айгуль", jobs: JOBS, messages: [{ author: "employer", text: "вопрос", at: new Date(NOW).toISOString() }] }] });
+  const id = (await t.list()).chats[0].id;
+  const r = await t.s.call("POST", `/admin/botchats/${id}/reply`, { headers: admin, body: { text: "Ответ из админки" } });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.messages.at(-1).author, "manager");
+  assert.equal(t.sentTo(EMPLOYER).at(-1)!.body.text, "💬 Менеджер vacante.kz:\n\nОтвет из админки");
+  assert.equal((await t.s.call("POST", `/admin/botchats/${id}/reply`, { headers: admin, body: { text: " " } })).status, 400);
+  assert.equal((await t.s.call("POST", `/admin/botchats/${id}/reply`, { body: { text: "x" } })).status, 403);
+});
+
+test("строка вакансии в пересланном сообщении", () => {
+  assert.equal(jobLine({ id: 3, title: "Повар", status: "approved", step: null, pro: 1, kind: "vacancy" }), "№3 «Повар», опубликована, Про");
+  assert.equal(jobLine({ id: 4, title: null, status: "draft", step: "date", pro: 0, kind: "shift" }), "№4 (смена), черновик, остановился на вопросе «дата»");
+});

@@ -7,6 +7,7 @@
 // Ещё воркер раз в час будит это обновление, если расписание GitHub его пропустило (cron.js).
 // Профили соискателей хранит сервер в Казахстане: что касается профиля, бот передаёт ему (server.js).
 import { applyAnswer, applyButton, startApply } from "./applying.js";
+import { freeText, noteUpdate, scope } from "./botlog.js";
 import { cabinetApi, cors } from "./cabinet.js";
 import { cleanTries, crmApi, jobsApi } from "./crm.js";
 import { wakeDaily, wakeUpdate } from "./cron.js";
@@ -64,55 +65,74 @@ const SERVER_COMMAND = /^\/(otkliki|napominaniya|company)(@\w+)?$/;
 
 // Ответы на вопросы сервера: о компании («🏠 Новое заведение», «🔎 Поиск компании») и на опрос своими словами
 // (SURVEY_ASK в server/src/survey.ts)
-const SERVER_REPLY = /^(🏠 Новое заведение|🔎 Поиск компании|✍️ Ответ на опрос|✍️ Сауалнамаға жауап)/;
+// и ответы @manager_vacante на пересланное сообщение работодателя (FORWARD_MARK в server/src/botchats.ts)
+const SERVER_REPLY = /^(🏠 Новое заведение|🔎 Поиск компании|✍️ Ответ на опрос|✍️ Сауалнамаға жауап|✉️ Работодатель написал боту)/;
 
 export default {
+  // Переписка с работодателями (botlog.js): всё, что бот отправил за этот запрос, уходит серверу после ответа
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    if (request.method === "POST" && url.pathname === "/api/moderate") return moderationApi(request, env, ctx);
-    if (url.pathname === "/api/crm") return crmApi(request, env);  // CRM заведений в админке сайта
-    if (url.pathname === "/api/jobs") return jobsApi(request, env);  // кто размещал вакансии, там же
-    if (url.pathname === "/api/cabinet") return cabinetApi(request, env, ctx);  // кабинет работодателя в приложении
-    if (url.pathname === "/api/post") return postApi(request, env, cors(request, env), ctx);  // форма размещения на сайте
-    if (url.pathname === "/api/login") {  // вход на сайт через бота, см. login.js
-      const headers = cors(request, env);
-      return request.method === "OPTIONS" ? new Response(null, { status: 204, headers }) : loginApi(request, env, headers);
-    }
-    if (request.method === "POST" && url.pathname === "/internal/report") return reportApi(request, env);  // жалобы из приложения
-    if (request.method !== "POST" || url.pathname !== "/telegram") {
-      return new Response("vacante.kz bot", { status: 200 });
-    }
-    const secret = await bot.webhookSecret(env.TELEGRAM_BOT_TOKEN);
-    if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== secret) {
-      return new Response("forbidden", { status: 403 });
-    }
+    const s = scope(env, ctx);
     try {
-      await handle(await request.json(), env, ctx);
-    } catch (err) {
-      console.error(err && err.stack ? err.stack : err);
+      return await route(request, s.env, s.ctx);
+    } finally {
+      if (s.flush) ctx.waitUntil(s.flush());
     }
-    return new Response("ok"); // всегда 200, иначе Telegram будет повторять то же обновление
   },
 
   // Раз в час (crons в wrangler.toml): подстраховка расписания GitHub, см. cron.js
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(wakeUpdate(env).then((result) => console.log(`update.yml: ${result}`)));
-    // Утренние ролики и черновик поста: расписания GitHub у них нет, запускает только этот будильник
-    ctx.waitUntil(wakeDaily(env).then((result) => console.log(`утро: ${JSON.stringify(result)}`)));
-    // Смены: напоминания, вопрос «кто пришёл» и закрытие прошедших
-    ctx.waitUntil(shiftCron(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
-    // Напоминание тем, кто бросил анкету работодателя
-    ctx.waitUntil(nudgeDrafts(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
-    // Напоминание тем, кто начал настраивать подписку и не включил её
-    ctx.waitUntil(nudgeSubscribers(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
-    // Итог тарифа Про тем, у кого срок закончился
-    ctx.waitUntil(proReports(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
-    // Старые коды входа на сайт: каждый POST /api/login только добавляет строку, чистим здесь
-    ctx.waitUntil(cleanLogins(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
-    // Счётчики неверных паролей админки с кончившимся окном
-    ctx.waitUntil(cleanTries(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
+    const s = scope(env, ctx);
+    wake(s.env, s.ctx);
+    if (s.flush) ctx.waitUntil(s.flush());
   },
 };
+
+async function route(request, env, ctx) {
+  const url = new URL(request.url);
+  if (request.method === "POST" && url.pathname === "/api/moderate") return moderationApi(request, env, ctx);
+  if (url.pathname === "/api/crm") return crmApi(request, env);  // CRM заведений в админке сайта
+  if (url.pathname === "/api/jobs") return jobsApi(request, env);  // кто размещал вакансии, там же
+  if (url.pathname === "/api/cabinet") return cabinetApi(request, env, ctx);  // кабинет работодателя в приложении
+  if (url.pathname === "/api/post") return postApi(request, env, cors(request, env), ctx);  // форма размещения на сайте
+  if (url.pathname === "/api/login") {  // вход на сайт через бота, см. login.js
+    const headers = cors(request, env);
+    return request.method === "OPTIONS" ? new Response(null, { status: 204, headers }) : loginApi(request, env, headers);
+  }
+  if (request.method === "POST" && url.pathname === "/internal/report") return reportApi(request, env);  // жалобы из приложения
+  if (request.method !== "POST" || url.pathname !== "/telegram") {
+    return new Response("vacante.kz bot", { status: 200 });
+  }
+  const secret = await bot.webhookSecret(env.TELEGRAM_BOT_TOKEN);
+  if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== secret) {
+    return new Response("forbidden", { status: 403 });
+  }
+  try {
+    const update = await request.json();
+    noteUpdate(env, update);
+    await handle(update, env, ctx);
+  } catch (err) {
+    console.error(err && err.stack ? err.stack : err);
+  }
+  return new Response("ok"); // всегда 200, иначе Telegram будет повторять то же обновление
+}
+
+function wake(env, ctx) {
+  ctx.waitUntil(wakeUpdate(env).then((result) => console.log(`update.yml: ${result}`)));
+  // Утренние ролики и черновик поста: расписания GitHub у них нет, запускает только этот будильник
+  ctx.waitUntil(wakeDaily(env).then((result) => console.log(`утро: ${JSON.stringify(result)}`)));
+  // Смены: напоминания, вопрос «кто пришёл» и закрытие прошедших
+  ctx.waitUntil(shiftCron(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
+  // Напоминание тем, кто бросил анкету работодателя
+  ctx.waitUntil(nudgeDrafts(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
+  // Напоминание тем, кто начал настраивать подписку и не включил её
+  ctx.waitUntil(nudgeSubscribers(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
+  // Итог тарифа Про тем, у кого срок закончился
+  ctx.waitUntil(proReports(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
+  // Старые коды входа на сайт: каждый POST /api/login только добавляет строку, чистим здесь
+  ctx.waitUntil(cleanLogins(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
+  // Счётчики неверных паролей админки с кончившимся окном
+  ctx.waitUntil(cleanTries(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
+}
 
 // Обновления Telegram Business: личные чаты аккаунта @manager_vacante, к которому подключён бот
 const BUSINESS = ["business_connection", "business_message", "edited_business_message", "deleted_business_messages"];
@@ -182,7 +202,8 @@ async function onMessage(m, env) {
     if (d && d.mode === "apply") return applyAnswer(env, m, d);
     if (d && d.mode === "take") return takeAnswer(env, m, d);
     if (d && d.mode === "invoice") return invoiceAnswer(env, m, d);
-    return send(env, chatId, HELP);
+    // Своими словами: работодателю передаём менеджеру, остальным подсказка (botlog.js)
+    return freeText(env, m);
   }
   await endDialog(env, chatId); // любая команда прерывает анкету или отклик
   const name = command.split("@")[0];

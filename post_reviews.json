@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T16:58:32+00:00",
+ "updated_at": "2026-12-02T17:58:41+00:00",
  "reviews": {
   "rabotaalmatyyyy-15229": {
    "verdict": "approve",
@@ -2812,17 +2812,6 @@
    "at": "2026-11-13T08:57:45+00:00",
    "fields": {
     "address": "ул. Абая, 69"
-   }
-  },
-  "vakansii_rabota_atyrau-50164": {
-   "verdict": "approve",
-   "at": "2026-11-13T08:57:45+00:00",
-   "fields": {
-    "employer": null,
-    "salary_min": 550000,
-    "salary_max": 900000,
-    "salary_period": "month",
-    "schedule": "5 дней в неделю"
    }
   },
   "vakansii_rabota_atyrau-50161": {
@@ -28234,6 +28223,85 @@
     "schedule": "5/2, по 8 часов",
     "address": "ул. Ыбырая Алтынсарина, 21"
    }
+  },
+  "hh-140093975": {
+   "verdict": "approve",
+   "at": "2026-12-02T17:58:41+00:00",
+   "fields": {
+    "employer": "ИП Бисенева Л. Х.",
+    "schedule": "6/1, 5/2 или 2/2, по 12 часов",
+    "address": "ул. Сабита Муканова, 130"
+   }
+  },
+  "rabota4shymkent-4872": {
+   "verdict": "approve",
+   "at": "2026-12-02T17:58:41+00:00",
+   "fields": {
+    "title": "Грузчик, водитель погрузчика",
+    "address": "Сайрамское шоссе, 4"
+   }
+  },
+  "rabota4shymkent-4873": {
+   "verdict": "approve",
+   "at": "2026-12-02T17:58:41+00:00",
+   "fields": {
+    "title": "Грузчик на мусоровоз",
+    "employer": "Clean Village",
+    "address": "ул. Бекзата Саттарханова, 2А"
+   }
+  },
+  "rabota4atyrau-2220": {
+   "verdict": "reject",
+   "at": "2026-12-02T17:58:41+00:00",
+   "reason": "Повтор: Sportform, продавец-консультант 180–190 тыс. вышел в канал 01.12 (vakansii_rabota_atyrau-50488)"
+  },
+  "rabota_semey_official-7131": {
+   "verdict": "reject",
+   "at": "2026-12-02T17:58:41+00:00",
+   "reason": "Мало сведений: только кафе и график, нет зарплаты и адреса"
+  },
+  "rabota4kostanay-2620": {
+   "verdict": "reject",
+   "at": "2026-12-02T17:58:41+00:00",
+   "reason": "Мало сведений: подработка помощницей по дому без зарплаты и графика, работодатель «ССК» без пояснений"
+  },
+  "rabota4kostanay-2604": {
+   "verdict": "approve",
+   "at": "2026-12-02T17:58:41+00:00",
+   "fields": {
+    "title": "Кондитер, мастер-повар",
+    "employer": null,
+    "address": "ул. Гашека, 7"
+   }
+  },
+  "hh-140022261": {
+   "verdict": "reject",
+   "at": "2026-12-02T17:58:41+00:00",
+   "reason": "Работа в Акжаикском районе, а не в Уральске"
+  },
+  "hh-139139106": {
+   "verdict": "approve",
+   "at": "2026-12-02T17:58:41+00:00",
+   "fields": {
+    "title": "Администратор медицинского центра",
+    "schedule": "5/2, по 11 часов",
+    "address": "ул. Интернациональная, 90"
+   }
+  },
+  "rabota4taraz-1478": {
+   "verdict": "approve",
+   "at": "2026-12-02T17:58:41+00:00",
+   "fields": {
+    "title": "Сотрудник для ревизии в магазин",
+    "employer": "Sinsay",
+    "schedule": "ночью",
+    "address": "ТРЦ «Тараз Март»"
+   }
+  },
+  "rabota4taraz-1482": {
+   "verdict": "reject",
+   "at": "2026-12-02T17:58:41+00:00",
+   "reason": "Мало сведений: нет зарплаты и адреса, только название базара"
   }
  }
 }

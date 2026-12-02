@@ -1,0 +1,38 @@
+# Разовое сообщение от бота работодателям, чьи вакансии остановились на оплате (vacante/write_employers.py).
+# Только вручную: Actions → «Написать работодателям» → Run workflow. Без галочки «Отправить» только показывает,
+# кому бот напишет. В логе номер вакансии и итог, без названий, имён и chat_id.
+name: Написать работодателям
+
+on:
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "payment — все на оплате, или номера вакансий через запятую"
+        default: "payment"
+      send:
+        description: "Отправить"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install --quiet .
+      - name: Написать
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          JOBS: ${{ inputs.jobs }}
+          SEND: ${{ inputs.send }}
+        run: python -m vacante.write_employers

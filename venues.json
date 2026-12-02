@@ -12130,6 +12130,13 @@
    "website"
   ]
  },
+ "almaty:donkarleone_almaty": {
+  "name": "Donkarleone_almaty",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T04:43:49+00:00"
+ },
  "almaty:doorhan": {
   "name": "DoorHan",
   "city": "almaty",
@@ -28485,6 +28492,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-30T12:45:53+00:00"
+ },
+ "almaty:аланс инвест": {
+  "name": "Аланс Инвест",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T04:43:49+00:00"
  },
  "almaty:алатау": {
   "name": "Алатау",
@@ -91264,6 +91278,13 @@
   "instagram": "main_energy_group_etl",
   "source": "https://2gis.kz/shymkent/firm/70000001103677001"
  },
+ "shymkent:maneken kz": {
+  "name": "Maneken.kz",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T04:43:49+00:00"
+ },
  "shymkent:marai e7 group марай е7 групп": {
   "name": "MARAI E7 GROUP (МАРАЙ Е7 ГРУПП)",
   "city": "shymkent",
@@ -94663,6 +94684,20 @@
   "v": 3,
   "checked_at": "2026-10-31T02:43:59+00:00"
  },
+ "taldykorgan:автотрейд": {
+  "name": "Автотрейд",
+  "city": "taldykorgan",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T04:43:49+00:00"
+ },
+ "taldykorgan:ак construction company": {
+  "name": "АК Construction Company",
+  "city": "taldykorgan",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T04:43:49+00:00"
+ },
  "taldykorgan:алиди казахстан": {
   "name": "АЛИДИ Казахстан",
   "city": "taldykorgan",
@@ -97443,6 +97478,13 @@
   "v": 3,
   "checked_at": "2026-10-31T02:43:59+00:00"
  },
+ "uralsk:pro balans": {
+  "name": "Pro balans",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T04:43:49+00:00"
+ },
  "uralsk:prospekt": {
   "name": "Prospekt",
   "city": "uralsk",
@@ -97946,6 +97988,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-08T09:44:27+00:00"
+ },
+ "uralsk:арматқа": {
+  "name": "Арматқа",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T04:43:49+00:00"
  },
  "uralsk:ассорти": {
   "name": "АССОРТИ",
@@ -101420,6 +101469,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T23:43:10+00:00"
+ },
+ "ust-kamenogorsk:инженер сервис": {
+  "name": "Инженер-сервис",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T04:43:49+00:00"
  },
  "ust-kamenogorsk:инжир": {
   "name": "Инжир",

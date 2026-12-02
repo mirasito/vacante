@@ -12298,5 +12298,130 @@
   ],
   "slot": "2026-12-02T16",
   "digest_on": "2026-12-02"
+ },
+ "uralsk": {
+  "ids": [],
+  "titles": [],
+  "last_at": null,
+  "employers": {},
+  "pins": [],
+  "app_on": "2026-12-02",
+  "app_pin": {
+   "message_id": 9,
+   "at": "2026-12-02T11:16:19+00:00",
+   "pinned": true,
+   "tried_at": "2026-12-02T11:16:19+00:00"
+  },
+  "reach_try": "2026-12-02T16",
+  "reach_on": "2026-12-02",
+  "reach": [
+   {
+    "on": "2026-12-02",
+    "subscribers": 3,
+    "posts": 0,
+    "views": null,
+    "share": null
+   }
+  ]
+ },
+ "petropavlovsk": {
+  "ids": [],
+  "titles": [],
+  "last_at": null,
+  "employers": {},
+  "pins": [],
+  "app_on": "2026-12-02",
+  "app_pin": {
+   "message_id": 6,
+   "at": "2026-12-02T11:16:19+00:00",
+   "pinned": true,
+   "tried_at": "2026-12-02T11:16:19+00:00"
+  },
+  "reach_try": "2026-12-02T16",
+  "reach_on": "2026-12-02",
+  "reach": [
+   {
+    "on": "2026-12-02",
+    "subscribers": 3,
+    "posts": 0,
+    "views": null,
+    "share": null
+   }
+  ]
+ },
+ "taraz": {
+  "ids": [],
+  "titles": [],
+  "last_at": null,
+  "employers": {},
+  "pins": [],
+  "app_on": "2026-12-02",
+  "app_pin": {
+   "message_id": 5,
+   "at": "2026-12-02T11:16:19+00:00",
+   "pinned": true,
+   "tried_at": "2026-12-02T11:16:19+00:00"
+  },
+  "reach_try": "2026-12-02T16",
+  "reach_on": "2026-12-02",
+  "reach": [
+   {
+    "on": "2026-12-02",
+    "subscribers": 3,
+    "posts": 0,
+    "views": null,
+    "share": null
+   }
+  ]
+ },
+ "turkestan": {
+  "ids": [],
+  "titles": [],
+  "last_at": null,
+  "employers": {},
+  "pins": [],
+  "app_on": "2026-12-02",
+  "app_pin": {
+   "message_id": 5,
+   "at": "2026-12-02T11:16:19+00:00",
+   "pinned": true,
+   "tried_at": "2026-12-02T11:16:19+00:00"
+  },
+  "reach_try": "2026-12-02T16",
+  "reach_on": "2026-12-02",
+  "reach": [
+   {
+    "on": "2026-12-02",
+    "subscribers": 3,
+    "posts": 0,
+    "views": null,
+    "share": null
+   }
+  ]
+ },
+ "kokshetau": {
+  "ids": [],
+  "titles": [],
+  "last_at": null,
+  "employers": {},
+  "pins": [],
+  "app_on": "2026-12-02",
+  "app_pin": {
+   "message_id": 5,
+   "at": "2026-12-02T11:16:19+00:00",
+   "pinned": true,
+   "tried_at": "2026-12-02T11:16:19+00:00"
+  },
+  "reach_try": "2026-12-02T16",
+  "reach_on": "2026-12-02",
+  "reach": [
+   {
+    "on": "2026-12-02",
+    "subscribers": 3,
+    "posts": 0,
+    "views": null,
+    "share": null
+   }
+  ]
  }
 }

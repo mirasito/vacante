@@ -16,6 +16,7 @@
 
 import type { Ctx } from "./app.ts";
 import { METHODS, type Method } from "./applications.ts";
+import { clientIp } from "./admin-logins.ts";
 import { adminGuard } from "./auth.ts";
 import type { Db } from "./db.ts";
 import { HttpError, route, type Route } from "./http.ts";
@@ -301,7 +302,7 @@ export function funnelRoutes(ctx: Ctx): Route[] {
   let seenDay = "";
   let seen = new Set<string>();
   let replied = new Map<number, Set<string>>();
-  let sheetSteps = new Map<number, number>();
+  let sheetSteps = new Map<string, number>();
   const startDay = (now: number) => {
     const day = localDay(now);
     if (day === seenDay) return;
@@ -363,9 +364,15 @@ export function funnelRoutes(ctx: Ctx): Route[] {
     }),
 
     // Шаг окна отклика: обезличенное число за день по виду вакансии, способу и тому, есть ли профиль.
-    // Человек не записывается, а предел в день только в памяти процесса
+    // Можно и без входа: на сайте окно отклика открывают без Telegram. Человек не записывается, а предел
+    // в день (по Telegram или, без входа, по адресу) только в памяти процесса
     route("POST", "api", "/me/sheet", async (req) => {
-      const { user } = ctx.auth(req);
+      let key: string;
+      try {
+        key = `u${ctx.auth(req).user.id}`;
+      } catch {
+        key = `ip${clientIp(req)}`;
+      }
       const body = (await req.json<Record<string, unknown>>()) ?? {};
       if (!(SHEET_STEPS as readonly unknown[]).includes(body.step)) throw new HttpError(400, `Поле step: ${SHEET_STEPS.join(", ")}`);
       if (!(SHEET_KINDS as readonly unknown[]).includes(body.vkind)) throw new HttpError(400, `Поле vkind: ${SHEET_KINDS.join(", ")}`);
@@ -375,9 +382,9 @@ export function funnelRoutes(ctx: Ctx): Route[] {
       }
       const now = ctx.now();
       startDay(now);
-      const n = sheetSteps.get(user.id) ?? 0;
+      const n = sheetSteps.get(key) ?? 0;
       if (n < SHEET_PER_DAY) {
-        sheetSteps.set(user.id, n + 1);
+        sheetSteps.set(key, n + 1);
         countSheet(
           ctx.db,
           body.step as SheetStep,

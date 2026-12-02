@@ -247,9 +247,11 @@ export const sendSheetStep = (
   method?: Method | null,
   source?: string,
 ): Promise<void> =>
-  api<unknown>('/me/sheet', {
+  // Без входа тоже: на сайте окно отклика открывают и без Telegram, сервер считает таких по адресу, не записывая его
+  fetch(`${API_URL}/me/sheet`, {
     method: 'POST',
-    body: { step, vkind, who, ...(method ? { method } : {}), ...(source ? { source } : {}) },
+    headers: { ...(authHeader() ? authHeaders(authHeader()!) : {}), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ step, vkind, who, ...(method ? { method } : {}), ...(source ? { source } : {}) }),
   }).then(
     () => undefined,
     () => undefined,

@@ -173,6 +173,10 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
     for v in saved:
         if v.id in dropped:
             rejected[v.id] = quality.dropped_item(v, dropped[v.id])
+    # Точка hh без номера дома — примерная (центр города или района): и у сохранённых раньше вакансий hh
+    for v in vacancies:
+        if v.geo == hh.SOURCE and v.lat is not None and hh.rough_point(v.address):
+            v.approx = True
     if locate is not None:
         # Точку из OpenStreetMap каждый прогон ставит заново кеш геокодера: посты из каналов и так разбираются
         # заново, а сохранённым вакансиям hh и от работодателей так доходит пересчёт точки в кеше

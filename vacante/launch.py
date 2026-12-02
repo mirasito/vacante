@@ -52,6 +52,20 @@ def app_link(param: str) -> str:
     return f"https://t.me/{direct.BOT_USERNAME}?startapp={param}"
 
 
+# Сайт: веб-версия того же приложения (vacante.kz/app), параметр запуска — в адресе, как его передаёт Telegram
+SITE_URL = (os.environ.get("SITE_URL") or "https://vacante.kz").rstrip("/")
+WEB = "web"
+
+
+def open_link(param: str, source: str) -> str:
+    """Ссылка запуска для кнопки: с сайта (метка web…) — веб-версия приложения на самом сайте, без перехода
+    в Telegram; из каналов и бота — мини-приложение в Telegram. С сайта в Telegram доходила треть нажавших
+    меньше (27.11–02.12: 264 нажатия, 173 открытия), а 96% визитов сайта с телефона, из браузера."""
+    if source.startswith(WEB):
+        return f"{SITE_URL}/app/?{urlencode({'tgWebAppStartParam': param})}"
+    return app_link(param)
+
+
 # Сервер в Казахстане: там контакты работодателей из постов и переход /go/<вакансия>/<вид> (server/src/go.ts)
 GO_URL = (os.environ.get("SERVER_URL") or "https://api.vacante.kz").rstrip("/")
 # id вакансии из канала: <канал>-<номер поста>. Только для них сервер умеет найти исходный пост
@@ -77,7 +91,7 @@ def reply_buttons(v: Vacancy, source: str) -> list[tuple[str, str]]:
         query = urlencode({"s": source, "t": (v.title or "")[:80]})
         return [(kind, f"{GO_URL}/go/{v.id}/{GO_KINDS[kind]}?{query}") for kind in kinds]
     param = start_param(source=source, city=v.city, vacancy_id=v.id, apply=True)
-    return [("apply", app_link(param))] if param else []
+    return [("apply", open_link(param, source))] if param else []
 
 
 def apply_link(v: Vacancy, source: str) -> str | None:
@@ -104,6 +118,7 @@ def profile_link(v: Vacancy, source: str) -> str | None:
     if not any(kind != "apply" for kind, _ in reply_buttons(v, source)):
         return None
     param = start_param(source=source + "pf", city=v.city, vacancy_id=v.id, apply=True)
+    # Профиль делают в Telegram (на сайте вход тоже через бота), поэтому и с сайта — сразу в Telegram
     return app_link(param) if param else None
 
 

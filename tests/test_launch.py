@@ -69,15 +69,21 @@ def test_reply_buttons_follow_contacts_of_the_post():
 
 
 def test_reply_button_is_app_link_when_server_cannot_find_the_post():
-    app = [("apply", "https://t.me/vacantekz_bot?startapp=sweb_a_almaty_hh-7")]
+    # С сайта — веб-версия приложения на самом сайте, без перехода в Telegram
+    app = [("apply", "https://vacante.kz/app/?tgWebAppStartParam=sweb_a_almaty_hh-7")]
     # hh.kz и OLX: исходного поста в канале нет, отклик идёт через приложение
     assert reply_buttons(vacancy(id="hh-7", source="hh", contact=[]), "web") == app
     assert reply_buttons(vacancy(id="hh-7", source="olx", contact=["phone"]), "web") == app
+    # Из каналов и бота — мини-приложение в Telegram
+    assert reply_buttons(vacancy(id="hh-7", source="hh", contact=[]), "tg") == [
+        ("apply", "https://t.me/vacantekz_bot?startapp=stg_a_almaty_hh-7")]
+    assert reply_buttons(vacancy(id="hh-7", source="hh", contact=[]), "bot") == [
+        ("apply", "https://t.me/vacantekz_bot?startapp=sbot_a_almaty_hh-7")]
 
 
 def test_reply_button_without_contacts_is_plain_apply():
     assert reply_buttons(vacancy(contact=[]), "web") == [
-        ("apply", "https://t.me/vacantekz_bot?startapp=sweb_a_almaty_chan-5")]
+        ("apply", "https://vacante.kz/app/?tgWebAppStartParam=sweb_a_almaty_chan-5")]
 
 
 def test_no_reply_buttons_for_employer_vacancies_shifts_and_long_links():

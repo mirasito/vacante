@@ -235,8 +235,9 @@ function cleanTitle(raw: string | null): string {
     .trim();
 }
 
+// Без «нашёл/нашла»: пишут и мужчины, и женщины, а текст человек обычно не правит
 const greeting = (title: string) =>
-  title ? `Здравствуйте! Пишу по вакансии «${title}». Нашёл её на vacante.kz` : "Здравствуйте! Пишу по вакансии. Нашёл её на vacante.kz";
+  title ? `Здравствуйте! Пишу по вакансии «${title}» с vacante.kz.` : "Здравствуйте! Пишу по вакансии с vacante.kz.";
 
 /** +77011234567 → +7 701 123 45 67 */
 const pretty = (phone: string) => phone.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, "+7 $1 $2 $3 $4");

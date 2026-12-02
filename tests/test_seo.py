@@ -377,3 +377,11 @@ def test_hh_title_without_address_in_parentheses():
             "employer": {"name": "Хлебный"}}
     assert hh.to_vacancy(item).title == "Пекарь"
     assert hh.to_vacancy({**item, "name": "Повар (2/2)"}).title == "Повар (2/2)"
+
+
+def test_hh_job_posting_is_valid_for_the_hh_publication_term():
+    """Вакансия hh живёт на сайте, пока hh подтверждает, что она открыта, до 30 дней от публикации (store.leaves_at):
+    validThrough — этот предел. Закроют раньше — страница отдаст 404, и для Google объявление тоже закрыто."""
+    v = replace(post(6, "Кафе «Зерно» ищет официанта, 250 000 тг"), id="hh-6", source="hh", employer="Зерно",
+                posted_at="2026-10-27T09:00:00+00:00")
+    assert json.loads(site.job_posting_ld(v, "https://vacante.kz"))["validThrough"] == "2026-11-26T09:00:00+00:00"

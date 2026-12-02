@@ -17,6 +17,14 @@ MAX_AGE_DAYS = 14
 # Вакансия, которую работодатель разместил сам (через бота, сайт или кабинет), живёт дольше: Базовый тариф обещает
 # 30 дней на сайте и в приложении (страница «Работодателям», бот, публичная оферта /oferta/)
 EMPLOYER_DAYS = 30
+# Вакансия hh.kz: на hh она открыта до 30 дней с последней публикации, работодатель может закрыть её раньше.
+# Дольше MAX_AGE_DAYS она остаётся у нас, только пока hh подтверждает, что она открыта (Vacancy.checked_at,
+# vacante.sources.hh.recheck): каждое подтверждение держит её ещё CHECKED_DAYS, но не дольше HH_DAYS от публикации.
+# Раньше все они уходили через 14 дней, хотя на hh были открыты: в декабре 2026 больше половины заходов Google
+# на наши 404 приходилось на такие страницы, а из 10 наших объявлений в Google Jobs 9 были вакансиями hh
+HH_SOURCE = "hh"  # vacante.sources.hh.SOURCE
+HH_DAYS = 30
+CHECKED_DAYS = 4
 
 
 def load_vacancies(data_dir: Path) -> list[Vacancy]:
@@ -71,6 +79,10 @@ def merge(existing: list[Vacancy], incoming: list[Vacancy]) -> list[Vacancy]:
             # hh отдал вакансию ещё раз (перечитывание за две недели): точка на карте берётся свежая
             if known.id == new.id and new.lat is not None:
                 known.lat, known.lon, known.geo, known.approx = new.lat, new.lon, new.geo, new.approx
+            # Работодатель поднял вакансию на hh (или объявление на OLX): дата публикации новая, как у повторов ниже,
+            # значит место ещё открыто
+            if known.id == new.id and new.posted_at > known.posted_at:
+                known.posted_at = new.posted_at
             continue
         twin = by_fp.get(new.fingerprint)
         if twin is None:
@@ -93,12 +105,25 @@ def merge(existing: list[Vacancy], incoming: list[Vacancy]) -> list[Vacancy]:
 
 
 def days_on_site(v: Vacancy, max_age_days: int = MAX_AGE_DAYS) -> int:
-    """Сколько дней вакансия живёт на сайте: от работодателя — EMPLOYER_DAYS, но не меньше общего срока."""
-    return max(max_age_days, EMPLOYER_DAYS) if v.source == EMPLOYER_SOURCE else max_age_days
+    """Сколько дней от публикации вакансия может прожить на сайте: от работодателя — EMPLOYER_DAYS, с hh — HH_DAYS
+    (если hh подтверждает, что она открыта: leaves_at), но не меньше общего срока."""
+    return max(max_age_days, {EMPLOYER_SOURCE: EMPLOYER_DAYS, HH_SOURCE: HH_DAYS}.get(v.source, max_age_days))
+
+
+def leaves_at(v: Vacancy, max_age_days: int = MAX_AGE_DAYS) -> datetime:
+    """Когда вакансия уходит с сайта (без «🔥 Срочно»). Вакансия hh живёт дольше общего срока, только пока hh
+    подтверждает, что она открыта: CHECKED_DAYS от последнего подтверждения, но не дольше HH_DAYS от публикации."""
+    posted = datetime.fromisoformat(v.posted_at)
+    if v.source != HH_SOURCE:
+        return posted + timedelta(days=days_on_site(v, max_age_days))
+    until = posted + timedelta(days=max_age_days)
+    if v.checked_at:
+        confirmed = datetime.fromisoformat(v.checked_at) + timedelta(days=CHECKED_DAYS)
+        until = max(until, min(confirmed, posted + timedelta(days=days_on_site(v, max_age_days))))
+    return until
 
 
 def expire(vacancies: list[Vacancy], max_age_days: int, now: datetime | None = None) -> list[Vacancy]:
     now = now or datetime.now(timezone.utc)
     # Оплаченное «🔥 Срочно» держит вакансию на сайте, даже если она старше срока
-    return [v for v in vacancies
-            if v.posted_at >= (now - timedelta(days=days_on_site(v, max_age_days))).isoformat() or v.is_top(now)]
+    return [v for v in vacancies if leaves_at(v, max_age_days) >= now or v.is_top(now)]

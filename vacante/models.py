@@ -58,6 +58,9 @@ class Vacancy:
     need: int | None = None
     # id работодателя на hh.kz (vacante.sources.hh): по нему CRM работодателей берёт логотип и описание компании
     employer_hh: str | None = None
+    # Когда источник последний раз подтвердил, что вакансия ещё открыта (ISO 8601, UTC): hh по карточке
+    # (vacante.sources.hh.recheck). Держит вакансию hh на сайте дольше общего срока (store.leaves_at)
+    checked_at: str | None = None
 
     def is_top(self, now: datetime) -> bool:
         return self.top_until is not None and datetime.fromisoformat(self.top_until) > now

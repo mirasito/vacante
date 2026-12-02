@@ -69,11 +69,13 @@ def reparse(vacancies: list[Vacancy], cities: dict[str, str | None],
 
 def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fetch=telegram.fetch_channel,
         now: datetime | None = None, direct: list[Vacancy] | None = None, from_hh=hh.collect,
-        locate=None, from_olx=olx.collect) -> dict:
+        locate=None, from_olx=olx.collect, check_hh=hh.recheck) -> dict:
     """direct: одобренные вакансии от работодателей из бота (vacante.direct). None значит, что базу бота
     прочитать не удалось или её нет: тогда такие вакансии на сайте остаются как были.
     from_hh: новые вакансии hh.kz (vacante.sources.hh), None — источник выключен или недоступен.
     from_olx: новые вакансии OLX.kz (vacante.sources.olx), None — источник выключен или OLX не отдал данные.
+    check_hh: открыты ли ещё на hh сохранённые вакансии hh, которым пора уходить (vacante.sources.hh.recheck):
+    {id: дата публикации или None, если закрыта}; None — источник выключен или hh недоступен.
     locate: точки по адресам для вакансий без точки (vacante.geocode.locate); None — без них, как в тестах."""
     now = now or datetime.now(timezone.utc)
     channels = load_channels(config_path)
@@ -149,9 +151,24 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
             v.title, v.title_kk = split_title(v.title)
         if v.lat is not None and v.geo is None:  # точки, сохранённые до поля geo, поставил hh
             v.geo = hh.SOURCE
+    # Вакансии hh, которым пора уходить по общему сроку: открытые на hh остаются (store.leaves_at), закрытые уходят
+    # сейчас и попадают в архив закрытых, как у кого вышел срок
+    closed_on_hh: set[str] = set()
+    if (checked := check_hh(from_hh_saved, now)) is not None:
+        still_open = 0
+        for v in from_hh_saved:
+            if v.id not in checked:
+                continue
+            if (published := checked[v.id]) is None:
+                closed_on_hh.add(v.id)
+            else:
+                v.checked_at = now.isoformat()
+                v.posted_at = max(v.posted_at, published)
+                still_open += 1
+        stats["hh_checked"] = {"open": still_open, "closed": len(closed_on_hh)}
     # Вакансии от работодателей первыми: повтор той же вакансии из канала склеится с ними, а не наоборот
     merged = merge(from_bot + existing + from_hh_saved + from_olx_saved, incoming)
-    vacancies = expire(merged, max_age_days, now)
+    vacancies = [v for v in expire(merged, max_age_days, now) if v.id not in closed_on_hh]
     journal.settle(vacancies, dropped, max_age_days, now)
     for v in saved:
         if v.id in dropped:

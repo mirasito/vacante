@@ -13,7 +13,7 @@ import { Booking } from './src/Booking';
 import { ChatsTab } from './src/Chats';
 import { Empty } from './src/Empty';
 import { InviteSheet, Locked, ReliabilityCard, ReliabilityPage, ReportSheet } from './src/Extras';
-import { applyPatch, copyOf, fromLiked, localSummary, methodsFor, withGoal, type GoalHistory } from './src/applications/model';
+import { applyPatch, copyOf, fromLiked, lastTried, localSummary, methodsFor, withGoal, type GoalHistory } from './src/applications/model';
 import { A } from './src/applications/texts';
 import { filterCount, matches, subscribeLink, why, type Filter, type Want } from './src/feed';
 import { FeedList, type Dir } from './src/FeedList';
@@ -64,6 +64,7 @@ import {
   deleteApplication,
   exportData,
   getReliability,
+  markTried,
   patchApplication,
   putGoal,
   seenAchievements,
@@ -208,12 +209,14 @@ function Main() {
   // Окно «Как откликнуться?»: копия вакансии и, если есть, вакансия из ленты целиком.
   // preset — готовый текст из напоминания («Написать ещё раз», «Опаздываю»)
   // fromLink — окно открыто ссылкой на отклик: закрыл, не отправив, — остаётся карточка этой вакансии
+  // resume — второй шанс при запуске: человек открывал этот способ и не ответил, ушло ли сообщение
   const [applying, setApplying] = useState<{
     copy: VacancyCopy;
     full?: Vacancy;
     preset?: Preset;
     onDone?(): void;
     fromLink?: boolean;
+    resume?: Method;
   } | null>(null);
   // vacante 2.0: открытая переписка, экран «Запись», надёжность, «Пригласить друга», жалоба
   const [chat, setChat] = useState<number | null>(null);
@@ -229,6 +232,9 @@ function Main() {
   const launchedVacancy = useRef(launchVacancy());
   // Ссылка вела на отклик (кнопка «Откликнуться» или «С профилем»): вместо карточки сразу окно отклика
   const launchedApply = useRef(launchApply());
+  // Запуск без ссылки на вакансию или вкладку: можно спросить про отклик, на который не ответили «Да»
+  const plainLaunch = useRef(!launchVacancy() && !launchTab());
+  const resumeAsked = useRef(false);
   const langRef = useRef<Lang>('ru');
   // Короткая анкета: before — до отклика (кнопка «С профилем»), after — после отправленного без профиля
   // отклика, чтобы отправить работодателю ссылку на профиль
@@ -511,6 +517,23 @@ function Main() {
     setApplying({ copy: linkFor.copy, full: linkFor.full, preset: { kicker: tr.linkKicker, text: tr.linkText(title), link: true, textOnly: true } });
   }, [linkFor, tracker, apps, liked, lang]);
 
+  // Второй шанс: в прошлый раз человек ушёл из окна отклика в WhatsApp или звонить и не сказал, ушло ли
+  // сообщение (Telegram на телефоне часто перезапускает приложение после WhatsApp). Спрашиваем один раз
+  // за запуск про самую свежую такую попытку за три дня
+  useEffect(() => {
+    if (resumeAsked.current || !plainLaunch.current || !accountKnown) return;
+    if (applying || pendingApply || quickFor || linkFor || open || tab !== 'feed') return;
+    if (tracker === 'server' && !apps) return;
+    resumeAsked.current = true;
+    if (tracker === 'server') {
+      const a = lastTried(apps ?? [], Date.now());
+      if (a) setApplying({ copy: a.vacancy, resume: a.tried_method });
+      return;
+    }
+    const l = lastTried(liked, Date.now());
+    if (l) setApplying({ copy: copyOf(l, l.city), full: l, resume: l.tried_method });
+  }, [accountKnown, applying, pendingApply, quickFor, linkFor, open, tab, tracker, apps, liked]);
+
   // Друг пригласил по ссылке: сервер запишет это один раз, когда появится профиль
   useEffect(() => {
     if (tracker !== 'server' || !prefs.ref) return;
@@ -572,7 +595,11 @@ function Main() {
   };
 
   /** Отклик без профиля (или сервер не ответил): на телефоне, с той же стадией. */
-  const saveLocal = (copy: VacancyCopy, full: Vacancy | undefined, patch: ApplicationPatch) => {
+  const saveLocal = (
+    copy: VacancyCopy,
+    full: Vacancy | undefined,
+    patch: ApplicationPatch & Pick<Liked, 'tried_at' | 'tried_method'>,
+  ) => {
     const now = new Date().toISOString();
     setLiked((list) => {
       const known = list.find((x) => x.id === copy.id);
@@ -620,6 +647,22 @@ function Main() {
     void sendSentPlain(applying.copy.id, method, prefs.source);
     const known = liked.find((x) => x.id === applying.copy.id);
     saveLocal(applying.copy, applying.full, !known?.stage || known.stage === 'liked' ? { stage: 'sent', method } : { method });
+  };
+
+  /**
+   * Попытка отклика: человек открыл WhatsApp, звонок или пост, а «Да» ещё не нажал (null — сказал «Ещё нет»).
+   * С профилем её запоминает сервер (через час бот спросит «Удалось связаться?»), без профиля — телефон:
+   * при следующем запуске приложение спросит само
+   */
+  const onTried = (m: Method | null, app: Application | null) => {
+    if (!applying) return;
+    if (tracker === 'server') {
+      if (app) markTried(app.id, m).then((r) => putApp(r.application, r.summary), () => undefined);
+      return;
+    }
+    const known = liked.find((x) => x.id === applying.copy.id);
+    if (known?.stage && known.stage !== 'liked') return;
+    saveLocal(applying.copy, applying.full, { tried_at: m ? new Date().toISOString() : null, tried_method: m });
   };
 
   const patchItem = async (a: Application, patch: ApplicationPatch): Promise<Application> => {
@@ -1307,9 +1350,12 @@ function Main() {
         <ModalArea>
           {applying ? (
             <ApplySheet
-              key={`${applying.copy.id}-${applying.preset?.kicker ?? ''}`}
+              key={`${applying.copy.id}-${applying.preset?.kicker ?? ''}-${applying.resume ?? ''}`}
               preset={applying.preset}
               onDone={applying.onDone}
+              resume={applying.resume}
+              onTried={onTried}
+              source={prefs.source}
               c={c}
               lang={lang}
               vacancy={applying.copy}

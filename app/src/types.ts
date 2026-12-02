@@ -87,4 +87,7 @@ export interface Liked extends Vacancy, ApplicationPatch {
   liked_at: string;
   method?: Method | null;
   sent_at?: string | null;
+  /** Открыл WhatsApp, звонок или пост из окна отклика, а «Да, отправлено» не нажал: при запуске спросим. */
+  tried_at?: string | null;
+  tried_method?: Method | null;
 }

@@ -18,12 +18,13 @@ export const KINDS = [
   "profile",
   "week",
   "custom",
+  "contact_check",
 ] as const;
 export type Kind = (typeof KINDS)[number];
 
 /** Группы, которые человек включает и выключает в профиле. Свои напоминания не выключаются. */
 export const GROUPS = {
-  applications: ["write_again", "status_check"],
+  applications: ["contact_check", "write_again", "status_check"],
   interviews: ["interview_eve", "interview_soon", "how_was_it"],
   start: ["start_eve"],
   profile: ["profile"],
@@ -134,6 +135,19 @@ function wanted(db: Db, seekerId: number, now: number): Wanted[] {
   );
   const out: Wanted[] = [];
   for (const a of apps) {
+    // «Удалось связаться?»: через час после того, как человек открыл WhatsApp, звонок или пост из окна отклика,
+    // а «Да, отправлено» не нажал. Новая попытка — новый ключ, вопрос задаётся снова
+    if (a.stage === "liked" && a.tried_at) {
+      const tried = Date.parse(a.tried_at);
+      out.push({
+        key: `contact_check:${a.id}:${a.tried_at}`,
+        kind: "contact_check",
+        application_id: a.id,
+        due: tried + HOUR,
+        expires: tried + 2 * DAY_MS,
+        late: DAY_MS,
+      });
+    }
     // «Написать ещё раз»: два дня после отклика в WhatsApp или Telegram, а профиль не открывали
     if (a.stage === "sent" && a.sent_at && (a.method === "whatsapp" || a.method === "telegram")) {
       const sent = Date.parse(a.sent_at);

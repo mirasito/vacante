@@ -50,6 +50,26 @@ export function methodsFor(v: VacancyCopy): Method[] {
   return out;
 }
 
+/** Сколько дней после попытки отклика приложение ещё спрашивает при запуске, ушло ли сообщение. */
+export const TRIED_DAYS = 3;
+
+/**
+ * Самая свежая попытка отклика без «Да, отправлено» за TRIED_DAYS дней: человек открыл WhatsApp, звонок
+ * или пост из окна отклика и не вернулся ответить. О ней приложение спросит при запуске.
+ */
+export function lastTried<T extends { stage?: Stage | null; tried_at?: string | null; tried_method?: Method | null }>(
+  list: T[],
+  now: number,
+): (T & { tried_method: Method }) | undefined {
+  const fresh = (at: string | null | undefined) => {
+    const ms = at ? Date.parse(at) : NaN;
+    return ms <= now && now - ms < TRIED_DAYS * 86_400_000;
+  };
+  return list
+    .filter((x): x is T & { tried_method: Method } => (x.stage ?? 'liked') === 'liked' && !!x.tried_method && fresh(x.tried_at))
+    .sort((a, b) => Date.parse(b.tried_at!) - Date.parse(a.tried_at!))[0];
+}
+
 /** Нужен ли для способа номер или имя из поста (их даёт сервер в момент отклика). */
 export const needsContact = (m: Method) => m === 'whatsapp' || m === 'call' || m === 'telegram';
 

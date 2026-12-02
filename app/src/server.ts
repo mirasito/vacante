@@ -218,6 +218,43 @@ export const sendSentPlain = (vacancyId: string, method: Method, source?: string
     () => undefined,
   );
 
+/** Шаги окна отклика; сервер знает тот же список (SHEET_STEPS в server/src/funnel.ts). */
+export type SheetStep =
+  | 'open'
+  | 'choose'
+  | 'found'
+  | 'nocontact'
+  | 'opened'
+  | 'yes'
+  | 'no'
+  | 'close_choose'
+  | 'close_contact'
+  | 'close_confirm'
+  | 'close_done'
+  | 'resume'
+  | 'offer'
+  | 'offer_tap';
+export type SheetKind = 'channel' | 'hh' | 'bot' | 'olx' | 'other';
+
+/**
+ * Шаг окна отклика обезличенным числом за день: по виду вакансии, способу и тому, есть ли профиль.
+ * По ним видно, где окно отклика бросают: не нашли номер, не открыл WhatsApp, не вернулся сказать «Да».
+ */
+export const sendSheetStep = (
+  step: SheetStep,
+  vkind: SheetKind,
+  who: 'profile' | 'plain',
+  method?: Method | null,
+  source?: string,
+): Promise<void> =>
+  api<unknown>('/me/sheet', {
+    method: 'POST',
+    body: { step, vkind, who, ...(method ? { method } : {}), ...(source ? { source } : {}) },
+  }).then(
+    () => undefined,
+    () => undefined,
+  );
+
 /** Экраны полной анкеты по порядку; сервер знает тот же список (FORM_SCREENS в server/src/funnel.ts). */
 export type FormScreen = 'consent' | 'place' | 'phone' | 'roles' | 'experience' | 'employment' | 'pay' | 'home' | 'start';
 /** Экраны короткой анкеты (после отклика или по кнопке «С профилем») считаются отдельно от полной. */
@@ -347,6 +384,9 @@ export interface Application {
   messages?: number;
   unread?: number;
   review?: number | null;
+  /** Попытка: открыл WhatsApp, звонок или пост из окна отклика, а «Да, отправлено» не нажал (с 2026-12-02). */
+  tried_at?: string | null;
+  tried_method?: Method | null;
   events?: ApplicationEvent[];
 }
 
@@ -394,6 +434,10 @@ export type ApplicationPatch = Partial<Pick<Application, 'stage' | 'method' | 'i
   /** Отклик ушёл со ссылкой на профиль: галочка в окне отклика. */
   with_link?: boolean;
 };
+
+/** Попытка отклика этим способом (через час бот спросит «Удалось связаться?»); null — человек сказал «Ещё нет». */
+export const markTried = (id: number, tried: Method | null) =>
+  api<{ application: Application; summary: Summary }>(`/me/applications/${id}`, { method: 'PATCH', body: { tried } });
 
 /** Лайк или отклик, сделанный на телефоне до профиля. */
 export interface ImportItem extends ApplicationPatch {
@@ -458,7 +502,8 @@ export type ReminderKind =
   | 'start_eve'
   | 'profile'
   | 'week'
-  | 'custom';
+  | 'custom'
+  | 'contact_check';
 /** Группы, которые включают и выключают в профиле. Свои напоминания не выключаются. */
 export type ReminderGroup = 'applications' | 'interviews' | 'start' | 'profile' | 'week';
 export const REMINDER_GROUPS: ReminderGroup[] = ['applications', 'interviews', 'start', 'profile', 'week'];

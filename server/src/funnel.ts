@@ -50,6 +50,34 @@ export type FormScreen = (typeof FORM_SCREENS)[number];
 export const FORM_STEPS = ["form_reach", "form_pass"] as const;
 export type FormStep = (typeof FORM_STEPS)[number];
 
+/**
+ * Шаги окна отклика (app/src/applications/ApplySheet.tsx): открыл окно, выбрал способ, нашли контакт
+ * или нет, открыл WhatsApp или звонок (попытка), ответил «Да» или «Нет», закрыл на таком-то шаге,
+ * увидел вопрос «Отправили?» при следующем запуске (resume), увидел предложение профиля после отклика и нажал его.
+ */
+export const SHEET_STEPS = [
+  "open",
+  "choose",
+  "found",
+  "nocontact",
+  "opened",
+  "yes",
+  "no",
+  "close_choose",
+  "close_contact",
+  "close_confirm",
+  "close_done",
+  "resume",
+  "offer",
+  "offer_tap",
+] as const;
+export type SheetStep = (typeof SHEET_STEPS)[number];
+/** Вид вакансии: пост в канале, hh.kz, наш бот, OLX или другое (как sourceOf в приложении). */
+export const SHEET_KINDS = ["channel", "hh", "bot", "olx", "other"] as const;
+export type SheetKind = (typeof SHEET_KINDS)[number];
+/** Шагов окна отклика от одного человека за день не больше: дальше не считаем. */
+export const SHEET_PER_DAY = 300;
+
 /** Дальше период в админке не смотрит, поэтому давность больше не хранится. */
 const MAX_GAP = 90;
 /** Сколько дней назад было прошлое открытие на этом устройстве: 1…90 или null (первое, давнее, не по формату). */
@@ -73,6 +101,22 @@ export function countReturn(db: Db, source: string | null, gap: number, now: num
     `INSERT INTO funnel_returns (day, source, gap, n) VALUES (?, ?, ?, 1)
      ON CONFLICT (day, source, gap) DO UPDATE SET n = n + 1`,
   ).run(localDay(now), source ?? "", gap);
+}
+
+/** Шаг окна отклика, обезличенным числом за день. */
+export function countSheet(
+  db: Db,
+  step: SheetStep,
+  vkind: SheetKind,
+  who: "profile" | "plain",
+  method: Method | null,
+  source: string | null,
+  now: number,
+): void {
+  db.prepare(
+    `INSERT INTO apply_steps (day, source, vkind, who, step, method, n) VALUES (?, ?, ?, ?, ?, ?, 1)
+     ON CONFLICT (day, source, vkind, who, step, method) DO UPDATE SET n = n + 1`,
+  ).run(localDay(now), source ?? "", vkind, who, step, method ?? "");
 }
 
 /** Экран полной анкеты: человек дошёл до него (form_reach) или прошёл его (form_pass). */
@@ -257,12 +301,14 @@ export function funnelRoutes(ctx: Ctx): Route[] {
   let seenDay = "";
   let seen = new Set<string>();
   let replied = new Map<number, Set<string>>();
+  let sheetSteps = new Map<number, number>();
   const startDay = (now: number) => {
     const day = localDay(now);
     if (day === seenDay) return;
     seenDay = day;
     seen = new Set();
     replied = new Map();
+    sheetSteps = new Map();
   };
   const first = (userId: number, step: string, now: number) => {
     startDay(now);
@@ -313,6 +359,35 @@ export function funnelRoutes(ctx: Ctx): Route[] {
       const reply = step === "sent_plain" ? replyOf(body) : null;
       if (reply && firstReply(user.id, reply.id, now)) countVacancyClick(ctx.db, reply.id, reply.kind, source ?? "", "app", now);
       if (getSeeker(ctx.db, user.id)) attachSource(ctx.db, user.id, source, now);
+      return { status: 204 };
+    }),
+
+    // Шаг окна отклика: обезличенное число за день по виду вакансии, способу и тому, есть ли профиль.
+    // Человек не записывается, а предел в день только в памяти процесса
+    route("POST", "api", "/me/sheet", async (req) => {
+      const { user } = ctx.auth(req);
+      const body = (await req.json<Record<string, unknown>>()) ?? {};
+      if (!(SHEET_STEPS as readonly unknown[]).includes(body.step)) throw new HttpError(400, `Поле step: ${SHEET_STEPS.join(", ")}`);
+      if (!(SHEET_KINDS as readonly unknown[]).includes(body.vkind)) throw new HttpError(400, `Поле vkind: ${SHEET_KINDS.join(", ")}`);
+      if (body.who !== "profile" && body.who !== "plain") throw new HttpError(400, "Поле who: profile или plain");
+      if (body.method !== undefined && body.method !== null && !(METHODS as readonly unknown[]).includes(body.method)) {
+        throw new HttpError(400, "Поле method: способ отклика");
+      }
+      const now = ctx.now();
+      startDay(now);
+      const n = sheetSteps.get(user.id) ?? 0;
+      if (n < SHEET_PER_DAY) {
+        sheetSteps.set(user.id, n + 1);
+        countSheet(
+          ctx.db,
+          body.step as SheetStep,
+          body.vkind as SheetKind,
+          body.who,
+          (body.method as Method | undefined) ?? null,
+          sourceOf(body.source),
+          now,
+        );
+      }
       return { status: 204 };
     }),
 

@@ -27,6 +27,7 @@ const ICONS: Record<Reminder['kind'], string> = {
   profile: '🎥',
   week: '📊',
   custom: '🔔',
+  contact_check: '📨',
 };
 
 /** Полночь по времени Казахстана (UTC+5), миллисекунды UTC. */
@@ -168,7 +169,7 @@ export function RemindersTab(props: {
                 {parts.history.map((r) => (
                   <View key={r.id} style={[s.past, { borderColor: c.line }]}>
                     <Text style={[s.pastTitle, { color: c.quiet }]} numberOfLines={2}>
-                      {ICONS[r.kind]} {titleOf(r, lang)}
+                      {ICONS[r.kind] ?? '🔔'} {titleOf(r, lang)}
                       {r.application ? ` · ${(lang === 'kk' && r.application.title_kk) || r.application.title}` : ''}
                     </Text>
                     <Text style={[s.small, { color: c.quiet }]}>
@@ -234,6 +235,7 @@ function Item(props: {
     if (a?.address) lines.push(`📍 ${a.address}`);
     lines.push(t.hints.bring);
   }
+  if (r.kind === 'contact_check') lines.push(t.hints.contact_check);
   if (r.kind === 'write_again') lines.push(t.hints.write_again);
   if (r.kind === 'status_check') lines.push(t.hints.status_check);
   if (r.kind === 'profile') lines.push(t.hints.profile);
@@ -245,6 +247,8 @@ function Item(props: {
   const map = a?.map ? b(t.actions.map, () => openUrl(a.map!), true) : null;
   const buttons = (() => {
     switch (r.kind) {
+      case 'contact_check':
+        return [b(t.actions.sent, () => props.onStage('sent')), b(t.actions.notYet, () => props.onAct('dismiss'), true)];
       case 'write_again':
         return [b(t.actions.write, () => props.onWrite('again'))];
       case 'status_check':
@@ -274,6 +278,9 @@ function Item(props: {
         return [b(t.actions.apps, () => props.onTab('applications')), b(t.actions.feed, () => props.onTab('feed'), true)];
       case 'custom':
         return [b(t.actions.done, () => props.onAct('done'))];
+      // Новый вид с сервера, которого эта версия ещё не знает: без кнопок, но вкладка не падает
+      default:
+        return [];
     }
   })().filter(Boolean);
 
@@ -281,7 +288,7 @@ function Item(props: {
     <View style={[s.item, { backgroundColor: c.card, borderColor: due <= now ? c.accent : c.line }]}>
       <View style={s.itemHead}>
         <Text style={[s.itemTitle, { color: c.ink }]}>
-          {ICONS[r.kind]} {titleOf(r, lang)}
+          {ICONS[r.kind] ?? '🔔'} {titleOf(r, lang)}
         </Text>
         <Text style={[s.time, { color: due <= now ? c.accent : c.quiet }]}>{time}</Text>
       </View>

@@ -451,3 +451,68 @@ test("/otkliki и /napominaniya в боте", async () => {
   // Обычный текст сервер не трогает
   assert.equal((await say("/otkliki_list")).handled, false);
 });
+
+test("«Удалось связаться?»: через час после попытки, «Да» отмечает отклик отправленным тем же способом", async () => {
+  await setup();
+  await createProfile();
+  // 11:00: человек открыл WhatsApp из окна отклика, а «Да, отправлено» не нажал
+  const id = await application(1, { tried: "whatsapp" });
+  const tried = await api("GET", `/me/applications/${id}`);
+  assert.equal(tried.stage, "liked");
+  assert.equal(tried.tried_method, "whatsapp");
+  assert.equal(tried.tried_at, utc(NOW));
+  // Через полчаса рано
+  assert.equal((await run(local("2026-11-04", "11:30"))).length, 0);
+  const [m] = await run(local("2026-11-04", "12:05"));
+  assert.equal(
+    m?.body.text,
+    "📨 Вы открывали WhatsApp по вакансии «Бариста 1» (Кафе «Зерно»). Удалось связаться с работодателем?",
+  );
+  assert.deepEqual(buttons(m!).map((b) => b.text), ["✅ Да, отклик отправлен", "Ещё нет", "📋 Открыть отклик", "🔕 Не присылать такие"]);
+  assert.match(buttons(m!)[2]!.web_app!.url, new RegExp(`tab=applications&app=${id}&city=almaty$`));
+
+  const pressed = await press(m!, callbackOf(m!, "sent"));
+  assert.match(String(pressed.find((x) => x.method === "editMessageText")?.body.text), /\n\n✓ Отмечено: Отправлен\.$/);
+  const view = await api("GET", `/me/applications/${id}`);
+  assert.equal(view.stage, "sent");
+  assert.equal(view.method, "whatsapp", "способ — тот, которым пробовали");
+  assert.ok(view.sent_at);
+  assert.equal((await active()).some((x) => x.startsWith("contact_check")), false);
+});
+
+test("«Ещё нет» снимает попытку; отмеченный в приложении отклик вопрос отменяет; вечером — утром", async () => {
+  await setup();
+  await createProfile();
+  const a = await application(1, { tried: "call" });
+  const b = await application(2, { tried: "whatsapp" });
+  // Во втором отклике человек вернулся в приложение и сам нажал «Да, отправлено»
+  await api("PATCH", `/me/applications/${b}`, { stage: "sent", method: "whatsapp" });
+  const sent = (await run(local("2026-11-04", "12:05"))).filter((m) => String(m.body.text).startsWith("📨"));
+  assert.equal(sent.length, 1);
+  assert.match(String(sent[0]!.body.text), /^📨 Вы звонили по вакансии «Бариста 1»/);
+
+  const pressed = await press(sent[0]!, callbackOf(sent[0]!, "notyet"));
+  assert.match(String(pressed.find((x) => x.method === "editMessageText")?.body.text), /Вакансия осталась в «Мои»/);
+  const view = await api("GET", `/me/applications/${a}`);
+  assert.equal(view.stage, "liked");
+  assert.equal(view.tried_at, null);
+  assert.equal(view.tried_method, null);
+
+  // Попытка в 20:30: в 21:30 бот уже молчит, вопрос приходит утром в 9:00
+  clock = local("2026-11-04", "20:30");
+  const c = await application(3, { tried: "telegram" });
+  assert.equal((await run(local("2026-11-04", "21:35"))).length, 0);
+  const [morning] = (await run(local("2026-11-05", "09:00"))).filter((m) => String(m.body.text).startsWith("📨"));
+  assert.match(String(morning?.body.text), /^📨 Вы открывали чат в Telegram по вакансии «Бариста 3»/);
+  assert.ok(c);
+});
+
+test("«Удалось связаться?» по-казахски", async () => {
+  await setup();
+  const kk = { id: 7002, first_name: "Ерлан", language_code: "kk" };
+  await createProfile(kk, "kk");
+  await application(1, { tried: "hh" }, kk, { source_url: "https://hh.kz/vacancy/1", contact: [] });
+  const [m] = (await run(local("2026-11-04", "12:05"))).filter((x) => String(x.body.text).startsWith("📨"));
+  assert.equal(m?.body.text, "📨 «Бариста 1» (Кафе «Зерно») бос орны бойынша hh.kz-тегі өтінімді аштыңыз. Жұмыс берушімен байланыса алдыңыз ба?");
+  assert.deepEqual(buttons(m!).slice(0, 3).map((b) => b.text), ["✅ Иә, өтінім жіберілді", "Әлі жоқ", "📋 Өтінімді ашу"]);
+});

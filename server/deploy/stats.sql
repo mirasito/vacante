@@ -82,6 +82,12 @@ WHERE a.sent_at IS NOT NULL AND a.seeker_id NOT IN (SELECT id FROM testers) GROU
 SELECT '--- шаги полной анкеты с периода ---' AS '';
 SELECT screen, SUM(reached) AS reached, SUM(passed) AS passed FROM funnel_form WHERE day >= :since GROUP BY screen;
 
+SELECT '--- окно отклика по шагам с периода (who: profile — с профилем, plain — без; method пусто — без способа) ---' AS '';
+SELECT vkind, who, step, method, SUM(n) AS n FROM apply_steps WHERE day >= :since GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 5 DESC;
+
+SELECT '--- попытки отклика без «Да» (открыл WhatsApp, звонок, пост) и что с ними стало ---' AS '';
+SELECT tried_method, stage, COUNT(*) AS n FROM applications WHERE tried_at >= :since GROUP BY 1, 2 ORDER BY 3 DESC;
+
 SELECT '--- прямые кнопки связи с периода ---' AS '';
 SELECT source, kind, SUM(n) AS n FROM contact_clicks WHERE day >= :since GROUP BY 1, 2 ORDER BY 3 DESC;
 

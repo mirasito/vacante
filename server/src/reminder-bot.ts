@@ -4,7 +4,7 @@
 // В бот уходит не больше двух напоминаний в день и только с 9:00 до 21:00 по Казахстану.
 // Исключение одно: напоминание за два часа до собеседования приходит вовремя, но не раньше 7:00.
 import type { Ctx } from "./app.ts";
-import { ensureLink, getApplication, patchApplication, weekNumbers, type ApplicationRow, type Stage } from "./applications.ts";
+import { ensureLink, getApplication, patchApplication, weekNumbers, type ApplicationRow, type Method, type Stage } from "./applications.ts";
 import { fetchPostContacts, POST_URL, type PostContacts } from "./contacts.ts";
 import type { TgCallback } from "./internal.ts";
 import type { Lang } from "./labels.ts";
@@ -61,6 +61,20 @@ const T = {
     no: "Не надо",
     statusCheck: (title: string, who: string) =>
       `❓ Что с откликом на «${title}»${who}? Прошла неделя. Отметьте ответ, и Vacante подскажет следующий шаг.`,
+    contactCheck: (how: string, title: string, who: string) =>
+      `📨 Вы ${how} по вакансии «${title}»${who}. Удалось связаться с работодателем?`,
+    tried: {
+      whatsapp: "открывали WhatsApp",
+      telegram: "открывали чат в Telegram",
+      call: "звонили",
+      hh: "открывали отклик на hh.kz",
+      bot: "откликались через бота",
+      post: "открывали объявление",
+    } as Record<Method, string>,
+    contactYes: "✅ Да, отклик отправлен",
+    contactNotYet: "Ещё нет",
+    openApplication: "📋 Открыть отклик",
+    pressedNotYet: "Хорошо. Вакансия осталась в «Мои»: откликнуться можно в любой момент.",
     invited: "🎉 Пригласили",
     rejected: "Отказали",
     silence: "Тишина",
@@ -134,6 +148,7 @@ const T = {
       profile: "Записать кружок для профиля",
       week: "Итог недели",
       custom: "Своё",
+      contact_check: "Удалось связаться?",
     } as Record<Kind, string>,
     stages: {
       liked: "нравится",
@@ -160,6 +175,20 @@ const T = {
     no: "Керек емес",
     statusCheck: (title: string, who: string) =>
       `❓ «${title}»${who} өтінімі қалай? Бір апта өтті. Жауапты белгілеңіз, Vacante келесі қадамды айтады.`,
+    contactCheck: (how: string, title: string, who: string) =>
+      `📨 «${title}»${who} бос орны бойынша ${how}. Жұмыс берушімен байланыса алдыңыз ба?`,
+    tried: {
+      whatsapp: "WhatsApp-ты аштыңыз",
+      telegram: "Telegram чатын аштыңыз",
+      call: "қоңырау шалдыңыз",
+      hh: "hh.kz-тегі өтінімді аштыңыз",
+      bot: "бот арқылы өтінім жібердіңіз",
+      post: "хабарландыруды аштыңыз",
+    } as Record<Method, string>,
+    contactYes: "✅ Иә, өтінім жіберілді",
+    contactNotYet: "Әлі жоқ",
+    openApplication: "📋 Өтінімді ашу",
+    pressedNotYet: "Жарайды. Бос орын «Менікі» бөлімінде қалды: өтінімді кез келген уақытта жіберуге болады.",
     invited: "🎉 Шақырды",
     rejected: "Бас тартты",
     silence: "Жауап жоқ",
@@ -231,6 +260,7 @@ const T = {
       profile: "Профильге бейнехабар жазу",
       week: "Апта қорытындысы",
       custom: "Өзімдікі",
+      contact_check: "Байланыса алдыңыз ба?",
     } as Record<Kind, string>,
     stages: {
       liked: "ұнайды",
@@ -309,6 +339,20 @@ export async function render(deps: BotDeps, r: ReminderRow, now: number): Promis
         keyboard: [...(button ? [[button]] : []), [{ text: t.no, callback_data: cb(r, "no") }], ...off],
       };
     }
+    case "contact_check":
+      // Отклик уже отмечен или попытку сняли, пока напоминание ждало своего часа
+      if (a!.stage !== "liked" || !a!.tried_method) return null;
+      return {
+        text: t.contactCheck(t.tried[a!.tried_method], titleOf(a!, lang), whoOf(a!)),
+        keyboard: [
+          [{ text: t.contactYes, callback_data: cb(r, "sent") }],
+          [
+            { text: t.contactNotYet, callback_data: cb(r, "notyet") },
+            { text: t.openApplication, web_app: { url: appUrl(deps, { tab: "applications", app: String(a!.id), city: a!.city }) } },
+          ],
+          ...off,
+        ],
+      };
     case "status_check":
       return {
         text: t.statusCheck(titleOf(a!, lang), whoOf(a!)),
@@ -398,10 +442,12 @@ const PRIORITY: Record<Kind, number> = {
   start_eve: 2,
   how_was_it: 3,
   custom: 4,
-  status_check: 5,
-  write_again: 6,
-  profile: 7,
-  week: 8,
+  // Спросить, ушёл ли отклик, важнее подсказок: человек только что пробовал написать
+  contact_check: 5,
+  status_check: 6,
+  write_again: 7,
+  profile: 8,
+  week: 9,
 };
 
 /** Можно ли отправить напоминание такого типа сейчас: окно 9–21, за два часа до собеседования — с 7:00. */
@@ -537,7 +583,7 @@ export interface PressHooks {
   videoPrompt(chatId: number, lang: Lang): Promise<unknown>;
 }
 
-const STAGE_OF: Record<string, Stage> = { invited: "invited", rejected: "rejected", no_answer: "no_answer", offer: "offer" };
+const STAGE_OF: Record<string, Stage> = { sent: "sent", invited: "invited", rejected: "rejected", no_answer: "no_answer", offer: "offer" };
 /** «Опаздываю» открывает пост на t.me: не чаще трёх раз за 10 минут на человека. */
 const lateLimit = new RateLimit(3, 10 * 60_000);
 
@@ -581,6 +627,12 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
     close("dismiss");
     await answer();
     await mark(t.pressedNo);
+  } else if (action === "notyet" && a) {
+    // Попытку снимаем: новая попытка в окне отклика спросит заново
+    patchApplication(db, r.seeker_id, a.id, { tried: null }, "seeker", now);
+    close("dismiss");
+    await answer();
+    await mark(t.pressedNotYet);
   } else if (action === "off") {
     close("dismiss");
     const group = groupOf(r.kind);

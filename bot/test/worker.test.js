@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 
+import { FORWARDED, flushLog } from "../src/botlog.js";
 import { moderationKey } from "../src/employer.js";
 import worker, { nudgeDrafts, nudgeSubscribers } from "../src/index.js";
 import { webhookSecret } from "../src/logic.js";
@@ -2026,4 +2027,131 @@ test("отклик профилем одним касанием: сервер д
   await press(env, fifth, "ap:1", 79);
   assert.match(sentTo(calls, 100).at(-1).body.text, /^📩 Отклик на «Официант»/);
   assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM applications WHERE chat_id = 304 AND notice_id IS NOT NULL").n, 1);
+});
+
+// Переписка с работодателями (botlog.js): сервер в Казахстане принимает /internal/botlog и /internal/botforward
+function chatsFetch(calls, reply = { forwarded: true, ack: true }) {
+  const telegram = fakeFetch(calls);
+  return async (url, init) => {
+    if (String(url).startsWith("https://api.vacante.kz/internal/bot")) {
+      const body = JSON.parse(init.body);
+      calls.push({ method: "server", url: String(url), auth: init.headers.authorization, body });
+      return Response.json(String(url).endsWith("/botforward") ? reply : { chats: body.chats.length });
+    }
+    return telegram(url, init);
+  };
+}
+const logged = (calls) => calls.filter((c) => c.method === "server" && c.url.endsWith("/internal/botlog")).flatMap((c) => c.body.chats);
+const forwards = (calls) => calls.filter((c) => c.method === "server" && c.url.endsWith("/internal/botforward"));
+async function settle() {
+  while (ctx.tasks.length) await Promise.all(ctx.tasks.splice(0));
+}
+
+test("переписка работодателя с ботом уходит на сервер, чаты соискателей и модераторов — нет", async () => {
+  const env = { ...fakeEnv(), EMPLOYER_CHATS: "on" };
+  const calls = [];
+  globalThis.fetch = chatsFetch(calls);
+  const employer = user(5801, "Айгуль", "aigul_sad");
+  await say(env, employer, "/vacancy");
+  await settle();
+  let chats = logged(calls);
+  assert.equal(chats.length, 1);
+  const [chat] = chats;
+  assert.equal(chat.chat_id, 5801);
+  assert.equal(chat.name, "Айгуль");
+  assert.equal(chat.username, "aigul_sad");
+  assert.deepEqual(chat.jobs.map((j) => [j.status, j.kind]), [["draft", "vacancy"]]);
+  assert.deepEqual(chat.messages.map((m) => `${m.author}:${m.kind}`), ["employer:text", "bot:text"]);
+  assert.equal(chat.messages[0].text, "/vacancy");
+  assert.doesNotMatch(chat.messages[1].text, /<\/?(b|i|a)\b/); // без HTML-разметки
+  assert.equal(calls.find((c) => c.method === "server").auth, `Bearer ${createHmac("sha256", "1:test").update("vacante-server-internal").digest("hex")}`);
+
+  // Нажатая кнопка записывается её надписью
+  const markup = { inline_keyboard: [[{ text: "🔔 Присылать вакансии", callback_data: "settings" }]] };
+  await post(env, { callback_query: { id: "q", from: employer, data: "settings", message: { chat: { id: 5801 }, message_id: 5, reply_markup: markup } } });
+  await settle();
+  chats = logged(calls);
+  assert.equal(chats.length, 2);
+  assert.deepEqual(chats[1].messages[0], { ...chats[1].messages[0], author: "employer", kind: "button", text: "🔔 Присылать вакансии" });
+  assert.match(chats[1].messages[1].text, /^Где ищете работу/);
+  assert.ok(chats[1].messages[1].buttons);
+
+  // Соискатель без вакансий и модератор с вакансией: на сервер не уходят
+  await say(env, user(5802, "Аян"), "/start");
+  env.DB.prepare("INSERT INTO admins (chat_id) VALUES (5803)").run();
+  await say(env, user(5803, "Модератор"), "/vacancy");
+  await settle();
+  assert.equal(logged(calls).length, 2);
+
+  // Выключено: ничего не пишем
+  const off = fakeEnv();
+  await say(off, employer, "/myjobs");
+  await settle();
+  assert.equal(logged(calls).length, 2);
+});
+
+test("сообщение своими словами: работодателя пересылаем менеджеру, остальным — подсказка", async () => {
+  const env = { ...fakeEnv(), EMPLOYER_CHATS: "on" };
+  const calls = [];
+  globalThis.fetch = chatsFetch(calls);
+  const employer = user(5811, "Айгуль");
+  await say(env, employer, "/vacancy");
+  // Анкета отправлена и ждёт оплаты, а диалог ещё открыт
+  env.DB.prepare("UPDATE jobs SET status = 'payment', step = NULL, title = 'Воспитатель' WHERE employer_chat = 5811").run();
+  await say(env, employer, "Я оплатил, когда выйдет?");
+  await settle();
+  const [f] = forwards(calls);
+  assert.equal(f.body.chat_id, 5811);
+  assert.equal(f.body.kind, "text");
+  assert.equal(f.body.text, "Я оплатил, когда выйдет?");
+  assert.deepEqual(f.body.jobs.map((j) => [j.title, j.status]), [["Воспитатель", "payment"]]);
+  assert.equal(sentTo(calls, 5811).at(-1).body.text, FORWARDED);
+
+  // Сразу второе: тоже пересылаем, но «Передал менеджеру» не повторяем
+  globalThis.fetch = chatsFetch(calls, { forwarded: true, ack: false });
+  const before = sentTo(calls, 5811).length;
+  await say(env, employer, "Алло");
+  assert.equal(forwards(calls).length, 2);
+  assert.equal(sentTo(calls, 5811).length, before);
+
+  // Менеджер не подключён: подсказка бота, как раньше
+  globalThis.fetch = chatsFetch(calls, { forwarded: false });
+  await say(env, employer, "Есть кто?");
+  assert.match(sentTo(calls, 5811).at(-1).body.text, /^Я присылаю новые вакансии/);
+  assert.notEqual(sentTo(calls, 5811).at(-1).body.text, FORWARDED);
+
+  // Соискатель без вакансий: только подсказка, менеджеру не пересылаем
+  const n = forwards(calls).length;
+  await say(env, user(5812, "Аян"), "привет");
+  assert.equal(forwards(calls).length, n);
+  assert.equal(sentTo(calls, 5812).length, 1);
+});
+
+test("ответ @manager_vacante на пересланное сообщение бот передаёт серверу", async () => {
+  const env = { ...fakeEnv(), EMPLOYER_CHATS: "on" };
+  const calls = [];
+  globalThis.fetch = chatsFetch(calls);
+  const manager = user(500, "Vacante", "manager_vacante");
+  await post(env, { message: { message_id: 9, chat: { id: 500, type: "private" }, from: manager, text: "Оплату видим",
+    reply_to_message: { message_id: 7, text: "✉️ Работодатель написал боту\nАйгуль\n\nЯ оплатил" } } });
+  const relayed = calls.filter((c) => c.method === "server" && c.url.endsWith("/internal/telegram"));
+  assert.equal(relayed.length, 1);
+  assert.equal(relayed[0].body.message.reply_to_message.message_id, 7);
+});
+
+test("что бот отправил сам (будильник), уходит с именем из вакансии и без разметки", async () => {
+  const env = { ...fakeEnv(), EMPLOYER_CHATS: "on", botlog: [] };
+  const calls = [];
+  globalThis.fetch = chatsFetch(calls);
+  env.DB.prepare("INSERT INTO jobs (employer_chat, employer_name, status, title) VALUES (5821, 'Ерлан Б (@erlan_kz)', 'draft', 'Повар')").run();
+  const markup = { inline_keyboard: [[{ text: "Продолжить", callback_data: "x" }], [{ text: "Удалить", callback_data: "y" }]] };
+  env.botlog.push({ sent: "sendMessage", body: { chat_id: 5821, text: "<b>Напоминание</b> &amp; ещё", parse_mode: "HTML", reply_markup: markup }, at: 2 });
+  env.botlog.push({ sent: "answerCallbackQuery", body: { callback_query_id: "q" }, at: 1 });
+  env.botlog.push({ sent: "sendMessage", body: { chat_id: -1001, text: "пост в канал" }, at: 3 });
+  assert.equal(await flushLog(env), 1);
+  const [chat] = logged(calls);
+  assert.equal(chat.name, "Ерлан Б");
+  assert.equal(chat.username, "erlan_kz");
+  assert.deepEqual(chat.messages, [{ author: "bot", kind: "text", text: "Напоминание & ещё", buttons: "Продолжить · Удалить", at: new Date(2).toISOString() }]);
+  assert.equal(env.botlog.length, 0);
 });

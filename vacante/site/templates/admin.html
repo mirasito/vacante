@@ -86,9 +86,9 @@ td.nowrap { white-space: nowrap; }
 .emp-ava { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--line); display: inline-grid; place-items: center; font-weight: 700; color: var(--quiet); vertical-align: middle; margin-right: 8px; flex: none; }
 .emp-name { display: flex; align-items: center; }
 #emp-card[hidden], #sk-card[hidden] { display: none; }
-#chat-card[hidden] { display: none; }
-#chat-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 12px 0 20px; }
-#chat-card .head { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+#chat-card[hidden], #bot-card[hidden] { display: none; }
+#chat-card, #bot-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 12px 0 20px; }
+#chat-card .head, #bot-card .head { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
 .msgs { display: flex; flex-direction: column; gap: 6px; max-height: 70vh; overflow-y: auto; padding: 4px 0; margin-top: 12px; }
 .msg { max-width: min(80%, 560px); padding: 8px 12px; border-radius: 14px; background: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; }
 .msg.out { align-self: flex-end; background: var(--pill); }
@@ -171,6 +171,7 @@ td.nowrap { white-space: nowrap; }
     <button type="button" role="tab" data-tab="funnel" aria-selected="false">Воронка</button>
     <button type="button" role="tab" data-tab="sk" aria-selected="false">Соискатели</button>
     <button type="button" role="tab" data-tab="chats" aria-selected="false">Чаты</button>
+    <button type="button" role="tab" data-tab="bot" aria-selected="false">Переписка бота</button>
     <button type="button" role="tab" data-tab="emp" aria-selected="false">Работодатели</button>
     <button type="button" role="tab" data-tab="crm" aria-selected="false">CRM заведений</button>
     <button type="button" role="tab" data-tab="jobs" aria-selected="false">Работодатели в боте</button>
@@ -328,6 +329,27 @@ td.nowrap { white-space: nowrap; }
   <section id="chat-card" hidden aria-live="polite"></section>
   <div class="scroll"><table id="chats">
     <thead><tr><th>Последнее</th><th>Собеседник</th><th>Последнее сообщение</th><th class="n">Сообщений</th><th>Статус</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  </div>
+
+  <div id="tab-bot" hidden>
+  <p class="quiet">Переписка бота @vacantekz_bot с работодателями: что человек написал или нажал и что ответил бот. Пишется с 2 декабря 2026 года и только у тех, у кого есть вакансия в боте (модераторов не пишем). Хранится только на сервере api.vacante.kz в Казахстане, сюда грузится при открытии вкладки. Если работодатель пишет боту своими словами, бот пересылает сообщение в @manager_vacante: ответьте там на него (Ответить), и ответ придёт работодателю от бота. Ответить можно и здесь, в карточке. «Ждёт ответа»: написал своими словами, ответа менеджера пока нет.</p>
+  <p class="err" id="bot-error" hidden></p>
+  <p id="bot-conn" class="quiet"></p>
+  <div class="filters">
+    <div class="seg" id="bot-has">
+      <button type="button" data-v="" aria-pressed="true">Все</button>
+      <button type="button" data-v="waiting" aria-pressed="false">Ждут ответа</button>
+      <button type="button" data-v="payment" aria-pressed="false">Ждут оплаты</button>
+      <button type="button" data-v="draft" aria-pressed="false">Не дописали</button>
+    </div>
+    <input id="bot-q" type="search" placeholder="Имя, @username, № вакансии или текст" aria-label="Поиск переписки">
+  </div>
+  <p class="quiet" id="bot-count">Загружаю…</p>
+  <section id="bot-card" hidden aria-live="polite"></section>
+  <div class="scroll"><table id="botchats">
+    <thead><tr><th>Последнее</th><th>Работодатель</th><th>Вакансии</th><th>Последнее сообщение</th><th class="n">Сообщений</th><th>Статус</th></tr></thead>
     <tbody></tbody>
   </table></div>
   </div>
@@ -674,15 +696,16 @@ td.nowrap { white-space: nowrap; }
     }
 
     renderCrm(data.crm || [], now, data.crm_api);
-    let jobsLoaded = false, empLoaded = false, funnelLoaded = false, skLoaded = false, loginsLoaded = false, chatsLoaded = false, surveyLoaded = false;
+    let jobsLoaded = false, empLoaded = false, funnelLoaded = false, skLoaded = false, loginsLoaded = false, chatsLoaded = false, botLoaded = false, surveyLoaded = false;
     // Жалобы грузим сразу: число новых видно на вкладке, не открывая её
     if (data.reports_api) renderReports(data.reports_api);
     document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
       document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-      for (const tab of ["stats", "funnel", "sk", "chats", "emp", "crm", "jobs", "reports", "survey", "logins"]) $("#tab-" + tab).hidden = b.dataset.tab !== tab;
+      for (const tab of ["stats", "funnel", "sk", "chats", "bot", "emp", "crm", "jobs", "reports", "survey", "logins"]) $("#tab-" + tab).hidden = b.dataset.tab !== tab;
       if (b.dataset.tab === "funnel" && !funnelLoaded && data.funnel_api) { funnelLoaded = true; renderFunnel(data.funnel_api); }
       if (b.dataset.tab === "sk" && !skLoaded && data.seekers_api) { skLoaded = true; renderSeekers(data.seekers_api); }
       if (b.dataset.tab === "chats" && !chatsLoaded && data.chats_api) { chatsLoaded = true; renderChats(data.chats_api); }
+      if (b.dataset.tab === "bot" && !botLoaded && data.botchats_api) { botLoaded = true; renderBotChats(data.botchats_api); }
       if (b.dataset.tab === "logins" && !loginsLoaded && data.logins_api) { loginsLoaded = true; renderLogins(data.logins_api); }
       if (b.dataset.tab === "survey" && !surveyLoaded && data.survey_api) { surveyLoaded = true; renderSurvey(data.survey_api); }
       if (b.dataset.tab === "jobs" && !jobsLoaded && data.jobs_api) { jobsLoaded = true; renderJobs(data.jobs_api, data.cities || {}); }
@@ -1117,6 +1140,118 @@ td.nowrap { white-space: nowrap; }
     }));
     $("#chats-q").addEventListener("input", draw);
     $("#chats tbody").addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const tr = e.target.closest("tr[data-id]");
+      const r = tr && rows.find((x) => String(x.id) === tr.dataset.id);
+      if (r) card(r);
+    });
+    draw();
+  }
+
+  // Переписка бота с работодателями (server/src/botchats.ts): список, переписка и ответ тем же ключом, что у CRM
+  const BOT_AUTHOR = { employer: "", bot: "Бот", manager: "💬 Менеджер" };
+  const BOT_STATUS = { draft: "черновик", payment: "ждёт оплаты", pending: "на проверке", approved: "опубликована", rejected: "отклонена", closed: "закрыта" };
+  const BOT_STEP = { title: "должность", city: "город", company: "название", salary: "зарплата", schedule: "график", address: "адрес", details: "описание", date: "дата", time: "время" };
+  const botText = (m) => m.kind === "button" ? `🔘 Нажал «${m.text}»` : m.kind === "edit" ? `✏️ ${m.text}` : chatText(m);
+  const botJob = (j) => `№${j.id}${j.title ? " " + j.title : ""}${j.kind === "shift" ? " (смена)" : ""}: ${BOT_STATUS[j.status] || j.status}${j.status === "draft" && j.step ? `, вопрос «${BOT_STEP[j.step] || j.step}»` : ""}${j.pro ? ", Про" : ""}`;
+  async function renderBotChats(api) {
+    let data;
+    try {
+      data = await crmFetch(api);
+    } catch (e) {
+      $("#bot-error").hidden = false;
+      $("#bot-error").textContent = `Сервер не ответил (${e.message}). Если вкладка новая, сервер ещё выкладывается: попробуйте через 10 минут.`;
+      $("#bot-count").textContent = "";
+      return;
+    }
+    const rows = data.chats;
+    const now = Date.now();
+    $("#bot-conn").textContent = data.connected
+      ? "Сообщения своими словами бот пересылает в @manager_vacante."
+      : "@manager_vacante не подключён к боту (вкладка «Чаты»): сообщения своими словами бот не пересылает, а отвечает подсказкой. Ответить можно здесь.";
+    let has = "", open = null;
+    const tgLink = (r) => (r.username ? `https://t.me/${encodeURIComponent(r.username)}` : `tg://user?id=${r.chat_id}`);
+    const draw = () => {
+      const q = $("#bot-q").value.trim().toLowerCase().replace(/^№/, "");
+      const list = rows.filter((r) => {
+        if (has === "waiting" && !r.waiting) return false;
+        if ((has === "payment" || has === "draft") && !r.jobs.some((j) => j.status === has)) return false;
+        if (!q) return true;
+        return [r.name, r.username || "", r.last.text, ...r.jobs.map((j) => `${j.id} ${j.title || ""}`)].join(" ").toLowerCase().includes(q);
+      });
+      $("#bot-count").textContent = `Работодателей: ${num(list.length)} из ${num(rows.length)}, ждут ответа: ${num(rows.filter((r) => r.waiting).length)}`;
+      $("#botchats tbody").innerHTML = list.length ? list.map((r) => `<tr data-id="${r.id}" class="row-link">
+        <td>${esc(ago(r.last_at, now))}</td>
+        <td><b>${esc(r.name || "Без имени")}</b>${r.username ? `<br><span class="quiet">@${esc(r.username)}</span>` : ""}</td>
+        <td>${r.jobs.slice(0, 3).map((j) => esc(botJob(j))).join("<br>")}</td>
+        <td>${r.last.author && r.last.author !== "employer" ? `<span class="quiet">${esc(BOT_AUTHOR[r.last.author] || r.last.author)}:</span> ` : ""}${esc(botText(r.last))}</td>
+        <td class="n">${num(r.count)}</td>
+        <td>${r.waiting ? `<span class="wait">Ждёт ответа</span>` : ""}</td>
+      </tr>`).join("") : `<tr><td colspan="6" class="quiet">${rows.length ? "Ничего не нашлось" : "Переписки пока нет: она появится, когда работодатель что-то напишет боту"}</td></tr>`;
+    };
+    const close = () => { open = null; $("#bot-card").hidden = true; };
+    const show = (messages) => {
+      $("#bot-msgs").innerHTML = messages.map((m) => {
+        const meta = [BOT_AUTHOR[m.author], when(m.at)].filter(Boolean).join(" · ");
+        const buttons = m.buttons ? `<span class="meta">Кнопки: ${esc(m.buttons)}</span>` : "";
+        return `<div class="msg${m.author === "employer" ? "" : " out"}">${esc(botText(m)) || "<span class=\"quiet\">без текста</span>"}${buttons}<span class="meta">${esc(meta)}</span></div>`;
+      }).join("") || `<p class="quiet">Сообщений нет</p>`;
+      $("#bot-msgs").scrollTop = $("#bot-msgs").scrollHeight;
+    };
+    const card = async (r) => {
+      open = r.id;
+      $("#bot-card").hidden = false;
+      $("#bot-card").innerHTML = `
+        <div class="head">
+          <div style="flex:1;min-width:220px">
+            <h2 style="margin:0">${esc(r.name || "Без имени")}</h2>
+            <p class="quiet" style="margin:4px 0">${r.username ? "@" + esc(r.username) + " · " : ""}<a href="${esc(tgLink(r))}" target="_blank" rel="noopener">Открыть в Telegram</a> · в переписке с ${esc(when(r.created_at))}</p>
+            <p style="margin:4px 0">${r.jobs.map((j) => esc(botJob(j))).join("<br>")}</p>
+          </div>
+          <button type="button" class="more" id="bot-close" style="margin:0">Закрыть</button>
+        </div>
+        <div class="msgs" id="bot-msgs"><p class="quiet">Загружаю…</p></div>
+        <form id="bot-reply" style="margin-top:12px">
+          <label class="fld"><span>Ответ работодателю от бота (придёт с подписью «💬 Менеджер vacante.kz»)</span><textarea name="text" rows="3" maxlength="3500" required></textarea></label>
+          <button type="submit" class="more">Отправить</button> <span class="quiet" id="bot-reply-status"></span>
+        </form>`;
+      $("#bot-close").addEventListener("click", close);
+      $("#bot-reply").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const text = form.text.value.trim();
+        if (!text) return;
+        form.querySelector("button").disabled = true;
+        $("#bot-reply-status").textContent = "Отправляю…";
+        try {
+          const d = await crmFetch(api + "/" + r.id + "/reply", { text });
+          form.text.value = "";
+          $("#bot-reply-status").textContent = "✅ Отправлено";
+          r.waiting = false;
+          r.last = { author: "manager", kind: "text", text };
+          if (open === r.id) show(d.messages);
+          draw();
+        } catch (err) {
+          $("#bot-reply-status").textContent = `Не отправлено: ${err.message}`;
+        } finally {
+          form.querySelector("button").disabled = false;
+        }
+      });
+      $("#bot-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      try {
+        const { messages } = await crmFetch(api + "/" + r.id);
+        if (open === r.id) show(messages);
+      } catch (e) {
+        if (open === r.id) $("#bot-msgs").textContent = `Не удалось загрузить переписку (${e.message})`;
+      }
+    };
+    $("#bot-has").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      $("#bot-has").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      has = b.dataset.v;
+      draw();
+    }));
+    $("#bot-q").addEventListener("input", draw);
+    $("#botchats tbody").addEventListener("click", (e) => {
       if (e.target.closest("a")) return;
       const tr = e.target.closest("tr[data-id]");
       const r = tr && rows.find((x) => String(x.id) === tr.dataset.id);

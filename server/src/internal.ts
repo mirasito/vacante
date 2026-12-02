@@ -38,8 +38,11 @@ export interface TgMessage {
   from?: { id: number; first_name: string; language_code?: string };
   chat: { id: number; type: string };
   text?: string;
-  /** Ответ на наше сообщение с принудительным ответом (CRM: «🏠 Новое заведение», «🔎 Поиск компании»; опрос). */
-  reply_to_message?: { text?: string };
+  /**
+   * Ответ на наше сообщение с принудительным ответом (CRM: «🏠 Новое заведение», «🔎 Поиск компании»; опрос)
+   * или ответ @manager_vacante на пересланное сообщение работодателя (botchats.ts).
+   */
+  reply_to_message?: { message_id?: number; text?: string };
   contact?: { phone_number: string; user_id?: number; first_name?: string };
   video_note?: {
     file_id: string;
@@ -281,7 +284,9 @@ export function internalRoutes(ctx: Ctx): Route[] {
       let handled = false;
       if (m && m.chat.type === "private" && m.from) {
         const msg = m as TgMessage & { from: NonNullable<TgMessage["from"]> };
-        if (ctx.crmBot && (await ctx.crmBot.onMessage(msg))) handled = true;
+        // Ответ менеджера работодателю на пересланное сообщение (botchats.ts)
+        if (ctx.botChats && (await ctx.botChats.onManagerReply(msg))) handled = true;
+        else if (ctx.crmBot && (await ctx.crmBot.onMessage(msg))) handled = true;
         else if (m.contact) handled = await onContact(m);
         else if (m.video_note) {
           await onVideoNote(msg);

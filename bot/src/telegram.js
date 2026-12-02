@@ -31,5 +31,7 @@ export async function tg(env, method, body) {
   });
   const data = await r.json().catch(() => ({}));
   if (!r.ok) console.warn(`Telegram ${method}: ${r.status} ${data.description || ""}`);
+  // Переписка с работодателями: что бот отправил, разбирает и отдаёт серверу botlog.js
+  if (env.botlog && data.ok) env.botlog.push({ sent: method, body, at: Date.now() });
   return data;
 }

@@ -5799,6 +5799,13 @@
   "v": 3,
   "checked_at": "2026-10-29T14:46:23+00:00"
  },
+ "aktobe:манас": {
+  "name": "Манас",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00"
+ },
  "aktobe:металлургический завод балаково": {
   "name": "Металлургический Завод Балаково",
   "city": "aktobe",
@@ -27079,6 +27086,19 @@
   "website": "http://vincentrestaurant.taplink.ws/",
   "source": "https://2gis.kz/almaty/firm/70000001109542409",
   "avatar_checked_at": "2026-11-26T12:52:46+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "almaty:vip pro moving llc": {
+  "name": "Vip Pro Moving LLC",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00",
+  "website": "https://vippromoving.com/",
+  "source": "https://au.trustpilot.com/review/vippromoving.com",
+  "avatar_checked_at": "2026-12-02T23:45:55+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -49952,6 +49972,22 @@
   "v": 3,
   "checked_at": "2026-11-16T08:44:36+00:00"
  },
+ "astana:gghd": {
+  "name": "Gghd",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00"
+ },
+ "astana:girro doner": {
+  "name": "GIRRO DONER",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00",
+  "instagram": "girro.kz",
+  "source": "https://2gis.kz/astana/firm/70000001119242095"
+ },
  "astana:glasman trade": {
   "name": "GLASMAN TRADE",
   "city": "astana",
@@ -68158,6 +68194,13 @@
   "v": 3,
   "checked_at": "2026-11-02T12:46:07+00:00"
  },
+ "astana:табыс": {
+  "name": "ИП Табыс",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00"
+ },
  "astana:табыс мс": {
   "name": "Табыс МС",
   "city": "astana",
@@ -72011,6 +72054,15 @@
   "v": 3,
   "checked_at": "2026-11-07T19:44:04+00:00"
  },
+ "atyrau:ohana": {
+  "name": "OHANA",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00",
+  "instagram": "ohana_atyrau",
+  "source": "https://2gis.kz/atyrau/firm/70000001045470390"
+ },
  "atyrau:osstem implant": {
   "name": "Osstem Implant",
   "city": "atyrau",
@@ -73090,6 +73142,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-03T13:44:33+00:00"
+ },
+ "atyrau:карабекова р б": {
+  "name": "Карабекова Р.Б.",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00"
  },
  "atyrau:караоке бар dauys bokhayeva n": {
   "name": "Караоке-бар Dauys (Bokhayeva N.)",
@@ -77308,6 +77367,13 @@
   "v": 3,
   "checked_at": "2026-11-09T08:44:48+00:00"
  },
+ "karaganda:индивидуальный предприниматель": {
+  "name": "Индивидуальный предприниматель",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00"
+ },
  "karaganda:интервзрыв": {
   "name": "ИнтерВзрыв",
   "city": "karaganda",
@@ -78798,6 +78864,20 @@
   "website": "http://www.tssp.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001050072725",
   "avatar_checked_at": "2026-12-02T11:45:29+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "karaganda:тц цум": {
+  "name": "ТЦ ЦУМ",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00",
+  "instagram": "tsum_karaganda",
+  "website": "http://www.tsum.kz/",
+  "source": "https://2gis.kz/karaganda/firm/11822477302837775",
+  "avatar_checked_at": "2026-12-02T23:45:55+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -81930,6 +82010,15 @@
   "instagram": "tehnopark_kz",
   "source": "https://2gis.kz/kostanaj/firm/70000001098644766"
  },
+ "kostanay:texas": {
+  "name": "TEXAS",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00",
+  "instagram": "texas_kostanay",
+  "source": "https://2gis.kz/kostanaj/firm/70000001037095465"
+ },
  "kostanay:trend distribution": {
   "name": "Trend Distribution",
   "city": "kostanay",
@@ -82334,6 +82423,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-16T08:44:36+00:00"
+ },
+ "kostanay:буран м": {
+  "name": "ТОО Буран-М",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00"
  },
  "kostanay:бэст прайс казахстан": {
   "name": "Бэст Прайс Казахстан",
@@ -83165,6 +83261,19 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-02T14:44:24+00:00"
+ },
+ "kostanay:ктж грузовые перевозки": {
+  "name": "КТЖ-Грузовые перевозки",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00",
+  "website": "https://ktzh-gp.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001036926457",
+  "avatar_checked_at": "2026-12-02T23:45:55+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "kostanay:кузнецов": {
   "name": "Кузнецов",
@@ -84016,6 +84125,20 @@
   "v": 3,
   "checked_at": "2026-12-02T19:44:48+00:00"
  },
+ "kostanay:тойота центр костанай": {
+  "name": "Тойота центр Костанай",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00",
+  "instagram": "toyota_kostanay",
+  "website": "http://toyota-kostanay.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001035843059",
+  "avatar_checked_at": "2026-12-02T23:45:55+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kostanay:торговая компания": {
   "name": "Торговая Компания",
   "city": "kostanay",
@@ -84255,6 +84378,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-03T01:44:22+00:00"
+ },
+ "kostanay:чистая линия": {
+  "name": "Чистая Линия",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00"
  },
  "kostanay:шарафутдинов в г love republic": {
   "name": "Шарафутдинов В.Г. «LOVE REPUBLIC»",
@@ -85625,6 +85755,13 @@
   ],
   "avatar": "cd6e83f0e494276b.jpg",
   "avatar_source": "telegram"
+ },
+ "pavlodar:lavash_no1": {
+  "name": "Lavash_No1",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00"
  },
  "pavlodar:lavka rk": {
   "name": "LAVKA RK",
@@ -93017,6 +93154,13 @@
   "v": 3,
   "checked_at": "2026-11-17T17:43:18+00:00"
  },
+ "shymkent:caspi trans": {
+  "name": "Caspi Trans",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00"
+ },
  "shymkent:caspian international restaurants company": {
   "name": "Caspian International Restaurants company",
   "city": "shymkent",
@@ -95558,6 +95702,13 @@
   "avatar": "18af8f1d19974b66.jpg",
   "avatar_source": "website"
  },
+ "shymkent:детский центр қолдау": {
+  "name": "Детский центр Қолдау",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00"
+ },
  "shymkent:дирик б б": {
   "name": "Дирик Б Б",
   "city": "shymkent",
@@ -96004,6 +96155,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T04:42:23+00:00"
+ },
+ "shymkent:кондитерский бутик enlik": {
+  "name": "Кондитерский бутик Enlik",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00",
+  "instagram": "enlik_cake",
+  "source": "https://2gis.kz/shymkent/firm/70000001087767132"
  },
  "shymkent:кофемолка": {
   "name": "Кофемолка",
@@ -96487,6 +96647,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "shymkent:сейтжанова ж с": {
+  "name": "СЕЙТЖАНОВА Ж.С",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00"
  },
  "shymkent:секвойя сервис": {
   "name": "СЕКВОЙЯ СЕРВИС",
@@ -98777,6 +98944,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "taraz:компьютерный клуб portal 13": {
+  "name": "Компьютерный клуб Portal 13",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T23:45:54+00:00",
+  "instagram": "portal13_taraz",
+  "source": "https://2gis.kz/taraz/firm/70000001081276359"
  },
  "taraz:корпоративные перевозки и решения": {
   "name": "Корпоративные перевозки и решения",

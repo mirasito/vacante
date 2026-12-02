@@ -11,6 +11,9 @@ from vacante.models import Vacancy
 from vacante.parse import word_set
 
 NEAR_DUPLICATE = 0.85  # доля общих слов, начиная с которой два поста считаем одной вакансией
+# Тот же пост с чуть другим набором профессий в заголовке («Кассир, Бариста» и «Бариста»): общая профессия и почти
+# весь текст общий. Разные вакансии одного заведения по одному шаблону («Пекарь» и «Официант») профессий не делят
+SAME_POST = 0.9
 # Сколько дней вакансия живёт на сайте (expire). По этому же числу страница вакансии называет Google
 # срок объявления: validThrough в разметке JobPosting (vacante/site/build.py)
 MAX_AGE_DAYS = 14
@@ -88,7 +91,13 @@ def merge(existing: list[Vacancy], incoming: list[Vacancy]) -> list[Vacancy]:
         if twin is None:
             new_words = word_set(new.text)
             for old in result:
-                if old.city == new.city and old.title == new.title and _jaccard(words[old.id], new_words) >= NEAR_DUPLICATE:
+                if old.city != new.city:
+                    continue
+                share = old.title == new.title or bool(set(old.title.split(", ")) & set(new.title.split(", ")))
+                if not share:
+                    continue
+                similar = _jaccard(words[old.id], new_words)
+                if similar >= (NEAR_DUPLICATE if old.title == new.title else SAME_POST):
                     twin = old
                     break
         if twin is not None:

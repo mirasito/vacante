@@ -630,15 +630,26 @@ _NEGATED_BEFORE = re.compile(r"\b(?:без|нет|не)\s+(?!только\b)(?:\
 _NEGATED_AFTER = re.compile(r"^\w*[\s,:—–-]*(?:нет\b|не\s|отсутству|жо[кқ]\b)")
 
 
-def _offered(rx: re.Pattern, low: str) -> bool:
+# «Без опыта работы просьба не беспокоить», «без опыта в обуви не беспокоить», «без опыта прошу не звонить»:
+# отказ дальше в той же фразе, через несколько слов. Было 27 таких карточек с меткой «Без опыта» из 387 (2026-12-02).
+# «Без опыта? Не проблема», «без опыта. Не переживайте» — другая фраза, это приглашение
+_REFUSED_AFTER = {
+    "Без опыта": re.compile(
+        r"^[^.!?\n;]{0,40}?\bне\s+(?:беспоко|звон|пис|рассматр|принима|бер[её]м|бер[уе]т|подход|интересу|обращ)"
+    ),
+}
+
+
+def _offered(rx: re.Pattern, low: str, refused: re.Pattern | None = None) -> bool:
     return any(not _NEGATED_BEFORE.search(low[max(0, m.start() - 25):m.start()])
                and not _NEGATED_AFTER.match(low[m.end():m.end() + 30])
+               and not (refused and refused.match(low[m.end():m.end() + 60]))
                for m in rx.finditer(low))
 
 
 def parse_perks(text: str) -> list[str]:
     low = _lower(text)
-    perks = [name for name, rx in _PERKS if _offered(rx, low)]
+    perks = [name for name, rx in _PERKS if _offered(rx, low, _REFUSED_AFTER.get(name))]
     if _FOR_STUDENTS.search(low) and "не студент" not in low and not _NO_STUDENTS.search(low):
         perks.append("Можно студентам")
     return perks

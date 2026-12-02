@@ -78,6 +78,20 @@ channels:
   - {username: rabotkz, city: null, enabled: false}
   - {username: kzjumys, city: null, enabled: false}
 
+  # Добавлены 02.12.2026: в Шымкенте, Караганде, Таразе и Павлодаре 91–99% вакансий были с hh.kz (Шымкент — третий
+  # город по визитам). Каналы той же сети poiskraboty.kz, что и rabota4almaty (275 карточек, почти у всех телефон,
+  # адрес и зарплата). Проверены по открытому превью t.me/s: ~20 постов за 1–2 дня, телефон в каждом
+  - {username: rabota4shymkent, city: shymkent}
+  - {username: rabota4karagandy, city: karaganda}
+  - {username: rabota4taraz, city: taraz}
+  - {username: rabota4pavlodar, city: pavlodar}
+  # Та же сеть в других городах
+  - {username: rabota4astana, city: astana}
+  - {username: rabota4aktobe, city: aktobe}
+  - {username: rabota4atyrau, city: atyrau}
+  - {username: rabota4semey, city: semey}
+  - {username: rabota4kostanay, city: kostanay}
+
   # Городские доски объявлений, где много вакансий. Продажи, аренду и услуги разбор отсеивает сам.
   - {username: vakankz, city: null, enabled: false}
   - {username: vacankz1, city: astana, enabled: false}

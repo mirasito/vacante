@@ -153,7 +153,8 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const q = $('q'), pay = $('pay'), fresh = $('fresh'), cat = $('cat'), sort = $('sort'), list = $('list');
-  const more = $('more'), toggles = [...document.querySelectorAll('.toggle')];
+  // Фильтры-переключатели — только кнопки с data-perk: «Показать все на карте» тоже .toggle (вид), но не фильтр
+  const more = $('more'), toggles = [...document.querySelectorAll('.toggle[data-perk]')];
   const STEP = {{ PAGE_SIZE }};
   // Карточки: в странице первые STEP, весь список в cards.json (data-src). Его грузим, только когда нужен:
   // поиск, фильтр, сортировка или «Показать ещё»

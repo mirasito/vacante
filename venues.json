@@ -10165,6 +10165,13 @@
   "v": 3,
   "checked_at": "2026-11-26T06:43:48+00:00"
  },
+ "almaty:bn group": {
+  "name": "BN GROUP",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-02T03:42:40+00:00"
+ },
  "almaty:bnc project": {
   "name": "BNC Project",
   "city": "almaty",
@@ -92192,6 +92199,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-13T10:43:49+00:00"
+ },
+ "shymkent:tvin kazakhstan твин казахстан": {
+  "name": "TVIN KAZAKHSTAN (ТВИН КАЗАХСТАН)",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-02T03:42:40+00:00",
+  "instagram": "tvin.kazakhstan",
+  "website": "http://tvin-hr.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001076296969",
+  "avatar_checked_at": "2026-12-02T03:42:41+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "c0a22bdf8a6c5b27.jpg",
+  "avatar_source": "website"
  },
  "shymkent:uidegroup": {
   "name": "Uidegroup",

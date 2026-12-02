@@ -8,6 +8,7 @@ import { join } from "node:path";
 
 import type { Ctx } from "./app.ts";
 import { internalGuard } from "./auth.ts";
+import { isBusinessUpdate, type BizUpdate } from "./business.ts";
 import { route, type Route } from "./http.ts";
 import { videoScript } from "./labels.ts";
 import { normalizePhone } from "./profile.ts";
@@ -270,6 +271,10 @@ export function internalRoutes(ctx: Ctx): Route[] {
     route("POST", "api", "/internal/telegram", async (req) => {
       check(req);
       const update = (await req.json<TgUpdate>()) ?? {};
+      // Чаты @manager_vacante через Telegram Business: их целиком ведёт server/src/business.ts
+      if (isBusinessUpdate(update)) {
+        return { json: { ok: true, handled: ctx.business ? await ctx.business.handle(update as BizUpdate) : false } };
+      }
       const m = update.message;
       let handled = false;
       if (m && m.chat.type === "private" && m.from) {

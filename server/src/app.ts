@@ -16,6 +16,7 @@ import { adminSeekerRoutes } from "./admin-seekers.ts";
 import { crmRoutes } from "./crm.ts";
 import { funnelRoutes } from "./funnel.ts";
 import { goRoutes } from "./go.ts";
+import { businessRoutes, createBusiness } from "./business.ts";
 import { createCrmBot, type CrmBot } from "./crm-bot.ts";
 import { olxRoutes } from "./olx.ts";
 import { pageRoutes } from "./page.ts";
@@ -41,6 +42,8 @@ export interface Ctx extends Deps {
   auth(req: Request): InitData;
   /** Профиль работодателя в боте (/company), CRM работодателей. */
   crmBot?: CrmBot;
+  /** Чаты @manager_vacante через Telegram Business (server/src/business.ts). */
+  business?: ReturnType<typeof createBusiness>;
 }
 
 export function createApp(deps: Deps) {
@@ -64,6 +67,7 @@ export function createApp(deps: Deps) {
     },
   };
   ctx.crmBot = createCrmBot(ctx);
+  ctx.business = createBusiness(ctx);
   const routes = buildRoutes(ctx);
   const apiHost = hostOf(deps.config.apiOrigin);
   const profileHost = hostOf(deps.config.profileOrigin);
@@ -189,6 +193,7 @@ function buildRoutes(ctx: Ctx): Route[] {
     ...crmRoutes(ctx),
     ...funnelRoutes(ctx),
     ...adminSeekerRoutes(ctx),
+    ...(ctx.business ? businessRoutes(ctx, ctx.business) : []),
     ...goRoutes(ctx),
     ...pageRoutes(ctx),
   ];

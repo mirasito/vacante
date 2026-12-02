@@ -1775,3 +1775,34 @@ test("воронка формы: с одного адреса в минуту п
   await Promise.all(ctx.tasks.splice(0));
   assert.equal(env.DB.get("SELECT SUM(n) AS n FROM form_events").n, OPEN_STEPS_PER_MINUTE);
 });
+
+test("чаты @manager_vacante (Telegram Business) бот целиком передаёт серверу вместе с тарифами", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "Kaspi 8 700 000 00 00", POST_PRICE: "1000", BOOST_PRICE: "4000", BOOST_DAYS: "14", PACKS: "3:10000:60" };
+  const calls = [];
+  const telegram = fakeFetch(calls);
+  globalThis.fetch = async (url, init) => {
+    if (String(url).startsWith("https://api.vacante.kz/")) {
+      calls.push({ method: "server", url: String(url), body: JSON.parse(init.body) });
+      return Response.json({ ok: true, handled: true });
+    }
+    return telegram(url, init);
+  };
+  const message = {
+    business_connection_id: "c1", message_id: 5, date: 1, from: user(77, "Ерлан"), chat: { id: 77, type: "private" }, text: "Сколько стоит?",
+  };
+  await post(env, { update_id: 1, business_message: message });
+  await post(env, { update_id: 2, deleted_business_messages: { business_connection_id: "c1", chat: { id: 77, type: "private" }, message_ids: [5] } });
+  const relayed = calls.filter((c) => c.method === "server");
+  assert.equal(relayed.length, 2);
+  assert.equal(relayed[0].url, "https://api.vacante.kz/internal/telegram");
+  assert.deepEqual(relayed[0].body.business_message, message);
+  assert.deepEqual(relayed[0].body.vacante.prices, { post: 1000, boost: 4000, boostDays: 14, packs: [{ count: 3, price: 10000, days: 60 }] });
+  assert.deepEqual(relayed[1].body.deleted_business_messages.message_ids, [5]);
+  // Сам бот в эти чаты ничего не пишет и в своей базе их не хранит
+  assert.equal(calls.filter((c) => c.method !== "server").length, 0);
+
+  // Без реквизитов Kaspi размещение бесплатное: тарифов нет
+  calls.length = 0;
+  await post(fakeEnv(), { update_id: 3, business_message: message });
+  assert.equal(calls.find((c) => c.method === "server").body.vacante.prices, null);
+});

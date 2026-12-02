@@ -112,7 +112,11 @@ export default {
   },
 };
 
+// Обновления Telegram Business: личные чаты аккаунта @manager_vacante, к которому подключён бот
+const BUSINESS = ["business_connection", "business_message", "edited_business_message", "deleted_business_messages"];
+
 async function handle(update, env, ctx) {
+  if (BUSINESS.some((k) => k in update)) return relayBusiness(update, env);
   const m = update.message;
   if (m && m.chat.type === "private") {
     // Номер из окна «Поделиться номером» в приложении сервер кладёт в профиль, если приложение
@@ -212,6 +216,18 @@ async function onMessage(m, env) {
     return send(env, chatId, STOPPED);
   }
   return send(env, chatId, HELP);
+}
+
+/**
+ * Чаты @manager_vacante бот сам не хранит и не ведёт: всё передаёт серверу в Казахстане (server/src/business.ts),
+ * тот сохраняет переписку и отвечает на частые вопросы. Тарифы для автоответа берутся отсюда, из wrangler.toml.
+ */
+async function relayBusiness(update, env) {
+  const offer = job.boostOffer(env);
+  const prices = offer ? { post: offer.postPrice, boost: offer.price, boostDays: offer.days, packs: offer.packs } : null;
+  if (!(await relayToServer(env, { ...update, vacante: { prices } }))) {
+    console.warn(`Telegram Business: сервер не принял обновление ${update.update_id ?? ""}`);
+  }
 }
 
 // Подписка соискателя: кнопки экрана настроек

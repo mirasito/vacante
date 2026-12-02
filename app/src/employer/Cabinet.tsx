@@ -306,7 +306,7 @@ export function Cabinet(props: { c: Colors; lang: Lang; onClose(): void; startPo
                     {open === `boost:${j.id}` && kaspi ? (
                       <>
                         <Text style={[styles.small, { color: c.quiet }]}>{t.proWhat(j.boost.days, j.boost.shift)}</Text>
-                        <PayBox c={c} t={t} kaspi={kaspi} comment={`№${j.id}`} busy={busy === `boost:${j.id}`}
+                        <PayBox c={c} t={t} lang={lang} kaspi={kaspi} comment={`№${j.id}`} busy={busy === `boost:${j.id}`}
                           onPaid={() => act(`boost:${j.id}`, { action: 'paid_boost', id: j.id })} />
                       </>
                     ) : null}

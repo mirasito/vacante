@@ -416,7 +416,8 @@ export function packPayScreen(pack, boost) {
     text:
       `📦 <b>Пакет: ${pack.count} ${vacancies(pack.count)} Про за ${money(pack.price)}</b>\n\n` +
       `Как оплатить: переведите <b>${money(pack.price)}</b> на Kaspi\n${esc(boost.kaspi)}\n` +
-      `В комментарии к переводу напишите «Пакет ${pack.count}». Потом нажмите кнопку ниже: мы сверим перевод и включим пакет.`,
+      `В комментарии к переводу напишите «Пакет ${pack.count}». Потом нажмите кнопку ниже: мы сверим перевод и включим пакет.\n\n` +
+      OFFER_LINE,
     keyboard: [[{ text: "✅ Я оплатил", callback_data: `packpaid:${pack.count}` }], [{ ...INVOICE_BUTTON, callback_data: `packinv:${pack.count}` }]],
   };
 }
@@ -456,7 +457,7 @@ export function postPayScreen(j, boost, now = new Date()) {
       `💳 <b>Размещение ${what} по тарифу ${j.pro ? "Про" : "Базовый"} за ${money(price)}</b>\n\n${card(j)}\n\n` +
       `Как оплатить: переведите <b>${money(price)}</b> на Kaspi\n${esc(boost.kaspi)}\n` +
       `В комментарии к переводу напишите «№${j.id}». Потом нажмите кнопку ниже: мы сверим перевод и отправим ` +
-      `${j.kind === "shift" ? "смену" : "вакансию"} на проверку. Если не пропустим, деньги вернём.`,
+      `${j.kind === "shift" ? "смену" : "вакансию"} на проверку. Если не пропустим, деньги вернём.\n\n` + OFFER_LINE,
     keyboard: [
       [{ text: "✅ Я оплатил", callback_data: `postpaid:${j.id}` }],
       [{ ...INVOICE_BUTTON, callback_data: `postinv:${j.id}` }],
@@ -468,6 +469,9 @@ export function postPayScreen(j, boost, now = new Date()) {
 // Счёт на компанию: ТОО и ИП платят с расчётного счёта, на личный Kaspi перевести не могут. Работодатель присылает
 // реквизиты, модератор выставляет счёт и, когда деньги пришли, жмёт ту же «Деньги пришли» (payments.invoice)
 export const INVOICE_BUTTON = { text: "🧾 Нужен счёт на ТОО или ИП" };
+// Оплата — акцепт публичной оферты (vacante/site/templates/oferta.html): строка под реквизитами на каждом экране оплаты
+export const OFFER_URL = "https://vacante.kz/oferta/";
+export const OFFER_LINE = `Оплачивая, вы принимаете условия <a href="${OFFER_URL}">публичной оферты</a>.`;
 export const INVOICE_MAX = 300;
 
 /** Реквизиты для счёта одной строкой или null: нужен БИН или ИИН (12 цифр) и ещё хоть что-то словами. */
@@ -553,7 +557,8 @@ export function boostScreen(j, boost, now = new Date(), channels = DEFAULT_CHANN
       `1. Вакансия первой в списке города на vacante.kz с пометкой «🔥 Срочно».${channel}` +
       (boost.shift || !chat ? "" : "\n3. Повторный пост в канале через неделю, в конце итог по откликам.") + "\n\n" +
       `Как оплатить: переведите <b>${money(boost.price)}</b> на Kaspi\n${esc(boost.kaspi)}\n` +
-      `В комментарии к переводу напишите «№${j.id}». Потом нажмите кнопку ниже: мы сверим перевод и поднимем вакансию.`,
+      `В комментарии к переводу напишите «№${j.id}». Потом нажмите кнопку ниже: мы сверим перевод и поднимем вакансию.\n\n` +
+      OFFER_LINE,
     keyboard: [
       [{ text: "✅ Я оплатил", callback_data: `paid:${j.id}` }],
       ...(credits > 0 && !boost.shift ? [[{ text: `🔥 Списать из пакета, осталось ${credits}`, callback_data: `usecredit:${j.id}` }]] : []),

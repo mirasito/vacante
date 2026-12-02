@@ -12,11 +12,14 @@ import { phoneLabel } from '../profile/texts';
 import {
   ApiError,
   lookupContact,
+  sendSheetStep,
   startApplication,
   type Application,
   type Message,
   type Method,
   type PostContact,
+  type SheetKind,
+  type SheetStep,
   type VacancyCopy,
 } from '../server';
 import type { Colors } from '../theme';
@@ -62,8 +65,17 @@ export function ApplySheet(props: {
   preset?: Preset;
   /** С готовым текстом: человек открыл чат с работодателем. */
   onDone?(): void;
+  /**
+   * Человек открыл WhatsApp, звонок, Telegram или пост (попытка отклика, null — сказал «Ещё нет»).
+   * Приложение её запоминает: бот через час спросит «Удалось связаться?», а при следующем запуске спросит само.
+   */
+  onTried?(method: Method | null, app: Application | null): void;
+  /** Второй шанс: в прошлый раз человек открыл этот способ и не ответил, ушло ли сообщение. Окно сразу с вопросом. */
+  resume?: Method;
+  /** Метка источника для обезличенного счётчика шагов окна. */
+  source?: string;
 }) {
-  const { c, lang, vacancy, server, preset } = props;
+  const { c, lang, vacancy, server, preset, resume } = props;
   const t = A[lang];
   const title = (lang === 'kk' && vacancy.title_kk) || vacancy.title;
   const short = preset?.text ?? t.shortText(title, props.name);
@@ -72,13 +84,30 @@ export function ApplySheet(props: {
   const [loading, setLoading] = useState(server);
   const [text, setText] = useState(server ? '' : short);
   const [withLink, setWithLink] = useState(preset?.link ?? true);
-  const [step, setStep] = useState<Step>('choose');
-  const [method, setMethod] = useState<Method | null>(null);
+  const [step, setStep] = useState<Step>(resume ? 'confirm' : 'choose');
+  const [method, setMethod] = useState<Method | null>(resume ?? null);
   const [contact, setContact] = useState<PostContact | null>(null);
   const [searching, setSearching] = useState(false);
   const [notice, setNotice] = useState('');
   const [saving, setSaving] = useState(false);
   const started = useRef(props.onStarted);
+
+  // Шаги окна обезличенным числом: где окно бросают. Готовые тексты из напоминаний не считаем
+  const olx = /^https:\/\/(www\.)?olx\.kz\//.test(vacancy.source_url ?? '');
+  const vkind: SheetKind = olx ? 'olx' : sourceOf(vacancy.source_url);
+  const track = (at: SheetStep, m?: Method | null) => {
+    if (!preset) void sendSheetStep(at, vkind, server ? 'profile' : 'plain', m, props.source);
+  };
+  const stepNow = useRef(step);
+  stepNow.current = step;
+  const trackRef = useRef(track);
+  trackRef.current = track;
+  useEffect(() => {
+    trackRef.current(resume ? 'resume' : 'open', resume);
+    // Закрыли окно любым способом (крестик, «Позже», «Готово», кнопка «Назад» телефона): на каком шаге
+    return () => trackRef.current(`close_${stepNow.current}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // С профилем: отклик со стадией «Нравится», его ссылка и готовый текст с сервера
   useEffect(() => {
@@ -117,6 +146,9 @@ export function ApplySheet(props: {
       props.onClose();
       return;
     }
+    // Попытка отклика: человек ушёл в WhatsApp или звонить и может не вернуться сказать «Да»
+    track('opened', m);
+    props.onTried?.(m, app);
     setMethod(m);
     setStep('confirm');
   };
@@ -124,6 +156,7 @@ export function ApplySheet(props: {
   const choose = (m: Method) => {
     haptic();
     setNotice('');
+    track('choose', m);
     if (needsContact(m)) {
       setMethod(m);
       setStep('contact');
@@ -133,10 +166,13 @@ export function ApplySheet(props: {
         (found) => {
           setContact(found);
           setSearching(false);
-          if (!found.whatsapp && !found.phone && !found.telegram) setNotice(t.noContact);
+          const none = !found.whatsapp && !found.phone && !found.telegram;
+          track(none ? 'nocontact' : 'found', m);
+          if (none) setNotice(t.noContact);
         },
         (err) => {
           setSearching(false);
+          track('nocontact', m);
           setNotice(err instanceof ApiError && err.status === 429 ? t.limit : t.failed);
         },
       );
@@ -186,8 +222,10 @@ export function ApplySheet(props: {
     if (!method) return;
     setSaving(true);
     setNotice('');
+    track('yes', method);
     try {
-      await props.onSent(method, app, withLink && !!message);
+      // Второй шанс: ушла ли ссылка на профиль, мы не знаем, поэтому не отмечаем
+      await props.onSent(method, app, !resume && withLink && !!message);
       setStep('done');
     } catch {
       setNotice(t.saveError);
@@ -198,7 +236,21 @@ export function ApplySheet(props: {
 
   const back = () => {
     setNotice('');
+    track('no', method);
+    // «Ещё нет» на вопросе при запуске: попытку снимаем, чтобы не спрашивать снова
+    if (resume) props.onTried?.(null, app);
     setStep(contact && method && needsContact(method) ? 'contact' : 'choose');
+  };
+
+  // Предложение профиля после отклика: сколько раз показали (нажатие считает кнопка)
+  const offer = step === 'done' && !app && !!props.onMakeProfile;
+  useEffect(() => {
+    if (offer) track('offer');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [offer]);
+  const makeProfile = () => {
+    track('offer_tap');
+    props.onMakeProfile?.();
   };
 
   return (
@@ -214,7 +266,7 @@ export function ApplySheet(props: {
           <Text style={[s.closeText, { color: c.quiet }]}>✕</Text>
         </Pressable>
         <ScrollView style={s.scroll} contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
-          <Text style={[s.kicker, { color: c.quiet }]}>{preset?.kicker ?? t.sheetTitle}</Text>
+          <Text style={[s.kicker, { color: c.quiet }]}>{preset?.kicker ?? (resume ? t.resumeKicker : t.sheetTitle)}</Text>
           <Text style={[s.title, { color: c.ink }]}>{title}</Text>
           {vacancy.employer ? <Text style={[s.employer, { color: c.quiet }]}>{vacancy.employer}</Text> : null}
 
@@ -307,6 +359,7 @@ export function ApplySheet(props: {
             </>
           ) : step === 'confirm' && method ? (
             <>
+              {resume ? <Text style={[s.small, { color: c.ink }]}>{t.resumeNote[resume]}</Text> : null}
               <Text style={[s.question, { color: c.ink }]}>{t.confirm[method]}</Text>
               <Text style={[s.small, { color: c.quiet }]}>{t.confirmText}</Text>
               {method === 'call' && contact?.phone ? (
@@ -315,7 +368,7 @@ export function ApplySheet(props: {
                 </Text>
               ) : null}
               <View style={s.buttons}>
-                <Button c={c} label={t.yes} busy={saving} onPress={confirmSent} />
+                <Button c={c} label={t.yes} busy={saving} disabled={loading} onPress={confirmSent} />
                 <Button c={c} ghost label={t.no} onPress={back} />
               </View>
             </>
@@ -327,15 +380,15 @@ export function ApplySheet(props: {
                 {!app ? t.doneLocal : withLink && message ? t.doneLink : t.doneNoLink}
               </Text>
               {/* Отклик ушёл без профиля: теперь, когда главное сделано, профиль за минуту и ссылка на него */}
-              {!app && props.onMakeProfile ? (
+              {offer ? (
                 <View style={[s.card, s.wide, { backgroundColor: c.pill }]}>
                   <Text style={[s.cardTitle, { color: c.ink }]}>{t.afterTitle}</Text>
                   <Text style={[s.small, { color: c.ink }]}>{t.afterText}</Text>
-                  <Button c={c} label={t.makeProfile} onPress={props.onMakeProfile} />
+                  <Button c={c} label={t.makeProfile} onPress={makeProfile} />
                 </View>
               ) : null}
               <View style={[s.buttons, s.wide]}>
-                <Button c={c} ghost={!app && !!props.onMakeProfile} label={t.ok} onPress={props.onClose} />
+                <Button c={c} ghost={offer} label={t.ok} onPress={props.onClose} />
                 <Button c={c} ghost label={t.openTracker} onPress={props.onOpenTracker} />
               </View>
             </View>

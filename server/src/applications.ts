@@ -67,6 +67,9 @@ export interface ApplicationRow {
   attended: "yes" | "no" | null;
   attended_by: "seeker" | "employer" | null;
   cancelled_at: string | null;
+  /** Попытка: человек открыл WhatsApp, звонок или пост из окна отклика, но «Да, отправлено» ещё не нажал. */
+  tried_at: string | null;
+  tried_method: Method | null;
 }
 
 const bad = (message: string) => new HttpError(400, message);
@@ -123,6 +126,8 @@ export interface Patch {
   note?: string | null;
   /** Отклик ушёл со ссылкой на профиль (галочка в окне отклика). */
   link?: boolean;
+  /** Попытка отклика этим способом (окно отклика открыло WhatsApp, звонок, пост); null — человек сказал «Ещё нет». */
+  tried?: Method | null;
 }
 
 const isoOrNull = (value: unknown, field: string, now: number): string | null => {
@@ -161,6 +166,10 @@ export function parsePatch(body: unknown, now: number): Patch {
   if (b.with_link !== undefined) {
     if (typeof b.with_link !== "boolean") throw bad("Поле with_link: да или нет");
     patch.link = b.with_link;
+  }
+  if (b.tried !== undefined) {
+    if (b.tried !== null && !(METHODS as readonly unknown[]).includes(b.tried)) throw bad("Поле tried: способ отклика");
+    patch.tried = b.tried as Method | null;
   }
   return patch;
 }
@@ -311,7 +320,8 @@ export function patchApplication(
     const next: ApplicationRow = {
       ...row,
       stage,
-      method: patch.method !== undefined ? patch.method : row.method,
+      // Отметили отправленным без способа (кнопка «Да» в боте): способ тот, которым пробовали
+      method: patch.method !== undefined ? patch.method : (row.method ?? (stage !== "liked" ? row.tried_method : null)),
       interview_at: patch.interview_at !== undefined ? patch.interview_at : row.interview_at,
       start_at: patch.start_at !== undefined ? patch.start_at : row.start_at,
       note: patch.note !== undefined ? patch.note : row.note,
@@ -335,6 +345,12 @@ export function patchApplication(
     );
     // Только вверх: «Написать ещё раз» без галочки не отменяет того, что ссылка уже ушла
     if (patch.link) db.prepare("UPDATE applications SET with_link = 1 WHERE id = ?").run(id);
+    // Попытка: со временем, чтобы через час спросить «Удалось связаться?». «Ещё нет» её снимает
+    if (patch.tried !== undefined) {
+      next.tried_at = patch.tried ? at : null;
+      next.tried_method = patch.tried;
+      db.prepare("UPDATE applications SET tried_at = ?, tried_method = ? WHERE id = ?").run(next.tried_at, next.tried_method, id);
+    }
     if (next.stage !== row.stage) addEvent(db, id, next.stage, by, at);
     return next;
   });
@@ -439,6 +455,9 @@ export interface ApplicationView {
   unread: number;
   /** Оценка заведению, если соискатель её уже поставил. */
   review: number | null;
+  /** Попытка отклика без «Да, отправлено»: приложение при следующем запуске спросит, ушло ли сообщение. */
+  tried_at: string | null;
+  tried_method: Method | null;
   events?: { stage: Stage; by: By; at: string }[];
 }
 
@@ -509,6 +528,8 @@ function toView(row: ListRow, profileOrigin: string): ApplicationView {
     messages: Number(row.messages),
     unread: Number(row.unread),
     review: row.review === null ? null : Number(row.review),
+    tried_at: row.tried_at ?? null,
+    tried_method: row.tried_method ?? null,
   };
 }
 

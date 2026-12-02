@@ -130,3 +130,48 @@ test("миграция 0024 проходит на базе с данными: с
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test("миграция 0027 проходит на базе с данными: напоминания на месте со связями, новый вид contact_check пишется", () => {
+  const dir = mkdtempSync(join(tmpdir(), "vacante-mig-"));
+  try {
+    const all = readdirSync(MIGRATIONS).filter((f) => f.endsWith(".sql")).sort();
+    for (const name of all.filter((f) => f < "0027")) copyFileSync(join(MIGRATIONS, name), join(dir, name));
+    const db = new DatabaseSync(":memory:");
+    db.exec("PRAGMA foreign_keys = ON");
+    migrate(db, dir);
+    const at = "2026-12-01T06:00:00Z";
+    db.prepare("INSERT INTO seekers (id, first_name, consent_version, consent_at) VALUES (7001, 'Айгерим', '2026-11-04.2', ?)").run(at);
+    db.prepare(
+      "INSERT INTO applications (id, seeker_id, vacancy_id, title, created_at, updated_at) VALUES (1, 7001, 'almatyrabota1-1', 'Бариста', ?, ?)",
+    ).run(at, at);
+    db.prepare(
+      `INSERT INTO reminders (id, seeker_id, application_id, kind, key, due_at, status, created_at, updated_at)
+       VALUES (5, 7001, 1, 'status_check', 'status_check:1:sent', ?, 'sent', ?, ?), (6, 7001, NULL, 'custom', NULL, ?, 'waiting', ?, ?)`,
+    ).run(at, at, at, at, at, at);
+    const before = db.prepare("SELECT * FROM reminders ORDER BY id").all().map((r) => ({ ...r }));
+    copyFileSync(join(MIGRATIONS, "0027_contact_check.sql"), join(dir, "0027_contact_check.sql"));
+    assert.deepEqual(migrate(db, dir), ["0027_contact_check.sql"]);
+    assert.deepEqual(db.prepare("SELECT * FROM reminders ORDER BY id").all().map((r) => ({ ...r })), before);
+    db.prepare(
+      `INSERT INTO reminders (seeker_id, application_id, kind, key, due_at, created_at, updated_at)
+       VALUES (7001, 1, 'contact_check', 'contact_check:1:x', ?, ?, ?)`,
+    ).run(at, at, at);
+    assert.throws(
+      () => db.prepare("INSERT INTO reminders (seeker_id, kind, due_at, created_at, updated_at) VALUES (7001, 'nope', ?, ?, ?)").run(at, at, at),
+      /CHECK/,
+    );
+    // Попытка отклика: способ из списка, остальное CHECK не пустит
+    db.prepare("UPDATE applications SET tried_at = ?, tried_method = 'whatsapp' WHERE id = 1").run(at);
+    assert.throws(() => db.prepare("UPDATE applications SET tried_method = 'sms' WHERE id = 1").run(), /CHECK/);
+    // Связи и индексы пересозданной таблицы: удаление отклика стирает его напоминания
+    const indexes = (db.prepare("SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name = 'reminders' AND sql IS NOT NULL").all() as {
+      name: string;
+    }[]).map((r) => r.name).sort();
+    assert.deepEqual(indexes, ["reminders_application", "reminders_due", "reminders_seeker"]);
+    db.prepare("DELETE FROM applications WHERE id = 1").run();
+    assert.deepEqual(db.prepare("SELECT id FROM reminders ORDER BY id").all().map((r) => ({ ...r })), [{ id: 6 }]);
+    db.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

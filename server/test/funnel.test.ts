@@ -433,3 +433,38 @@ test("прежнее приложение шлёт sent_plain без вакан�
   assert.deepEqual(t.clicks(), [["2026-11-04", "hh-139501020", "hh", "", "app", 2]]);
   await t.s.close();
 });
+
+test("шаги окна отклика: обезличенно по виду вакансии, способу и профилю, неверное поле — ошибка", async () => {
+  const t = await server();
+  const sheet = (body: Record<string, unknown>, user?: Record<string, unknown>) => t.s.call("POST", "/me/sheet", { headers: t.auth(user), body });
+  assert.equal((await sheet({ step: "open", vkind: "channel", who: "plain", source: "tg" })).status, 204);
+  assert.equal((await sheet({ step: "opened", vkind: "channel", who: "plain", method: "whatsapp", source: "tg" })).status, 204);
+  assert.equal((await sheet({ step: "opened", vkind: "channel", who: "plain", method: "whatsapp", source: "tg" }, OTHER)).status, 204);
+  assert.equal((await sheet({ step: "yes", vkind: "hh", who: "profile", method: "hh" })).status, 204);
+  for (const bad of [
+    { step: "hack", vkind: "channel", who: "plain" },
+    { step: "open", vkind: "vk", who: "plain" },
+    { step: "open", vkind: "channel", who: "anon" },
+    { step: "opened", vkind: "channel", who: "plain", method: "sms" },
+  ]) {
+    assert.equal((await sheet(bad)).status, 400, JSON.stringify(bad));
+  }
+  const rows = t.s.db.prepare("SELECT source, vkind, who, step, method, n FROM apply_steps ORDER BY step, vkind").all().map((r) => ({ ...r }));
+  assert.deepEqual(rows, [
+    { source: "tg", vkind: "channel", who: "plain", step: "open", method: "", n: 1 },
+    { source: "tg", vkind: "channel", who: "plain", step: "opened", method: "whatsapp", n: 2 },
+    { source: "", vkind: "hh", who: "profile", step: "yes", method: "hh", n: 1 },
+  ]);
+  // Человек не записывается
+  assert.equal(t.s.db.prepare("SELECT COUNT(*) AS n FROM seekers").get()!.n, 0);
+  await t.s.close();
+});
+
+test("шаги окна отклика: не больше 300 от одного человека за день", async () => {
+  const t = await server();
+  for (let i = 0; i < 305; i++) {
+    await t.s.call("POST", "/me/sheet", { headers: t.auth(), body: { step: "open", vkind: "hh", who: "plain" } });
+  }
+  assert.equal(t.s.db.prepare("SELECT SUM(n) AS n FROM apply_steps").get()!.n, 300);
+  await t.s.close();
+});

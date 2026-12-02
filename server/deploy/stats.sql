@@ -125,6 +125,73 @@ SELECT b.gap, coalesce(SUM(r.n), 0) AS returns
 FROM buckets b LEFT JOIN funnel_returns r ON r.gap BETWEEN b.lo AND b.hi AND r.day >= :since
 GROUP BY b.ord ORDER BY b.ord;
 
+-- Путь отклика в приложении: где люди с профилем останавливаются до отклика. Только числа, без имён и id.
+-- Вид вакансии — по её id: hh-…, olx-…, bot-… (от работодателя), остальное — пост из канала.
+CREATE TEMP VIEW app_rows AS
+  SELECT a.*, CASE WHEN a.vacancy_id LIKE 'hh-%' THEN 'hh' WHEN a.vacancy_id LIKE 'olx-%' THEN 'olx'
+    WHEN a.vacancy_id LIKE 'bot-%' THEN 'bot' ELSE 'канал' END AS vkind
+  FROM applications a WHERE a.seeker_id NOT IN (SELECT id FROM testers);
+
+SELECT '--- путь отклика: новые профили за период и что было дальше ---' AS '';
+SELECT 'новых профилей' AS what, (SELECT COUNT(*) FROM prof WHERE created_at >= (SELECT cut FROM t)) AS n
+UNION ALL SELECT 'из них есть вакансия в «Моих» (сохранили или открыли отклик)', (SELECT COUNT(*) FROM prof p WHERE p.created_at >= (SELECT cut FROM t) AND EXISTS (SELECT 1 FROM app_rows a WHERE a.seeker_id = p.id))
+UNION ALL SELECT 'из них вакансия в «Моих» в первые 30 минут после профиля', (SELECT COUNT(*) FROM prof p WHERE p.created_at >= (SELECT cut FROM t) AND EXISTS (SELECT 1 FROM app_rows a WHERE a.seeker_id = p.id AND a.created_at <= strftime('%Y-%m-%dT%H:%M:%SZ', p.created_at, '+30 minutes')))
+UNION ALL SELECT 'из них отправили хоть один отклик', (SELECT COUNT(*) FROM prof p WHERE p.created_at >= (SELECT cut FROM t) AND EXISTS (SELECT 1 FROM app_rows a WHERE a.seeker_id = p.id AND a.sent_at IS NOT NULL))
+UNION ALL SELECT 'из них первый отклик в первые 30 минут после профиля', (SELECT COUNT(*) FROM prof p WHERE p.created_at >= (SELECT cut FROM t) AND EXISTS (SELECT 1 FROM app_rows a WHERE a.seeker_id = p.id AND a.sent_at <= strftime('%Y-%m-%dT%H:%M:%SZ', p.created_at, '+30 minutes')))
+UNION ALL SELECT 'вакансия в «Моих» есть, а отклика нет ни одного', (SELECT COUNT(*) FROM prof p WHERE p.created_at >= (SELECT cut FROM t) AND EXISTS (SELECT 1 FROM app_rows a WHERE a.seeker_id = p.id) AND NOT EXISTS (SELECT 1 FROM app_rows a WHERE a.seeker_id = p.id AND a.sent_at IS NOT NULL))
+UNION ALL SELECT 'в «Моих» пусто совсем', (SELECT COUNT(*) FROM prof p WHERE p.created_at >= (SELECT cut FROM t) AND NOT EXISTS (SELECT 1 FROM app_rows a WHERE a.seeker_id = p.id));
+
+SELECT '--- путь отклика: вакансии в «Моих», заведённые за период, по виду вакансии и контактам в посте ---' AS '';
+SELECT vkind, CASE WHEN contact = '[]' THEN 'нет' ELSE contact END AS contacts, COUNT(*) AS rows,
+  SUM(sent_at IS NOT NULL) AS sent, SUM(stage = 'liked') AS still_liked
+FROM app_rows WHERE created_at >= (SELECT cut FROM t) GROUP BY 1, 2 ORDER BY 3 DESC;
+
+SELECT '--- путь отклика: отправленные за период по виду вакансии — что ответил работодатель ---' AS '';
+SELECT vkind, COUNT(*) AS sent, SUM(with_link) AS with_link,
+  SUM(EXISTS (SELECT 1 FROM views w WHERE w.application_id = a.id)) AS link_opened,
+  SUM(EXISTS (SELECT 1 FROM application_events e WHERE e.application_id = a.id AND e.by = 'employer' AND e.stage != 'seen')) AS employer_answered,
+  SUM(stage IN ('invited', 'interview', 'offer', 'hired')) AS invited_or_further,
+  SUM(stage = 'hired') AS hired, SUM(stage IN ('rejected', 'no_answer', 'not_interested')) AS closed
+FROM app_rows a WHERE sent_at >= (SELECT cut FROM t) GROUP BY 1 ORDER BY 2 DESC;
+
+SELECT '--- путь отклика: стадии, которые соискатель отметил сам после отклика (за период) ---' AS '';
+SELECT e.stage, COUNT(*) AS n, COUNT(DISTINCT e.application_id) AS applications FROM application_events e
+JOIN app_rows a ON a.id = e.application_id
+WHERE e.by = 'seeker' AND e.at >= (SELECT cut FROM t) GROUP BY 1 ORDER BY 2 DESC;
+
+SELECT '--- путь отклика: время от профиля до первого отклика (профили за период) ---' AS '';
+WITH firsts AS (
+  SELECT p.id, (SELECT MIN(a.sent_at) FROM app_rows a WHERE a.seeker_id = p.id AND a.sent_at IS NOT NULL) AS first_sent, p.created_at
+  FROM prof p WHERE p.created_at >= (SELECT cut FROM t))
+SELECT CASE WHEN first_sent IS NULL THEN '6 никогда'
+  WHEN first_sent <= strftime('%Y-%m-%dT%H:%M:%SZ', created_at, '+10 minutes') THEN '1 до 10 минут'
+  WHEN first_sent <= strftime('%Y-%m-%dT%H:%M:%SZ', created_at, '+1 hour') THEN '2 10–60 минут'
+  WHEN first_sent <= strftime('%Y-%m-%dT%H:%M:%SZ', created_at, '+1 day') THEN '3 в первые сутки'
+  WHEN first_sent <= strftime('%Y-%m-%dT%H:%M:%SZ', created_at, '+7 days') THEN '4 за неделю'
+  ELSE '5 позже' END AS gap, COUNT(*) AS people
+FROM firsts GROUP BY 1 ORDER BY 1;
+
+SELECT '--- путь отклика: профили за период по городу профиля (откликнулись — людей) ---' AS '';
+SELECT pr.city, COUNT(*) AS profiles,
+  SUM(EXISTS (SELECT 1 FROM app_rows a WHERE a.seeker_id = pr.seeker_id AND a.sent_at IS NOT NULL)) AS applied
+FROM profiles pr JOIN prof p ON p.id = pr.seeker_id WHERE p.created_at >= (SELECT cut FROM t)
+GROUP BY 1 ORDER BY 2 DESC LIMIT 15;
+
+SELECT '--- путь отклика: опыт и график в профилях за период ---' AS '';
+SELECT 'опыт ' || pr.experience AS what, COUNT(*) AS n FROM profiles pr JOIN prof p ON p.id = pr.seeker_id
+WHERE p.created_at >= (SELECT cut FROM t) GROUP BY 1
+UNION ALL SELECT 'выйти ' || pr.start, COUNT(*) FROM profiles pr JOIN prof p ON p.id = pr.seeker_id
+WHERE p.created_at >= (SELECT cut FROM t) GROUP BY 1;
+
+SELECT '--- путь отклика: напоминания соискателям за период (вид, статус, кто закрыл) ---' AS '';
+SELECT r.kind, r.status, coalesce(r.closed_by, '—') AS closed_by, COUNT(*) AS n FROM reminders r
+WHERE r.seeker_id NOT IN (SELECT id FROM testers) AND r.due_at >= (SELECT cut FROM t)
+GROUP BY 1, 2, 3 ORDER BY 1, 4 DESC;
+
+SELECT '--- путь отклика: прямые кнопки связи по дням и месту кнопки, 05.11–25.11 (до и после одной кнопки в каналах 16.11) ---' AS '';
+SELECT day, source, SUM(CASE WHEN kind IN ('wa', 'call', 'tg') THEN n ELSE 0 END) AS direct, SUM(CASE WHEN kind = 'miss' THEN n ELSE 0 END) AS miss
+FROM contact_clicks WHERE day BETWEEN '2026-11-05' AND '2026-11-25' AND source <> 'web' GROUP BY 1, 2 ORDER BY 1, 2;
+
 -- Дальше — нажатия по вакансиям (vacancy_clicks, миграция 0024). Пока сервер с этой миграцией не выложен,
 -- workflow «Статистика» отрезает файл по строке ниже и пишет об этом в лог: не меняйте её текст.
 -- ==== нужна таблица vacancy_clicks ====

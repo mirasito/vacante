@@ -49,9 +49,22 @@ def message(row: dict) -> dict:
     }
 
 
+def reason_to_skip(row: dict) -> str | None:
+    if row.get("admin"):
+        return "модератор"
+    if row.get("status") != "payment":
+        return "не на оплате"
+    if row.get("paid"):
+        return "уже нажал «Я оплатил», ждём подтверждения"
+    return None
+
+
 def select(db: D1, ids: list[int] | None) -> list[dict]:
     sql = ("SELECT j.id, j.kind, j.title, j.status, j.created_at, j.employer_chat, "
-           "EXISTS (SELECT 1 FROM admins a WHERE a.chat_id = j.employer_chat) AS admin FROM jobs j ")
+           "EXISTS (SELECT 1 FROM admins a WHERE a.chat_id = j.employer_chat) AS admin, "
+           # Нажал «Я оплатил»: платёж ждёт подтверждения, вакансия ещё в payment. Таким не пишем «оплатите»
+           "EXISTS (SELECT 1 FROM payments p WHERE p.job_id = j.id AND p.kind = 'post' AND p.status = 'pending') AS paid "
+           "FROM jobs j ")
     if ids is None:
         return db.query(sql + "WHERE j.status = 'payment' ORDER BY j.id")
     marks = ", ".join("?" for _ in ids)
@@ -71,11 +84,8 @@ def main() -> int:
         failed = 0
         for row in rows:
             head = f"№{row['id']} ({row['kind']}, создана {str(row['created_at'])[:10]}, статус {row['status']})"
-            if row["admin"]:
-                print(f"{head}: модератор, пропускаю")
-                continue
-            if row["status"] != "payment":
-                print(f"{head}: не на оплате, пропускаю")
+            if skip := reason_to_skip(row):
+                print(f"{head}: {skip}, пропускаю")
                 continue
             if not send:
                 print(f"{head}: напишу при запуске с «Отправить»")

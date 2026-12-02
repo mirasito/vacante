@@ -1,4 +1,4 @@
-from vacante.write_employers import MANUAL_TOUCH, message, parse_jobs
+from vacante.write_employers import MANUAL_TOUCH, message, parse_jobs, reason_to_skip
 
 
 def test_parse_jobs():
@@ -20,3 +20,11 @@ def test_message_escapes_title_and_reuses_nudge_buttons():
 def test_message_without_title():
     m = message({"id": 7, "title": None, "employer_chat": 1})
     assert "вакансию (№7)" in m["text"]
+
+
+def test_skips_admins_paid_and_not_payment():
+    base = {"status": "payment", "admin": 0, "paid": 0}
+    assert reason_to_skip(base) is None
+    assert reason_to_skip({**base, "admin": 1}) == "модератор"
+    assert reason_to_skip({**base, "status": "approved"}) == "не на оплате"
+    assert "Я оплатил" in reason_to_skip({**base, "paid": 1})

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 
+import { roleKey } from "../src/digest.ts";
 import { runReminders, type BotDeps } from "../src/reminder-bot.ts";
 import { putVideo } from "../src/seekers.ts";
 import { Bot, internalKey } from "../src/telegram.ts";
@@ -50,10 +51,10 @@ let s: TestServer;
 let deps: BotDeps;
 afterEach(() => s?.close());
 
-async function setup(bot?: Bot) {
+async function setup(bot?: Bot, fetcher: typeof fetch = fakeFetch) {
   clock = NOW;
-  s = await startServer({ now: () => clock, fetch: fakeFetch });
-  deps = { db: s.db, bot: bot ?? fakeBot(s.sent), config: s.config, fetch: fakeFetch, now: () => clock };
+  s = await startServer({ now: () => clock, fetch: fetcher });
+  deps = { db: s.db, bot: bot ?? fakeBot(s.sent), config: s.config, fetch: fetcher, now: () => clock };
 }
 
 type User = { id: number; first_name: string; language_code?: string };
@@ -240,7 +241,8 @@ test("в бот: с 9 до 21, не больше двух в день, за дв
     saturday.map((m) => String(m.body.text).slice(0, 2)),
     ["🤝", "✉️"],
   );
-  assert.equal(count(s, "SELECT COUNT(*) AS n FROM reminders WHERE status = 'waiting' AND due_at <= ?", utc(clock)), 0);
+  // Подборка тоже подсказка: место дня занято «Написать ещё раз», она ждёт до 20:00 и закроется
+  assert.equal(count(s, "SELECT COUNT(*) AS n FROM reminders WHERE status = 'waiting' AND due_at <= ? AND kind != 'digest'", utc(clock)), 0);
 });
 
 test("«Написать ещё раз»: WhatsApp с вежливым текстом и ссылкой на профиль, номер нигде не записан", async () => {
@@ -316,9 +318,12 @@ test("кнопки «Пригласили», «Не присылать таки�
 
 });
 
-test("«Записать кружок» на следующий день после профиля, пока кружка нет", async () => {
+test("«Записать кружок» на следующий день после первого отклика, пока кружка нет", async () => {
   await setup();
   await createProfile();
+  // Без отправленного отклика кружок не просим: его некому смотреть
+  assert.equal((await active()).filter((r) => r.startsWith("profile")).length, 0);
+  await application(1, { stage: "sent", method: "call" });
   const [video] = await run(local("2026-11-05", "11:00"));
   assert.ok(video);
   assert.match(String(video.body.text), /^🎥 Профиль с кружком открывают охотнее/);
@@ -330,6 +335,7 @@ test("«Записать кружок» на следующий день пос�
   const other = { id: 7002, first_name: "Ерлан" };
   clock = NOW;
   await createProfile(other);
+  await application(1, { stage: "sent", method: "call" }, other);
   assert.equal((await active(other)).filter((r) => r.startsWith("profile")).length, 1);
   putVideo(s.db, other.id, { file_id: "f", file_unique_id: "u", file: "f.mp4", poster: null, duration: 30, size: 100, recorded_at: utc(clock) });
   assert.equal((await active(other)).filter((r) => r.startsWith("profile")).length, 0);
@@ -418,12 +424,10 @@ test("/otkliki и /napominaniya в боте", async () => {
   assert.match(String(none.sent[0]?.body.text), /^Отклики и напоминания хранятся в профиле/);
   assert.match(buttons(none.sent[0]!)[0]!.web_app!.url, /\/app\/\?tab=profile$/);
 
+  // Профиль без откликов: напоминаний нет (кружок — после первого отклика, подборка в список не входит)
   await createProfile();
   const fresh = await say("/napominaniya@vacantekz_bot");
-  assert.equal(fresh.sent[0]?.body.text, "🔔 Напоминания\n\nЗавтра\n• 11:00 Записать кружок для профиля");
-  await api("PUT", "/me/reminders/settings", { off: ["profile"], bot: true });
-  assert.match(String((await say("/napominaniya")).sent[0]?.body.text), /^Напоминаний пока нет/);
-  await api("PUT", "/me/reminders/settings", { off: [], bot: true });
+  assert.match(String(fresh.sent[0]?.body.text), /^Напоминаний пока нет/);
 
   await application(1, { stage: "interview", interview_at: utc(local("2026-11-05", "15:00")) });
   await application(2, { stage: "sent", method: "whatsapp" });
@@ -515,4 +519,104 @@ test("«Удалось связаться?» по-казахски", async () =>
   const [m] = (await run(local("2026-11-04", "12:05"))).filter((x) => String(x.body.text).startsWith("📨"));
   assert.equal(m?.body.text, "📨 «Бариста 1» (Кафе «Зерно») бос орны бойынша hh.kz-тегі өтінімді аштыңыз. Жұмыс берушімен байланыса алдыңыз ба?");
   assert.deepEqual(buttons(m!).slice(0, 3).map((b) => b.text), ["✅ Иә, өтінім жіберілді", "Әлі жоқ", "📋 Өтінімді ашу"]);
+});
+
+/** Лента приложения vacante.kz/app/data: город и файл профессии «Бариста», остальное 404. */
+function feedFetch(): { fetcher: typeof fetch; asked: string[] } {
+  const at = (day: string, time: string) => new Date(local(day, time)).toISOString();
+  const item = (id: string, title: string, posted: string, extra: Record<string, unknown> = {}) => ({ id, title, posted_at: posted, ...extra });
+  const city = [
+    item("almatyrabota1-1", "Бариста", at("2026-11-05", "08:00"), { employer: "Кофейня А", pay: "250 000 ₸/мес", lat: 43.245, lon: 76.95 }),
+    item("almatyrabota1-2", "Бариста, Официант", at("2026-11-04", "20:00"), { employer: "Кафе Б", lat: 43.33, lon: 76.945 }),
+    item("almatyrabota1-3", "Повар", at("2026-11-05", "09:00")),
+    item("almatyrabota1-4", "Бариста", at("2026-11-03", "09:00")),
+    item("hh-5", "Бариста", at("2026-11-05", "07:00"), { employer: "Кофе Хаус", top: true }),
+    item(vacancy(9).id, "Бариста", at("2026-11-05", "10:00")),
+  ];
+  const role = [item("hh-7", "Бариста", at("2026-11-05", "06:00"), { employer: "Сеть В", lat: 43.24, lon: 76.946, approx: true })];
+  const asked: string[] = [];
+  const fetcher = (async (url: string | URL) => {
+    asked.push(String(url));
+    if (String(url) === "https://vacante.kz/app/data/almaty.json") return Response.json({ city: "almaty", vacancies: city });
+    if (String(url) === `https://vacante.kz/app/data/almaty/${roleKey("Бариста")}.json`) return Response.json({ role: "Бариста", vacancies: role });
+    return new Response("not found", { status: 404 });
+  }) as typeof fetch;
+  return { fetcher, asked };
+}
+
+test("подборка: новые вакансии по профессиям раз в день, ближние к дому первыми, и что ждёт отклика в «Мои»", async () => {
+  const feed = feedFetch();
+  await setup(undefined, feed.fetcher);
+  const r = await s.call("PUT", "/me/profile", {
+    headers: { ...auth(), "x-vacante-beta": "1" },
+    body: { consent: CONSENT, profile: { ...ANKETA, home: { lat: 43.2401, lon: 76.9449, source: "phone" } }, lang: "ru" },
+  });
+  assert.equal(r.status, 201, r.text);
+  // Сохранённая в «Мои» вакансия в подборку не попадает, зато о ней напомнят
+  await api("POST", "/me/applications", { vacancy: vacancy(9) });
+
+  // В день профиля подборки нет: человек и так листает ленту
+  assert.deepEqual(await run(local("2026-11-04", "11:00")), []);
+  assert.deepEqual(await run(local("2026-11-05", "10:55")), []);
+  const [digest, ...rest] = await run(local("2026-11-05", "11:00"));
+  assert.deepEqual(rest, []);
+  assert.ok(digest);
+  assert.equal(
+    digest.body.text,
+    "🆕 За сутки 4 новые вакансии по вашим профессиям: Бариста.\n📍 1 из них ближе 5 км от дома.\n\n" +
+      "• Бариста · Кофе Хаус\n• Бариста · Кофейня А · 250 000 ₸/мес · 700 м от дома\n• Бариста · Сеть В\n" +
+      "• Бариста, Официант · Кафе Б · 10 км от дома\n\n" +
+      "📋 В «Мои» 1 вакансия ждёт отклика: откликнуться можно в два касания.",
+  );
+  assert.deepEqual(buttons(digest).map((b) => b.text), [
+    "Бариста · Кофе Хаус",
+    "Бариста · Кофейня А",
+    "Бариста · Сеть В",
+    "Бариста, Официант · Кафе Б",
+    "📋 Откликнуться из «Мои»",
+    "🔕 Не присылать подборку",
+  ]);
+  assert.equal(buttons(digest)[0]!.web_app!.url, "https://vacante.kz/app/?tgWebAppStartParam=sdg_v_almaty_hh-5");
+  assert.match(buttons(digest)[4]!.web_app!.url, /\/app\/\?tab=applications&city=almaty$/);
+  // Профиль и дом никуда не ушли: только общие файлы ленты, один на город и профессию
+  assert.ok(feed.asked.every((u) => u.startsWith("https://vacante.kz/app/data/almaty")), feed.asked.join("\n"));
+  // Во вкладке «Напоминания» подборки нет
+  assert.equal((await reminders()).reminders.some((x) => x.kind === "digest"), false);
+  assert.deepEqual(await run(local("2026-11-05", "15:00")), []);
+
+  // Назавтра новых нет, а про «Мои» уже писали вчера: молчим
+  assert.deepEqual(await run(local("2026-11-06", "11:00")), []);
+
+  // «Не присылать подборку» работает и вечером, когда подборка дня уже закрылась
+  clock = local("2026-11-05", "21:30");
+  const off = await press(digest, callbackOf(digest, "off"));
+  assert.match(String(off.find((m) => m.method === "editMessageText")?.body.text), /больше не придут/);
+  assert.deepEqual((await reminders()).settings, { off: ["digest"], bot: true });
+  assert.deepEqual(await run(local("2026-11-09", "11:00")), []);
+  assert.equal(count(s, "SELECT COUNT(*) AS n FROM reminders WHERE kind = 'digest' AND due_at > ?", utc(local("2026-11-06", "12:00"))), 0);
+});
+
+test("подборка уступает подсказке по отклику и по-казахски", async () => {
+  const feed = feedFetch();
+  await setup(undefined, feed.fetcher);
+  const kk = { id: 7003, first_name: "Ерлан", language_code: "kk" };
+  await createProfile(kk, "kk");
+  // «Что с откликом?» в тот же час: из подсказок в день уходит одна, отклик важнее
+  await application(1, { stage: "sent", method: "call" }, kk);
+  clock = local("2026-11-11", "08:00");
+  const [first, ...more] = await run(local("2026-11-11", "11:00"));
+  assert.deepEqual(more, []);
+  assert.match(String(first?.body.text), /^❓/);
+  // Вчерашняя подборка так и не ушла и закрылась вечером; сегодня новых вакансий в ленте нет — пустая не уходит
+  assert.deepEqual(await run(local("2026-11-12", "11:00")), []);
+  assert.equal(count(s, "SELECT COUNT(*) AS n FROM reminders WHERE kind = 'digest' AND status = 'dismissed'"), 2);
+  assert.equal(count(s, "SELECT COUNT(*) AS n FROM reminders WHERE kind = 'digest' AND sent_at IS NOT NULL"), 0);
+  // На следующий день после профиля — по-казахски
+  clock = NOW;
+  const other = { id: 7004, first_name: "Дана", language_code: "kk" };
+  await createProfile(other, "kk");
+  const [kkDigest] = await run(local("2026-11-05", "11:00"));
+  assert.match(String(kkDigest?.body.text), /^🆕 Бір тәулікте мамандықтарыңыз бойынша 5 жаңа бос орын: Бариста\./);
+  assert.doesNotMatch(String(kkDigest?.body.text), /үйден/); // дома в профиле нет: и расстояний нет
+  assert.equal(buttons(kkDigest!).at(-1)?.text, "🔕 Іріктемені жібермеу");
 });

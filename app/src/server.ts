@@ -507,8 +507,9 @@ export type ReminderKind =
   | 'custom'
   | 'contact_check';
 /** Группы, которые включают и выключают в профиле. Свои напоминания не выключаются. */
-export type ReminderGroup = 'applications' | 'interviews' | 'start' | 'profile' | 'week';
-export const REMINDER_GROUPS: ReminderGroup[] = ['applications', 'interviews', 'start', 'profile', 'week'];
+// digest — подборка новых вакансий по профессиям раз в день: только в боте, во вкладке её нет
+export type ReminderGroup = 'applications' | 'interviews' | 'start' | 'profile' | 'week' | 'digest';
+export const REMINDER_GROUPS: ReminderGroup[] = ['digest', 'applications', 'interviews', 'start', 'profile', 'week'];
 
 export interface Reminder {
   id: number;

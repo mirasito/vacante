@@ -6,6 +6,7 @@
 import type { Ctx } from "./app.ts";
 import { ensureLink, getApplication, patchApplication, weekNumbers, type ApplicationRow, type Method, type Stage } from "./applications.ts";
 import { fetchPostContacts, POST_URL, type PostContacts } from "./contacts.ts";
+import { cityFeed, NEAR_KM, pickNew, SHOW, type Picked } from "./digest.ts";
 import type { TgCallback } from "./internal.ts";
 import type { Lang } from "./labels.ts";
 import {
@@ -106,6 +107,18 @@ const T = {
       `🎯 Цель недели: ${sent} из ${goal}${streak ? ` · 🔥 ${streak} подряд` : ""}`,
     myApps: "📋 Мои отклики",
     feed: "🃏 Листать вакансии",
+    digest: (n: number, days: number, roles: string[]) =>
+      `🆕 ${days > 1 ? `За ${days} ${plural(days, "день", "дня", "дней")}` : "За сутки"} ${n} ${plural(n, "новая вакансия", "новые вакансии", "новых вакансий")} ` +
+      `по вашим профессиям: ${roles.join(", ")}.`,
+    digestNear: (n: number) => `📍 ${n} из них ближе ${NEAR_KM} км от дома.`,
+    digestLine: (title: string, employer: string | undefined, pay: string | undefined, km: number | null) =>
+      `• ${[title, employer, pay, km !== null ? `${kmLabel(km)} от дома` : null].filter(Boolean).join(" · ")}`,
+    digestMore: (n: number) => `и ещё ${n} в приложении.`,
+    digestLiked: (n: number) =>
+      `📋 В «Мои» ${n} ${plural(n, "вакансия ждёт", "вакансии ждут", "вакансий ждут")} отклика: откликнуться можно в два касания.`,
+    digestAll: "🃏 Все новые вакансии",
+    digestMine: "📋 Откликнуться из «Мои»",
+    digestOff: "🔕 Не присылать подборку",
     custom: (text: string) => `🔔 ${text}`,
     done: "✅ Готово",
     snooze: "⏰ Через час",
@@ -149,6 +162,7 @@ const T = {
       week: "Итог недели",
       custom: "Своё",
       contact_check: "Удалось связаться?",
+      digest: "Новые вакансии",
     } as Record<Kind, string>,
     stages: {
       liked: "нравится",
@@ -218,6 +232,16 @@ const T = {
       `🎯 Апта мақсаты: ${sent}/${goal}${streak ? ` · 🔥 қатарынан ${streak}` : ""}`,
     myApps: "📋 Менің өтінімдерім",
     feed: "🃏 Бос орындарды қарау",
+    digest: (n: number, days: number, roles: string[]) =>
+      `🆕 ${days > 1 ? `Соңғы ${days} күнде` : "Бір тәулікте"} мамандықтарыңыз бойынша ${n} жаңа бос орын: ${roles.join(", ")}.`,
+    digestNear: (n: number) => `📍 Оның ${n} — үйден ${NEAR_KM} км-ден жақын.`,
+    digestLine: (title: string, employer: string | undefined, pay: string | undefined, km: number | null) =>
+      `• ${[title, employer, pay, km !== null ? `үйден ${kmLabel(km)}` : null].filter(Boolean).join(" · ")}`,
+    digestMore: (n: number) => `тағы ${n} — қосымшада.`,
+    digestLiked: (n: number) => `📋 «Менікі» бөлімінде ${n} бос орын өтінімді күтіп тұр: екі рет басып жіберуге болады.`,
+    digestAll: "🃏 Барлық жаңа бос орындар",
+    digestMine: "📋 «Менікі» бөлімінен өтінім беру",
+    digestOff: "🔕 Іріктемені жібермеу",
     custom: (text: string) => `🔔 ${text}`,
     done: "✅ Дайын",
     snooze: "⏰ Бір сағаттан кейін",
@@ -261,6 +285,7 @@ const T = {
       week: "Апта қорытындысы",
       custom: "Өзімдікі",
       contact_check: "Байланыса алдыңыз ба?",
+      digest: "Жаңа бос орындар",
     } as Record<Kind, string>,
     stages: {
       liked: "ұнайды",
@@ -318,6 +343,66 @@ function weekGoalLine(t: Texts, g: GoalView): string {
 }
 
 /** Сообщение для напоминания. null — отправлять уже нечего. */
+/** «2 км», «800 м»: до километра — сотнями метров. */
+const kmLabel = (km: number) => (km < 1 ? `${Math.max(100, Math.round(km * 10) * 100)} м` : `${Math.round(km)} км`);
+const short = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s);
+
+/**
+ * Подборка: новые с прошлой подборки (не дальше трёх дней) вакансии по профессиям из профиля и сколько
+ * вакансий в «Мои» ждёт отклика. Нечего прислать или лента не открылась — null, подборка отменяется.
+ */
+async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang, now: number): Promise<Message | null> {
+  const profile = getProfile(deps.db, r.seeker_id);
+  if (!profile?.roles.length) return null;
+  const db = deps.db;
+  const last = db
+    .prepare("SELECT MAX(sent_at) AS at FROM reminders WHERE seeker_id = ? AND kind = 'digest' AND sent_at IS NOT NULL AND id != ?")
+    .get(r.seeker_id, r.id) as { at: string | null };
+  const since = Math.max(last.at ? Date.parse(last.at) : now - DAY_MS, now - 3 * DAY_MS);
+  const apps = db.prepare("SELECT vacancy_id, stage, tried_at FROM applications WHERE seeker_id = ?").all(r.seeker_id) as {
+    vacancy_id: string;
+    stage: Stage;
+    tried_at: string | null;
+  }[];
+  // Попытки без «Да, отправлено» спрашивает «Удалось связаться?», здесь только сохранённые и не тронутые
+  const liked = apps.filter((a) => a.stage === "liked" && !a.tried_at).length;
+  let picked: Picked[] = [];
+  try {
+    const feed = await cityFeed(deps.fetch, deps.config.siteUrl, profile.city, profile.roles, now);
+    picked = pickNew(feed, { roles: profile.roles, since, home: profile.home, skip: new Set(apps.map((a) => a.vacancy_id)) });
+  } catch (err) {
+    console.warn(`подборка ${r.id}: лента ${profile.city}: ${err instanceof Error ? err.message : err}`);
+    return null;
+  }
+  if (!picked.length && !liked) return null;
+  // Только «В «Мои» ждут отклика», без новых вакансий — не чаще раза в три дня, иначе это одно и то же каждый день
+  if (!picked.length && last.at && now - Date.parse(last.at) < 3 * DAY_MS) return null;
+  const start = (param: string) => `${deps.config.siteUrl}/app/?${new URLSearchParams({ tgWebAppStartParam: param })}`;
+  const lines: string[] = [];
+  if (picked.length) {
+    const days = Math.min(3, Math.max(1, Math.round((now - since) / DAY_MS)));
+    const near = picked.filter((p) => p.km !== null && p.km <= NEAR_KM).length;
+    lines.push(t.digest(picked.length, days, profile.roles), ...(near ? [t.digestNear(near)] : []), "");
+    for (const { item, km } of picked.slice(0, SHOW)) {
+      const title = (lang === "kk" && item.title_kk) || item.title;
+      lines.push(t.digestLine(title, item.employer, (lang === "kk" && item.pay_kk) || item.pay, km));
+    }
+    if (picked.length > SHOW) lines.push(t.digestMore(picked.length - SHOW));
+  }
+  if (liked) lines.push(...(lines.length ? [""] : []), t.digestLiked(liked));
+  // Метка «dg» в ссылке: в статистике видно, сколько пришло в приложение из подборки
+  const keyboard: Button[][] = picked.slice(0, SHOW).map(({ item }) => [
+    {
+      text: short([(lang === "kk" && item.title_kk) || item.title, item.employer].filter(Boolean).join(" · "), 48),
+      web_app: { url: start(`sdg_v_${profile.city}_${item.id}`) },
+    },
+  ]);
+  if (picked.length > SHOW) keyboard.push([{ text: t.digestAll, web_app: { url: start(`sdg_c_${profile.city}`) } }]);
+  if (liked) keyboard.push([{ text: t.digestMine, web_app: { url: appUrl(deps, { tab: "applications", city: profile.city }) } }]);
+  keyboard.push([{ text: t.digestOff, callback_data: cb(r, "off") }]);
+  return { text: lines.join("\n"), keyboard };
+}
+
 export async function render(deps: BotDeps, r: ReminderRow, now: number): Promise<Message | null> {
   const seeker = getSeeker(deps.db, r.seeker_id);
   if (!seeker) return null;
@@ -408,6 +493,8 @@ export async function render(deps: BotDeps, r: ReminderRow, now: number): Promis
     }
     case "profile":
       return { text: t.profile, keyboard: [[{ text: t.record, callback_data: cb(r, "video") }], ...off] };
+    case "digest":
+      return digestMessage(deps, r, t, lang, now);
     case "week": {
       const monday = weekStart(Date.parse(r.due_at));
       const n = weekNumbers(deps.db, r.seeker_id, iso(monday - 7 * DAY_MS), iso(monday));
@@ -447,7 +534,9 @@ const PRIORITY: Record<Kind, number> = {
   status_check: 6,
   write_again: 7,
   profile: 8,
-  week: 9,
+  // Подборка — подсказка: в день уходит одна из них, и «Что с откликом?» по конкретной вакансии важнее
+  digest: 9,
+  week: 10,
 };
 
 /** Можно ли отправить напоминание такого типа сейчас: окно 9–21, за два часа до собеседования — с 7:00. */
@@ -460,7 +549,7 @@ export function inWindow(kind: Kind, now: number): boolean {
  * Подсказки, которые могут подождать: из них в бот уходит одна в день, чтобы второе место
  * осталось собеседованию, первому рабочему дню или своему напоминанию.
  */
-const NUDGES: readonly Kind[] = ["status_check", "write_again", "profile", "week"];
+const NUDGES: readonly Kind[] = ["status_check", "write_again", "profile", "week", "digest"];
 
 /**
  * Отправляет в бот напоминания, которым пора: по одному человеку, важные первыми, не больше двух
@@ -615,7 +704,9 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
 
   const [, rawId = "", action = ""] = (q.data ?? "").split(":");
   const r = seeker ? getReminder(db, seeker.id, Number(rawId)) : undefined;
-  if (!r || !isActive(r, now)) {
+  // «Не присылать подборку» работает и вечером, когда сама подборка уже закрылась
+  const lateOff = r?.kind === "digest" && action === "off";
+  if (!r || (!isActive(r, now) && !lateOff)) {
     await answer(t.stale);
     if (q.message) await call("editMessageReplyMarkup", { chat_id: q.message.chat.id, message_id: q.message.message_id });
     return;
@@ -634,7 +725,7 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
     await answer();
     await mark(t.pressedNotYet);
   } else if (action === "off") {
-    close("dismiss");
+    if (isActive(r, now)) close("dismiss");
     const group = groupOf(r.kind);
     if (group) turnOff(db, r.seeker_id, group, now);
     await answer();

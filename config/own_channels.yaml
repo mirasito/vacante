@@ -3,6 +3,10 @@
 # @vacantekz_bot в этом канале и может ли публиковать. Как только да, туда идут посты,
 # на сайте появляется кнопка подписки, а агент-модератор начинает проверять вакансии города.
 # Если имя занято и канал создан под другим, поменяйте username здесь.
+# Частный канал (без публичного имени) — по числовому id: «-100» и цифры из профиля канала
+# (Telegram Desktop: Настройки → Продвинутые → Экспериментальные → Show Peer IDs in Profile).
+# Публичных ссылок у аккаунта без Premium не больше 10, поэтому последние 7 каналов (2026-10-30) частные.
+# Кнопку подписки на сайте частный канал получает сам: бот создаёт свою ссылку-приглашение.
 # always: true — канал точно работает, без проверки.
 # only: horeca — канал одной сферы (vacante.parse.CATEGORIES): из очереди в него идут только её вакансии.
 # Вакансии от работодателей и оплаченные «Срочно» выходят в канал города в любой сфере.
@@ -18,10 +22,10 @@ channels:
   ust-kamenogorsk: {username: vacanteoskemen}
   semey: {username: vacantesemey}
   kostanay: {username: vacantekostanay}
-  uralsk: {username: vacanteuralsk}
-  petropavlovsk: {username: vacantepetropavlovsk}
-  taraz: {username: vacantetaraz}
-  kyzylorda: {username: vacantekyzylorda}
-  turkestan: {username: vacanteturkestan}
-  kokshetau: {username: vacantekokshetau}
-  taldykorgan: {username: vacantetaldykorgan}
+  uralsk: {id: -1004457235894}  # частный канал, имени @vacanteuralsk нет
+  petropavlovsk: {id: -1004404314564}  # частный канал, имени @vacantepetropavlovsk нет
+  taraz: {id: -1004436716142}  # частный канал, имени @vacantetaraz нет
+  kyzylorda: {id: -1003743071165}  # частный канал, имени @vacantekyzylorda нет
+  turkestan: {id: -1004435083988}  # частный канал, имени @vacanteturkestan нет
+  kokshetau: {id: -1004312596611}  # частный канал, имени @vacantekokshetau нет
+  taldykorgan: {id: -1004371495265}  # частный канал, имени @vacantetaldykorgan нет

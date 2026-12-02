@@ -17,7 +17,7 @@ from statistics import median
 import httpx
 from bs4 import BeautifulSoup
 
-from vacante import tg
+from vacante import channels, tg
 from vacante.localtime import LOCAL
 from vacante.sources.telegram import BASE_URL, USER_AGENT
 
@@ -79,7 +79,8 @@ def telegram_meter(client: httpx.Client, token: str) -> Meter:
             subscribers = r.json().get("result") if r.status_code == 200 else None
             views: dict[int, tuple[datetime, int]] = {}
             before = None
-            for _ in range(PAGES):
+            # У частного канала (адрес — id) открытого веб-превью нет: только подписчики
+            for _ in range(0 if channels.private(chat) else PAGES):
                 page = client.get(BASE_URL.format(channel=name), params={"before": before} if before else None,
                                   headers={"User-Agent": USER_AGENT}, follow_redirects=True)
                 page.raise_for_status()

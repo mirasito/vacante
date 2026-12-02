@@ -151,7 +151,8 @@ def main() -> None:
             logging.info("автопостинг: нет TELEGRAM_BOT_TOKEN, пропускаю")
             return
         with httpx.Client(timeout=30) as client:
-            live = channels.refresh(args.data_dir, channels.telegram_checker(client, token), datetime.now(timezone.utc))
+            live = channels.refresh(args.data_dir, channels.telegram_checker(client, token), datetime.now(timezone.utc),
+                                   invite=channels.telegram_inviter(client, token))
             stats = autopost.run(args.data_dir, args.base_url, autopost.telegram_sender(client, token),
                                  pin=autopost.telegram_pinner(client, token), live=live,
                                  send_text=autopost.telegram_text_sender(client, token),

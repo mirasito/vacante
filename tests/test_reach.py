@@ -67,3 +67,18 @@ def test_autopost_run_records_reach(tmp_path):
     autopost.run(tmp_path, "https://vacante.kz", lambda c, p: 1, now=NOW, live={"almaty": "@vacantealmaty"},
                  meter=lambda chat: {"subscribers": 1948, "views": []})
     assert autopost.load_posted(tmp_path)["almaty"]["reach"][0]["subscribers"] == 1948
+
+
+def test_private_channel_reach_counts_subscribers_without_web_preview():
+    import httpx
+
+    asked = []
+
+    def handler(request):
+        asked.append(request.url.host)
+        return httpx.Response(200, json={"ok": True, "result": 2})
+
+    meter = reach.telegram_meter(httpx.Client(transport=httpx.MockTransport(handler)), "123:abc")
+    # У частного канала нет страницы t.me/s/<канал>: спрашиваем только Bot API
+    assert meter("-1004457235894") == {"subscribers": 2, "views": []}
+    assert asked == ["api.telegram.org"]

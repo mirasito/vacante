@@ -76,7 +76,7 @@ def company_details(path: Path = HERE.parents[1] / "config" / "company.yaml") ->
 
 def telegram_channels(data_dir: Path) -> dict[str, str]:
     """Работающие свои каналы vacante по городам: кнопка подписки на страницах города."""
-    return {city: f"https://t.me/{chat.lstrip('@')}" for city, chat in channels.live(data_dir).items()}
+    return channels.links(data_dir)
 
 # Ссылки «Ещё вакансии» на поиск hh.kz и рубрику «Работа» OLX: переход на их сайт ко всем вакансиям города
 # (часть вакансий hh и OLX мы и сами собираем: vacante/sources/hh.py и olx.py).
@@ -791,8 +791,8 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     # файла никуда не идёт (bot/src/logic.js, examples), поэтому ссылки в нём помечены как «examples»
     feed = [{"id": v.id, "city": v.city, "category": v.category, "perks": shifts.perks(v), "pay": monthly_pay(v) or 0,
              "html": bot_item(v, base_url, "examples")} for v in vacancies[:FEED_SIZE]]
-    # channels: свои каналы по городам (город → @канал), бот пишет работодателю, в каком канале выйдет вакансия
-    (out / "feed.json").write_text(json.dumps({"vacancies": feed, "channels": channels.live(data_dir)},
+    # channels: свои каналы по городам (город → @канал или ссылка-приглашение частного), бот пишет работодателю, в каком канале выйдет вакансия
+    (out / "feed.json").write_text(json.dumps({"vacancies": feed, "channels": channels.public(data_dir)},
                                               ensure_ascii=False), "utf-8")
     # Лента приложения со свайпами (app/ в репозитории): вакансии по городам
     appfeed.write(out, vacancies, base_url, now, venues)

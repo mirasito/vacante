@@ -44,9 +44,10 @@ export function findCity(text) {
 
 // Объявление одним абзацем («Требуется бариста в кофейню «Зерно», Астана. Зарплата 250 000 тг. График 2/2…»)
 // режем на предложения, а «…, оплата 12 000 тг» — по запятой перед подписью поля. Иначе весь абзац уходил
-// в «Зарплату», а должности не было. Точки сокращений («ул. Абая», «тыс. тг») предложение не заканчивают
+// в «Зарплату», а должности не было. Точки сокращений («ул. Абая», «тыс. тг») предложение не заканчивают,
+// а «250 000 тг. График 2/2» заканчивает: после «тг.» с большой буквы идёт новое поле
 // Запятая между цифрами («250,000 тг», «1,5 млн») — часть суммы, по ней не режем
-const SENTENCE = /(?<!(?:^|[\s(])(?:ул|пр|просп|пр-т|д|мкр|г|т|тыс|им|кв|оф|р-н|обл|пос|корп|стр|мин|макс|тг|вкл|т\.е|т\.к)\.)(?<=[.!?;])\s+(?=[«"„А-ЯЁA-ZӘҒҚҢӨҰҮҺІ0-9])/u;
+const SENTENCE = /(?<!(?:^|[\s(])(?:ул|пр|просп|пр-т|д|мкр|г|т|тыс|им|кв|оф|р-н|обл|пос|корп|стр|мин|макс|вкл|т\.е|т\.к)\.)(?<=[.!?;])\s+(?=[«"„А-ЯЁA-ZӘҒҚҢӨҰҮҺІ0-9])/u;
 const CLAUSE = /(?:(?<!\d),|,(?!\d))\s*(?=(?:оплата|зарплата|заработная плата|з\/п|зп|оклад|ставка|график|режим работы|адрес|жалақы|кесте)(?![а-яёa-zәғқңөұүһі])|[^,]*\d[\d\s]*\s*(?:₸|тг|тенге|теңге|тыс)(?![а-яё])|\s*\d\s*\/\s*\d(?!\d))/i;
 const LONG_LINE = 30;
 const split = (line) => (line.length > LONG_LINE ? line.split(SENTENCE) : [line])
@@ -196,10 +197,53 @@ export function fromHh(v) {
   return out;
 }
 
-/** Открывает ссылку и возвращает поля анкеты или null, если открыть не вышло. */
-export async function fetchPasted(url, fetchFn = fetch) {
+const PERIOD_WORDS = { MONTH: "в месяц", DAY: "за смену", HOUR: "в час", WEEK: "в неделю" };
+
+/** Вакансия со страницы vacante.kz (разметка JobPosting) → поля анкеты. */
+export function fromJobPosting(ld) {
+  const out = {};
+  if (ld.title) out.title = cut(clean(ld.title), MAX.title);
+  const company = ld.hiringOrganization?.name;
+  if (company) out.company = cut(clean(company), MAX.company);
+  const v = ld.baseSalary?.value;
+  const lo = v?.minValue ?? (v?.value && !v?.maxValue ? v.value : null), hi = v?.maxValue ?? null;
+  if (lo || hi) {
+    const cur = !ld.baseSalary.currency || ld.baseSalary.currency === "KZT" ? "₸" : ld.baseSalary.currency;
+    const range = lo && hi && lo !== hi ? `${money(lo)}–${money(hi)}` : lo ? `от ${money(lo)}` : `до ${money(hi)}`;
+    out.salary = `${range} ${cur} ${PERIOD_WORDS[v.unitText] || "в месяц"}`;
+  }
+  if (ld.workHours) out.schedule = cut(clean(ld.workHours), MAX.schedule);
+  const place = ld.jobLocation?.address || {};
+  if (place.streetAddress) out.address = cut(clean(place.streetAddress), MAX.address);
+  const city = findCity(`${place.addressLocality || ""} ${place.addressRegion || ""}`);
+  if (city) out.city = city;
+  const details = stripHtml(ld.description);
+  if (details) out.details = cut(details, MAX.details);
+  return out;
+}
+
+/** Разметка JobPosting из HTML страницы вакансии или null. */
+export function jobPostingOf(html) {
+  for (const m of String(html).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      const ld = JSON.parse(m[1]);
+      if (ld?.["@type"] === "JobPosting") return ld;
+    } catch {
+      // не JSON: следующая разметка
+    }
+  }
+  return null;
+}
+
+/** Открывает ссылку и возвращает поля анкеты или null, если открыть не вышло.
+ * Вакансию hh сначала ищем у себя: сбор уже положил её на vacante.kz/v/hh-<id>/ с разметкой JobPosting.
+ * Анонимно API hh с 2025 года отвечает 403, поэтому без этого ссылки hh в форме не открывались. */
+export async function fetchPasted(url, fetchFn = fetch, site = "https://vacante.kz") {
   try {
     if (url.kind === "hh") {
+      const page = await fetchFn(`${site}/v/hh-${url.id}/`).catch(() => null);
+      const ld = page?.ok ? jobPostingOf(await page.text()) : null;
+      if (ld) return fromJobPosting(ld);
       const r = await fetchFn(`https://api.hh.ru/vacancies/${url.id}`, {
         headers: { "HH-User-Agent": "vacante.kz/1.0 (bot)", "User-Agent": "vacante.kz/1.0 (bot)" },
       });

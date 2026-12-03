@@ -191,6 +191,29 @@ def _text(item: dict) -> str:
     return clean_text("\n".join(parts))
 
 
+_DAYS = re.compile(r"\d+/\d+")
+_HOURS = re.compile(r"\d+\s*час(?:а|ов)?", re.I)
+_VAGUE = ("Другое", "По договорённости", "По договоренности")
+
+
+def tidy_schedule(text: str | None) -> str | None:
+    """Список графиков hh покороче: без повторов и «Другое», «По договорённости» только если больше ничего нет,
+    из длинных списков первые варианты. «6/1, 5/2, 4/4, 4/3, 3/3, 2/2, 1/3, Другое, 24 часа, 12 часов, 8 часов,
+    По договорённости, Другое» → «6/1, 5/2, 4/4 и др., 24 часа, 12 часов»."""
+    if not text:
+        return text
+    parts = list(dict.fromkeys(p.strip() for p in text.split(",") if p.strip()))
+    clear = [p for p in parts if p not in _VAGUE and p != "подработка"]
+    if not clear:
+        return text if len(parts) <= 1 else ", ".join(dict.fromkeys(p for p in parts if p not in ("Другое",))) or text
+    days = [p for p in clear if _DAYS.fullmatch(p)]
+    hours = [p for p in clear if _HOURS.fullmatch(p)]
+    rest = [p for p in clear if p not in days and p not in hours]
+    out = days[:3] + (["и др."] if len(days) > 3 else []) + rest + hours[:2]
+    tidy = ", ".join(out).replace(", и др.", " и др.")
+    return tidy + (", подработка" if "подработка" in parts else "")
+
+
 def _schedule(item: dict) -> str | None:
     """График: старое поле schedule или новые work_schedule_by_days («5/2») и working_hours («8 часов»),
     плюс «подработка» при частичной занятости."""
@@ -201,7 +224,7 @@ def _schedule(item: dict) -> str | None:
     # Частичная занятость: в раздел «Смены и подработка» (vacante.shifts)
     if (item.get("employment") or {}).get("id") == "part" or (item.get("employment_form") or {}).get("id") == "PART":
         parts.append("подработка")
-    return ", ".join(p for p in parts if p) or None
+    return tidy_schedule(", ".join(p for p in parts if p)) or None
 
 
 def _address(item: dict, city: str) -> str | None:

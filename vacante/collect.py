@@ -129,6 +129,10 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
     cities = {ch["username"].lower(): ch.get("city") for ch in channels}
     dropped: dict[str, str] = {}
     saved = load_vacancies(data_dir)
+    # Графики hh, сохранённые до hh.tidy_schedule, приводим к короткому виду (повтор ничего не меняет)
+    for v in saved:
+        if v.source == hh.SOURCE and v.schedule:
+            v.schedule = hh.tidy_schedule(v.schedule)
     from_bot = [v for v in saved if v.source == direct_jobs.SOURCE]
     if direct is not None:
         # Закрытые работодателем уходят, новые одобренные приходят. Склейки с повторами

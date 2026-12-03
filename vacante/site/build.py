@@ -171,6 +171,13 @@ def monthly_pay(v: Vacancy) -> int | None:
     return top * PER_MONTH[v.salary_period] if top else None
 
 
+def sort_pay(v: Vacancy) -> int | None:
+    """По чему сортирует «По зарплате»: нижняя граница в месяц. По верхней первыми шли продажи
+    «500 000 – 5 000 000 ₸» с процентом, а это не то, что человек получит наверняка."""
+    low = v.salary_min or v.salary_max
+    return low * PER_MONTH[v.salary_period] if low else None
+
+
 def monthly_label(v: Vacancy, lang: str = "ru") -> str | None:
     """Оплата за смену или час в пересчёте на месяц, чтобы сравнивать с месячными: «≈ 264 000 ₸/мес»."""
     if v.salary_period in (None, "month") or (v.salary_min is None and v.salary_max is None):
@@ -279,7 +286,7 @@ def _env(lang: str = "ru") -> Environment:
                        cat_name=lambda c: category_name(c, lang),
                        salary_label=lambda v: salary_label(v, lang), twogis_url=twogis_url,
                        app_replies=app_replies, profile_link=lambda v: launch.profile_link(v, "web"),
-                       monthly_pay=monthly_pay, monthly_label=lambda v: monthly_label(v, lang),
+                       monthly_pay=monthly_pay, sort_pay=sort_pay, monthly_label=lambda v: monthly_label(v, lang),
                        search_text=lambda v: search_text(v, lang), money=money, perks_of=shifts.perks,
                        shift_day=lambda v: shifts.day_label(v.shift_date, lang),
                        SHIFTS=shifts.SLUG, shift_post_url=f"https://t.me/{BOT_USERNAME}?start=smena_site",
@@ -617,6 +624,7 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     root = urlparse(base_url).path.rstrip("/")
     for lang, lang_env in envs.items():
         lang_env.globals.update(age=lambda v, lang=lang: age_label(v.posted_at, now, lang), base_url=base_url,
+                                channel_sphere=channels.sphere,
                                 top=lambda v: v.is_top(now), root=root,
                                 home=root + (f"/{i18n.PREFIX[lang]}" if i18n.PREFIX[lang] else ""),
                                 venue=lambda v: venue_store.lookup(venues, v), **SITE_TAGS)

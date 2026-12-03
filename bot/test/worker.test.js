@@ -570,6 +570,24 @@ test("агент оформляет и публикует вакансию, от
   assert.equal(third.decided_by, "Мирас (@mirasimus)");
   assert.ok(third.reviewed_at);
   assert.equal(calls.filter((c) => c.method === "github").length, 1); // одно обновление сайта на всю пачку
+
+  // Снять опубликованную с сайта (тест, жалоба): статус closed, работодателю пишем только с notify
+  calls.length = 0;
+  const closed = await moderateApi(env, [
+    { id: 3, verdict: "close" },
+    { id: 1, verdict: "close", reason: "просят предоплату", notify: true },
+    { id: 2, verdict: "close" },
+  ]);
+  assert.deepEqual((await closed.json()).results, [
+    { id: 3, result: "closed" },
+    { id: 1, result: "closed" },
+    { id: 2, result: "skipped: отклонена" },
+  ]);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 3").status, "closed");
+  assert.equal(env.DB.get("SELECT decided_by FROM jobs WHERE id = 3").decided_by, "Мирас (@mirasimus)");
+  const told = calls.filter((c) => c.method === "sendMessage" && c.body.chat_id === 100).map((c) => c.body.text);
+  assert.deepEqual(told, ["Вакансию №1 «Электрик 1-го разряда» сняли с vacante.kz. Причина: просят предоплату"]);
+  assert.equal(calls.filter((c) => c.method === "github").length, 1);
 });
 
 test("«Срочно»: работодатель платит на Kaspi, модератор подтверждает, вакансия поднимается", async () => {

@@ -430,7 +430,10 @@ _LEGAL_PARENS = re.compile(r"\s*\((?:тоо|ип|ооо|ао)\b[^)]*\)", re.I)
 _PHONE = re.compile(r"(?<!\d)(?:\+?[78][\s(-]*)?\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}(?!\d)")
 _LINK = re.compile(r"https?://\S+|t\.me/\S+|wa\.me/\S+|@\w{4,}")
 _PROMO_LINE = re.compile(
-    r"подпис|разместить ваканси|размещени\w* ваканси|реклам|по вопросам|наш канал|поделись", re.I
+    r"подпис|разместить ваканси|размещени\w* ваканси|реклам|по вопросам|наш канал|поделись"
+    # Хвосты сайтов-агрегаторов (poiskraboty.kz): «Подробнее на …», «Получать такие вакансии первым»,
+    # «В канале не всё: больше вакансий — на …»
+    r"|подробнее на\s+\S+\.(?:kz|ru|com)|получать такие ваканси|в канале не вс[её]|больше вакансий\s*[—–-]?\s*на\s", re.I
 )
 
 
@@ -822,9 +825,13 @@ def clean_text(text: str) -> str:
     for line in text.splitlines():
         if _PROMO_LINE.search(line):
             continue
+        had = bool(line.strip())
         line = _PHONE.sub("", line)
         line = _LINK.sub("", line)
         line = re.sub(r"[ \t]{2,}", " ", line).rstrip(" :,-–")
+        # От «📞 +7 701…» без номера остаётся один значок: такую строку убираем целиком
+        if had and not re.search(r"\w", line):
+            continue
         lines.append(line)
     cleaned = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
     return cleaned[:1500]

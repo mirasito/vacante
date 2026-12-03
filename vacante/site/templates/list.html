@@ -40,7 +40,7 @@
   {% endif %}
 </section>
 {% if city and channels.get(city) %}
-<a class="subscribe" href="{{ channels[city] }}">{{ t("Новые вакансии в {where} каждый день в Telegram →", where=city_in(city), city=city_name(city)) }}</a>
+<a class="subscribe" href="{{ channels[city] }}">{% if channel_sphere(city) == "horeca" %}{{ t("Вакансии кафе и ресторанов в {where} каждый день в Telegram →", where=city_in(city), city=city_name(city)) }}{% else %}{{ t("Новые вакансии в {where} каждый день в Telegram →", where=city_in(city), city=city_name(city)) }}{% endif %}</a>
 {% endif %}
 {% if vacancies %}
 <div class="filters selects">
@@ -128,7 +128,7 @@
 {% if shift_stats or stats %}
 <section class="pay-block">
   {% if shift_stats %}<p class="pay-stats">{{ t("Оплата за смену по {n} {vacancies}: в среднем {median} ₸, обычно от {low} до {high} ₸.", n=shift_stats[0], vacancies=shift_stats[0] | plural("вакансии", "вакансиям", "вакансиям"), median=money(shift_stats[1]), low=money(shift_stats[2]), high=money(shift_stats[3])) }}</p>{% endif %}
-  {% if stats %}<p class="pay-stats">{{ t("Зарплата по {n} вакансиям с месячной оплатой: в среднем {median} ₸, обычно от {low} до {high} ₸ в месяц.", n=stats[0], median=money(stats[1]), low=money(stats[2]), high=money(stats[3])) }}</p>{% endif %}
+  {% if stats %}<p class="pay-stats">{{ t("Зарплата по {n} {vacancies} с месячной оплатой: в среднем {median} ₸, обычно от {low} до {high} ₸ в месяц.", n=stats[0], vacancies=stats[0] | plural("вакансии", "вакансиям", "вакансиям"), median=money(stats[1]), low=money(stats[2]), high=money(stats[3])) }}</p>{% endif %}
 </section>
 {% endif %}
 <p class="more">{{ t("Ещё вакансии") }}{% if city %} {{ t("в городе {city}", city=city_name(city)) }}{% endif %}:
@@ -164,7 +164,7 @@
   // Карточки: в странице первые STEP, весь список в cards.json (data-src). Его грузим, только когда нужен:
   // поиск, фильтр, сортировка или «Показать ещё»
   let items = [...list.querySelectorAll('.card')].map((c, i) => ({
-    i, html: c.outerHTML, posted: Date.parse(c.dataset.posted), pay: +c.dataset.pay, cat: c.dataset.category,
+    i, html: c.outerHTML, posted: Date.parse(c.dataset.posted), pay: +c.dataset.pay, sortPay: +(c.dataset.sortPay || c.dataset.pay), cat: c.dataset.category,
     perks: c.dataset.perks.split('|'), search: c.dataset.search,
     lat: c.dataset.lat ? +c.dataset.lat : null, lon: c.dataset.lon ? +c.dataset.lon : null, approx: !!c.dataset.approx,
   }));
@@ -256,7 +256,7 @@
   function render(append = false) {
     const s = state();
     const hits = items.filter((d) => fits(d, s));
-    if (s.byPay) hits.sort((x, y) => (y.pay - x.pay) || (x.i - y.i));  // без зарплаты в конце, внутри по новизне
+    if (s.byPay) hits.sort((x, y) => (y.sortPay - x.sortPay) || (x.i - y.i));  // по нижней границе; без зарплаты в конце, внутри по новизне
     // Пока весь список не загружен, на странице только первые карточки, а всего их data-total.
     // Не загрузился, а поиск или фильтр уже есть: честно считаем то, что нашлось среди показанных
     const n = full || (failed && !blank(s)) ? hits.length : +list.dataset.total;

@@ -111,6 +111,27 @@ def test_channel_shifts_digest_needs_three_and_lists_slots_first():
     assert autopost.shifts_digest(items, "almaty", "https://vacante.kz", now, lambda v: False) is None
 
 
+def test_channel_shifts_digest_only_per_shift_pay_and_no_person_names():
+    from vacante import autopost
+    now = datetime(2026, 12, 2, 14, tzinfo=timezone.utc)
+    items = []
+    for i, text in enumerate(["Нужен повар, 19 000 тг за смену", "Требуется грузчик, 2 000 тг в час",
+                              "Требуется администратор, 14 000 – 25 000 тг в день"]):
+        v = post(text)
+        v.id, v.posted_at, v.source = f"hh-{i}", now.isoformat(), "hh"
+        items.append(v)
+    items[2].employer = "ВЕЙСАЛОВ ИБРАГИМ АРЗИМАНОВИЧ"
+    monthly = post("Требуется курьер, 300 000 – 800 000 тг в месяц, ежедневная оплата")
+    monthly.id, monthly.posted_at, monthly.source = "hh-9", now.isoformat(), "hh"
+    monthly.schedule = "подработка"
+    text = autopost.shifts_digest(items + [monthly], "almaty", "https://vacante.kz", now, lambda v: True)
+    assert text.startswith("⚡ <b>Подработка с оплатой за смену в Алматы</b>")  # смен на дату нет: не «на завтра»
+    assert "Курьер" not in text and "₸/мес" not in text
+    assert "ВЕЙСАЛОВ" not in text and "Администратор" in text
+    # Без помесячной: всего две, подборки нет
+    assert autopost.shifts_digest(items[:2] + [monthly], "almaty", "https://vacante.kz", now, lambda v: True) is None
+
+
 def test_shift_funnel_on_bot_migrations():
     import sqlite3
     from pathlib import Path

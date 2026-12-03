@@ -64,7 +64,8 @@ wait_for() {
       sleep 5
       tap_text "Попробовать снова"
     fi
-    adb shell pidof "$pkg" > /dev/null || fail "приложение закрылось"
+    # Повтор через 2 секунды: перезапуск процесса системой — не падение
+    adb shell pidof "$pkg" > /dev/null || { sleep 2; adb shell pidof "$pkg" > /dev/null; } || fail "приложение закрылось"
     sleep 3
   done
   return 1
@@ -85,15 +86,31 @@ wait_network() {
 
 wait_network
 adb install -r "$apk" > /dev/null
+# Сразу после установки система ещё рассылает «пакет изменился» и может перезапустить только что
+# открытый процесс: 02–03.12 проверка дважды падала на «не запустилось», хотя на экране был выбор города
+sleep 5
 adb logcat -c
-adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
+launch() { adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1 || true; }
+launch
 
-# Процесс приложения появляется не сразу после команды запуска
-for _ in $(seq 1 20); do
-  adb shell pidof "$pkg" > /dev/null && break
+# Процесс появляется не сразу после команды запуска. Запущенным считаем, когда он виден две проверки
+# подряд; через 15 секунд без процесса запускаем ещё раз
+started=0
+seen=0
+for i in $(seq 1 40); do
+  if adb shell pidof "$pkg" > /dev/null 2>&1; then
+    seen=$((seen + 1))
+    if ((seen >= 2)); then
+      started=1
+      break
+    fi
+  else
+    seen=0
+    ((i == 15)) && launch
+  fi
   sleep 1
 done
-adb shell pidof "$pkg" > /dev/null || fail "приложение не запустилось"
+((started)) || fail "приложение не запустилось"
 
 wait_for 'text="Алматы"' 150 || fail "за 2,5 минуты не появился выбор города"
 adb exec-out screencap -p > "$out/1-cities.png"

@@ -201,7 +201,13 @@ export function Cabinet(props: { c: Colors; lang: Lang; onClose(): void; startPo
 
   let body;
   if (!authed) {
-    body = <Login c={c} lang={lang} intro={t.noTelegram} onDone={() => setAuthed(true)} />;
+    // Новый работодатель попадает сюда без входа: разместить вакансию можно и до входа (вход на шаге оплаты)
+    body = (
+      <View style={styles.gap}>
+        <Login c={c} lang={lang} intro={t.noTelegram} onDone={() => setAuthed(true)} />
+        <Button c={c} ghost label={t.post} onPress={() => setPosting(true)} />
+      </View>
+    );
   } else if (failed) {
     body = (
       <View style={styles.gap}>

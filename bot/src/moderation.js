@@ -66,7 +66,7 @@ export async function moderationApi(request, env, ctx) {
       results.push({ id: d.id, result: "error: сбой бота" });
     }
   }
-  if (results.some((r) => r.result === "approved" || r.result === "edited")) wakeSite(env, ctx);
+  if (results.some((r) => ["approved", "edited", "closed"].includes(r.result))) wakeSite(env, ctx);
   return Response.json({ results });
 }
 
@@ -74,7 +74,9 @@ async function review(env, d) {
   const found = await getJob(env, Number(d.id));
   if (!found) return "error: нет такой вакансии";
   if (!["pending", "approved", "payment"].includes(found.status)) return `skipped: ${job.STATUS[found.status]}`;
-  if (!["approve", "reject", "edit"].includes(d.verdict)) return "error: verdict = approve, reject или edit";
+  if (!["approve", "reject", "edit", "close"].includes(d.verdict)) return "error: verdict = approve, reject, edit или close";
+  // Снять с сайта: тестовая вакансия, жалоба, работодатель попросил. Работодателю не пишем, если не просят notify
+  if (d.verdict === "close") return closeByModerator(env, found, d);
   // Ждёт оплаты: агент только оформляет текст, решать будет после оплаты (тогда reviewed_at сбросится)
   if (found.status === "payment" && d.verdict !== "edit") return "skipped: ждёт оплаты, можно только edit";
   const { job: next, error } = job.reviewFields(found, d.fields);
@@ -100,6 +102,21 @@ async function review(env, d) {
   await send(env, saved.employer_chat,
     ...(status === "approved" ? screen(job.approvedScreen(saved, job.boostOffer(env), new Date(), await siteChannels(env), env.SITE_URL)) : [job.rejectedText(saved, d.reason)]));
   return status;
+}
+
+async function closeByModerator(env, found, d) {
+  const { meta } = await env.DB.prepare(
+    `UPDATE jobs SET status = 'closed', updated_at = datetime('now') WHERE id = ? AND status = ?`,
+  )
+    .bind(found.id, found.status)
+    .run();
+  if (!meta.changes) return "skipped: вакансию только что изменили";
+  await refreshNotices(env, await getJob(env, found.id));
+  if (d.notify) {
+    const why = d.reason ? ` Причина: ${String(d.reason).slice(0, 300)}` : "";
+    await send(env, found.employer_chat, `Вакансию №${found.id} «${found.title}» сняли с vacante.kz.${why}`);
+  }
+  return "closed";
 }
 
 // Кандидат: отклик по ссылке t.me/vacantekz_bot?start=apply_<id> с сайта или из канала

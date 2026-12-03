@@ -28,6 +28,7 @@ import type { Colors } from '../theme';
 import type { Index, Lang } from '../types';
 import { Button, Check, styles as ui } from '../ui';
 import { AskJobs } from './AskJobs';
+import { offerOnReturn } from './gate';
 import { methodsFor, needsContact, sourceOf } from './model';
 import { A } from './texts';
 
@@ -271,8 +272,19 @@ export function ApplySheet(props: {
     setStep(contact && method && needsContact(method) ? 'contact' : 'choose');
   };
 
-  // Предложение профиля после отклика: сколько раз показали (нажатие считает кнопка)
-  const offer = step === 'done' && !app && !!props.onMakeProfile;
+  // Вернулся из WhatsApp или звонка без профиля: вход или профиль предлагаем прямо на вопросе «Удалось отправить?»
+  const onReturn =
+    step === 'confirm'
+      ? offerOnReturn({
+          hasApp: !!app,
+          repeat: !!preset || !!resume,
+          anonymous: !!props.anonymous,
+          canLogin: !!props.onSignedIn,
+          canProfile: !!props.onMakeProfile,
+        })
+      : null;
+  // Предложение профиля после отклика или на вопросе: сколько раз показали (нажатие считает кнопка)
+  const offer = (step === 'done' && !app && !!props.onMakeProfile) || onReturn === 'profile';
   useEffect(() => {
     if (offer) track('offer');
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -280,6 +292,23 @@ export function ApplySheet(props: {
   const makeProfile = () => {
     track('offer_tap');
     props.onMakeProfile?.();
+  };
+  // Карточка на вопросе «Удалось отправить?»: сначала отмечаем отправку, потом профиль или вход. Иначе после
+  // анкеты отклик остался бы «Нравится» без попытки и без вопроса о ней (ревью #254)
+  const sentThen = async (next: () => void) => {
+    if (!method) return;
+    setSaving(true);
+    setNotice('');
+    track('yes', method);
+    try {
+      await props.onSent(method, app, false);
+    } catch {
+      setNotice(t.saveError);
+      setSaving(false);
+      return;
+    }
+    setSaving(false);
+    next();
   };
 
   return (
@@ -401,6 +430,25 @@ export function ApplySheet(props: {
                 {/* «Ещё нет» на вопросе при запуске снимает попытку на сервере: ждём, пока отклик загрузится */}
                 <Button c={c} ghost label={t.no} disabled={loading && !!resume} onPress={back} />
               </View>
+              {onReturn === 'login' && props.onSignedIn ? (
+                <View style={[s.card, s.wide, { backgroundColor: c.pill }]}>
+                  <Text style={[s.cardTitle, { color: c.ink }]}>{t.sentFollowTitle}</Text>
+                  <Login c={c} lang={lang} intro={t.followText} onDone={() => void sentThen(props.onSignedIn!)} />
+                </View>
+              ) : onReturn === 'profile' ? (
+                <View style={[s.card, s.wide, { backgroundColor: c.pill }]}>
+                  <Text style={[s.cardTitle, { color: c.ink }]}>{t.afterTitle}</Text>
+                  <Text style={[s.small, { color: c.ink }]}>{t.afterText}</Text>
+                  <Button
+                    c={c}
+                    ghost
+                    label={t.sentMakeProfile}
+                    busy={saving}
+                    disabled={loading}
+                    onPress={() => void sentThen(makeProfile)}
+                  />
+                </View>
+              ) : null}
             </>
           ) : (
             <View style={s.done}>

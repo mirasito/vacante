@@ -16,6 +16,10 @@ REPORTS = [
     ("по дням: визиты, посетители, просмотры, доля роботов %, отказы %",
      {"dimensions": "ym:s:date", "metrics": "ym:s:visits,ym:s:users,ym:s:pageviews,ym:s:robotPercentage,ym:s:bounceRate",
       "sort": "ym:s:date"}),
+    # Сегодняшний день ещё идёт: по часам видно, отстаёт ли он от прошлых дней к тому же часу
+    ("по дням и часам (время счётчика): визиты, посетители",
+     {"dimensions": "ym:s:date,ym:s:hour", "metrics": "ym:s:visits,ym:s:users",
+      "sort": "ym:s:date,ym:s:hour", "limit": 500}),
     ("источники трафика",
      {"dimensions": "ym:s:lastTrafficSource", "metrics": "ym:s:visits,ym:s:users,ym:s:robotPercentage", "sort": "-ym:s:visits"}),
     ("сайты-источники (переходы по ссылкам, в том числе из Telegram)",

@@ -242,8 +242,9 @@ const RU = {
   at: 'в',
   weekdays: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
   // Имени нет (сайт без входа): без «Меня зовут .», такое сообщение работодателю выглядит сломанным
+  // В конце вопрос, как в отклике с профилем (STILL_OPEN в server/src/applications.ts): на него проще ответить
   shortText: (title: string, name: string) =>
-    `Здравствуйте! Пишу по вакансии «${title}».${name.trim() ? ` Меня зовут ${name.trim()}.` : ''}`,
+    `Здравствуйте! Пишу по вакансии «${title}».${name.trim() ? ` Меня зовут ${name.trim()}.` : ''} Вакансия ещё актуальна?`,
 };
 
 const KK: typeof RU = {
@@ -466,7 +467,7 @@ const KK: typeof RU = {
   at: '',
   weekdays: ['Жс', 'Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб'],
   shortText: (title: string, name: string) =>
-    `Сәлеметсіз бе! «${title}» бос орны бойынша жазып отырмын.${name.trim() ? ` Менің атым ${name.trim()}.` : ''}`,
+    `Сәлеметсіз бе! «${title}» бос орны бойынша жазып отырмын.${name.trim() ? ` Менің атым ${name.trim()}.` : ''} Бос орын әлі бар ма?`,
 };
 
 export const A: Record<Lang, typeof RU> = { ru: RU, kk: KK };

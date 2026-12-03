@@ -340,7 +340,7 @@ export function meRoutes(ctx: Ctx): Route[] {
       const profile = getProfile(ctx.db, seeker.id);
       const title = (lang === "kk" && vacancy.title_kk) || vacancy.title;
       const message = profile
-        ? applicationText(profile, title, `${origin}/${code}`, !!getVideo(ctx.db, seeker.id)?.file, lang)
+        ? applicationText(profile, title, `${origin}/${code}`, !!getVideo(ctx.db, seeker.id)?.file, lang, { source: vacancy.source_url })
         : null;
       return {
         status: created ? 201 : 200,

@@ -352,13 +352,13 @@ export function internalRoutes(ctx: Ctx): Route[] {
       const video = !!getVideo(ctx.db, userId)?.file;
       const now = ctx.now();
       if (body.commit !== true) {
-        const preview = applicationText(profile, vacancy.title, "", video, lang);
+        const preview = applicationText(profile, vacancy.title, "", video, lang, { ask: false });
         return { json: { card: preview.text, phone: profile.phone, video } };
       }
       const { id } = upsertApplication(ctx.db, userId, vacancy, now);
       patchApplication(ctx.db, userId, id, { stage: "sent", method: "bot", link: true }, "seeker", now);
       const code = ensureLink(ctx.db, userId, id, now);
-      const message = applicationText(profile, vacancy.title, `${ctx.config.profileOrigin}/${code}`, video, lang);
+      const message = applicationText(profile, vacancy.title, `${ctx.config.profileOrigin}/${code}`, video, lang, { ask: false });
       return { json: { card: `${message.text}\n${message.link_text}`, phone: profile.phone, video, application_id: id } };
     }),
   ];

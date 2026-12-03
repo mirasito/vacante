@@ -42,6 +42,15 @@ SELECT d.day,
   (SELECT coalesce(SUM(n), 0) FROM funnel_counts f WHERE f.step = 'open' AND f.day = d.day) AS opened
 FROM days d;
 
+-- Сегодняшний день ещё не закончился: чтобы сравнить его с прошлыми, у каждого дня берём только время до текущей минуты
+SELECT '--- по дням до текущего времени дня (UTC+5): профили и отклики с 00:00 до ' || strftime('%H:%M', 'now', '+5 hours') || ' ---' AS '';
+WITH days(day) AS (SELECT :since UNION ALL SELECT date(day, '+1 day') FROM days WHERE day < date('now', '+5 hours') AND day < date(:since, '+400 days')),
+  now_t(t) AS (SELECT strftime('%H:%M:%S', 'now', '+5 hours'))
+SELECT d.day,
+  (SELECT COUNT(*) FROM prof WHERE prof.day = d.day AND strftime('%H:%M:%S', prof.created_at, '+5 hours') < (SELECT t FROM now_t)) AS profiles,
+  (SELECT COUNT(*) FROM sent WHERE sent.day = d.day AND strftime('%H:%M:%S', sent.sent_at, '+5 hours') < (SELECT t FROM now_t)) AS applications
+FROM days d;
+
 SELECT '--- откликов на человека ---' AS '';
 SELECT n AS applications_per_person, COUNT(*) AS people FROM (SELECT seeker_id, COUNT(*) AS n FROM sent GROUP BY seeker_id) GROUP BY n ORDER BY n;
 

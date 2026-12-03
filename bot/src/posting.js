@@ -213,8 +213,15 @@ export async function postButton(env, q, ctx) {
     return edit(env, chatId, messageId, ...screen(job.seekerScreen(env.SITE_URL, draft.kind)));
   }
   if (q.data === "jobcancel") {
-    await env.DB.prepare("DELETE FROM jobs WHERE id = ?").bind(draft.id).run();
-    noteGone(env, draft, "cancelled");
+    if (job.nudgeStage(draft) === "empty") {
+      await env.DB.prepare("DELETE FROM jobs WHERE id = ?").bind(draft.id).run();
+      noteGone(env, draft, "cancelled");
+    } else {
+      // Что-то уже заполнено: не удаляем, бот один раз спросит, что не получилось (nudgeDrafts, стадия cancelled)
+      await env.DB.prepare(
+        "UPDATE jobs SET cancelled_at = datetime('now'), updated_at = datetime('now'), nudged = 0, nudged_at = NULL WHERE id = ?",
+      ).bind(draft.id).run();
+    }
     await endDialog(env, chatId);
     return edit(env, chatId, messageId, "Отменили. Разместить вакансию заново: /vacancy");
   }
@@ -370,6 +377,8 @@ export async function resumeButton(env, q) {
     await endDialog(env, chatId);
     return edit(env, chatId, q.message.message_id, "Хорошо, убрал анкету. Если понадобятся сотрудники: /employer");
   }
+  // Отменённую анкету вернули: дальше она обычный черновик
+  if (draft.cancelled_at) await env.DB.prepare("UPDATE jobs SET cancelled_at = NULL WHERE id = ?").bind(draft.id).run();
   await setDialog(env, chatId, "post", draft.id);
   const step = job.nextStep(draft);
   const { text, keyboard } = step ? job.askScreen(step) : await preview(env, chatId, draft);
@@ -390,7 +399,8 @@ async function countNudge(env, stage, touch, action, now = new Date()) {
 /**
  * Раз в час (днём по Казахстану): напоминания тем, кто не закончил вакансию — бросил анкету, не отправил
  * заполненную или выбрал тариф и не оплатил. Расписание и тексты в employer.js (NUDGE_GAPS_MIN, nudgeScreen):
- * через час, через сутки, через 3 и через 7 дней, одному работодателю не чаще раза в сутки. Модераторам не пишем:
+ * через час, через сутки, через 3 и через 7 дней, одному работодателю не чаще раза в сутки. Нажавшему «Отменить» —
+ * одно сообщение часов через 12: что не получилось (если в анкете что-то было заполнено). Модераторам не пишем:
  * их анкеты обычно проверка бота. Кто заблокировал бота, тому больше не пишем.
  */
 export async function nudgeDrafts(env, now = new Date()) {

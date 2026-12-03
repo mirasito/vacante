@@ -175,7 +175,7 @@ async function employers(env, ids) {
     const part = ids.slice(i, i + CHUNK);
     const marks = part.map(() => "?").join(", ");
     const { results } = await env.DB.prepare(
-      `SELECT id, employer_chat, employer_name, title, status, step, pro, kind FROM jobs WHERE employer_chat IN (${marks}) ORDER BY id DESC`,
+      `SELECT id, employer_chat, employer_name, title, status, step, pro, kind, cancelled_at FROM jobs WHERE employer_chat IN (${marks}) ORDER BY id DESC`,
     ).bind(...part).all();
     for (const j of results) {
       if (!jobs.has(j.employer_chat)) jobs.set(j.employer_chat, []);
@@ -187,7 +187,9 @@ async function employers(env, ids) {
   return { jobs, admins };
 }
 
-const jobOf = (j) => ({ id: j.id, title: j.title || null, status: j.status, step: j.step || null, pro: j.pro ? 1 : 0, kind: j.kind || "vacancy" });
+// Отменённый черновик (jobs.cancelled_at) показываем как «отменил анкету», как удалённый (noteGone)
+const jobOf = (j) => ({ id: j.id, title: j.title || null, status: j.cancelled_at ? "cancelled" : j.status,
+  step: (!j.cancelled_at && j.step) || null, pro: j.pro ? 1 : 0, kind: j.kind || "vacancy" });
 
 async function toServer(env, path, body, timeout) {
   const res = await fetch(`${env.SERVER_URL}${path}`, {
@@ -262,7 +264,7 @@ async function forward(env, m) {
   const { kind, text } = contentOf(m);
   if (kind === "sticker" || (kind === "text" && !text.trim())) return null;
   const { results: own } = await env.DB.prepare(
-    "SELECT id, employer_name, title, status, step, pro, kind FROM jobs WHERE employer_chat = ? ORDER BY id DESC LIMIT 5",
+    "SELECT id, employer_name, title, status, step, pro, kind, cancelled_at FROM jobs WHERE employer_chat = ? ORDER BY id DESC LIMIT 5",
   ).bind(m.chat.id).all();
   if (!own.length) return null;
   if (await env.DB.prepare("SELECT 1 FROM admins WHERE chat_id = ?").bind(m.chat.id).first()) return null;

@@ -35,7 +35,8 @@ QUERIES = [
      "SELECT date(created_at, '+5 hours') AS day, kind, status, COUNT(*) AS n, SUM(pro) AS pro, "
      "COUNT(DISTINCT employer_chat) AS employers FROM jobs WHERE created_at >= ? GROUP BY 1, 2, 3 ORDER BY 1, 2, 3"),
     ("работодатели: на каком вопросе бросили черновик (kind, step)",
-     "SELECT kind, coalesce(step, '—') AS step, COUNT(*) AS n FROM jobs WHERE status = 'draft' AND created_at >= ? GROUP BY 1, 2 ORDER BY 3 DESC"),
+     "SELECT kind, coalesce(step, '—') AS step, cancelled_at IS NOT NULL AS cancelled, COUNT(*) AS n FROM jobs "
+     "WHERE status = 'draft' AND created_at >= ? GROUP BY 1, 2, 3 ORDER BY 4 DESC"),
     ("работодатели: брошенные черновики — подписан ли как соискатель, сек до последнего ответа, час (UTC+5)",
      "SELECT j.kind, coalesce(j.step, '—') AS step, (s.chat_id IS NOT NULL) AS seeker_sub, "
      "CAST(strftime('%s', j.updated_at) - strftime('%s', j.created_at) AS INTEGER) AS sec, "

@@ -1151,7 +1151,7 @@ td.nowrap { white-space: nowrap; }
 
   // Переписка бота с работодателями (server/src/botchats.ts): список, переписка и ответ тем же ключом, что у CRM
   const BOT_AUTHOR = { employer: "", bot: "Бот", manager: "💬 Менеджер" };
-  // cancelled и seeker: черновик удалён (отменил анкету, нажал «Я ищу работу»), в базе бота его уже нет (bot/src/botlog.js noteGone)
+  // cancelled: отменил анкету (пустую бот удаляет, заполненную хранит для одного напоминания), seeker: нажал «Я ищу работу» (bot/src/botlog.js)
   const BOT_STATUS = { draft: "черновик", payment: "ждёт оплаты", pending: "на проверке", approved: "опубликована", rejected: "отклонена", closed: "закрыта", cancelled: "отменил анкету", seeker: "оказался соискателем" };
   const BOT_STEP = { title: "должность", city: "город", company: "название", salary: "зарплата", schedule: "график", address: "адрес", details: "описание", date: "дата", time: "время" };
   const botText = (m) => m.kind === "button" ? `🔘 Нажал «${m.text}»` : m.kind === "edit" ? `✏️ ${m.text}` : chatText(m);
@@ -1296,7 +1296,7 @@ td.nowrap { white-space: nowrap; }
         <td>${title}${j.salary ? `<div class="snippet">${esc(j.salary)}</div>` : ""}</td>
         <td class="nowrap">${esc(cities[j.city] || j.city || "—")}</td>
         <td class="nowrap">${when(sqlTime(j.created_at))}</td>
-        <td>${JOB_STATUS[j.status] || esc(j.status)}${j.decided_by ? `<div class="snippet">${esc(j.decided_by)}</div>` : ""}</td>
+        <td>${j.cancelled_at ? "Отменил анкету" : JOB_STATUS[j.status] || esc(j.status)}${j.decided_by ? `<div class="snippet">${esc(j.decided_by)}</div>` : ""}</td>
         <td class="n">${num(j.applications || 0)}</td>
         <td class="nowrap">${j.paid ? num(j.paid) + " ₸" : "—"}${boost}</td>
       </tr>`;

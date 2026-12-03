@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { applyGate, offerProfileAfter, withProfileSource } from '../src/applications/gate.ts';
+import { applyGate, offerOnReturn, offerProfileAfter, withProfileSource } from '../src/applications/gate.ts';
 
 const state = (patch = {}) => ({ known: true, canProfile: true, hasProfile: false, withProfile: false, ...patch });
 
@@ -31,6 +31,18 @@ test('после отправки профиль предлагаем тольк
   assert.equal(offerProfileAfter({ canProfile: true, hasProfile: false }), true);
   assert.equal(offerProfileAfter({ canProfile: true, hasProfile: true }), false);
   assert.equal(offerProfileAfter({ canProfile: false, hasProfile: false }), false);
+});
+
+test('вернулся из WhatsApp без профиля: профиль или вход предлагаем сразу на вопросе «Удалось отправить?»', () => {
+  const back = (patch = {}) => offerOnReturn({ hasApp: false, repeat: false, anonymous: false, canLogin: false, canProfile: true, ...patch });
+  assert.equal(back(), 'profile');
+  // Сайт без Telegram: профиль без входа не сделать, предлагаем войти через бота
+  assert.equal(back({ anonymous: true, canLogin: true }), 'login');
+  assert.equal(back({ anonymous: true, canLogin: false }), null);
+  // Профиль уже есть, профили закрыты, или человек уже откликался (напоминание, второй шанс): ничего
+  assert.equal(back({ hasApp: true }), null);
+  assert.equal(back({ canProfile: false }), null);
+  assert.equal(back({ repeat: true }), null);
 });
 
 test('метка кнопки «С профилем» — метка места плюс pf', () => {

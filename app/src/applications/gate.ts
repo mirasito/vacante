@@ -29,5 +29,25 @@ export function applyGate(state: {
 export const offerProfileAfter = (state: { canProfile: boolean; hasProfile: boolean }) =>
   state.canProfile && !state.hasProfile;
 
+/**
+ * Человек открыл WhatsApp, звонок или пост без профиля, и окно спрашивает «Удалось отправить?». Что предложить
+ * сразу на этом вопросе, не дожидаясь «Да». До 03.12 профиль предлагали только после «Да», а «Да» нажимали
+ * единицы (13 закрыли окно на вопросе, «Да» — 3), и новых профилей стало 3 в день вместо 10–20 (решение Мираса 03.12).
+ * 'login' — сайт без Telegram: войти через бота, 'profile' — профиль за минуту, null — ничего.
+ */
+export function offerOnReturn(state: {
+  /** Отклик уже на сервере: профиль есть. */
+  hasApp: boolean;
+  /** Готовый текст из напоминания или второй шанс при запуске: человек уже откликался. */
+  repeat: boolean;
+  anonymous: boolean;
+  canLogin: boolean;
+  canProfile: boolean;
+}): 'login' | 'profile' | null {
+  if (state.hasApp || state.repeat) return null;
+  if (state.anonymous) return state.canLogin ? 'login' : null;
+  return state.canProfile ? 'profile' : null;
+}
+
 /** Метка источника кнопки «Откликнуться с профилем»: к метке места добавлено «pf» (vacante/launch.py). */
 export const withProfileSource = (source: string | null | undefined) => !!source && source.endsWith('pf');

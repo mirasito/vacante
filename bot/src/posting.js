@@ -59,7 +59,7 @@ const PASTE_FIELDS = { vacancy: ["city", "title", "company", "salary", "schedule
 export async function pasteInto(env, draft, text, fromFile = false) {
   const url = fromFile ? null : pasteUrl(text);
   if (url?.kind === "other") return { error: "Эту ссылку открыть не могу. Вставьте текст вакансии сообщением или ответьте на вопрос." };
-  const found = url ? await fetchPasted(url) : parseVacancy(text);
+  const found = url ? await fetchPasted(url, fetch, env.SITE_URL || undefined) : parseVacancy(text);
   if (!found || !Object.keys(found).length) {
     return { error: url ? "Не получилось открыть ссылку. Вставьте текст вакансии сообщением или ответьте на вопрос." : null };
   }

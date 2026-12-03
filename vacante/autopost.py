@@ -12,6 +12,7 @@ from __future__ import annotations
 import html
 import json
 import logging
+import re
 from collections import Counter
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
@@ -411,23 +412,37 @@ def write_review_queue(data_dir: Path, now: datetime | None = None) -> int:
     return len(items)
 
 
+PER_SHIFT = ("slot", "day", "hour")
+# ФИО вместо названия (ИП с hh: «ВЕЙСАЛОВ ИБРАГИМ АРЗИМАНОВИЧ»): имя человека в посте канала не пишем
+_PERSON = re.compile(r"(?i)(?:^ип\b|\b[а-яё]+(?:ович|евич|овна|евна|улы|ұлы|кызы|қызы)\b)")
+
+
+def person_name(employer: str) -> bool:
+    return bool(_PERSON.search(employer.strip()))
+
+
 def shifts_digest(vacancies: list[Vacancy], city: str, base_url: str, now: datetime,
                   allowed: Callable[[Vacancy], bool]) -> str | None:
     """Текст вечерней подборки смен города или None, если смен мало. allowed: что можно показывать в канале
     (из бота, с hh или проверенное агентом)."""
     e = html.escape
-    items = [v for v in shifts.upcoming([v for v in vacancies if v.city == city], now, hours=36, days=1) if allowed(v)]
+    # Только смены на день и оплата за смену или час: «подработка» и «ежедневная оплата» с окладом в месяц
+    # (курьер 300 000 – 800 000 ₸/мес) под заголовком про смены выглядели ошибкой
+    items = [v for v in shifts.upcoming([v for v in vacancies if v.city == city], now, hours=36, days=1)
+             if allowed(v) and shifts.kind(v) in PER_SHIFT]
     if len(items) < SHIFTS_MIN:
         return None
     where = city_heading(city, "ru").removeprefix("Работа ")
-    lines = [f"⚡ <b>Подработка и смены {e(where)}: на завтра</b>", ""]
+    tomorrow = any(v.shift_date for v in items[:SHIFTS_MAX])
+    heading = f"Подработка и смены {e(where)}: на завтра" if tomorrow else f"Подработка с оплатой за смену {e(where)}"
+    lines = [f"⚡ <b>{heading}</b>", ""]
 
     def page(path: str) -> str:
         """Адрес страницы сайта для ссылки в подборке, с метками utm."""
         return e(launch.utm(f"{base_url}/{path}/", "channel", "shifts", city))
 
     for v in items[:SHIFTS_MAX]:
-        facts = [e(v.employer)] if v.employer else []
+        facts = [e(v.employer)] if v.employer and not person_name(v.employer) else []
         if pay := salary_label(v):
             facts.append(e(pay))
         line = f'• <a href="{page(f"v/{v.id}")}">{e(v.title)}</a>' + (f" · {' · '.join(facts)}" if facts else "")

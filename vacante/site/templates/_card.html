@@ -1,4 +1,4 @@
-<a class="card{% if top(v) %} top{% endif %}" href="{{ home }}/v/{{ v.id }}/" data-city="{{ v.city or '' }}" data-category="{{ v.category }}" data-posted="{{ v.posted_at }}" data-pay="{{ monthly_pay(v) or 0 }}" data-perks="{{ perks_of(v) | join('|') }}" data-search="{{ search_text(v) }}"{% if v.lat is not none and v.lon is not none %} data-lat="{{ v.lat | round(4) }}" data-lon="{{ v.lon | round(4) }}"{% if v.approx %} data-approx="1"{% endif %}{% endif %}>
+<a class="card{% if top(v) %} top{% endif %}" href="{{ home }}/v/{{ v.id }}/" data-city="{{ v.city or '' }}" data-category="{{ v.category }}" data-posted="{{ v.posted_at }}" data-pay="{{ monthly_pay(v) or 0 }}" data-sort-pay="{{ sort_pay(v) or 0 }}" data-perks="{{ perks_of(v) | join('|') }}" data-search="{{ search_text(v) }}"{% if v.lat is not none and v.lon is not none %} data-lat="{{ v.lat | round(4) }}" data-lon="{{ v.lon | round(4) }}"{% if v.approx %} data-approx="1"{% endif %}{% endif %}>
   <div class="card-head">
     <h3>{{ title(v) }}</h3>
     <span class="age">{{ age(v) }}</span>

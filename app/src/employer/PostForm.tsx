@@ -288,7 +288,12 @@ export function PostForm(props: {
         setNote({ text: r.error || t.error, error: true });
         return;
       }
-      setFields((f) => ({ ...f, ...Object.fromEntries(Object.entries(r.fields).filter(([, v]) => v)) }));
+      const got = Object.fromEntries(Object.entries(r.fields).filter(([, v]) => v)) as Partial<PostFields>;
+      // Вставили другое объявление (другая должность): старые зарплата, адрес и прочее от прошлого не остаются
+      setFields((f) => {
+        const other = !!got.title && !!f.title.trim() && got.title.trim().toLowerCase() !== f.title.trim().toLowerCase();
+        return { ...(other ? EMPTY : f), ...got };
+      });
       setNote({ text: t.pasted(r.found.map((f) => labels[f].toLowerCase()).join(', ')) });
       setPaste('');
     } catch {

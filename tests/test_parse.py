@@ -1953,3 +1953,9 @@ def test_hashtags_and_dashes_do_not_split_titles(text, title):
 def test_blue_collar_official_titles(text, title):
     vacancy = _post(text)
     assert vacancy is not None and vacancy.title == title
+
+
+def test_clean_text_drops_aggregator_tails_and_bare_phone_icon():
+    text = ("Марочница в кондитерский цех\n\nЗарплата 250 000\n\n📞 +7 701 123 45 67\nПодробнее на poiskraboty.kz\n"
+            "🔔 Получать такие вакансии первым\n🌐 В канале не всё: больше вакансий — на poiskraboty.kz")
+    assert clean_text(text) == "Марочница в кондитерский цех\n\nЗарплата 250 000"

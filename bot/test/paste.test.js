@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { findCity, fromHh, looksPasted, parseVacancy, pasteUrl } from "../src/paste.js";
+import { fetchPasted, findCity, fromHh, looksPasted, parseVacancy, pasteUrl } from "../src/paste.js";
 
 test("объявление из канала раскладывается по вопросам анкеты", () => {
   const got = parseVacancy(`🔥🔥 СРОЧНО!
@@ -92,4 +92,35 @@ test("объявление одним абзацем: предложения и 
   // Запятая внутри суммы не режет её на части
   assert.deepEqual(parseVacancy("Зарплата: 250,000 тг\nДолжность: Повар\nКомпания: Арман"), { salary: "250,000 тг", title: "Повар", company: "Арман" });
   assert.equal(parseVacancy("Требуется повар в кафе «Арман», Астана. Зарплата 250,000 тг, график 2/2").salary, "250,000 тг");
+  // «тг.» в конце предложения: график после него свой, а не хвост зарплаты
+  assert.deepEqual(parseVacancy("Требуется бариста в кофейню «Зерно», Астана. Зарплата 250 000 тг. График 2/2 с 9:00 до 21:00. Адрес: пр. Мангилик Ел, 55."), {
+    title: "Бариста", company: "кофейня «Зерно»", salary: "250 000 тг", schedule: "2/2 с 9:00 до 21:00", address: "пр. Мангилик Ел, 55", city: "astana",
+  });
+});
+
+test("ссылка hh: сначала страница вакансии на vacante.kz с разметкой JobPosting, без API hh", async () => {
+  const ld = {
+    "@context": "https://schema.org/", "@type": "JobPosting", title: "Торговый представитель",
+    description: "Обязанности: работа с точками.<br>Требования: опыт от года.",
+    hiringOrganization: { "@type": "Organization", name: "Максимальный размах" },
+    jobLocation: { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: "Астана", streetAddress: "улица Жидебай, 18" } },
+    workHours: "6/1, 8 часов",
+    baseSalary: { "@type": "MonetaryAmount", currency: "KZT", value: { "@type": "QuantitativeValue", unitText: "MONTH", minValue: 350000, maxValue: 500000 } },
+  };
+  const html = `<html><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
+<script type="application/ld+json">{"@type": "BreadcrumbList"}</script></html>`;
+  const asked = [];
+  const fetchFn = async (url) => {
+    asked.push(String(url));
+    return String(url) === "https://vacante.kz/v/hh-140111123/" ? new Response(html) : new Response("forbidden", { status: 403 });
+  };
+  assert.deepEqual(await fetchPasted({ kind: "hh", id: "140111123" }, fetchFn), {
+    title: "Торговый представитель", company: "Максимальный размах", salary: "350 000–500 000 ₸ в месяц", schedule: "6/1, 8 часов",
+    address: "улица Жидебай, 18", city: "astana", details: "Обязанности: работа с точками.\nТребования: опыт от года.",
+  });
+  assert.deepEqual(asked, ["https://vacante.kz/v/hh-140111123/"]);
+  // Смена за день; страницы у нас нет и API hh не пускает: null, форма попросит вставить текст
+  ld.baseSalary.value = { unitText: "DAY", minValue: 15000 };
+  assert.equal((await fetchPasted({ kind: "hh", id: "140111123" }, async () => new Response(`<script type="application/ld+json">${JSON.stringify(ld)}</script>`))).salary, "от 15 000 ₸ за смену");
+  assert.equal(await fetchPasted({ kind: "hh", id: "1" }, async () => new Response("nope", { status: 404 })), null);
 });

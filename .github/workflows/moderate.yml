@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       decisions:
-        description: 'JSON: [{"id": 1, "verdict": "approve | reject | edit", "fields": {...}, "reason": "..."}]'
+        description: 'JSON: [{"id": 1, "verdict": "approve | reject | edit | close", "fields": {...}, "reason": "...", "notify": false}]'
         required: true
 
 concurrency:

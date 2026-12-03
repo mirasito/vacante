@@ -345,3 +345,12 @@ def test_one_app_token_per_job(monkeypatch, tmp_path):
     monkeypatch.setattr(hh, "_issued", {})
     assert hh.token_from_env(token_transport(403, {"error": "app token refresh too early"}, seen)) == "APP"
     assert len(seen) == 1 and (tmp_path / "hh-app-token").stat().st_mode & 0o077 == 0
+
+
+def test_tidy_schedule_shortens_long_hh_lists():
+    assert hh.tidy_schedule("6/1, 5/2, 4/4, 4/3, 3/3, 2/2, 1/3, Другое, 24 часа, 12 часов, 8 часов, По договорённости, Другое") \
+        == "6/1, 5/2, 4/4 и др., 24 часа, 12 часов"
+    assert hh.tidy_schedule("6/1, Другое, 12 часов, Другое") == "6/1, 12 часов"
+    assert hh.tidy_schedule("2/2, По договорённости, подработка") == "2/2, подработка"
+    assert hh.tidy_schedule("По договорённости") == "По договорённости"
+    assert hh.tidy_schedule("5/2, По выходным, 8 часов") == "5/2, По выходным, 8 часов"

@@ -63,6 +63,7 @@ def test_list_has_filters_and_counts_in_russian(tmp_path):
     home = (tmp_path / "public" / "index.html").read_text("utf-8")
     assert "<title>Работа в Казахстане: 1 вакансия — без опыта, подработка и смены | vacante.kz</title>" in home
     assert 'data-pay="396000"' in home  # 18 000 за смену × 22 смены
+    assert 'data-sort-pay="308000"' in home  # «По зарплате» сортирует по нижней границе: 14 000 × 22
     assert 'data-perks="Питание|Без опыта|Смены и подработка"' in home  # оплата за смену
     assert 'data-perk="Без опыта"' in home and 'value="300000"' in home
     # Сортировка, свежесть и сфера; оплата за смену видна и в пересчёте на месяц

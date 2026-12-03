@@ -74233,6 +74233,13 @@
   "instagram": "aleev_fasad",
   "source": "https://2gis.kz/karaganda/firm/70000001087663039"
  },
+ "karaganda:aleke": {
+  "name": "aleke",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
+ },
  "karaganda:altra tyres": {
   "name": "ALTRA TYRES",
   "city": "karaganda",
@@ -75487,6 +75494,13 @@
   "instagram": "magnumgo.kz",
   "source": "https://2gis.kz/karaganda/firm/70000001110137174"
  },
+ "karaganda:master karaganda": {
+  "name": "ИП Master Karaganda",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
+ },
  "karaganda:matras kz": {
   "name": "MATRAS.KZ",
   "city": "karaganda",
@@ -76211,6 +76225,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-25T09:43:03+00:00"
+ },
+ "karaganda:tdtinkz": {
+  "name": "TDTinKZ",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
  },
  "karaganda:technodom operator технодом оператор": {
   "name": "TECHNODOM Operator (Технодом Оператор)",
@@ -86630,6 +86651,24 @@
    "website"
   ]
  },
+ "pavlodar:иритыш": {
+  "name": "Иритыш",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00",
+  "instagram": "irtysh_cinema",
+  "source": "https://2gis.kz/pavlodar/firm/70000001018645189"
+ },
+ "pavlodar:иртыш": {
+  "name": "Иртыш",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00",
+  "instagram": "irtysh_cinema",
+  "source": "https://2gis.kz/pavlodar/firm/70000001018645189"
+ },
  "pavlodar:казахтелеком": {
   "name": "Казахтелеком",
   "city": "pavlodar",
@@ -87205,6 +87244,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-20T08:43:21+00:00"
+ },
+ "pavlodar:павышева к ю": {
+  "name": "ИП Павышева К.Ю",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
  },
  "pavlodar:паир pv": {
   "name": "ПАИР-PV",
@@ -87905,6 +87951,21 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-01T14:43:35+00:00"
+ },
+ "pavlodar:қоғамдық келісім": {
+  "name": "Қоғамдық келісім",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00",
+  "telegram": "assembly_pavlodar",
+  "source": "https://2gis.kz/pavlodar/firm/70000001018652662",
+  "avatar_checked_at": "2026-12-03T00:44:36+00:00",
+  "avatar_tried": [
+   "telegram"
+  ],
+  "avatar": "fcc0b683a8061d47.jpg",
+  "avatar_source": "telegram"
  },
  "petropavlovsk:agro parts sk": {
   "name": "Agro- Parts SK",
@@ -90250,6 +90311,13 @@
   "v": 3,
   "checked_at": "2026-11-01T04:43:00+00:00"
  },
+ "semey:dzen balance": {
+  "name": "Dzen Balance",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
+ },
  "semey:east wellness group": {
   "name": "EAST WELLNESS GROUP",
   "city": "semey",
@@ -90574,6 +90642,13 @@
   "checked_at": "2026-11-21T05:42:45+00:00",
   "instagram": "mikoservice.kz",
   "source": "https://2gis.kz/semej/firm/70000001089446751"
+ },
+ "semey:mirage": {
+  "name": "Mirage",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
  },
  "semey:mont blanc dental clinic": {
   "name": "MONT BLANC DENTAL CLINIC",
@@ -91370,6 +91445,20 @@
   "v": 3,
   "checked_at": "2026-11-08T18:43:51+00:00"
  },
+ "semey:гимназия 37 имени ыбырая алтынсарина": {
+  "name": "Гимназия № 37 имени Ыбырая Алтынсарина",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00",
+  "instagram": "37gymnasium.semey",
+  "website": "http://37-semey.mektebi.kz/",
+  "source": "https://2gis.kz/semej/firm/70000001051477574",
+  "avatar_checked_at": "2026-12-03T00:44:36+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "semey:глория джинс": {
   "name": "Глория Джинс",
   "city": "semey",
@@ -91491,6 +91580,20 @@
   "avatar": "3c490b885d862f12.jpg",
   "avatar_source": "website"
  },
+ "semey:ескендирова светлана юрьевна": {
+  "name": "ЕСКЕНДИРОВА СВЕТЛАНА ЮРЬЕВНА",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
+ },
+ "semey:жандос": {
+  "name": "ИП Жандос",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
+ },
  "semey:жанұя": {
   "name": "ЖАНҰЯ",
   "city": "semey",
@@ -91583,6 +91686,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "semey:калдыбаева д к": {
+  "name": "ИП Калдыбаева Д.К",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
  },
  "semey:каликанулы": {
   "name": "Каликанулы",
@@ -92287,6 +92397,13 @@
   "v": 3,
   "checked_at": "2026-11-29T13:43:19+00:00"
  },
+ "semey:управление образования области абай": {
+  "name": "Управление образования области Абай",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
+ },
  "semey:учебный центр шанс": {
   "name": "Учебный центр Шанс",
   "city": "semey",
@@ -92367,6 +92484,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T17:44:46+00:00"
+ },
+ "semey:цех полуфабрикатов": {
+  "name": "Цех полуфабрикатов",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
  },
  "semey:чайковка": {
   "name": "ЧАЙКОВКА",
@@ -98708,6 +98832,13 @@
   "v": 3,
   "checked_at": "2026-11-09T22:43:40+00:00"
  },
+ "taraz:газ ойл тараз": {
+  "name": "Газ Ойл Тараз",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
+ },
  "taraz:галимов": {
   "name": "Галимов",
   "city": "taraz",
@@ -99011,6 +99142,13 @@
   "v": 3,
   "checked_at": "2026-11-04T02:44:14+00:00"
  },
+ "taraz:новоселов": {
+  "name": "ИП Новосёлов",
+  "city": "taraz",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
+ },
  "taraz:опытно механический завод тау": {
   "name": "Опытно-механический завод ТАУ",
   "city": "taraz",
@@ -99149,12 +99287,32 @@
    "website"
   ]
  },
+ "taraz:средняя школа 13": {
+  "name": "Средняя школа №13",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00",
+  "website": "http://13-taraz.mektebi.kz/",
+  "source": "https://2gis.kz/taraz/firm/70000001051296096",
+  "avatar_checked_at": "2026-12-03T00:44:36+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "taraz:средняя школа 14 имени м макатаева": {
   "name": "Средняя школа №14 имени М.Макатаева",
   "city": "taraz",
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T16:44:49+00:00"
+ },
+ "taraz:строй будущего 2023": {
+  "name": "Строй будущего 2023",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00"
  },
  "taraz:табер трейд кз сеть магазинов подружка": {
   "name": "ТАБЕР ТРЕЙД КЗ (сеть магазинов Подружка)",
@@ -99222,6 +99380,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-28T15:44:53+00:00"
+ },
+ "taraz:турист": {
+  "name": "Турист",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T00:44:35+00:00",
+  "instagram": "hotel.complex.tourist",
+  "source": "https://2gis.kz/taraz/firm/70000001053070563"
  },
  "taraz:уразалина": {
   "name": "Уразалина",

@@ -4289,6 +4289,15 @@
   "avatar": "5612f833d04f2844.jpg",
   "avatar_source": "website"
  },
+ "aktobe:jd group": {
+  "name": "JD GROUP",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00",
+  "instagram": "josiny_aqtobe",
+  "source": "https://2gis.kz/aktobe/firm/70000001081102040"
+ },
  "aktobe:jti kazakhstan": {
   "name": "JTI Kazakhstan",
   "city": "aktobe",
@@ -5636,6 +5645,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T10:44:23+00:00"
+ },
+ "aktobe:иншаб": {
+  "name": "Иншаб",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00",
+  "instagram": "inshab.kz",
+  "source": "https://2gis.kz/aktobe/firm/70000001110872047"
  },
  "aktobe:иркиналинова з е": {
   "name": "Иркиналинова З.Е.",
@@ -7509,7 +7527,7 @@
   "checked_at": "2026-11-26T09:50:03+00:00",
   "website": "http://www.adskz.com/",
   "source": "https://2gis.kz/almaty/firm/9429940000934165",
-  "avatar_checked_at": "2026-11-26T09:50:04+00:00",
+  "avatar_checked_at": "2026-12-03T10:45:45+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -9303,6 +9321,13 @@
   "checked_at": "2026-11-03T06:44:20+00:00",
   "instagram": "auris_restobar_almaty",
   "source": "https://2gis.kz/almaty/firm/70000001109861034"
+ },
+ "almaty:auto service group": {
+  "name": "Auto Service Group",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
  },
  "almaty:auto spa": {
   "name": "Auto spa",
@@ -12829,6 +12854,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T14:44:39+00:00"
+ },
+ "almaty:dta group": {
+  "name": "DTA Group",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
  },
  "almaty:duos": {
   "name": "Duos",
@@ -19249,6 +19281,20 @@
   "avatar": "f05dc07bec9f7966.jpg",
   "avatar_source": "website"
  },
+ "almaty:luxalco": {
+  "name": "LuxAlco",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00",
+  "instagram": "luxalco.kz",
+  "website": "https://luxalco.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001052500252",
+  "avatar_checked_at": "2026-12-03T10:45:45+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:m manzoni ип мавлитов е": {
   "name": "M.Manzoni ( ИП Мавлитов Е)",
   "city": "almaty",
@@ -23685,6 +23731,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T11:43:29+00:00"
+ },
+ "almaty:rs center": {
+  "name": "RS Center",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00",
+  "instagram": "rs.center_oil",
+  "source": "https://2gis.kz/almaty/firm/70000001041710638"
  },
  "almaty:rs enterprise": {
   "name": "RS Enterprise",
@@ -33776,6 +33831,13 @@
   "v": 3,
   "checked_at": "2026-11-05T15:45:29+00:00"
  },
+ "almaty:жир": {
+  "name": "ЖИР",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
+ },
  "almaty:жкх байланыс": {
   "name": "ЖКХ БАЙЛАНЫС",
   "city": "almaty",
@@ -39680,6 +39742,13 @@
   "v": 3,
   "checked_at": "2026-11-10T03:44:14+00:00"
  },
+ "almaty:перекресток": {
+  "name": "Перекресток",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
+ },
  "almaty:перетяжка": {
   "name": "Перетяжка",
   "city": "almaty",
@@ -43786,6 +43855,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-03T18:45:16+00:00"
+ },
+ "almaty:филиал тоо mobil o k security company": {
+  "name": "Филиал ТОО Mobil O.K.Security Company",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
  },
  "almaty:филип моррис казахстан": {
   "name": "Филип Моррис Казахстан",
@@ -53713,6 +53789,13 @@
   "avatar": "0d9c6b637e8d17bb.jpg",
   "avatar_source": "telegram"
  },
+ "astana:mobil o k security company": {
+  "name": "Mobil O.K. Security Company",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
+ },
  "astana:mobilesecurity kz": {
   "name": "Mobilesecurity.kz",
   "city": "astana",
@@ -63606,6 +63689,13 @@
   "v": 3,
   "checked_at": "2026-11-16T15:43:44+00:00"
  },
+ "astana:касарас": {
+  "name": "Касарас",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
+ },
  "astana:каспарова а в дилижанс шоу": {
   "name": "Каспарова А.В. Дилижанс-шоу",
   "city": "astana",
@@ -65572,6 +65662,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-14T05:42:43+00:00"
+ },
+ "astana:монолит": {
+  "name": "МОНОЛИТ",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00",
+  "instagram": "azs_monolit",
+  "source": "https://2gis.kz/astana/firm/70000001061179200"
  },
  "astana:монолог": {
   "name": "Монолог",
@@ -70395,6 +70494,13 @@
   "v": 3,
   "checked_at": "2026-11-25T14:43:09+00:00"
  },
+ "astana:центр тело": {
+  "name": "ЦЕНТР ТЕЛО",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
+ },
  "astana:центр устойчивого развития столицы": {
   "name": "Центр устойчивого развития столицы",
   "city": "astana",
@@ -74363,6 +74469,13 @@
    "website"
   ]
  },
+ "atyrau:требования": {
+  "name": "Требования",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
+ },
  "atyrau:трц тамаша": {
   "name": "ТРЦ Тамаша",
   "city": "atyrau",
@@ -74953,6 +75066,22 @@
    "website"
   ],
   "avatar": "a2f678e532e7e5a6.jpg",
+  "avatar_source": "website"
+ },
+ "karaganda:aster auto": {
+  "name": "TOO ASTER AUTO",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00",
+  "instagram": "aster_kz",
+  "website": "https://aster.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001047452853",
+  "avatar_checked_at": "2026-12-03T10:45:45+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "e22c96de5c10c921.jpg",
   "avatar_source": "website"
  },
  "karaganda:aster автомобили": {
@@ -78374,7 +78503,7 @@
   "checked_at": "2026-11-19T09:42:46+00:00",
   "website": "https://www.kengroup.kz/",
   "source": "https://2gis.kz/karaganda/firm/11822477302907708",
-  "avatar_checked_at": "2026-11-26T09:50:04+00:00",
+  "avatar_checked_at": "2026-12-03T10:45:45+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -83218,6 +83347,13 @@
   "avatar": "040a96d0a13cac4a.jpg",
   "avatar_source": "website"
  },
+ "kostanay:гвоздик в и": {
+  "name": "Гвоздик В. И.",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
+ },
  "kostanay:гелиос": {
   "name": "Гелиос",
   "city": "kostanay",
@@ -84189,6 +84325,15 @@
   ],
   "avatar": "07147a5b252d9a57.jpg",
   "avatar_source": "website"
+ },
+ "kostanay:мир золота": {
+  "name": "«Мир золота»",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00",
+  "instagram": "mirzolota.kost",
+  "source": "https://2gis.kz/kostanaj/firm/70000001062853120"
  },
  "kostanay:мир телевизоров": {
   "name": "Мир телевизоров",
@@ -98658,6 +98803,19 @@
   "v": 3,
   "checked_at": "2026-11-24T08:44:32+00:00"
  },
+ "taldykorgan:technodom operator технодом оператор": {
+  "name": "TECHNODOM Operator (Технодом Оператор)",
+  "city": "taldykorgan",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00",
+  "website": "https://www.technodom.kz/",
+  "source": "https://apps.apple.com/app/id1435756761",
+  "avatar_checked_at": "2026-12-03T10:45:45+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "taldykorgan:teplostandart": {
   "name": "TeploStandart",
   "city": "taldykorgan",
@@ -99960,6 +100118,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "taraz:карабекова эльмира заутбековна": {
+  "name": "ИП КАРАБЕКОВА ЭЛЬМИРА ЗАУТБЕКОВНА",
+  "city": "taraz",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
  },
  "taraz:кари кз": {
   "name": "КАРИ КЗ",
@@ -102868,6 +103033,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-11T04:44:03+00:00"
+ },
+ "uralsk:ктг": {
+  "name": "КТГ",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T10:45:44+00:00"
  },
  "uralsk:ктк 888": {
   "name": "КТК-888",

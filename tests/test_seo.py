@@ -71,7 +71,8 @@ def test_search_ping_records_removed_urls_for_indexnow_only(tmp_path, monkeypatc
     assert sent["indexnow"] == ["https://vacante.kz/v/a-2/", "https://vacante.kz/kk/v/a-2/", "https://vacante.kz/v/hh-5/",
                                 "https://vacante.kz/v/a-1/", "https://vacante.kz/kk/v/a-1/", "https://vacante.kz/almaty/povar/"]
     assert sent["google"] == ["https://vacante.kz/v/a-2/", "https://vacante.kz/kk/v/a-2/", "https://vacante.kz/v/hh-5/"]
-    assert searchping.google_order(sent["google"]) == ["https://vacante.kz/v/a-2/", "https://vacante.kz/v/hh-5/"]
+    # Страницы hh закрыты от Google (site.GOOGLE_HH): в Indexing API идут только свои вакансии
+    assert searchping.google_order(sent["google"]) == ["https://vacante.kz/v/a-2/"]
 
 
 def test_search_ping_file_stays_compatible_both_ways(tmp_path, capsys):
@@ -385,3 +386,35 @@ def test_hh_job_posting_is_valid_for_the_hh_publication_term():
     v = replace(post(6, "Кафе «Зерно» ищет официанта, 250 000 тг"), id="hh-6", source="hh", employer="Зерно",
                 posted_at="2026-10-27T09:00:00+00:00")
     assert json.loads(site.job_posting_ld(v, "https://vacante.kz"))["validThrough"] == "2026-11-26T09:00:00+00:00"
+
+
+def test_google_sees_only_pages_worth_indexing(tmp_path, monkeypatch):
+    """Копии hh.kz, вакансии без разметки объявления и списки внутри города меньше GOOGLE_LIST_MIN вакансий закрыты
+    только от Google: noindex для googlebot, в sitemap.xml их нет. Людям, Bing и IndexNow (sitemap-all.xml) открыты."""
+    own = replace(post(1, "Кафе «Зерно» ищет официанта, 250 000 тг, график 2/2"), employer="Зерно")
+    thin = replace(post(2, "Требуется повар"), employer=None)
+    hh = replace(post(3, "Кафе «Зерно» ищет бармена, 280 000 тг"), id="hh-3", source="hh", employer="Зерно")
+    out = build_site(tmp_path, [own, thin, hh])
+    hidden = '<meta name="googlebot" content="noindex, follow">'
+    page = lambda *path: out.joinpath(*path, "index.html").read_text("utf-8")  # noqa: E731
+    google = (out / "sitemap.xml").read_text("utf-8")
+    everything = (out / "sitemap-all.xml").read_text("utf-8")
+    loc = lambda path: f"<loc>https://vacante.kz/{path}</loc>"  # noqa: E731
+    assert hidden not in page("v", own.id) and loc(f"v/{own.id}/") in google
+    for v in (thin, hh):
+        assert hidden in page("v", v.id) and hidden in page("kk", "v", v.id)
+        assert loc(f"v/{v.id}/") not in google and loc(f"v/{v.id}/") in everything
+    assert '"@type": "JobPosting"' in page("v", "hh-3")  # разметка для остальных поисковиков осталась
+    # Главная, город и все смены открыты всегда; сфера на 3 вакансии — нет
+    for path in ("", "almaty/", "kk/almaty/"):
+        assert loc(path) in google and hidden not in page(*path.split("/"))
+    assert hidden in page("almaty", "horeca") and hidden in page("kk", "almaty", "horeca")
+    assert loc("almaty/horeca/") not in google and loc("almaty/horeca/") in everything
+    assert "Sitemap: https://vacante.kz/sitemap.xml" in (out / "robots.txt").read_text("utf-8")
+    # Порог и hh — настройки: при них те же страницы открыты
+    monkeypatch.setattr(site, "GOOGLE_LIST_MIN", 2)
+    monkeypatch.setattr(site, "GOOGLE_HH", True)
+    out = build_site(tmp_path / "again", [own, thin, hh])
+    assert hidden not in page("almaty", "horeca") and hidden not in page("v", "hh-3")
+    assert loc("v/hh-3/") in (out / "sitemap.xml").read_text("utf-8")
+

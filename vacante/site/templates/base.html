@@ -10,6 +10,10 @@
 {% set canon_path = page if ru_only else path %}
 {% set canonical = base_url ~ "/" ~ (canon_path ~ "/" if canon_path else "") %}
 <link rel="canonical" href="{{ canonical }}">
+{# Закрыта только от Google: мало пользы для его индекса (site/build.py, GOOGLE_HH и GOOGLE_LIST_MIN). Людям, Bing
+   и ChatGPT страница открыта, ссылки с неё Google проходит #}
+{% if google_hidden %}<meta name="googlebot" content="noindex, follow">
+{% endif %}
 {% if page != "404" and page != "admin" %}
 <meta property="og:site_name" content="vacante.kz">
 <meta property="og:type" content="website">

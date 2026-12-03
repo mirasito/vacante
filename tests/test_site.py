@@ -359,7 +359,9 @@ def test_long_lists_load_rest_from_city_cards_and_profession_pages(tmp_path, mon
     assert "Официант: вакансии в Алматы" in prof and 'data-src="/almaty/cards.json"' in prof and "data-ids=" in prof
     assert not (out / "almaty" / "oficiant" / "cards.json").exists()
     assert "Даяшы: Алматыдағы жұмыс" in (out / "kk" / "almaty" / "oficiant" / "index.html").read_text("utf-8")
-    assert "<loc>https://vacante.kz/almaty/oficiant/</loc>" in (out / "sitemap.xml").read_text("utf-8")
+    # Профессия на 4 вакансии закрыта от Google (site.GOOGLE_LIST_MIN), но в полной карте для IndexNow есть
+    assert "<loc>https://vacante.kz/almaty/oficiant/</loc>" in (out / "sitemap-all.xml").read_text("utf-8")
+    assert "<loc>https://vacante.kz/almaty/oficiant/</loc>" not in (out / "sitemap.xml").read_text("utf-8")
     page = (out / "v" / "chan-1" / "index.html").read_text("utf-8")
     assert '"BreadcrumbList"' in page and 'href="/almaty/oficiant/"' in page and 'class="similar"' in page
     assert '<meta property="og:title"' in page
@@ -378,7 +380,7 @@ def test_job_posting_escapes_text_and_adds_address():
     assert data["jobLocation"]["address"]["streetAddress"] == "ул. Сыганак, 2" and data["workHours"] == "5/2"
 
 
-def test_search_ping_sends_only_new_urls_and_own_vacancies_first_to_google():
+def test_search_ping_sends_only_new_urls_and_own_vacancies_first_to_google(monkeypatch):
     from vacante import searchping
     old = "<url><loc>https://vacante.kz/</loc></url><url><loc>https://vacante.kz/v/a-1/</loc></url>"
     new = old + "".join(f"<url><loc>https://vacante.kz/{p}/</loc></url>"
@@ -386,7 +388,9 @@ def test_search_ping_sends_only_new_urls_and_own_vacancies_first_to_google():
     urls = searchping.new_urls(old, new)
     assert urls == ["https://vacante.kz/v/hh-5/", "https://vacante.kz/v/a-2/", "https://vacante.kz/kk/v/a-2/",
                     "https://vacante.kz/v/olx-7/"]
-    # Свои вакансии первыми, на остаток квоты — hh; OLX и казахские копии не отправляем
+    # Только свои вакансии: hh закрыты от Google (site.GOOGLE_HH), OLX и казахские копии не отправляем
+    assert searchping.google_order(urls) == ["https://vacante.kz/v/a-2/"]
+    monkeypatch.setattr(searchping, "GOOGLE_HH", True)
     assert searchping.google_order(urls) == ["https://vacante.kz/v/a-2/", "https://vacante.kz/v/hh-5/"]
 
 

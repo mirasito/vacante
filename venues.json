@@ -24237,7 +24237,7 @@
   "instagram": "salut_de_luxe",
   "website": "http://saluthotel.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001027991312",
-  "avatar_checked_at": "2026-11-26T15:47:02+00:00",
+  "avatar_checked_at": "2026-12-03T16:43:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -52407,6 +52407,13 @@
   "avatar": "4619978873983a14.jpg",
   "avatar_source": "website"
  },
+ "astana:jec distribution": {
+  "name": "JEC Distribution",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T16:43:56+00:00"
+ },
  "astana:jfood kazakhstan": {
   "name": "JFOOD KAZAKHSTAN",
   "city": "astana",
@@ -62354,10 +62361,12 @@
   "instagram": "robotek_school",
   "website": "http://robotek.kz/",
   "source": "https://2gis.kz/astana/firm/70000001039266390",
-  "avatar_checked_at": "2026-11-26T15:47:02+00:00",
+  "avatar_checked_at": "2026-12-03T16:43:57+00:00",
   "avatar_tried": [
    "website"
-  ]
+  ],
+  "avatar": "ed4166999d5a435e.jpg",
+  "avatar_source": "website"
  },
  "astana:гульжан": {
   "name": "Гульжан",
@@ -66806,6 +66815,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-31T17:43:24+00:00"
+ },
+ "astana:ольга васильевна": {
+  "name": "Ольга Васильевна",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T16:43:56+00:00"
  },
  "astana:омартрейд": {
   "name": "ОмарТрейд",
@@ -73436,7 +73452,7 @@
   "checked_at": "2026-11-19T15:42:44+00:00",
   "website": "https://bayansulu.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001033678476",
-  "avatar_checked_at": "2026-11-26T15:47:02+00:00",
+  "avatar_checked_at": "2026-12-03T16:43:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -73710,6 +73726,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-29T04:44:51+00:00"
+ },
+ "atyrau:аги констракшн": {
+  "name": "АГИ Констракшн",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T16:43:56+00:00"
  },
  "atyrau:адал трэйд сервис": {
   "name": "Адал Трэйд Сервис.",
@@ -75756,6 +75779,15 @@
   "checked_at": "2026-11-08T00:45:10+00:00",
   "instagram": "babyspa_09",
   "source": "https://2gis.kz/karaganda/firm/70000001118607883"
+ },
+ "karaganda:balausa": {
+  "name": "Balausa",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T16:43:56+00:00",
+  "instagram": "balausa.karaganda",
+  "source": "https://2gis.kz/karaganda/firm/70000001032074912"
  },
  "karaganda:batenov": {
   "name": "BATENOV",
@@ -79317,6 +79349,20 @@
    "website"
   ]
  },
+ "karaganda:лдсп караганды": {
+  "name": "ЛДСП Караганды",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T16:43:56+00:00",
+  "instagram": "ldsp_karaganda",
+  "website": "http://ldsp-krg.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001026694520",
+  "avatar_checked_at": "2026-12-03T16:43:57+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "karaganda:ломбард goldencapital kz": {
   "name": "ЛОМБАРД GOLDENCAPITAL.KZ",
   "city": "karaganda",
@@ -80392,6 +80438,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T05:14:06+00:00"
+ },
+ "karaganda:управление парками культуры и отдыха": {
+  "name": "Управление парками культуры и отдыха",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T16:43:56+00:00",
+  "instagram": "park.krg",
+  "telegram": "park_krg",
+  "source": "https://2gis.kz/karaganda/firm/11822477302825839",
+  "avatar_checked_at": "2026-12-03T16:43:57+00:00",
+  "avatar_tried": [
+   "telegram"
+  ],
+  "avatar": "e51ace7a0d42e6b3.jpg",
+  "avatar_source": "telegram"
  },
  "karaganda:успех лтд нс": {
   "name": "Успех ЛТД НС",
@@ -83450,7 +83512,7 @@
   "checked_at": "2026-11-19T15:42:44+00:00",
   "website": "https://bayansulu.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001033678476",
-  "avatar_checked_at": "2026-11-26T15:47:02+00:00",
+  "avatar_checked_at": "2026-12-03T16:43:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -87083,6 +87145,13 @@
   "v": 3,
   "checked_at": "2026-11-23T10:43:54+00:00"
  },
+ "pavlodar:exspress car": {
+  "name": "ИП Exspress Car",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T16:43:56+00:00"
+ },
  "pavlodar:fashion&beauty": {
   "name": "Fashion&Beauty",
   "city": "pavlodar",
@@ -88234,6 +88303,13 @@
   "checked_at": "2026-11-12T15:44:25+00:00",
   "instagram": "ribeye.pavlodar",
   "source": "https://2gis.kz/pavlodar/firm/70000001098460726"
+ },
+ "pavlodar:жолнеркевич олег александрович": {
+  "name": "ИП Жолнеркевич Олег Александрович",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T16:43:56+00:00"
  },
  "pavlodar:заря": {
   "name": "Заря",
@@ -93331,6 +93407,13 @@
   "avatar": "3c490b885d862f12.jpg",
   "avatar_source": "website"
  },
+ "semey:ескендиров ринат ертаргинович": {
+  "name": "ИП Ескендиров Ринат Ертаргинович",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T16:43:56+00:00"
+ },
  "semey:ескендирова светлана юрьевна": {
   "name": "ЕСКЕНДИРОВА СВЕТЛАНА ЮРЬЕВНА",
   "city": "semey",
@@ -93353,6 +93436,13 @@
   "checked_at": "2026-12-02T05:14:06+00:00",
   "instagram": "januya_semey",
   "source": "https://2gis.kz/semej/firm/70000001104063603"
+ },
+ "semey:жерносек тенлик жаксыбековна": {
+  "name": "ИП ЖЕРНОСЕК ТЕНЛИК ЖАКСЫБЕКОВНА",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T16:43:56+00:00"
  },
  "semey:зая на бисс": {
   "name": "ЗАЯ НА БИСС",
@@ -97572,6 +97662,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T22:43:40+00:00"
+ },
+ "shymkent:булатов": {
+  "name": "Булатов",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T16:43:56+00:00"
  },
  "shymkent:буравлев р в": {
   "name": "Буравлев Р.В",

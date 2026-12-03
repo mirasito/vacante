@@ -9,7 +9,10 @@
         {"command": "settings", "description": "Изменить город, сферу и условия"},
         {"command": "smeny", "description": "Присылать смены и подработку"},
         {"command": "stop", "description": "Остановить рассылку"},
-        {"command": "employer", "description": "Работодателям: разместить вакансию, отклики"}
+        {"command": "otkliki", "description": "Мои отклики и их статус"},
+        {"command": "napominaniya", "description": "Напоминания о собеседованиях"},
+        {"command": "employer", "description": "Работодателям: разместить вакансию, отклики"},
+        {"command": "company", "description": "Работодателям: профиль компании"}
       ]
     },
     "kk": {
@@ -20,7 +23,10 @@
         {"command": "settings", "description": "Қаланы, саланы және шарттарды өзгерту"},
         {"command": "smeny", "description": "Ауысымдар мен қосымша жұмысты жіберу"},
         {"command": "stop", "description": "Таратуды тоқтату"},
-        {"command": "employer", "description": "Жұмыс берушілерге: вакансия орналастыру, жауаптар"}
+        {"command": "otkliki", "description": "Менің жауаптарым және олардың күйі"},
+        {"command": "napominaniya", "description": "Сұхбат туралы еске салулар"},
+        {"command": "employer", "description": "Жұмыс берушілерге: вакансия орналастыру, жауаптар"},
+        {"command": "company", "description": "Жұмыс берушілерге: компания профилі"}
       ]
     }
   },

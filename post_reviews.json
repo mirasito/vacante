@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T13:00:44+00:00",
+ "updated_at": "2026-12-03T13:59:33+00:00",
  "reviews": {
   "rabotaalmatyyyy-15229": {
    "verdict": "approve",
@@ -4599,19 +4599,6 @@
    "at": "2026-11-19T12:56:59+00:00",
    "reason": "Руководящая должность: подбор персонала и отчётность"
   },
-  "vakansii_rabota_atyrau-50297": {
-   "verdict": "approve",
-   "at": "2026-11-19T12:56:59+00:00",
-   "fields": {
-    "title": "Кассир, оператор компьютерного клуба",
-    "employer": "CloudCyberClub",
-    "schedule": "сутки через двое, 08:00–08:00",
-    "address": "ул. Кабанбай батыра, 31",
-    "perks": [
-     "Бонусы"
-    ]
-   }
-  },
   "vakansii_rabota_atyrau-50295": {
    "verdict": "approve",
    "at": "2026-11-19T12:56:59+00:00",
@@ -4668,15 +4655,6 @@
    "verdict": "approve",
    "at": "2026-11-19T13:57:06+00:00",
    "fields": {}
-  },
-  "vakansii_rabota_atyrau-50300": {
-   "verdict": "approve",
-   "at": "2026-11-19T13:57:06+00:00",
-   "fields": {
-    "title": "Хостес, мясник",
-    "employer": null,
-    "schedule": "Хостес 2/2, 11:00–00:00; мясник 6/1"
-   }
   },
   "hh-139653964": {
    "verdict": "reject",
@@ -4786,11 +4764,6 @@
     "title": "Комплектовщик товаров"
    }
   },
-  "rabotaaktau-143011": {
-   "verdict": "reject",
-   "at": "2026-11-19T16:56:38+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
   "rabota_semey_official-6999": {
    "verdict": "approve",
    "at": "2026-11-19T16:56:38+00:00",
@@ -4828,17 +4801,6 @@
     "employer": "Банный комплекс «Народные бани»",
     "schedule": "сменный график",
     "address": "Наурызбайский район"
-   }
-  },
-  "rabota_astanakz-31605": {
-   "verdict": "approve",
-   "at": "2026-11-20T03:56:42+00:00",
-   "fields": {
-    "employer": "Aisara Group",
-    "schedule": "2/2, 11:00–02:00",
-    "salary_min": 18000,
-    "salary_max": null,
-    "salary_period": "day"
    }
   },
   "hh-139641209": {
@@ -5938,14 +5900,6 @@
    "verdict": "reject",
    "at": "2026-11-20T13:57:16+00:00",
    "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
-  "hh-139702842": {
-   "verdict": "approve",
-   "at": "2026-11-20T13:57:16+00:00",
-   "fields": {
-    "employer": "Doscar Group",
-    "schedule": "4/2, по 8 часов"
-   }
   },
   "vakansii_oskemen-9402": {
    "verdict": "reject",
@@ -30469,6 +30423,103 @@
    "verdict": "reject",
    "at": "2026-12-03T13:00:44+00:00",
    "reason": "Адрес в Петропавловске, а не в Кокшетау; офисные продажи программы"
+  },
+  "almaty_rabota01-26169": {
+   "verdict": "approve",
+   "at": "2026-12-03T13:59:33+00:00",
+   "fields": {
+    "title": "Повар горячего цеха",
+    "employer": "Ресторан «De Zhuang»",
+    "schedule": "6/1, 11:00–00:00"
+   }
+  },
+  "rabota4shymkent-4888": {
+   "verdict": "approve",
+   "at": "2026-12-03T13:59:33+00:00",
+   "fields": {
+    "employer": null,
+    "address": "16 мкр, 4"
+   }
+  },
+  "vakansii_rabota_atyrau-50520": {
+   "verdict": "approve",
+   "at": "2026-12-03T13:59:33+00:00",
+   "fields": {
+    "title": "Официант, сушист, шашлычник",
+    "employer": "Ресто-бар «Friends»",
+    "salary_min": 10000,
+    "salary_max": 13000,
+    "salary_period": "day",
+    "schedule": "официант 5/2, сушист и шашлычник 6/1, 16:00–03:00",
+    "perks": []
+   }
+  },
+  "hh-140124220": {
+   "verdict": "reject",
+   "at": "2026-12-03T13:59:33+00:00",
+   "reason": "Руководящая должность: начальник службы безопасности, высшее образование и стаж руководителя от 5 лет"
+  },
+  "hh-140122356": {
+   "verdict": "approve",
+   "at": "2026-12-03T13:59:33+00:00",
+   "fields": {
+    "title": "Продавец-консультант (разливное пиво)",
+    "employer": "Мангистау-Волна",
+    "schedule": "3/3",
+    "address": "4 мкр",
+    "perks": []
+   }
+  },
+  "vakansiya_ukg-21977": {
+   "verdict": "reject",
+   "at": "2026-12-03T13:59:33+00:00",
+   "reason": "Мало сведений: только название сети (Magnum) и список должностей, нет зарплаты и адреса"
+  },
+  "rabota_semey_official-7139": {
+   "verdict": "approve",
+   "at": "2026-12-03T13:59:33+00:00",
+   "fields": {
+    "title": "Хостес, официант, повар",
+    "salary_min": 12000,
+    "salary_max": 15000,
+    "salary_period": "day",
+    "schedule": "хостес 2/2; официанты 08:00–01:00",
+    "perks": []
+   }
+  },
+  "rabota4kostanay-2637": {
+   "verdict": "approve",
+   "at": "2026-12-03T13:59:33+00:00",
+   "fields": {
+    "title": "Торговый представитель (Богатырский продукт)",
+    "address": "ул. Карбышева, 36/1",
+    "perks": []
+   }
+  },
+  "hh-139798945": {
+   "verdict": "reject",
+   "at": "2026-12-03T13:59:33+00:00",
+   "reason": "Офисная должность: кассир кассы пересчёта в банке"
+  },
+  "hh-139437162": {
+   "verdict": "approve",
+   "at": "2026-12-03T13:59:33+00:00",
+   "fields": {
+    "title": "Менеджер по продажам автомобилей",
+    "employer": "Turan Auto KZ",
+    "schedule": "5/2, по 8 часов",
+    "address": "пр. Нурсултана Назарбаева, 28"
+   }
+  },
+  "hh-140123794": {
+   "verdict": "approve",
+   "at": "2026-12-03T13:59:33+00:00",
+   "fields": {
+    "title": "Мясник",
+    "employer": "Супермаркет «Food Market 1»",
+    "schedule": "3/3, по 12 часов",
+    "address": "мкр. Центральный, 24Г"
+   }
   }
  }
 }

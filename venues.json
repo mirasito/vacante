@@ -1287,6 +1287,15 @@
   "instagram": "silk_way.aktau",
   "source": "https://2gis.kz/aktau/firm/70000001096268282"
  },
+ "aktau:sinsay": {
+  "name": "Sinsay",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00",
+  "instagram": "sinsaykz",
+  "source": "https://2gis.kz/aktau/firm/70000001095829705"
+ },
  "aktau:sipss": {
   "name": "Sipss",
   "city": "aktau",
@@ -11762,6 +11771,13 @@
   "v": 3,
   "checked_at": "2026-11-10T19:44:27+00:00"
  },
+ "almaty:dag kz": {
+  "name": "DAG.KZ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
+ },
  "almaty:dagaz": {
   "name": "Dagaz",
   "city": "almaty",
@@ -20474,6 +20490,13 @@
    "website"
   ]
  },
+ "almaty:mutlular global service мутлулар глобал сервис": {
+  "name": "Mutlular Global Service (Мутлулар Глобал Сервис)",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
+ },
  "almaty:mv": {
   "name": "MV",
   "city": "almaty",
@@ -22329,6 +22352,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T19:44:04+00:00"
+ },
+ "almaty:prof barista": {
+  "name": "Prof Barista",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
  },
  "almaty:prof solutions": {
   "name": "Prof Solutions",
@@ -29991,6 +30021,13 @@
   "v": 3,
   "checked_at": "2026-11-07T05:43:00+00:00"
  },
+ "almaty:анта": {
+  "name": "АНТА",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
+ },
  "almaty:анта торговая компания алматы": {
   "name": "Анта, торговая компания Алматы",
   "city": "almaty",
@@ -35974,6 +36011,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:космодром": {
+  "name": "Космодром",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
  },
  "almaty:косолапов": {
   "name": "Косолапов",
@@ -47232,6 +47276,22 @@
   "v": 3,
   "checked_at": "2026-11-10T17:48:14+00:00"
  },
+ "astana:baitime": {
+  "name": "BAITIME",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00",
+  "instagram": "astana_baitime",
+  "website": "https://baitime.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001033956252",
+  "avatar_checked_at": "2026-12-03T07:44:49+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "7d117a028ae27716.jpg",
+  "avatar_source": "website"
+ },
  "astana:bakerist": {
   "name": "Bakerist",
   "city": "astana",
@@ -51269,6 +51329,13 @@
    "telegram",
    "website"
   ]
+ },
+ "astana:infinity project": {
+  "name": "Infinity Project",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
  },
  "astana:infitness": {
   "name": "InFitness",
@@ -66915,6 +66982,20 @@
    "website"
   ]
  },
+ "astana:ргп на пхв национальный научный центр развития здравоохранения имени салидат каирбековой министерства здравоохранения республики казахстан": {
+  "name": "РГП на ПХВ Национальный научный центр развития здравоохранения имени Салидат Каирбековой Министерства здравоохранения Республики Казахстан",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00",
+  "instagram": "nrchd_kz",
+  "website": "https://nrchd.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018112412",
+  "avatar_checked_at": "2026-12-03T07:44:49+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:реабилитационный центр neoclinic": {
   "name": "Реабилитационный центр NeoClinic",
   "city": "astana",
@@ -69260,6 +69341,13 @@
    "website"
   ]
  },
+ "astana:убайдуллаева асия": {
+  "name": "Убайдуллаева Асия",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
+ },
  "astana:угли": {
   "name": "Угли",
   "city": "astana",
@@ -71489,6 +71577,15 @@
    "website"
   ]
  },
+ "atyrau:baby city": {
+  "name": "ТОО Baby City",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00",
+  "instagram": "baby_city_atyrau",
+  "source": "https://2gis.kz/atyrau/firm/70000001035339277"
+ },
  "atyrau:bakerist": {
   "name": "Bakerist",
   "city": "atyrau",
@@ -73632,6 +73729,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-01T22:42:38+00:00"
+ },
+ "atyrau:ниет лтд": {
+  "name": "Ниет ЛТД",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
  },
  "atyrau:нурай термо": {
   "name": "НУРАЙ ТЕРМО",
@@ -77333,6 +77437,20 @@
   "instagram": "2pelmenya.kz",
   "source": "https://www.instagram.com/2pelmenya.kz/"
  },
+ "karaganda:деке азия": {
+  "name": "Дёке Азия",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00",
+  "instagram": "docke.asia",
+  "website": "https://docke.asia/",
+  "source": "https://2gis.kz/karaganda/firm/70000001113683975",
+  "avatar_checked_at": "2026-12-03T07:44:49+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "karaganda:декор строй центр": {
   "name": "Декор Строй Центр",
   "city": "karaganda",
@@ -77954,6 +78072,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-13T01:44:50+00:00"
+ },
+ "karaganda:кгп областной центр крови": {
+  "name": "КГП Областной центр крови",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00",
+  "instagram": "oblystyk_kan_ortalygy",
+  "website": "https://donorblood.kz/",
+  "source": "https://2gis.kz/karaganda/firm/11822477302833440",
+  "avatar_checked_at": "2026-12-03T07:44:49+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "ea569b5278301d98.jpg",
+  "avatar_source": "website"
  },
  "karaganda:кгу единый координационный центр государственного учреждения управление цифровых технологий карагандинской области": {
   "name": "КГУ Единый координационный центр государственного учреждения Управление цифровых технологий Карагандинской области",
@@ -78874,6 +79008,20 @@
   "v": 3,
   "checked_at": "2026-10-30T21:43:07+00:00"
  },
+ "karaganda:спецтреидтм": {
+  "name": "СпецтреидТМ",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00",
+  "instagram": "spectradetm",
+  "website": "https://spectrade.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001080851614",
+  "avatar_checked_at": "2026-12-03T07:44:49+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "karaganda:спортмастер казахстан": {
   "name": "Спортмастер Казахстан",
   "city": "karaganda",
@@ -78959,6 +79107,13 @@
   ],
   "avatar": "2ca61a97b84cd56d.jpg",
   "avatar_source": "website"
+ },
+ "karaganda:таксокомбинат 1": {
+  "name": "Таксокомбинат 1",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
  },
  "karaganda:тандырok": {
   "name": "Тандыр’ok",
@@ -92327,6 +92482,13 @@
   "instagram": "nebo_complex_semey",
   "source": "https://2gis.kz/semej/firm/70000001051549481"
  },
+ "semey:новый аргымак": {
+  "name": "Новый Аргымак",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
+ },
  "semey:объединенная энергосервисная компания": {
   "name": "Объединённая ЭнергоСервисная Компания",
   "city": "semey",
@@ -93403,6 +93565,20 @@
   "avatar_checked_at": "2026-11-28T04:43:41+00:00",
   "avatar_tried": [
    "telegram",
+   "website"
+  ]
+ },
+ "shymkent:bagulas motors": {
+  "name": "BAGULAS MOTORS",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00",
+  "instagram": "bagulas_motors",
+  "website": "https://bagulasmotors.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001104578878",
+  "avatar_checked_at": "2026-12-03T07:44:49+00:00",
+  "avatar_tried": [
    "website"
   ]
  },
@@ -98799,6 +98975,13 @@
   "v": 3,
   "checked_at": "2026-12-02T21:45:28+00:00"
  },
+ "taraz:js алматы": {
+  "name": "JS Алматы",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
+ },
  "taraz:k a a n сеть супермаркетов firkaan": {
   "name": "K A A N (сеть супермаркетов FIRKAAN)",
   "city": "taraz",
@@ -100229,6 +100412,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "turkestan:дико&полезно": {
+  "name": "Дико&Полезно",
+  "city": "turkestan",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T07:44:48+00:00"
  },
  "turkestan:интеллектуальная школа nur": {
   "name": "Интеллектуальная школа Nur",

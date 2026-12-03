@@ -4981,6 +4981,13 @@
    "website"
   ]
  },
+ "aktobe:автоцентр актобе": {
+  "name": "Автоцентр Актобе",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00"
+ },
  "aktobe:агентство недвижимости ансар ип умарова д к": {
   "name": "Агентство недвижимости Ансар (ИП Умарова Д.К)",
   "city": "aktobe",
@@ -5261,6 +5268,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-01T10:43:41+00:00"
+ },
+ "aktobe:бастион и к": {
+  "name": "Бастион и К",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00"
  },
  "aktobe:батыс кагазы": {
   "name": "Батыс Кагазы",
@@ -9915,6 +9929,15 @@
   "instagram": "balbakery",
   "source": "https://2gis.kz/almaty/firm/70000001116397066"
  },
+ "almaty:bal food": {
+  "name": "Bal food",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00",
+  "instagram": "bal_food_almaty",
+  "source": "https://2gis.kz/almaty/firm/70000001054022870"
+ },
  "almaty:balbobek group": {
   "name": "Balbobek Group",
   "city": "almaty",
@@ -12995,6 +13018,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-16T20:44:15+00:00"
+ },
+ "almaty:e car cn auto trade": {
+  "name": "E-CAR-CN Auto Trade",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00",
+  "instagram": "e_car_cn",
+  "website": "http://e-car-cn.com/",
+  "source": "https://2gis.kz/almaty/firm/70000001066157860",
+  "avatar_checked_at": "2026-12-03T14:45:46+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "8be1d7f386457b5c.jpg",
+  "avatar_source": "website"
  },
  "almaty:e s t construction": {
   "name": "E.S.T. Construction",
@@ -23198,6 +23237,22 @@
   "avatar": "11bd1d428c77f664.jpg",
   "avatar_source": "website"
  },
+ "almaty:racehub": {
+  "name": "Racehub",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00",
+  "instagram": "racehub.store",
+  "website": "http://racehub.store/",
+  "source": "https://2gis.kz/almaty/firm/70000001091232465",
+  "avatar_checked_at": "2026-12-03T14:45:46+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "1b8977e4d9d65c18.jpg",
+  "avatar_source": "website"
+ },
  "almaty:racks company": {
   "name": "RACKS COMPANY",
   "city": "almaty",
@@ -24860,7 +24915,7 @@
   "checked_at": "2026-11-19T13:43:14+00:00",
   "website": "https://sirius-store.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001118454677",
-  "avatar_checked_at": "2026-11-26T13:53:35+00:00",
+  "avatar_checked_at": "2026-12-03T14:45:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -51362,6 +51417,15 @@
    "website"
   ]
  },
+ "astana:hola hola": {
+  "name": "Hola-Hola",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00",
+  "instagram": "holahola.kz",
+  "source": "https://2gis.kz/astana/firm/70000001102761951"
+ },
  "astana:holiday inn express astana turan": {
   "name": "Holiday Inn Express Astana Turan",
   "city": "astana",
@@ -57233,6 +57297,13 @@
    "website"
   ]
  },
+ "astana:sovz kz совз кз": {
+  "name": "Sovz kz (Совз кз)",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00"
+ },
  "astana:spa салон": {
   "name": "SPA-салон",
   "city": "astana",
@@ -59417,6 +59488,15 @@
    "website"
   ]
  },
+ "astana:авто престиж": {
+  "name": "ИП Авто-Престиж",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00",
+  "instagram": "avto_prestizh01",
+  "source": "https://2gis.kz/astana/firm/70000001060246924"
+ },
  "astana:автобусный парк": {
   "name": "Автобусный парк",
   "city": "astana",
@@ -60589,6 +60669,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-11T13:44:34+00:00"
+ },
+ "astana:асмаркет": {
+  "name": "АСмаркет",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00"
  },
  "astana:астана": {
   "name": "Астана",
@@ -69818,6 +69905,20 @@
    "website"
   ]
  },
+ "astana:три спутника": {
+  "name": "Три Спутника",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00",
+  "instagram": "trisputnika.service",
+  "website": "http://itsanatoriy.trisputnika.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018281717",
+  "avatar_checked_at": "2026-12-03T14:45:46+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:тритон кровля": {
   "name": "ТРИТОН КРОВЛЯ",
   "city": "astana",
@@ -71299,6 +71400,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T09:46:44+00:00"
+ },
+ "astana:швейная фабрика диас": {
+  "name": "Швейная фабрика ДИАС",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00"
  },
  "astana:шевцов богдан васильевич": {
   "name": "Шевцов Богдан Васильевич",
@@ -73368,7 +73476,7 @@
   "instagram": "vioimperial",
   "website": "http://vioimperial.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001037097385",
-  "avatar_checked_at": "2026-11-26T13:53:35+00:00",
+  "avatar_checked_at": "2026-12-03T14:45:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -73678,6 +73786,19 @@
   "website": "http://anm.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001035574387",
   "avatar_checked_at": "2026-12-02T19:44:49+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "atyrau:атырауские тепловые сети": {
+  "name": "Атырауские тепловые сети",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00",
+  "website": "http://www.atyrauteplo.kz/",
+  "source": "https://2gis.kz/atyrau/firm/70000001034588562",
+  "avatar_checked_at": "2026-12-03T14:45:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -74726,6 +74847,20 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "atyrau:таза ниет трейд": {
+  "name": "ТАЗА НИЕТ ТРЕЙД",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00"
+ },
+ "atyrau:талшыктекс": {
+  "name": "Талшыктекс",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00"
  },
  "atyrau:тамаша": {
   "name": "Тамаша",
@@ -76494,6 +76629,13 @@
   "checked_at": "2026-11-07T16:43:36+00:00",
   "instagram": "log_krg",
   "source": "https://2gis.kz/karaganda/firm/70000001032750163"
+ },
+ "karaganda:lokomotiv": {
+  "name": "LOKOMOTIV",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00"
  },
  "karaganda:lotus": {
   "name": "ТОО lotus",
@@ -81055,7 +81197,7 @@
   "instagram": "multivac_kazakhstan",
   "website": "https://multivac.com/",
   "source": "https://2gis.kz/almaty/firm/9429940001734064",
-  "avatar_checked_at": "2026-11-26T13:53:35+00:00",
+  "avatar_checked_at": "2026-12-03T14:45:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -85743,6 +85885,15 @@
   "checked_at": "2026-11-03T19:44:10+00:00",
   "instagram": "eliff_kst",
   "source": "https://2gis.kz/kostanaj/firm/70000001094798896"
+ },
+ "kostanay:эльзас": {
+  "name": "Эльзас",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00",
+  "instagram": "elzas.cafe",
+  "source": "https://2gis.kz/kostanaj/firm/70000001037885977"
  },
  "kostanay:этажи ип привальцев а а": {
   "name": "ЭТАЖИ (ИП Привальцев А.А.)",
@@ -93009,6 +93160,13 @@
   "v": 3,
   "checked_at": "2026-12-02T21:45:28+00:00"
  },
+ "semey:ермекбаева анар": {
+  "name": "ИП ЕРМЕКБАЕВА АНАР",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00"
+ },
  "semey:ерсақанов а т": {
   "name": "ЕРСАҚАНОВ А.Т.",
   "city": "semey",
@@ -94014,6 +94172,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-23T11:43:04+00:00"
+ },
+ "semey:шелковый путь": {
+  "name": "Шелковый путь",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00"
  },
  "semey:шығыс шпз": {
   "name": "Шығыс ШПЗ",
@@ -104787,6 +104952,21 @@
   "instagram": "doscar_service_ukg",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001094244777"
  },
+ "ust-kamenogorsk:dpd kazakhstan": {
+  "name": "DPD Kazakhstan",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00",
+  "website": "http://dpd.kz/",
+  "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721391737",
+  "avatar_checked_at": "2026-12-03T14:45:46+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "51b20ac3a745b941.jpg",
+  "avatar_source": "website"
+ },
  "ust-kamenogorsk:drive industrial systems": {
   "name": "Drive Industrial Systems",
   "city": "ust-kamenogorsk",
@@ -107326,6 +107506,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-01T18:43:47+00:00"
+ },
+ "ust-kamenogorsk:родикс": {
+  "name": "РОДИКС",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T14:45:45+00:00",
+  "website": "http://rodiks.kz/",
+  "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721317502",
+  "avatar_checked_at": "2026-12-03T14:45:46+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "ust-kamenogorsk:романова е ю": {
   "name": "Романова Е.Ю.",

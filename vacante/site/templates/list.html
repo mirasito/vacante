@@ -87,6 +87,8 @@
 </div>
 {% endif %}
 </div>
+{# Поиск с опечатками (static/typos.js): какое слово искали вместо набранного #}
+<p id="fix" class="note" hidden>{{ t("Исправили опечатку, ищем:") }} <b id="fix-q"></b></p>
 {# Скринридер слышит итог поиска и фильтров: «Результаты: N» или «Ничего не нашлось» (видимый счётчик меняется молча) #}
 <p id="status" class="sr-only" role="status"></p>
 <h2 class="sr-only">{{ t("Вакансии") }}</h2>
@@ -154,6 +156,7 @@
   {% endfor %}
 </nav>
 {% endif %}
+<script defer src="{{ root }}/static/typos.js"></script>
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -188,6 +191,7 @@
           lat: lat ?? null, lon: lon ?? null, approx: !!approx,
         }));
         full = true;
+        typo = null;
       }).catch(() => { loading = null; failed = true; }).finally(() => list.removeAttribute('aria-busy'));
     }
     return loading;
@@ -196,9 +200,19 @@
   const DAY = 864e5, KZ = 5 * 3600e3;
   const since = (days) => { const local = Date.now() + KZ; return local - (local % DAY) - KZ - days * DAY; };
 
+  // Опечатки исправляем по словам всего списка, поэтому только когда он загружен целиком
+  let typo = null;
+  function fix(w) {
+    if (!full || !window.vacanteTypos) return w;
+    if (!typo) typo = window.vacanteTypos(items.map((d) => d.search));
+    return typo(w);
+  }
   function state() {
+    const typed = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const words = typed.map(fix);
     return {
-      words: q.value.toLowerCase().trim().split(/\s+/).filter(Boolean),
+      words,
+      fixed: words.some((w, k) => w !== typed[k]) ? words.join(' ') : '',
       min: pay ? +pay.value : 0,
       fresh: fresh ? fresh.value : '',
       // Порог свежести считаем один раз на ввод, а не на каждую карточку
@@ -268,12 +282,15 @@
     }
     drawn = Math.min(shown, hits.length);
     $('count').textContent = n;
+    $('fix').hidden = !s.fixed;
+    $('fix-q').textContent = s.fixed;
     $('none').hidden = n > 0 || failed;
     $('failed').hidden = !failed;
     // Объявляем, когда человек перестал печатать, иначе скринридер перебивает сам себя на каждой букве
     clearTimeout(said);
     said = setTimeout(() => {
-      $('status').textContent = failed ? $('failed').textContent : n ? $('count').parentElement.textContent.trim() : $('none').textContent;
+      const fixed = s.fixed ? ` ${$('fix').textContent.trim()}` : '';
+      $('status').textContent = (failed ? $('failed').textContent : n ? $('count').parentElement.textContent.trim() : $('none').textContent) + fixed;
     }, 700);
     if (more) more.hidden = !failed && n <= shown;
     if (pay) $('pay-note').hidden = !(+pay.value || s.byPay);

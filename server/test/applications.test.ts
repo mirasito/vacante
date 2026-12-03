@@ -236,7 +236,8 @@ test("отклик: копия вакансии, своя ссылка и гот
     contact: ["whatsapp", "phone"],
   });
   assert.deepEqual(r.json.message, {
-    text: "Здравствуйте! Пишу по вакансии «Бариста». Меня зовут Айгерим. Опыт 1–3 года. Могу выйти на этой неделе.",
+    // Пост в Telegram: «по вашему объявлению … в Telegram» и вопрос в конце (разбор ответов работодателей 03.12)
+    text: "Здравствуйте! Пишу по вашему объявлению «Бариста» в Telegram. Меня зовут Айгерим. Опыт 1–3 года. Могу выйти на этой неделе. Вакансия ещё актуальна?",
     link_text: `Мой профиль: https://p.vacante.kz/${code}`,
   });
   // Ссылка отклика живёт 60 дней
@@ -250,7 +251,7 @@ test("отклик: копия вакансии, своя ссылка и гот
   assert.equal(again.json.application.link.code, code);
   assert.equal(
     again.json.message.text,
-    "Сәлеметсіз бе! «Бариста (кк)» бос орны бойынша жазып отырмын. Менің атым Айгерим. Тәжірибем 1–3 жыл. Осы аптада шыға аламын.",
+    "Сәлеметсіз бе! Telegram-дағы «Бариста (кк)» хабарландыруыңыз бойынша жазып отырмын. Менің атым Айгерим. Тәжірибем 1–3 жыл. Осы аптада шыға аламын. Бос орын әлі бар ма?",
   );
   assert.equal(again.json.message.link_text, `Профилім: https://p.vacante.kz/${code}`);
 
@@ -327,7 +328,9 @@ test("работодатель открыл ссылку отклика: «Пр�
 test("страница профиля объясняет работодателю, что такое Vacante, и ведёт размещать вакансию", async () => {
   const page = await s.call("GET", `/${code}`, { ...profileHost, headers: { "user-agent": BROWSER, cookie: `v_${code}=1` } });
   assert.match(page.text, /Что такое Vacante/);
-  assert.match(page.text, /разместить вакансию бесплатно/);
+  assert.match(page.text, /разместить вакансию<\/a>/);
+  assert.match(page.text, /размещение от 1 000 ₸/);
+  assert.doesNotMatch(page.text, /бесплатно<\/a>/);
   assert.match(page.text, new RegExp(`href="/${code}/post"`));
   const clicks = () =>
     (s.db.prepare("SELECT COALESCE(SUM(n), 0) AS n FROM post_clicks").get() as { n: number }).n;

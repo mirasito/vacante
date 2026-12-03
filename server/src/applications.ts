@@ -636,6 +636,9 @@ const EXPERIENCE_TEXT: Record<Lang, Record<NonNullable<Profile["experience"]>, s
   },
 };
 
+/** Вопрос в конце сообщения: на него работодателю ответить проще всего. */
+export const STILL_OPEN: Record<Lang, string> = { ru: "Вакансия ещё актуальна?", kk: "Бос орын әлі бар ма?" };
+
 const START_TEXT: Record<Lang, Record<NonNullable<Profile["start"]>, string>> = {
   ru: {
     today: "Могу выйти сегодня.",
@@ -655,19 +658,38 @@ const START_TEXT: Record<Lang, Record<NonNullable<Profile["start"]>, string>> = 
  * Готовый текст отклика из профиля: его человек видит и может поправить до отправки.
  * Строка со ссылкой отдельно: в приложении её выключают переключателем.
  */
+/**
+ * Сообщение работодателю: из какого объявления, кто пишет, опыт и выход, если человек их указал, и вопрос в конце.
+ * Разбор 03.12: из 55 откликов в WhatsApp со ссылкой работодатель открыл профиль в 13. Объявление в Telegram
+ * работодатель узнаёт, а на вопрос «Вакансия ещё актуальна?» ответить проще, чем на сообщение без вопроса.
+ * source — откуда вакансия (пост в канале t.me); без него — просто «по вакансии». ask: false — без вопроса:
+ * отклик через бота на вакансию, которую работодатель только что разместил у нас. На hh.kz вопрос тоже не нужен
+ */
 export function applicationText(
   p: Profile,
   title: string,
   linkUrl: string,
   hasVideo: boolean,
   lang: Lang,
+  opts: { source?: string | null; ask?: boolean } = {},
 ): { text: string; link_text: string } {
+  const telegram = !!opts.source && /^https:\/\/t\.me\//.test(opts.source);
+  const ask = opts.ask ?? !/^https:\/\/([\w-]+\.)?hh\.kz\//.test(opts.source ?? "");
   const greeting =
     lang === "kk"
-      ? `Сәлеметсіз бе! «${title}» бос орны бойынша жазып отырмын. Менің атым ${p.name}.`
-      : `Здравствуйте! Пишу по вакансии «${title}». Меня зовут ${p.name}.`;
+      ? telegram
+        ? `Сәлеметсіз бе! Telegram-дағы «${title}» хабарландыруыңыз бойынша жазып отырмын. Менің атым ${p.name}.`
+        : `Сәлеметсіз бе! «${title}» бос орны бойынша жазып отырмын. Менің атым ${p.name}.`
+      : telegram
+        ? `Здравствуйте! Пишу по вашему объявлению «${title}» в Telegram. Меня зовут ${p.name}.`
+        : `Здравствуйте! Пишу по вакансии «${title}». Меня зовут ${p.name}.`;
   // Короткая анкета: про опыт и выход человек ещё не сказал, значит и в тексте их нет
-  const text = [greeting, p.experience && EXPERIENCE_TEXT[lang][p.experience], p.start && START_TEXT[lang][p.start]]
+  const text = [
+    greeting,
+    p.experience && EXPERIENCE_TEXT[lang][p.experience],
+    p.start && START_TEXT[lang][p.start],
+    ask && STILL_OPEN[lang],
+  ]
     .filter(Boolean)
     .join(" ");
   const label =

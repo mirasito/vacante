@@ -202,6 +202,12 @@ SELECT CASE WHEN first_view IS NULL THEN '7 не открыли'
   SUM(views > 1) AS reopened
 FROM emp WHERE with_link = 1 GROUP BY 1 ORDER BY 1;
 
+SELECT '--- ответы работодателей: до и после нового текста отклика 03.12 («по вашему объявлению в Telegram», «Вакансия ещё актуальна?») ---' AS '';
+SELECT CASE WHEN sent_at < '2026-12-03T06:00:00Z' THEN '1 до 03.12' ELSE '2 с 03.12' END AS text,
+  COUNT(*) AS sent, SUM(with_link) AS with_link, SUM(first_view IS NOT NULL) AS opened, SUM(phone) AS phone, SUM(answered) AS page,
+  SUM(invited) AS invited, SUM(closed) AS closed
+FROM emp GROUP BY 1 ORDER BY 1;
+
 SELECT '--- ответы работодателей: по анкете соискателя (короткая — без опыта; лицо — фото или кружок) ---' AS '';
 SELECT CASE WHEN short THEN 'короткая' ELSE 'полная' END || CASE WHEN face THEN ' + лицо' ELSE '' END AS profile,
   COUNT(*) AS sent, SUM(with_link) AS with_link, SUM(first_view IS NOT NULL) AS opened, SUM(phone) AS phone, SUM(answered) AS page,

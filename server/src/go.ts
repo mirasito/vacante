@@ -20,6 +20,7 @@ import { HttpError, route, type Request, type Route } from "./http.ts";
 import { DayCap, RateLimit } from "./limits.ts";
 import { isPreviewBot } from "./page.ts";
 import { iso } from "./seekers.ts";
+import { STILL_OPEN } from "./applications.ts";
 import { DAY_MS, localDay } from "./time.ts";
 
 /** id вакансии из канала: <канал>-<номер поста>. У hh-…, olx-… и bot-… свой отклик. */
@@ -245,8 +246,9 @@ function cleanMessage(raw: string | null): string {
 }
 
 // Без «нашёл/нашла»: пишут и мужчины, и женщины, а текст человек обычно не правит
+// Вопрос в конце — как в отклике из приложения (STILL_OPEN в applications.ts): на него проще ответить
 const greeting = (title: string) =>
-  title ? `Здравствуйте! Пишу по вакансии «${title}» с vacante.kz.` : "Здравствуйте! Пишу по вакансии с vacante.kz.";
+  `${title ? `Здравствуйте! Пишу по вакансии «${title}» с vacante.kz.` : "Здравствуйте! Пишу по вакансии с vacante.kz."} ${STILL_OPEN.ru}`;
 
 /** +77011234567 → +7 701 123 45 67 */
 const pretty = (phone: string) => phone.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, "+7 $1 $2 $3 $4");

@@ -64,7 +64,11 @@ wait_for() {
         fail "приложение зависло: на экране «не отвечает»"
       fi
       echo "Системное окно «не отвечает» поверх приложения, закрываю"
-      grep -q 'text="Close app"' "$out/ui.xml" && tap_text "Close app" || tap_text "Закрыть приложение"
+      if grep -q 'text="Close app"' "$out/ui.xml"; then
+        tap_text "Close app"
+      else
+        tap_text "Закрыть приложение"
+      fi
       sleep 2
       continue
     fi

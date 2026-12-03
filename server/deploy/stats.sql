@@ -170,6 +170,71 @@ SELECT e.stage, COUNT(*) AS n, COUNT(DISTINCT e.application_id) AS applications 
 JOIN app_rows a ON a.id = e.application_id
 WHERE e.by = 'seeker' AND e.at >= (SELECT cut FROM t) GROUP BY 1 ORDER BY 2 DESC;
 
+-- Ответы работодателей на отклики в каналы (разбор 03.12): что работодатель сделал со ссылкой на профиль.
+-- На странице профиля видно только «Пригласить» / «Не подходит» и переписку там же; ответ в WhatsApp или звонок
+-- сюда не попадают, поэтому рядом — «Показать телефон» и стадии, которые отметил сам соискатель.
+-- Анкета, фото и кружок — какие сейчас, а не в момент отклика
+CREATE TEMP VIEW emp AS
+  SELECT a.id, a.method, a.contact, a.with_link, a.stage, a.sent_at,
+    substr(a.vacancy_id, 1, instr(a.vacancy_id, '-') - 1) AS src,
+    (SELECT MIN(w.at) FROM views w WHERE w.application_id = a.id) AS first_view,
+    (SELECT COUNT(*) FROM views w WHERE w.application_id = a.id) AS views,
+    coalesce((SELECT MAX(w.phone_shown) FROM views w WHERE w.application_id = a.id), 0) AS phone,
+    EXISTS (SELECT 1 FROM application_events e WHERE e.application_id = a.id AND e.by = 'employer' AND e.stage != 'seen') AS answered,
+    EXISTS (SELECT 1 FROM messages m WHERE m.application_id = a.id AND m.by = 'employer') AS wrote,
+    a.stage IN ('invited', 'interview', 'offer', 'hired') AS invited,
+    a.stage IN ('rejected', 'no_answer', 'not_interested') AS closed,
+    coalesce(pr.experience, '') = '' AS short,
+    EXISTS (SELECT 1 FROM photos f WHERE f.seeker_id = a.seeker_id) OR EXISTS (SELECT 1 FROM videos v WHERE v.seeker_id = a.seeker_id) AS face,
+    CAST(strftime('%H', a.sent_at, '+5 hours') AS INTEGER) AS hour
+  FROM app_rows a LEFT JOIN profiles pr ON pr.seeker_id = a.seeker_id
+  WHERE a.vkind = 'канал' AND a.sent_at >= (SELECT cut FROM t);
+
+SELECT '--- ответы работодателей: отклики в каналы со ссылкой — когда открыли профиль и что дальше (phone — «Показать телефон», page — ответ на странице, wrote — написал там, invited/closed — стадия сейчас, reopened — открывал не раз) ---' AS '';
+SELECT CASE WHEN first_view IS NULL THEN '7 не открыли'
+  WHEN first_view < sent_at THEN '0 до «Да, отправил»'
+  WHEN first_view <= strftime('%Y-%m-%dT%H:%M:%SZ', sent_at, '+15 minutes') THEN '1 до 15 минут'
+  WHEN first_view <= strftime('%Y-%m-%dT%H:%M:%SZ', sent_at, '+1 hour') THEN '2 15–60 минут'
+  WHEN first_view <= strftime('%Y-%m-%dT%H:%M:%SZ', sent_at, '+6 hours') THEN '3 1–6 часов'
+  WHEN first_view <= strftime('%Y-%m-%dT%H:%M:%SZ', sent_at, '+1 day') THEN '4 6–24 часа'
+  ELSE '5 позже суток' END AS opened,
+  COUNT(*) AS n, SUM(phone) AS phone, SUM(answered) AS page, SUM(wrote) AS wrote, SUM(invited) AS invited, SUM(closed) AS closed,
+  SUM(views > 1) AS reopened
+FROM emp WHERE with_link = 1 GROUP BY 1 ORDER BY 1;
+
+SELECT '--- ответы работодателей: по анкете соискателя (короткая — без опыта; лицо — фото или кружок) ---' AS '';
+SELECT CASE WHEN short THEN 'короткая' ELSE 'полная' END || CASE WHEN face THEN ' + лицо' ELSE '' END AS profile,
+  COUNT(*) AS sent, SUM(with_link) AS with_link, SUM(first_view IS NOT NULL) AS opened, SUM(phone) AS phone, SUM(answered) AS page,
+  SUM(invited) AS invited, SUM(closed) AS closed
+FROM emp GROUP BY 1 ORDER BY 2 DESC;
+
+SELECT '--- ответы работодателей: по контактам в посте и способу отклика ---' AS '';
+SELECT CASE WHEN contact = '[]' THEN 'нет' ELSE contact END AS contacts, coalesce(method, '—') AS method,
+  COUNT(*) AS sent, SUM(with_link) AS with_link, SUM(first_view IS NOT NULL) AS opened, SUM(phone) AS phone, SUM(answered) AS page,
+  SUM(invited) AS invited, SUM(closed) AS closed
+FROM emp GROUP BY 1, 2 ORDER BY 3 DESC;
+
+SELECT '--- ответы работодателей: по каналу-источнику вакансии (топ-15) ---' AS '';
+SELECT src, COUNT(*) AS sent, SUM(with_link) AS with_link, SUM(first_view IS NOT NULL) AS opened, SUM(phone) AS phone,
+  SUM(answered) AS page, SUM(invited) AS invited, SUM(closed) AS closed
+FROM emp GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 15;
+
+SELECT '--- ответы работодателей: по часу отклика (UTC+5) ---' AS '';
+SELECT CASE WHEN hour < 9 THEN '1 0–9' WHEN hour < 13 THEN '2 9–13' WHEN hour < 18 THEN '3 13–18' WHEN hour < 21 THEN '4 18–21' ELSE '5 21–24' END AS hours,
+  COUNT(*) AS sent, SUM(with_link) AS with_link, SUM(first_view IS NOT NULL) AS opened, SUM(phone) AS phone, SUM(invited) AS invited
+FROM emp GROUP BY 1 ORDER BY 1;
+
+SELECT '--- ответы работодателей: вопрос в боте «Что с откликом?» (через сутки — «Работодатель ответил?», с 02.12) — что ответил соискатель (стадия сейчас) ---' AS '';
+SELECT CASE WHEN r.key LIKE 'answer_day1:%' THEN 'через сутки' ELSE 'через неделю' END AS ask, r.status, coalesce(r.closed_by, '—') AS closed_by,
+  a.stage, COUNT(*) AS n
+FROM reminders r JOIN app_rows a ON a.id = r.application_id
+WHERE r.kind = 'status_check' AND r.sent_at IS NOT NULL AND r.sent_at >= (SELECT cut FROM t)
+GROUP BY 1, 2, 3, 4 ORDER BY 1, 5 DESC;
+
+SELECT '--- ответы работодателей: переписка на странице профиля за период (сообщений / откликов) ---' AS '';
+SELECT m.by, COUNT(*) AS messages, COUNT(DISTINCT m.application_id) AS applications FROM messages m
+JOIN app_rows a ON a.id = m.application_id WHERE m.at >= (SELECT cut FROM t) GROUP BY 1;
+
 SELECT '--- путь отклика: время от профиля до первого отклика (профили за период) ---' AS '';
 WITH firsts AS (
   SELECT p.id, (SELECT MIN(a.sent_at) FROM app_rows a WHERE a.seeker_id = p.id AND a.sent_at IS NOT NULL) AS first_sent, p.created_at

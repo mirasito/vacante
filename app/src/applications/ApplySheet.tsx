@@ -293,6 +293,23 @@ export function ApplySheet(props: {
     track('offer_tap');
     props.onMakeProfile?.();
   };
+  // Карточка на вопросе «Удалось отправить?»: сначала отмечаем отправку, потом профиль или вход. Иначе после
+  // анкеты отклик остался бы «Нравится» без попытки и без вопроса о ней (ревью #254)
+  const sentThen = async (next: () => void) => {
+    if (!method) return;
+    setSaving(true);
+    setNotice('');
+    track('yes', method);
+    try {
+      await props.onSent(method, app, false);
+    } catch {
+      setNotice(t.saveError);
+      setSaving(false);
+      return;
+    }
+    setSaving(false);
+    next();
+  };
 
   return (
     <View style={s.backdrop}>
@@ -415,14 +432,21 @@ export function ApplySheet(props: {
               </View>
               {onReturn === 'login' && props.onSignedIn ? (
                 <View style={[s.card, s.wide, { backgroundColor: c.pill }]}>
-                  <Text style={[s.cardTitle, { color: c.ink }]}>{t.followTitle}</Text>
-                  <Login c={c} lang={lang} intro={t.followText} onDone={props.onSignedIn} />
+                  <Text style={[s.cardTitle, { color: c.ink }]}>{t.sentFollowTitle}</Text>
+                  <Login c={c} lang={lang} intro={t.followText} onDone={() => void sentThen(props.onSignedIn!)} />
                 </View>
               ) : onReturn === 'profile' ? (
                 <View style={[s.card, s.wide, { backgroundColor: c.pill }]}>
                   <Text style={[s.cardTitle, { color: c.ink }]}>{t.afterTitle}</Text>
                   <Text style={[s.small, { color: c.ink }]}>{t.afterText}</Text>
-                  <Button c={c} ghost label={t.makeProfile} onPress={makeProfile} />
+                  <Button
+                    c={c}
+                    ghost
+                    label={t.sentMakeProfile}
+                    busy={saving}
+                    disabled={loading}
+                    onPress={() => void sentThen(makeProfile)}
+                  />
                 </View>
               ) : null}
             </>

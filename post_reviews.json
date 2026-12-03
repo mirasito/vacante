@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T13:59:33+00:00",
+ "updated_at": "2026-12-03T14:59:18+00:00",
  "reviews": {
   "rabotaalmatyyyy-15229": {
    "verdict": "approve",
@@ -2558,13 +2558,6 @@
    "at": "2026-11-12T09:02:05+00:00",
    "fields": {}
   },
-  "hh-139074524": {
-   "verdict": "approve",
-   "at": "2026-11-12T09:57:09+00:00",
-   "fields": {
-    "title": "Оператор колл-центра"
-   }
-  },
   "hh-139422468": {
    "verdict": "reject",
    "at": "2026-11-12T10:57:46+00:00",
@@ -4681,56 +4674,10 @@
     "schedule": "3/2 или 2/2"
    }
   },
-  "vakansii_rabota_atyrau-50301": {
-   "verdict": "approve",
-   "at": "2026-11-19T14:56:56+00:00",
-   "fields": {
-    "schedule": "2/2, 10:00–22:00",
-    "perks": [
-     "Бонусы"
-    ]
-   }
-  },
   "hh-139667422": {
    "verdict": "reject",
    "at": "2026-11-19T14:56:56+00:00",
    "reason": "Мало сведений: нет зарплаты и адреса"
-  },
-  "rabota_semey_official-6994": {
-   "verdict": "approve",
-   "at": "2026-11-19T14:56:56+00:00",
-   "fields": {
-    "title": "Монтажник рекламы, печатник",
-    "employer": "SLON",
-    "salary_min": 200000,
-    "salary_max": 300000,
-    "salary_period": "month",
-    "perks": [
-     "Обучение"
-    ]
-   }
-  },
-  "rabota_semey_official-6996": {
-   "verdict": "approve",
-   "at": "2026-11-19T14:56:56+00:00",
-   "fields": {
-    "title": "Водитель грузовика 5 т"
-   }
-  },
-  "rabota_semey_official-6995": {
-   "verdict": "approve",
-   "at": "2026-11-19T14:56:56+00:00",
-   "fields": {
-    "title": "Машинист погрузчика, тракторист, моторист"
-   }
-  },
-  "rabota_semey_official-6998": {
-   "verdict": "approve",
-   "at": "2026-11-19T14:56:56+00:00",
-   "fields": {
-    "title": "Официант, раннер, контролёр",
-    "employer": "Like Park"
-   }
   },
   "hh-139137166": {
    "verdict": "approve",
@@ -5071,20 +5018,6 @@
    "at": "2026-11-20T05:57:20+00:00",
    "reason": "Мало сведений: нет зарплаты, заведения и адреса"
   },
-  "rabotaaktau-143014": {
-   "verdict": "approve",
-   "at": "2026-11-20T05:57:20+00:00",
-   "fields": {
-    "title": "Кассир, кассир-бариста",
-    "employer": "«От Донер»",
-    "salary_min": 7000,
-    "salary_max": null,
-    "salary_period": "day",
-    "schedule": "12:00–19:00 или 19:00–02:00",
-    "address": "14 мкр",
-    "perks": []
-   }
-  },
   "hh-139679808": {
    "verdict": "approve",
    "at": "2026-11-20T05:57:20+00:00",
@@ -5150,13 +5083,6 @@
     "title": "Электромонтажник",
     "schedule": "Полный день",
     "address": "Есильский район, Аман, 21"
-   }
-  },
-  "rabota_astanakz-31607": {
-   "verdict": "approve",
-   "at": "2026-11-20T06:57:01+00:00",
-   "fields": {
-    "address": "Нура, ул. Толе би, 54"
    }
   },
   "hh-139681065": {
@@ -30519,6 +30445,108 @@
     "employer": "Супермаркет «Food Market 1»",
     "schedule": "3/3, по 12 часов",
     "address": "мкр. Центральный, 24Г"
+   }
+  },
+  "rabota_astanakz-31935": {
+   "verdict": "approve",
+   "at": "2026-12-03T14:59:18+00:00",
+   "fields": {
+    "title": "Менеджер пункта выдачи заказов",
+    "employer": "Wildberries",
+    "schedule": "2/2, 09:00–21:00",
+    "address": "Левый и правый берег"
+   }
+  },
+  "almaty_rabota01-26172": {
+   "verdict": "approve",
+   "at": "2026-12-03T14:59:18+00:00",
+   "fields": {
+    "employer": "Eywa Terrace",
+    "schedule": "Вс–Чт, 11:30–01:00; Пт–Сб, 11:30–03:00"
+   }
+  },
+  "rabota4shymkent-4889": {
+   "verdict": "reject",
+   "at": "2026-12-03T14:59:18+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "hh-140122950": {
+   "verdict": "approve",
+   "at": "2026-12-03T14:59:18+00:00",
+   "fields": {
+    "title": "Оператор call-центра коллекторского агентства",
+    "employer": "Кредит Коллекшн Груп",
+    "schedule": "5/2, по 6–8 часов",
+    "address": "ул. Ермекова, 59к1",
+    "perks": [
+     "Без опыта"
+    ]
+   }
+  },
+  "rabota4aktobe-2249": {
+   "verdict": "reject",
+   "at": "2026-12-03T14:59:18+00:00",
+   "reason": "Мало сведений: список должностей без заведения, графика и точного адреса, зарплата только у администратора"
+  },
+  "rabota4aktobe-2250": {
+   "verdict": "approve",
+   "at": "2026-12-03T14:59:18+00:00",
+   "fields": {
+    "title": "Продавец в мясной магазин",
+    "employer": null,
+    "address": "мкр. Батыс-2, ул. Тауелсиздик"
+   }
+  },
+  "hh-140060196": {
+   "verdict": "approve",
+   "at": "2026-12-03T14:59:18+00:00",
+   "fields": {
+    "title": "Электромонтажник, слаботочник",
+    "schedule": "5/2, по 8 часов",
+    "address": "пр. Азаттык, 4"
+   }
+  },
+  "rabota4semey-1810": {
+   "verdict": "approve",
+   "at": "2026-12-03T14:59:18+00:00",
+   "fields": {
+    "title": "Уборщик на производстве",
+    "employer": "ИП Ермекбаева Анар",
+    "address": "ул. Айкеша Ибраева, 149"
+   }
+  },
+  "rabota4semey-1811": {
+   "verdict": "approve",
+   "at": "2026-12-03T14:59:18+00:00",
+   "fields": {
+    "title": "Повар-тестовод",
+    "employer": "Кафе «Шелковый путь»",
+    "schedule": "полный день",
+    "address": "Кабельный пер., 2"
+   }
+  },
+  "rabota4kostanay-2639": {
+   "verdict": "approve",
+   "at": "2026-12-03T14:59:18+00:00",
+   "fields": {
+    "employer": "Кафе «Эльзас»",
+    "schedule": "2/2",
+    "address": "пр. Аль-Фараби, 138"
+   }
+  },
+  "rabota4kostanay-2638": {
+   "verdict": "approve",
+   "at": "2026-12-03T14:59:18+00:00",
+   "fields": {
+    "schedule": "5/2, 08:00–17:00"
+   }
+  },
+  "rabotapetropavlovsk1-112073": {
+   "verdict": "approve",
+   "at": "2026-12-03T14:59:18+00:00",
+   "fields": {
+    "employer": "Avenue Park",
+    "address": "ТРЦ «Dostyk Mall»"
    }
   }
  }

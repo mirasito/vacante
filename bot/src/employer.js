@@ -696,23 +696,27 @@ export const NUDGE_GAPS_MIN = [60, 23 * 60, 47 * 60, 95 * 60];
 // Открыл анкету и ничего не ответил (в ноябре так бросили треть анкет, многие за 0 секунд): возможно, нажал
 // случайно, поэтому одно напоминание часа через три, с подсказкой просто вставить текст
 export const NUDGE_EMPTY_AFTER_MIN = 180;
+// Начал анкету и нажал «Отменить»: одно сообщение часов через 12 (ночью ждём утра) — что не получилось
+export const NUDGE_CANCELLED_AFTER_MIN = 12 * 60;
 export const NUDGE_HOURS = [9, 21]; // по времени Казахстана, ночью не пишем
 export const NUDGE_AFTER_MIN = 60; // напоминание о незаконченной подписке (index.js nudgeSubscribers): одно, через час
 export const NUDGE_MAX_DAYS = 10; // анкеты, брошенные раньше, не трогаем: напоминание через месяц уже не к месту
 
 /** Где остановился работодатель: empty — ничего не ответил, form — на вопросах, preview — всё заполнил,
- * но не отправил, payment — выбрал тариф и не оплатил (не нажал «Я оплатил»). */
+ * но не отправил, payment — выбрал тариф и не оплатил (не нажал «Я оплатил»), cancelled — сам нажал «Отменить». */
 export function nudgeStage(j) {
   if (j.status === "payment") return "payment";
+  if (j.cancelled_at) return "cancelled";
   if (!j.step) return "preview";
   return stepsFor(j).some((s) => j[s.field] != null && j[s.field] !== "") ? "form" : "empty";
 }
 
 /** Сколько всего напоминаний положено анкете на этом этапе */
-export const nudgeLimit = (stage) => (stage === "empty" ? 1 : NUDGE_GAPS_MIN.length);
+export const nudgeLimit = (stage) => (stage === "empty" || stage === "cancelled" ? 1 : NUDGE_GAPS_MIN.length);
 
 /** Через сколько минут после последнего действия или напоминания пора писать (touch — сколько уже было) */
-export const nudgeGap = (stage, touch) => (stage === "empty" ? NUDGE_EMPTY_AFTER_MIN : NUDGE_GAPS_MIN[touch]);
+export const nudgeGap = (stage, touch) =>
+  stage === "empty" ? NUDGE_EMPTY_AFTER_MIN : stage === "cancelled" ? NUDGE_CANCELLED_AFTER_MIN : NUDGE_GAPS_MIN[touch];
 
 /**
  * Текст напоминания. touch — номер напоминания с нуля, price — цена размещения для payment,
@@ -727,7 +731,7 @@ export function nudgeScreen(j, { touch = 0, price = 0, siteUrl = SITE } = {}) {
   const where = j.kind === "shift"
     ? "Смену увидят на vacante.kz, в приложении и в подборке подписчикам бота, отклики придут сюда."
     : "Вакансия выйдет на vacante.kz, в приложении, в подборке подписчикам бота и в Telegram-канале вашего города, отклики придут сюда.";
-  const tail = last && stage !== "empty" ? "\n\nЭто последнее напоминание, дальше писать не буду." : "";
+  const tail = last && stage !== "empty" && stage !== "cancelled" ? "\n\nЭто последнее напоминание, дальше писать не буду." : "";
   const tag = `${j.id}:${touch}`;
   const drop = { text: "Не нужно", callback_data: `nudge:drop:${tag}` };
   let text;
@@ -741,6 +745,11 @@ export function nudgeScreen(j, { touch = 0, price = 0, siteUrl = SITE } = {}) {
     text = `${who} заполнили ${what}${title}, осталось проверить карточку и отправить. Это одна кнопка.`;
     if (touch > 0) text += `\n\n${where}`;
     go = { text: "👀 Проверить и отправить", callback_data: `nudge:go:${tag}` };
+  } else if (stage === "cancelled") {
+    // Свои слова уходят менеджеру в @manager_vacante (botlog.js forward): черновик остался, значит, это работодатель
+    text = `Вы начали размещать ${what}${title} и нажали «Отменить». Что-то не получилось или осталось непонятно? ` +
+      "Напишите сюда своими словами, ответит менеджер.\n\nЕсли отменили случайно, ответы сохранились: продолжим с того же места.";
+    go = { text: "▶️ Продолжить", callback_data: `nudge:go:${tag}` };
   } else if (stage === "empty") {
     text = `Вы открыли размещение, но не начали. <b>Есть готовое объявление?</b> Пост в другом канале, вакансия на hh.kz, ` +
       "листовка: просто пришлите его сюда сообщением, ссылкой, PDF, Word или фото, я сам заполню анкету. Нет текста: ответьте на пару вопросов.";

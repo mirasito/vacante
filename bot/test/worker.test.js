@@ -1546,6 +1546,50 @@ test("незаконченная вакансия: заполнена, не оп
   assert.match(calls.at(-1).body.text, /Проверьте вакансию/);
 });
 
+test("нажал «Отменить» в начатой анкете: черновик остаётся, одно сообщение часов через 12, «Продолжить» возвращает", async () => {
+  const env = fakeEnv();
+  const calls = [];
+  globalThis.fetch = fakeFetch(calls);
+  const boss = user(160, "Пекарня");
+  await say(env, boss, "/smena");
+  await press(env, boss, "jobcity:almaty", 7);
+  await say(env, boss, "Кассир");
+  await press(env, boss, "jobcancel", 7);
+  assert.equal(calls.at(-1).body.text, "Отменили. Разместить вакансию заново: /vacancy");
+  const row = () => env.DB.get("SELECT id, status, step, title, cancelled_at, nudged FROM jobs WHERE employer_chat = 160");
+  const { id } = row();
+  assert.deepEqual([row().status, row().step, row().title, !!row().cancelled_at], ["draft", "company", "Кассир", true]);
+  // Диалог закрыт: текст больше не ответ на вопрос анкеты
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM dialogs WHERE chat_id = 160").n, 0);
+
+  // Отменил в 23:20 по Казахстану: ночью и утром рано, в 11:25 (через 12 часов) — одно сообщение
+  env.DB.prepare("UPDATE jobs SET updated_at = '2026-11-20 18:20:00', cancelled_at = '2026-11-20 18:20:00' WHERE id = ?").bind(id).run();
+  assert.equal(await nudgeDrafts(env, utc("2026-11-21T04:25:00")), 0);
+  assert.equal(await nudgeDrafts(env, utc("2026-11-21T06:25:00")), 1);
+  const card = sentTo(calls, 160).at(-1).body;
+  assert.match(card.text, /^Вы начали размещать смену «Кассир» и нажали «Отменить». Что-то не получилось.*ответит менеджер.*продолжим с того же места.$/s);
+  assert.deepEqual(card.reply_markup.inline_keyboard,
+    [[{ text: "▶️ Продолжить", callback_data: `nudge:go:${id}:0` }, { text: "Не нужно", callback_data: `nudge:drop:${id}:0` }]]);
+  // Больше не пишем
+  for (const at of ["2026-11-22T06:25:00", "2026-11-24T06:25:00", "2026-11-28T06:25:00"]) assert.equal(await nudgeDrafts(env, utc(at)), 0);
+
+  // «Продолжить»: тот же вопрос, отметка снята, дальше обычный черновик
+  await press(env, boss, `nudge:go:${id}:0`, 9);
+  assert.match(calls.at(-1).body.text, /Вопрос 3 из \d+<\/i>/);
+  assert.equal(row().cancelled_at, null);
+  await say(env, boss, "Better bread");
+  assert.equal(env.DB.get("SELECT company FROM jobs WHERE id = ?", id).company, "Better bread");
+  assert.equal(await nudgeStats(env), "cancelled:0:sent=1 cancelled:0:go=1");
+
+  // Пустую анкету «Отменить» по-прежнему удаляет; новая анкета убирает и отменённую
+  await say(env, user(161, "Дана"), "/vacancy");
+  await press(env, user(161, "Дана"), "jobcancel");
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM jobs WHERE employer_chat = 161").n, 0);
+  await press(env, boss, "jobcancel", 9);
+  await say(env, boss, "/vacancy");
+  assert.deepEqual(env.DB.get("SELECT COUNT(*) AS n, kind, cancelled_at FROM jobs WHERE employer_chat = 160"), { n: 1, kind: "vacancy", cancelled_at: null });
+});
+
 test("быстрое размещение: текст в чат, ссылка на hh, город словами и вставка из кабинета", async () => {
   const env = fakeEnv();
   const calls = [];
@@ -2123,6 +2167,15 @@ test("отменил анкету или оказался соискателем
     assert.deepEqual(last.jobs.map((j) => [j.status, j.step]), [[status, null]]);
     assert.equal(last.messages[0].text, label);
   }
+  // Начатую анкету «Отменить» не удаляет, но в переписке она тоже «отменил анкету»
+  const employer = user(5833, "Айгуль");
+  await say(env, employer, "/vacancy");
+  await press(env, employer, "jobcity:astana");
+  await press(env, employer, "jobcancel");
+  await settle();
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM jobs WHERE employer_chat = 5833").n, 1);
+  const last = logged(calls).filter((c) => c.chat_id === 5833).at(-1);
+  assert.deepEqual(last.jobs.map((j) => [j.status, j.step]), [["cancelled", null]]);
 });
 
 test("сообщение своими словами: работодателя пересылаем менеджеру, остальным — подсказка", async () => {

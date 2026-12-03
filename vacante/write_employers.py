@@ -101,6 +101,8 @@ def reason_to_skip(row: dict) -> str | None:
         return "модератор"
     if row.get("status") not in ("draft", "payment"):
         return "не черновик и не на оплате"
+    if row.get("cancelled_at"):
+        return "сам отменил анкету: бот один раз спросит, что не получилось"
     if row.get("paid"):
         return "уже нажал «Я оплатил», ждём подтверждения"
     if row.get("recent"):
@@ -121,7 +123,7 @@ def one_per_employer(rows: list[dict]) -> tuple[list[dict], list[dict]]:
 
 
 def select(db: D1, ids: str | list[int]) -> list[dict]:
-    sql = ("SELECT j.id, j.kind, j.title, j.status, j.step, j.came_from, j.created_at, j.employer_chat, "
+    sql = ("SELECT j.id, j.kind, j.title, j.status, j.step, j.came_from, j.created_at, j.employer_chat, j.cancelled_at, "
            "EXISTS (SELECT 1 FROM admins a WHERE a.chat_id = j.employer_chat) AS admin, "
            # Нажал «Я оплатил»: платёж ждёт подтверждения, вакансия ещё в payment. Таким не пишем «оплатите»
            "EXISTS (SELECT 1 FROM payments p WHERE p.job_id = j.id AND p.kind = 'post' AND p.status = 'pending') AS paid, "

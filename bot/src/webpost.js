@@ -186,7 +186,7 @@ export async function saveDraft(env, user, input, form) {
   const step = job.nextStep(next);
   await env.DB.prepare(
     `UPDATE jobs SET step = ?, city = ?, title = ?, company = ?, salary = ?, schedule = ?, address = ?, details = ?,
-       updated_at = datetime('now') WHERE id = ? AND status = 'draft'`,
+       cancelled_at = NULL, updated_at = datetime('now') WHERE id = ? AND status = 'draft'`,
   ).bind(step ? step.field : null, next.city, next.title, next.company, next.salary, next.schedule, next.address, next.details, draft.id).run();
   return { draft: { ...next, step: step ? step.field : null } };
 }

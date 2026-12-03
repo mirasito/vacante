@@ -70,6 +70,7 @@ def test_skips():
     assert reason_to_skip({**base, "status": "approved"}) == "не черновик и не на оплате"
     assert "Я оплатил" in reason_to_skip({**base, "paid": 1})
     assert "сутки" in reason_to_skip({**base, "recent": 1})
+    assert "отменил" in reason_to_skip({**base, "status": "draft", "cancelled_at": "2026-12-03 18:20:00"})
 
 
 def test_one_message_per_employer_by_newest_job():

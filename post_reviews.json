@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T18:58:03+00:00",
+ "updated_at": "2026-12-03T19:57:06+00:00",
  "reviews": {
   "rabotaalmatyyyy-15229": {
    "verdict": "approve",
@@ -30749,6 +30749,19 @@
    "fields": {
     "employer": "КХ Емельянов А. В.",
     "address": "ул. 1-я Костанайская, 14"
+   }
+  },
+  "rabota4atyrau-2246": {
+   "verdict": "approve",
+   "at": "2026-12-03T19:57:06+00:00",
+   "fields": {
+    "title": "Дворник, санитарка",
+    "employer": "Дамбинский центр ПМСП",
+    "salary_min": 95000,
+    "salary_max": 102643,
+    "salary_period": "month",
+    "address": "ул. Борана Нысанбаева, 1Б",
+    "perks": []
    }
   }
  }

@@ -143,13 +143,15 @@ jobs:
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}  # данные админки шифруются этим паролем
         run: python -m vacante build --data-dir data --out public --base-url "$SITE_URL"
 
-      # Новые страницы по сравнению с картой сайта, которая сейчас на vacante.kz: их после выкладки
-      # отправим поисковикам (job search). Карта прошлого прогона не скачалась — ничего не отправляем
+      # Новые страницы по сравнению с полной картой сайта, которая сейчас на vacante.kz: их после выкладки
+      # отправим поисковикам (job search). Полная карта — sitemap-all.xml (sitemap.xml только для Google);
+      # пока её на сайте нет, сравниваем с sitemap.xml. Карта прошлого прогона не скачалась — ничего не отправляем
       - name: Новые адреса для поисковиков
         run: |
           mkdir -p ping
-          curl -sf --max-time 60 "$SITE_URL/sitemap.xml" -o ping/old.xml || rm -f ping/old.xml
-          python -m vacante.searchping diff ping/old.xml public/sitemap.xml ping/urls.txt
+          curl -sf --max-time 60 "$SITE_URL/sitemap-all.xml" -o ping/old.xml \
+            || curl -sf --max-time 60 "$SITE_URL/sitemap.xml" -o ping/old.xml || rm -f ping/old.xml
+          python -m vacante.searchping diff ping/old.xml public/sitemap-all.xml ping/urls.txt
           rm -f ping/old.xml
 
       - uses: actions/upload-artifact@v4

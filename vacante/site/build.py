@@ -104,6 +104,16 @@ PROFESSION_SKIP = {"Сотрудник", "Рабочий", "Оператор"}
 SIMILAR = 6
 # Текст объявления без работодателя, с которого оно идёт в Google Jobs как «confidential» (job_posting_ld)
 CONFIDENTIAL_TEXT = 200
+# Что показываем Google (декабрь 2026). С 11 ноября Google почти перестал заходить на сайт и держит в индексе около
+# пятой части страниц карты сайта; 70 из 71 проверенной вакансии из каналов он не открывал ни разу. 60% карты сайта
+# были страницами вакансий hh: короткий (~300 знаков) кусок объявления, которое Google и так знает с hh.kz, и ещё
+# сотни списков на 3–9 вакансий. Такие страницы тянут вниз оценку всего сайта и съедают его скромный обход.
+# Людям и остальным поисковикам (Bing, а через него ChatGPT) они по-прежнему открыты: закрываем их только от
+# Google (<meta name="googlebot" content="noindex, follow">) и не кладём в sitemap.xml, который читает Google.
+# Полная карта для IndexNow — sitemap-all.xml.
+GOOGLE_HH = False
+# Сфера, профессия или смены в городе идут в Google, когда в списке столько вакансий или больше
+GOOGLE_LIST_MIN = 10
 # Область города для адреса в разметке JobPosting (addressRegion): Search Console просит её у каждой вакансии.
 # Алматы, Астана и Шымкент — города республиканского значения, сами себе регион. Семей с 2022 года центр
 # Абайской области, Талдыкорган — Жетысуской
@@ -630,21 +640,24 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     shutil.copyfile(HERE / "static" / "favicon-32.png", out / "favicon.ico")
     if (data_dir / venue_store.AVATARS).is_dir():
         shutil.copytree(data_dir / venue_store.AVATARS, out / venue_store.AVATARS)
-    # Пути страниц без языка, дата их изменения и языки, которые идут в sitemap: обычно русская и казахская
-    pages: list[tuple[str, str, tuple[str, ...]]] = []
+    # Пути страниц без языка, дата их изменения, языки, которые идут в sitemap (обычно русская и казахская),
+    # и открыта ли страница для Google (GOOGLE_HH, GOOGLE_LIST_MIN)
+    pages: list[tuple[str, str, tuple[str, ...], bool]] = []
     today = now.date().isoformat()
 
-    def write(path: str, template: str, lastmod: str = today, ru_only: bool = False, **ctx) -> None:
+    def write(path: str, template: str, lastmod: str = today, ru_only: bool = False, google: bool = True,
+              **ctx) -> None:
         """Страница на всех языках: русская по path, казахская по kk/path. В ctx значения или функции от языка.
-        ru_only: казахская версия есть для людей, но каноническая у неё русская, и в sitemap идёт только русская."""
+        ru_only: казахская версия есть для людей, но каноническая у неё русская, и в sitemap идёт только русская.
+        google=False: страница закрыта от Google (noindex для googlebot) и есть только в sitemap-all.xml."""
         for lang, lang_env in envs.items():
             full = lang_path(lang, path)
             target = out / full / "index.html" if full else out / "index.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             values = {k: v(lang) if callable(v) else v for k, v in ctx.items()}
-            target.write_text(lang_env.get_template(template).render(path=full, page=path, ru_only=ru_only, **values),
-                              "utf-8")
-        pages.append((path, lastmod, ("ru",) if ru_only else tuple(envs)))
+            target.write_text(lang_env.get_template(template).render(path=full, page=path, ru_only=ru_only,
+                                                                     google_hidden=not google, **values), "utf-8")
+        pages.append((path, lastmod, ("ru",) if ru_only else tuple(envs), google))
 
     card_cache: dict[tuple[str, str], list] = {}
 
@@ -675,8 +688,10 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
                 ((out / full if full else out) / "cards.json").write_text(
                     json.dumps([card_row(v, lang) for v in items], ensure_ascii=False, separators=(",", ":")), "utf-8")
         day, three = fresh_counts(items, now)
-        write(path, "list.html", vacancies=items, total=len(items), cards=src, ids=ids, stats=pay_stats(items),
-              shift_stats=pay_stats(items, "day") if ctx.get("shifts_page") else None,
+        # Главная, города и все смены открыты всегда; списки внутри города — когда в них хватает вакансий
+        google = "/" not in path or len(items) >= GOOGLE_LIST_MIN
+        write(path, "list.html", google=google, vacancies=items, total=len(items), cards=src, ids=ids,
+              stats=pay_stats(items), shift_stats=pay_stats(items, "day") if ctx.get("shifts_page") else None,
               fresh=lambda lang: fresh_line(day, three, now, lang), **ctx)
 
     by_city: dict[str, list[Vacancy]] = defaultdict(list)
@@ -774,12 +789,13 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         # Разметка для Google Jobs только на русской странице: одна вакансия — одно объявление
         job = job_posting_ld(v, base_url, venue_store.lookup(venues, v))
         similar = similar_of(by_city_cat[(v.city, v.category)], place_in[v.id])
-        write(f"v/{v.id}", "vacancy.html", lastmod=v.posted_at[:10], ru_only=True, v=v, similar=similar, channels=tg_channels,
+        write(f"v/{v.id}", "vacancy.html", lastmod=v.posted_at[:10], ru_only=True, google=google_vacancy(v, job),
+              v=v, similar=similar, channels=tg_channels,
               pay_note=pay_note(v), job=lambda lang: job if lang == "ru" else None, nearby=nearby.get(v.id, 0),
               crumbs=lambda lang, v=v: vacancy_crumbs(v, base_url, lang, prof_of(v)))
 
     # Страница 404 и архив закрытых вакансий для неё: по ссылке на ушедшую вакансию она называет её и ведёт к похожим
-    parts = closed_parts(closed.load(data_dir), {v.id for v in vacancies}, {path for path, _, _ in pages})
+    parts = closed_parts(closed.load(data_dir), {v.id for v in vacancies}, {path for path, *_ in pages})
     if parts:
         (out / "closed").mkdir()
     for number, rows in parts.items():
@@ -805,13 +821,22 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         sealed = seal(admin_data(data_dir, vacancies, tg_channels, now), admin_password)
         (out / "admin" / "sealed.json").write_text(json.dumps(sealed), "utf-8")
     (out / "robots.txt").write_text(robots_txt(base_url, root), "utf-8")
-    (out / "sitemap.xml").write_text(env.get_template("sitemap.xml").render(pages=pages, lang_path=lang_path),
-                                     "utf-8")
+    # sitemap.xml — то, что ждём в индексе Google (его отправляет seo.yml, на него ссылается robots.txt);
+    # sitemap-all.xml — все страницы: по ней update.yml находит новые и снятые адреса для IndexNow (Bing и др.)
+    sitemap = env.get_template("sitemap.xml")
+    (out / "sitemap.xml").write_text(sitemap.render(pages=[p for p in pages if p[3]], lang_path=lang_path), "utf-8")
+    (out / "sitemap-all.xml").write_text(sitemap.render(pages=pages, lang_path=lang_path), "utf-8")
     # IndexNow (Bing, Yandex и др.): файл с ключом в корне подтверждает, что адреса присылаем мы (vacante/indexnow.py)
     (out / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, "utf-8")
     if base_url.startswith("https://") and "github.io" not in base_url:
         (out / "CNAME").write_text(base_url.removeprefix("https://") + "\n", "utf-8")
     return len(pages) * len(i18n.LANGS)
+
+
+def google_vacancy(v: Vacancy, job: str | None) -> bool:
+    """Открыта ли страница вакансии для Google: только с разметкой объявления (известен работодатель или текст
+    подробный, job_posting_ld) и не копия hh.kz, пока GOOGLE_HH выключен."""
+    return job is not None and (GOOGLE_HH or v.source != "hh")
 
 
 def robots_txt(base_url: str, root: str = "") -> str:

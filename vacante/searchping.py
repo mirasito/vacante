@@ -42,7 +42,7 @@ from urllib.parse import quote, urlparse
 
 import httpx
 
-from vacante.site.build import INDEXNOW_KEY
+from vacante.site.build import GOOGLE_HH, INDEXNOW_KEY
 
 SITE = os.environ.get("SITE_URL", "https://vacante.kz").rstrip("/")
 # Бесплатная квота Indexing API — 200 адресов в сутки. Прогонов 24 в сутки, по 8 за прогон в неё укладываемся
@@ -81,13 +81,12 @@ def split_urls(text: str) -> tuple[list[str], list[str]]:
 
 
 def google_order(urls: list[str]) -> list[str]:
-    """Для Google сначала свои вакансии: из Telegram и от работодателей, за ними вакансии hh.kz. Своих с разметкой
-    за прогон обычно меньше квоты, а в Google Jobs в декабре 2026 из 10 наших объявлений 9 были как раз страницами
-    вакансий hh: Google их берёт, и остаток квоты идёт на них. OLX не отправляем. Казахские версии не нужны:
-    каноническая у них русская страница."""
+    """Для Google только свои вакансии: из Telegram и от работодателей. Страницы вакансий hh.kz с декабря 2026
+    закрыты от Google (site/build.py, GOOGLE_HH): короткая копия объявления, которое он и так знает с hh.kz.
+    OLX не отправляем. Казахские версии не нужны: каноническая у них русская страница."""
     vacancies = [u for u in urls if "/v/" in u and "/kk/" not in u]
     own = [u for u in vacancies if not re.search(r"/v/(hh|olx)-", u)]
-    return own + [u for u in vacancies if "/v/hh-" in u]
+    return own + ([u for u in vacancies if "/v/hh-" in u] if GOOGLE_HH else [])
 
 
 def indexnow(client: httpx.Client, urls: list[str]) -> str:

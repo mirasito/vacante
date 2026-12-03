@@ -57,6 +57,17 @@ wait_for() {
     if grep -qE "$pattern" "$out/ui.xml"; then
       return 0
     fi
+    # Окно Android «… isn't responding» от системного приложения эмулятора (03.12: com.google.android.googlesdksetup)
+    # закрывает весь экран, и выбор города не виден. Закрываем его; если зависло наше приложение — это ошибка
+    if grep -qE "isn.t responding|не отвечает" "$out/ui.xml"; then
+      if grep -qE "text=\"[^\"]*(Vacante|$pkg)[^\"]*(isn.t responding|не отвечает)" "$out/ui.xml"; then
+        fail "приложение зависло: на экране «не отвечает»"
+      fi
+      echo "Системное окно «не отвечает» поверх приложения, закрываю"
+      grep -q 'text="Close app"' "$out/ui.xml" && tap_text "Close app" || tap_text "Закрыть приложение"
+      sleep 2
+      continue
+    fi
     if grep -q 'Нет связи с сервером' "$out/ui.xml"; then
       retries=$((retries + 1))
       ((retries <= 5)) || fail "приложение не загрузило вакансии: на экране «Нет связи с сервером»"

@@ -26,7 +26,7 @@ export const FORWARDED =
 export function scope(env, ctx) {
   if (!enabled(env)) return { env, ctx, flush: null };
   const tasks = [];
-  const scopedEnv = { ...env, botlog: [] };
+  const scopedEnv = { ...env, botlog: [], botlogGone: new Map() };
   const scopedCtx = {
     waitUntil(promise) {
       tasks.push(promise);
@@ -49,6 +49,16 @@ export function scope(env, ctx) {
       await flushLog(scopedEnv).catch((err) => console.warn(`переписка бота: ${err?.message ?? err}`));
     },
   };
+}
+
+/**
+ * Черновик удалён (отменил анкету, оказался соискателем): чата в вакансиях больше нет, и без этой записи
+ * последнее нажатие не дошло бы до сервера, а в админке остался бы «черновик, вопрос …». Статус: cancelled, seeker.
+ */
+export function noteGone(env, draft, status) {
+  if (!env.botlogGone) return;
+  const chat = draft.employer_chat;
+  env.botlogGone.set(chat, [...(env.botlogGone.get(chat) || []), { ...draft, status, step: null }]);
 }
 
 /** Что пришло от человека: сообщение или нажатая кнопка. */
@@ -199,7 +209,7 @@ export async function flushLog(env) {
   const { jobs, admins } = await employers(env, ids);
   const chats = [];
   for (const id of ids) {
-    const own = jobs.get(id);
+    const own = [...(env.botlogGone?.get(id) || []), ...(jobs.get(id) || [])].sort((a, b) => b.id - a.id);
     if (!own?.length || admins.has(id)) continue;
     const mine = entries.filter((e) => e.chat === id).sort((a, b) => a.at - b.at);
     const from = mine.find((e) => e.from)?.from;

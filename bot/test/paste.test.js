@@ -27,6 +27,16 @@ test("без подписей: должность первой строкой, �
   assert.equal(got.company, undefined);
 });
 
+test("адрес в конце строки с должностью не теряется", () => {
+  const v = parseVacancy("Требуется официант в кафе «Арман», Астана, ул. Кенесары 40. Зарплата 250 000 тг. График 2/2");
+  assert.equal(v.title, "Официант");
+  assert.equal(v.company, "кафе «Арман»");
+  assert.equal(v.address, "ул. Кенесары 40");
+  assert.equal(v.city, "astana");
+  // С подписью «Адрес:» — как раньше, целиком
+  assert.equal(parseVacancy("Требуется официант. Адрес: Астана, ул. Кенесары 40. Зарплата 250 000 тг.").address, "Астана, ул. Кенесары 40");
+});
+
 test("город словами, ссылки и что считать вставкой", () => {
   assert.equal(findCity("в Караганде"), "karaganda");
   assert.equal(findCity("Өскемен"), "ust-kamenogorsk");

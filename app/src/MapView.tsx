@@ -5,6 +5,9 @@
 // Одна метка — одно место (точка адреса) с числом вакансий, рядом стоящие собираются в кружок с суммой.
 // Нажали на метку — список вакансий этого места, нажали на вакансию — её страница в приложении (onOpen).
 // Дом из профиля и «Рядом со мной» только двигают карту: точки остаются на телефоне.
+// Карта — это лента одного города. Город в шапке карты, сменить его можно прямо здесь: списком из шапки
+// или нажатием на метку другого города (они стоят в центрах городов). Без этого казалось, что на карте
+// вакансии только Алматы, а в других городах их нет.
 import { type ComponentRef, useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -13,7 +16,7 @@ import type { Point } from './geo';
 import * as i18n from './i18n';
 import { Icon } from './icons';
 import type { Colors } from './theme';
-import type { Lang, Vacancy } from './types';
+import type { City, Lang, Vacancy } from './types';
 
 export const MAP_SUPPORTED = Platform.OS === 'web';
 
@@ -43,6 +46,7 @@ const TEXT = {
     retry: 'Ещё раз',
     zoomIn: 'Приблизить',
     zoomOut: 'Отдалить',
+    openCity: (name: string) => `Открыть карту: ${name}`,
   },
   kk: {
     title: 'Картадағы вакансиялар',
@@ -62,6 +66,7 @@ const TEXT = {
     retry: 'Қайталау',
     zoomIn: 'Жақындату',
     zoomOut: 'Алыстату',
+    openCity: (name: string) => `${name} картасын ашу`,
   },
 };
 
@@ -110,6 +115,12 @@ const PIN_CSS = `
 .vm-dark .leaflet-control-attribution{background:rgba(27,32,35,.8);color:#A3ADB3}
 .vm-dark .leaflet-control-attribution a{color:#8AF0FF}
 .vm-dark .vm-pin.group{background:#F2F5F6;color:#1B2023;border-color:#1B2023}
+.vm-city-wrap{background:none;border:0}
+.vm-city{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#1B2023;border:2px solid #08758C;
+  border-radius:999px;padding:7px 12px;font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.35);cursor:pointer}
+.vm-city b{color:#08758C}
+.vm-dark .vm-city{background:#22292D;color:#F2F5F6;border-color:#8AF0FF}
+.vm-dark .vm-city b{color:#8AF0FF}
 .leaflet-container{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 `;
 
@@ -134,8 +145,18 @@ function placesOf(items: Vacancy[]): Place[] {
   return [...byKey.values()];
 }
 
+const esc = (text: string) => text.replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
+
 export function MapView(props: {
   items: Vacancy[];
+  /** Город ленты: его вакансии на карте. */
+  city: City | undefined;
+  /** Все города: метки других городов и список «Выберите город». */
+  cities: City[];
+  /** Сменить город прямо на карте (тот же выбор, что в шапке ленты). */
+  onCity(slug: string): void;
+  /** Вакансии города ещё грузятся (только что сменили город). */
+  loading: boolean;
   lang: Lang;
   c: Colors;
   home: Point | null;
@@ -144,8 +165,9 @@ export function MapView(props: {
   /** «Рядом со мной»: место телефона или причина, почему его нет. */
   locate(): Promise<Point | string>;
 }) {
-  const { items, lang, c, home, onClose } = props;
+  const { items, city, cities, loading, lang, c, home, onClose } = props;
   const T = TEXT[lang];
+  const cityLabel = city ? i18n.cityName(city, lang) : '';
   const box = useRef<ComponentRef<typeof View>>(null);
   const map = useRef<Leaflet>(null);
   const layer = useRef<Leaflet>(null);
@@ -156,9 +178,20 @@ export function MapView(props: {
   const [place, setPlace] = useState<Place | null>(null);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
+  const [picking, setPicking] = useState(false);
   // Свежие колбэки для обработчиков Leaflet, которые создаются один раз
   const onOpen = useRef(props.onOpen);
   onOpen.current = props.onOpen;
+  /** Другой город: карта сразу встаёт на его центр, а когда придут его вакансии — на них. */
+  const switchCity = useRef<(ct: City) => void>(() => undefined);
+  switchCity.current = (ct: City) => {
+    setPicking(false);
+    setPlace(null);
+    if (ct.slug === city?.slug) return;
+    fitted.current = false;
+    if (ct.at) map.current?.setView(ct.at, 11);
+    props.onCity(ct.slug);
+  };
   const places = placesOf(items);
   const shown = places.reduce((n, p) => n + p.items.length, 0);
 
@@ -222,13 +255,14 @@ export function MapView(props: {
       const mk = L.marker([p.lat, p.lon], { icon, n, keyboard: true, title: T.here(n) });
       mk.on('click', () => {
         // Одна вакансия — сразу её страница, несколько — список места под картой
+        setPicking(false);
         if (p.items.length === 1) onOpen.current(p.items[0]);
         else setPlace(p);
       });
       return mk;
     });
     group.addLayers(markers);
-    if (!fitted.current && markers.length) {
+    if (!fitted.current && markers.length && !loading) {
       fitted.current = true;
       const lats = places.map((p) => p.lat).sort((a, b) => a - b);
       const lons = places.map((p) => p.lon).sort((a, b) => a - b);
@@ -240,6 +274,23 @@ export function MapView(props: {
     // Догрузились ещё страницы: открытое место берём из новых, иначе дозагруженные вакансии по этому адресу не видны
     setPlace((p) => (p ? places.find((x) => x.lat === p.lat && x.lon === p.lon) ?? null : null));
   }, [state, items]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Остальные города — метками в их центрах: «Астана 2518», нажатие открывает карту этого города
+  useEffect(() => {
+    const L = (window as unknown as { L?: Leaflet }).L;
+    const m = map.current;
+    if (state !== 'ready' || !L || !m) return;
+    const marks = cities
+      .filter((ct) => ct.at && ct.slug !== city?.slug)
+      .map((ct) => {
+        const name = i18n.cityName(ct, lang);
+        const icon = L.divIcon({ className: 'vm-city-wrap', html: `<span class="vm-city">${esc(name)} <b>${ct.count}</b></span>`, iconSize: [0, 0] });
+        return L.marker(ct.at, { icon, keyboard: true, title: T.openCity(name), zIndexOffset: -1000 })
+          .on('click', () => switchCity.current(ct))
+          .addTo(m);
+      });
+    return () => marks.forEach((mk: Leaflet) => mk.remove());
+  }, [state, cities, city?.slug, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Дом из профиля — домиком на карте
   useEffect(() => {
@@ -282,10 +333,23 @@ export function MapView(props: {
           <Icon name="back" color={c.ink} />
         </Pressable>
         <View style={styles.titleBox}>
-          <Text style={[styles.title, { color: c.ink }]} accessibilityRole="header">
-            {T.title}
-          </Text>
-          <Text style={[styles.sub, { color: c.quiet }]}>{note || T.onMap(shown, items.length)}</Text>
+          {/* Город карты, как в шапке ленты: нажатие — список городов */}
+          <Pressable
+            onPress={() => {
+              setPlace(null);
+              setPicking((p) => !p);
+            }}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={`${cityLabel}. ${i18n.t(lang, 'chooseCity')}`}
+            style={styles.cityButton}
+          >
+            <Text style={[styles.title, styles.cityName, { color: c.ink }]} numberOfLines={1}>
+              {cityLabel || T.title}
+            </Text>
+            <Icon name="down" color={c.faint} size={18} />
+          </Pressable>
+          <Text style={[styles.sub, { color: c.quiet }]}>{note || (loading ? i18n.t(lang, 'loading') : T.onMap(shown, items.length))}</Text>
         </View>
         <Pressable
           onPress={() => void near()}
@@ -308,9 +372,38 @@ export function MapView(props: {
               </Pressable>
             ) : null}
           </View>
-        ) : !shown ? (
+        ) : !shown && !loading ? (
           <View style={[styles.empty, { backgroundColor: c.card }]}>
             <Text style={[styles.sub, { color: c.ink }]}>{T.none}</Text>
+          </View>
+        ) : null}
+        {picking ? (
+          <View style={[styles.sheet, { backgroundColor: c.card, borderColor: c.line }]}>
+            <View style={styles.sheetHead}>
+              <View style={styles.titleBox}>
+                <Text style={[styles.sheetTitle, { color: c.ink }]}>{i18n.t(lang, 'chooseCity')}</Text>
+              </View>
+              <Pressable onPress={() => setPicking(false)} hitSlop={10} accessibilityRole="button" accessibilityLabel={i18n.t(lang, 'close')}>
+                <Icon name="close" color={c.quiet} size={20} />
+              </Pressable>
+            </View>
+            <ScrollView style={styles.sheetList} contentContainerStyle={styles.sheetListInner}>
+              {cities.map((ct) => (
+                <Pressable
+                  key={ct.slug}
+                  onPress={() => switchCity.current(ct)}
+                  accessibilityRole="button"
+                  {...({ 'aria-current': ct.slug === city?.slug ? 'true' : undefined } as object)}
+                  style={[styles.row, styles.cityRow, { borderColor: c.line }]}
+                >
+                  <Icon name="pin" color={ct.slug === city?.slug ? c.accent : c.faint} size={18} />
+                  <Text style={[styles.rowTitle, styles.cityRowName, { color: c.ink }]} numberOfLines={1}>
+                    {i18n.cityName(ct, lang)}
+                  </Text>
+                  <Text style={[styles.sub, { color: c.quiet }]}>{i18n.count(ct.count, lang)}</Text>
+                </Pressable>
+              ))}
+            </ScrollView>
           </View>
         ) : null}
         {place ? (
@@ -367,6 +460,10 @@ const styles = StyleSheet.create({
   titleBox: { flex: 1, minWidth: 0 },
   title: { fontSize: 18, fontWeight: '700' },
   sub: { fontSize: 13, lineHeight: 18 },
+  cityButton: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', maxWidth: '100%' },
+  cityName: { flexShrink: 1 },
+  cityRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  cityRowName: { flex: 1 },
   near: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
   nearText: { fontSize: 14, fontWeight: '600' },
   mapArea: { flex: 1, position: 'relative' },

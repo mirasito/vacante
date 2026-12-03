@@ -164,7 +164,7 @@ def test_build_writes_app_feed_by_city(tmp_path):
     build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
     import json
     index = json.loads((out / "app" / "data" / "index.json").read_text("utf-8"))
-    assert index["cities"] == [{"slug": "astana", "name": "Астана", "name_kk": "Астана", "count": 1}]
+    assert index["cities"] == [{"slug": "astana", "name": "Астана", "name_kk": "Астана", "count": 1, "at": [51.128, 71.4304]}]
     # Профессии для анкеты: частые в вакансиях первыми, с казахскими названиями
     assert index["roles"][0] == {"title": "Бариста", "title_kk": "Бариста", "category": "horeca",
                                  "key": site.appfeed.role_key("Бариста")}
@@ -610,6 +610,34 @@ def test_map_view_on_lists_with_points_and_link_from_vacancy_page(tmp_path, monk
     page = (out / "v" / "chan-1" / "index.html").read_text("utf-8")
     assert 'href="/almaty/#map=chan-1"' in page and "Рядом, в пределах 1 км, ещё 1 вакансия." in page
     assert 'href="/almaty/#map=chan-4"' not in (out / "v" / "chan-4" / "index.html").read_text("utf-8")
+
+
+def test_city_map_shows_other_cities_and_links_to_the_whole_country(tmp_path):
+    # Карта Алматы — только вакансии Алматы: остальные города на ней метками со ссылкой на их карту,
+    # под картой ссылка на карту всей страны (раньше казалось, что в других городах вакансий на карте нет)
+    posts = [RawPost("telegram", "chan", i, f"https://t.me/chan/{i}", f"Требуется официант, 250 000 тг, №{i}",
+                     datetime(2026, 10, 27, i, tzinfo=timezone.utc), city) for i, city in
+             enumerate(["almaty", "almaty", "astana", "shymkent"], 1)]
+    items = [parse_post(p) for p in posts]
+    for v, (lat, lon) in zip(items, [(43.2380, 76.9450), (43.2400, 76.9400), (51.1280, 71.4304), (42.3155, 69.5869)]):
+        v.lat, v.lon, v.geo = lat, lon, "osm"
+    save_vacancies(tmp_path / "data", items)
+    out = tmp_path / "public"
+    build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
+    city = (out / "almaty" / "index.html").read_text("utf-8")
+    others = json.loads(city.split('id="map-cities">', 1)[1].split("</script>", 1)[0])
+    assert sorted(others, key=lambda c: c["name"]) == [{"name": "Астана", "n": 1, "at": [51.128, 71.4304], "url": "/astana/#map"},
+                      {"name": "Шымкент", "n": 1, "at": [42.3155, 69.5869], "url": "/shymkent/#map"}]
+    assert "На карте только Алматы." in city and 'href="/#map">Все города на карте →' in city
+    assert '<nav class="chips" id="cities"' in city
+    kk = (out / "kk" / "almaty" / "index.html").read_text("utf-8")
+    assert '"url": "/kk/astana/#map"' in kk and "Картада тек" in kk and 'href="/kk/#map">Барлық қалалар картада →' in kk
+    # Карта всей страны: все города и так на ней, меток городов и ссылки нет
+    home = (out / "index.html").read_text("utf-8")
+    assert 'id="map-view"' in home and 'id="map-cities"' not in home and "Все города на карте" not in home
+    # Приложение: у городов в index.json центр, по нему на карте приложения стоят метки других городов
+    index = json.loads((out / "app" / "data" / "index.json").read_text("utf-8"))
+    assert {c["slug"]: c["at"] for c in index["cities"]}["astana"] == [51.128, 71.4304]
 
 
 def test_map_hidden_when_no_vacancy_has_a_point(tmp_path):

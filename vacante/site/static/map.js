@@ -4,6 +4,7 @@
 // в кружок с суммой. Под картой — вакансии той части карты, что на экране.
 // Подложка — тайлы OpenStreetMap (адрес в data-tiles из build.MAP_TILES), подпись «© OpenStreetMap» всегда на карте.
 // «Рядом со мной» берёт место у браузера и только двигает карту: место не сохраняется и никуда не уходит.
+// На карте города остальные города стоят метками с числом вакансий (map-cities в list.html): нажатие — их карта.
 (function () {
   'use strict';
   const L = window.L;
@@ -34,6 +35,26 @@
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2],
     });
+  }
+
+  // Другой город на карте города: название и сколько там вакансий, нажатие открывает его карту.
+  // Метка размером 0×0, а подпись сдвинута на половину своей ширины: так центр подписи стоит в центре города
+  function cityIcon(c) {
+    const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
+    return L.divIcon({
+      className: 'city-wrap',
+      html: `<span class="city-pin">${esc(c.name)}${c.n == null ? '' : ` <b>${c.n}</b>`}</span>`,
+      iconSize: [0, 0],
+    });
+  }
+  function addCities() {
+    const data = $('map-cities');
+    if (!data) return;
+    for (const c of JSON.parse(data.textContent)) {
+      L.marker(c.at, { icon: cityIcon(c), keyboard: true, title: fill(T.city, { city: c.name }), zIndexOffset: -1000 })
+        .on('click', () => location.assign(c.url))
+        .addTo(map);
+    }
   }
 
   // Вакансии с одной точкой — одно место, в порядке списка (сначала «🔥 Срочно», дальше как отсортировано)
@@ -140,6 +161,7 @@
       iconCreateFunction: clusterIcon,
     });
     map.addLayer(layer);
+    addCities();
     map.on('moveend', () => { if (!place) { shown = STEP; drawArea(); } });
     map.on('dragstart zoomstart', () => { if (place) { place = null; shown = STEP; } });
     // «Рядом со мной» поверх карты, справа сверху

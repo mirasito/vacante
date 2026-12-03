@@ -11,7 +11,7 @@
     <input id="q" type="search" placeholder="{{ t("Должность, например «официант»") }}" aria-label="{{ t("Поиск по должности") }}" autocomplete="off">
   </div>
   {% set tail = SHIFTS ~ "/" if shifts_page else "" %}
-  <nav class="chips" aria-label="{{ t("Города") }}">
+  <nav class="chips" id="cities" aria-label="{{ t("Города") }}">
     <a class="chip{% if not city %} on{% endif %}"{% if not city %} aria-current="page"{% endif %} href="{{ home }}/{{ tail }}">{{ t("Все города") }}</a>
     {% for slug, n in city_counts[:8] %}
     <a class="chip{% if city == slug %} on{% endif %}"{% if city == slug %} aria-current="page"{% endif %} href="{{ home }}/{{ slug }}/{% if slug in shift_cities %}{{ tail }}{% endif %}">{{ city_name(slug) }}{% if not shifts_page %} <small>{{ n }}</small>{% endif %}</a>
@@ -109,6 +109,12 @@
   data-css="{{ root }}/static/leaflet.css" data-js="{{ root }}/static/leaflet.js" data-app="{{ root }}/static/map.js">
   <div id="map" class="map"></div>
   <p id="map-note" class="note"></p>
+  {# Карта города — только его вакансии. Остальные города стоят на ней метками (static/map.js), а ссылка ниже
+     ведёт на карту всей страны: иначе казалось, что в других городах вакансий на карте нет #}
+  {% if city %}
+  <p class="note map-country">{{ t("На карте только {city}.", city=city_name(city)) }} <a href="{{ home }}/{{ tail }}#map">{{ t("Все города на карте →") }}</a></p>
+  <script type="application/json" id="map-cities">[{% for slug, n in all_cities if slug != city and slug in CITY_CENTRES and (not shifts_page or slug in shift_cities) %}{% if not loop.first %},{% endif %}{{ {"name": city_name(slug), "n": none if shifts_page else n, "at": CITY_CENTRES[slug], "url": home ~ "/" ~ slug ~ "/" ~ tail ~ "#map"} | tojson }}{% endfor %}]</script>
+  {% endif %}
   <div class="map-head"><h2 id="map-head" aria-live="polite"></h2><button type="button" id="map-all" class="toggle" hidden>{{ t("Показать все на карте") }}</button></div>
   <div id="map-list" class="list"></div>
   <button type="button" id="map-more" class="show-more" hidden>{{ t("Показать ещё") }}</button>
@@ -123,6 +129,7 @@
     "rest": t("Ещё {n} — списком под картой"), "loading": t("Загружаем карту…"),
     "failed": t("Не удалось загрузить карту: проверьте интернет и попробуйте ещё раз."),
     "zoomIn": t("Приблизить"), "zoomOut": t("Отдалить"), "back": t("Все вакансии этой части карты"),
+    "city": t("{city}: карта вакансий"),
   } | tojson }}</script>
 </section>
 {% endif %}
@@ -381,6 +388,8 @@
     if (onMap && scroll) views.parentElement.scrollIntoView({ behavior: scroll, block: 'start' });
     const hash = onMap ? (focus ? `#map=${focus}` : '#map') : '';
     if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
+    // Другой город из ряда над поиском открывается так же: картой, если смотрели карту
+    document.querySelectorAll('#cities a').forEach((a) => { a.hash = onMap ? 'map' : ''; });
     if (!onMap) return render();
     $('map-note').textContent = JSON.parse($('map-texts').textContent).loading;
     if (typeof window.ym === 'function') window.ym({{ metrika_id or 0 }}, 'reachGoal', 'map');

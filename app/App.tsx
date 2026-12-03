@@ -785,10 +785,12 @@ function Main() {
   // Кнопка «Смены» стоит отдельно от «Фильтров», но тоже сужает ленту
   const filters = filterCount(filter) + (filter.shift ? 1 : 0);
   const sheetFilters = filterCount(filter);
-  // С фильтром, сферой или «Рядом с домом» ищем по всему городу, а не по загруженным страницам
+  // С фильтром, сферой, «Рядом с домом» или на карте ищем по всему городу, а не по загруженным страницам.
+  // Город сменили (в том числе прямо на карте): догружаем, когда пришла его первая страница
+  const loaded = !!feed;
   useEffect(() => {
-    if (total && (filtersOpen || filters || near || prefs.cat)) void loadAll();
-  }, [total, filtersOpen, filters, near, prefs.cat, loadAll]);
+    if (total && loaded && (mapOpen || filtersOpen || filters || near || prefs.cat)) void loadAll();
+  }, [total, loaded, mapOpen, filtersOpen, filters, near, prefs.cat, loadAll]);
   const reason = useCallback((v: Vacancy) => why(v, prefs.want, kmFromHome(homePoint, v), lang), [prefs.want, homePoint, lang]);
   // На карте те же сфера, фильтры и «Рядом с домом», что в ленте, но и уже просмотренные: пропадают только скрытые
   const mapItems = useMemo(
@@ -796,11 +798,8 @@ function Main() {
       mapOpen ? (filter.roles?.length ? withExtra : (feed ?? [])).filter((v) => seen[v.id] !== 'l' && inCategory(v) && isNear(v)) : [],
     [mapOpen, feed, withExtra, filter.roles, seen, inCategory, isNear],
   );
-  const openMap = () => {
-    setMapOpen(true);
-    // Карта показывает весь город, а не только загруженные страницы ленты
-    void loadAll();
-  };
+  // Карта показывает весь город, а не только загруженные страницы ленты: догружает эффект выше
+  const openMap = () => setMapOpen(true);
 
   /** «Рядом со мной»: место телефона, округлённое до ~100 м, остаётся только на телефоне. */
   const locate = async () => {
@@ -1321,7 +1320,22 @@ function Main() {
         <Modal visible={mapOpen} animationType="slide" onRequestClose={() => setMapOpen(false)} {...dialogName(lang === 'kk' ? 'Картадағы вакансиялар' : 'Вакансии на карте')}>
           <ModalArea>
             {mapOpen ? (
-              <MapView items={mapItems} lang={lang} c={c} home={homePoint} onOpen={setOpen} onClose={() => setMapOpen(false)} locate={locate} />
+              <MapView
+                items={mapItems}
+                city={cityInfo}
+                cities={index?.cities ?? []}
+                onCity={(slug) => {
+                  haptic();
+                  setPref({ city: slug });
+                }}
+                loading={!feed}
+                lang={lang}
+                c={c}
+                home={homePoint}
+                onOpen={setOpen}
+                onClose={() => setMapOpen(false)}
+                locate={locate}
+              />
             ) : null}
           </ModalArea>
         </Modal>

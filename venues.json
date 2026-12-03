@@ -176,7 +176,7 @@
   "telegram": "arabicacoffee",
   "website": "https://www.arabicacoffee.kz/",
   "source": "https://2gis.kz/aktau/firm/70000001062335875",
-  "avatar_checked_at": "2026-11-26T16:44:46+00:00",
+  "avatar_checked_at": "2026-12-03T17:43:39+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -6672,6 +6672,21 @@
    "website"
   ],
   "avatar": "7525fbfe8f2dee75.jpg",
+  "avatar_source": "website"
+ },
+ "almaty:4service holdings gmbh": {
+  "name": "4Service Holdings GmbH",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T17:43:38+00:00",
+  "website": "https://4service.company/",
+  "source": "https://2gis.kz/almaty/firm/70000001105175450",
+  "avatar_checked_at": "2026-12-03T17:43:39+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "acbf6fc19974ccc5.jpg",
   "avatar_source": "website"
  },
  "almaty:4you": {
@@ -18194,6 +18209,22 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:kimex": {
+  "name": "Kimex",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T17:43:38+00:00",
+  "instagram": "kimex_grazie",
+  "website": "https://kimex.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940001689593",
+  "avatar_checked_at": "2026-12-03T17:43:39+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "8f905230435dffc5.jpg",
+  "avatar_source": "website"
  },
  "almaty:kinetica group": {
   "name": "Kinetica Group",
@@ -53107,6 +53138,13 @@
    "website"
   ]
  },
+ "astana:kumuri": {
+  "name": "Kumuri",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T17:43:38+00:00"
+ },
  "astana:kz construction": {
   "name": "Kz construction",
   "city": "astana",
@@ -59233,6 +59271,15 @@
   "status": "found",
   "v": 3,
   "checked_at": "2026-11-15T14:42:09+00:00",
+  "instagram": "yummy_maki_",
+  "source": "https://2gis.kz/astana/firm/70000001044508870"
+ },
+ "astana:yummy maki": {
+  "name": "Yummy Maki",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T17:43:38+00:00",
   "instagram": "yummy_maki_",
   "source": "https://2gis.kz/astana/firm/70000001044508870"
  },
@@ -83765,6 +83812,13 @@
   "avatar": "ca31b3eb6c81d9c1.jpg",
   "avatar_source": "website"
  },
+ "kostanay:аква маркет2": {
+  "name": "Аква маркет2",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T17:43:38+00:00"
+ },
  "kostanay:акпан кост": {
   "name": "Акпан-Кост",
   "city": "kostanay",
@@ -96465,6 +96519,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T18:42:42+00:00"
+ },
+ "shymkent:pakko group": {
+  "name": "Pakko Group",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-03T17:43:38+00:00"
  },
  "shymkent:pat & co": {
   "name": "Pat & Co",

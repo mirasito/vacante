@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T04:02:24+00:00",
+ "updated_at": "2026-12-03T04:57:53+00:00",
  "reviews": {
   "rabotaalmatyyyy-15229": {
    "verdict": "approve",
@@ -28777,6 +28777,68 @@
    "verdict": "reject",
    "at": "2026-12-03T04:02:24+00:00",
    "reason": "Банковский кассир (пересчёт наличности), офисная"
+  },
+  "rabota4aktobe-2235": {
+   "verdict": "approve",
+   "at": "2026-12-03T04:57:53+00:00",
+   "fields": {
+    "title": "Рабочий склада",
+    "employer": "JadyraS",
+    "address": "ул. Братьев Жубановых, 284"
+   }
+  },
+  "rabota4atyrau-2226": {
+   "verdict": "approve",
+   "at": "2026-12-03T04:57:53+00:00",
+   "fields": {
+    "title": "Кассир, оператор",
+    "employer": "Ресторан «Tubeteika»",
+    "address": "ул. Беимбета Майлина, 89А"
+   }
+  },
+  "rabota4pavlodar-2165": {
+   "verdict": "reject",
+   "at": "2026-12-03T04:57:53+00:00",
+   "reason": "«Минималка по закону» вместо зарплаты, нет адреса"
+  },
+  "rabota4kostanay-2625": {
+   "verdict": "approve",
+   "at": "2026-12-03T04:57:53+00:00",
+   "fields": {
+    "title": "Рабочий по благоустройству (механизатор)",
+    "employer": "Капитал групп союз",
+    "address": "ул. Камшат Доненбаевой, 93"
+   }
+  },
+  "rabota4kostanay-2624": {
+   "verdict": "approve",
+   "at": "2026-12-03T04:57:53+00:00",
+   "fields": {
+    "employer": "СК «Номад Строй»",
+    "address": "пр. Абая, 1Л"
+   }
+  },
+  "rabota_uralsk-74842": {
+   "verdict": "reject",
+   "at": "2026-12-03T04:57:53+00:00",
+   "reason": "Мало сведений: нет зарплаты и названия магазина, адрес только район"
+  },
+  "rabota4taraz-1495": {
+   "verdict": "approve",
+   "at": "2026-12-03T04:57:53+00:00",
+   "fields": {
+    "employer": "Лаунж-бар «Мята Platinum»",
+    "address": "ул. Комратова, 69"
+   }
+  },
+  "rabota4taraz-1496": {
+   "verdict": "approve",
+   "at": "2026-12-03T04:57:53+00:00",
+   "fields": {
+    "title": "Техничка",
+    "employer": "ТЦ «Даниял-Даму»",
+    "address": "ул. Бауыржана Момышулы, 37Г"
+   }
   }
  }
 }

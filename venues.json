@@ -91658,6 +91658,19 @@
    "website"
   ]
  },
+ "semey:казхимтехснаб": {
+  "name": "Казхимтехснаб",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-03T01:42:42+00:00",
+  "website": "http://kazhim.kz/",
+  "source": "https://2gis.kz/semej/firm/70000001052434698",
+  "avatar_checked_at": "2026-12-03T01:42:43+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "semey:казына": {
   "name": "Казына",
   "city": "semey",
@@ -91707,6 +91720,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-29T00:43:40+00:00"
+ },
+ "semey:канапиева карлыгаш курмашевна": {
+  "name": "ИП Канапиева Карлыгаш Курмашевна",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-03T01:42:42+00:00"
  },
  "semey:канцеров": {
   "name": "Канцеров",

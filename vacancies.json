@@ -1,5 +1,76 @@
 [
  {
+  "id": "astana_job_vakansii-131397",
+  "title": "Менеджер по продажам",
+  "category": "retail",
+  "city": "astana",
+  "salary_min": 250000,
+  "salary_max": null,
+  "salary_period": "month",
+  "schedule": null,
+  "perks": [
+   "Бонусы",
+   "Можно студентам"
+  ],
+  "employer": null,
+  "text": "✅ Orda Academy\n📌 Сату маманы\n\n💰 Жалақы: 250.000 тг. бастап + бонустық жүйе\n🕛 Жұмыс уақыты: 13:00–21:00\n📆 Студенттерге сабақтан кейін жұмыс істеуге ыңғайлы, гибкий график!\n🎯 Даму және мансаптық өсу мүмкіндігі бар\n\n📋 Талаптар\n– Жасы: 17–21 жас\n– Жауапкершілік және үйренуге дайын болу\n– Тәжірибе қажет емес — бәрін үйретеміз!\n\n📲 Толығырақ байланыс телефоны бойынша\n — Мадина",
+  "source": "telegram",
+  "source_url": "https://t.me/astana_job_vakansii/131397",
+  "posted_at": "2026-12-03T10:58:03+00:00",
+  "fingerprint": "6ff1d7c85a54efce",
+  "also_seen_in": [],
+  "address": null,
+  "top_until": null,
+  "title_kk": null,
+  "contact": [
+   "phone"
+  ],
+  "lat": null,
+  "lon": null,
+  "geo": null,
+  "approx": false,
+  "shift_date": null,
+  "shift_time": null,
+  "need": null,
+  "employer_hh": null,
+  "checked_at": null
+ },
+ {
+  "id": "almaty_rabota01-26171",
+  "title": "Грузчик, Курьер",
+  "category": "warehouse",
+  "city": "almaty",
+  "salary_min": 11000,
+  "salary_max": 13750,
+  "salary_period": "day",
+  "schedule": "ночные смены",
+  "perks": [
+   "Ежедневная оплата"
+  ],
+  "employer": "ZAMMLER",
+  "text": "В компании ZAMMLER и SULPAK\nТребуются\nГрузчики\n\nОбязанности\n— Сортировка и упаковка товаров\n— Приёмка и проверка товара на складе\n— Подготовка товаров к транспортировке\n— Разгрузка и погрузка автомобилей\n— Сканирование и передача грузов курьерским службам\n\nТребования\n— Возраст от 18 лет\n— Ответственность и готовность к физической работе\n\nУсловия\n— Заработная плата: от 11 000 до 13 750 ₸ за смену\n— Ежедневная оплата\n— Сменный график\n— Дневные смены: с 08:00 до 20:00\n— Ночные смены: с 20:00 до 08:00\n\nКонтакты\nАдрес офиса ZAMMLER: г. Алматы, пр. Назарбаева, 28/3\nАдрес центрального офиса SULPAK: г. Алматы, пр. Жибек Жолы, 135, блок 2–3, 6-й этаж\nМесто работы: склады ZAMMLER и SULPAK, г. Алматы\nТелефон\nInstagram ZAMMLER\nInstagram SULPAK",
+  "source": "telegram",
+  "source_url": "https://t.me/almaty_rabota01/26171",
+  "posted_at": "2026-12-03T10:57:48+00:00",
+  "fingerprint": "00dfc6871f7be506",
+  "also_seen_in": [],
+  "address": "пр. Назарбаева, 28/3",
+  "top_until": null,
+  "title_kk": null,
+  "contact": [
+   "phone"
+  ],
+  "lat": 43.2745,
+  "lon": 76.9461,
+  "geo": "osm",
+  "approx": false,
+  "shift_date": null,
+  "shift_time": null,
+  "need": null,
+  "employer_hh": null,
+  "checked_at": null
+ },
+ {
   "id": "almatyrabota1-21452",
   "title": "Кальянщик",
   "category": "horeca",

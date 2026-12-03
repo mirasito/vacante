@@ -200,11 +200,13 @@ def monthly_label(v: Vacancy, lang: str = "ru") -> str | None:
 
 def search_text(v: Vacancy, lang: str = "ru") -> str:
     """По чему ищет строка поиска на странице списка: должность, заведение, условия и начало текста.
-    На казахской версии ещё казахское название и условия: ищут и «даяшы», и «официант»."""
-    extra = [i18n.title(v, lang), " ".join(i18n.perk(p, lang) for p in v.perks)] if lang == "kk" else []
-    parts = [v.title, *extra, v.employer or "", v.schedule or "", v.address or "", " ".join(v.perks),
-             v.text[:SEARCH_TEXT]]
-    return " ".join(parts).lower()
+    На казахской версии ещё казахское название и условия: ищут и «даяшы», и «официант».
+    Должность отделена « | »: слова для исправления опечаток (static/typos.js) берутся только из должностей,
+    иначе «сиделка» в городе без сиделок исправляется на «сделка» из текста объявления."""
+    titles = [v.title, i18n.title(v, lang)] if lang == "kk" else [v.title]
+    rest = [" ".join(i18n.perk(p, lang) for p in v.perks)] if lang == "kk" else []
+    parts = [*rest, v.employer or "", v.schedule or "", v.address or "", " ".join(v.perks), v.text[:SEARCH_TEXT]]
+    return (" ".join(titles) + " | " + " ".join(parts)).lower()
 
 
 def plural(n: int, one: str, few: str, many: str, lang: str = "ru") -> str:

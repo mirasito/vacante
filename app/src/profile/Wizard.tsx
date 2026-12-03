@@ -24,6 +24,7 @@ import { siteSignedIn } from '../session';
 import type { Want } from '../feed';
 import type { Colors } from '../theme';
 import type { Index, Lang } from '../types';
+import { near } from '../typos';
 import { Bar, Button, Check, Chip, Field, styles as ui } from '../ui';
 import { HomeStep, type HomeDraft } from './Home';
 import { kzPhone, PhoneStep } from './Phone';
@@ -420,14 +421,13 @@ function Roles({ c, lang, index, draft, set }: { c: Colors; lang: Lang; index: I
   const all = index?.roles ?? [];
   const name = (title: string) => (lang === 'kk' ? all.find((r) => r.title === title)?.title_kk ?? title : title);
   const q = query.trim().toLowerCase();
-  const found = useMemo(
-    () =>
-      all
-        .filter((r) => !draft.roles.includes(r.title))
-        .filter((r) => !q || r.title.toLowerCase().includes(q) || r.title_kk.toLowerCase().includes(q))
-        .slice(0, q ? 30 : 24),
-    [all, draft.roles, q],
-  );
+  // Точных совпадений нет: ищем с опечатками («афицант» → «Официант»), каждое слово запроса похоже на слово профессии
+  const found = useMemo(() => {
+    const free = all.filter((r) => !draft.roles.includes(r.title));
+    const exact = free.filter((r) => !q || r.title.toLowerCase().includes(q) || r.title_kk.toLowerCase().includes(q));
+    const list = exact.length || !q ? exact : free.filter((r) => q.split(/\s+/).every((w) => near(w, `${r.title} ${r.title_kk}`)));
+    return list.slice(0, q ? 30 : 24);
+  }, [all, draft.roles, q]);
   const toggle = (title: string) => {
     if (draft.roles.includes(title)) {
       set({ roles: draft.roles.filter((r) => r !== title) });

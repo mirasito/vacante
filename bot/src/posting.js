@@ -8,7 +8,7 @@ import * as shift from "./shift.js";
 import { FIELD_NAMES, tidyJob } from "./tidy.js";
 import { answerCallback, edit, screen, send, tg } from "./telegram.js";
 import { postPay } from "./payments.js";
-import { freeText } from "./botlog.js";
+import { freeText, noteGone } from "./botlog.js";
 
 const postIntro = (price) =>
   `Нет текста — ответьте на вопросы ниже, это пара минут. Вакансия выйдет${price ? ` за ${job.money(price)}` : ""} ` +
@@ -72,7 +72,7 @@ export async function pasteInto(env, draft, text, fromFile = false) {
   return { draft: next, found: Object.keys(found).length };
 }
 
-const PASTED = "✍️ Заполнил анкету из вашего текста. Осталось ответить на пару вопросов, а в конце проверить карточку.";
+const PASTED = "✍️ Заполнил анкету из вашего текста. Если чего-то не хватит, спрошу, а в конце покажу карточку для проверки.";
 const FROM_FILE = "📄 Заполнил анкету из вашего файла. Если чего-то не хватило, спрошу, а в конце покажу карточку для проверки.";
 const NOTHING_IN_FILE = "Прочитал файл, но не нашёл в нём вакансии. Вставьте текст сообщением или ответьте на вопрос.";
 
@@ -204,6 +204,7 @@ export async function postButton(env, q, ctx) {
   if (q.data === "jobseeker") {
     // Анкету открыл соискатель: черновик убираем, считаем и показываем, где искать работу
     await env.DB.prepare("DELETE FROM jobs WHERE id = ?").bind(draft.id).run();
+    noteGone(env, draft, "seeker");
     await endDialog(env, chatId);
     await env.DB.prepare(
       `INSERT INTO role_switches (day, came_from, n) VALUES (date('now', '+5 hours'), ?, 1)
@@ -213,6 +214,7 @@ export async function postButton(env, q, ctx) {
   }
   if (q.data === "jobcancel") {
     await env.DB.prepare("DELETE FROM jobs WHERE id = ?").bind(draft.id).run();
+    noteGone(env, draft, "cancelled");
     await endDialog(env, chatId);
     return edit(env, chatId, messageId, "Отменили. Разместить вакансию заново: /vacancy");
   }
@@ -364,6 +366,7 @@ export async function resumeButton(env, q) {
   await answerCallback(env, q);
   if (action === "jobdrop") {
     await env.DB.prepare("DELETE FROM jobs WHERE id = ?").bind(draft.id).run();
+    noteGone(env, draft, "cancelled");
     await endDialog(env, chatId);
     return edit(env, chatId, q.message.message_id, "Хорошо, убрал анкету. Если понадобятся сотрудники: /employer");
   }

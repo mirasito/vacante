@@ -142,6 +142,17 @@ def test_admin_page_and_data(tmp_path):
     assert admin["by_city"] == [["Алматы", 1]]
     assert [s["city"] for s in admin["bot"]["subscribers"]] == ["Алматы", "Весь Казахстан"]
     assert [a["city"] for a in admin["autopost"]] == ["Астана", "Алматы"]
+    assert not any(a["capped"] for a in admin["autopost"])
+
+
+def test_admin_marks_autopost_count_at_the_memory_limit(tmp_path):
+    from vacante import autopost
+    from vacante.site import admin as admin_site
+    assert admin_site.AUTOPOST_KEEP == autopost.KEEP
+    (tmp_path / "posted.json").write_text(json.dumps({"astana": {"ids": [f"a-{i}" for i in range(autopost.KEEP)],
+                                                                 "titles": ["Повар"] * autopost.KEEP, "last_at": None}}), "utf-8")
+    data = admin_site.admin_data(tmp_path, [], {"astana": "https://t.me/vacanteastana"}, NOW)
+    assert (data["autopost"][0]["count"], data["autopost"][0]["capped"]) == (autopost.KEEP, True)
 
 
 def test_admin_has_no_data_without_password(tmp_path):

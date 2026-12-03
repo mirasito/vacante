@@ -8,6 +8,7 @@ import { copyText, openUrl } from '../platform';
 import type { Colors } from '../theme';
 import type { Lang } from '../types';
 import { Button } from '../ui';
+import { kaspiNumber } from './kaspi';
 
 const T = {
   ru: {
@@ -66,11 +67,11 @@ export function PayBox(props: {
   return (
     <View style={[styles.pay, { backgroundColor: c.soft, borderColor: c.line }]}>
       <Text style={[styles.small, { color: c.quiet }]}>Kaspi</Text>
-      <Pressable onPress={() => copy(props.kaspi)} accessibilityRole="button" style={styles.copyRow}>
+      <Pressable onPress={() => copy(kaspiNumber(props.kaspi))} accessibilityRole="button" style={styles.copyRow}>
         <Text style={[styles.strong, { color: c.ink }]} selectable>
           {props.kaspi}
         </Text>
-        <Text style={[styles.link, { color: c.brand }]}>{copied === props.kaspi ? t.copied : t.copy}</Text>
+        <Text style={[styles.link, { color: c.brand }]}>{copied === kaspiNumber(props.kaspi) ? t.copied : t.copy}</Text>
       </Pressable>
       <Text style={[styles.small, { color: c.quiet }]}>{t.payHow}</Text>
       <Pressable onPress={() => copy(props.comment)} accessibilityRole="button" style={styles.copyRow}>

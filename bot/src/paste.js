@@ -116,6 +116,17 @@ export function parseVacancy(raw) {
     else if (out.schedule == null && SCHEDULE.test(line) && line.length <= 80) take("schedule", line, line);
     else if (out.address == null && ADDRESS.test(line) && line.length <= 120) take("address", line, line);
   }
+  // «Требуется официант в кафе «Арман», Астана, ул. Кенесары 40»: адрес в конце строки, из которой уже взяли
+  // должность. Раньше он терялся: строка целиком считалась разобранной и в подробности тоже не попадала
+  if (out.address == null) {
+    for (const line of lines) {
+      const at = line.search(ADDRESS);
+      if (at > 0 && used.has(line)) {
+        take("address", line.slice(at));
+        break;
+      }
+    }
+  }
   const company = COMPANY.exec(text);
   if (company) take("company", company[0], lines.find((l) => clean(company[0]).replace(/[\s.,;!:]+$/, "") === l.replace(/[\s.,;!:]+$/, "")));
   // Должность: первая короткая строка, если подписи не было

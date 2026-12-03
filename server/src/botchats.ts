@@ -27,6 +27,8 @@ const STATUS: Record<string, string> = {
   approved: "опубликована",
   rejected: "отклонена",
   closed: "закрыта",
+  cancelled: "отменил анкету",
+  seeker: "оказался соискателем",
 };
 const STEP: Record<string, string> = {
   title: "должность",

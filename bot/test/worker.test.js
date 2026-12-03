@@ -2108,6 +2108,23 @@ test("переписка работодателя с ботом уходит н�
   assert.equal(logged(calls).length, 2);
 });
 
+test("отменил анкету или оказался соискателем: нажатие и итог доходят до сервера, хотя черновика уже нет", async () => {
+  const env = { ...fakeEnv(), EMPLOYER_CHATS: "on" };
+  const calls = [];
+  globalThis.fetch = chatsFetch(calls);
+  for (const [id, data, status, label] of [[5831, "jobcancel", "cancelled", "Отменить"], [5832, "jobseeker", "seeker", "🙋 Я ищу работу"]]) {
+    const employer = user(id, "Айгуль");
+    await say(env, employer, "/vacancy");
+    const markup = { inline_keyboard: [[{ text: label, callback_data: data }]] };
+    await post(env, { callback_query: { id: "q", from: employer, data, message: { chat: { id }, message_id: 5, reply_markup: markup } } });
+    await settle();
+    assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM jobs WHERE employer_chat = ?", id).n, 0);
+    const last = logged(calls).filter((c) => c.chat_id === id).at(-1);
+    assert.deepEqual(last.jobs.map((j) => [j.status, j.step]), [[status, null]]);
+    assert.equal(last.messages[0].text, label);
+  }
+});
+
 test("сообщение своими словами: работодателя пересылаем менеджеру, остальным — подсказка", async () => {
   const env = { ...fakeEnv(), EMPLOYER_CHATS: "on" };
   const calls = [];

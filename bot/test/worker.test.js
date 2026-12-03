@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 
-import { FORWARDED, flushLog } from "../src/botlog.js";
+import { FORWARDED, batches, flushLog } from "../src/botlog.js";
 import { moderationKey } from "../src/employer.js";
 import worker, { nudgeDrafts, nudgeSubscribers } from "../src/index.js";
 import { webhookSecret } from "../src/logic.js";
@@ -2154,4 +2154,22 @@ test("что бот отправил сам (будильник), уходит �
   assert.equal(chat.username, "erlan_kz");
   assert.deepEqual(chat.messages, [{ author: "bot", kind: "text", text: "Напоминание & ещё", buttons: "Продолжить · Удалить", at: new Date(2).toISOString() }]);
   assert.equal(env.botlog.length, 0);
+});
+
+test("большая переписка уходит серверу пачками до 64 КБ и 100 чатов", () => {
+  const text = "Здравствуйте! ".repeat(50); // ~1,3 КБ в UTF-8
+  const chats = Array.from({ length: 60 }, (_, i) => ({ chat_id: i + 1, name: "", jobs: [], messages: [{ author: "bot", kind: "text", text }] }));
+  const out = batches(chats);
+  assert.ok(out.length > 1);
+  for (const b of out) {
+    assert.ok(new TextEncoder().encode(JSON.stringify({ chats: b })).length < 64 * 1024);
+    assert.ok(b.length <= 50);
+  }
+  assert.equal(out.flat().length, 60);
+  // Один чат больше пачки делится по сообщениям, порядок сохраняется
+  const long = { chat_id: 7, name: "", jobs: [], messages: Array.from({ length: 80 }, (_, i) => ({ author: "bot", kind: "text", text: `${i} ${text}` })) };
+  const parts = batches([long]).flat();
+  assert.ok(parts.length > 1);
+  assert.ok(parts.every((p) => p.chat_id === 7));
+  assert.deepEqual(parts.flatMap((p) => p.messages).map((m) => m.text), long.messages.map((m) => m.text));
 });

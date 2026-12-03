@@ -25,7 +25,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from vacante import channels, closed, launch, shifts
 from vacante import venues as venue_store
 from vacante.direct import BOT_USERNAME, FORM_URL, POST_URL
-from vacante.geo import MAP_WORTHY, distance_km
+from vacante.geo import CENTRES, MAP_WORTHY, distance_km
 from vacante.localtime import LOCAL
 from vacante.models import Vacancy
 from vacante.parse import CATEGORIES, CITIES
@@ -307,7 +307,9 @@ def _env(lang: str = "ru") -> Environment:
                        LANG_NAME=i18n.LANG_NAME, t=lambda text, **kw: i18n.t(lang, text, **kw),
                        title=lambda v: i18n.title(v, lang), perk=lambda p: i18n.perk(p, lang),
                        # Сервер, куда static/via.js отправляет нажатия на кнопки отклика
-                       api_url=launch.GO_URL, MAP_TILES=MAP_TILES)
+                       api_url=launch.GO_URL, MAP_TILES=MAP_TILES,
+                       # Центры городов: на карте города остальные города стоят метками со ссылкой на их карту
+                       CITY_CENTRES=CENTRES)
     env.filters["plural"] = lambda n, *forms: plural(n, *forms, lang=lang)
     env.filters["tenge"] = lambda n: f"{money(n)} ₸"
     return env

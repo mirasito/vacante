@@ -172,6 +172,11 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: 12p
 .pin.group { background: #1B2023; font-size: 14px; }
 .pin.hot { background: #C2410C; }
 .pin.approx { border-style: dashed; }
+/* Другой город на карте города: подпись «Астана 2518», нажатие открывает его карту */
+.city-wrap { background: none; border: 0; }
+.city-pin { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 700 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #fff; color: #1B2023; border: 2px solid #08758C; border-radius: 999px; padding: 7px 12px; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); cursor: pointer; }
+.city-pin b { color: #08758C; }
+.map-country a { font-weight: 600; }
 .near-me { font: 600 14px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #fff; color: #1B2023; border: 0; border-radius: 999px; padding: 9px 14px; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); cursor: pointer; }
 .map-pop .leaflet-popup-content-wrapper, .map-pop .leaflet-popup-tip { background: var(--bg); color: var(--ink); }
 .map-pop .leaflet-popup-content { margin: 12px 14px; font-size: 15px; line-height: 1.4; }
@@ -198,6 +203,8 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: 12p
   .map .leaflet-control-attribution { background: rgba(27, 32, 35, .8); color: #A3ADB3; }
   .map .leaflet-control-attribution a { color: #8AF0FF; }
   .pin.group { background: #F2F5F6; color: #1B2023; border-color: #1B2023; }
+  .city-pin { background: #22292D; color: #F2F5F6; border-color: #8AF0FF; }
+  .city-pin b { color: #8AF0FF; }
 }
 /* «Подработка и смены» в своём nav рядом с кнопкой карты: ряд не сжимает ссылку */
 .chips > nav { display: flex; flex: none; }

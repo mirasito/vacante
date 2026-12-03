@@ -15,6 +15,7 @@ from pathlib import Path
 
 from vacante import shifts
 from vacante import venues as venue_store
+from vacante.geo import CENTRES
 from vacante.models import Vacancy
 from vacante.parse import CATEGORIES, CITIES, PROFESSIONS
 from vacante.site import i18n
@@ -128,8 +129,9 @@ def write(out: Path, vacancies: list[Vacancy], base_url: str, now: datetime, ven
         write_roles(folder / slug, items, base_url, now, venues)
     index = {
         "updated_at": now.isoformat(timespec="seconds"),
+        # at — центр города: на карте приложения остальные города стоят метками, нажатие открывает их карту
         "cities": [{"slug": slug, "name": name, "name_kk": i18n.CITIES_KK.get(slug, name),
-                    "count": len(by_city[slug])}
+                    "count": len(by_city[slug]), **({"at": list(CENTRES[slug])} if slug in CENTRES else {})}
                    for slug, (name, _) in sorted(CITIES.items(), key=lambda c: -len(by_city.get(c[0], [])))
                    if slug in by_city],
         "categories": [{"slug": slug, "name": name, "name_kk": i18n.CATEGORIES_KK.get(slug, name)}

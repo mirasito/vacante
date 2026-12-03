@@ -53,6 +53,8 @@ export interface City {
   name: string;
   name_kk: string;
   count: number;
+  /** Центр города (широта, долгота): метка города на карте вакансий. В старых index.json его нет. */
+  at?: [number, number];
 }
 
 export interface Category {

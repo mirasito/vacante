@@ -973,6 +973,22 @@
   "v": 3,
   "checked_at": "2026-11-02T06:43:30+00:00"
  },
+ "aktau:mobilon": {
+  "name": "Mobilon",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00",
+  "instagram": "mobilon_aktau",
+  "website": "http://mobilon.kz/",
+  "source": "https://2gis.kz/aktau/firm/70000001029464212",
+  "avatar_checked_at": "2026-12-04T07:45:12+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "b098b413bc5c1999.jpg",
+  "avatar_source": "website"
+ },
  "aktau:monamie сеть парфюмерно косметических магазинов": {
   "name": "MonAmie, Сеть парфюмерно-косметических магазинов",
   "city": "aktau",
@@ -1871,6 +1887,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-01T14:43:23+00:00"
+ },
+ "aktau:ақтау жұлдызы": {
+  "name": "Ақтау жұлдызы",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00"
  },
  "aktau:аққала": {
   "name": "Аққала",
@@ -3108,6 +3131,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-08T04:43:59+00:00"
+ },
+ "aktau:спортмастер казахстан": {
+  "name": "Спортмастер Казахстан",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00",
+  "instagram": "sportmaster_kz",
+  "website": "https://sportmaster.kz/",
+  "source": "https://2gis.kz/aktau/firm/70000001028649046",
+  "avatar_checked_at": "2026-12-04T07:45:12+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "aktau:стамбул": {
   "name": "СТАМБУЛ",
@@ -8504,6 +8541,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T08:43:03+00:00"
+ },
+ "almaty:apg central asia": {
+  "name": "APG Central Asia",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00"
  },
  "almaty:apm music land": {
   "name": "APM Music Land",
@@ -24046,6 +24090,19 @@
   "v": 3,
   "checked_at": "2026-10-31T22:43:53+00:00"
  },
+ "almaty:royal palace": {
+  "name": "Royal Palace",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00",
+  "website": "http://hotelrp.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000789778",
+  "avatar_checked_at": "2026-12-04T07:45:12+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:royal petrol": {
   "name": "Royal Petrol",
   "city": "almaty",
@@ -25545,6 +25602,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T19:45:11+00:00"
+ },
+ "almaty:special material auto parts group": {
+  "name": "SPECIAL MATERIAL AUTO PARTS GROUP",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00"
  },
  "almaty:speedaf logistics kazakhstan": {
   "name": "SPEEDAF LOGISTICS KAZAKHSTAN",
@@ -44980,6 +45044,13 @@
   "avatar": "ee0a8c2a4f550393.jpg",
   "avatar_source": "website"
  },
+ "almaty:холдинговая компания тан медиа групп": {
+  "name": "Холдинговая компания ТАН Медиа Групп",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00"
+ },
  "almaty:холдинговая компания успех": {
   "name": "Холдинговая компания Успех",
   "city": "almaty",
@@ -53827,6 +53898,15 @@
   "instagram": "luna_coffee_astana",
   "source": "https://2gis.kz/astana/firm/70000001077040083"
  },
+ "astana:luvy": {
+  "name": "LUVY",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00",
+  "instagram": "luvy.ast",
+  "source": "https://2gis.kz/astana/firm/70000001096812381"
+ },
  "astana:luxe oil": {
   "name": "Luxe oil",
   "city": "astana",
@@ -58137,6 +58217,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T03:43:38+00:00"
+ },
+ "astana:tan24": {
+  "name": "TAN24",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00"
  },
  "astana:tanghuo kungfu": {
   "name": "Tanghuo Kungfu",
@@ -64757,6 +64844,20 @@
   "v": 3,
   "checked_at": "2026-10-30T05:43:28+00:00"
  },
+ "astana:керуен тек трэйд": {
+  "name": "Керуен Тек Трэйд",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00",
+  "instagram": "keruen_tech_trade",
+  "website": "http://keruen-tt.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001088214963",
+  "avatar_checked_at": "2026-12-04T07:45:12+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:кет логистик": {
   "name": "Кет логистик",
   "city": "astana",
@@ -65787,6 +65888,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-11T05:44:50+00:00"
+ },
+ "astana:магазин pampushka": {
+  "name": "Магазин Pampushka",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00",
+  "instagram": "pampushka_v_astane",
+  "source": "https://2gis.kz/astana/firm/70000001097337598"
  },
  "astana:магазин женской одежды": {
   "name": "Магазин женской одежды",
@@ -72111,6 +72221,15 @@
   "v": 3,
   "checked_at": "2026-11-25T10:43:52+00:00"
  },
+ "astana:экотехнолоджи": {
+  "name": "ЭкоТехнолоджи",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00",
+  "instagram": "ecotechnology01",
+  "source": "https://2gis.kz/astana/firm/70000001018127905"
+ },
  "astana:эксклюзивстрой": {
   "name": "ЭксклюзивСтрой",
   "city": "astana",
@@ -77237,6 +77356,13 @@
   "instagram": "magnumgo.kz",
   "source": "https://2gis.kz/karaganda/firm/70000001110137174"
  },
+ "karaganda:manafov": {
+  "name": "Manafov",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00"
+ },
  "karaganda:master karaganda": {
   "name": "ИП Master Karaganda",
   "city": "karaganda",
@@ -81635,6 +81761,13 @@
   "v": 3,
   "checked_at": "2026-11-25T07:43:00+00:00"
  },
+ "kokshetau:integra construction kz": {
+  "name": "Integra Construction KZ",
+  "city": "kokshetau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00"
+ },
  "kokshetau:jana post": {
   "name": "Jana Post",
   "city": "kokshetau",
@@ -84407,6 +84540,20 @@
   "instagram": "bistro_piala_",
   "source": "https://2gis.kz/kostanaj/firm/70000001111074096"
  },
+ "kostanay:бк строй": {
+  "name": "БК-СТРОЙ",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00",
+  "instagram": "bkstroy.kst",
+  "website": "http://bkstroy.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001093687721",
+  "avatar_checked_at": "2026-12-04T07:45:12+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kostanay:благоустройство 10": {
   "name": "ИП Благоустройство 10",
   "city": "kostanay",
@@ -85214,6 +85361,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-26T09:50:03+00:00"
+ },
+ "kostanay:костанайавтогаз 7": {
+  "name": "КостанайАвтоГаз-7",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00"
  },
  "kostanay:костанайская железнодорожная больница": {
   "name": "Костанайская железнодорожная больница",
@@ -89765,6 +89919,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "pavlodar:слп инвестмент": {
+  "name": "СЛП Инвестмент",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00",
+  "instagram": "calzedonia.kz.pvl",
+  "source": "https://2gis.kz/pavlodar/firm/70000001042674919"
  },
  "pavlodar:снабди company": {
   "name": "СнабДи Company",
@@ -98523,6 +98686,13 @@
   "v": 3,
   "checked_at": "2026-11-05T15:45:29+00:00"
  },
+ "shymkent:зaңғар холдинг бк": {
+  "name": "Зaңғар Холдинг БК",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00"
+ },
  "shymkent:завод триумф м м с": {
   "name": "Завод Триумф М.М.С",
   "city": "shymkent",
@@ -101905,6 +102075,13 @@
   "v": 3,
   "checked_at": "2026-11-07T18:44:51+00:00"
  },
+ "taraz:сапаров": {
+  "name": "Сапаров",
+  "city": "taraz",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00"
+ },
  "taraz:сарафинов о р": {
   "name": "САРАФИНОВ О.Р.",
   "city": "taraz",
@@ -102382,6 +102559,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "turkestan:safia кондитерский дом safia coffee & bakery": {
+  "name": "Safia Кондитерский дом (Safia Coffee & Bakery)",
+  "city": "turkestan",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T07:45:11+00:00"
  },
  "turkestan:sandyq world": {
   "name": "Sandyq World",

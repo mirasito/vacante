@@ -3013,6 +3013,24 @@
   "instagram": "rebra_i_shashlyk",
   "source": "https://2gis.kz/aktau/firm/70000001088944732"
  },
+ "aktau:ребра и шашлык": {
+  "name": "Ребра и Шашлык",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00",
+  "instagram": "rebra_i_shashlyk",
+  "source": "https://2gis.kz/aktau/firm/70000001088944732"
+ },
+ "aktau:ребра шашлык": {
+  "name": "Рёбра Шашлык",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00",
+  "instagram": "rebra_i_shashlyk",
+  "source": "https://2gis.kz/aktau/firm/70000001088944732"
+ },
  "aktau:рекон": {
   "name": "Рекон",
   "city": "aktau",
@@ -6518,6 +6536,13 @@
   "checked_at": "2026-11-05T07:45:13+00:00",
   "instagram": "keruencity_aktobe",
   "source": "https://2gis.kz/aktobe/firm/70000001031819119"
+ },
+ "aktobe:успех л": {
+  "name": "ТОО Успех-Л",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00"
  },
  "aktobe:филлмаркт": {
   "name": "Филлмаркт",
@@ -10999,6 +11024,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T16:45:28+00:00"
+ },
+ "almaty:bpforr": {
+  "name": "BPFoRR",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00"
  },
  "almaty:bqmedia inc әбжатов б б": {
   "name": "BQMEDIA INC (ӘБЖАТОВ Б Б)",
@@ -18947,6 +18979,13 @@
   "v": 3,
   "checked_at": "2026-11-10T19:44:27+00:00"
  },
+ "almaty:kuzanov store": {
+  "name": "Kuzanov store",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00"
+ },
  "almaty:kuzet": {
   "name": "KUZET",
   "city": "almaty",
@@ -23138,6 +23177,19 @@
   "avatar": "874822e452f58ebf.jpg",
   "avatar_source": "website"
  },
+ "almaty:profighting sport": {
+  "name": "PROFIGHTING SPORT",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00",
+  "website": "http://profik.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001114292456",
+  "avatar_checked_at": "2026-12-04T13:44:58+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:profimebel": {
   "name": "ProfiMebel",
   "city": "almaty",
@@ -24352,6 +24404,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T15:44:26+00:00"
+ },
+ "almaty:rt fashion": {
+  "name": "RT Fashion",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00",
+  "instagram": "rt_fashion_store",
+  "website": "http://rtfashion.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001114963909",
+  "avatar_checked_at": "2026-12-04T13:44:58+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:ruba technology": {
   "name": "Ruba Technology",
@@ -35927,6 +35993,15 @@
   "v": 3,
   "checked_at": "2026-11-17T07:44:49+00:00"
  },
+ "almaty:каргалы": {
+  "name": "Каргалы",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00",
+  "instagram": "kargaly_hotel",
+  "source": "https://2gis.kz/almaty/firm/9429940000939464"
+ },
  "almaty:карголайн казахстан": {
   "name": "Карголайн Казахстан",
   "city": "almaty",
@@ -39241,6 +39316,22 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:мфо деньги говорят": {
+  "name": "МФО Деньги говорят",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00",
+  "instagram": "tengedakz",
+  "website": "http://tengeda.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001043592609",
+  "avatar_checked_at": "2026-12-04T13:44:58+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "229f03afd54262b4.jpg",
+  "avatar_source": "website"
  },
  "almaty:мфо ломбард деньги населению": {
   "name": "МФО Ломбард Деньги населению",
@@ -48449,6 +48540,13 @@
    "website"
   ]
  },
+ "astana:ba catering": {
+  "name": "BA Catering",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00"
+ },
  "astana:ba oilfield services": {
   "name": "BA OILFIELD SERVICES",
   "city": "astana",
@@ -50956,6 +51054,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T14:43:47+00:00"
+ },
+ "astana:family clinic": {
+  "name": "Family Clinic",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00",
+  "instagram": "familyclinic_astana",
+  "website": "http://familyclinic.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018104474",
+  "avatar_checked_at": "2026-12-04T13:44:58+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:faqtor labs": {
   "name": "faqtor labs",
@@ -55516,6 +55628,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-29T15:45:22+00:00"
+ },
+ "astana:ohra": {
+  "name": "O’HRA",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00",
+  "instagram": "ohrabar_",
+  "source": "https://2gis.kz/astana/firm/70000001041278452"
  },
  "astana:oil hub": {
   "name": "OIL HUB",
@@ -69933,6 +70054,13 @@
    "website"
   ]
  },
+ "astana:сто": {
+  "name": "ИП Сто",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00"
+ },
  "astana:сто по ремонту радиаторов и автопечек": {
   "name": "СТО по ремонту радиаторов и автопечек",
   "city": "astana",
@@ -72935,6 +73063,13 @@
   "v": 3,
   "checked_at": "2026-11-06T19:43:58+00:00"
  },
+ "astana:юлия": {
+  "name": "Юлия",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00"
+ },
  "astana:юлкон": {
   "name": "ЮЛКОН",
   "city": "astana",
@@ -73832,6 +73967,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-29T23:43:36+00:00"
+ },
+ "atyrau:green line corporation": {
+  "name": "GREEN LINE CORPORATION",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00"
  },
  "atyrau:gungir": {
   "name": "GUNGIR",
@@ -88260,6 +88402,13 @@
    "website"
   ]
  },
+ "pavlodar:big capital ist": {
+  "name": "BIG Capital IST",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00"
+ },
  "pavlodar:bn house group": {
   "name": "BN House Group",
   "city": "pavlodar",
@@ -93214,6 +93363,22 @@
   "avatar": "335cab777477db0e.jpg",
   "avatar_source": "website"
  },
+ "semey:abay arena": {
+  "name": "Abay Arena",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00",
+  "instagram": "semeyarena",
+  "website": "http://semeyarena.kz/",
+  "source": "https://2gis.kz/semej/firm/70000001052294283",
+  "avatar_checked_at": "2026-12-04T13:44:58+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "233fe418f3bda703.jpg",
+  "avatar_source": "website"
+ },
  "semey:adal": {
   "name": "ADAL",
   "city": "semey",
@@ -95184,6 +95349,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-03T07:44:48+00:00"
+ },
+ "semey:нурслямов е с": {
+  "name": "НУРСЛЯМОВ Е.С",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00"
  },
  "semey:объединенная энергосервисная компания": {
   "name": "Объединённая ЭнергоСервисная Компания",
@@ -99773,6 +99945,13 @@
   "instagram": "enlik_cake",
   "source": "https://2gis.kz/shymkent/firm/70000001087767132"
  },
+ "shymkent:корпорация азеке": {
+  "name": "Корпорация Азеке",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00"
+ },
  "shymkent:кофемолка": {
   "name": "Кофемолка",
   "city": "shymkent",
@@ -103773,6 +103952,20 @@
   "checked_at": "2026-11-26T04:43:23+00:00",
   "instagram": "angry_food070",
   "source": "https://2gis.kz/uralsk/firm/70000001059640752"
+ },
+ "uralsk:apple city corps": {
+  "name": "Apple City Corps",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T13:44:57+00:00",
+  "instagram": "applecity_careers",
+  "website": "http://applecity.kz/",
+  "source": "https://2gis.kz/uralsk/firm/70000001028556392",
+  "avatar_checked_at": "2026-12-04T13:44:58+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "uralsk:arzanshop": {
   "name": "ARZANSHOP",

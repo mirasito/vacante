@@ -133,6 +133,8 @@ type Prefs = {
   source?: string;
   /** Волна опроса, на карточку которой уже ответили или закрыли её (src/SurveyCard.tsx). */
   survey?: string;
+  /** Когда нажали «Откликнуться без профиля» в анкете перед откликом (мс): неделю её не показываем. */
+  skipProfile?: number;
 };
 type TabName = 'feed' | 'applications' | 'reminders' | 'chats' | 'profile';
 /**
@@ -468,7 +470,7 @@ function Main() {
   // «Мои» есть у всех: без профиля отклики и стадии хранятся на телефоне
   const tracker: 'off' | 'local' | 'server' = account?.profile ? 'server' : 'local';
 
-  // «Откликнуться»: сразу окно отклика, профиль предлагается после отправки (applications/gate.ts).
+  // «Откликнуться»: без профиля сначала короткая анкета со ссылкой «Откликнуться без профиля» (applications/gate.ts).
   // Решаем здесь, а не в момент нажатия: нажатие в первую секунду после запуска приходит раньше ответа
   // сервера о профиле, а от него зависит, где хранится отклик
   useEffect(() => {
@@ -478,12 +480,13 @@ function Main() {
       canProfile: showProfile,
       hasProfile: !!account?.profile,
       withProfile: !!pendingApply.withProfile,
+      skippedAt: prefs.skipProfile ?? null,
     });
     if (gate === 'wait') return;
     setPendingApply(null);
     if (gate === 'quick') setQuickFor(pendingApply);
     else setApplying(pendingApply);
-  }, [pendingApply, accountKnown, showProfile, account]);
+  }, [pendingApply, accountKnown, showProfile, account, prefs.skipProfile]);
 
   // Открыли кнопкой бота «Открыть профиль» (?tab=profile), из сообщения об отклике (?tab=applications)
   // или из напоминания (?tab=reminders; «Перенести» добавляет &app=<id>: сразу дата собеседования)
@@ -1401,6 +1404,16 @@ function Main() {
                 if (!quickFor.after) setApplying(quickFor);
                 setQuickFor(null);
               }}
+              onSkip={
+                quickFor.after
+                  ? undefined
+                  : () => {
+                      // «Откликнуться без профиля»: окно отклика сразу, а анкету перед откликом неделю не показываем
+                      setPrefs((p) => ({ ...p, skipProfile: Date.now() }));
+                      setApplying(quickFor);
+                      setQuickFor(null);
+                    }
+              }
               onDone={() => {
                 setAccount((a) => (a ? { ...a, profile: true } : a));
                 // После отклика: окно со ссылкой на профиль откроется, когда отклик переедет на сервер

@@ -1,8 +1,8 @@
-// Что открыть по нажатию «Откликнуться»: окно отклика сразу, анкета — только по кнопке «С профилем».
+// Что открыть по нажатию «Откликнуться»: без профиля сначала короткая анкета со ссылкой «Без профиля».
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { applyGate, offerOnReturn, offerProfileAfter, withProfileSource } from '../src/applications/gate.ts';
+import { applyGate, offerOnReturn, offerProfileAfter, SKIP_DAYS, withProfileSource } from '../src/applications/gate.ts';
 
 const state = (patch = {}) => ({ known: true, canProfile: true, hasProfile: false, withProfile: false, ...patch });
 
@@ -12,8 +12,23 @@ test('сервер ещё не ответил, есть ли профиль: ж�
   assert.equal(applyGate(state({ known: false, withProfile: true })), 'wait');
 });
 
-test('профиля нет: сразу окно отклика, без анкеты перед ним', () => {
-  assert.equal(applyGate(state()), 'sheet');
+test('профиля нет: сначала короткая анкета (в ней есть «Откликнуться без профиля»)', () => {
+  assert.equal(applyGate(state()), 'quick');
+  // Профили недоступны (сайт без входа, профили закрыты): сразу окно отклика
+  assert.equal(applyGate(state({ canProfile: false })), 'sheet');
+});
+
+test('нажал «Откликнуться без профиля»: неделю анкету перед откликом не показываем', () => {
+  const now = Date.UTC(2026, 11, 4, 12);
+  const day = 24 * 60 * 60 * 1000;
+  assert.equal(applyGate(state({ skippedAt: now - day, now })), 'sheet');
+  assert.equal(applyGate(state({ skippedAt: now - (SKIP_DAYS * day - 1), now })), 'sheet');
+  assert.equal(applyGate(state({ skippedAt: now - SKIP_DAYS * day, now })), 'quick');
+  assert.equal(applyGate(state({ skippedAt: null, now })), 'quick');
+  // Время на телефоне ушло назад: пропуск из «будущего» не считаем
+  assert.equal(applyGate(state({ skippedAt: now + day, now })), 'quick');
+  // Кнопка «С профилем» — человек сам выбрал профиль: анкета, даже если раньше пропускал
+  assert.equal(applyGate(state({ skippedAt: now - day, now, withProfile: true })), 'quick');
 });
 
 test('кнопка «Откликнуться с профилем» и профиля нет: сначала короткая анкета', () => {

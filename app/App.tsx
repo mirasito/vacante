@@ -1293,10 +1293,13 @@ function Main() {
           failed={appsFailed}
           onRetry={() => reloadApps()}
           onApply={(a, again) =>
-            setApplying({
-              copy: a.vacancy,
-              preset: again ? presetFor('again', (lang === 'kk' && a.vacancy.title_kk) || a.vacancy.title) : undefined,
-            })
+            again
+              ? setApplying({
+                  copy: a.vacancy,
+                  preset: presetFor('again', (lang === 'kk' && a.vacancy.title_kk) || a.vacancy.title),
+                })
+              : // Первый отклик из «Моих» — через ту же проверку профиля и фото, что и из ленты
+                beginApply({ copy: a.vacancy })
           }
           onPatch={patchItem}
           onDelete={removeItem}
@@ -1431,8 +1434,8 @@ function Main() {
               lang={lang}
               name={account.first_name}
               onCancel={() => setPhotoFor(null)}
+              onPhoto={() => setAccount((a) => (a ? { ...a, photo: true } : a))}
               onDone={() => {
-                setAccount((a) => (a ? { ...a, photo: true } : a));
                 setApplying(photoFor);
                 setPhotoFor(null);
               }}

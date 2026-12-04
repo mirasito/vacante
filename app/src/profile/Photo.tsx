@@ -1,6 +1,6 @@
 // Фото в профиле: выбрать на телефоне, уменьшить, загрузить, заменить и удалить.
 // Работодатель видит его на странице профиля вместо букв имени.
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { confirm, haptic } from '../platform';
@@ -122,13 +122,32 @@ export function PhotoSection(props: { c: Colors; lang: Lang; view: ProfileView; 
 
 /**
  * Фото перед откликом: с 04.12 без фото окно отклика не открывается (решение Мираса). Как PhotoGate во вкладке
- * «Профиль», но с «Назад»: человек может передумать откликаться. Загрузили фото — onDone, дальше окно отклика.
+ * «Профиль», но с «Назад»: человек может передумать откликаться. Фото загрузилось — onPhoto, и если экран ещё
+ * открыт — onDone, дальше окно отклика. Нажали «Назад», пока фото грузилось: фото сохраним, а отклик не откроем.
  */
-export function ApplyPhotoGate(props: { c: Colors; lang: Lang; name: string; onDone(): void; onCancel(): void }) {
-  const { c, lang, name, onDone, onCancel } = props;
+export function ApplyPhotoGate(props: {
+  c: Colors;
+  lang: Lang;
+  name: string;
+  onPhoto(): void;
+  onDone(): void;
+  onCancel(): void;
+}) {
+  const { c, lang, name, onCancel } = props;
   const t = P[lang];
+  const live = useRef(true);
+  useEffect(
+    () => () => {
+      live.current = false;
+    },
+    [],
+  );
+  const cb = useRef(props);
+  cb.current = props;
   const photo = usePhotoUpload(lang, (v) => {
-    if (v.photo) onDone();
+    if (!v.photo) return;
+    cb.current.onPhoto();
+    if (live.current) cb.current.onDone();
   });
   return (
     <View style={ui.flex}>

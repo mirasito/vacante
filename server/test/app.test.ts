@@ -35,6 +35,7 @@ test("/me называет вошедшего и ничего не записы�
   assert.equal(r.json.user.first_name, "Айгерим");
   assert.equal(r.json.user.id, 7001);
   assert.equal(r.json.profile, false);
+  assert.equal(r.json.photo, false);
   assert.equal(r.json.open, false);
   // До согласия о человеке ничего не записываем
   assert.equal(count(s, "SELECT COUNT(*) AS n FROM seekers"), 0);

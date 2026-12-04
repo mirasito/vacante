@@ -13,6 +13,8 @@ export interface Account {
   open: boolean;
   /** Профиль уже создан. */
   profile: boolean;
+  /** Фото в профиле есть. undefined — сервер старше 04.12 и не сообщает. */
+  photo?: boolean;
   /** Дом из анкеты (округлён до 300–500 м): лента показывает по нему, далеко ли работа. */
   home: Point | null;
 }
@@ -150,13 +152,21 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
 export async function whoAmI(): Promise<Account | null> {
   if (!authHeader()) return null;
   try {
-    const { user, open, profile, home } = await api<{
+    const { user, open, profile, photo, home } = await api<{
       user: { id: number; first_name: string };
       open: boolean;
       profile: boolean;
+      photo?: boolean;
       home?: unknown;
     }>('/me');
-    return { id: user.id, first_name: user.first_name, open, profile, home: pointOf(home) };
+    return {
+      id: user.id,
+      first_name: user.first_name,
+      open,
+      profile,
+      ...(typeof photo === 'boolean' ? { photo } : {}),
+      home: pointOf(home),
+    };
   } catch {
     return null;
   }

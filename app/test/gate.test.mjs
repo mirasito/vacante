@@ -1,30 +1,43 @@
-// Что открыть по нажатию «Откликнуться»: окно отклика сразу, анкета — только по кнопке «С профилем».
+// Что открыть по нажатию «Откликнуться»: без профиля анкета, без фото фото, потом окно отклика (с 04.12).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { applyGate, offerOnReturn, offerProfileAfter, withProfileSource } from '../src/applications/gate.ts';
+import { applyGate, needsPhoto, offerOnReturn, offerProfileAfter, withProfileSource } from '../src/applications/gate.ts';
 
-const state = (patch = {}) => ({ known: true, canProfile: true, hasProfile: false, withProfile: false, ...patch });
+const state = (patch = {}) => ({ known: true, canProfile: true, hasProfile: false, photo: false, canPhoto: true, ...patch });
 
 test('сервер ещё не ответил, есть ли профиль: ждём, иначе отклик сохранится не там', () => {
   assert.equal(applyGate(state({ known: false, canProfile: false })), 'wait');
   assert.equal(applyGate(state({ known: false })), 'wait');
-  assert.equal(applyGate(state({ known: false, withProfile: true })), 'wait');
+  assert.equal(applyGate(state({ known: false, hasProfile: true })), 'wait');
 });
 
-test('профиля нет: сразу окно отклика, без анкеты перед ним', () => {
-  assert.equal(applyGate(state()), 'sheet');
+test('профиля нет: сначала короткая анкета, без неё окно отклика не открываем', () => {
+  assert.equal(applyGate(state()), 'quick');
+  assert.equal(applyGate(state({ canPhoto: false })), 'quick');
 });
 
-test('кнопка «Откликнуться с профилем» и профиля нет: сначала короткая анкета', () => {
-  assert.equal(applyGate(state({ withProfile: true })), 'quick');
-  // Профиль уже есть или профили недоступны: анкета не нужна или невозможна
-  assert.equal(applyGate(state({ withProfile: true, hasProfile: true })), 'sheet');
-  assert.equal(applyGate(state({ withProfile: true, canProfile: false })), 'sheet');
+test('профиль есть, фото нет: сначала фото', () => {
+  assert.equal(applyGate(state({ hasProfile: true })), 'photo');
+  // Фото на этом устройстве не выбрать (приложение Android): не держим человека
+  assert.equal(applyGate(state({ hasProfile: true, canPhoto: false })), 'sheet');
+  // Старый сервер не сообщает о фото: не держим
+  assert.equal(applyGate(state({ hasProfile: true, photo: undefined })), 'sheet');
 });
 
-test('профиль есть: окно отклика с готовым текстом и ссылкой', () => {
-  assert.equal(applyGate(state({ hasProfile: true })), 'sheet');
+test('профиль и фото есть: окно отклика с готовым текстом и ссылкой', () => {
+  assert.equal(applyGate(state({ hasProfile: true, photo: true })), 'sheet');
+});
+
+test('профиль сделать нельзя (сайт без входа, профили закрыты): сразу окно отклика', () => {
+  assert.equal(applyGate(state({ canProfile: false })), 'sheet');
+  assert.equal(applyGate(state({ canProfile: false, hasProfile: true })), 'sheet');
+});
+
+test('после короткой анкеты фото просим, только если его нет и его можно выбрать', () => {
+  assert.equal(needsPhoto({ photo: false, canPhoto: true }), true);
+  assert.equal(needsPhoto({ photo: true, canPhoto: true }), false);
+  assert.equal(needsPhoto({ photo: false, canPhoto: false }), false);
 });
 
 test('после отправки профиль предлагаем только тем, у кого его нет и кто может его сделать', () => {

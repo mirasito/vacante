@@ -64392,6 +64392,13 @@
   "v": 3,
   "checked_at": "2026-11-01T07:43:00+00:00"
  },
+ "astana:жк алматау": {
+  "name": "Жк Алматау",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T16:42:35+00:00"
+ },
  "astana:жк ескендирова а с": {
   "name": "ЖК ЕСКЕНДИРОВА А.С.",
   "city": "astana",
@@ -75987,6 +75994,13 @@
   "v": 3,
   "checked_at": "2026-11-02T17:18:29+00:00"
  },
+ "atyrau:промстроймеханизация": {
+  "name": "Промстроймеханизация",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T16:42:35+00:00"
+ },
  "atyrau:промэлектроторг": {
   "name": "ПромЭлектроТорг",
   "city": "atyrau",
@@ -77689,6 +77703,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-08T22:43:57+00:00"
+ },
+ "karaganda:gruzoff": {
+  "name": "ИП GruzOFF",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T16:42:35+00:00"
  },
  "karaganda:harats irish pub": {
   "name": "Harats Irish Pub",
@@ -79501,6 +79522,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-31T03:43:12+00:00"
+ },
+ "karaganda:байтерек ресорт": {
+  "name": "Байтерек ресорт",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T16:42:35+00:00",
+  "instagram": "baiterekresort_krg",
+  "source": "https://2gis.kz/karaganda/firm/70000001021433797"
  },
  "karaganda:баккара": {
   "name": "Баккара",
@@ -97395,6 +97425,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-12T01:43:26+00:00"
+ },
+ "shymkent:gerkon asia": {
+  "name": "GERKON ASIA",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T16:42:35+00:00"
  },
  "shymkent:get target agency": {
   "name": "Get Target Agency",

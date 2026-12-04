@@ -64020,6 +64020,15 @@
    "website"
   ]
  },
+ "astana:казахэнергохолдинг": {
+  "name": "КазахЭнергоХолдинг",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T00:42:29+00:00",
+  "instagram": "umnyidomkz",
+  "source": "https://2gis.kz/astana/firm/70000001022946707"
+ },
  "astana:казгер кус": {
   "name": "Казгер-Кус",
   "city": "astana",

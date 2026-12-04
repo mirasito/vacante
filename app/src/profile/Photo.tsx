@@ -1,7 +1,7 @@
 // Фото в профиле: выбрать на телефоне, уменьшить, загрузить, заменить и удалить.
 // Работодатель видит его на странице профиля вместо букв имени.
 import { useCallback, useEffect, useState } from 'react';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { confirm, haptic } from '../platform';
 import { deletePhoto, mediaUrl, putPhoto, type ProfileView } from '../server';
@@ -120,6 +120,38 @@ export function PhotoSection(props: { c: Colors; lang: Lang; view: ProfileView; 
   );
 }
 
+/**
+ * Фото перед откликом: с 04.12 без фото окно отклика не открывается (решение Мираса). Как PhotoGate во вкладке
+ * «Профиль», но с «Назад»: человек может передумать откликаться. Загрузили фото — onDone, дальше окно отклика.
+ */
+export function ApplyPhotoGate(props: { c: Colors; lang: Lang; name: string; onDone(): void; onCancel(): void }) {
+  const { c, lang, name, onDone, onCancel } = props;
+  const t = P[lang];
+  const photo = usePhotoUpload(lang, (v) => {
+    if (v.photo) onDone();
+  });
+  return (
+    <View style={ui.flex}>
+      <View style={s.head}>
+        <Pressable onPress={onCancel} hitSlop={12} accessibilityRole="button" accessibilityLabel={t.back}>
+          <Text style={[s.backText, { color: c.accent }]}>← {t.back}</Text>
+        </Pressable>
+      </View>
+      <ScrollView contentContainerStyle={s.gate}>
+        <Text style={[s.gateTitle, { color: c.ink }]}>{t.photoGateTitle}</Text>
+        <Text style={[s.text, { color: c.quiet }]}>{t.photoApplyText}</Text>
+        <View style={s.center}>
+          <Avatar c={c} name={name} url={null} size={140} />
+        </View>
+        {photo.error ? <Text style={[s.text, { color: c.skip }]}>{photo.error}</Text> : null}
+      </ScrollView>
+      <View style={s.foot}>
+        <Button c={c} label={photo.busy ? t.photoUploading : t.photoGateButton} busy={photo.busy} onPress={photo.upload} />
+      </View>
+    </View>
+  );
+}
+
 export const initials = (name: string) =>
   name
     .split(/\s+/)
@@ -135,4 +167,10 @@ const s = StyleSheet.create({
   row: { flexDirection: 'row', gap: 14, alignItems: 'center' },
   avatar: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   initials: { fontWeight: '800' },
+  head: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10 },
+  backText: { fontSize: 16, fontWeight: '600' },
+  gate: { padding: 16, gap: 14, paddingBottom: 32 },
+  gateTitle: { fontSize: 24, fontWeight: '800' },
+  center: { alignItems: 'center', paddingVertical: 12 },
+  foot: { padding: 16, paddingTop: 8 },
 });

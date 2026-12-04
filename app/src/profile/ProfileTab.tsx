@@ -63,6 +63,8 @@ export function ProfileTab(props: {
   onProfile?(has: boolean): void;
   /** Дом из профиля, как только он известен и после каждой правки: лента считает по нему расстояния. */
   onHome?(home: Point | null): void;
+  /** Фото в профиле есть или нет, как только профиль загружен и после каждой замены: без фото нет отклика. */
+  onPhoto?(has: boolean): void;
   /** С какого экрана открыть: 'home' — сразу «Где вы живёте?» (кнопка «Рядом с домом» в ленте). */
   start?: 'home';
   /** Ответы стартовых экранов: подсказка для новой анкеты. */
@@ -91,6 +93,15 @@ export function ProfileTab(props: {
     if (!loaded) return;
     onHome.current?.(homeLat !== undefined && homeLon !== undefined ? { lat: homeLat, lon: homeLon } : null);
   }, [loaded, homeLat, homeLon]);
+
+  // Сообщаем, есть ли фото: загрузили или удалили его здесь — окно отклика знает об этом сразу
+  const onPhoto = useRef(props.onPhoto);
+  onPhoto.current = props.onPhoto;
+  const hasPhoto = !!view?.photo;
+  const hasProfile = !!view?.profile;
+  useEffect(() => {
+    if (loaded && hasProfile) onPhoto.current?.(hasPhoto);
+  }, [loaded, hasProfile, hasPhoto]);
 
   useEffect(() => {
     let alive = true;

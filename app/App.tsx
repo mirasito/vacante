@@ -6,7 +6,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { loadCity, loadIds, loadIndex, loadPage } from './src/api';
 import { ApplicationsTab, type Focus } from './src/applications/ApplicationsTab';
 import { ApplySheet, type Preset } from './src/applications/ApplySheet';
-import { applyGate, offerProfileAfter, withProfileSource } from './src/applications/gate';
+import { applyGate, needsPhoto, offerProfileAfter, withProfileSource } from './src/applications/gate';
 import { Celebrate } from './src/applications/Celebrate';
 import { Details } from './src/Details';
 import { Booking } from './src/Booking';
@@ -55,6 +55,8 @@ import { Onboarding } from './src/Onboarding';
 import { SURVEY_WAVE, SurveyCard, surveyOn } from './src/SurveyCard';
 import { findLaunched, findOnPages } from './src/openFromLink';
 import { dayOf, nextOpen, type Opens } from './src/opens';
+import { ApplyPhotoGate } from './src/profile/Photo';
+import { canPickPhoto } from './src/profile/photo';
 import { ProfileTab } from './src/profile/ProfileTab';
 import { Wizard } from './src/profile/Wizard';
 import { almaty, P } from './src/profile/texts';
@@ -133,13 +135,11 @@ type Prefs = {
   source?: string;
   /** Волна опроса, на карточку которой уже ответили или закрыли её (src/SurveyCard.tsx). */
   survey?: string;
-  /** Когда нажали «Откликнуться без профиля» в анкете перед откликом (мс): неделю её не показываем. */
-  skipProfile?: number;
 };
 type TabName = 'feed' | 'applications' | 'reminders' | 'chats' | 'profile';
 /**
  * На что откликаемся. fromLink — пришли по ссылке на отклик из канала, с сайта или из подборки бота.
- * withProfile — кнопка сайта «Откликнуться с профилем»: у кого профиля нет, сначала короткая анкета.
+ * withProfile — кнопка сайта «Откликнуться с профилем» (с 04.12 анкета перед откликом у всех без профиля).
  */
 type ApplyTarget = { copy: VacancyCopy; full?: Vacancy; fromLink?: boolean; withProfile?: boolean };
 type Seen = Record<string, 'l' | 'r'>;
@@ -254,6 +254,8 @@ function Main() {
   // Короткая анкета: before — до отклика (кнопка «С профилем»), after — после отправленного без профиля
   // отклика, чтобы отправить работодателю ссылку на профиль
   const [quickFor, setQuickFor] = useState<(ApplyTarget & { after?: boolean }) | null>(null);
+  // Фото перед откликом: без него окно отклика не открывается (с 04.12)
+  const [photoFor, setPhotoFor] = useState<ApplyTarget | null>(null);
   // Профиль сделан после отклика: окно со ссылкой на него для этой вакансии, когда отклик переедет на сервер
   const [linkFor, setLinkFor] = useState<ApplyTarget | null>(null);
   // Нажали «Откликнуться»: ждём, пока станет известно, есть ли профиль, и только потом решаем, что открыть
@@ -443,7 +445,7 @@ function Main() {
 
   // В Telegram то же самое делает кнопка «Назад» в шапке, а ещё она закрывает карточку вакансии
   useBackButton(
-    !!pendingApply || !!quickFor || !!applying || !!open || mapOpen || filtersOpen || settingsOpen || cabinetOpen || !!booking || reliabilityOpen || inviteOpen || !!reportFor || (picking && !!city) || tab !== 'feed',
+    !!pendingApply || !!quickFor || !!photoFor || !!applying || !!open || mapOpen || filtersOpen || settingsOpen || cabinetOpen || !!booking || reliabilityOpen || inviteOpen || !!reportFor || (picking && !!city) || tab !== 'feed',
     () => {
     if (cabinetOpen) setCabinetOpen(false);
     else if (reportFor) setReportFor(null);
@@ -455,6 +457,7 @@ function Main() {
     else if (settingsOpen) setSettingsOpen(false);
     else if (pendingApply) setPendingApply(null);
     else if (quickFor) quickBack.current?.();
+    else if (photoFor) setPhotoFor(null);
     else if (applying) closeApplying();
     else if (open) setOpen(null);
     else if (mapOpen) setMapOpen(false);
@@ -470,7 +473,7 @@ function Main() {
   // «Мои» есть у всех: без профиля отклики и стадии хранятся на телефоне
   const tracker: 'off' | 'local' | 'server' = account?.profile ? 'server' : 'local';
 
-  // «Откликнуться»: без профиля сначала короткая анкета со ссылкой «Откликнуться без профиля» (applications/gate.ts).
+  // «Откликнуться»: без профиля сначала короткая анкета, без фото — фото, потом окно отклика (applications/gate.ts).
   // Решаем здесь, а не в момент нажатия: нажатие в первую секунду после запуска приходит раньше ответа
   // сервера о профиле, а от него зависит, где хранится отклик
   useEffect(() => {
@@ -479,14 +482,15 @@ function Main() {
       known: accountKnown,
       canProfile: showProfile,
       hasProfile: !!account?.profile,
-      withProfile: !!pendingApply.withProfile,
-      skippedAt: prefs.skipProfile ?? null,
+      photo: account?.photo,
+      canPhoto: canPickPhoto(),
     });
     if (gate === 'wait') return;
     setPendingApply(null);
     if (gate === 'quick') setQuickFor(pendingApply);
+    else if (gate === 'photo') setPhotoFor(pendingApply);
     else setApplying(pendingApply);
-  }, [pendingApply, accountKnown, showProfile, account, prefs.skipProfile]);
+  }, [pendingApply, accountKnown, showProfile, account]);
 
   // Открыли кнопкой бота «Открыть профиль» (?tab=profile), из сообщения об отклике (?tab=applications)
   // или из напоминания (?tab=reminders; «Перенести» добавляет &app=<id>: сразу дата собеседования)
@@ -552,7 +556,7 @@ function Main() {
   // за запуск про самую свежую такую попытку за три дня
   useEffect(() => {
     if (resumeAsked.current || !plainLaunch.current || !accountKnown) return;
-    if (applying || pendingApply || quickFor || linkFor || open || tab !== 'feed') return;
+    if (applying || pendingApply || quickFor || photoFor || linkFor || open || tab !== 'feed') return;
     if (tracker === 'server' && !apps) return;
     resumeAsked.current = true;
     if (tracker === 'server') {
@@ -562,7 +566,7 @@ function Main() {
     }
     const l = lastTried(liked, Date.now());
     if (l) setApplying({ copy: copyOf(l, l.city), full: l, resume: l.tried_method });
-  }, [accountKnown, applying, pendingApply, quickFor, linkFor, open, tab, tracker, apps, liked]);
+  }, [accountKnown, applying, pendingApply, quickFor, photoFor, linkFor, open, tab, tracker, apps, liked]);
 
   // Друг пригласил по ссылке: сервер запишет это один раз, когда появится профиль
   useEffect(() => {
@@ -1007,6 +1011,7 @@ function Main() {
     !!open ||
     (!!pendingApply && !accountKnown) ||
     !!quickFor ||
+    !!photoFor ||
     !!applying ||
     filtersOpen ||
     settingsOpen ||
@@ -1218,6 +1223,7 @@ function Main() {
               setTab('feed');
             }
           }}
+          onPhoto={(has) => setAccount((a) => (a && a.photo !== has ? { ...a, photo: has } : a))}
           onProfile={(has) => {
             setAccount((a) => (a ? { ...a, profile: has, home: has ? a.home : null } : a));
             if (!has) {
@@ -1399,27 +1405,36 @@ function Main() {
               source={prefs.source}
               backRef={quickBack}
               onCancel={() => {
-                // До отклика: без анкеты отклик тоже возможен, коротким текстом без ссылки.
-                // После отклика: отклик уже отправлен, просто закрываем
-                if (!quickFor.after) setApplying(quickFor);
+                // С 04.12 без профиля окно отклика не открываем (решение Мираса): «Назад» просто закрывает анкету.
+                // После отклика: отклик уже отправлен, тоже просто закрываем
                 setQuickFor(null);
               }}
-              onSkip={
-                quickFor.after
-                  ? undefined
-                  : () => {
-                      // «Откликнуться без профиля»: окно отклика сразу, а анкету перед откликом неделю не показываем
-                      setPrefs((p) => ({ ...p, skipProfile: Date.now() }));
-                      setApplying(quickFor);
-                      setQuickFor(null);
-                    }
-              }
-              onDone={() => {
-                setAccount((a) => (a ? { ...a, profile: true } : a));
+              onDone={(view) => {
+                setAccount((a) => (a ? { ...a, profile: true, photo: !!view.photo } : a));
                 // После отклика: окно со ссылкой на профиль откроется, когда отклик переедет на сервер
                 if (quickFor.after) setLinkFor(quickFor);
+                // До отклика: фото обязательно, без него окно отклика не открываем
+                else if (needsPhoto({ photo: !!view.photo, canPhoto: canPickPhoto() })) setPhotoFor(quickFor);
                 else setApplying(quickFor);
                 setQuickFor(null);
+              }}
+            />
+          ) : null}
+        </ModalArea>
+      </Modal>
+
+      <Modal visible={!!photoFor} animationType="slide" onRequestClose={() => setPhotoFor(null)} {...dialogName(P[lang].photoGateTitle)}>
+        <ModalArea>
+          {photoFor && account ? (
+            <ApplyPhotoGate
+              c={c}
+              lang={lang}
+              name={account.first_name}
+              onCancel={() => setPhotoFor(null)}
+              onDone={() => {
+                setAccount((a) => (a ? { ...a, photo: true } : a));
+                setApplying(photoFor);
+                setPhotoFor(null);
               }}
             />
           ) : null}

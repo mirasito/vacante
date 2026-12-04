@@ -115,6 +115,8 @@ export function meRoutes(ctx: Ctx): Route[] {
           user: { id: user.id, first_name: user.first_name, language_code: user.language_code },
           open: ctx.config.profilesOpen,
           profile: !!seeker,
+          // Фото в профиле есть: с 04.12 без фото приложение не открывает окно отклика (решение Мираса)
+          photo: seeker ? !!getPhoto(ctx.db, user.id) : false,
           // Дом из анкеты, округлённый до 300–500 м: лента считает по нему, далеко ли работа. Только самому человеку
           home: home ? { lat: home.lat, lon: home.lon } : null,
         },

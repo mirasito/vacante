@@ -86,8 +86,6 @@ export function Wizard(props: {
   source?: string;
   onDone(view: ProfileView, created: boolean): void;
   onCancel(): void;
-  /** Короткая анкета перед откликом: ссылка «Откликнуться без профиля» под кнопкой на каждом экране. */
-  onSkip?: () => void;
   /** Кнопка «Назад» Telegram и Android: шаг назад; false, если шагать некуда. */
   backRef: { current: (() => boolean) | null };
 }) {
@@ -200,13 +198,6 @@ export function Wizard(props: {
 
   const stepNumber = steps.indexOf(step) + 1;
   const last = quick && step === 'roles';
-  // Анкета перед откликом не стена: под кнопкой всегда можно уйти к отклику без профиля (решение 04.12)
-  const skip =
-    quick && props.onSkip && !busy ? (
-      <Pressable onPress={props.onSkip} hitSlop={8} accessibilityRole="button" style={s.skip}>
-        <Text style={[s.skipText, { color: c.quiet }]}>{t.quickSkip} →</Text>
-      </Pressable>
-    ) : null;
   return (
     <View style={ui.flex}>
       <View style={s.head}>
@@ -319,7 +310,6 @@ export function Wizard(props: {
           {/* Список профессий длинный: ошибку сохранения показываем у кнопки, а не под списком */}
           {error ? <Text style={[s.error, { color: c.skip }]}>{error}</Text> : null}
           <Button c={c} label={t.quickDone} busy={busy} disabled={!ready(step, draft, adult && agree)} onPress={() => submit(draft)} />
-          {skip}
         </View>
       ) : (
         <View style={s.foot}>
@@ -348,7 +338,6 @@ export function Wizard(props: {
               next();
             }}
           />
-          {skip}
         </View>
       )}
     </View>
@@ -548,6 +537,4 @@ const s = StyleSheet.create({
   foot: { padding: 16, paddingTop: 8, gap: 6 },
   need: { fontSize: 13, lineHeight: 18, textAlign: 'center' },
   error: { fontSize: 15, textAlign: 'center' },
-  skip: { alignSelf: 'center', paddingVertical: 6 },
-  skipText: { fontSize: 15, textDecorationLine: 'underline' },
 });

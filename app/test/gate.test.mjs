@@ -1,45 +1,43 @@
-// Что открыть по нажатию «Откликнуться»: без профиля сначала короткая анкета со ссылкой «Без профиля».
+// Что открыть по нажатию «Откликнуться»: без профиля анкета, без фото фото, потом окно отклика (с 04.12).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { applyGate, offerOnReturn, offerProfileAfter, SKIP_DAYS, withProfileSource } from '../src/applications/gate.ts';
+import { applyGate, needsPhoto, offerOnReturn, offerProfileAfter, withProfileSource } from '../src/applications/gate.ts';
 
-const state = (patch = {}) => ({ known: true, canProfile: true, hasProfile: false, withProfile: false, ...patch });
+const state = (patch = {}) => ({ known: true, canProfile: true, hasProfile: false, photo: false, canPhoto: true, ...patch });
 
 test('сервер ещё не ответил, есть ли профиль: ждём, иначе отклик сохранится не там', () => {
   assert.equal(applyGate(state({ known: false, canProfile: false })), 'wait');
   assert.equal(applyGate(state({ known: false })), 'wait');
-  assert.equal(applyGate(state({ known: false, withProfile: true })), 'wait');
+  assert.equal(applyGate(state({ known: false, hasProfile: true })), 'wait');
 });
 
-test('профиля нет: сначала короткая анкета (в ней есть «Откликнуться без профиля»)', () => {
+test('профиля нет: сначала короткая анкета, без неё окно отклика не открываем', () => {
   assert.equal(applyGate(state()), 'quick');
-  // Профили недоступны (сайт без входа, профили закрыты): сразу окно отклика
+  assert.equal(applyGate(state({ canPhoto: false })), 'quick');
+});
+
+test('профиль есть, фото нет: сначала фото', () => {
+  assert.equal(applyGate(state({ hasProfile: true })), 'photo');
+  // Фото на этом устройстве не выбрать (приложение Android): не держим человека
+  assert.equal(applyGate(state({ hasProfile: true, canPhoto: false })), 'sheet');
+  // Старый сервер не сообщает о фото: не держим
+  assert.equal(applyGate(state({ hasProfile: true, photo: undefined })), 'sheet');
+});
+
+test('профиль и фото есть: окно отклика с готовым текстом и ссылкой', () => {
+  assert.equal(applyGate(state({ hasProfile: true, photo: true })), 'sheet');
+});
+
+test('профиль сделать нельзя (сайт без входа, профили закрыты): сразу окно отклика', () => {
   assert.equal(applyGate(state({ canProfile: false })), 'sheet');
+  assert.equal(applyGate(state({ canProfile: false, hasProfile: true })), 'sheet');
 });
 
-test('нажал «Откликнуться без профиля»: неделю анкету перед откликом не показываем', () => {
-  const now = Date.UTC(2026, 11, 4, 12);
-  const day = 24 * 60 * 60 * 1000;
-  assert.equal(applyGate(state({ skippedAt: now - day, now })), 'sheet');
-  assert.equal(applyGate(state({ skippedAt: now - (SKIP_DAYS * day - 1), now })), 'sheet');
-  assert.equal(applyGate(state({ skippedAt: now - SKIP_DAYS * day, now })), 'quick');
-  assert.equal(applyGate(state({ skippedAt: null, now })), 'quick');
-  // Время на телефоне ушло назад: пропуск из «будущего» не считаем
-  assert.equal(applyGate(state({ skippedAt: now + day, now })), 'quick');
-  // Кнопка «С профилем» — человек сам выбрал профиль: анкета, даже если раньше пропускал
-  assert.equal(applyGate(state({ skippedAt: now - day, now, withProfile: true })), 'quick');
-});
-
-test('кнопка «Откликнуться с профилем» и профиля нет: сначала короткая анкета', () => {
-  assert.equal(applyGate(state({ withProfile: true })), 'quick');
-  // Профиль уже есть или профили недоступны: анкета не нужна или невозможна
-  assert.equal(applyGate(state({ withProfile: true, hasProfile: true })), 'sheet');
-  assert.equal(applyGate(state({ withProfile: true, canProfile: false })), 'sheet');
-});
-
-test('профиль есть: окно отклика с готовым текстом и ссылкой', () => {
-  assert.equal(applyGate(state({ hasProfile: true })), 'sheet');
+test('после короткой анкеты фото просим, только если его нет и его можно выбрать', () => {
+  assert.equal(needsPhoto({ photo: false, canPhoto: true }), true);
+  assert.equal(needsPhoto({ photo: true, canPhoto: true }), false);
+  assert.equal(needsPhoto({ photo: false, canPhoto: false }), false);
 });
 
 test('после отправки профиль предлагаем только тем, у кого его нет и кто может его сделать', () => {

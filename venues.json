@@ -9925,7 +9925,7 @@
   "instagram": "avtovozy_axios",
   "website": "http://axioslogistic.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001080550080",
-  "avatar_checked_at": "2026-11-27T14:45:20+00:00",
+  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -30734,6 +30734,13 @@
    "website"
   ]
  },
+ "almaty:алпауыт кузет": {
+  "name": "Алпауыт кузет",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T15:42:43+00:00"
+ },
  "almaty:алпроф": {
   "name": "АЛПРОФ",
   "city": "almaty",
@@ -34506,6 +34513,13 @@
    "website"
   ]
  },
+ "almaty:ерланов": {
+  "name": "ЕРЛАНОВ",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-04T15:42:43+00:00"
+ },
  "almaty:ерсинов": {
   "name": "Ерсинов",
   "city": "almaty",
@@ -37241,6 +37255,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-01T19:41:33+00:00"
+ },
+ "almaty:крылова и б": {
+  "name": "Крылова И.Б.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-04T15:42:43+00:00"
  },
  "almaty:кс компани": {
   "name": "КС КОМПАНИ",
@@ -50445,7 +50466,7 @@
   "instagram": "diaverum.kz",
   "website": "https://www.diaverum.com/",
   "source": "https://2gis.kz/astana/firm/70000001091213892",
-  "avatar_checked_at": "2026-11-27T14:45:20+00:00",
+  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -60473,7 +60494,7 @@
   "instagram": "avangardstone",
   "website": "http://avangardstone.kz/",
   "source": "https://2gis.kz/astana/firm/70000001069618266",
-  "avatar_checked_at": "2026-11-27T14:45:20+00:00",
+  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -61016,6 +61037,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:акнур к": {
+  "name": "Акнур К",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-04T15:42:43+00:00"
  },
  "astana:ако": {
   "name": "Ако",
@@ -66193,7 +66221,7 @@
   "instagram": "nelly_dental",
   "website": "http://www.nellydental.kz/",
   "source": "https://2gis.kz/astana/firm/70000001062508343",
-  "avatar_checked_at": "2026-11-27T14:45:20+00:00",
+  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70130,7 +70158,7 @@
   "instagram": "polyplastic.kz",
   "website": "https://www.polyplastic.kz/",
   "source": "https://2gis.kz/astana/firm/70000001033559684",
-  "avatar_checked_at": "2026-11-27T14:45:20+00:00",
+  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -74319,6 +74347,15 @@
   "checked_at": "2026-11-07T12:44:23+00:00",
   "instagram": "manufacturers_group",
   "source": "https://2gis.kz/atyrau/firm/70000001100825229"
+ },
+ "atyrau:marimo": {
+  "name": "MARIMO",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T15:42:43+00:00",
+  "instagram": "marimo.atyrau",
+  "source": "https://2gis.kz/atyrau/firm/70000001059808389"
  },
  "atyrau:matras kz": {
   "name": "TOO Matras.kz",
@@ -79419,6 +79456,20 @@
   "website": "http://www.kgf.aero/",
   "source": "https://2gis.kz/karaganda/firm/11822477302866192",
   "avatar_checked_at": "2026-11-29T14:43:13+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "karaganda:аян": {
+  "name": "Аян",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T15:42:43+00:00",
+  "instagram": "ayan_supermarket",
+  "website": "https://ayan.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001023573470",
+  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -97856,7 +97907,7 @@
   "instagram": "medcomfort.kz",
   "website": "http://www.medcomfort.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001056584033",
-  "avatar_checked_at": "2026-11-27T14:45:20+00:00",
+  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -105283,6 +105334,13 @@
   "v": 3,
   "checked_at": "2026-11-08T09:44:27+00:00"
  },
+ "uralsk:армас": {
+  "name": "Армас",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T15:42:43+00:00"
+ },
  "uralsk:арматқа": {
   "name": "Арматқа",
   "city": "uralsk",
@@ -109681,7 +109739,7 @@
   "instagram": "produktoff.kz",
   "website": "http://produktoff.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721392351",
-  "avatar_checked_at": "2026-11-27T14:45:20+00:00",
+  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
   "avatar_tried": [
    "website"
   ]

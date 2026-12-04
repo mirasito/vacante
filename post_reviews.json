@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T15:59:03+00:00",
+ "updated_at": "2026-12-04T16:57:42+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -5345,11 +5345,6 @@
     "address": null
    }
   },
-  "rabota_v_aktobe-3026": {
-   "verdict": "reject",
-   "at": "2026-11-20T16:56:54+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
   "hh-139707451": {
    "verdict": "approve",
    "at": "2026-11-20T16:56:54+00:00",
@@ -5358,16 +5353,6 @@
     "employer": "LIDER PVL",
     "address": "ул. Циолковского, 28",
     "schedule": null
-   }
-  },
-  "vakansii_oskemen-9404": {
-   "verdict": "approve",
-   "at": "2026-11-20T16:56:54+00:00",
-   "fields": {
-    "title": "Электрогазосварщик",
-    "salary_min": 413000,
-    "salary_max": null,
-    "salary_period": "month"
    }
   },
   "hh-139180786": {
@@ -5484,14 +5469,6 @@
     "title": "Ночной пекарь-универсал",
     "employer": "Fort Vernyi Family",
     "address": "ул. Толе би, 179А/22"
-   }
-  },
-  "rabota4almaty-6788": {
-   "verdict": "approve",
-   "at": "2026-11-21T03:57:05+00:00",
-   "fields": {
-    "employer": "Бильярдный клуб «Z&B»",
-    "address": "мкр. Мамыр-4, 1А/2"
    }
   },
   "hh-139682077": {
@@ -32472,6 +32449,53 @@
    "verdict": "reject",
    "at": "2026-12-04T15:59:03+00:00",
    "reason": "Мало сведений: только Wildberries и должность, нет зарплаты, адреса и графика"
+  },
+  "hh-139948950": {
+   "verdict": "approve",
+   "at": "2026-12-04T16:57:42+00:00",
+   "fields": {
+    "employer": "Курорт «Oi-Qaragai»",
+    "address": "Талгарский район"
+   }
+  },
+  "rabota4shymkent-4915": {
+   "verdict": "approve",
+   "at": "2026-12-04T16:57:42+00:00",
+   "fields": {
+    "title": "Электрик строительный",
+    "employer": "ТОО «GERKON ASIA»",
+    "address": "ул. Маулена Калмырзаева, 33"
+   }
+  },
+  "rabota4atyrau-2265": {
+   "verdict": "approve",
+   "at": "2026-12-04T16:57:42+00:00",
+   "fields": {
+    "title": "Плотник",
+    "employer": "ТОО «Промстроймеханизация»",
+    "address": "ул. Георгия Канцева, 7"
+   }
+  },
+  "rabota4atyrau-2266": {
+   "verdict": "reject",
+   "at": "2026-12-04T16:57:42+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "rabota_v_pavlodare-7402": {
+   "verdict": "approve",
+   "at": "2026-12-04T16:57:42+00:00",
+   "fields": {
+    "employer": "Greenwich",
+    "schedule": "2/2 или 5/2"
+   }
+  },
+  "rabota_v_pavlodare-7401": {
+   "verdict": "approve",
+   "at": "2026-12-04T16:57:42+00:00",
+   "fields": {
+    "title": "Уборщик территории (дворник)",
+    "employer": "Greenwich"
+   }
   }
  }
 }

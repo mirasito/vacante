@@ -105,6 +105,11 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
                 stats["failed"] += 1
                 journal.checked(name, ch.get("city"), now, error=type(exc).__name__)
                 continue
+            except telegram.NoFeed:
+                log.warning("канал %s: на t.me/s нет ленты постов", name)
+                stats["failed"] += 1
+                journal.checked(name, ch.get("city"), now, error="нет ленты: превью выключено или канал сменил адрес")
+                continue
             journal.checked(name, ch.get("city"), now, posts=len(posts))
             stats["posts"] += len(posts)
             for post in posts:

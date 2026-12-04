@@ -6476,6 +6476,13 @@
   "instagram": "shintorg_centre",
   "source": "https://2gis.kz/aktobe/firm/70000001035698222"
  },
+ "aktobe:ырыс": {
+  "name": "Ырыс",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T03:42:20+00:00"
+ },
  "aktobe:эйджи сервис": {
   "name": "ЭЙДЖИ СЕРВИС",
   "city": "aktobe",
@@ -10596,6 +10603,13 @@
   "checked_at": "2026-10-29T06:44:07+00:00",
   "instagram": "bizdin__auyl",
   "source": "https://2gis.kz/almaty/firm/70000001110637674"
+ },
+ "almaty:bjb distribution би джей би дистрибушн": {
+  "name": "BJB DISTRIBUTION БИ ДЖЕЙ БИ ДИСТРИБУШН",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T03:42:20+00:00"
  },
  "almaty:blackбери": {
   "name": "BlackБери",
@@ -36295,6 +36309,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-13T09:43:52+00:00"
+ },
+ "almaty:компания камертон": {
+  "name": "Компания Камертон",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-04T03:42:20+00:00",
+  "website": "http://kamerton.com.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001036215090",
+  "avatar_checked_at": "2026-12-04T03:42:21+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:компания по страхованию жизни nomad life": {
   "name": "«Компания по страхованию жизни «Nomad Life»",
@@ -88157,6 +88184,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-28T13:48:16+00:00"
+ },
+ "pavlodar:бгс": {
+  "name": "БГС",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-04T03:42:20+00:00"
  },
  "pavlodar:бекас сервис": {
   "name": "Бекас Сервис",

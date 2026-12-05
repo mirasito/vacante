@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T18:57:41+00:00",
+ "updated_at": "2026-12-05T19:56:55+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -33816,6 +33816,17 @@
    "fields": {
     "schedule": null,
     "address": "пос. Ленинский"
+   }
+  },
+  "rabota4karagandy-2500": {
+   "verdict": "approve",
+   "at": "2026-12-05T19:56:55+00:00",
+   "fields": {
+    "title": "Водитель транспортно-уборочной машины",
+    "salary_min": 184026,
+    "salary_max": null,
+    "salary_period": "month",
+    "address": "ул. Камали Дюсембекова, 83/1"
    }
   }
  }

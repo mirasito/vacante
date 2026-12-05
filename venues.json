@@ -84492,6 +84492,15 @@
    "website"
   ]
  },
+ "kostanay:garden hall": {
+  "name": "Garden Hall",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T04:41:50+00:00",
+  "instagram": "_garden_hall_",
+  "source": "https://2gis.kz/kostanaj/firm/70000001119730459"
+ },
  "kostanay:glasman trade": {
   "name": "GLASMAN TRADE",
   "city": "kostanay",
@@ -95759,6 +95768,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T07:43:20+00:00"
+ },
+ "semey:рика": {
+  "name": "Рика",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T04:41:50+00:00",
+  "website": "https://rika.kz/",
+  "source": "https://2gis.kz/semej/firm/70000001063328179",
+  "avatar_checked_at": "2026-12-05T04:41:51+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "semey:родина": {
   "name": "РОДИНА",

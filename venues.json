@@ -4359,6 +4359,13 @@
   "v": 3,
   "checked_at": "2026-11-23T10:43:54+00:00"
  },
+ "aktobe:gs impex джиэс импекс": {
+  "name": "GS Impex (ДжиЭс Импекс)",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T17:42:48+00:00"
+ },
  "aktobe:gungir": {
   "name": "GUNGIR",
   "city": "aktobe",
@@ -11996,7 +12003,7 @@
   "checked_at": "2026-11-07T16:43:36+00:00",
   "website": "https://colvir.com/",
   "source": "https://colvir.com/about_company",
-  "avatar_checked_at": "2026-11-28T17:42:23+00:00",
+  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -23122,6 +23129,15 @@
   "v": 3,
   "checked_at": "2026-11-15T05:42:24+00:00"
  },
+ "almaty:plomeria": {
+  "name": "Plomeria",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T17:42:48+00:00",
+  "instagram": "plomeria_kz",
+  "source": "https://2gis.kz/almaty/firm/70000001109958229"
+ },
  "almaty:ploshadki kz площадки кз": {
   "name": "PLOSHADKI.KZ (ПЛОЩАДКИ.КЗ)",
   "city": "almaty",
@@ -29309,7 +29325,7 @@
   "instagram": "zoomlion_kazakhstan",
   "website": "https://zoomlion.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001061693221",
-  "avatar_checked_at": "2026-11-28T16:42:40+00:00",
+  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -37690,7 +37706,7 @@
   "checked_at": "2026-10-31T15:43:32+00:00",
   "website": "https://www.medservice.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001066009845",
-  "avatar_checked_at": "2026-11-28T16:42:40+00:00",
+  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -41550,7 +41566,7 @@
   "instagram": "trubnoereshenie_almaty",
   "website": "https://almaty.truboproduct.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001095376731",
-  "avatar_checked_at": "2026-11-28T16:42:40+00:00",
+  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -43855,7 +43871,7 @@
   "checked_at": "2026-11-07T15:44:26+00:00",
   "website": "https://tangens.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001069923435",
-  "avatar_checked_at": "2026-11-28T16:42:40+00:00",
+  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -47895,6 +47911,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-25T09:43:03+00:00"
+ },
+ "astana:altynym story ип майрамбаев": {
+  "name": "Altynym story (ИП Майрамбаев)",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T17:42:48+00:00",
+  "instagram": "altynym_story",
+  "source": "https://2gis.kz/astana/firm/70000001061098515"
  },
  "astana:alver group": {
   "name": "Alver Group",
@@ -52759,6 +52784,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:house of raya": {
+  "name": "House of Raya",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T17:42:48+00:00",
+  "instagram": "houseofraya_kz",
+  "source": "https://2gis.kz/astana/firm/70000001025786327"
  },
  "astana:hr 2 viр": {
   "name": "HR 2 VIР",
@@ -62659,6 +62693,13 @@
   "v": 3,
   "checked_at": "2026-12-04T14:43:05+00:00"
  },
+ "astana:бекмухамбетова": {
+  "name": "Бекмухамбетова",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-05T17:42:48+00:00"
+ },
  "astana:бектемирова": {
   "name": "Бектемирова",
   "city": "astana",
@@ -68437,7 +68478,7 @@
   "instagram": "onegeli.kz",
   "website": "http://onegeli.kz/",
   "source": "https://2gis.kz/astana/firm/70000001094707651",
-  "avatar_checked_at": "2026-11-28T16:42:40+00:00",
+  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -84747,7 +84788,7 @@
   "instagram": "aura_su_kostanay",
   "website": "https://aurasu.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001054756774",
-  "avatar_checked_at": "2026-11-28T17:42:23+00:00",
+  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -101560,6 +101601,13 @@
   ],
   "avatar": "55e1c15e5fcd9de6.jpg",
   "avatar_source": "website"
+ },
+ "shymkent:семсер провайдер": {
+  "name": "Семсер провайдер",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T17:42:48+00:00"
  },
  "shymkent:сервис центр": {
   "name": "Сервис Центр",

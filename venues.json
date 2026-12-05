@@ -16246,7 +16246,7 @@
   "instagram": "hellagood_taxi",
   "website": "https://hellagood.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001043707108",
-  "avatar_checked_at": "2026-11-28T13:42:46+00:00",
+  "avatar_checked_at": "2026-12-05T14:42:05+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -32205,7 +32205,7 @@
   "instagram": "spaplatinum_corona",
   "website": "http://new.platinum-corona.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110581207",
-  "avatar_checked_at": "2026-11-28T13:42:46+00:00",
+  "avatar_checked_at": "2026-12-05T14:42:05+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -39395,6 +39395,22 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-09T22:43:40+00:00"
+ },
+ "almaty:мой маркет": {
+  "name": "Мой маркет",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T14:42:03+00:00",
+  "instagram": "moimarket.kz",
+  "website": "https://moimarket.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001118687575",
+  "avatar_checked_at": "2026-12-05T14:42:05+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "34945b20081cb07f.jpg",
+  "avatar_source": "website"
  },
  "almaty:молдашева д г": {
   "name": "Молдашева Д.Г",
@@ -55200,6 +55216,15 @@
   "v": 3,
   "checked_at": "2026-11-03T11:44:54+00:00"
  },
+ "astana:mfa mebel": {
+  "name": "MFA mebel",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T14:42:03+00:00",
+  "instagram": "mfa_mebel",
+  "source": "https://2gis.kz/astana/firm/70000001117311919"
+ },
  "astana:miarini": {
   "name": "MiaRini",
   "city": "astana",
@@ -59315,7 +59340,7 @@
   "instagram": "teploheat_too",
   "website": "http://teploheat.kz/",
   "source": "https://2gis.kz/astana/firm/70000001054305561",
-  "avatar_checked_at": "2026-11-28T13:42:46+00:00",
+  "avatar_checked_at": "2026-12-05T14:42:05+00:00",
   "avatar_tried": [
    "website"
   ]

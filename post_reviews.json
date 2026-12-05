@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T11:59:41+00:00",
+ "updated_at": "2026-12-05T12:58:54+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -5613,37 +5613,12 @@
     "address": "мкр Жеруйык, ул. Кенжебая Маденова, 1, блок Б"
    }
   },
-  "rabotaaktau-143086": {
-   "verdict": "reject",
-   "at": "2026-11-21T12:57:07+00:00",
-   "reason": "Несколько разных вакансий в одном посте, ограничения по полу и возрасту"
-  },
-  "rabotaaktau-143084": {
-   "verdict": "approve",
-   "at": "2026-11-21T12:57:07+00:00",
-   "fields": {
-    "title": "Продавец в продуктовый магазин",
-    "schedule": "2/2 или 6/1, 09:30–19:30",
-    "address": "31-й мкр, Хазар базар"
-   }
-  },
   "hh-139642348": {
    "verdict": "approve",
    "at": "2026-11-21T12:57:07+00:00",
    "fields": {
     "employer": "«Марк Формэль»",
     "address": "пр. Каныша Сатпаева, 51"
-   }
-  },
-  "vakansii_oskemen-9411": {
-   "verdict": "approve",
-   "at": "2026-11-21T12:57:07+00:00",
-   "fields": {
-    "title": "Официант, бармен",
-    "salary_min": 8000,
-    "salary_max": 14000,
-    "salary_period": "day",
-    "schedule": "сменный, 17:00–05:00"
    }
   },
   "hh-137710604": {
@@ -5675,24 +5650,6 @@
    "verdict": "reject",
    "at": "2026-11-21T13:56:55+00:00",
    "reason": "Офисная должность: B2B-продажи с 1С"
-  },
-  "rabotaaktau-143089": {
-   "verdict": "approve",
-   "at": "2026-11-21T13:56:55+00:00",
-   "fields": {
-    "title": "Продавец-консультант",
-    "schedule": "5/2, 10:00–22:00",
-    "address": "ТРЦ «Akkala Mall»"
-   }
-  },
-  "rabotaaktau-143087": {
-   "verdict": "approve",
-   "at": "2026-11-21T13:56:55+00:00",
-   "fields": {
-    "employer": null,
-    "schedule": "5/2, 10:00–19:00",
-    "address": "мкр. Шыгыс-2, 250"
-   }
   },
   "vakansii_oskemen-9412": {
    "verdict": "approve",
@@ -5745,14 +5702,6 @@
     "title": "Повар",
     "schedule": null,
     "address": "вахтовый посёлок Тенгиз"
-   }
-  },
-  "rabotaaktau-143083": {
-   "verdict": "approve",
-   "at": "2026-11-21T14:56:29+00:00",
-   "fields": {
-    "title": "Уборщица",
-    "employer": "SPA-салон «Raithai»"
    }
   },
   "rabota_v_pavlodare-7370": {
@@ -5942,15 +5891,6 @@
     ]
    }
   },
-  "rabotaaktau-143085": {
-   "verdict": "approve",
-   "at": "2026-11-22T03:57:02+00:00",
-   "fields": {
-    "schedule": "1/1, суточные смены",
-    "address": "3Б микрорайон, дом 8А",
-    "perks": []
-   }
-  },
   "hh-139710602": {
    "verdict": "approve",
    "at": "2026-11-22T03:57:02+00:00",
@@ -5966,17 +5906,6 @@
    "at": "2026-11-22T04:57:08+00:00",
    "fields": {
     "address": "район Нура, Коргалжинское шоссе, 20/2"
-   }
-  },
-  "rabotaaktau-143082": {
-   "verdict": "approve",
-   "at": "2026-11-22T04:57:08+00:00",
-   "fields": {
-    "schedule": "6/1, 10:00–18:00",
-    "address": "4 мкр, Caspian Rivera",
-    "perks": [
-     "Бонусы"
-    ]
    }
   },
   "astana_job_vakansii-130931": {
@@ -5996,15 +5925,6 @@
     "employer": "Wildberries",
     "schedule": "2/2, 09:00–21:00",
     "address": "Левый и правый берег"
-   }
-  },
-  "rabotaaktau-143090": {
-   "verdict": "approve",
-   "at": "2026-11-22T05:56:34+00:00",
-   "fields": {
-    "title": "Помощница по дому",
-    "schedule": "5/2, 11:00–20:00",
-    "address": "24-й микрорайон"
    }
   },
   "rabota_v_pavlodare-7371": {
@@ -6186,11 +6106,6 @@
    "fields": {
     "address": "6А-14/2"
    }
-  },
-  "rabotaaktau-143091": {
-   "verdict": "reject",
-   "at": "2026-11-22T09:56:30+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
   },
   "rabotaaktau-143098": {
    "verdict": "reject",
@@ -33543,6 +33458,147 @@
      "Развозка",
      "Без опыта"
     ]
+   }
+  },
+  "hh-139694714": {
+   "verdict": "approve",
+   "at": "2026-12-05T12:58:54+00:00",
+   "fields": {
+    "title": "Повар",
+    "employer": "Queen Mountain Resort",
+    "schedule": "5/2, по 12 часов",
+    "address": "Медеуский р-н, ул. Керей-Жанибек хандар, 375, уч. 1"
+   }
+  },
+  "rabota4shymkent-4933": {
+   "verdict": "reject",
+   "at": "2026-12-05T12:58:54+00:00",
+   "reason": "Отбор по семейному положению (только незамужние), нет зарплаты"
+  },
+  "rabota4karagandy-2485": {
+   "verdict": "approve",
+   "at": "2026-12-05T12:58:54+00:00",
+   "fields": {
+    "title": "Автомойщик (грузовая мойка)",
+    "employer": null,
+    "salary_min": null,
+    "salary_max": 40000,
+    "salary_period": "day",
+    "schedule": "08:00–23:00",
+    "address": "Казыбекбийский р-н, Молокова, 100/2",
+    "perks": [
+     "Жильё",
+     "Ежедневная оплата"
+    ]
+   }
+  },
+  "rabota4karagandy-2507": {
+   "verdict": "approve",
+   "at": "2026-12-05T12:58:54+00:00",
+   "fields": {
+    "title": "Уборщик производственных помещений",
+    "employer": "AvtoStar",
+    "address": "ул. Университетская, 28/3"
+   }
+  },
+  "rabota4aktobe-2286": {
+   "verdict": "reject",
+   "at": "2026-12-05T12:58:54+00:00",
+   "reason": "Зарплата не указана: «минималка по закону» (повтор ИП Саматова, как rabota4aktobe-2284)"
+  },
+  "vakansii_rabota_atyrau-50536": {
+   "verdict": "reject",
+   "at": "2026-12-05T12:58:54+00:00",
+   "reason": "Явный отказ мужчинам («ер адам алмаймыз»), нет магазина и адреса"
+  },
+  "vakansii_rabota_atyrau-50535": {
+   "verdict": "approve",
+   "at": "2026-12-05T12:58:54+00:00",
+   "fields": {
+    "title": "Пекарь (ночные смены)",
+    "schedule": "2/2, 21:00–09:00",
+    "address": "мкр. Самал",
+    "perks": [
+     "Ежедневная оплата"
+    ]
+   }
+  },
+  "rabota4atyrau-2276": {
+   "verdict": "approve",
+   "at": "2026-12-05T12:58:54+00:00",
+   "fields": {
+    "title": "Уборщица в магазин",
+    "schedule": "2/2 или 5/2",
+    "address": "ТРЦ «Байзар»"
+   }
+  },
+  "rabota4atyrau-2277": {
+   "verdict": "approve",
+   "at": "2026-12-05T12:58:54+00:00",
+   "fields": {
+    "title": "Отделочник (ремонт под ключ)",
+    "address": "мкр. Авангард"
+   }
+  },
+  "vakansii_rabota_atyrau-50534": {
+   "verdict": "approve",
+   "at": "2026-12-05T12:58:54+00:00",
+   "fields": {
+    "title": "Официант в халал-столовую",
+    "schedule": "11:30–00:00",
+    "address": "Привокзальный, ул. Мусы Баймуханова, 43А",
+    "perks": []
+   }
+  },
+  "rabotaaktau-143741": {
+   "verdict": "reject",
+   "at": "2026-12-05T12:58:54+00:00",
+   "reason": "Не рабочая специальность: SMM-специалист, только девушки"
+  },
+  "rabotaaktau-143740": {
+   "verdict": "approve",
+   "at": "2026-12-05T12:58:54+00:00",
+   "fields": {
+    "title": "Продавец вафель и мороженого",
+    "schedule": "2/2, 10:00–22:00",
+    "address": "ТРЦ «Saya Park»"
+   }
+  },
+  "rabotaaktau-143739": {
+   "verdict": "reject",
+   "at": "2026-12-05T12:58:54+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "rabota4pavlodar-2202": {
+   "verdict": "approve",
+   "at": "2026-12-05T12:58:54+00:00",
+   "fields": {
+    "address": "ул. Бекмаханова, 161/1"
+   }
+  },
+  "vakansii_oskemen-9542": {
+   "verdict": "reject",
+   "at": "2026-12-05T12:58:54+00:00",
+   "reason": "Шаблон vakansii_oskemen: контакт на сайте komfort74.ru (Россия), нет работодателя и адреса"
+  },
+  "rabota4kostanay-2671": {
+   "verdict": "approve",
+   "at": "2026-12-05T12:58:54+00:00",
+   "fields": {
+    "employer": "Спецмонтаж-2",
+    "address": "ул. Шакшак Жанибек батыра, 12"
+   }
+  },
+  "rabota4kostanay-2672": {
+   "verdict": "reject",
+   "at": "2026-12-05T12:58:54+00:00",
+   "reason": "Ферма в Тарановском районе, а не в Костанае; нет зарплаты"
+  },
+  "hh-140177323": {
+   "verdict": "approve",
+   "at": "2026-12-05T12:58:54+00:00",
+   "fields": {
+    "schedule": "2/2, по 12 часов"
    }
   }
  }

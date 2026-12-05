@@ -16536,6 +16536,13 @@
   "v": 3,
   "checked_at": "2026-11-09T20:44:15+00:00"
  },
+ "almaty:hrsearch": {
+  "name": "HRSearch",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T07:42:50+00:00"
+ },
  "almaty:hrstream": {
   "name": "HRStream",
   "city": "almaty",
@@ -18384,6 +18391,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:kdr doner": {
+  "name": "KDR DONER",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T07:42:50+00:00"
  },
  "almaty:kelbar": {
   "name": "KELBAR",
@@ -20378,6 +20392,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T15:44:46+00:00"
+ },
+ "almaty:mebex": {
+  "name": "Mebex",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T07:42:50+00:00",
+  "instagram": "mebex.kz",
+  "website": "http://www.mebex.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000787045",
+  "avatar_checked_at": "2026-12-05T07:42:52+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "47b92ef4d25b3241.jpg",
+  "avatar_source": "website"
  },
  "almaty:mebitex group": {
   "name": "Mebitex Group",
@@ -38448,6 +38478,13 @@
   "avatar": "3089f66e2a9ebcc3.jpg",
   "avatar_source": "website"
  },
+ "almaty:маслосервис пзм": {
+  "name": "МАСЛОСЕРВИС ПЗМ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T07:42:50+00:00"
+ },
  "almaty:мастерок": {
   "name": "Мастерок",
   "city": "almaty",
@@ -40401,6 +40438,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:оптовка": {
+  "name": "Оптовка",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-05T07:42:50+00:00"
  },
  "almaty:ораз": {
   "name": "Ораз",
@@ -54161,6 +54205,20 @@
   "website": "https://lanzhou.kz/",
   "source": "https://2gis.kz/astana/firm/70000001104987225",
   "avatar_checked_at": "2026-11-28T11:43:12+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "astana:lanzhou арсенал": {
+  "name": "Lanzhou Арсенал",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T07:42:50+00:00",
+  "instagram": "lanzhou_astana",
+  "website": "http://lanzhou.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001087702459",
+  "avatar_checked_at": "2026-12-05T07:42:52+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -69648,6 +69706,13 @@
   "v": 3,
   "checked_at": "2026-11-01T17:43:01+00:00"
  },
+ "astana:семченко": {
+  "name": "ИП семченко",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-05T07:42:50+00:00"
+ },
  "astana:семь морей алматы": {
   "name": "Семь морей-Алматы",
   "city": "astana",
@@ -76218,6 +76283,13 @@
   "instagram": "rusmotors_atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001035232351"
  },
+ "atyrau:с а л": {
+  "name": "С.А.Л",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-05T07:42:50+00:00"
+ },
  "atyrau:сабиррахимов д р": {
   "name": "Сабиррахимов Д.Р",
   "city": "atyrau",
@@ -78488,6 +78560,13 @@
   "checked_at": "2026-11-05T03:44:22+00:00",
   "instagram": "nurahome.kz",
   "source": "https://2gis.kz/karaganda/firm/70000001060234638"
+ },
+ "karaganda:nurly qala joldary": {
+  "name": "Nurly Qala Joldary",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T07:42:50+00:00"
  },
  "karaganda:oilprofi ойлпрофи": {
   "name": "OilProfi (ОйлПрофи)",

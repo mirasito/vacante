@@ -1033,6 +1033,15 @@
   "v": 3,
   "checked_at": "2026-10-29T16:44:32+00:00"
  },
+ "aktau:ms buketteri": {
+  "name": "MS Buketteri",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00",
+  "instagram": "ms.buketteri_aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001080853447"
+ },
  "aktau:msq man": {
   "name": "MSQ Man",
   "city": "aktau",
@@ -1359,6 +1368,13 @@
   "checked_at": "2026-11-05T00:43:57+00:00",
   "instagram": "smak_time_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001117151349"
+ },
+ "aktau:staff up consulting group": {
+  "name": "Staff-UP Consulting Group",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00"
  },
  "aktau:sultan mebel": {
   "name": "Sultan Mebel",
@@ -6303,6 +6319,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-10T11:44:07+00:00"
+ },
+ "aktobe:саматова": {
+  "name": "ИП Саматова",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00"
  },
  "aktobe:сариев и к": {
   "name": "Сариев и К",
@@ -21422,6 +21445,20 @@
   "avatar": "eaf19c31fb17a1c0.jpg",
   "avatar_source": "website"
  },
+ "almaty:mycar group": {
+  "name": "MyCar Group",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00",
+  "instagram": "mycar_kz",
+  "website": "http://mycar.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001071478998",
+  "avatar_checked_at": "2026-12-05T10:43:28+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:mycar raiymbek": {
   "name": "Mycar Raiymbek",
   "city": "almaty",
@@ -34935,6 +34972,13 @@
   "avatar": "fe28aea8714df615.jpg",
   "avatar_source": "website"
  },
+ "almaty:заитова р у": {
+  "name": "ИП Заитова Р. У",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00"
+ },
  "almaty:закиев": {
   "name": "Закиев",
   "city": "almaty",
@@ -38079,7 +38123,7 @@
   "checked_at": "2026-11-14T09:42:46+00:00",
   "website": "https://loftpark.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001119072622",
-  "avatar_checked_at": "2026-11-28T10:43:04+00:00",
+  "avatar_checked_at": "2026-12-05T10:43:28+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -39498,6 +39542,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-27T07:46:33+00:00"
+ },
+ "almaty:мустапа": {
+  "name": "Мустапа",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00"
  },
  "almaty:муфаса сервис": {
   "name": "ИП Муфаса Сервис",
@@ -42294,6 +42345,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-17T18:43:40+00:00"
+ },
+ "almaty:самғау групп": {
+  "name": "ТОО Самғау Групп",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00"
  },
  "almaty:санаторий каргалы": {
   "name": "Санаторий Каргалы",
@@ -50713,6 +50771,20 @@
   "website": "https://documentolog.com/",
   "source": "https://2gis.kz/astana/firm/70000001040071179",
   "avatar_checked_at": "2026-12-02T22:45:06+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "astana:dodo pizza": {
+  "name": "Dodo Pizza",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00",
+  "instagram": "dodopizza_astana",
+  "website": "https://dodopizza.kz/",
+  "source": "https://www.instagram.com/dodopizza_astana/",
+  "avatar_checked_at": "2026-12-05T10:43:28+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -74621,6 +74693,13 @@
    "website"
   ]
  },
+ "atyrau:make": {
+  "name": "Make",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00"
+ },
  "atyrau:manufacturers group": {
   "name": "Manufacturers group",
   "city": "atyrau",
@@ -78337,6 +78416,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T19:44:48+00:00"
+ },
+ "karaganda:ks international": {
+  "name": "ТОО KS-International",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00"
  },
  "karaganda:ksm": {
   "name": "KSM",
@@ -87297,6 +87383,13 @@
   "v": 3,
   "checked_at": "2026-11-30T05:44:57+00:00"
  },
+ "kostanay:равис челяб": {
+  "name": "Равис Челяб",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00"
+ },
  "kostanay:равис челябинск": {
   "name": "Равис Челябинск",
   "city": "kostanay",
@@ -94039,6 +94132,15 @@
   "avatar": "f9eea65441646ea9.jpg",
   "avatar_source": "website"
  },
+ "semey:alsi": {
+  "name": "ALSI",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00",
+  "instagram": "alsi_collection",
+  "source": "https://2gis.kz/semej/firm/70000001092783112"
+ },
  "semey:amira bln": {
   "name": "Amira BLN",
   "city": "semey",
@@ -94699,6 +94801,22 @@
   "avatar": "45f01bb1a9d8c238.jpg",
   "avatar_source": "website"
  },
+ "semey:qazaq oil казмунайгаз": {
+  "name": "Qazaq Oil-КазМунайГаз",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00",
+  "instagram": "azs_qazaq_oil",
+  "website": "http://qazaqoil.kz/",
+  "source": "https://2gis.kz/semej/firm/70000001052493896",
+  "avatar_checked_at": "2026-12-05T10:43:28+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "f3651cf3811e71c6.jpg",
+  "avatar_source": "website"
+ },
  "semey:qazaq shapany": {
   "name": "QAZAQ SHAPANY",
   "city": "semey",
@@ -95268,6 +95386,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-11T13:44:34+00:00"
+ },
+ "semey:ваш мастер": {
+  "name": "Ваш Мастер",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00"
  },
  "semey:ваши бани": {
   "name": "Ваши Бани",
@@ -95979,6 +96104,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-12T22:44:50+00:00"
+ },
+ "semey:одежды и обуви": {
+  "name": "ОДЕЖДЫ И ОБУВИ",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00"
  },
  "semey:омаргалиев д а": {
   "name": "ОМАРГАЛИЕВ Д.А",
@@ -97516,6 +97648,15 @@
   "checked_at": "2026-11-02T10:44:42+00:00",
   "instagram": "mega_planet_kz",
   "source": "https://2gis.kz/shymkent/firm/70000001025714760"
+ },
+ "shymkent:danzam барбершоп": {
+  "name": "DanZam, барбершоп",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00",
+  "instagram": "danzambarbershop",
+  "source": "https://2gis.kz/shymkent/firm/70000001119839701"
  },
  "shymkent:daryn online": {
   "name": "Daryn.online",
@@ -103553,6 +103694,13 @@
   "checked_at": "2026-12-03T04:44:07+00:00",
   "instagram": "myata_platinum_trz",
   "source": "https://2gis.kz/taraz/firm/70000001097461707"
+ },
+ "taraz:назерке": {
+  "name": "Назерке",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T10:43:27+00:00"
  },
  "taraz:научно технический центр востоктехносервис": {
   "name": "Научно-Технический Центр Востоктехносервис",

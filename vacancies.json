@@ -307875,9 +307875,9 @@
    "whatsapp",
    "phone"
   ],
-  "lat": null,
-  "lon": null,
-  "geo": null,
+  "lat": 51.1197,
+  "lon": 71.5009,
+  "geo": "osm",
   "approx": false,
   "shift_date": null,
   "shift_time": null,

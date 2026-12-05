@@ -6178,6 +6178,15 @@
   "avatar": "cd0eb3de3912e428.jpg",
   "avatar_source": "website"
  },
+ "aktobe:орман": {
+  "name": "ОРМАН",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T08:43:28+00:00",
+  "instagram": "orman.aktobe",
+  "source": "https://2gis.kz/aktobe/firm/70000001081251661"
+ },
  "aktobe:орматек": {
   "name": "Орматек",
   "city": "aktobe",
@@ -28274,7 +28283,7 @@
   "instagram": "vistaline.kz",
   "website": "http://www.vistaline.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001037933871",
-  "avatar_checked_at": "2026-11-28T07:43:14+00:00",
+  "avatar_checked_at": "2026-12-05T08:43:29+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -28613,7 +28622,7 @@
   "checked_at": "2026-10-31T05:43:11+00:00",
   "website": "https://wildberries.ru/",
   "source": "https://2gis.kz/almaty/firm/70000001033122288",
-  "avatar_checked_at": "2026-11-28T07:43:14+00:00",
+  "avatar_checked_at": "2026-12-05T08:43:29+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -29005,6 +29014,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-03T05:44:55+00:00"
+ },
+ "almaty:zelav": {
+  "name": "Zelav",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T08:43:28+00:00",
+  "instagram": "zelav.sale",
+  "source": "https://www.instagram.com/zelav.sale/"
  },
  "almaty:zenro": {
   "name": "ZENRO",
@@ -46394,6 +46412,13 @@
   "avatar": "a81c7152264ebcc6.jpg",
   "avatar_source": "website"
  },
+ "almaty:эйр систем": {
+  "name": "эйр систем",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T08:43:28+00:00"
+ },
  "almaty:эйчтиапп": {
   "name": "ЭйчТиАпп",
   "city": "almaty",
@@ -55199,6 +55224,13 @@
   "instagram": "miskbar_astana",
   "source": "https://2gis.kz/astana/firm/70000001118935686"
  },
+ "astana:mitea": {
+  "name": "Mitea",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T08:43:28+00:00"
+ },
  "astana:mk alba": {
   "name": "MK ALBA",
   "city": "astana",
@@ -59135,6 +59167,13 @@
    "website"
   ]
  },
+ "astana:terra": {
+  "name": "TERRA",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T08:43:28+00:00"
+ },
  "astana:terra motors astana": {
   "name": "TERRA MOTORS Astana",
   "city": "astana",
@@ -61137,7 +61176,7 @@
   "instagram": "da_istina_official",
   "website": "https://istina.kz/",
   "source": "https://2gis.kz/astana/firm/70000001083260205",
-  "avatar_checked_at": "2026-11-28T07:43:14+00:00",
+  "avatar_checked_at": "2026-12-05T08:43:29+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -64387,6 +64426,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:жанузакова": {
+  "name": "Жанузакова",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-05T08:43:28+00:00"
  },
  "astana:жас канат 2006": {
   "name": "Жас-Канат 2006",
@@ -69282,6 +69328,20 @@
   "v": 3,
   "checked_at": "2026-11-01T09:43:31+00:00"
  },
+ "astana:ресторан мандарин": {
+  "name": "ресторан Мандарин",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T08:43:28+00:00",
+  "instagram": "mandarin.astana",
+  "website": "https://mandarinastana.taplink.ws/",
+  "source": "https://2gis.kz/astana/firm/70000001068978315",
+  "avatar_checked_at": "2026-12-05T08:43:29+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:ресторатор": {
   "name": "РЕСТОРАТОР",
   "city": "astana",
@@ -72275,7 +72335,7 @@
   "instagram": "ananasflowers.kz",
   "website": "http://ananasflowers.kz/",
   "source": "https://2gis.kz/astana/firm/70000001075910091",
-  "avatar_checked_at": "2026-11-28T07:43:14+00:00",
+  "avatar_checked_at": "2026-12-05T08:43:29+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -78302,6 +78362,13 @@
   "v": 3,
   "checked_at": "2026-11-03T13:44:33+00:00"
  },
+ "karaganda:legoconstruction": {
+  "name": "LegoConstruction",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T08:43:28+00:00"
+ },
  "karaganda:lider avto": {
   "name": "LIDER AVTO",
   "city": "karaganda",
@@ -81136,6 +81203,13 @@
   "v": 3,
   "checked_at": "2026-11-10T14:44:20+00:00"
  },
+ "karaganda:микоян эдуард карленович": {
+  "name": "МИКОЯН ЭДУАРД КАРЛЕНОВИЧ",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-05T08:43:28+00:00"
+ },
  "karaganda:микрофинансовая организация r finance": {
   "name": "Микрофинансовая организация «R-Finance»",
   "city": "karaganda",
@@ -83449,7 +83523,7 @@
   "telegram": "astralombard_kz",
   "website": "https://astra-lombard.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001033357709",
-  "avatar_checked_at": "2026-11-28T07:43:14+00:00",
+  "avatar_checked_at": "2026-12-05T08:43:29+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -86682,6 +86756,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T10:44:27+00:00"
+ },
+ "kostanay:лавринец в а": {
+  "name": "ИП Лавринец В.А",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-05T08:43:28+00:00"
  },
  "kostanay:лежанин а в": {
   "name": "Лежанин А.В.",
@@ -96831,6 +96912,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T07:43:27+00:00"
+ },
+ "shymkent:asar dastarkhan кондитерская": {
+  "name": "Asar dastarkhan, кондитерская",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T08:43:28+00:00",
+  "instagram": "asar_dastarkhan",
+  "source": "https://2gis.kz/shymkent/firm/70000001063438880"
  },
  "shymkent:asiatransgroup": {
   "name": "AsiaTransGroup",

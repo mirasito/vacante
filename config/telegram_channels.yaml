@@ -1,7 +1,9 @@
 # Публичные Telegram-каналы с вакансиями для синих воротничков.
 # Источник списка: kaz.tgstat.com/career и promtpress.com (октябрь 2026).
-# Каналы без постов за последние 14 дней просто ничего не дают (rabota_almaty, rabota_a1maty,
-# almatyrabota360, astanakettik на 27.10.2026 молчат), их можно не удалять.
+# Каналы без постов за последние 14 дней просто ничего не дают, их можно не удалять. На 04.12.2026
+# молчат с октября–ноября: alaportjobs, almatyrabota360, astana_rabota_jumys, astanakettik, atyrauwork,
+# jobs_kazakhstan, oskemenjob, rabotaaty, shymkentwork_wk, tengiz_vahta. У rabota_a1maty выключено
+# превью t.me/s, такой канал в журнале помечается ошибкой «нет ленты».
 # city — город по умолчанию для постов канала (если в тексте не указан другой).
 # Чтобы отключить канал, поставьте enabled: false. Если владелец канала
 # попросит убрать его из сбора, удалите строку целиком.

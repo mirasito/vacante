@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-05T17:57:57+00:00",
+ "updated_at": "2026-12-05T18:57:41+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -33792,6 +33792,30 @@
     "title": "Повар в кофейню",
     "schedule": "2/2, 09:30–23:00",
     "address": "у «1000 мелочей»"
+   }
+  },
+  "rabota4shymkent-4942": {
+   "verdict": "approve",
+   "at": "2026-12-05T18:57:41+00:00",
+   "fields": {
+    "employer": "ТОО «KEMENGER-SAUDA»",
+    "address": "ул. Ломоносова, 3В"
+   }
+  },
+  "rabota4shymkent-4943": {
+   "verdict": "approve",
+   "at": "2026-12-05T18:57:41+00:00",
+   "fields": {
+    "employer": "Общество инвалидов «Ten Qadam»",
+    "address": "ул. Шокана Уалиханова, 215Е"
+   }
+  },
+  "hh-140179180": {
+   "verdict": "approve",
+   "at": "2026-12-05T18:57:41+00:00",
+   "fields": {
+    "schedule": null,
+    "address": "пос. Ленинский"
    }
   }
  }

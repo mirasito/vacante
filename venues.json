@@ -3732,6 +3732,13 @@
    "website"
   ]
  },
+ "aktobe:alfa car": {
+  "name": "ALFA CAR",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T16:41:59+00:00"
+ },
  "aktobe:ali group": {
   "name": "ALI GROUP",
   "city": "aktobe",
@@ -15966,6 +15973,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-03T08:44:55+00:00"
+ },
+ "almaty:gulnara flowers": {
+  "name": "GULNARA FLOWERS",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T16:41:59+00:00",
+  "instagram": "gulnara_flowers_almaty",
+  "source": "https://2gis.kz/almaty/firm/70000001068914228"
  },
  "almaty:gulnaz": {
   "name": "Gulnaz",
@@ -99930,6 +99946,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-05T16:44:53+00:00"
+ },
+ "shymkent:аб групп": {
+  "name": "ИП АБ Групп",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T16:41:59+00:00"
  },
  "shymkent:абишев к т": {
   "name": "Абишев К.Т.",

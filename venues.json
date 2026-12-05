@@ -50801,6 +50801,13 @@
   "instagram": "ecomaps.kz",
   "source": "https://2gis.kz/astana/firm/70000001057229459"
  },
+ "astana:ecopoint deploy": {
+  "name": "EcoPoint Deploy",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-05T03:42:14+00:00"
+ },
  "astana:ecotara": {
   "name": "EcoTara",
   "city": "astana",
@@ -55619,6 +55626,15 @@
   "checked_at": "2026-11-22T08:42:14+00:00",
   "instagram": "nomadautostudio",
   "source": "https://2gis.kz/astana/firm/70000001115500034"
+ },
+ "astana:nomad exclusive eyewear": {
+  "name": "«Nomad Exclusive Eyewear»",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-05T03:42:14+00:00",
+  "instagram": "nomad_exclusive_eyewear",
+  "source": "https://2gis.kz/astana/firm/70000001059830949"
  },
  "astana:nomado partners": {
   "name": "Nomado Partners",

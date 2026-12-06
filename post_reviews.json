@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T09:58:11+00:00",
+ "updated_at": "2026-12-06T10:58:56+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -1932,14 +1932,6 @@
     "title": "Охранник на КПП",
     "schedule": "1/2, сутки",
     "address": "мкр Самал-3, 20"
-   }
-  },
-  "vakansii_rabota_atyrau-50106": {
-   "verdict": "approve",
-   "at": "2026-11-10T14:57:12+00:00",
-   "fields": {
-    "employer": "Ресторан «Мейман»",
-    "schedule": null
    }
   },
   "hh-138482881": {
@@ -5789,54 +5781,6 @@
     "schedule": "6/1"
    }
   },
-  "rabota_astanakz-31663": {
-   "verdict": "approve",
-   "at": "2026-11-22T10:56:36+00:00",
-   "fields": {
-    "employer": "Гостиница «Шаттык»",
-    "schedule": "сутки через двое"
-   }
-  },
-  "rabota4almaty-6826": {
-   "verdict": "approve",
-   "at": "2026-11-22T10:56:36+00:00",
-   "fields": {
-    "title": "Повар, кассир, бариста",
-    "employer": "Row Coffee",
-    "schedule": "2/2, 3/4 или 5/2, 07:00–17:00 или 17:00–00:00"
-   }
-  },
-  "vakansii_rabota_atyrau-50329": {
-   "verdict": "approve",
-   "at": "2026-11-22T10:56:36+00:00",
-   "fields": {
-    "title": "Помощник продавца",
-    "employer": null,
-    "address": "ТЦ «Насиха»",
-    "schedule": "6/1, 10:00–20:00",
-    "perks": [
-     "Бонусы"
-    ]
-   }
-  },
-  "vakansii_rabota_atyrau-50330": {
-   "verdict": "approve",
-   "at": "2026-11-22T10:56:36+00:00",
-   "fields": {
-    "title": "Кассир в компьютерный клуб",
-    "employer": "CloudCyberClub",
-    "schedule": "сутки через двое, 08:00–08:00",
-    "address": "ул. Кабанбай батыра, 31",
-    "perks": [
-     "Бонусы"
-    ]
-   }
-  },
-  "vakansii_oskemen-9415": {
-   "verdict": "reject",
-   "at": "2026-11-22T10:56:36+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
   "rabota_astanakz-31665": {
    "verdict": "approve",
    "at": "2026-11-22T11:56:31+00:00",
@@ -5844,17 +5788,6 @@
     "employer": "Магазин «MIMI»",
     "schedule": "5/2, 09:30–20:00",
     "address": "Айтеке би, 3, блок А; Кордай, 87; Женис, 48; Косшыгулулы, 7; Женис, 67; Байтурсынова, 29а"
-   }
-  },
-  "astana_job_vakansii-130971": {
-   "verdict": "approve",
-   "at": "2026-11-22T11:56:31+00:00",
-   "fields": {
-    "employer": "Ресторан «La Maro»",
-    "salary_period": null,
-    "schedule": "11:00–02:00",
-    "salary_min": null,
-    "salary_max": null
    }
   },
   "rabotaaktau-142605": {
@@ -7314,15 +7247,6 @@
     "schedule": "5/2, по 8 часов"
    }
   },
-  "hh-139742432": {
-   "verdict": "approve",
-   "at": "2026-11-23T10:57:33+00:00",
-   "fields": {
-    "employer": "Doscar Group",
-    "schedule": "6/1, по 7 часов",
-    "address": "пр. Байдибек би, 149"
-   }
-  },
   "hh-139740396": {
    "verdict": "approve",
    "at": "2026-11-23T10:57:33+00:00",
@@ -7373,14 +7297,6 @@
     "employer": "adidas",
     "schedule": "4/3, по 6 часов, подработка",
     "address": "пр. Каныша Сатпаева, 43А"
-   }
-  },
-  "hh-139742749": {
-   "verdict": "approve",
-   "at": "2026-11-23T10:57:33+00:00",
-   "fields": {
-    "employer": "Almaty Mai",
-    "schedule": "5/2"
    }
   },
   "hh-139741413": {
@@ -34168,6 +34084,131 @@
     "title": "Су-шеф",
     "employer": "Чайхана «Каусар»",
     "address": "ул. Абая, 155А"
+   }
+  },
+  "almatyfoodwork-1501": {
+   "verdict": "reject",
+   "at": "2026-12-06T10:58:56+00:00",
+   "reason": "Мало сведений: только ресторан и часы работы, нет зарплаты и адреса"
+  },
+  "hh-140183308": {
+   "verdict": "approve",
+   "at": "2026-12-06T10:58:56+00:00",
+   "fields": {
+    "employer": "Tops Group",
+    "schedule": "2/2",
+    "address": "пр. Бухар Жырау, 53/8"
+   }
+  },
+  "rabota4karagandy-2514": {
+   "verdict": "reject",
+   "at": "2026-12-06T10:58:56+00:00",
+   "reason": "Зарплата не указана: «минималка по закону»"
+  },
+  "rabota4karagandy-2513": {
+   "verdict": "approve",
+   "at": "2026-12-06T10:58:56+00:00",
+   "fields": {
+    "title": "Автомойщик",
+    "employer": "Авторадость",
+    "address": "ул. Бориса Орлова, 109а"
+   }
+  },
+  "rabota4aktobe-2305": {
+   "verdict": "reject",
+   "at": "2026-12-06T10:58:56+00:00",
+   "reason": "Мало сведений: только название и должность, нет зарплаты, графика и адреса"
+  },
+  "rabota4aktobe-2306": {
+   "verdict": "reject",
+   "at": "2026-12-06T10:58:56+00:00",
+   "reason": "Мало сведений: нет зарплаты и названия бани, адрес только район"
+  },
+  "rabota4atyrau-2287": {
+   "verdict": "reject",
+   "at": "2026-12-06T10:58:56+00:00",
+   "reason": "Мало сведений: зарплата договорная, нет работодателя, адрес только микрорайон"
+  },
+  "rabota4atyrau-2286": {
+   "verdict": "approve",
+   "at": "2026-12-06T10:58:56+00:00",
+   "fields": {
+    "title": "Дворник-разнорабочий",
+    "salary_min": 80000,
+    "salary_max": null,
+    "salary_period": "month",
+    "schedule": "Пн–Пт, 09:00–13:00",
+    "address": "мкр. Авангард"
+   }
+  },
+  "rabotaaktau-143757": {
+   "verdict": "approve",
+   "at": "2026-12-06T10:58:56+00:00",
+   "fields": {
+    "title": "Разнорабочий на склад, менеджер по продажам",
+    "schedule": "6/1, 09:30–18:30",
+    "perks": [
+     "Питание"
+    ]
+   }
+  },
+  "rabotaaktau-143760": {
+   "verdict": "reject",
+   "at": "2026-12-06T10:58:56+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "hh-140183531": {
+   "verdict": "reject",
+   "at": "2026-12-06T10:58:56+00:00",
+   "reason": "Адрес в Аксу, а не в Павлодаре"
+  },
+  "rabota4pavlodar-2206": {
+   "verdict": "approve",
+   "at": "2026-12-06T10:58:56+00:00",
+   "fields": {
+    "title": "Водитель такси",
+    "employer": "Такси «Регион»",
+    "address": "ул. Естая, 150/1"
+   }
+  },
+  "rabota4pavlodar-2207": {
+   "verdict": "approve",
+   "at": "2026-12-06T10:58:56+00:00",
+   "fields": {
+    "title": "Рабочий на промывку радиаторов печки",
+    "address": "Бектурова, 109"
+   }
+  },
+  "rabota4semey-1836": {
+   "verdict": "approve",
+   "at": "2026-12-06T10:58:56+00:00",
+   "fields": {
+    "title": "Облицовщик-плиточник",
+    "employer": "PWQ Land Group",
+    "address": "ул. Аймауытова, 50"
+   }
+  },
+  "rabota4semey-1835": {
+   "verdict": "reject",
+   "at": "2026-12-06T10:58:56+00:00",
+   "reason": "Мало сведений: частное лицо, нет адреса и графика"
+  },
+  "rabota4kostanay-2675": {
+   "verdict": "approve",
+   "at": "2026-12-06T10:58:56+00:00",
+   "fields": {
+    "title": "Водитель Shacman",
+    "employer": "ИП NES",
+    "address": "Базовая, 1"
+   }
+  },
+  "hh-139974836": {
+   "verdict": "approve",
+   "at": "2026-12-06T10:58:56+00:00",
+   "fields": {
+    "title": "Оценщик в ломбард",
+    "employer": "Астра-Ломбард",
+    "schedule": "5/2, по 8 часов"
    }
   }
  }

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T07:58:21+00:00",
+ "updated_at": "2026-12-06T08:58:14+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -2301,13 +2301,6 @@
    "fields": {
     "title": "Кассир-бариста",
     "employer": "Кофейня «Zebra Coffee»"
-   }
-  },
-  "hh-135592751": {
-   "verdict": "approve",
-   "at": "2026-11-12T09:02:05+00:00",
-   "fields": {
-    "title": "Администратор интернет-кафе"
    }
   },
   "hh-138591522": {
@@ -5789,78 +5782,12 @@
    "at": "2026-11-22T07:56:53+00:00",
    "reason": "Аренда авто для такси 50/50, не вакансия"
   },
-  "rabota4almaty-6824": {
-   "verdict": "approve",
-   "at": "2026-11-22T08:56:22+00:00",
-   "fields": {
-    "title": "Раздатчица, салатница",
-    "schedule": "6/1, 12:00–23:00",
-    "address": "Апорт Ист, Кульджинский тракт, 106, 3 этаж"
-   }
-  },
-  "rabotaaktau-143094": {
-   "verdict": "approve",
-   "at": "2026-11-22T08:56:22+00:00",
-   "fields": {
-    "title": "Официант, повар",
-    "employer": "Ресторан «Midori»",
-    "schedule": null
-   }
-  },
-  "rabotaaktau-143096": {
-   "verdict": "approve",
-   "at": "2026-11-22T08:56:22+00:00",
-   "fields": {
-    "title": "Швея",
-    "employer": null,
-    "address": "32Б мкр, 1, ТЦ «Шаңырақ»"
-   }
-  },
-  "rabota_semey_official-7017": {
-   "verdict": "approve",
-   "at": "2026-11-22T08:56:22+00:00",
-   "fields": {
-    "employer": "Gamma D’ORO"
-   }
-  },
-  "rabota_semey_official-7018": {
-   "verdict": "approve",
-   "at": "2026-11-22T08:56:22+00:00",
-   "fields": {
-    "employer": "Ресторан «Toi House»"
-   }
-  },
-  "rabota_semey_official-7016": {
-   "verdict": "reject",
-   "at": "2026-11-22T08:56:22+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и точного адреса"
-  },
   "hh-139715371": {
    "verdict": "approve",
    "at": "2026-11-22T08:56:22+00:00",
    "fields": {
     "schedule": "6/1"
    }
-  },
-  "rabotaaktau-143099": {
-   "verdict": "approve",
-   "at": "2026-11-22T09:56:30+00:00",
-   "fields": {
-    "address": "19-23",
-    "perks": []
-   }
-  },
-  "rabotaaktau-143101": {
-   "verdict": "approve",
-   "at": "2026-11-22T09:56:30+00:00",
-   "fields": {
-    "address": "6А-14/2"
-   }
-  },
-  "rabotaaktau-143098": {
-   "verdict": "reject",
-   "at": "2026-11-22T09:56:30+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
   },
   "vakansiya_ukg-21909": {
    "verdict": "approve",
@@ -6244,14 +6171,6 @@
      "Жильё",
      "Ежедневная оплата"
     ]
-   }
-  },
-  "rabota_astanakz-31659": {
-   "verdict": "approve",
-   "at": "2026-11-22T15:56:56+00:00",
-   "fields": {
-    "title": "Установщик автосигнализаций и электроники",
-    "schedule": "Гибкий график"
    }
   },
   "almatyvacancies-11212": {
@@ -7201,11 +7120,6 @@
    "verdict": "reject",
    "at": "2026-11-23T08:57:55+00:00",
    "reason": "Офисная должность"
-  },
-  "hh-139734800": {
-   "verdict": "reject",
-   "at": "2026-11-23T08:57:55+00:00",
-   "reason": "Руководящая офисная должность"
   },
   "hh-139737475": {
    "verdict": "approve",
@@ -34163,6 +34077,87 @@
    "verdict": "reject",
    "at": "2026-12-06T07:58:21+00:00",
    "reason": "Адрес в Павлодаре, а не в Кокшетау"
+  },
+  "hh-139782358": {
+   "verdict": "approve",
+   "at": "2026-12-06T08:58:14+00:00",
+   "fields": {
+    "title": "Повар-пекарь в кофейню",
+    "employer": "Частный детский сад «Classic Kindergarten»",
+    "schedule": "5/2",
+    "address": "ул. Айманова, 137"
+   }
+  },
+  "hh-139779315": {
+   "verdict": "approve",
+   "at": "2026-12-06T08:58:14+00:00",
+   "fields": {
+    "title": "Ночной повар-универсал",
+    "employer": "Arco Invest",
+    "schedule": "2/2, ночные смены по 11 часов",
+    "address": "мкр Кок-Тобе, ул. Василия Радлова, 17"
+   }
+  },
+  "rabota4almaty-7157": {
+   "verdict": "approve",
+   "at": "2026-12-06T08:58:14+00:00",
+   "fields": {
+    "title": "Бармен-официант",
+    "employer": "Leprechaun Irish Pub",
+    "schedule": "Сменный график",
+    "address": "Международный аэропорт Алматы"
+   }
+  },
+  "rabota4karagandy-2511": {
+   "verdict": "reject",
+   "at": "2026-12-06T08:58:14+00:00",
+   "reason": "Зарплата не указана: «минималка по закону»"
+  },
+  "hh-140152415": {
+   "verdict": "reject",
+   "at": "2026-12-06T08:58:14+00:00",
+   "reason": "Офисная должность: учёт возвратов и документы, нужен опыт бухгалтера"
+  },
+  "rabota4aktobe-2303": {
+   "verdict": "reject",
+   "at": "2026-12-06T08:58:14+00:00",
+   "reason": "Мало сведений: нет зарплаты и заведения, адрес только микрорайон"
+  },
+  "rabota4atyrau-2284": {
+   "verdict": "approve",
+   "at": "2026-12-06T08:58:14+00:00",
+   "fields": {
+    "title": "Арматурщик",
+    "employer": "Pipeline Construction Group",
+    "address": "промзона «Гурьевснаб», 120"
+   }
+  },
+  "hh-140182850": {
+   "verdict": "reject",
+   "at": "2026-12-06T08:58:14+00:00",
+   "reason": "Мало сведений: нет адреса и графика, неясно, куда рейсы"
+  },
+  "rabota4taraz-1533": {
+   "verdict": "approve",
+   "at": "2026-12-06T08:58:14+00:00",
+   "fields": {
+    "title": "Официант, посудомойщица, уборщица",
+    "employer": "Чайхана «Огонёк»",
+    "salary_min": 8000,
+    "salary_max": 10000,
+    "salary_period": "day",
+    "address": "ул. Сарсенбаева, 6"
+   }
+  },
+  "rabota4taraz-1534": {
+   "verdict": "reject",
+   "at": "2026-12-06T08:58:14+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "astana_job_vakansii-131079": {
+   "verdict": "reject",
+   "at": "2026-12-06T08:58:14+00:00",
+   "reason": "Адрес в Астане (ул. Туркестан, 20), а не в Туркестане"
   }
  }
 }

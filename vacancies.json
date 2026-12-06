@@ -1,5 +1,42 @@
 [
  {
+  "id": "rabota_astanakz-32004",
+  "title": "Раннер",
+  "category": "horeca",
+  "city": "astana",
+  "salary_min": 1200,
+  "salary_max": null,
+  "salary_period": "hour",
+  "schedule": null,
+  "perks": [
+   "Питание",
+   "Развозка"
+  ],
+  "employer": null,
+  "text": "📌 Вакансия: РАННЕРЫ\n\nЗ/п: 1200 тенге в час;\n\nТелефон: (Умит)\nWhatsApp\n\nГрафик: с 11:00 до 23:00;\nАдрес: Ушкыштар 11;\n\n- Оплата наличными после смены;\n- Развозка и питание имеется.",
+  "source": "telegram",
+  "source_url": "https://t.me/rabota_Astanakz/32004",
+  "posted_at": "2026-12-06T07:30:01+00:00",
+  "fingerprint": "50972347e6440778",
+  "also_seen_in": [],
+  "address": "Ушкыштар 11",
+  "top_until": null,
+  "title_kk": null,
+  "contact": [
+   "whatsapp",
+   "phone"
+  ],
+  "lat": 51.1077,
+  "lon": 71.4425,
+  "geo": "osm",
+  "approx": false,
+  "shift_date": null,
+  "shift_time": null,
+  "need": null,
+  "employer_hh": null,
+  "checked_at": null
+ },
+ {
   "id": "astana_job_vakansii-131417",
   "title": "Курьер",
   "category": "delivery",

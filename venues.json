@@ -9144,6 +9144,13 @@
   "v": 3,
   "checked_at": "2026-11-14T17:41:47+00:00"
  },
+ "almaty:arlan kz": {
+  "name": "ARLAN.KZ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T12:42:50+00:00"
+ },
  "almaty:arlan logistics grop": {
   "name": "TOO Arlan logistics grop",
   "city": "almaty",
@@ -10172,6 +10179,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-08T12:43:42+00:00"
+ },
+ "almaty:azimkhan": {
+  "name": "AZIMKHAN",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T12:42:50+00:00"
  },
  "almaty:azimut solutions": {
   "name": "Azimut solutions",
@@ -15432,6 +15446,20 @@
   ],
   "avatar": "406993075bef156e.jpg",
   "avatar_source": "website"
+ },
+ "almaty:genesis of excellence": {
+  "name": "Genesis of Excellence",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T12:42:50+00:00",
+  "instagram": "genex.kz",
+  "website": "http://genexe.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001090396286",
+  "avatar_checked_at": "2026-12-06T12:42:50+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:geo fresh meat": {
   "name": "GEO FRESH MEAT",
@@ -62156,6 +62184,15 @@
   "v": 3,
   "checked_at": "2026-11-10T02:45:03+00:00"
  },
+ "astana:альтаир": {
+  "name": "Альтаир",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T12:42:50+00:00",
+  "instagram": "centr_altair",
+  "source": "https://2gis.kz/astana/firm/70000001083813626"
+ },
  "astana:альфа кт": {
   "name": "Альфа-КТ",
   "city": "astana",
@@ -74371,6 +74408,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T13:44:59+00:00"
+ },
+ "atyrau:akylbek": {
+  "name": "Akylbek",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-06T12:42:50+00:00"
  },
  "atyrau:alatrade_2020": {
   "name": "ALATRADE_2020",
@@ -90718,6 +90762,13 @@
   "v": 3,
   "checked_at": "2026-12-02T16:44:49+00:00"
  },
+ "pavlodar:автотех": {
+  "name": "автотех",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T12:42:50+00:00"
+ },
  "pavlodar:автоцентр бавария павлодар": {
   "name": "Автоцентр Бавария Павлодар",
   "city": "pavlodar",
@@ -103513,6 +103564,13 @@
   "v": 3,
   "checked_at": "2026-10-31T12:44:38+00:00"
  },
+ "taraz:boost line kz": {
+  "name": "BOOST LINE KZ",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T12:42:50+00:00"
+ },
  "taraz:brand online kz": {
   "name": "BRAND ONLINE KZ",
   "city": "taraz",
@@ -108095,6 +108153,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-03T09:44:59+00:00"
+ },
+ "uralsk:торто ice": {
+  "name": "ТОРТО ICE",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T12:42:50+00:00",
+  "instagram": "torto_ice_uralsk",
+  "source": "https://2gis.kz/uralsk/firm/70000001119155869"
  },
  "uralsk:триумф": {
   "name": "ТРИУМФ",

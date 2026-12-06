@@ -5843,6 +5843,19 @@
   "v": 3,
   "checked_at": "2026-11-20T10:43:56+00:00"
  },
+ "aktobe:идеал пласт construction": {
+  "name": "Идеал Пласт Construction",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T07:43:10+00:00",
+  "website": "https://ideal-plast.kz/",
+  "source": "https://2gis.kz/aktobe/firm/70000001033121532",
+  "avatar_checked_at": "2026-12-06T07:43:11+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "aktobe:идеалпластconstruction": {
   "name": "ИдеалПластConstruction",
   "city": "aktobe",
@@ -34543,6 +34556,13 @@
   "v": 3,
   "checked_at": "2026-11-09T08:44:48+00:00"
  },
+ "almaty:дінмұхамед": {
+  "name": "Дінмұхамед",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-06T07:43:10+00:00"
+ },
  "almaty:дүйсенхан": {
   "name": "ДҮЙСЕНХАН",
   "city": "almaty",
@@ -34737,7 +34757,7 @@
   "checked_at": "2026-11-22T06:41:54+00:00",
   "website": "https://emk24.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001099069844",
-  "avatar_checked_at": "2026-11-29T06:43:18+00:00",
+  "avatar_checked_at": "2026-12-06T07:43:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -34850,6 +34870,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-19T09:42:46+00:00"
+ },
+ "almaty:жалмуханов ринат": {
+  "name": "Жалмуханов ринат",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-06T07:43:10+00:00"
  },
  "almaty:жан массажный салон": {
   "name": "Жан массажный салон",
@@ -60830,6 +60857,13 @@
   "instagram": "zerdeli.astana",
   "source": "https://2gis.kz/astana/firm/70000001117176008"
  },
+ "astana:zere homewear": {
+  "name": "ZERE HOMEWEAR",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T07:43:10+00:00"
+ },
  "astana:zhastar group": {
   "name": "ZhaStar Group",
   "city": "astana",
@@ -69684,6 +69718,15 @@
   "instagram": "aralas.restaurant",
   "source": "https://2gis.kz/astana/firm/70000001087557879"
  },
+ "astana:ресторан marmelade": {
+  "name": "Ресторан MARMELADE",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T07:43:10+00:00",
+  "instagram": "marmeladekz",
+  "source": "https://2gis.kz/astana/firm/70000001056686267"
+ },
  "astana:ресторан rabiya": {
   "name": "Ресторан Rabiya",
   "city": "astana",
@@ -75811,7 +75854,7 @@
   "instagram": "aport_atyrau_",
   "website": "http://aport-jelisi.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001114087069",
-  "avatar_checked_at": "2026-11-29T07:42:28+00:00",
+  "avatar_checked_at": "2026-12-06T07:43:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -79025,6 +79068,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T13:44:59+00:00"
+ },
+ "karaganda:movie art": {
+  "name": "Movie Art",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T07:43:10+00:00"
  },
  "karaganda:ms групп караганда": {
   "name": "MS Групп Караганда",
@@ -94645,6 +94695,13 @@
   "checked_at": "2026-11-25T06:43:51+00:00",
   "instagram": "askar_company",
   "source": "https://2gis.kz/semej/firm/70000001104473829"
+ },
+ "semey:astanageogarant": {
+  "name": "ASTANAGEOGARANT",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T07:43:10+00:00"
  },
  "semey:avis logistics": {
   "name": "Avis Logistics",

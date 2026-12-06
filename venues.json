@@ -17940,6 +17940,13 @@
    "website"
   ]
  },
+ "almaty:jety su danang": {
+  "name": "JETY-SU Danang",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T18:42:33+00:00"
+ },
  "almaty:jfood distribution": {
   "name": "JFOOD DISTRIBUTION",
   "city": "almaty",
@@ -28787,6 +28794,13 @@
   "v": 3,
   "checked_at": "2026-11-06T02:44:46+00:00"
  },
+ "almaty:voltyx llc": {
+  "name": "VOLTYX LLC",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T18:42:33+00:00"
+ },
  "almaty:volvo group kazakhstan": {
   "name": "Volvo Group Kazakhstan",
   "city": "almaty",
@@ -36766,6 +36780,13 @@
   "avatar": "be2ef08ca35a5fc3.jpg",
   "avatar_source": "website"
  },
+ "almaty:каспий магазин": {
+  "name": "Каспий магазин",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-06T18:42:33+00:00"
+ },
  "almaty:кассир": {
   "name": "КАССИР",
   "city": "almaty",
@@ -38913,7 +38934,7 @@
   "instagram": "maria_clinic_almaty",
   "website": "http://mariaklinic.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001041179919",
-  "avatar_checked_at": "2026-11-29T17:43:16+00:00",
+  "avatar_checked_at": "2026-12-06T18:42:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -38962,6 +38983,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-05T07:42:50+00:00"
+ },
+ "almaty:массажный центр аист": {
+  "name": "массажный центр АИСТ",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T18:42:33+00:00",
+  "instagram": "aist.almaty",
+  "source": "https://2gis.kz/almaty/firm/70000001063516965"
  },
  "almaty:мастерок": {
   "name": "Мастерок",
@@ -45950,6 +45980,13 @@
   "v": 3,
   "checked_at": "2026-11-06T05:43:31+00:00"
  },
+ "almaty:хамит group": {
+  "name": "Хамит Group",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T18:42:33+00:00"
+ },
  "almaty:хан": {
   "name": "Хан",
   "city": "almaty",
@@ -50242,6 +50279,22 @@
   "checked_at": "2026-11-04T21:44:03+00:00",
   "instagram": "capitolcafe",
   "source": "https://2gis.kz/astana/firm/70000001019949712"
+ },
+ "astana:carpetti": {
+  "name": "Carpetti",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T18:42:33+00:00",
+  "instagram": "carpetti.kz",
+  "website": "https://carpetti.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001053128973",
+  "avatar_checked_at": "2026-12-06T18:42:34+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "5f8d545dad6e368c.jpg",
+  "avatar_source": "website"
  },
  "astana:cartel": {
   "name": "CARTEL",

@@ -7656,6 +7656,13 @@
   "v": 3,
   "checked_at": "2026-10-30T00:43:00+00:00"
  },
+ "almaty:akku corporation": {
+  "name": "AKKU Corporation",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T13:42:18+00:00"
+ },
  "almaty:akti": {
   "name": "AKTI",
   "city": "almaty",
@@ -49911,6 +49918,13 @@
   "instagram": "brass_kz",
   "source": "https://2gis.kz/astana/firm/70000001044749014"
  },
+ "astana:brdent": {
+  "name": "BRDENT",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T13:42:18+00:00"
+ },
  "astana:bright retail": {
   "name": "BRIGHT RETAIL",
   "city": "astana",
@@ -65711,6 +65725,13 @@
   "v": 3,
   "checked_at": "2026-11-04T07:44:30+00:00"
  },
+ "astana:кадры": {
+  "name": "Too кадры",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-06T13:42:18+00:00"
+ },
  "astana:каз нипи мк": {
   "name": "Каз НИПИ МК",
   "city": "astana",
@@ -67186,6 +67207,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T10:43:49+00:00"
+ },
+ "astana:лазарев ф": {
+  "name": "Лазарев Ф",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-06T13:42:18+00:00"
  },
  "astana:лайк сервис": {
   "name": "ЛАЙК СЕРВИС",
@@ -73731,6 +73759,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-31T11:43:29+00:00"
+ },
+ "astana:шишка премиум": {
+  "name": "Шишка Премиум",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T13:42:18+00:00",
+  "instagram": "shishka_premium",
+  "source": "https://2gis.kz/astana/firm/70000001056373737"
  },
  "astana:школа robo valli": {
   "name": "Школа Robo VALLI",
@@ -101645,6 +101682,13 @@
   "instagram": "coffeemolka_shymkent",
   "source": "https://2gis.kz/shymkent/firm/70000001026040680"
  },
+ "shymkent:креативная студия": {
+  "name": "креативная студия",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-06T13:42:18+00:00"
+ },
  "shymkent:кристалл авто": {
   "name": "Кристалл Авто",
   "city": "shymkent",
@@ -106077,6 +106121,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-11T12:45:07+00:00"
+ },
+ "uralsk:jeti qazyna": {
+  "name": "JETI QAZYNA",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T13:42:18+00:00"
  },
  "uralsk:kari": {
   "name": "KARI",

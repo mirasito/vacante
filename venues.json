@@ -918,6 +918,13 @@
   "instagram": "manali_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001103371939"
  },
+ "aktau:mdi business": {
+  "name": "MDI BUSINESS",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T22:41:47+00:00"
+ },
  "aktau:mdv beton": {
   "name": "MDV BETON",
   "city": "aktau",
@@ -23765,7 +23772,7 @@
   "instagram": "prosnab_service",
   "website": "https://prosnabservice.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001034446055",
-  "avatar_checked_at": "2026-11-29T21:42:28+00:00",
+  "avatar_checked_at": "2026-12-06T22:41:48+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -25749,7 +25756,7 @@
   "instagram": "sigmacenter.kz",
   "website": "https://sigmacenter.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001067321620",
-  "avatar_checked_at": "2026-11-29T21:42:28+00:00",
+  "avatar_checked_at": "2026-12-06T22:41:48+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -31212,7 +31219,7 @@
   "checked_at": "2026-11-08T19:44:34+00:00",
   "website": "https://almatynan.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000792381",
-  "avatar_checked_at": "2026-11-29T21:42:28+00:00",
+  "avatar_checked_at": "2026-12-06T22:41:48+00:00",
   "avatar_tried": [
    "website"
   ]

@@ -22995,7 +22995,7 @@
   "instagram": "paimon.kz",
   "telegram": "paimon_kz",
   "source": "https://2gis.kz/almaty/firm/70000001060239853",
-  "avatar_checked_at": "2026-11-29T16:43:12+00:00",
+  "avatar_checked_at": "2026-12-06T17:42:10+00:00",
   "avatar_tried": [
    "telegram"
   ]
@@ -26453,6 +26453,13 @@
   "checked_at": "2026-10-31T06:44:38+00:00",
   "instagram": "sp_service_",
   "source": "https://2gis.kz/almaty/firm/70000001076111918"
+ },
+ "almaty:ss security": {
+  "name": "SS Security",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T17:42:10+00:00"
  },
  "almaty:st alliance company": {
   "name": "ST-Alliance company",
@@ -37788,6 +37795,13 @@
   "checked_at": "2026-11-11T00:45:29+00:00",
   "instagram": "krasnoeyabloko.kz",
   "source": "https://2gis.kz/almaty/firm/70000001046608101"
+ },
+ "almaty:красот ы": {
+  "name": "КРАСОТ Ы",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-06T17:42:10+00:00"
  },
  "almaty:красоты": {
   "name": "Красоты",
@@ -60601,6 +60615,13 @@
   "v": 3,
   "checked_at": "2026-11-05T20:43:06+00:00"
  },
+ "astana:vinetki kz": {
+  "name": "VINETKI.KZ",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T17:42:10+00:00"
+ },
  "astana:vion si": {
   "name": "VION SI",
   "city": "astana",
@@ -60989,6 +61010,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:www": {
+  "name": "www",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-06T17:42:10+00:00"
  },
  "astana:yakuza sushi": {
   "name": "Yakuza Sushi",
@@ -61825,7 +61853,7 @@
   "instagram": "akcentmicrosystems",
   "website": "https://www.ak-cent.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000791812",
-  "avatar_checked_at": "2026-11-29T16:43:12+00:00",
+  "avatar_checked_at": "2026-12-06T17:42:10+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -75710,7 +75738,7 @@
   "checked_at": "2026-11-08T15:44:05+00:00",
   "website": "https://wildberries.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001038152697",
-  "avatar_checked_at": "2026-11-29T16:43:12+00:00",
+  "avatar_checked_at": "2026-12-06T17:42:10+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -99241,7 +99269,7 @@
   "instagram": "too_kes",
   "website": "https://www.kamazeuro.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001027706144",
-  "avatar_checked_at": "2026-11-29T16:43:12+00:00",
+  "avatar_checked_at": "2026-12-06T17:42:10+00:00",
   "avatar_tried": [
    "website"
   ]

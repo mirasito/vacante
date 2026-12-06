@@ -75970,6 +75970,21 @@
   "v": 3,
   "checked_at": "2026-11-20T09:44:07+00:00"
  },
+ "atyrau:глория джинс каспиан": {
+  "name": "Глория Джинс Каспиан",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T02:42:18+00:00",
+  "website": "https://gloria-jeans.ru/",
+  "source": "https://2gis.kz/atyrau/firm/70000001086766990",
+  "avatar_checked_at": "2026-12-06T02:42:19+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "f079883d2feece9f.jpg",
+  "avatar_source": "website"
+ },
  "atyrau:грин лайт лтд green light ltd": {
   "name": "ГРИН ЛАЙТ ЛТД/GREEN LIGHT LTD",
   "city": "atyrau",

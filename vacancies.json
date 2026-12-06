@@ -329322,7 +329322,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "2180",
-  "checked_at": null
+  "checked_at": "2026-12-06T01:25:54.876160+00:00"
  },
  {
   "id": "hh-136069046",
@@ -329358,76 +329358,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "2180",
-  "checked_at": null
- },
- {
-  "id": "hh-136069152",
-  "title": "Сборщик заказов (г. Астана)",
-  "category": "warehouse",
-  "city": "astana",
-  "salary_min": 379500,
-  "salary_max": null,
-  "salary_period": "month",
-  "schedule": "2/2, 11 часов",
-  "perks": [
-   "Без опыта"
-  ],
-  "employer": "Ozon",
-  "text": "Обязанности: Активная работа на производственном участке. Комплектация заказов с использованием ручного терминала. Отбраковка товара при подборе.\nТребования: Готовность к насыщенной работе в условиях производства. Приглашаем кандидатов с опытом работы, а также без опыта работы.",
-  "source": "hh",
-  "source_url": "https://hh.kz/vacancy/136069152?tech_source=api",
-  "posted_at": "2026-11-23T01:00:53+00:00",
-  "fingerprint": "a49063cf2065a416",
-  "also_seen_in": [
-   "https://hh.kz/vacancy/136069149?tech_source=api"
-  ],
-  "address": null,
-  "top_until": null,
-  "title_kk": null,
-  "contact": [],
-  "lat": null,
-  "lon": null,
-  "geo": null,
-  "approx": false,
-  "shift_date": null,
-  "shift_time": null,
-  "need": null,
-  "employer_hh": "2180",
-  "checked_at": null
- },
- {
-  "id": "hh-136069191",
-  "title": "Работник склада",
-  "category": "warehouse",
-  "city": "astana",
-  "salary_min": 379500,
-  "salary_max": null,
-  "salary_period": "month",
-  "schedule": "2/2",
-  "perks": [],
-  "employer": "Ozon",
-  "text": "Қойма жұмысшысы",
-  "source": "hh",
-  "source_url": "https://hh.kz/vacancy/136069191?tech_source=api",
-  "posted_at": "2026-11-23T01:00:51+00:00",
-  "fingerprint": "4836710667268f5c",
-  "also_seen_in": [
-   "https://hh.kz/vacancy/136069189?tech_source=api",
-   "https://hh.kz/vacancy/136069194?tech_source=api"
-  ],
-  "address": "улица Кенесары, 84",
-  "top_until": null,
-  "title_kk": "Қойма жұмысшысы",
-  "contact": [],
-  "lat": 51.1613,
-  "lon": 71.4666,
-  "geo": "hh",
-  "approx": false,
-  "shift_date": null,
-  "shift_time": null,
-  "need": null,
-  "employer_hh": "2180",
-  "checked_at": null
+  "checked_at": "2026-12-06T01:25:54.876160+00:00"
  },
  {
   "id": "hh-139721163",
@@ -329460,7 +329391,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "13023068",
-  "checked_at": null
+  "checked_at": "2026-12-06T01:25:54.876160+00:00"
  },
  {
   "id": "hh-139720673",

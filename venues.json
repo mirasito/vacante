@@ -608,6 +608,15 @@
   "instagram": "fume_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001099774610"
  },
+ "aktau:gamma doro": {
+  "name": "Gamma D’Oro",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T11:42:58+00:00",
+  "instagram": "gammadoro.aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001084004875"
+ },
  "aktau:garden 3": {
   "name": "Garden 3",
   "city": "aktau",
@@ -1269,6 +1278,15 @@
   "v": 3,
   "checked_at": "2026-11-02T16:21:33+00:00"
  },
+ "aktau:saad": {
+  "name": "SAAD",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T11:42:58+00:00",
+  "instagram": "saad.aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001090128972"
+ },
  "aktau:saff": {
   "name": "Saff",
   "city": "aktau",
@@ -1503,6 +1521,15 @@
   "checked_at": "2026-11-16T11:05:53+00:00",
   "instagram": "tisou.official",
   "source": "https://2gis.kz/aktau/firm/70000001118551049"
+ },
+ "aktau:tofu": {
+  "name": "TOFU",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T11:42:58+00:00",
+  "instagram": "tofu_aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001035565136"
  },
  "aktau:tokyo roll": {
   "name": "Tokyo Roll",
@@ -5424,6 +5451,13 @@
   ],
   "avatar": "721c3af7790cf4d3.jpg",
   "avatar_source": "website"
+ },
+ "aktobe:асанова б а": {
+  "name": "АСАНОВА Б.А.",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-06T11:42:58+00:00"
  },
  "aktobe:аском": {
   "name": "АСКОМ",
@@ -18618,6 +18652,13 @@
   "v": 3,
   "checked_at": "2026-11-07T16:43:36+00:00"
  },
+ "almaty:key decision": {
+  "name": "Key Decision",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T11:42:58+00:00"
+ },
  "almaty:kfc": {
   "name": "KFC",
   "city": "almaty",
@@ -22280,6 +22321,22 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:oasis water": {
+  "name": "Oasis water",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T11:42:58+00:00",
+  "instagram": "oasiswater.kz",
+  "website": "http://oasiswater.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001074529824",
+  "avatar_checked_at": "2026-12-06T11:42:59+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "a1f0ad275edc3a0e.jpg",
+  "avatar_source": "website"
  },
  "almaty:ocean fresh": {
   "name": "Ocean Fresh",
@@ -60518,6 +60575,13 @@
    "website"
   ]
  },
+ "astana:vmr group": {
+  "name": "VMR Group",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T11:42:58+00:00"
+ },
  "astana:vmyatinoff_astana": {
   "name": "Vmyatinoff_astana",
   "city": "astana",
@@ -62244,6 +62308,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T23:44:10+00:00"
+ },
+ "astana:антикафе loft park": {
+  "name": "антикафе LOFT Park",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T11:42:58+00:00",
+  "website": "http://www.loftpark.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001079848095",
+  "avatar_checked_at": "2026-12-06T11:42:59+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:ап импэкс": {
   "name": "АП-Импэкс",
@@ -64189,6 +64266,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-14T10:42:27+00:00"
+ },
+ "astana:даниал": {
+  "name": "Даниал",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-06T11:42:58+00:00"
  },
  "astana:даниял": {
   "name": "Даниял",

@@ -6727,6 +6727,15 @@
   "v": 3,
   "checked_at": "2026-11-23T07:43:42+00:00"
  },
+ "aktobe:шағыр": {
+  "name": "Шағыр",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T09:42:33+00:00",
+  "instagram": "shagyr_steakhouse",
+  "source": "https://2gis.kz/aktobe/firm/70000001032574058"
+ },
  "aktobe:шевцов богдан васильевич": {
   "name": "Шевцов Богдан Васильевич",
   "city": "aktobe",
@@ -25200,6 +25209,15 @@
   "v": 3,
   "checked_at": "2026-11-01T20:43:30+00:00"
  },
+ "almaty:scolio center": {
+  "name": "SCOLIO CENTER",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T09:42:33+00:00",
+  "instagram": "scolio_center.kz",
+  "source": "https://2gis.kz/almaty/firm/70000001084280273"
+ },
  "almaty:scorpy": {
   "name": "Scorpy",
   "city": "almaty",
@@ -28157,7 +28175,7 @@
   "instagram": "valesco_kz",
   "website": "http://www.valesco.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000790908",
-  "avatar_checked_at": "2026-11-29T09:41:31+00:00",
+  "avatar_checked_at": "2026-12-06T09:42:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -54732,7 +54750,7 @@
   "checked_at": "2026-11-01T07:43:00+00:00",
   "website": "http://likedecor.kz/",
   "source": "https://2gis.kz/astana/firm/70000001044766457",
-  "avatar_checked_at": "2026-11-29T09:41:31+00:00",
+  "avatar_checked_at": "2026-12-06T09:42:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -67003,7 +67021,7 @@
   "checked_at": "2026-11-15T08:42:08+00:00",
   "website": "https://like.service.kz/",
   "source": "https://2gis.kz/astana/firm/70000001111842779",
-  "avatar_checked_at": "2026-11-29T09:41:31+00:00",
+  "avatar_checked_at": "2026-12-06T09:42:34+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -79866,6 +79884,13 @@
   "v": 3,
   "checked_at": "2026-10-28T23:45:40+00:00"
  },
+ "karaganda:topkiosk": {
+  "name": "Topkiosk",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T09:42:33+00:00"
+ },
  "karaganda:tpa sary arka": {
   "name": "TPA SARY ARKA",
   "city": "karaganda",
@@ -89984,6 +90009,13 @@
   "v": 3,
   "checked_at": "2026-10-31T16:43:38+00:00"
  },
+ "pavlodar:kas mebel": {
+  "name": "KAS MEBEL",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T09:42:33+00:00"
+ },
  "pavlodar:kaspi kz": {
   "name": "Kaspi.kz",
   "city": "pavlodar",
@@ -99078,6 +99110,13 @@
   "v": 3,
   "checked_at": "2026-11-09T03:44:14+00:00"
  },
+ "shymkent:md exclusive decor": {
+  "name": "MD EXCLUSIVE DECOR",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-06T09:42:33+00:00"
+ },
  "shymkent:mds doors": {
   "name": "MDS DOORS",
   "city": "shymkent",
@@ -104184,6 +104223,15 @@
   ],
   "avatar": "9199ac8c11ec977d.jpg",
   "avatar_source": "telegram"
+ },
+ "taraz:каусар": {
+  "name": "Каусар",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-06T09:42:33+00:00",
+  "instagram": "kausar.shayhana.taraz",
+  "source": "https://2gis.kz/taraz/firm/70000001057714817"
  },
  "taraz:ким": {
   "name": "ИП Ким",

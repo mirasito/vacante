@@ -129,7 +129,7 @@ def test_admin_page_and_data(tmp_path):
     assert "/admin/" not in (tmp_path / "out" / "sitemap.xml").read_text("utf-8")
 
     # Данные лежат только зашифрованными: без пароля из них ничего не прочитать
-    sealed = (tmp_path / "out" / "admin" / "sealed.json").read_text("utf-8")
+    sealed = (tmp_path / "out" / "admin" / "sealed-main.json").read_text("utf-8")
     assert "chan_a" not in sealed and not (tmp_path / "out" / "admin" / "data.json").exists()
     with pytest.raises(InvalidTag):
         unseal(json.loads(sealed), "не тот пароль")
@@ -143,6 +143,33 @@ def test_admin_page_and_data(tmp_path):
     assert [s["city"] for s in admin["bot"]["subscribers"]] == ["Алматы", "Весь Казахстан"]
     assert [a["city"] for a in admin["autopost"]] == ["Астана", "Алматы"]
     assert not any(a["capped"] for a in admin["autopost"])
+    # CRM заведений — отдельным файлом с той же солью: страница выводит ключ один раз и грузит CRM по вкладке
+    assert "crm" not in admin and admin["crm_sealed"] == "sealed-crm.json" and 'loadSealed("sealed-main.json")' in page
+    crm_box = json.loads((tmp_path / "out" / "admin" / "sealed-crm.json").read_text("utf-8"))
+    assert crm_box["salt"] == json.loads(sealed)["salt"] and crm_box["iv"] != json.loads(sealed)["iv"]
+    assert isinstance(unseal(crm_box, "ключ от админки"), list)
+    assert not (tmp_path / "out" / "admin" / "sealed.json").exists()  # старая страница из кэша не примет новый формат
+
+
+def test_admin_seal_compresses_before_encrypting():
+    """Шифротекст не сжимается при отдаче, поэтому сжимаем до шифрования: 5+ МБ админки превращались в 5+ МБ трафика."""
+    from vacante.site.admin import seal
+    payload = {"posts": [{"title": "Повар в кафе", "snippet": "Требуется повар, график 2/2, питание"}] * 2000}
+    box = seal(payload, "пароль")
+    assert (box["v"], box["zip"]) == (2, "gzip")
+    assert len(box["data"]) < len(json.dumps(payload, ensure_ascii=False).encode()) / 20
+    assert unseal(box, "пароль") == payload
+    # Старый формат (v1, без сжатия) по-прежнему читается
+    import base64
+    import os
+
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+
+    from vacante.site.admin import ITERATIONS, _key
+    salt, iv = os.urandom(16), os.urandom(12)
+    data = AESGCM(_key("пароль", salt, ITERATIONS)).encrypt(iv, json.dumps({"a": 1}).encode(), None)
+    old = {"v": 1, "iter": ITERATIONS, **{k: base64.b64encode(b).decode() for k, b in (("salt", salt), ("iv", iv), ("data", data))}}
+    assert unseal(old, "пароль") == {"a": 1}
 
 
 def test_admin_marks_autopost_count_at_the_memory_limit(tmp_path):
@@ -181,7 +208,7 @@ def test_admin_has_funnel_tab(tmp_path):
     # Шаги полной анкеты и честный итог за период: таблица и подпись про людей, а не сумму дней
     assert 'id="funnel-form"' in page and "Где вы живёте (дом)" in page
     assert 'id="funnel-returns"' in page and "opened_daily" in page
-    admin = unseal(json.loads((tmp_path / "out" / "admin" / "sealed.json").read_text("utf-8")), "ключ от админки")
+    admin = unseal(json.loads((tmp_path / "out" / "admin" / "sealed-main.json").read_text("utf-8")), "ключ от админки")
     # Числа воронки лежат только на сервере в Казахстане: страница получает адрес, а не данные
     assert admin["funnel_api"] == "https://api.vacante.kz/admin/funnel"
     assert "funnel" not in {k for k in admin if k != "funnel_api"}

@@ -53,6 +53,25 @@ REPORTS = [
     ("города", {"dimensions": "ym:s:regionCity", "metrics": "ym:s:visits,ym:s:users", "sort": "-ym:s:visits", "limit": 15}),
     ("самые посещаемые страницы",
      {"dimensions": "ym:pv:URLPath", "metrics": "ym:pv:pageviews,ym:pv:users", "sort": "-ym:pv:pageviews", "limit": 20}),
+    # Недели — для трендов за весь период: так длинный период не упирается в «Query is too complicated»
+    ("по неделям: визиты, посетители",
+     {"dimensions": "ym:s:startOfWeek", "metrics": "ym:s:visits,ym:s:users", "sort": "ym:s:startOfWeek"}),
+    ("по неделям: источник трафика",
+     {"dimensions": "ym:s:startOfWeek,ym:s:lastTrafficSource", "metrics": "ym:s:visits,ym:s:users",
+      "sort": "ym:s:startOfWeek,-ym:s:visits"}),
+    ("по неделям: метка utm_source",
+     {"dimensions": "ym:s:startOfWeek,ym:s:lastUTMSource", "metrics": "ym:s:visits,ym:s:users",
+      "sort": "ym:s:startOfWeek,-ym:s:visits"}),
+    ("по неделям: поисковые системы",
+     {"dimensions": "ym:s:startOfWeek,ym:s:lastSearchEngine", "metrics": "ym:s:visits,ym:s:users",
+      "sort": "ym:s:startOfWeek,-ym:s:visits"}),
+    ("соцсети (Instagram, VK и другие)",
+     {"dimensions": "ym:s:lastSocialNetwork", "metrics": "ym:s:visits,ym:s:users", "sort": "-ym:s:visits"}),
+    ("мессенджеры",
+     {"dimensions": "ym:s:lastMessenger", "metrics": "ym:s:visits,ym:s:users", "sort": "-ym:s:visits"}),
+    ("сайты-источники по неделям",
+     {"dimensions": "ym:s:startOfWeek,ym:s:lastReferalSource", "metrics": "ym:s:visits,ym:s:users",
+      "sort": "ym:s:startOfWeek,-ym:s:visits"}),
 ]
 
 

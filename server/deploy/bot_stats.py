@@ -97,6 +97,20 @@ QUERIES = [
     ("входы на сайт через бота с периода (UTC+5): кодов / подтверждено",
      "SELECT date(created_at, '+5 hours') AS day, COUNT(*) AS codes, SUM(chat_id IS NOT NULL) AS confirmed "
      "FROM logins WHERE created_at >= ? GROUP BY 1 ORDER BY 1"),
+    ("люди в боте за всё время по ролям (D1): нажали /start (подписчики) / работодатели (начали анкету) / "
+     "откликались в боте / входили на сайт через бота / всего разных",
+     "SELECT (SELECT COUNT(*) FROM subscribers) AS start, (SELECT COUNT(DISTINCT employer_chat) FROM jobs) AS employers, "
+     "(SELECT COUNT(DISTINCT chat_id) FROM applications) AS applied, "
+     "(SELECT COUNT(DISTINCT chat_id) FROM logins WHERE chat_id IS NOT NULL) AS site_logins, "
+     "(SELECT COUNT(*) FROM (SELECT chat_id FROM subscribers UNION SELECT employer_chat FROM jobs "
+     "UNION SELECT chat_id FROM applications UNION SELECT chat_id FROM logins WHERE chat_id IS NOT NULL)) AS distinct_people"),
+    ("подписчики не активны: на каком шаге и неделя последнего изменения (UTC; done — подписка была включена: "
+     "отключила подборка, когда бот оказался заблокирован; stopped — остановили сами; пусто — только /start или до 27.11)",
+     "SELECT coalesce(setup, '—') AS step, date(updated_at, 'weekday 0', '-6 days') AS week, COUNT(*) AS n "
+     "FROM subscribers WHERE active = 0 GROUP BY 1, 2 ORDER BY 2, 1"),
+    ("подписчики по неделе /start (UTC): пришло / сейчас активны",
+     "SELECT date(created_at, 'weekday 0', '-6 days') AS week, COUNT(*) AS n, SUM(active) AS active FROM subscribers "
+     "GROUP BY 1 ORDER BY 1"),
     ("начатые диалоги сейчас", "SELECT mode, COUNT(*) AS n FROM dialogs GROUP BY mode"),
 ]
 
@@ -111,3 +125,21 @@ with httpx.Client(timeout=30) as client:
         print(f"--- {title}")
         for row in rows:
             print("   ", row)
+
+    # Все люди бота вместе: база бота (D1) и люди с профилем на сервере. Номера людей сервера workflow кладёт
+    # во временный файл (SEEKER_IDS) и удаляет после шага; здесь сравниваются только множества, в лог идут числа
+    seekers_file = os.environ.get("SEEKER_IDS", "")
+    if seekers_file and os.path.exists(seekers_file):
+        with open(seekers_file, encoding="utf-8") as f:
+            seekers = {int(line) for line in f if line.strip().isdigit()}
+        try:
+            rows = d1.query("SELECT chat_id AS id FROM subscribers UNION SELECT employer_chat FROM jobs "
+                            "UNION SELECT chat_id FROM applications UNION SELECT chat_id FROM logins WHERE chat_id IS NOT NULL")
+        except (httpx.HTTPError, RuntimeError) as exc:
+            print(f"--- люди бота и приложения вместе: ошибка {type(exc).__name__}")
+        else:
+            bot = {int(r["id"]) for r in rows if r.get("id") is not None}
+            print("--- люди бота и приложения вместе: всего разных / только бот (/start, анкета, отклик, вход) / "
+                  "только профиль в приложении / и то и другое")
+            print("   ", {"all": len(bot | seekers), "bot_only": len(bot - seekers), "app_only": len(seekers - bot),
+                         "both": len(bot & seekers)})

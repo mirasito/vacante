@@ -289,6 +289,60 @@ WHERE r.seeker_id NOT IN (SELECT id FROM testers) AND r.sent_at >= (SELECT cut F
   AND r.sent_at >= strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-14 days')
 GROUP BY 1, 2 ORDER BY 1, 2;
 
+-- Блокировки бота людьми с профилем, за всё время (разбор 07.12). По каждому человеку: доставлялось ли ему
+-- хоть что-то и когда бот впервые не смог написать после последней доставки. Только числа, без id.
+-- «Заблокировали» — раньше доставлялось, потом Telegram ответил 403/400; «ни разу» — бот не запущен или
+-- заблокирован ещё до первого сообщения.
+CREATE TEMP TABLE bot_reach AS
+  SELECT seeker_id,
+    MIN(CASE WHEN message_id IS NOT NULL THEN sent_at END) AS first_ok,
+    MAX(CASE WHEN message_id IS NOT NULL THEN sent_at END) AS last_ok,
+    MIN(CASE WHEN message_id IS NULL THEN sent_at END) AS first_fail,
+    MAX(CASE WHEN message_id IS NULL THEN sent_at END) AS last_fail,
+    COUNT(*) AS msgs
+  FROM reminders WHERE sent_at IS NOT NULL AND seeker_id NOT IN (SELECT id FROM testers) GROUP BY seeker_id;
+CREATE TEMP TABLE bot_blocks AS
+  SELECT b.seeker_id, b.last_ok,
+    (SELECT MIN(x.sent_at) FROM reminders x WHERE x.seeker_id = b.seeker_id AND x.message_id IS NULL AND x.sent_at > b.last_ok) AS blocked_at,
+    (SELECT y.kind FROM reminders y WHERE y.seeker_id = b.seeker_id AND y.message_id IS NOT NULL AND y.sent_at = b.last_ok LIMIT 1) AS last_kind,
+    (SELECT COUNT(*) FROM reminders z WHERE z.seeker_id = b.seeker_id AND z.message_id IS NOT NULL) AS delivered
+  FROM bot_reach b WHERE b.first_ok IS NOT NULL AND b.last_fail > b.last_ok;
+
+SELECT '--- бот и люди с профилем за всё время: доставляется ли бот (людей) ---' AS '';
+SELECT 'профилей (без тестовых)' AS what, (SELECT COUNT(*) FROM prof) AS n
+UNION ALL SELECT 'бот писал хоть раз', (SELECT COUNT(*) FROM bot_reach)
+UNION ALL SELECT 'доставляется сейчас (последнее сообщение дошло)', (SELECT COUNT(*) FROM bot_reach WHERE last_ok IS NOT NULL AND (last_fail IS NULL OR last_ok > last_fail))
+UNION ALL SELECT 'раньше доходило, потом перестало (заблокировали)', (SELECT COUNT(*) FROM bot_blocks)
+UNION ALL SELECT 'не дошло ни разу (бот не запущен или заблокирован до первого сообщения)', (SELECT COUNT(*) FROM bot_reach WHERE first_ok IS NULL)
+UNION ALL SELECT 'сообщений бота всего / не доставлено', (SELECT SUM(msgs) || ' / ' || (SELECT COUNT(*) FROM reminders WHERE sent_at IS NOT NULL AND message_id IS NULL AND seeker_id NOT IN (SELECT id FROM testers)) FROM bot_reach);
+
+SELECT '--- когда заблокировали бота: по неделям (понедельник; время Казахстана) ---' AS '';
+SELECT date(blocked_at, '+5 hours', 'weekday 0', '-6 days') AS week, COUNT(*) AS people FROM bot_blocks GROUP BY 1 ORDER BY 1;
+
+SELECT '--- когда заблокировали бота: по дням и что бот прислал последним перед блокировкой (last_kind), сколько сообщений успело дойти ---' AS '';
+SELECT date(blocked_at, '+5 hours') AS day, coalesce(last_kind, '—') AS last_kind, COUNT(*) AS people,
+  ROUND(AVG(delivered), 1) AS avg_delivered FROM bot_blocks GROUP BY 1, 2 ORDER BY 1, 2;
+
+SELECT '--- люди с профилем по неделе создания профиля: бот писал / дошло хоть раз / не дошло ни разу / заблокировали потом ---' AS '';
+SELECT date(p.created_at, '+5 hours', 'weekday 0', '-6 days') AS week, COUNT(*) AS profiles,
+  SUM(b.seeker_id IS NOT NULL) AS bot_wrote, SUM(b.first_ok IS NOT NULL) AS delivered,
+  SUM(b.seeker_id IS NOT NULL AND b.first_ok IS NULL) AS never_delivered,
+  SUM(k.seeker_id IS NOT NULL) AS blocked_later
+FROM prof p LEFT JOIN bot_reach b ON b.seeker_id = p.id LEFT JOIN bot_blocks k ON k.seeker_id = p.id
+GROUP BY 1 ORDER BY 1;
+
+SELECT '--- приложение по неделям: открытий (людей в день, сумма) / из них повторных (открывали раньше) / первых (оценка новых людей) ---' AS '';
+SELECT date(o.day, 'weekday 0', '-6 days') AS week, SUM(o.n) AS opened,
+  coalesce((SELECT SUM(r.n) FROM funnel_returns r WHERE date(r.day, 'weekday 0', '-6 days') = date(o.day, 'weekday 0', '-6 days')), 0) AS returns,
+  SUM(o.n) - coalesce((SELECT SUM(r.n) FROM funnel_returns r WHERE date(r.day, 'weekday 0', '-6 days') = date(o.day, 'weekday 0', '-6 days')), 0) AS first_opens
+FROM funnel_counts o WHERE o.step = 'open' GROUP BY 1 ORDER BY 1;
+SELECT 'повторные открытия считаются с' AS what, (SELECT MIN(day) FROM funnel_returns) AS day;
+
+SELECT '--- прямые кнопки связи по неделям и месту кнопки (без обхода роботом 17–18.11 и 23.11) ---' AS '';
+SELECT date(day, 'weekday 0', '-6 days') AS week, source, kind, SUM(n) AS n FROM contact_clicks
+WHERE day NOT IN ('2026-11-17', '2026-11-18', '2026-11-23') AND kind <> 'robot'
+GROUP BY 1, 2, 3 ORDER BY 1, 2, 4 DESC;
+
 SELECT '--- путь отклика: прямые кнопки связи по дням и месту кнопки, 05.11–25.11 (до и после одной кнопки в каналах 16.11) ---' AS '';
 SELECT day, source, SUM(CASE WHEN kind IN ('wa', 'call', 'tg') THEN n ELSE 0 END) AS direct, SUM(CASE WHEN kind = 'miss' THEN n ELSE 0 END) AS miss
 FROM contact_clicks WHERE day BETWEEN '2026-11-05' AND '2026-11-25' AND source <> 'web'
@@ -412,3 +466,10 @@ SELECT substr(k.employer, 1, 40) AS employer,
 FROM touches x JOIN known k ON k.vacancy_id = x.vacancy_id
 WHERE x.day >= date('now', '+5 hours', '-13 days')
 GROUP BY k.employer_id ORDER BY total DESC, k.employer_id LIMIT 30;
+
+SELECT '--- все нажатия по неделям: где кнопка (source: web — сайт, tg/tgt/tgc — каналы, bot — бот, app — приложение) и вид ---' AS '';
+SELECT date(day, 'weekday 0', '-6 days') AS week, source, kind, SUM(n) AS n FROM vacancy_clicks
+GROUP BY 1, 2, 3 ORDER BY 1, 2, 4 DESC;
+
+SELECT '--- нажатия людей, пришедших на сайт из Instagram (ig) и 2ГИС (2gis), по дням ---' AS '';
+SELECT day, via, kind, SUM(n) AS n FROM vacancy_clicks WHERE via IN ('ig', '2gis') GROUP BY 1, 2, 3 ORDER BY 1;

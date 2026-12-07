@@ -6,7 +6,9 @@
 
 from __future__ import annotations
 
+import csv
 import html
+import io
 import json
 import re
 import shutil
@@ -100,6 +102,12 @@ PAGE_SIZE = 50
 PROFESSION_MIN = 3
 # Слишком общие названия, по ним страницу не делаем
 PROFESSION_SKIP = {"Сотрудник", "Рабочий", "Оператор"}
+# Страница «Зарплаты» (/zarplaty/): медианы по профессиям для СМИ, ChatGPT и тех, кто сравнивает предложения.
+# По всей стране (в месяц и за смену) профессия попадает в таблицу от SALARY_COUNTRY_MIN вакансий с такой оплатой,
+# в городе от пяти (pay_stats); город получает свою таблицу, когда в ней набирается SALARY_CITY_ROWS профессий
+SALARY_PATH = "zarplaty"
+SALARY_COUNTRY_MIN = 10
+SALARY_CITY_ROWS = 3
 # Похожих вакансий внизу страницы вакансии
 SIMILAR = 6
 # Текст объявления без работодателя, с которого оно идёт в Google Jobs как «confidential» (job_posting_ld)
@@ -496,6 +504,59 @@ def pay_level(pay: int, median: int) -> str:
     return "на уровне медианы"
 
 
+def salary_rows(groups: dict[str, list[Vacancy]], period: str = "month",
+                least: int = 5) -> list[tuple[str, int, int, int, int]]:
+    """Строки таблицы на странице «Зарплаты»: (слаг профессии, по скольким вакансиям, медиана, нижняя и верхняя
+    четверть), от большей медианы к меньшей. Профессия, где вакансий с такой оплатой меньше least, не попадает."""
+    rows = [(prof, *stats) for prof, items in groups.items()
+            if (stats := pay_stats(items, period)) and stats[0] >= least]
+    return sorted(rows, key=lambda r: (-r[2], -r[1], r[0]))
+
+
+def salary_csv(country: list, cities: list, shift_rows: list) -> str:
+    """Те же таблицы одним CSV для тех, кто цитирует данные (BOM, чтобы Excel открыл кириллицу)."""
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["Где", "Профессия", "Оплата", "Вакансий", "Медиана, ₸", "Нижняя четверть, ₸",
+                     "Верхняя четверть, ₸"])
+    blocks = [("Казахстан", "в месяц", country)] + [(city_name(slug), "в месяц", rows) for slug, rows in cities]
+    blocks.append(("Казахстан", "за смену", shift_rows))
+    for where, period, rows in blocks:
+        for prof, n, median, low, high in rows:
+            writer.writerow([where, PROFESSIONS[prof], period, n, median, low, high])
+    return "\ufeff" + buf.getvalue()
+
+
+def salary_date(day: date, lang: str) -> str:
+    """Дата данных на странице «Зарплаты»: «7 декабря 2026 года» / «2026 жылғы 7 желтоқсандағы»."""
+    if lang == "kk":
+        return f"{day.year} жылғы {day.day} {MONTHS_KK[day.month - 1]}"
+    return f"{day.day} {MONTHS_RU[day.month - 1]} {day.year} года"
+
+
+def salary_ld(base_url: str, lang: str, total: int, day: date) -> str:
+    """Разметка Dataset: страница с данными о зарплатах для Google Dataset Search и других, кто ищет данные."""
+    if lang == "kk":
+        name = "Қазақстандағы жұмысшы мамандықтарының жалақысы"
+        about = (f"vacante.kz сайтындағы {total} белсенді вакансия бойынша мамандықтар мен қалалардағы жалақы медианасы "
+                 "және төменгі, жоғарғы ширек. Деректер әр сағат сайын жаңарады: Telegram-арналардағы және hh.kz "
+                 "сайтындағы хабарландырулар, жұмыс берушілер уәде еткен жалақы.")
+    else:
+        name = "Зарплаты рабочих профессий в Казахстане"
+        about = (f"Медиана, нижняя и верхняя четверть зарплаты по профессиям и городам по {total} активным вакансиям "
+                 "на vacante.kz. Обновляется каждый час: объявления из Telegram-каналов и с hh.kz, зарплата, "
+                 "которую обещает работодатель.")
+    return ld_json({
+        "@context": "https://schema.org", "@type": "Dataset", "name": name, "description": about,
+        "url": f"{base_url}/{lang_path(lang, SALARY_PATH)}/", "inLanguage": lang, "isAccessibleForFree": True,
+        "dateModified": day.isoformat(), "spatialCoverage": {"@type": "Place", "name": "Казахстан"},
+        "creator": {"@type": "Organization", "name": "vacante.kz", "url": base_url + "/"},
+        "variableMeasured": ["Медиана зарплаты, ₸ в месяц", "Оплата за смену, ₸"],
+        "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv",
+                          "contentUrl": f"{base_url}/{SALARY_PATH}/zarplaty.csv"}],
+    })
+
+
 def fresh_counts(items: list[Vacancy], now: datetime) -> tuple[int, int]:
     """Сколько вакансий списка опубликовано за последние сутки и за три дня."""
     ages = [now - datetime.fromisoformat(v.posted_at) for v in items]
@@ -764,6 +825,22 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     write_list(shifts.SLUG, all_shifts, heading=lambda lang: shifts_heading(None, lang),
                city=None, category=None, shifts_page=True, city_counts=city_counts,
                category_counts=_category_counts(all_shifts), channels=tg_channels)
+
+    # «Зарплаты»: медианы по профессиям по всей стране, по городам и оплата за смену, рядом тот же CSV
+    all_prof: dict[str, list[Vacancy]] = defaultdict(list)
+    for v in vacancies:
+        for prof in professions_of(v):
+            all_prof[prof].append(v)
+    salary_country = salary_rows(all_prof, least=SALARY_COUNTRY_MIN)
+    salary_cities = [(slug, rows) for slug, _ in city_counts
+                     if len(rows := salary_rows(by_prof[slug])) >= SALARY_CITY_ROWS]
+    salary_shifts = salary_rows(all_prof, "day", least=SALARY_COUNTRY_MIN)
+    salary_total = sum(1 for v in vacancies if pay_of(v))
+    local_day = now.astimezone(LOCAL).date()
+    write(SALARY_PATH, "salaries.html", country=salary_country, cities=salary_cities, shift_rows=salary_shifts,
+          total=salary_total, as_of=lambda lang: salary_date(local_day, lang),
+          ld=lambda lang: salary_ld(base_url, lang, salary_total, local_day))
+    (out / SALARY_PATH / "zarplaty.csv").write_text(salary_csv(salary_country, salary_cities, salary_shifts), "utf-8")
 
     # Политика конфиденциальности: на неё ссылаются подвал сайта и страница приложения в Google Play
     write("privacy", "privacy.html")

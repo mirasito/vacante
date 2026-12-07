@@ -15,9 +15,9 @@ def test_build_writes_city_category_and_vacancy_pages(tmp_path):
     save_vacancies(tmp_path / "data", [parse_post(raw)])
     out = tmp_path / "public"
     count = build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
-    # главная, город, город+сфера, вакансия, конфиденциальность, «Работодателям», оферта и две страницы
+    # главная, город, город+сфера, вакансия, конфиденциальность, «Работодателям», оферта, «Зарплаты» и две страницы
     # «Подработка и смены» (оплата за смену): по-русски и по-казахски
-    assert count == 18
+    assert count == 20
     page = (out / "v" / "chan-5" / "index.html").read_text("utf-8")
     assert "Официант" in page and "14 000 – 18 000 ₸/день" in page
     assert 'href="https://t.me/chan/5"' in page
@@ -659,3 +659,39 @@ def test_nearby_counts_within_a_kilometre_and_skips_approximate_points():
     d = V(id="d", lat=43.2381, lon=76.9451, approx=True)
     e = V(id="e", lat=None, lon=None, approx=False)
     assert site.nearby_counts([a, b, c, d, e]) == {"a": 1, "b": 2, "c": 1}
+
+
+def test_salary_page_with_country_city_and_shift_tables_csv_and_dataset(tmp_path, monkeypatch):
+    monkeypatch.setattr(site, "SALARY_COUNTRY_MIN", 5)
+    monkeypatch.setattr(site, "SALARY_CITY_ROWS", 1)
+    day = datetime(2026, 12, 7, tzinfo=timezone.utc)
+    posts = [RawPost("telegram", "chan", i, f"https://t.me/chan/{i}", f"Требуется повар, {pay} 000 тг", day, "astana")
+             for i, pay in enumerate((250, 270, 300, 320, 350), 1)]
+    posts += [RawPost("telegram", "chan", 10 + i, f"https://t.me/chan/{10 + i}",
+                      f"Повар на смену, {pay} 000 тг в день", day, "astana")
+              for i, pay in enumerate((12, 14, 15, 16, 18), 1)]
+    save_vacancies(tmp_path / "data", [parse_post(raw) for raw in posts])
+    out = tmp_path / "public"
+    build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 12, 7, 20, tzinfo=timezone.utc))
+    ru = (out / "zarplaty" / "index.html").read_text("utf-8")
+    assert "<h1>Зарплаты рабочих профессий в Казахстане</h1>" in ru
+    # Дата по времени Казахстана: 20:00 UTC 7 декабря — уже 8 декабря в Астане
+    assert "по 5 активным вакансиям на 8 декабря 2026 года" in ru
+    # По стране, в месяц (суммы через неразрывный пробел): медиана 300 000, средняя половина 270 000 – 320 000; за смену медиана 15 000
+    assert "<th scope=\"row\">Повар</th><td>300\xa0000 ₸</td><td>270\xa0000&nbsp;– 320\xa0000</td><td>5</td>" in ru
+    assert "<td>15\xa0000 ₸</td><td>14\xa0000&nbsp;– 16\xa0000</td>" in ru
+    # В таблице города профессия ведёт на свою страницу
+    assert '<h3 id="astana">Астана</h3>' in ru and '<a href="/astana/povar/">Повар</a>' in ru
+    assert '"@type": "Dataset"' in ru and "https://vacante.kz/zarplaty/zarplaty.csv" in ru
+    rows = (out / "zarplaty" / "zarplaty.csv").read_text("utf-8").lstrip("\ufeff").splitlines()
+    assert rows[0].startswith("Где,Профессия,Оплата,Вакансий")
+    assert "Казахстан,Повар,в месяц,5,300000,270000,320000" in rows
+    assert "Астана,Повар,в месяц,5,300000,270000,320000" in rows
+    assert "Казахстан,Повар,за смену,5,15000,14000,16000" in rows
+    kk = (out / "kk" / "zarplaty" / "index.html").read_text("utf-8")
+    assert "<h1>Қазақстандағы жұмысшы мамандықтарының жалақысы</h1>" in kk and "Аспаз" in kk
+    assert '<a href="/kk/astana/povar/">Аспаз</a>' in kk
+    # Ссылка в подвале каждой страницы и адрес в карте сайта
+    assert 'href="/zarplaty/">Зарплаты по профессиям</a>' in (out / "index.html").read_text("utf-8")
+    assert 'href="/kk/zarplaty/">Мамандықтар бойынша жалақы</a>' in (out / "kk" / "index.html").read_text("utf-8")
+    assert "https://vacante.kz/zarplaty/" in (out / "sitemap.xml").read_text("utf-8")

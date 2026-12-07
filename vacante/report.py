@@ -36,6 +36,9 @@ METRIKA_API = "https://api-metrika.yandex.net/stat/v1/data"
 METRIKA_COUNTER = os.environ.get("METRIKA_COUNTER", "113822258")
 CHANNELS = os.environ.get("CHANNELS", "@vacanteastana,@vacantealmaty")
 
+# С этого дня сайт пишет в Метрику открытие карты (параметр визита ui=map): раньше чисел нет
+SITE_MAP_SINCE = date(2026, 12, 8)
+
 WEEKDAYS = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"]
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября",
           "ноября", "декабря"]
@@ -132,7 +135,11 @@ def ssh_runner(host: str, keys: str) -> Callable[[str], str]:
              f"root@{host}", "sqlite3 -readonly /var/lib/vacante/vacante.db"],
             input=sql, capture_output=True, text=True, timeout=120, check=False)
         if r.returncode != 0:
-            raise RuntimeError(f"сервер: sqlite3 вернул {r.returncode}: {r.stderr.strip()[:300]}")
+            # sqlite3 идёт дальше после ошибки в одном запросе (например, таблицы ещё нет до выкладки сервера):
+            # остальные числа берём, об ошибке предупреждаем
+            if not r.stdout.strip():
+                raise RuntimeError(f"sqlite3 вернул {r.returncode}: {r.stderr.strip()[:300]}")
+            print(f"::warning title=Отчёт::сервер: часть чисел не посчиталась: {r.stderr.strip()[:300]}")
         return r.stdout
     return run
 
@@ -300,20 +307,23 @@ def compose(period: Period, cur: Numbers, prev: Numbers, missing: list[str]) -> 
         users = g("site_users", 0)
         src = []
         if users:
-            for key, name in (("src_chatgpt", "ChatGPT"), ("src_google", "Google"), ("src_direct", "прямые и Telegram")):
-                if g(key):
-                    src.append(f"{name} {pct(g(key, 0), users)}")
+            # Заходы из ChatGPT (метка utm) Метрика считает прямыми: вычитаем их, чтобы доли не перекрывались
+            direct = max(0.0, g("src_direct", 0) - g("src_chatgpt", 0))
+            for value, name in ((g("src_chatgpt", 0), "ChatGPT"), (g("src_google", 0), "Google"), (direct, "прямые и Telegram")):
+                if value:
+                    src.append(f"{name} {pct(value, users)}")
         lines.append(f"Сайт: {num(users)} чел.{delta(users, prev.get('site_users'))}, визитов {num(g('site_visits', 0))}"
                      + (f" · {', '.join(src)}" if src else ""))
-    people, how = app_people(cur, period)
-    before, how_before = app_people(prev, period.previous())
-    split = ""
-    if how == "usage":
-        parts = [f"{name} {num(g(f'u_app_{key}_people', 0))}" for key, name in (("tg", "Telegram"), ("web", "браузер"),
-                                                                                ("native", "Android"))
-                 if g(f"u_app_{key}_people")]
-        split = f": {', '.join(parts)}" if parts else ""
-    lines.append(f"Приложение: {num(people)} чел.{delta(people, before if how == how_before else None)}{split}")
+    if "app_people" in cur:
+        people, how = app_people(cur, period)
+        before, how_before = app_people(prev, period.previous())
+        split = ""
+        if how == "usage":
+            parts = [f"{name} {num(g(f'u_app_{key}_people', 0))}"
+                     for key, name in (("tg", "Telegram"), ("web", "браузер"), ("native", "Android"))
+                     if g(f"u_app_{key}_people")]
+            split = f": {', '.join(parts)}" if parts else ""
+        lines.append(f"Приложение: {num(people)} чел.{delta(people, before if how == how_before else None)}{split}")
     if "subs_active" in cur:
         lines.append(f"Бот: подписка у {num(g('subs_active', 0))}, новых {num(g('subs_new', 0))}, "
                      f"выключили {num(g('subs_lost', 0))}")
@@ -366,15 +376,21 @@ def compose(period: Period, cur: Numbers, prev: Numbers, missing: list[str]) -> 
     if "site_users" in cur:
         users = g("site_users", 0)
         lines.append("<b>Сайт</b>")
-        site = [f"карта {num(g('site_map_users', 0))} чел. ({pct(g('site_map_users', 0), users)})"]
+        site = []
+        if period.end >= SITE_MAP_SINCE:
+            since = f", считается с {short(SITE_MAP_SINCE)}" if period.start < SITE_MAP_SINCE else ""
+            site.append(f"карта {num(g('site_map_users', 0))} чел. ({pct(g('site_map_users', 0), users)}{since})")
         if g("site_vacancy_users"):
             site.append(f"вакансий открыто {num(g('site_vacancy_views', 0))}, в среднем "
                         f"{num(g('site_vacancy_views', 0) / g('site_vacancy_users', 1))} на человека")
         if g("site_contact_users"):
             site.append(f"нажали контакт {num(g('site_contact_users', 0))} чел. ({pct(g('site_contact_users', 0), users)})")
-        joined = "; ".join(site)
-        lines.append(joined[:1].upper() + joined[1:])
-        lines.append("")
+        if site:
+            joined = "; ".join(site)
+            lines.append(joined[:1].upper() + joined[1:])
+            lines.append("")
+        else:
+            lines.pop()
 
     # Работодатели и деньги
     if "jobs_started" in cur:

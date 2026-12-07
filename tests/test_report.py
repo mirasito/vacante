@@ -111,11 +111,11 @@ def test_search_numbers_take_last_known_day_for_daily_report():
 
 
 def test_compose_short_message_with_comparison():
-    period = Period("day", date(2026, 12, 7), date(2026, 12, 7))
-    cur = {
+    period = Period("day", date(2026, 12, 8), date(2026, 12, 8))
+    cur = {"app_people": 70, "src_direct": 350, 
         "site_users": 500, "site_visits": 600, "src_chatgpt": 300, "src_google": 20, "site_map_users": 25,
         "site_vacancy_views": 900, "site_vacancy_users": 300, "site_contact_users": 150,
-        "usage_since": float(date(2026, 12, 7).toordinal()), "u_app_people": 80, "u_app_tg_people": 70,
+        "usage_since": float(date(2026, 12, 8).toordinal()), "u_app_people": 80, "u_app_tg_people": 70,
         "u_app_web_people": 10, "u_feed_people": 70, "u_feed_actions": 1400, "u_scroll_people": 40,
         "u_swipe_people": 12, "u_swipe_actions": 40, "u_details_people": 30, "u_details_actions": 90, "u_map_people": 6,
         "profiles_new": 4, "profiles_total": 240, "applied": 11, "applied_people": 7,
@@ -126,7 +126,9 @@ def test_compose_short_message_with_comparison():
     prev = {"site_users": 400, "app_people": 60, "profiles_new": 2, "applied": 11,
             "clicks_direct": 90, "clicks_hh": 70, "clicks_other": 40}
     text = report.compose(period, cur, prev, ["Bing"])
-    assert "за пн, 7 декабря" in text
+    assert "за вт, 8 декабря" in text
+    # ChatGPT сидит внутри прямых заходов: доли не перекрываются
+    assert "ChatGPT 60%, Google 4,0%, прямые и Telegram 10%" in text
     assert "Сайт: 500 чел. (+25%)" in text
     # Раньше приложение считалось только в Telegram: с другим способом счёта не сравниваем
     assert "Приложение: 80 чел.: Telegram 70, браузер 10" in text

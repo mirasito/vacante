@@ -72,7 +72,7 @@ function logoData(name: string): string | null {
     return null;
   }
 }
-export const LOGO = { dark: logoData("logo-dark.png"), light: logoData("logo-light.png") };
+const LOGO = { dark: logoData("logo-dark.png"), light: logoData("logo-light.png") };
 
 /** Программы, которые открывают ссылку ради превью или индекса, а не человек. */
 const PREVIEW_BOT =

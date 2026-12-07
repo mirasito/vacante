@@ -96,23 +96,21 @@ test("вместо точки или одной буквы в имени — «�
   assert.equal(nameOf({ name: " Ай " }), "Ай");
 });
 
-test("кабинет по ссылке без входа: вакансии и нажатия, отклики скрыты за входом; без верного ключа — 404", async () => {
+test("кабинет по ссылке: вакансии, нажатия и отклики; без верного ключа — 404", async () => {
   const { s } = await setup();
   const ok = await s.call("GET", `/e/${cabinetKey(TOKEN, 5)}`, PROFILE);
   assert.equal(ok.status, 200);
   assert.match(String(ok.headers["content-type"]), /text\/html/);
   assert.equal(ok.headers["x-robots-tag"], "noindex, nofollow, noarchive");
   assert.match(ok.text, /<h1>ПалетКз<\/h1>/);
-  assert.match(ok.text, /Позвонить: <b>13<\/b>/);
+  assert.match(ok.text, /📞 Позвонить: <b>13<\/b>/);
+  assert.match(ok.text, /Айгуль/);
+  assert.match(ok.text, /href="tel:\+77011112233"/);
+  assert.match(ok.text, /https:\/\/p\.vacante\.kz\/aigul123/);
   assert.match(ok.text, new RegExp(`start=otk_${cabinetKey(TOKEN, 5)}`));
-  // Имени, телефона и ссылки на профиль без входа нет: только первая буква под размытием и кнопка входа
-  assert.doesNotMatch(ok.text, /Айгуль|7011112233|701 111|aigul123/);
-  assert.match(ok.text, /А•••/);
-  assert.match(ok.text, new RegExp(`href="/e/${cabinetKey(TOKEN, 5)}/vhod"[^>]*>.*Смотреть все отклики с профилями \\(1\\)`));
   assert.doesNotMatch(ok.text, /Бек|Звонил|Чужой|Повар/);
   const bad = await s.call("GET", `/e/5-${"0".repeat(20)}`, PROFILE);
   assert.equal(bad.status, 404);
-  assert.equal((await s.call("GET", `/e/5-${"0".repeat(20)}/vhod`, PROFILE)).status, 404);
   const api = await s.call("GET", `/e/${cabinetKey(TOKEN, 5)}`);
   assert.equal(api.status, 404);
 });
@@ -125,8 +123,6 @@ test("подписка по ссылке из письма, ежедневная
   assert.equal(first.body.chat_id, 900);
   assert.match(String(first.body.text), /✅ Готово/);
   assert.match(String(first.body.text), /Айгуль/);
-  // «Открыть кабинет» сразу входит через Telegram этого чата (server/src/employer-login.ts)
-  assert.match(JSON.stringify(first.body.reply_markup), new RegExp(`/e/${cabinetKey(TOKEN, 5)}\\?s=[\\w-]+\\.[0-9a-f]{64}`));
   const row = s.db.prepare("SELECT * FROM employer_digests").get() as Record<string, unknown>;
   assert.deepEqual([row.employer_id, row.tg_chat, row.last_day, row.last_app], [5, 900, "2026-12-06", 1]);
 

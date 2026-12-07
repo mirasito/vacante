@@ -96,17 +96,21 @@ test("вместо точки или одной буквы в имени — «�
   assert.equal(nameOf({ name: " Ай " }), "Ай");
 });
 
-test("кабинет по ссылке: вакансии, нажатия и отклики; без верного ключа — 404", async () => {
+test("кабинет по ссылке без входа: вакансии и нажатия видны, имён, телефонов и профилей нет; без верного ключа — 404", async () => {
   const { s } = await setup();
   const ok = await s.call("GET", `/e/${cabinetKey(TOKEN, 5)}`, PROFILE);
   assert.equal(ok.status, 200);
   assert.match(String(ok.headers["content-type"]), /text\/html/);
   assert.equal(ok.headers["x-robots-tag"], "noindex, nofollow, noarchive");
+  assert.match(String(ok.headers["content-security-policy"]), /default-src 'none'/);
   assert.match(ok.text, /<h1>ПалетКз<\/h1>/);
   assert.match(ok.text, /📞 Позвонить: <b>13<\/b>/);
-  assert.match(ok.text, /Айгуль/);
-  assert.match(ok.text, /href="tel:\+77011112233"/);
-  assert.match(ok.text, /https:\/\/p\.vacante\.kz\/aigul123/);
+  assert.match(ok.text, /Откликнулись с профилем \(1\)/);
+  assert.match(ok.text, /Войдите, чтобы увидеть 1 кандидата/);
+  assert.match(ok.text, /Отклик на «Упаковщик»/);
+  assert.match(ok.text, new RegExp(`action="/e/${cabinetKey(TOKEN, 5)}/tg"`));
+  assert.doesNotMatch(ok.text, /Войти через Google|код на почту/, "Google и почта выключены, пока нет ключей");
+  assert.doesNotMatch(ok.text, /Айгуль|7011112233|aigul123/);
   assert.match(ok.text, new RegExp(`start=otk_${cabinetKey(TOKEN, 5)}`));
   assert.doesNotMatch(ok.text, /Бек|Звонил|Чужой|Повар/);
   const bad = await s.call("GET", `/e/5-${"0".repeat(20)}`, PROFILE);

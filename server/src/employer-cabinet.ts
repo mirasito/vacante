@@ -9,15 +9,15 @@
 // В кабинете и сводке: вакансии работодателя, нажатия «WhatsApp», «Позвонить», «Telegram» и переходы к его
 // посту по каждой (vacancy_clicks, с 27.11), и кто откликнулся с профилем — только те, кто сам отправил ему
 // отклик со ссылкой на профиль (или он уже открыл эту ссылку): имя, телефон, ссылка на профиль.
+// Имена, телефоны и профили на странице кабинета видны только после входа (cabinet-auth.ts, Мирас 07.12),
+// до входа — вакансии, нажатия и сколько человек откликнулось.
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-import type { Ctx } from "./app.ts";
 import { employerView, getEmployer } from "./crm.ts";
 import type { Db } from "./db.ts";
 import { html, raw, type Html } from "./html.ts";
-import { HttpError, route, type Request, type Route } from "./http.ts";
-import { cityName, phoneLabel } from "./labels.ts";
-import { RateLimit } from "./limits.ts";
+import { cityName, experienceLabel, phoneLabel, startLabel } from "./labels.ts";
+import { getPhoto, getProfile } from "./seekers.ts";
 import { TelegramError, type Bot } from "./telegram.ts";
 import { dateLabel, dayStartOf, localDay, localHour } from "./time.ts";
 
@@ -34,7 +34,7 @@ const MAX_IN_MESSAGE = 8;
 const MAX_ON_PAGE = 40;
 /** Закрытые вакансии видны в кабинете ещё две недели. */
 const CLOSED_DAYS = 14;
-const MANAGER = "https://t.me/manager_vacante";
+export const MANAGER = "https://t.me/manager_vacante";
 
 export function cabinetCode(botToken: string, employerId: number): string {
   return createHmac("sha256", botToken).update(`vacante-employer-cabinet:${employerId}`).digest("hex").slice(0, 20);
@@ -79,6 +79,7 @@ export interface VacancyStat {
 
 export interface Applicant {
   app: number;
+  seeker: number;
   vacancy_id: string;
   title: string;
   name: string;
@@ -170,7 +171,7 @@ export function employerSummary(db: Db, employerId: number, day: string, nowMs: 
 export function applicantsOf(db: Db, employerId: number, nowMs: number, afterApp = 0): Applicant[] {
   return db
     .prepare(
-      `SELECT a.id AS app, a.vacancy_id, a.title, pr.name, pr.phone,
+      `SELECT a.id AS app, a.seeker_id AS seeker, a.vacancy_id, a.title, pr.name, pr.phone,
          coalesce(a.sent_at, (SELECT MIN(w.at) FROM views w WHERE w.application_id = a.id)) AS at,
          (SELECT l.code FROM links l WHERE l.application_id = a.id AND l.active = 1
             AND (l.expires_at IS NULL OR l.expires_at > ?) ORDER BY l.created_at DESC LIMIT 1) AS code
@@ -183,7 +184,7 @@ export function applicantsOf(db: Db, employerId: number, nowMs: number, afterApp
     .all(new Date(nowMs).toISOString(), employerId, afterApp, SMOKE) as unknown as Applicant[];
 }
 
-const plural = (n: number, one: string, few: string, many: string) => {
+export const plural = (n: number, one: string, few: string, many: string) => {
   const d = n % 10;
   const h = n % 100;
   return d === 1 && h !== 11 ? one : d >= 2 && d <= 4 && (h < 12 || h > 14) ? few : many;
@@ -245,17 +246,29 @@ const hasActivity = (s: Summary) => s.applicants.length > 0 || s.vacancies.some(
 
 // ---------- страница кабинета ----------
 
-const STYLE = raw(`:root{--bg:#fff;--ink:#14171a;--quiet:#667085;--line:#e4e7ec;--pill:#f2f4f7;--accent:#1f6feb;--on-accent:#fff}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--ink:#f2f4f7;--quiet:#98a2b3;--line:#2a2f37;--pill:#1b1f26;--accent:#4c8dff}}
+const STYLE = raw(`:root{--bg:#fff;--ink:#14171a;--quiet:#667085;--line:#e4e7ec;--pill:#f2f4f7;--accent:#1f6feb;--on-accent:#fff;--tg:#229ed9;--note:#fff7e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--ink:#f2f4f7;--quiet:#98a2b3;--line:#2a2f37;--pill:#1b1f26;--accent:#4c8dff;--note:#2a2312}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
 main{max-width:720px;margin:0 auto;padding:20px 16px 40px}a{color:var(--accent)}
 h1{font-size:24px;margin:8px 0 2px}h2{font-size:18px;margin:26px 0 8px}.quiet{color:var(--quiet)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.top form{margin:0}.link{background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline}
 .card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}.card b{font-size:17px}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pill{background:var(--pill);border-radius:10px;padding:3px 9px;font-size:14px}
 .off{opacity:.6}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.btn{flex:1 1 220px;text-align:center;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;padding:12px 14px;border-radius:12px}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.who{border-top:1px solid var(--line);padding:10px 0}.who:first-of-type{border-top:0}.who a{margin-right:12px}
+.btn{display:block;flex:1 1 220px;text-align:center;background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;padding:12px 14px;border-radius:12px;border:0;cursor:pointer;width:100%}
+.btn svg{vertical-align:-3px;margin-right:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.tg{background:var(--tg)}
+.who{display:flex;gap:12px;border-top:1px solid var(--line);padding:12px 0}.who:first-of-type{border-top:0}
+.who .acts a{margin-right:14px;white-space:nowrap}.ph{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;background:var(--pill)}
+.ph.none{display:flex;align-items:center;justify-content:center;font-size:24px}
+.hid{filter:blur(5px);user-select:none}
+.login{border:2px solid var(--accent);border-radius:16px;padding:16px;margin:12px 0}.login b{font-size:18px}
+.login form{margin:10px 0 0}.login .btn{margin-top:10px}.login form .btn{margin-top:0}
+.mail{display:flex;flex-wrap:wrap;gap:8px}.mail input{flex:1 1 200px;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.mail .btn{flex:1 1 160px;width:auto}.or{text-align:center;margin:10px 0 0;font-size:14px}
+.note{background:var(--note);border-radius:12px;padding:10px 12px;margin:12px 0}
+.people div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0}.people form{margin:0}
 `);
 
 function pills(c: Counts): Html {
@@ -272,7 +285,81 @@ function pills(c: Counts): Html {
     : html`<span class="quiet">нажатий не было</span>`;
 }
 
-export function cabinetPage(s: Summary, day: string, links: Links & { digest: string; post: string }): string {
+/** Подробности кандидата для кабинета после входа: профессии, опыт, когда может выйти, есть ли фото. */
+export interface ApplicantDetails {
+  roles: string[];
+  experience: string | null;
+  start: string | null;
+  photo: boolean;
+}
+
+export function applicantDetails(db: Db, applicants: Applicant[]): Map<number, ApplicantDetails> {
+  const out = new Map<number, ApplicantDetails>();
+  for (const a of applicants) {
+    const p = getProfile(db, a.seeker);
+    if (!p) continue;
+    out.set(a.app, {
+      roles: p.roles,
+      experience: experienceLabel(p, "ru"),
+      start: startLabel(p, "ru"),
+      photo: !!a.code && !!getPhoto(db, a.seeker),
+    });
+  }
+  return out;
+}
+
+/** Что видно на странице: кто вошёл, есть ли доступ к кандидатам, какие способы входа включены. */
+export interface CabinetView {
+  key: string;
+  /** Кто вошёл: «Telegram · Айгерим», «Google · ai•••@gmail.com». */
+  account: { id: number; label: string } | null;
+  /** Вошёл и есть доступ: имена, телефоны и профили кандидатов видны. */
+  full: boolean;
+  /** Вошёл, но владелец кабинета убрал этот вход. */
+  removed: boolean;
+  methods: { google: boolean; email: boolean };
+  /** Кто ещё видит кабинет (только при full). */
+  access: { id: number; label: string; owner: boolean; self: boolean }[];
+  /** Этот вход — владелец: может убрать остальных. */
+  canRemove: boolean;
+  details: Map<number, ApplicantDetails>;
+  /** Сообщение сверху: «Код неверный», «Вход отменён»… */
+  notice?: string;
+}
+
+/** Кнопки входа: Telegram всегда, Google и почта — если настроены на сервере. */
+export function loginBox(key: string, methods: CabinetView["methods"], title: string, hint: string): Html {
+  const base = `/e/${key}`;
+  return html`<div class="login" id="login"><b>${title}</b>
+<p class="quiet">${hint}</p>
+<form method="post" action="${base}/tg"><button class="btn tg" type="submit">✈️ Войти через Telegram</button></form>
+${methods.google ? html`<a class="btn ghost" href="${base}/google">${GOOGLE_G}Войти через Google</a>` : ""}
+${methods.email ? html`<p class="or quiet">или по коду на почту</p><form class="mail" method="post" action="${base}/email"><input type="email" name="email" required maxlength="254" placeholder="Ваша почта" autocomplete="email" inputmode="email"><button class="btn ghost" type="submit">Получить код</button></form>` : ""}
+</div>`;
+}
+
+/** Буква G Google в четырёх цветах прямо в разметке: без внешних картинок и без ослабления CSP. */
+const GOOGLE_G = raw(
+  '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',
+);
+
+const LOGIN_HINT =
+  "Имена, телефоны и профили кандидатов видит только работодатель, поэтому нужен вход. Войти нужно один раз: потом кабинет открывается сам 30 дней.";
+
+function applicantCard(a: Applicant, d: ApplicantDetails | undefined, links: Links): Html {
+  const about = d ? [d.roles.join(", "), d.experience ? `опыт: ${d.experience}` : "", d.start ? `выйти может ${d.start}` : ""].filter(Boolean).join(" · ") : "";
+  return html`<div class="who">${d?.photo && a.code ? html`<img class="ph" src="/${a.code}/photo.jpg" alt="" loading="lazy" width="56" height="56">` : html`<span class="ph none">👤</span>`}
+<div><b>${nameOf(a)}</b> <span class="quiet">· ${dayName(localDay(Date.parse(a.at)))}</span><br>
+<span class="quiet">Отклик на «${a.title}»</span>${about ? html`<br>${about}` : ""}
+<div class="acts">${a.phone ? html`<a href="tel:${a.phone}">📞 ${phoneLabel(a.phone)}</a><a href="https://wa.me/${a.phone.slice(1)}">💬 WhatsApp</a>` : ""}${a.code ? html`<a href="${links.profile(a.code)}">Профиль и видео</a>` : ""}</div></div></div>`;
+}
+
+/** До входа: кто и когда откликнулся, без имён и телефонов. */
+const hiddenCard = (a: Applicant) =>
+  html`<div class="who"><span class="ph none">👤</span><div><b class="hid">Имя Фамилия</b> <span class="quiet">· ${dayName(localDay(Date.parse(a.at)))}</span><br>
+<span class="quiet">Отклик на «${a.title}»</span><br><span class="hid">📞 +7 7•• ••• •• ••</span></div></div>`;
+
+export function cabinetPage(s: Summary, day: string, links: Links & { digest: string; post: string }, view: CabinetView): string {
   const vacancies = s.vacancies.map(
     (v) => html`<div class="card${v.active ? "" : " off"}"><b>${v.title}</b>
 <div class="quiet">${v.city ? cityName(v.city, "ru") : ""}${v.active ? "" : " · снята с публикации"} · на vacante.kz с ${dayName(v.since)} · <a href="https://vacante.kz/v/${v.id}/">вакансия</a></div>
@@ -280,26 +367,67 @@ export function cabinetPage(s: Summary, day: string, links: Links & { digest: st
 <div class="row"><span class="quiet">За 7 дней:</span> ${pills(v.week)}</div>
 <div class="row"><span class="quiet">Вчера:</span> ${pills(v.day)}</div></div>`,
   );
-  const who = s.applicants.map(
-    (a) => html`<div class="who"><b>${nameOf(a)}</b> — ${a.title} <span class="quiet">· ${dayName(localDay(Date.parse(a.at)))}</span><br>
-${a.phone ? html`<a href="tel:${a.phone}">${phoneLabel(a.phone)}</a><a href="https://wa.me/${a.phone.slice(1)}">WhatsApp</a>` : ""}${a.code ? html`<a href="${links.profile(a.code)}">Профиль</a>` : ""}</div>`,
-  );
+  const n = s.applicants.length;
+  let people: Html;
+  if (view.full) {
+    people = n
+      ? html`${s.applicants.map((a) => applicantCard(a, view.details.get(a.app), links))}`
+      : html`<p class="quiet">Пока никто не отправил вам отклик с профилем. Звонки и сообщения в WhatsApp приходят вам напрямую — их число в карточках вакансий ниже.</p>`;
+  } else {
+    const box = view.removed
+      ? html`<div class="note">Владелец кабинета закрыл доступ для этого входа. Если это ошибка, напишите <a href="${MANAGER}">@manager_vacante</a>.</div>`
+      : loginBox(
+          view.key,
+          view.methods,
+          n ? `Войдите, чтобы увидеть ${n} ${plural(n, "кандидата", "кандидатов", "кандидатов")}` : "Войдите, чтобы видеть отклики, когда они появятся",
+          LOGIN_HINT,
+        );
+    people = html`${s.applicants.slice(0, 5).map(hiddenCard)}${n > 5 ? html`<p class="quiet">…и ещё ${n - 5}.</p>` : ""}${n ? "" : html`<p class="quiet">Пока никто не отправил вам отклик с профилем.</p>`}${box}`;
+  }
+  const accessList =
+    view.full && view.access.length > 1
+      ? html`<h2>Кто видит этот кабинет</h2><div class="people">${view.access.map(
+          (p) => html`<div><span>${p.label}${p.owner ? html` <span class="quiet">· владелец</span>` : ""}${p.self ? html` <span class="quiet">· это вы</span>` : ""}</span>${
+            view.canRemove && !p.self
+              ? html`<form method="post" action="/e/${view.key}/remove"><input type="hidden" name="a" value="${p.id}"><button class="link" type="submit">Убрать</button></form>`
+              : ""
+          }</div>`,
+        )}</div><p class="quiet">Кто откроет вашу ссылку и войдёт, тоже увидит кандидатов. Если ссылку переслали не тому, уберите его здесь.</p>`
+      : "";
   return html`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive"><title>Кабинет работодателя · vacante.kz</title>
 <meta property="og:title" content="Кабинет работодателя vacante.kz"><meta property="og:description" content="Ваши вакансии, нажатия и отклики">
 <style>${STYLE}</style></head>
 <body><main>
-<a href="https://vacante.kz">vacante.kz</a>
+<div class="top"><a href="https://vacante.kz">vacante.kz</a>${
+    view.account
+      ? html`<form method="post" action="/e/logout"><input type="hidden" name="k" value="${view.key}"><span class="quiet">${view.account.label} · </span><button class="link" type="submit">Выйти</button></form>`
+      : ""
+  }</div>
 <h1>${s.name}</h1>
 <p class="quiet">Ваши вакансии на vacante.kz: сколько раз нажали «WhatsApp» и «Позвонить» и кто откликнулся с профилем. Нажатия считаем с 27 ноября, данные за вчера — по ${dayName(day)} включительно.</p>
-<div class="btns"><a class="btn" href="${links.digest}">📲 Сводка каждый день в Telegram</a><a class="btn ghost" href="${MANAGER}">🔥 Поднять вакансию: «Про»</a></div>
-<h2>Откликнулись с профилем${s.applicants.length ? ` (${s.applicants.length})` : ""}</h2>
-${s.applicants.length ? who : html`<p class="quiet">Пока никто не отправил вам отклик с профилем. Звонки и сообщения в WhatsApp приходят вам напрямую — их число в карточках вакансий ниже.</p>`}
+${view.notice ? html`<div class="note">${view.notice}</div>` : ""}
+<h2>Откликнулись с профилем${n ? ` (${n})` : ""}</h2>
+${people}
+<div class="btns"><a class="btn${view.full ? "" : " ghost"}" href="${links.digest}">📲 Сводка каждый день в Telegram</a><a class="btn ghost" href="${MANAGER}">🔥 Поднять вакансию: «Про»</a></div>
 <h2>Вакансии (${s.count})</h2>
 ${vacancies.length ? vacancies : html`<p class="quiet">Сейчас вакансий на сайте нет.</p>`}
 ${s.count > s.vacancies.length ? html`<p class="quiet">Показаны ${s.vacancies.length} из ${s.count}.</p>` : ""}
+${accessList}
 <div class="btns"><a class="btn ghost" href="${links.post}">➕ Разместить вакансию</a><a class="btn ghost" href="${MANAGER}">✉️ Написать менеджеру</a></div>
+</main></body></html>`.value;
+}
+
+/** Простая страница кабинета: вход по почте, ожидание Telegram, ошибки. refresh — обновлять сама каждые N секунд. */
+export function smallPage(title: string, body: Html, refresh = 0): string {
+  return html`<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">${refresh ? html`<meta http-equiv="refresh" content="${refresh}">` : ""}<title>${title} · vacante.kz</title>
+<style>${STYLE}</style></head>
+<body><main><div class="top"><a href="https://vacante.kz">vacante.kz</a></div>
+<h1>${title}</h1>
+${body}
 </main></body></html>`.value;
 }
 
@@ -325,12 +453,27 @@ export function linksFor(d: Pick<DigestDeps, "botToken" | "profileOrigin" | "bot
   };
 }
 
-const keyboard = (cabinet: string, employerId: number, on: boolean) => [
+export const digestKeyboard = (cabinet: string, employerId: number, on: boolean) => [
   [{ text: "📋 Открыть кабинет", url: cabinet }],
   [on ? { text: "🔕 Не присылать сводку", callback_data: `es:stop:${employerId}` } : { text: "🔔 Присылать сводку", callback_data: `es:on:${employerId}` }],
 ];
 
-const yesterday = (nowMs: number) => localDay(nowMs - 86_400_000);
+export const yesterday = (nowMs: number) => localDay(nowMs - 86_400_000);
+
+/**
+ * Включить сводку тому, кто вошёл в кабинет через Telegram, если её ещё нет (выключенную не трогаем).
+ * Старые отклики считаем уже показанными: в первой ежедневной сводке только новые. true — включили сейчас.
+ */
+export function ensureDigest(db: Db, employerId: number, chat: number, nowMs: number): boolean {
+  const lastApp = applicantsOf(db, employerId, nowMs).reduce((m, a) => Math.max(m, a.app), 0);
+  return (
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO employer_digests (employer_id, tg_chat, created_at, last_day, last_app) VALUES (?, ?, ?, ?, ?)`,
+      )
+      .run(employerId, chat, new Date(nowMs).toISOString(), yesterday(nowMs), lastApp).changes > 0
+  );
+}
 
 /** /start otk_<ключ>: включить сводку и сразу прислать первую. false — ключ не подошёл. */
 export async function subscribe(d: DigestDeps, chat: number, key: string): Promise<boolean> {
@@ -352,7 +495,7 @@ export async function subscribe(d: DigestDeps, chat: number, key: string): Promi
   await d.bot.call("sendMessage", {
     chat_id: chat,
     text: `✅ Готово: каждый день после ${DIGEST_HOUR}:00 пришлю сюда сводку по вашим вакансиям за вчера — если были нажатия или отклики.\n\n${digestText(s, yesterday(now), links, false)}`,
-    reply_markup: { inline_keyboard: keyboard(links.cabinet, employerId, true) },
+    reply_markup: { inline_keyboard: digestKeyboard(links.cabinet, employerId, true) },
     link_preview_options: { is_disabled: true },
   });
   return true;
@@ -377,7 +520,7 @@ export async function digestButton(d: DigestDeps, q: { id: string; from: { id: n
       .call("editMessageReplyMarkup", {
         chat_id: q.message.chat.id,
         message_id: q.message.message_id,
-        reply_markup: { inline_keyboard: keyboard(links.cabinet, employerId, on) },
+        reply_markup: { inline_keyboard: digestKeyboard(links.cabinet, employerId, on) },
       })
       .catch(() => undefined);
   }
@@ -408,7 +551,7 @@ export async function runDigests(d: DigestDeps): Promise<number> {
       await d.bot.call("sendMessage", {
         chat_id: sub.tg_chat,
         text: digestText(s, day, links, true),
-        reply_markup: { inline_keyboard: keyboard(links.cabinet, sub.employer_id, true) },
+        reply_markup: { inline_keyboard: digestKeyboard(links.cabinet, sub.employer_id, true) },
         link_preview_options: { is_disabled: true },
       });
       mark(", last_app = ?, sent = sent + 1").run(day, lastApp, sub.employer_id, sub.tg_chat);
@@ -448,32 +591,4 @@ export function startEmployerDigests(d: DigestDeps, everyMs = 10 * 60_000): () =
     clearTimeout(first);
     clearInterval(timer);
   };
-}
-
-export function cabinetRoutes(ctx: Ctx): Route[] {
-  const limit = new RateLimit(30, 60_000);
-  const deps = () => ({
-    botToken: ctx.config.botToken,
-    profileOrigin: ctx.config.profileOrigin,
-    botUsername: ctx.config.botUsername,
-  });
-  const clientOf = (req: Request) => (req.header("x-forwarded-for") ?? "").split(",")[0]?.trim() || "local";
-  return [
-    route("GET", "profile", "/e/:key", (req) => {
-      const now = ctx.now();
-      const client = clientOf(req);
-      if (!limit.take(client, now)) throw new HttpError(429, "Слишком много запросов, попробуйте через минуту");
-      const employerId = employerOfKey(ctx.config.botToken, req.params.key ?? "");
-      const day = yesterday(now);
-      const s = employerId ? employerSummary(ctx.db, employerId, day, now) : null;
-      if (!s) {
-        limit.take(client, now, 5);
-        throw new HttpError(404, "Не найдено");
-      }
-      return {
-        headers: { "Content-Type": "text/html; charset=utf-8" },
-        body: Buffer.from(cabinetPage(s, day, linksFor(deps(), s.employerId))),
-      };
-    }),
-  ];
 }

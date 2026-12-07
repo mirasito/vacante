@@ -1,8 +1,10 @@
 # Мультики для Instagram (cartoons/): озвучка (Yandex SpeechKit или Piper, см. voice.json) и сборка ролика.
 # Push в ветку claude/** с изменениями в cartoons/ — синтезирует новые реплики озвучки и коммитит WAV обратно в ветку,
 # а новые образцы голосов SpeechKit (voice.json → samples) отправляет модераторам голосовыми сообщениями.
-# Если в сообщении коммита есть [tg] (или запуск вручную с галочкой) — собирает ролик и отправляет его модераторам
-# в Telegram. Готовые ролики лежат в артефактах запуска.
+# Если в сообщении коммита есть [tg] (или запуск вручную с галочкой) — собирает ролики и отправляет их модераторам
+# в Telegram и черновиком во «Входящие» TikTok; [tiktok] — только в TikTok. Готовые ролики лежат в артефактах.
+# TikTok: send_tiktok.py, токены в D1 (их кладёт бот после «Разрешить», bot/src/tiktok.js); пока аккаунт не
+# подключён, вместо роликов модераторам уходит ссылка для подключения.
 name: Мультик
 
 on:
@@ -29,7 +31,8 @@ jobs:
     timeout-minutes: 25
     env:
       EP: cartoons/40-kanalov
-      BUILD: ${{ contains(github.event.head_commit.message, '[tg]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
+      TG: ${{ contains(github.event.head_commit.message, '[tg]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
+      TIKTOK: ${{ contains(github.event.head_commit.message, '[tg]') || contains(github.event.head_commit.message, '[tiktok]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
     steps:
       - uses: actions/checkout@v4
 
@@ -68,8 +71,21 @@ jobs:
           pip install .
           python $EP/send_tg.py voices $EP/out/samples-new.json
 
+      - name: TikTok подключён?
+        id: tiktok
+        if: env.TIKTOK == 'true'
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          pip install .
+          python $EP/send_tiktok.py check
+
       - name: Собрать ролик
-        if: env.BUILD == 'true'
+        if: env.TG == 'true' || steps.tiktok.outputs.connected == 'true'
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q fonts-inter ffmpeg
           cd $EP
@@ -78,7 +94,7 @@ jobs:
           ./make.sh ru kk
 
       - name: Отправить в Telegram
-        if: env.BUILD == 'true'
+        if: env.TG == 'true'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -89,8 +105,19 @@ jobs:
             python $EP/send_tg.py $EP/out/vacante-multik-$L.mp4 "$(cat $EP/caption-$L.txt)"
           done
 
+      - name: Черновики в TikTok
+        if: steps.tiktok.outputs.connected == 'true'
+        env:
+          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          python $EP/send_tiktok.py $EP/out/vacante-multik-ru.mp4 tiktok-ru.txt $EP/out/vacante-multik-kk.mp4 tiktok-kk.txt
+
       - uses: actions/upload-artifact@v4
-        if: env.BUILD == 'true'
+        if: env.TG == 'true' || steps.tiktok.outputs.connected == 'true'
         with:
           name: cartoon
           path: ${{ env.EP }}/out/*.mp4

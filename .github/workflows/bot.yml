@@ -23,6 +23,8 @@ jobs:
       GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
       ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
       KASPI_DETAILS: ${{ secrets.KASPI_DETAILS }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
     defaults:
       run:
         working-directory: bot
@@ -84,6 +86,13 @@ jobs:
             printf '%s' "$KASPI_DETAILS" | npx wrangler secret put KASPI_DETAILS
           else
             echo "::notice::Нет секрета KASPI_DETAILS, платная услуга «Срочно» в боте выключена"
+          fi
+          # Приложение TikTok (src/tiktok.js): бот меняет код после «Разрешить» на токены, мультики идут в черновики
+          if [ -n "$TIKTOK_CLIENT_KEY" ] && [ -n "$TIKTOK_CLIENT_SECRET" ]; then
+            printf '%s' "$TIKTOK_CLIENT_KEY" | npx wrangler secret put TIKTOK_CLIENT_KEY
+            printf '%s' "$TIKTOK_CLIENT_SECRET" | npx wrangler secret put TIKTOK_CLIENT_SECRET
+          else
+            echo "::notice::Нет секретов TIKTOK_CLIENT_KEY и TIKTOK_CLIENT_SECRET, подключение TikTok не работает"
           fi
 
       - name: Вебхук, описание и команды в Telegram

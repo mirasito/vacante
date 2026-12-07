@@ -12,8 +12,14 @@
 Голоса выбраны по образцам 2026-12-07: русский — ermil (амплуа good), казахский — madi, скорость 1.1.
 Голоса alena в регионе Казахстан нет.
 
-Собрать и отправить ролик модераторам в Telegram: push в ветку `claude/**` с `[tg]` в сообщении коммита
-или ручной запуск workflow «Мультик».
+Собрать и отправить ролики модераторам в Telegram и черновиком в TikTok: push в ветку `claude/**` с `[tg]`
+в сообщении коммита (только TikTok — `[tiktok]`) или ручной запуск workflow «Мультик».
+
+TikTok: публичная автопубликация доступна только приложениям после аудита TikTok, а инструменты для своего
+аккаунта его не проходят, поэтому ролик приходит во «Входящие» TikTok черновиком (Content Posting API, Upload,
+`video.upload`), подпись (`tiktok-ru.txt`, `tiktok-kk.txt`) бот присылает в Telegram. Приложение vacante.kz
+в TikTok for Developers, песочница multiki (секреты `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`); подключение
+аккаунта — ссылка «Разрешить» от бота, токены в D1 `tiktok_auth` (bot/src/tiktok.js, `send_tiktok.py`).
 
 ## Сюжет
 

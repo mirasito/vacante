@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T14:57:42+00:00",
+ "updated_at": "2026-12-07T15:59:17+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -6494,67 +6494,10 @@
     "employer": "Venus Medikal KZ"
    }
   },
-  "vakansii_oskemen-9429": {
-   "verdict": "approve",
-   "at": "2026-11-23T15:57:03+00:00",
-   "fields": {
-    "title": "Повар холодного и горячего цеха",
-    "salary_min": 20000,
-    "salary_max": null,
-    "salary_period": "day",
-    "schedule": "2/2, 11:00–01:00",
-    "perks": [
-     "Ежедневная оплата"
-    ]
-   }
-  },
-  "vakansii_rabota_atyrau-50358": {
-   "verdict": "approve",
-   "at": "2026-11-23T15:57:03+00:00",
-   "fields": {
-    "title": "Раннер, бариста, официант",
-    "employer": "Ресторан «NES»",
-    "salary_period": null,
-    "schedule": "2/2, 12:00–01:00",
-    "salary_min": null,
-    "salary_max": null
-   }
-  },
-  "vakansii_rabota_atyrau-50359": {
-   "verdict": "approve",
-   "at": "2026-11-23T15:57:03+00:00",
-   "fields": {}
-  },
   "hh-139765836": {
    "verdict": "reject",
    "at": "2026-11-23T15:57:03+00:00",
    "reason": "Офисная должность: B2B-продажи"
-  },
-  "vakansii_rabota_atyrau-50360": {
-   "verdict": "reject",
-   "at": "2026-11-23T15:57:03+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
-  "vakansii_rabota_atyrau-50361": {
-   "verdict": "reject",
-   "at": "2026-11-23T15:57:03+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
-  "vakansii_rabota_atyrau-50357": {
-   "verdict": "approve",
-   "at": "2026-11-23T15:57:03+00:00",
-   "fields": {
-    "title": "Работник кулинарного цеха",
-    "salary_min": 9000,
-    "salary_max": null,
-    "salary_period": "day",
-    "schedule": "6/1, 06:00–15:00",
-    "address": "Водник-3",
-    "perks": [
-     "Жильё",
-     "Ежедневная оплата"
-    ]
-   }
   },
   "hh-139762915": {
    "verdict": "approve",
@@ -35673,6 +35616,121 @@
    "verdict": "reject",
    "at": "2026-12-07T14:57:42+00:00",
    "reason": "Мало сведений: уборка квартиры, нет зарплаты и работодателя"
+  },
+  "rabota_astanakz-32046": {
+   "verdict": "approve",
+   "at": "2026-12-07T15:59:17+00:00",
+   "fields": {
+    "title": "Кассир",
+    "employer": "«Cotton»",
+    "schedule": "6/1, 09:00–16:00 или 15:00–22:00",
+    "address": "ул. Омарова, 23",
+    "perks": [
+     "Бонусы",
+     "Можно студентам"
+    ]
+   }
+  },
+  "astana_job_vakansii-131509": {
+   "verdict": "approve",
+   "at": "2026-12-07T15:59:17+00:00",
+   "fields": {
+    "title": "Кассир-оператор компьютерного клуба",
+    "employer": "Компьютерный клуб «Алаш»",
+    "salary_min": 9000,
+    "salary_max": 10000,
+    "salary_period": "day",
+    "schedule": "2/2, 09:00–21:00 или 21:00–09:00",
+    "address": "ул. Тауелсиздик, 34/1; ул. Е-15, 9/1 (Жагалау 4)",
+    "perks": []
+   }
+  },
+  "rabota_astanakz-32019": {
+   "verdict": "approve",
+   "at": "2026-12-07T15:59:17+00:00",
+   "fields": {
+    "title": "Охранник",
+    "employer": "ОА «Баходур-А»",
+    "salary_min": 9000,
+    "salary_max": 12000,
+    "salary_period": "day",
+    "schedule": "суточные посты, 1/2, 2/2 или 2/1",
+    "address": null,
+    "perks": []
+   }
+  },
+  "rabota4shymkent-4968": {
+   "verdict": "approve",
+   "at": "2026-12-07T15:59:17+00:00",
+   "fields": {
+    "title": "Санитарка, уборщица",
+    "employer": "Центр здоровья и реабилитации",
+    "address": "мкр. Тараз, 39"
+   }
+  },
+  "rabota4aktobe-2328": {
+   "verdict": "reject",
+   "at": "2026-12-07T15:59:17+00:00",
+   "reason": "Мало сведений: только должность и район (41 разъезд), нет зарплаты, заведения и графика"
+  },
+  "rabota4atyrau-2300": {
+   "verdict": "approve",
+   "at": "2026-12-07T15:59:17+00:00",
+   "fields": {
+    "title": "Бармен, официант",
+    "employer": "Berloga",
+    "schedule": "5/2, Пн–Чт 19:00–05:00",
+    "perks": [
+     "Питание"
+    ]
+   }
+  },
+  "rabotaaktau-143837": {
+   "verdict": "approve",
+   "at": "2026-12-07T15:59:17+00:00",
+   "fields": {
+    "title": "Уборщица",
+    "schedule": "без выходных, уборка каждые 2 часа с 08:00 до 02:00",
+    "address": "5-й мкр., здание 5В"
+   }
+  },
+  "rabotaaktau-143842": {
+   "verdict": "reject",
+   "at": "2026-12-07T15:59:17+00:00",
+   "reason": "Мало сведений: только название и график, нет зарплаты и адреса (как -143673 от 04.12)"
+  },
+  "hh-140234417": {
+   "verdict": "approve",
+   "at": "2026-12-07T15:59:17+00:00",
+   "fields": {
+    "schedule": "5/2, по 8 часов",
+    "address": "ул. Чехова, 72"
+   }
+  },
+  "hh-140191869": {
+   "verdict": "approve",
+   "at": "2026-12-07T15:59:17+00:00",
+   "fields": {
+    "title": "Продавец-промоутер LG",
+    "employer": "Технодом",
+    "schedule": "5/2, по 10 часов",
+    "address": "ТРК «ADK»"
+   }
+  },
+  "rabota4kostanay-2689": {
+   "verdict": "reject",
+   "at": "2026-12-07T15:59:17+00:00",
+   "reason": "Мало сведений: нет зарплаты и адреса, повар на фазенду, место неясно"
+  },
+  "rabota4taraz-1550": {
+   "verdict": "reject",
+   "at": "2026-12-07T15:59:17+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "rabota_astanakz-32049": {
+   "verdict": "reject",
+   "at": "2026-12-07T15:59:17+00:00",
+   "reason": "Вакансия из канала Астаны (ул. Туркестан, 34 в Астане), а не из Туркестана"
   }
  }
 }

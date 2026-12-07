@@ -105,6 +105,7 @@ def test_source_label_comes_from_utm_then_referrer():
         ("?utm_source=telegram&utm_medium=channel&utm_campaign=post", "", "tg"), ("?utm_source=tg", "", "tg"),
         ("?utm_source=instagram", "", "ig"), ("?utm_source=ig", "", "ig"),
         ("?utm_source=perplexity", "", "perplex"), ("?utm_source=perplexity.ai", "", "perplex"),
+        ("?utm_source=tiktok&utm_campaign=bio", "https://www.tiktok.com/", "tiktok"),
         # Незнакомая метка: строчные латинские буквы и цифры, первые восемь; ничего не осталось — «other»
         ("?utm_source=Google-Ads_2026", "", "googlead"), ("?utm_source=%D1%82%D0%B5%D1%81%D1%82", "", "other"),
         ("?utm_source=__proto__", "", "proto"), ("?utm_source=", "https://www.google.com/", "google"),
@@ -119,9 +120,11 @@ def test_source_label_comes_from_utm_then_referrer():
         ("", "https://web.telegram.org/a/", "tg"), ("", "https://telegram.org/", "tg"),
         ("", "https://l.instagram.com/?u=x", "ig"), ("", "https://www.instagram.com/", "ig"),
         ("", "https://2gis.kz/almaty/firm/1", "2gis"), ("", "https://go.2gis.com/abc", "2gis"),
+        ("", "https://www.tiktok.com/@vacante.kz", "tiktok"), ("", "https://m.tiktok.com/", "tiktok"),
         # Приложения на Android называют себя так вместо адреса сайта
         ("", "android-app://org.telegram.messenger/", "tg"), ("", "android-app://com.instagram.android/", "ig"),
         ("", "android-app://com.google.android.googlequicksearchbox/", "google"),
+        ("", "android-app://com.zhiliaoapp.musically/", "tiktok"), ("", "android-app://com.ss.android.ugc.trill/", "tiktok"),
         # Остальные сайты не различаем
         ("", "https://hh.kz/vacancy/1", "other"), ("", "https://notgoogle.com/", "other"),
         ("", "https://vacante.kz.example.com/", "other"),

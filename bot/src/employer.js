@@ -2,6 +2,7 @@
 // Здесь только тексты и разбор ответов, без сети и базы, чтобы всё проверялось тестами.
 import options from "./options.json" with { type: "json" };
 import { utm } from "./logic.js";
+import { cardDetails, DETAILS_MAX, DETAILS_SHORT, longNote } from "./details.js";
 import { NEED, parseTime, SHIFT_STEPS, shiftButtons, shiftCard, validDate } from "./shift.js";
 
 const CITY = Object.fromEntries(options.cities);
@@ -23,7 +24,7 @@ export const STEPS = [
     ask:
       "Что ещё важно знать кандидату: обязанности, условия (питание, развозка, оформление), требования. Одним сообщением. " +
       "Телефон писать не нужно: отклики придут вам сюда.",
-    max: 1000,
+    max: DETAILS_MAX, // длинный текст берём целиком, сокращает агент-модератор (details.js)
     optional: true,
   },
 ];
@@ -125,7 +126,7 @@ export function card(job) {
   const place = [CITY[job.city] || "Казахстан", job.address].filter(Boolean).join(", ");
   const lines = [`<b>${esc(job.title)}</b>`, `🏢 ${esc(job.company)}`, `📍 ${esc(place)}`, `💰 <b>${esc(job.salary)}</b>`];
   if (job.schedule) lines.push(`🕒 ${esc(job.schedule)}`);
-  if (job.details) lines.push("", esc(job.details));
+  if (job.details) lines.push("", esc(cardDetails(job.details)));
   return lines.join("\n");
 }
 
@@ -137,7 +138,8 @@ export function previewScreen(job, price = 0, boost = null, credits = 0, now = n
   const where = job.kind === "shift"
     ? "смена появится на vacante.kz в разделе «Подработка и смены» и в подборках"
     : "вакансия появится на vacante.kz и в подборках подписчикам бота";
-  const head = `Проверьте ${what}:\n\n${card(job)}\n\n`;
+  const long = longNote(job.details);
+  const head = `Проверьте ${what}:\n\n${card(job)}\n\n${long ? `${long}\n\n` : ""}`;
   const redo = [{ text: "Заполнить заново", callback_data: "jobredo" }, CANCEL];
   if (!price) {
     return {
@@ -311,7 +313,9 @@ export function reviewFields(job, fields = {}) {
     if (job.kind === "shift" && step.field === "schedule") continue; // день и время смены задаёт сам работодатель кнопками
     const value = String(fields[step.field] ?? "").trim();
     if (!value && !step.optional) return { error: `${step.field}: пусто` };
-    if (value.length > step.max) return { error: `${step.field}: длиннее ${step.max}` };
+    // Работодатель может прислать длинное описание, а агент обязан сократить его до DETAILS_SHORT (details.js)
+    const max = step.field === "details" ? DETAILS_SHORT : step.max;
+    if (value.length > max) return { error: `${step.field}: длиннее ${max}` };
     next[step.field] = value;
   }
   if (fields.salary_period !== undefined || fields.salary_min !== undefined || fields.salary_max !== undefined) {

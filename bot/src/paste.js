@@ -1,9 +1,11 @@
 // Быстрое размещение: работодатель вставляет текст вакансии или ссылку на неё (hh.kz, пост в Telegram),
 // бот сам раскладывает её по вопросам анкеты и спрашивает только то, чего не нашёл.
 // Разбор текста здесь без сети, чтобы всё проверялось тестами; ссылки открывает fetchPasted.
+import { DETAILS_MAX } from "./details.js";
 import options from "./options.json" with { type: "json" };
 
-const MAX = { title: 80, company: 80, salary: 80, schedule: 80, address: 120, details: 1000 };
+// Описание не режем на 1000 знаках, как раньше: длинное сокращает агент-модератор (details.js)
+const MAX = { title: 80, company: 80, salary: 80, schedule: 80, address: 120, details: DETAILS_MAX };
 
 // Города: и «Алматы», и «в Алмате», «Астане», «Караганде», «Усть-Каменогорске», англ. названия hh
 const CITY_WORDS = [

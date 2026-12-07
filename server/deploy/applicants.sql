@@ -6,6 +6,7 @@
 -- согласился показать ему профиль с телефоном. Кто только нажал «Позвонить» без профиля — не перечисляется.
 -- Работодатели — из CRM, у кого с :since не меньше :min контактов через vacante (как emp_touch в stats.sql).
 -- :since, :min и :employers (список id через запятую или пусто) workflow подставляет после проверки.
+-- Ключи кабинетов (p.vacante.kz/e/<ключ>, server/src/employer-cabinet.ts) workflow досчитывает сам из токена бота.
 .mode list
 .headers off
 WITH testers AS (
@@ -52,7 +53,13 @@ SELECT json_object(
       'wa', wa, 'call', call, 'tg', tg, 'out', out, 'to_app', to_app)) FROM (SELECT * FROM emp ORDER BY total DESC))),
   'vacancies', json((SELECT json_group_array(json_object('id', k.vacancy_id, 'employer_id', k.employer_id, 'title', k.title,
       'venue', k.venue, 'city', k.city, 'source', k.source, 'active', k.active, 'posted_at', k.posted_at, 'last_seen', k.last_seen,
-      'touches', (SELECT coalesce(SUM(x.n), 0) FROM touches x WHERE x.vacancy_id = k.vacancy_id AND x.day >= :since)))
+      'touches', (SELECT coalesce(SUM(x.n), 0) FROM touches x WHERE x.vacancy_id = k.vacancy_id AND x.day >= :since),
+      'by_kind', json((SELECT json_group_object(kind, n) FROM (SELECT kind, SUM(n) AS n FROM touches x
+        WHERE x.vacancy_id = k.vacancy_id GROUP BY kind))),
+      -- Контакт работодателя из его же поста в канале (go.ts собирает его для кнопок «WhatsApp» и «Позвонить»)
+      'whatsapp', (SELECT c.whatsapp FROM vacancy_contacts c WHERE c.vacancy_id = k.vacancy_id),
+      'phone', (SELECT c.phone FROM vacancy_contacts c WHERE c.vacancy_id = k.vacancy_id),
+      'telegram', (SELECT c.telegram FROM vacancy_contacts c WHERE c.vacancy_id = k.vacancy_id)))
     FROM known k WHERE k.employer_id IN (SELECT employer_id FROM emp)
       AND (k.active = 1 OR EXISTS (SELECT 1 FROM touches x WHERE x.vacancy_id = k.vacancy_id AND x.day >= :since)))),
   'applicants', json((SELECT json_group_array(json_object('app', id, 'vacancy_id', vacancy_id, 'employer_id', employer_id, 'title', title,

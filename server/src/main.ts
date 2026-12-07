@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { createApp } from "./app.ts";
 import { loadConfig } from "./config.ts";
 import { openDb } from "./db.ts";
+import { startEmployerDigests } from "./employer-cabinet.ts";
 import { startContactsBackfill } from "./go.ts";
 import { startOlxHourly } from "./olx-hourly.ts";
 import { startScheduler } from "./reminder-bot.ts";
@@ -28,12 +29,22 @@ server.listen(config.port, config.host, () => {
 const stopReminders = startScheduler({ config, db, bot, now: Date.now, fetch });
 // Контакты работодателей из постов в каналах: чтобы кнопки «WhatsApp» и «Позвонить» открывались сразу
 const stopContacts = startContactsBackfill({ db, now: Date.now, fetch });
+// Сводка работодателям из каналов, которые включили её по ссылке из нашего письма: раз в день после 10:00
+const stopDigests = startEmployerDigests({
+  db,
+  bot,
+  botToken: config.botToken,
+  profileOrigin: config.profileOrigin,
+  botUsername: config.botUsername,
+  now: Date.now,
+});
 // Вакансии OLX.kz: раз в час до пяти страниц рубрики «Работа», первый проход через полторы минуты после запуска
 const stopOlx = startOlxHourly({ config, db, now: Date.now, fetch });
 
 function stop() {
   stopReminders();
   stopContacts();
+  stopDigests();
   stopOlx();
   server.close(() => {
     db.close();

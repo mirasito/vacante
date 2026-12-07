@@ -89,6 +89,13 @@ test("сводка: нажатия по вакансии и только те, �
   assert.doesNotMatch(text, /Бек|Звонил|Чужой/);
 });
 
+test("вместо точки или одной буквы в имени — «Кандидат (имя не указал)»", async () => {
+  const { nameOf } = await import("../src/employer-cabinet.ts");
+  assert.equal(nameOf({ name: "." }), "Кандидат (имя не указал)");
+  assert.equal(nameOf({ name: "А" }), "Кандидат (имя не указал)");
+  assert.equal(nameOf({ name: " Ай " }), "Ай");
+});
+
 test("кабинет по ссылке: вакансии, нажатия и отклики; без верного ключа — 404", async () => {
   const { s } = await setup();
   const ok = await s.call("GET", `/e/${cabinetKey(TOKEN, 5)}`, PROFILE);

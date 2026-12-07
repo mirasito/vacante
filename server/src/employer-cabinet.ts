@@ -209,9 +209,12 @@ export interface Links {
   profile: (code: string) => string;
 }
 
+/** Имя для работодателя: кто-то вместо имени ставит точку или одну букву. */
+export const nameOf = (a: { name: string }) => (/\p{L}{2}/u.test(a.name) ? a.name.trim() : "Кандидат (имя не указал)");
+
 /** Строка о кандидате: имя, телефон, вакансия и ссылка на профиль. */
 const applicantLines = (a: Applicant, links: Links) =>
-  [`• ${a.name}${a.phone ? `, ${phoneLabel(a.phone)}` : ""} — ${a.title}`, a.code ? `  ${links.profile(a.code)}` : ""].filter(Boolean);
+  [`• ${nameOf(a)}${a.phone ? `, ${phoneLabel(a.phone)}` : ""} — ${a.title}`, a.code ? `  ${links.profile(a.code)}` : ""].filter(Boolean);
 
 /**
  * Текст сводки в бот. daily — за день day (вакансии с нажатиями за день, новые отклики с профилем),
@@ -278,7 +281,7 @@ export function cabinetPage(s: Summary, day: string, links: Links & { digest: st
 <div class="row"><span class="quiet">Вчера:</span> ${pills(v.day)}</div></div>`,
   );
   const who = s.applicants.map(
-    (a) => html`<div class="who"><b>${a.name}</b> — ${a.title} <span class="quiet">· ${dayName(localDay(Date.parse(a.at)))}</span><br>
+    (a) => html`<div class="who"><b>${nameOf(a)}</b> — ${a.title} <span class="quiet">· ${dayName(localDay(Date.parse(a.at)))}</span><br>
 ${a.phone ? html`<a href="tel:${a.phone}">${phoneLabel(a.phone)}</a><a href="https://wa.me/${a.phone.slice(1)}">WhatsApp</a>` : ""}${a.code ? html`<a href="${links.profile(a.code)}">Профиль</a>` : ""}</div>`,
   );
   return html`<!doctype html>

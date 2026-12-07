@@ -23,6 +23,7 @@ import { botChatRoutes, createBotChats, type BotChats } from "./botchats.ts";
 import { createCrmBot, type CrmBot } from "./crm-bot.ts";
 import { olxRoutes } from "./olx.ts";
 import { cabinetRoutes } from "./employer-cabinet.ts";
+import type { Mailer } from "./employer-login.ts";
 import { pageRoutes } from "./page.ts";
 import { v2Routes } from "./v2.ts";
 import { verifyInitData, verifySession, type Bot, type InitData } from "./telegram.ts";
@@ -36,6 +37,8 @@ export interface Deps {
   background?: (task: Promise<unknown>) => void;
   /** Запросы наружу, кроме Bot API: исходный пост на t.me в момент отклика. */
   fetch?: typeof fetch;
+  /** Письма с кодом входа работодателя (server/src/employer-login.ts). Без него — SMTP из настроек, если он есть. */
+  mailer?: Mailer;
 }
 
 export interface Ctx extends Deps {

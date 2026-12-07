@@ -47,6 +47,16 @@ export interface Config {
    * (server/src/business.ts): имена без @ через запятую из BUSINESS_ACCOUNTS, по умолчанию manager_vacante.
    */
   businessAccounts: string[];
+  /**
+   * Вход работодателя в кабинет через Google (server/src/employer-login.ts): идентификатор клиента OAuth из Google
+   * Cloud (…apps.googleusercontent.com), он не секретный. Пусто — кнопки Google нет.
+   */
+  googleClientId: string;
+  /**
+   * Вход работодателя по коду из письма: SMTP-сервер и пароль (для Gmail — пароль приложения). Без SMTP_PASSWORD
+   * входа по почте нет. SMTP_USER по умолчанию vacante.kz@gmail.com, письмо от его же имени.
+   */
+  smtp: { host: string; port: number; user: string; password: string; from: string } | null;
 }
 
 type Env = Record<string, string | undefined>;
@@ -81,6 +91,16 @@ export function loadConfig(env: Env = process.env): Config {
       .split(",")
       .map((a) => a.trim().replace(/^@/, "").toLowerCase())
       .filter(Boolean),
+    googleClientId: /^[\w.-]+\.apps\.googleusercontent\.com$/.test(env.GOOGLE_CLIENT_ID ?? "") ? (env.GOOGLE_CLIENT_ID as string) : "",
+    smtp: env.SMTP_PASSWORD
+      ? {
+          host: env.SMTP_HOST || "smtp.gmail.com",
+          port: Number(env.SMTP_PORT || 465),
+          user: env.SMTP_USER || "vacante.kz@gmail.com",
+          password: env.SMTP_PASSWORD,
+          from: env.SMTP_FROM || env.SMTP_USER || "vacante.kz@gmail.com",
+        }
+      : null,
   };
 }
 

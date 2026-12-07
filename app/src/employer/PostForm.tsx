@@ -64,6 +64,7 @@ const T = {
     details: 'Подробнее',
     detailsHint: 'Обязанности, условия (питание, развозка, оформление), требования',
     detailsNote: 'Телефон писать не нужно: отклики кандидатов придут вам в Telegram.',
+    detailsLong: 'Описание длинное, это не страшно: перед публикацией модератор сократит его и оставит главное.',
     optional: 'необязательно',
     need: (names: string) => `Осталось заполнить: ${names}`,
     next: 'Дальше: проверить',
@@ -133,6 +134,7 @@ const T = {
     details: 'Толығырақ',
     detailsHint: 'Міндеттер, жағдайлар (тамақ, тасымал, рәсімдеу), талаптар',
     detailsNote: 'Телефон жазу керек емес: кандидаттардың жауаптары Telegram-ға келеді.',
+    detailsLong: 'Сипаттама ұзын, бұл қорқынышты емес: жарияламас бұрын модератор оны қысқартып, ең маңыздысын қалдырады.',
     optional: 'міндетті емес',
     need: (names: string) => `Толтыру керек: ${names}`,
     next: 'Әрі қарай: тексеру',
@@ -174,6 +176,9 @@ const T = {
 
 /** Как на сервере (server/src/extract.ts MAX_FILE_BYTES). */
 const MAX_FILE_BYTES = 8 * 1024 * 1024;
+/** Как в боте (bot/src/details.js): описание берём целиком, длиннее DETAILS_SHORT его сокращает модератор. */
+const DETAILS_MAX = 4096;
+const DETAILS_SHORT = 1000;
 const FILE_ACCEPT = 'image/*,.pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain';
 
 const FIELD_ORDER: (keyof PostFields)[] = ['title', 'company', 'salary', 'schedule', 'address', 'details'];
@@ -549,7 +554,7 @@ export function PostForm(props: {
               } as object)}
               placeholder={t[`${field === 'title' ? 'jobTitle' : field}Hint` as 'salaryHint']}
               placeholderTextColor={c.quiet}
-              maxLength={info?.limits[field] ?? 1000}
+              maxLength={info?.limits[field] ?? DETAILS_MAX}
               multiline={field === 'details'}
               accessibilityLabel={labels[field]}
               style={[s.input, field === 'details' && s.area, { color: c.ink, borderColor: c.control, backgroundColor: c.card }]}
@@ -562,6 +567,9 @@ export function PostForm(props: {
               </View>
             ) : null}
             {field === 'details' ? <Text style={[s.small, { color: c.quiet }]}>{t.detailsNote}</Text> : null}
+            {field === 'details' && (fields.details || '').length > DETAILS_SHORT ? (
+              <Text style={[s.small, { color: c.quiet }]}>✂️ {t.detailsLong}</Text>
+            ) : null}
           </View>
         ))}
 
@@ -605,6 +613,7 @@ export function PostForm(props: {
             <Text style={[s.link, { color: c.brand }]}>✏️ {t.edit}</Text>
           </Pressable>
         </View>
+        {(fields.details || '').length > DETAILS_SHORT ? <Text style={[s.small, { color: c.quiet }]}>✂️ {t.detailsLong}</Text> : null}
         {tidied ? <Text style={[s.small, { color: c.quiet }]}>{tidied}</Text> : null}
 
         {options.length ? (

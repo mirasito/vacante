@@ -133,3 +133,58 @@ test("на каждом экране оплаты ссылка на публич
   assert.match(job.boostScreen(filled, boost).text, offer);
   assert.match(job.packPayScreen(boost.packs[0], boost).text, offer);
 });
+
+test("длинное описание не останавливает анкету: берём целиком, в Telegram показываем начало", () => {
+  // 07.12.2026: «Слишком длинно: 1459 символов. Сократите до 1000, пожалуйста» — работодатель на этом застревал
+  const draft = { ...filled, schedule: "", address: "", step: "details" };
+  const text = "Ведение договорной работы и консультирование клиентов. ".repeat(27).trim(); // 1511 знаков
+  const got = job.answer(draft, "details", text);
+  assert.equal(got.error, undefined);
+  assert.equal(got.job.details, text);
+  assert.ok(job.card(got.job).endsWith(text)); // до 2000 знаков карточка показывает текст целиком
+  const preview = job.previewScreen(got.job).text;
+  assert.match(preview, /✂️ Описание длинное\. Перед публикацией модератор сократит его/);
+  assert.doesNotMatch(preview, /Здесь видно его начало/);
+  assert.doesNotMatch(job.previewScreen(filled).text, /✂️/); // короткое описание без пометки
+
+  // Целое сообщение Telegram (4096 знаков) тоже берём, а в карточке только начало, обрезанное по слову
+  const huge = "Обязанности: приём гостей, работа с кассой, порядок в зале. ".repeat(80).slice(0, 4096);
+  const long = job.answer(draft, "details", huge).job;
+  assert.equal(long.details, huge.trim());
+  const card = job.card(long);
+  assert.ok(card.endsWith("…"));
+  assert.ok(card.length < 2600);
+  assert.match(job.previewScreen(long).text, /Здесь видно его начало, а сохранили текст целиком/);
+  assert.match(job.answer(draft, "details", `${huge}!`).error, /4097 символов/);
+
+  // Смена: то же самое, раньше её описание обрывалось на 600 знаках
+  const shift = { ...job.newJob("shift"), kind: "shift", step: "details" };
+  assert.equal(job.answer(shift, "details", text).job.details, text);
+});
+
+test("карточка с самыми длинными полями помещается в одно сообщение Telegram", () => {
+  // Telegram считает длину без разметки: теги не считаются, &lt; это один знак
+  const visible = (html) => html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const boost = { price: 4000, days: 14, kaspi: "+7 700 000 00 00, Мирас Б.", shiftPrice: 1000, postPrice: 1000,
+    packs: [{ count: 3, price: 10000, days: 60 }], instagram: "@vacante.kz" };
+  const big = { ...filled, title: "Т".repeat(80), company: "К".repeat(80), salary: "З".repeat(80), schedule: "Г".repeat(80),
+    address: "А".repeat(120), details: "Описание вакансии со всеми условиями. ".repeat(120).slice(0, 4096),
+    employer_name: "Имя Фамилия (@employer_name)", status: "pending" };
+  const notes = 400; // «✨ Поправили оформление…» и «✍️ Заполнил анкету из вашего текста…» над предпросмотром
+  const screens = [
+    job.previewScreen(big, 1000, boost, 2, new Date(), true).text,
+    job.postPayScreen(big, boost).text,
+    job.postPayScreen({ ...big, pro: 1 }, boost).text,
+    job.moderationScreen(big).text,
+    job.approvedScreen({ ...big, status: "approved" }, boost).text,
+    job.applyIntro(big),
+  ];
+  for (const text of screens) assert.ok(visible(text).length + notes <= 4096, `${visible(text).length} знаков`);
+});
+
+test("агент-модератор сокращает длинное описание: больше 1000 знаков бот от него не примет", () => {
+  const long = { ...filled, details: "Подробно о работе. ".repeat(100) };
+  assert.equal(job.reviewFields(long, { details: "д".repeat(1001) }).error, "details: длиннее 1000");
+  assert.equal(job.reviewFields(long, { details: "Работа в зале.\nПитание за счёт компании." }).job.details, "Работа в зале.\nПитание за счёт компании.");
+  assert.equal(job.reviewFields(long, { title: "Официант" }).job.details, long.details); // описание не трогал — остаётся как есть
+});

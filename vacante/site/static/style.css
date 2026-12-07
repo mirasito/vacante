@@ -148,6 +148,15 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: 12p
 .employers .tariff .price { font-size: 24px; font-weight: 700; margin: 4px 0 8px; }
 .employers .tariff .price small { font-size: 14px; font-weight: 400; color: var(--quiet); }
 .employers .tariff p { margin: 0; }
+/* Страница «Зарплаты»: таблицы медиан по профессиям */
+.salaries .pay-table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+.salaries .pay-table th, .salaries .pay-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.salaries .pay-table th:first-child { text-align: left; white-space: normal; font-weight: 400; }
+.salaries .pay-table thead th { color: var(--quiet); font-size: 13px; font-weight: 600; }
+.salaries .pay-table td:nth-child(3), .salaries .pay-table td:nth-child(4) { color: var(--quiet); }
+.salaries .cities-nav { line-height: 1.9; }
+/* На телефоне четыре колонки не помещаются: вилку «Обычно» прячем, медиана и число вакансий важнее */
+@media (max-width: 480px) { .salaries .pay-table { font-size: 14px; } .salaries .pay-table th, .salaries .pay-table td { padding: 6px 4px; } .salaries .pay-table th:nth-child(3), .salaries .pay-table td:nth-child(3) { display: none; } }
 /* Публичная оферта: длинный текст договора и реквизиты */
 .legal { max-width: 760px; padding-bottom: 24px; line-height: 1.55; }
 .legal h2 { margin-top: 28px; font-size: 20px; }

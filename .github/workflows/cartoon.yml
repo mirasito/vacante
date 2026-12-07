@@ -1,5 +1,6 @@
-# Мультики для Instagram (cartoons/): озвучка голосом Piper и сборка ролика.
-# Push в ветку claude/** с изменениями в cartoons/ — синтезирует новые реплики озвучки и коммитит WAV обратно в ветку.
+# Мультики для Instagram (cartoons/): озвучка (Yandex SpeechKit или Piper, см. voice.json) и сборка ролика.
+# Push в ветку claude/** с изменениями в cartoons/ — синтезирует новые реплики озвучки и коммитит WAV обратно в ветку,
+# а новые образцы голосов SpeechKit (voice.json → samples) отправляет модераторам голосовыми сообщениями.
 # Если в сообщении коммита есть [tg] (или запуск вручную с галочкой) — собирает ролик и отправляет его модераторам
 # в Telegram. Готовые ролики лежат в артефактах запуска.
 name: Мультик
@@ -37,10 +38,13 @@ jobs:
           python-version: "3.12"
           cache: pip
 
-      - name: Озвучка (Piper)
+      - name: Озвучка
+        env:
+          YANDEX_TTS_API_KEY: ${{ secrets.YANDEX_TTS_API_KEY }}
         run: |
           pip install piper-tts numpy scipy
           python $EP/voice.py ru
+          python $EP/voice.py samples
 
       - name: Сохранить озвучку в ветку
         if: github.event_name == 'push'
@@ -52,6 +56,16 @@ jobs:
             git commit -m "Озвучка мультика: новые реплики [skip ci]"
             git push
           fi
+
+      - name: Образцы голосов в Telegram
+        if: github.event_name == 'push' && hashFiles(format('{0}/out/samples-new.json', env.EP)) != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          pip install .
+          python $EP/send_tg.py voices $EP/out/samples-new.json
 
       - name: Собрать ролик
         if: env.BUILD == 'true'

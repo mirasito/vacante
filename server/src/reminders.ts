@@ -23,6 +23,7 @@ export const KINDS = [
   "digest",
   "survey",
   "hot",
+  "home",
 ] as const;
 export type Kind = (typeof KINDS)[number];
 
@@ -31,7 +32,8 @@ export const GROUPS = {
   applications: ["contact_check", "write_again", "status_check"],
   interviews: ["interview_eve", "interview_soon", "how_was_it"],
   start: ["start_eve"],
-  profile: ["profile"],
+  // Кружок и «Где вы живёте?»: подсказки по профилю
+  profile: ["profile", "home"],
   week: ["week"],
   // «🔥 Новая вакансия» с Про приходит сразу и выключается вместе с подборкой
   digest: ["digest", "hot"],
@@ -86,6 +88,13 @@ export const PER_DAY = 2;
  * другим подсказкам: из ~680 подборок в приложение перешли 6 раз, а на свежую вакансию звонят в первые часы.
  */
 export const DIGEST = { hours: [9, 12, 15, 18], fresh: 3 * HOUR };
+/**
+ * «Где вы живёте?»: раз в день в 13:00, со следующего дня после профиля, пока дом не указан, не больше пяти раз.
+ * Город в профиле обязателен, а дом с 04.12 быстрая анкета не спрашивает: на 07.12 он указан в 13 профилях из 235.
+ * Без дома нет расстояния до работы, фильтра «Рядом с домом», района для работодателя и вакансий рядом первыми
+ * в подборке. Пять раз, а не каждый день без конца: кто не указал дом за пять дней, того дальше только раздражаем.
+ */
+export const HOME = { hour: 13, times: 5 };
 
 const ACTIVE: readonly Stage[] = ["liked", "sent", "seen", "invited", "interview", "offer"];
 
@@ -225,10 +234,12 @@ function wanted(db: Db, seekerId: number, now: number): Wanted[] {
     .prepare(
       `SELECT s.created_at,
          EXISTS (SELECT 1 FROM profiles p WHERE p.seeker_id = s.id) AS profile,
-         EXISTS (SELECT 1 FROM videos v WHERE v.seeker_id = s.id AND v.file IS NOT NULL) AS video
+         EXISTS (SELECT 1 FROM profiles p WHERE p.seeker_id = s.id AND p.home_lat IS NOT NULL) AS home,
+         EXISTS (SELECT 1 FROM videos v WHERE v.seeker_id = s.id AND v.file IS NOT NULL) AS video,
+         (SELECT COUNT(*) FROM reminders r WHERE r.seeker_id = s.id AND r.kind = 'home' AND r.sent_at IS NOT NULL) AS home_sent
        FROM seekers s WHERE s.id = ?`,
     )
-    .get(seekerId) as { created_at: string; profile: number; video: number } | undefined;
+    .get(seekerId) as { created_at: string; profile: number; home: number; video: number; home_sent: number } | undefined;
   if (seeker) {
     const created = Date.parse(seeker.created_at);
     // Кружок: на следующий день после первого отправленного отклика, если его так и не записали. До 2026-12-02 —
@@ -248,6 +259,14 @@ function wanted(db: Db, seekerId: number, now: number): Wanted[] {
         if (created > due - DIGEST.fresh) return;
         out.push({ key: `digest:${localDay(due)}:${String(hour).padStart(2, "0")}`, kind: "digest", application_id: null, due, expires, late: expires - due });
       });
+    }
+    // «Где вы живёте?» (HOME): ждёт до конца окна бота, завтра — новый ключ. Указал дом — ждущее отменяется
+    if (seeker.profile && !seeker.home && seeker.home_sent < HOME.times && !apps.some((a) => a.stage === "hired")) {
+      const day = localDayStart(now);
+      const due = day + HOME.hour * HOUR;
+      if (localDayStart(created) < day) {
+        out.push({ key: `home:${localDay(due)}`, kind: "home", application_id: null, due, expires: day + WINDOW.to * HOUR, late: (WINDOW.to - HOME.hour) * HOUR });
+      }
     }
     // Опрос (survey.ts): один вопрос за волну, не раньше чем через FRESH_DAYS после профиля. В первый день волны — с 10:00
     const waveStart = Date.parse(`${WAVE.from}T10:00:00+05:00`);
@@ -489,7 +508,7 @@ export function listReminders(db: Db, seekerId: number, now: number): { reminder
   expire(db, now, seekerId);
   const rows = db
     .prepare(
-      `SELECT * FROM reminders WHERE seeker_id = ? AND kind NOT IN ('digest', 'survey', 'hot') AND coalesce(key, '') NOT LIKE '${DAY1}%' AND (
+      `SELECT * FROM reminders WHERE seeker_id = ? AND kind NOT IN ('digest', 'survey', 'hot', 'home') AND coalesce(key, '') NOT LIKE '${DAY1}%' AND (
          (status IN ('waiting', 'sent') AND (expires_at IS NULL OR expires_at > ?))
          OR (updated_at >= ? AND NOT (status = 'dismissed' AND closed_by = 'system'))
        ) ORDER BY due_at`,

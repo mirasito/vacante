@@ -37,6 +37,7 @@ import {
   launchSource,
   launchFrom,
   launchLang,
+  launchEdit,
   launchTab,
   launchVia,
   leaveToSite,
@@ -501,6 +502,8 @@ function Main() {
     const want = launchTab();
     if (want === 'employer' || want === 'post') return;  // кабинет открыт сразу (cabinetOpen)
     if ((want === 'reminders' || want === 'chats') && !account.profile) return;
+    // Напоминание «Где вы живёте?»: сразу экран дома, после сохранения — лента с фильтром «Рядом с домом»
+    if (want === 'profile' && launchEdit() === 'home' && account.profile && !account.home) setProfileStart('home');
     if (want) setTab(want);
     if (want === 'chats') setChat(launchChat() ?? null);
     const app = launchApp();

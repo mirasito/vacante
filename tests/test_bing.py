@@ -5,7 +5,7 @@ import httpx
 from vacante import bing
 
 
-def fake(calls: list):
+def fake(calls: list, feeds: int = 2):
     sites = [{"Url": "https://www.vacante.kz/", "IsVerified": True}, {"Url": "https://vacante.kz/", "IsVerified": True},
              {"Url": "https://example.com/", "IsVerified": True}]
     week = "/Date(1764979200000)/"  # 2025-12-06
@@ -26,6 +26,7 @@ def fake(calls: list):
                       "LastCrawled": "/Date(-11644473600000)/", "Submitted": week}],
         "GetUrlSubmissionQuota": {"DailyQuota": 100, "MonthlyQuota": 2800},
     }
+    data["GetFeeds"] = data["GetFeeds"][:feeds]
 
     def handler(request: httpx.Request) -> httpx.Response:
         method = request.url.path.rsplit("/", 1)[-1]
@@ -70,3 +71,9 @@ def test_sitemap_sends_only_missing():
     assert bing.submit_sitemaps(fake(calls)) == ("https://vacante.kz/sitemap.xml: уже есть\n"
                                                   "https://vacante.kz/sitemap-all.xml: уже есть")
     assert [c for c in calls if c[0] == "POST"] == []
+    # Полной карты в Bing нет: отправляем только её
+    calls = []
+    assert bing.submit_sitemaps(fake(calls, feeds=1)) == ("https://vacante.kz/sitemap.xml: уже есть\n"
+                                                           "https://vacante.kz/sitemap-all.xml: отправлена")
+    assert [c for c in calls if c[0] == "POST"] == [("POST", "SubmitFeed", {"apikey": "k"},
+                                                     {"siteUrl": "https://vacante.kz/", "feedUrl": "https://vacante.kz/sitemap-all.xml"})]

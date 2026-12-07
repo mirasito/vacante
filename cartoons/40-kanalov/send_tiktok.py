@@ -15,6 +15,7 @@ TELEGRAM_BOT_TOKEN, CLOUDFLARE_ACCOUNT_ID, CLOUDFLARE_API_TOKEN. Без ключ
 """
 import hashlib
 import hmac
+import html
 import os
 import sys
 import time
@@ -122,11 +123,14 @@ def output(name: str, value: str) -> None:
             f.write(f"{name}={value}\n")
 
 
-def send_text(client: httpx.Client, token: str, chats: list[int], text: str) -> None:
+def send_text(client: httpx.Client, token: str, chats: list[int], text: str, copyable: bool = False) -> None:
+    """copyable: весь текст моноширинным — в Telegram он копируется одним касанием."""
+    data = {"text": text, "disable_web_page_preview": "true"}
+    if copyable:
+        data = {**data, "text": f"<code>{html.escape(text)}</code>", "parse_mode": "HTML"}
     for chat in chats:
         try:
-            tg.check(client.post(tg.url(token, "sendMessage"), data={
-                "chat_id": chat, "text": text, "disable_web_page_preview": "true"}))
+            tg.check(client.post(tg.url(token, "sendMessage"), data={"chat_id": chat, **data}))
         except (httpx.HTTPError, RuntimeError) as exc:
             print("::warning title=TikTok::не дошло в чат:", tg.error_text(exc))
 
@@ -165,10 +169,11 @@ def main() -> None:
                 send_text(client, bot, chats, f"Не получилось отправить {path.name} в TikTok: {exc}")
                 continue
             note("notice", f"{path.name}: {status}")
-            send_text(client, bot, chats, f"🎬 {path.name} — во «Входящих» TikTok. Откройте уведомление, "
-                      "вставьте подпись ниже и нажмите «Опубликовать».")
+            send_text(client, bot, chats, f"🎬 {path.name} — во «Входящих» TikTok. TikTok не принимает подпись "
+                      "к черновику, поэтому коснитесь подписи ниже (она скопируется), откройте уведомление в TikTok, "
+                      "вставьте её и нажмите «Опубликовать».")
             if caption:
-                send_text(client, bot, chats, caption)
+                send_text(client, bot, chats, caption, copyable=True)
 
 
 if __name__ == "__main__":

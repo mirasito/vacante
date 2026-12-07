@@ -182,7 +182,7 @@ test("шаги настройки подписки: вопрос о городе
   assert.deepEqual([row(225), row(226)], [{ active: 1, setup: "done" }, { active: 0, setup: "city" }]);
 });
 
-test("незаконченная подписка: одно напоминание днём через час, старым строкам и остановившим не пишем", async () => {
+test("незаконченная подписка: одно напоминание днём через час, остановившим и работодателям не пишем", async () => {
   const env = fakeEnv();
   const calls = [];
   globalThis.fetch = fakeFetch(calls);
@@ -190,9 +190,13 @@ test("незаконченная подписка: одно напоминани
   await press(env, user(201, "Аян"), "settings");
   for (const data of ["settings", "city:almaty", "cat:horeca"]) await press(env, user(202, "Дана"), data);
   for (const data of ["settings", "city:all", "go:perks", "perk:0", "pay"]) await press(env, user(203, "Ерлан"), data);
-  // Этим не пишем: 204 только /start, 205 и 206 строки до миграции, 207 включил подписку и потом менял город, 208 остановил
+  // 204 только /start: тоже напоминаем, сколько бы времени ни прошло (с 07.12).
+  // Этим не пишем: 205 и 206 строки до миграции (city NULL там — «весь Казахстан», мог сам нажать /stop), 207 включил
+  // подписку и потом менял город, 208 остановил, 215 нажал /start и начал анкету вакансии — работодатель
   await say(env, user(204, "Жанар"), "/start");
-  await env.DB.prepare("INSERT INTO subscribers (chat_id, city) VALUES (205, 'astana'), (206, NULL)").run();
+  await env.DB.prepare(`INSERT INTO subscribers (chat_id, city, created_at) VALUES (205, 'astana', '2026-11-20 10:00:00'),
+    (206, NULL, '2026-11-29 10:00:00'), (215, NULL, datetime('now'))`).run();
+  await env.DB.prepare("INSERT INTO jobs (employer_chat) VALUES (215)").run();
   for (const data of ["settings", "city:astana", "done", "go:city", "city:almaty"]) await press(env, user(207, "Тимур"), data);
   assert.deepEqual(env.DB.get("SELECT active, setup FROM subscribers WHERE chat_id = 207"), { active: 1, setup: "cats" });
   for (const data of ["settings", "city:astana"]) await press(env, user(208, "Асель"), data);
@@ -210,11 +214,17 @@ test("незаконченная подписка: одно напоминани
   assert.equal(await nudgeSubscribers(env, new Date("2026-11-20T16:00:00Z")), 0); // поздно
   assert.equal(calls.length, 0);
   const day = new Date("2026-11-20T04:00:00Z");
-  assert.equal(await nudgeSubscribers(env, day), 3);
+  assert.equal(await nudgeSubscribers(env, day), 4);
   assert.equal(await nudgeSubscribers(env, day), 0); // только один раз
-  assert.deepEqual(calls.map((c) => [c.method, c.body.chat_id]), [["sendMessage", 201], ["sendMessage", 202], ["sendMessage", 203]]);
+  assert.deepEqual(calls.map((c) => c.body.chat_id), [201, 202, 203, 204]);
+  assert.ok(calls.every((c) => c.method === "sendMessage"));
   const nudged = () => env.DB.get("SELECT group_concat(chat_id) AS ids FROM (SELECT chat_id FROM subscribers WHERE nudged = 1 ORDER BY chat_id)").ids;
-  assert.equal(nudged(), "201,202,203");
+  assert.equal(nudged(), "201,202,203,204");
+  // Только /start: вопрос о городе со словами, что бот будет присылать
+  const onlyStart = calls[3].body;
+  assert.match(onlyStart.text, /^Вы запустили бота, но город не выбрали, поэтому вакансии я пока не присылаю\.\n\n/);
+  assert.match(onlyStart.text, /Где ищете работу\?$/);
+  assert.deepEqual(onlyStart.reply_markup.inline_keyboard[0][0], { text: "Алматы", callback_data: "city:almaty" });
 
   // Город не выбран: тот же вопрос с теми же кнопками. Выбран: что будем присылать и «Включить»
   const [noCity, chosen, withPerks] = calls.map((c) => c.body);
@@ -235,7 +245,7 @@ test("незаконченная подписка: одно напоминани
   assert.equal(await nudgeSubscribers(env, new Date("2026-11-20T15:59:00Z")), 1);
   assert.equal(calls.at(-1).body.chat_id, 210);
   assert.equal(await nudgeSubscribers(env, new Date("2026-11-20T15:59:00Z")), 0);
-  assert.equal(nudged(), "201,202,203,210");
+  assert.equal(nudged(), "201,202,203,204,210");
 });
 
 test("кнопки под напоминанием о подписке: «Включить», «Настроить», «Не нужно» и выбор города", async () => {
@@ -1168,10 +1178,16 @@ test("кабинет работодателя: вход по initData, вака�
   assert.deepEqual(state.jobs[1].boost, { price: 4000, days: 14, shift: false, active: false, waiting: false });
   assert.deepEqual(state.tariffs, { post: 1000, pro: 4000, days: 14, shift_pro: 1000, packs: [{ count: 3, price: 10000, days: 60 }] });
   assert.equal(state.kaspi, "+7 700 000 00 00, Мирас Б.");
+  // Заход в кабинет записан по человеку и дню; у кого нет ни одной анкеты, тех не пишем
+  const visits = async () => (await env.DB.prepare("SELECT chat_id, opens, apps FROM cabinet_visits ORDER BY chat_id").all()).results;
+  assert.deepEqual(await visits(), [{ chat_id: 100, opens: 1, apps: 0 }]);
+  assert.equal((await call(initData(env.TELEGRAM_BOT_TOKEN, { id: 101, first_name: "Гость" }))).status, 200);
+  assert.deepEqual(await visits(), [{ chat_id: 100, opens: 1, apps: 0 }]);
 
   // Отклики приходят в чат ещё раз
   let r = await (await call(dana, "POST", { action: "apps", id: 1 })).json();
   assert.equal(r.message, "Отклики отправили вам в чат с ботом");
+  assert.deepEqual(await visits(), [{ chat_id: 100, opens: 1, apps: 1 }]);
   assert.deepEqual(calls.at(-1), { method: "copyMessage", body: { chat_id: 100, from_chat_id: 100, message_id: 77 } });
   // Чужую вакансию не трогаем
   r = await call(dana, "POST", { action: "close", id: 3 });

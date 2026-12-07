@@ -69,7 +69,11 @@
   // Нажатие на кнопку отклика в Метрике: цель и параметр визита. Цель видна в отчётах, только если её завели
   // в интерфейсе Метрики, параметр виден всегда
   function goal(kind) {
-    if (kind === 'app' || kind === 'pf') {
+    // Ссылки заведения «Instagram» и «в 2ГИС» — не контакт с работодателем: своя цель, чтобы не завышать «contact»
+    if (kind === 'ig' || kind === 'map') {
+      metrika('reachGoal', 'venue', { kind: kind, via: via });
+      metrika('params', { venue: kind });
+    } else if (kind === 'app' || kind === 'pf') {
       metrika('reachGoal', 'to_app');
       metrika('params', { to_app: kind });
     } else {

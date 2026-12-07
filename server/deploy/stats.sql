@@ -289,6 +289,60 @@ WHERE r.seeker_id NOT IN (SELECT id FROM testers) AND r.sent_at >= (SELECT cut F
   AND r.sent_at >= strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-14 days')
 GROUP BY 1, 2 ORDER BY 1, 2;
 
+-- Блокировки бота людьми с профилем, за всё время (разбор 07.12). По каждому человеку: доставлялось ли ему
+-- хоть что-то и когда бот впервые не смог написать после последней доставки. Только числа, без id.
+-- «Заблокировали» — раньше доставлялось, потом Telegram ответил 403/400; «ни разу» — бот не запущен или
+-- заблокирован ещё до первого сообщения.
+CREATE TEMP TABLE bot_reach AS
+  SELECT seeker_id,
+    MIN(CASE WHEN message_id IS NOT NULL THEN sent_at END) AS first_ok,
+    MAX(CASE WHEN message_id IS NOT NULL THEN sent_at END) AS last_ok,
+    MIN(CASE WHEN message_id IS NULL THEN sent_at END) AS first_fail,
+    MAX(CASE WHEN message_id IS NULL THEN sent_at END) AS last_fail,
+    COUNT(*) AS msgs
+  FROM reminders WHERE sent_at IS NOT NULL AND seeker_id NOT IN (SELECT id FROM testers) GROUP BY seeker_id;
+CREATE TEMP TABLE bot_blocks AS
+  SELECT b.seeker_id, b.last_ok,
+    (SELECT MIN(x.sent_at) FROM reminders x WHERE x.seeker_id = b.seeker_id AND x.message_id IS NULL AND x.sent_at > b.last_ok) AS blocked_at,
+    (SELECT y.kind FROM reminders y WHERE y.seeker_id = b.seeker_id AND y.message_id IS NOT NULL AND y.sent_at = b.last_ok LIMIT 1) AS last_kind,
+    (SELECT COUNT(*) FROM reminders z WHERE z.seeker_id = b.seeker_id AND z.message_id IS NOT NULL) AS delivered
+  FROM bot_reach b WHERE b.first_ok IS NOT NULL AND b.last_fail > b.last_ok;
+
+SELECT '--- бот и люди с профилем за всё время: доставляется ли бот (людей) ---' AS '';
+SELECT 'профилей (без тестовых)' AS what, (SELECT COUNT(*) FROM prof) AS n
+UNION ALL SELECT 'бот писал хоть раз', (SELECT COUNT(*) FROM bot_reach)
+UNION ALL SELECT 'доставляется сейчас (последнее сообщение дошло)', (SELECT COUNT(*) FROM bot_reach WHERE last_ok IS NOT NULL AND (last_fail IS NULL OR last_ok > last_fail))
+UNION ALL SELECT 'раньше доходило, потом перестало (заблокировали)', (SELECT COUNT(*) FROM bot_blocks)
+UNION ALL SELECT 'не дошло ни разу (бот не запущен или заблокирован до первого сообщения)', (SELECT COUNT(*) FROM bot_reach WHERE first_ok IS NULL)
+UNION ALL SELECT 'сообщений бота всего / не доставлено', (SELECT SUM(msgs) || ' / ' || (SELECT COUNT(*) FROM reminders WHERE sent_at IS NOT NULL AND message_id IS NULL AND seeker_id NOT IN (SELECT id FROM testers)) FROM bot_reach);
+
+SELECT '--- когда заблокировали бота: по неделям (понедельник; время Казахстана) ---' AS '';
+SELECT date(blocked_at, '+5 hours', 'weekday 0', '-6 days') AS week, COUNT(*) AS people FROM bot_blocks GROUP BY 1 ORDER BY 1;
+
+SELECT '--- когда заблокировали бота: по дням и что бот прислал последним перед блокировкой (last_kind), сколько сообщений успело дойти ---' AS '';
+SELECT date(blocked_at, '+5 hours') AS day, coalesce(last_kind, '—') AS last_kind, COUNT(*) AS people,
+  ROUND(AVG(delivered), 1) AS avg_delivered FROM bot_blocks GROUP BY 1, 2 ORDER BY 1, 2;
+
+SELECT '--- люди с профилем по неделе создания профиля: бот писал / дошло хоть раз / не дошло ни разу / заблокировали потом ---' AS '';
+SELECT date(p.created_at, '+5 hours', 'weekday 0', '-6 days') AS week, COUNT(*) AS profiles,
+  SUM(b.seeker_id IS NOT NULL) AS bot_wrote, SUM(b.first_ok IS NOT NULL) AS delivered,
+  SUM(b.seeker_id IS NOT NULL AND b.first_ok IS NULL) AS never_delivered,
+  SUM(k.seeker_id IS NOT NULL) AS blocked_later
+FROM prof p LEFT JOIN bot_reach b ON b.seeker_id = p.id LEFT JOIN bot_blocks k ON k.seeker_id = p.id
+GROUP BY 1 ORDER BY 1;
+
+SELECT '--- приложение по неделям: открытий (людей в день, сумма) / из них повторных (открывали раньше) / первых (оценка новых людей) ---' AS '';
+SELECT date(o.day, 'weekday 0', '-6 days') AS week, SUM(o.n) AS opened,
+  coalesce((SELECT SUM(r.n) FROM funnel_returns r WHERE date(r.day, 'weekday 0', '-6 days') = date(o.day, 'weekday 0', '-6 days')), 0) AS returns,
+  SUM(o.n) - coalesce((SELECT SUM(r.n) FROM funnel_returns r WHERE date(r.day, 'weekday 0', '-6 days') = date(o.day, 'weekday 0', '-6 days')), 0) AS first_opens
+FROM funnel_counts o WHERE o.step = 'open' GROUP BY 1 ORDER BY 1;
+SELECT 'повторные открытия считаются с' AS what, (SELECT MIN(day) FROM funnel_returns) AS day;
+
+SELECT '--- прямые кнопки связи по неделям и месту кнопки (без обхода роботом 17–18.11 и 23.11) ---' AS '';
+SELECT date(day, 'weekday 0', '-6 days') AS week, source, kind, SUM(n) AS n FROM contact_clicks
+WHERE day NOT IN ('2026-11-17', '2026-11-18', '2026-11-23') AND kind <> 'robot'
+GROUP BY 1, 2, 3 ORDER BY 1, 2, 4 DESC;
+
 SELECT '--- путь отклика: прямые кнопки связи по дням и месту кнопки, 05.11–25.11 (до и после одной кнопки в каналах 16.11) ---' AS '';
 SELECT day, source, SUM(CASE WHEN kind IN ('wa', 'call', 'tg') THEN n ELSE 0 END) AS direct, SUM(CASE WHEN kind = 'miss' THEN n ELSE 0 END) AS miss
 FROM contact_clicks WHERE day BETWEEN '2026-11-05' AND '2026-11-25' AND source <> 'web'
@@ -348,9 +402,9 @@ SELECT week, days, site_direct, site_out, app_sent, site_direct + site_out + app
   FROM weeks w
 ) ORDER BY week;
 
-SELECT '--- нажатия по источнику визита с периода (кнопки сайта; via — откуда человек пришёл на сайт; total — без miss) ---' AS '';
+SELECT '--- нажатия по источнику визита с периода (кнопки сайта; via — откуда человек пришёл на сайт; total — без miss; ig и map — ссылки заведения «Instagram» и «в 2ГИС», в total не входят) ---' AS '';
 SELECT coalesce(nullif(via, ''), '—') AS via,
-  SUM(CASE WHEN kind <> 'miss' THEN n ELSE 0 END) AS total,
+  SUM(CASE WHEN kind NOT IN ('miss', 'ig', 'map') THEN n ELSE 0 END) AS total,
   SUM(CASE WHEN kind = 'wa' THEN n ELSE 0 END) AS wa,
   SUM(CASE WHEN kind = 'call' THEN n ELSE 0 END) AS call,
   SUM(CASE WHEN kind = 'tg' THEN n ELSE 0 END) AS tg,
@@ -361,7 +415,9 @@ SELECT coalesce(nullif(via, ''), '—') AS via,
   SUM(CASE WHEN kind = 'take' THEN n ELSE 0 END) AS take,
   SUM(CASE WHEN kind = 'app' THEN n ELSE 0 END) AS app,
   SUM(CASE WHEN kind = 'pf' THEN n ELSE 0 END) AS pf,
-  SUM(CASE WHEN kind = 'miss' THEN n ELSE 0 END) AS miss
+  SUM(CASE WHEN kind = 'miss' THEN n ELSE 0 END) AS miss,
+  SUM(CASE WHEN kind = 'ig' THEN n ELSE 0 END) AS ig,
+  SUM(CASE WHEN kind = 'map' THEN n ELSE 0 END) AS map
 FROM vacancy_clicks WHERE day >= :since AND source = 'web' GROUP BY 1 ORDER BY 2 DESC, 1;
 
 -- Контакты по вакансиям из трёх мест в одном виде: нажатия на сайте и отклики без профиля из приложения
@@ -369,7 +425,7 @@ FROM vacancy_clicks WHERE day >= :since AND source = 'web' GROUP BY 1 ORDER BY 2
 -- способ отклика переведён в тот же вид, with_profile = 1). Отклики с профилем добавлены, чтобы в списки
 -- попадали и вакансии, на которые откликаются из каналов: там кнопка ведёт сразу в приложение, мимо сайта.
 CREATE TEMP VIEW touches AS
-  SELECT day, vacancy_id, kind, n, 0 AS with_profile FROM vacancy_clicks WHERE kind <> 'miss'
+  SELECT day, vacancy_id, kind, n, 0 AS with_profile FROM vacancy_clicks WHERE kind NOT IN ('miss', 'ig', 'map')
   UNION ALL
   SELECT date(a.sent_at, '+5 hours'), a.vacancy_id,
     CASE a.method WHEN 'whatsapp' THEN 'wa' WHEN 'telegram' THEN 'tg' WHEN 'call' THEN 'call' WHEN 'hh' THEN 'hh' WHEN 'bot' THEN 'bot' ELSE 'orig' END,
@@ -412,3 +468,105 @@ SELECT substr(k.employer, 1, 40) AS employer,
 FROM touches x JOIN known k ON k.vacancy_id = x.vacancy_id
 WHERE x.day >= date('now', '+5 hours', '-13 days')
 GROUP BY k.employer_id ORDER BY total DESC, k.employer_id LIMIT 30;
+
+SELECT '--- все нажатия по неделям: где кнопка (source: web — сайт, tg/tgt/tgc — каналы, bot — бот, app — приложение) и вид ---' AS '';
+SELECT date(day, 'weekday 0', '-6 days') AS week, source, kind, SUM(n) AS n FROM vacancy_clicks
+GROUP BY 1, 2, 3 ORDER BY 1, 2, 4 DESC;
+
+SELECT '--- ссылки заведения «Instagram» (ig) и «в 2ГИС» (map) на странице вакансии и в карточке заведения в приложении, по дням и месту (с 07.12) ---' AS '';
+SELECT day, source, kind, SUM(n) AS n, COUNT(DISTINCT vacancy_id) AS vacancies FROM vacancy_clicks
+WHERE kind IN ('ig', 'map') AND day >= date('now', '+5 hours', '-30 days') GROUP BY 1, 2, 3 ORDER BY 1, 2, 3;
+
+SELECT '--- нажатия людей, пришедших на сайт из Instagram (ig) и 2ГИС (2gis), по дням ---' AS '';
+SELECT day, via, kind, SUM(n) AS n FROM vacancy_clicks WHERE via IN ('ig', '2gis') GROUP BY 1, 2, 3 ORDER BY 1;
+
+-- Польза для работодателей (Мирас 07.12: «оценку, насколько им полезно было, и из тех, кому отклик присылали,
+-- кто заходил»). Отклик «ушёл»: соискатель нажал «Да, отправил» или работодатель открыл ссылку из отклика.
+-- Работодатель — из CRM по вакансии, иначе название из самого отклика (как в объявлении). «Заходил» — открыл
+-- профиль кандидата по ссылке (views), «Показать телефон», ответил на странице (Пригласить / Не подходит, переписка).
+-- Звонки и ответы в WhatsApp сюда не попадают: про них знает только соискатель (stage — что он отметил сам).
+CREATE TEMP TABLE emp_apps AS
+  SELECT a.id, a.vacancy_id, a.vkind, a.method, a.with_link, a.stage, a.city,
+    coalesce(a.sent_at, (SELECT MIN(w.at) FROM views w WHERE w.application_id = a.id)) AS at,
+    coalesce('crm' || k.employer_id, 'ad:' || lower(trim(nullif(a.employer, ''))), 'vac:' || a.vacancy_id) AS ekey,
+    coalesce(k.employer, nullif(trim(a.employer), ''), '—') AS employer,
+    (SELECT COUNT(*) FROM views w WHERE w.application_id = a.id) AS views,
+    coalesce((SELECT MAX(w.phone_shown) FROM views w WHERE w.application_id = a.id), 0) AS phone,
+    EXISTS (SELECT 1 FROM application_events e WHERE e.application_id = a.id AND e.by = 'employer' AND e.stage != 'seen')
+      OR EXISTS (SELECT 1 FROM messages m WHERE m.application_id = a.id AND m.by = 'employer') AS answered,
+    a.stage IN ('invited', 'interview', 'offer', 'hired') AS invited,
+    a.stage = 'hired' AS hired,
+    a.stage IN ('rejected', 'no_answer', 'not_interested') AS closed
+  FROM app_rows a LEFT JOIN known k ON k.vacancy_id = a.vacancy_id
+  WHERE a.sent_at IS NOT NULL OR EXISTS (SELECT 1 FROM views w WHERE w.application_id = a.id);
+CREATE TEMP TABLE emp_sum AS
+  SELECT ekey, MAX(employer) AS employer, MAX(vkind) AS vkind, COUNT(DISTINCT vacancy_id) AS vacancies, COUNT(*) AS applies,
+    SUM(with_link) AS with_link, SUM(views > 0) AS opened, SUM(views) AS views, SUM(phone) AS phone, SUM(answered) AS answered,
+    SUM(invited) AS invited, SUM(hired) AS hired, SUM(closed) AS closed,
+    date(MIN(at), '+5 hours') AS first, date(MAX(at), '+5 hours') AS last
+  FROM emp_apps GROUP BY ekey;
+
+SELECT '--- работодатели, которым ушли отклики с профилем, за всё время: сколько их и кто заходил (по виду вакансии; employers_* — сколько работодателей) ---' AS '';
+SELECT vkind, COUNT(*) AS employers, SUM(applies) AS applies, SUM(with_link) AS with_link,
+  SUM(with_link > 0) AS employers_with_link, SUM(opened > 0) AS employers_opened, SUM(phone > 0) AS employers_phone,
+  SUM(answered > 0) AS employers_answered, SUM(invited > 0) AS employers_invited_by_seeker, SUM(hired > 0) AS employers_hired
+FROM emp_sum GROUP BY vkind ORDER BY 2 DESC;
+
+SELECT '--- работодатели, которым ушёл отклик со ссылкой на профиль, каждый: сначала кто открывал (opened — сколько откликов открыл, views — открытий всего, phone — «Показать телефон», page — ответил на странице, invited/closed — что отметил соискатель; vacancy — одна из его вакансий, vacante.kz/v/<id>/) ---' AS '';
+SELECT substr(employer, 1, 36) AS employer, vkind, vacancies, applies, with_link, opened, views, phone, answered AS page, invited, closed, first, last,
+  (SELECT MIN(a.vacancy_id) FROM emp_apps a WHERE a.ekey = emp_sum.ekey) AS vacancy
+FROM emp_sum WHERE with_link > 0 OR opened > 0 ORDER BY opened > 0 DESC, opened DESC, applies DESC, employer LIMIT 250;
+
+SELECT '--- работодатели: отклики без ссылки (hh.kz, звонок, пост) — сколько работодателей и откликов ---' AS '';
+SELECT vkind, coalesce(method, '—') AS method, COUNT(DISTINCT ekey) AS employers, COUNT(*) AS applies, SUM(invited) AS invited, SUM(closed) AS closed
+FROM emp_apps WHERE with_link = 0 GROUP BY 1, 2 ORDER BY 4 DESC;
+
+-- Все контакты через vacante по работодателю из CRM: нажатия на сайте, в каналах, боте и приложении (vacancy_clicks,
+-- с 27.11) и отклики с профилем. Распределение — сколько работодателей получили столько-то контактов.
+CREATE TEMP TABLE emp_touch AS
+  SELECT k.employer_id, MAX(k.employer) AS employer, COUNT(DISTINCT x.vacancy_id) AS vacancies, SUM(x.n) AS total,
+    SUM(CASE WHEN x.kind IN ('wa', 'call', 'tg') THEN x.n ELSE 0 END) AS direct,
+    SUM(CASE WHEN x.kind IN ('hh', 'olx', 'orig', 'bot', 'take') THEN x.n ELSE 0 END) AS out,
+    SUM(CASE WHEN x.kind IN ('app', 'pf') THEN x.n ELSE 0 END) AS to_app,
+    SUM(x.n * x.with_profile) AS with_profile
+  FROM touches x JOIN known k ON k.vacancy_id = x.vacancy_id WHERE x.day >= '2026-11-27' GROUP BY k.employer_id;
+
+SELECT '--- работодатели из CRM с 27.11: сколько контактов через vacante получил каждый (direct — WhatsApp, звонок, Telegram; total — все переходы к нему) ---' AS '';
+WITH b(ord, label, lo, hi) AS (VALUES (1, '1', 1, 1), (2, '2–4', 2, 4), (3, '5–9', 5, 9), (4, '10–19', 10, 19), (5, '20–49', 20, 49), (6, '50+', 50, 1000000))
+SELECT b.label AS contacts,
+  (SELECT COUNT(*) FROM emp_touch e WHERE e.total BETWEEN b.lo AND b.hi) AS by_total,
+  (SELECT COUNT(*) FROM emp_touch e WHERE e.direct BETWEEN b.lo AND b.hi) AS by_direct
+FROM b ORDER BY b.ord;
+SELECT 'работодателей в CRM с вакансией на сайте с 27.11' AS what,
+  (SELECT COUNT(DISTINCT k.employer_id) FROM known k JOIN employer_vacancies v ON v.id = k.vacancy_id WHERE v.last_seen >= '2026-11-27') AS n
+UNION ALL SELECT 'из них получили хоть один контакт', (SELECT COUNT(*) FROM emp_touch WHERE total > 0)
+UNION ALL SELECT 'из них хоть один прямой (WhatsApp, звонок, Telegram)', (SELECT COUNT(*) FROM emp_touch WHERE direct > 0)
+UNION ALL SELECT 'контактов всего', (SELECT SUM(total) FROM emp_touch)
+UNION ALL SELECT 'прямых всего', (SELECT SUM(direct) FROM emp_touch);
+
+SELECT '--- работодатели из CRM с 27.11: топ-60 по прямым контактам (WhatsApp, звонок, Telegram) ---' AS '';
+SELECT substr(employer, 1, 36) AS employer, vacancies, total, direct, out, to_app, with_profile
+FROM emp_touch WHERE direct > 0 ORDER BY direct DESC, total DESC, employer_id LIMIT 60;
+
+-- Вакансии, которые работодатели разместили сами через бота или сайт (id bot-…): что они получили и заходил ли
+-- работодатель. Переписка с ботом сохраняется с 02.12 (bot_chats): нажатия кнопок и сообщения работодателя после
+-- этого дня. Имя и Telegram работодателя не выводим, только номер вакансии и название, как на сайте.
+SELECT '--- вакансии работодателей из бота: контакты на сайте и в приложении (с 27.11), отклики с профилем, открытия профилей ---' AS '';
+SELECT v.id AS vacancy, substr(v.title, 1, 30) AS title, date(v.posted_at, '+5 hours') AS posted, v.active,
+  (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks c WHERE c.vacancy_id = v.id AND c.kind IN ('wa', 'call', 'tg')) AS direct,
+  (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks c WHERE c.vacancy_id = v.id AND c.kind IN ('bot', 'take')) AS to_bot,
+  (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks c WHERE c.vacancy_id = v.id AND c.kind IN ('app', 'pf')) AS to_app,
+  (SELECT COUNT(*) FROM emp_apps a WHERE a.vacancy_id = v.id) AS applies,
+  (SELECT coalesce(SUM(views > 0), 0) FROM emp_apps a WHERE a.vacancy_id = v.id) AS opened
+FROM employer_vacancies v WHERE v.source = 'bot' ORDER BY v.posted_at;
+
+SELECT '--- работодатели из бота: что делали в чате с ботом с 02.12 (по вакансиям в чате; buttons — нажатий кнопок, apps_button — «Отклики», own_words — написали сами) ---' AS '';
+SELECT json_extract(j.value, '$.id') AS job, json_extract(j.value, '$.kind') AS kind, json_extract(j.value, '$.status') AS status,
+  json_extract(j.value, '$.pro') AS pro, substr(json_extract(j.value, '$.title'), 1, 30) AS title,
+  date(c.created_at, '+5 hours') AS chat_from, date(c.last_in_at, '+5 hours') AS last_in,
+  (SELECT COUNT(*) FROM bot_messages m WHERE m.chat_ref = c.id AND m.author = 'employer' AND m.kind = 'button') AS buttons,
+  (SELECT COUNT(*) FROM bot_messages m WHERE m.chat_ref = c.id AND m.author = 'employer' AND m.kind = 'button' AND m.text LIKE '%тклик%') AS apps_button,
+  (SELECT COUNT(*) FROM bot_messages m WHERE m.chat_ref = c.id AND m.author = 'employer' AND m.kind = 'text') AS own_words
+FROM bot_chats c, json_each(c.jobs) j
+WHERE json_extract(j.value, '$.status') IN ('approved', 'closed', 'pending', 'payment')
+ORDER BY job;

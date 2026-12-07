@@ -482,9 +482,11 @@ def test_reply_buttons_are_marked_for_click_counters(tmp_path):
         return [(kind, url) for url, kind, _ in found]
 
     app = "https://vacante.kz/app/?tgWebAppStartParam="
-    # Смена и вакансия от работодателя: одна кнопка в бот, ссылки «Источник» нет
-    assert marks("bot-9") == [("take", "https://t.me/vacantekz_bot?start=take_9")]
-    assert marks("bot-8") == [("bot", "https://t.me/vacantekz_bot?start=apply_8")]
+    # Смена и вакансия от работодателя: одна кнопка в бот, ссылки «Источник» нет. Адрес «в 2ГИС» тоже отмечен (map):
+    # сервер считает, сколько людей уходит смотреть заведение на карте (с 07.12, так же «Instagram» — ig)
+    gis = ("map", "https://2gis.kz/almaty/search/%D0%90%D0%B1%D0%B0%D1%8F%2C%2010")
+    assert marks("bot-9") == [gis, ("take", "https://t.me/vacantekz_bot?start=take_9")]
+    assert marks("bot-8") == [gis, ("bot", "https://t.me/vacantekz_bot?start=apply_8")]
     # Пост из канала с контактами: прямые кнопки без отметки (их нажатия сервер считает на переходе /go/),
     # дальше отклик с профилем, оригинал и ссылка «Источник»
     # (отклик с профилем: профиль заводится в Telegram, ссылка туда)

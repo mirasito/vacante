@@ -193,6 +193,16 @@ def test_every_reply_kind_has_its_metrika_goal():
         [{"contact": k} for k in kinds[:5]] + [{"to_app": "app"}, {"to_app": "pf"}])
 
 
+def test_venue_links_counted_on_server_but_not_as_contact():
+    page, = open_pages({"url": "https://vacante.kz/v/chan-5/", "referrer": "https://t.me/vacantealmaty/7",
+                        "clicks": [{"href": "https://instagram.com/cafe", "data": {"kind": "ig", "id": "chan-5"}},
+                                   {"href": "https://2gis.kz/almaty/search/x", "data": {"kind": "map", "id": "chan-5"}}]})
+    # Сервер считает оба перехода по вакансии, а в Метрике это своя цель «venue», цель «contact» не растёт
+    assert [json.loads(body)["kind"] for _, body in page["beacons"]] == ["ig", "map"]
+    assert page["ym"] == [[77, "reachGoal", "venue", {"kind": "ig", "via": "tg"}], [77, "params", {"venue": "ig"}],
+                          [77, "reachGoal", "venue", {"kind": "map", "via": "tg"}], [77, "params", {"venue": "map"}]]
+
+
 def test_post_form_link_gets_source_label_and_metrika_goal():
     page, = open_pages({"url": "https://vacante.kz/almaty/", "referrer": "https://yandex.kz/search/",
                         "clicks": [{"href": POST}, {"href": POST + "&via=yandex"}]})

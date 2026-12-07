@@ -184,6 +184,22 @@ async function act(env, user, body, ctx) {
   }
 }
 
+/**
+ * Заход в кабинет (миграция 0022): opens — открыл кабинет, apps — нажал «Отклики». Только у кого есть хоть одна
+ * анкета: остальные открывают вкладку работодателя из любопытства. Сбой записи кабинету не мешает.
+ */
+export async function countVisit(env, chatId, what, hasJobs = true) {
+  if (!hasJobs || (what !== "opens" && what !== "apps")) return;
+  try {
+    await env.DB.prepare(
+      `INSERT INTO cabinet_visits (chat_id, day, ${what}) VALUES (?, date('now', '+5 hours'), 1)
+         ON CONFLICT (chat_id, day) DO UPDATE SET ${what} = ${what} + 1`,
+    ).bind(chatId).run();
+  } catch (e) {
+    console.log(`заход в кабинет не записан: ${e?.message ?? e}`);
+  }
+}
+
 export async function cabinetApi(request, env, ctx) {
   const headers = cors(request, env);
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
@@ -191,9 +207,14 @@ export async function cabinetApi(request, env, ctx) {
   const user = /^session\s+/.test(auth) ? await verifySession(auth.replace(/^session\s+/, ""), env.TELEGRAM_BOT_TOKEN)
     : await verifyInitData(auth.replace(/^tma\s+/, ""), env.TELEGRAM_BOT_TOKEN);
   if (!user) return Response.json({ error: "Откройте кабинет из Telegram" }, { status: 401, headers });
-  if (request.method === "GET") return Response.json(await cabinetState(env, user), { headers });
+  if (request.method === "GET") {
+    const state = await cabinetState(env, user);
+    await countVisit(env, user.id, "opens", state.jobs.length > 0);
+    return Response.json(state, { headers });
+  }
   if (request.method !== "POST") return Response.json({ error: "method" }, { status: 405, headers });
   const body = await request.json().catch(() => ({}));
   const result = await act(env, user, body, ctx);
+  if (body.action === "apps" && !result.error) await countVisit(env, user.id, "apps");
   return Response.json({ ...result, state: await cabinetState(env, user) }, { status: result.error ? 400 : 200, headers });
 }

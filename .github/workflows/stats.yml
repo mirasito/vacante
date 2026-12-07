@@ -59,14 +59,18 @@ jobs:
             sql=$(sed '/^-- ==== нужна таблица vacancy_clicks ====/,$d' <<< "$sql")
           fi
           db <<< "$sql" | head -c 200000 | tee stats.txt
+          # Номера людей с профилем — только во временный файл для подсчёта «всего людей в боте» на шаге «Бот»:
+          # в лог не выводятся, файл удаляется в конце
+          db <<< "SELECT id FROM seekers;" > "$RUNNER_TEMP/seekers.txt"
           { echo '```'; cat stats.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Бот
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          SEEKER_IDS: ${{ runner.temp }}/seekers.txt
         run: |
           pip install --quiet -e .
           python server/deploy/bot_stats.py
       - name: Убрать ключи
         if: always()
-        run: rm -rf "$KEYS"
+        run: rm -rf "$KEYS" "$RUNNER_TEMP/seekers.txt"

@@ -1,0 +1,50 @@
+# Bing Webmaster Tools: показы и клики в Bing по неделям, запросы, страницы, обход сайта роботом и карты сайта
+# (vacante/bing.py). Из индекса Bing ищет ChatGPT, а с ChatGPT приходит большая часть посетителей сайта.
+# Запуск: Actions → «Поиск Bing» → Run workflow.
+#
+# Нужен секрет BING_WEBMASTER_KEY (один раз, ~2 минуты):
+# 1. https://www.bing.com/webmasters — тот же аккаунт, где добавлен vacante.kz (если сайта нет — «Добавить сайт»,
+#    проще всего импортом из Google Search Console).
+# 2. Значок настроек справа вверху → «API access» → «API Key» → «Generate API Key», скопировать ключ.
+# 3. GitHub → Settings → Secrets and variables → Actions → New repository secret: BING_WEBMASTER_KEY, значение — ключ.
+name: Поиск Bing
+
+on:
+  workflow_dispatch:
+    inputs:
+      rows:
+        description: "Сколько запросов и страниц показать"
+        default: "30"
+      sitemap:
+        description: "Отправить карты сайта в Bing, если их там нет"
+        type: boolean
+        default: true
+  push:
+    branches: ["claude/**"]
+    paths: ["vacante/bing.py", ".github/workflows/bing.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  bing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install .
+      - name: Карты сайта
+        if: github.event_name == 'push' || inputs.sitemap
+        env:
+          BING_WEBMASTER_KEY: ${{ secrets.BING_WEBMASTER_KEY }}
+        run: python -m vacante.bing sitemap
+      - name: Цифры
+        env:
+          BING_WEBMASTER_KEY: ${{ secrets.BING_WEBMASTER_KEY }}
+        run: |
+          set -o pipefail
+          python -m vacante.bing report "${{ inputs.rows || '30' }}" | tee bing.txt
+          { echo '```'; cat bing.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

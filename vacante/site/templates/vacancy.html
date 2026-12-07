@@ -23,10 +23,10 @@
     {% if v.need %}<dt>{{ t("Нужно людей") }}</dt><dd>{{ v.need }}</dd>{% endif %}
     {% elif v.schedule %}<dt>{{ t("График") }}</dt><dd>{{ v.schedule }}</dd>{% endif %}
     {% set ig = instagram_url(place) %}
-    {% if ig %}<dt>Instagram</dt><dd><a href="{{ ig }}" rel="nofollow noopener" target="_blank">@{{ place.instagram }}</a></dd>{% endif %}
+    {% if ig %}<dt>Instagram</dt><dd><a href="{{ ig }}" data-kind="ig" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">@{{ place.instagram }}</a></dd>{% endif %}
     {% if place and place.telegram %}<dt>Telegram</dt><dd><a href="https://t.me/{{ place.telegram }}" rel="nofollow noopener" target="_blank">@{{ place.telegram }}</a></dd>{% endif %}
     {% if place and place.website %}<dt>{{ t("Сайт") }}</dt><dd><a href="{{ place.website }}" rel="nofollow noopener" target="_blank">{{ site_name(place.website) }}</a></dd>{% endif %}
-    {% if v.address %}<dt>{{ t("Адрес") }}</dt><dd>{{ v.address }}{% set map = twogis_url(v) %}{% if map %} · <a href="{{ map }}" rel="nofollow noopener" target="_blank">{{ t("в 2ГИС") }}</a>{% endif %}</dd>{% endif %}
+    {% if v.address %}<dt>{{ t("Адрес") }}</dt><dd>{{ v.address }}{% set map = twogis_url(v) %}{% if map %} · <a href="{{ map }}" data-kind="map" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ t("в 2ГИС") }}</a>{% endif %}</dd>{% endif %}
   </dl>
   {# Точка адреса есть: ссылка на карту города с этой вакансией и сколько вакансий в пределах километра (build.nearby_counts) #}
   {% if v.lat is not none and v.city %}

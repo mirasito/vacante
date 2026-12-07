@@ -97,6 +97,49 @@ QUERIES = [
     ("входы на сайт через бота с периода (UTC+5): кодов / подтверждено",
      "SELECT date(created_at, '+5 hours') AS day, COUNT(*) AS codes, SUM(chat_id IS NOT NULL) AS confirmed "
      "FROM logins WHERE created_at >= ? GROUP BY 1 ORDER BY 1"),
+    ("люди в боте за всё время по ролям (D1): нажали /start (подписчики) / работодатели (начали анкету) / "
+     "откликались в боте / входили на сайт через бота / всего разных",
+     "SELECT (SELECT COUNT(*) FROM subscribers) AS start, (SELECT COUNT(DISTINCT employer_chat) FROM jobs) AS employers, "
+     "(SELECT COUNT(DISTINCT chat_id) FROM applications) AS applied, "
+     "(SELECT COUNT(DISTINCT chat_id) FROM logins WHERE chat_id IS NOT NULL) AS site_logins, "
+     "(SELECT COUNT(*) FROM (SELECT chat_id FROM subscribers UNION SELECT employer_chat FROM jobs "
+     "UNION SELECT chat_id FROM applications UNION SELECT chat_id FROM logins WHERE chat_id IS NOT NULL)) AS distinct_people"),
+    ("подписчики не активны: на каком шаге и неделя последнего изменения (UTC; done — подписка была включена: "
+     "отключила подборка, когда бот оказался заблокирован; stopped — остановили сами; пусто — только /start или до 27.11)",
+     "SELECT coalesce(setup, '—') AS step, date(updated_at, 'weekday 0', '-6 days') AS week, COUNT(*) AS n "
+     "FROM subscribers WHERE active = 0 GROUP BY 1, 2 ORDER BY 2, 1"),
+    ("подписчики по неделе /start (UTC): пришло / сейчас активны",
+     "SELECT date(created_at, 'weekday 0', '-6 days') AS week, COUNT(*) AS n, SUM(active) AS active FROM subscribers "
+     "GROUP BY 1 ORDER BY 1"),
+    ("вакансии и смены работодателей, которые дошли до сайта, за всё время (время UTC): опубликована (approved), "
+     "Про (pro), оплачено (paid), откликов в боте (apps) и разных людей (people), первый и последний отклик, "
+     "отклики «пришёл/не пришёл» на смену, всего анкет у этого работодателя (employer_jobs). Без имён и Telegram id",
+     "SELECT j.id, j.kind, j.status, j.city, j.approved_at AS approved, j.pro, coalesce(j.post_paid, 0) AS paid, "
+     "(SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id) AS apps, "
+     "(SELECT COUNT(DISTINCT chat_id) FROM applications a WHERE a.job_id = j.id) AS people, "
+     "(SELECT MIN(created_at) FROM applications a WHERE a.job_id = j.id) AS first_app, "
+     "(SELECT MAX(created_at) FROM applications a WHERE a.job_id = j.id) AS last_app, "
+     "(SELECT SUM(attended = 1) FROM applications a WHERE a.job_id = j.id) AS came, "
+     "(SELECT SUM(attended = 0) FROM applications a WHERE a.job_id = j.id) AS no_show, "
+     "(SELECT COUNT(*) FROM jobs o WHERE o.employer_chat = j.employer_chat) AS employer_jobs "
+     "FROM jobs j WHERE j.approved_at IS NOT NULL ORDER BY j.id"),
+    ("работодатели в боте за всё время: начали анкету / дошли до оплаты / опубликовали / получили отклик в боте / "
+     "разместили не одну вакансию",
+     "SELECT COUNT(DISTINCT employer_chat) AS started, "
+     "COUNT(DISTINCT CASE WHEN status IN ('payment', 'pending', 'approved', 'closed') OR approved_at IS NOT NULL THEN employer_chat END) AS reached_pay, "
+     "COUNT(DISTINCT CASE WHEN approved_at IS NOT NULL THEN employer_chat END) AS published, "
+     "COUNT(DISTINCT CASE WHEN EXISTS (SELECT 1 FROM applications a WHERE a.job_id = jobs.id) THEN employer_chat END) AS got_apply, "
+     "(SELECT COUNT(*) FROM (SELECT employer_chat FROM jobs WHERE approved_at IS NOT NULL GROUP BY 1 HAVING COUNT(*) > 1)) AS repeat "
+     "FROM jobs"),
+    ("заходы работодателей в кабинет по дням (UTC+5, с 07.12): людей / открытий / нажатий «Отклики»",
+     "SELECT day, COUNT(*) AS people, SUM(opens) AS opens, SUM(apps) AS apps FROM cabinet_visits WHERE day >= ? "
+     "GROUP BY 1 ORDER BY 1"),
+    ("заходы в кабинет по вакансиям, которые дошли до сайта (с 07.12): последний заход работодателя, дней с заходом, "
+     "нажатий «Отклики». Без имён и Telegram id",
+     "SELECT j.id, j.kind, j.status, (SELECT MAX(day) FROM cabinet_visits c WHERE c.chat_id = j.employer_chat) AS last_visit, "
+     "(SELECT COUNT(*) FROM cabinet_visits c WHERE c.chat_id = j.employer_chat) AS days, "
+     "(SELECT coalesce(SUM(apps), 0) FROM cabinet_visits c WHERE c.chat_id = j.employer_chat) AS apps_pressed "
+     "FROM jobs j WHERE j.approved_at IS NOT NULL ORDER BY j.id"),
     ("начатые диалоги сейчас", "SELECT mode, COUNT(*) AS n FROM dialogs GROUP BY mode"),
 ]
 
@@ -111,3 +154,21 @@ with httpx.Client(timeout=30) as client:
         print(f"--- {title}")
         for row in rows:
             print("   ", row)
+
+    # Все люди бота вместе: база бота (D1) и люди с профилем на сервере. Номера людей сервера workflow кладёт
+    # во временный файл (SEEKER_IDS) и удаляет после шага; здесь сравниваются только множества, в лог идут числа
+    seekers_file = os.environ.get("SEEKER_IDS", "")
+    if seekers_file and os.path.exists(seekers_file):
+        with open(seekers_file, encoding="utf-8") as f:
+            seekers = {int(line) for line in f if line.strip().isdigit()}
+        try:
+            rows = d1.query("SELECT chat_id AS id FROM subscribers UNION SELECT employer_chat FROM jobs "
+                            "UNION SELECT chat_id FROM applications UNION SELECT chat_id FROM logins WHERE chat_id IS NOT NULL")
+        except (httpx.HTTPError, RuntimeError) as exc:
+            print(f"--- люди бота и приложения вместе: ошибка {type(exc).__name__}")
+        else:
+            bot = {int(r["id"]) for r in rows if r.get("id") is not None}
+            print("--- люди бота и приложения вместе: всего разных / только бот (/start, анкета, отклик, вход) / "
+                  "только профиль в приложении / и то и другое")
+            print("   ", {"all": len(bot | seekers), "bot_only": len(bot - seekers), "app_only": len(seekers - bot),
+                         "both": len(bot & seekers)})

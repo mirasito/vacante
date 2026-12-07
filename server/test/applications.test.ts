@@ -325,6 +325,35 @@ test("работодатель открыл ссылку отклика: «Пр�
   assert.equal(s.sent.length, 0);
 });
 
+test("работодатель открыл номер: бот пишет один раз на отклик, лента уведомлений показывает всё", async () => {
+  s.sent.length = 0;
+  const phone = await s.call("GET", `/${code}?phone=1`, { ...profileHost, headers: { "user-agent": BROWSER, cookie: `v_${code}=1` } });
+  assert.equal(phone.status, 200);
+  await s.idle();
+  const texts = () => s.sent.filter((m) => m.method === "sendMessage").map((m) => String(m.body.text));
+  assert.deepEqual(texts(), [
+    "📞 Работодатель открыл ваш номер телефона по отклику «Бариста» (Кафе «Зерно»). Скорее всего, скоро позвонит: держите телефон рядом.",
+  ]);
+  // Ещё раз «Показать телефон» с другого телефона: в ленте есть, бот второй раз не пишет
+  s.sent.length = 0;
+  await s.call("GET", `/${code}?phone=1`, { ...profileHost, headers: { "user-agent": BROWSER } });
+  await s.idle();
+  assert.deepEqual(texts(), []);
+
+  const feed = (await s.call("GET", "/me/notices", { headers: auth() })).json;
+  assert.deepEqual(
+    feed.notices.map((n: { kind: string }) => n.kind),
+    ["phone", "phone", "view"],
+  );
+  assert.equal(feed.unread, 3);
+  assert.equal(feed.notices[2].application.title, "Бариста");
+  assert.equal(feed.notices[2].viewer, "Кафе «Зерно»");
+  // Прочитал — непрочитанных нет; чужой ленты не видно, без профиля — 404
+  assert.equal((await s.call("POST", "/me/notices/read", { headers: auth() })).status, 200);
+  assert.equal((await s.call("GET", "/me/notices", { headers: auth() })).json.unread, 0);
+  assert.equal((await s.call("GET", "/me/notices", { headers: auth({ id: 7999, first_name: "Нет" }) })).status, 404);
+});
+
 test("страница профиля объясняет работодателю, что такое Vacante, и ведёт размещать вакансию", async () => {
   const page = await s.call("GET", `/${code}`, { ...profileHost, headers: { "user-agent": BROWSER, cookie: `v_${code}=1` } });
   assert.match(page.text, /Что такое Vacante/);

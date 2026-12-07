@@ -692,3 +692,25 @@ export const reportVacancy = (report: {
   reason: ReportReason;
   text: string;
 }) => api<{ ok: boolean }>('/me/report', { method: 'POST', body: report });
+
+/** Уведомление в ленте под колокольчиком (server/src/notices.ts): что было с откликами и что писал бот. */
+export interface Notice {
+  id: string;
+  kind: 'view' | 'phone' | 'invited' | 'interview' | 'offer' | 'hired' | 'rejected' | 'message' | 'reminder';
+  at: string;
+  application: { id: number; vacancy_id: string; title: string; title_kk: string | null; employer: string | null; city: string | null } | null;
+  viewer: string | null;
+  text: string | null;
+  /** Вид напоминания у kind reminder: write_again, digest, hot, home… */
+  reminder: string | null;
+  /** Дошло ли сообщение бота: false — бот заблокирован или ни разу не запускался. */
+  delivered: boolean | null;
+  unread: boolean;
+}
+export interface Notices {
+  notices: Notice[];
+  unread: number;
+}
+
+export const listNotices = () => api<Notices>('/me/notices');
+export const readNotices = () => api<{ unread: number }>('/me/notices/read', { method: 'POST' });

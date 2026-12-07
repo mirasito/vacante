@@ -392,7 +392,12 @@
     document.querySelectorAll('#cities a').forEach((a) => { a.hash = onMap ? 'map' : ''; });
     if (!onMap) return render();
     $('map-note').textContent = JSON.parse($('map-texts').textContent).loading;
-    if (typeof window.ym === 'function') window.ym({{ metrika_id or 0 }}, 'reachGoal', 'map');
+    // Цель «map» видна в Метрике, только если её завели в интерфейсе; параметр визита ui=map виден всегда:
+    // по нему ежедневный отчёт (vacante/report.py) считает, сколько людей открыли карту на сайте
+    if (typeof window.ym === 'function') {
+      window.ym({{ metrika_id or 0 }}, 'reachGoal', 'map');
+      window.ym({{ metrika_id or 0 }}, 'params', { ui: 'map' });
+    }
     let ok = true;
     await Promise.all([loadMap(), load()]).catch(() => { ok = false; });
     if (mine !== viewTurn) return;  // пока грузилось, вернулись к списку

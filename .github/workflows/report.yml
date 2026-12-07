@@ -1,0 +1,78 @@
+# Отчёт Мирасу в личку от бота @vacantekz_bot (vacante/report.py): каждый день в 9:00 по Астане за вчера,
+# по понедельникам ещё за прошлую неделю, первого числа — за прошлый месяц. Сайт, приложение (и как им пользуются:
+# карта, лента, свайпы, карточки), соискатели, бот, работодатели и деньги, поиск Google и Bing — одним сообщением.
+#
+# Только чтение: сервер — sqlite3 -readonly по ssh (server/deploy/report.sql), база бота — SELECT-запросы,
+# Метрика, Search Console и Bing — их API. Кому слать, бот узнаёт сам: модератор, который владеет каналом vacante.
+# Запуск вручную: Actions → «Отчёт» → Run workflow (вид отчёта и отправлять ли). Пуш в ветку claude/** с правкой
+# отчёта собирает его без отправки и печатает в журнал: в нём только сводные числа, как у «Статистики» и «Метрики».
+name: Отчёт
+
+on:
+  schedule:
+    - cron: "0 4 * * *"  # 9:00 по Астане (UTC+5)
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "auto — по календарю, или day, week, month"
+        default: auto
+      send:
+        description: "Отправить в бот (иначе только напечатать в журнал)"
+        type: boolean
+        default: true
+  push:
+    branches: ["claude/**"]
+    paths: ["vacante/report.py", "server/deploy/report.sql", ".github/workflows/report.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SERVER_HOST: ${{ secrets.SERVER_HOST }}
+      SERVER_PASSWORD: ${{ secrets.SERVER_PASSWORD }}
+      SERVER_SECRET: ${{ secrets.SERVER_SECRET }}
+      KEYS: ${{ github.workspace }}/.keys
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install --quiet . "cryptography>=42"
+      - name: Ключ сервера
+        run: |
+          if [[ ! $SERVER_HOST =~ ^[A-Za-z0-9.:-]+$ ]]; then
+            echo "::warning::Нет секрета SERVER_HOST: отчёт без чисел сервера"
+            echo "SERVER_HOST=" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          backup_key=$(python server/deploy/keys.py "$KEYS" "$SERVER_HOST")
+          echo "::add-mask::$backup_key"
+      - name: Отчёт
+        env:
+          KIND: ${{ inputs.kind || 'auto' }}
+          SEND: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send) }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          METRIKA_TOKEN: ${{ secrets.METRIKA_TOKEN }}
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
+          BING_WEBMASTER_KEY: ${{ secrets.BING_WEBMASTER_KEY }}
+        run: |
+          [[ $KIND =~ ^(auto|day|week|month)$ ]] || { echo "::error::Вид отчёта: auto, day, week или month"; exit 1; }
+          if [[ $SEND == true ]]; then
+            python -m vacante.report "$KIND" --send
+          else
+            python -m vacante.report "$KIND"
+          fi
+      - name: Убрать ключи
+        if: always()
+        run: rm -rf "$KEYS"

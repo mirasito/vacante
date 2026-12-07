@@ -111,6 +111,26 @@ QUERIES = [
     ("подписчики по неделе /start (UTC): пришло / сейчас активны",
      "SELECT date(created_at, 'weekday 0', '-6 days') AS week, COUNT(*) AS n, SUM(active) AS active FROM subscribers "
      "GROUP BY 1 ORDER BY 1"),
+    ("вакансии и смены работодателей, которые дошли до сайта, за всё время (время UTC): опубликована (approved), "
+     "Про (pro), оплачено (paid), откликов в боте (apps) и разных людей (people), первый и последний отклик, "
+     "отклики «пришёл/не пришёл» на смену, всего анкет у этого работодателя (employer_jobs). Без имён и Telegram id",
+     "SELECT j.id, j.kind, j.status, j.city, j.approved_at AS approved, j.pro, coalesce(j.post_paid, 0) AS paid, "
+     "(SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id) AS apps, "
+     "(SELECT COUNT(DISTINCT chat_id) FROM applications a WHERE a.job_id = j.id) AS people, "
+     "(SELECT MIN(created_at) FROM applications a WHERE a.job_id = j.id) AS first_app, "
+     "(SELECT MAX(created_at) FROM applications a WHERE a.job_id = j.id) AS last_app, "
+     "(SELECT SUM(attended = 1) FROM applications a WHERE a.job_id = j.id) AS came, "
+     "(SELECT SUM(attended = 0) FROM applications a WHERE a.job_id = j.id) AS no_show, "
+     "(SELECT COUNT(*) FROM jobs o WHERE o.employer_chat = j.employer_chat) AS employer_jobs "
+     "FROM jobs j WHERE j.approved_at IS NOT NULL ORDER BY j.id"),
+    ("работодатели в боте за всё время: начали анкету / дошли до оплаты / опубликовали / получили отклик в боте / "
+     "разместили не одну вакансию",
+     "SELECT COUNT(DISTINCT employer_chat) AS started, "
+     "COUNT(DISTINCT CASE WHEN status IN ('payment', 'pending', 'approved', 'closed') OR approved_at IS NOT NULL THEN employer_chat END) AS reached_pay, "
+     "COUNT(DISTINCT CASE WHEN approved_at IS NOT NULL THEN employer_chat END) AS published, "
+     "COUNT(DISTINCT CASE WHEN EXISTS (SELECT 1 FROM applications a WHERE a.job_id = jobs.id) THEN employer_chat END) AS got_apply, "
+     "(SELECT COUNT(*) FROM (SELECT employer_chat FROM jobs WHERE approved_at IS NOT NULL GROUP BY 1 HAVING COUNT(*) > 1)) AS repeat "
+     "FROM jobs"),
     ("начатые диалоги сейчас", "SELECT mode, COUNT(*) AS n FROM dialogs GROUP BY mode"),
 ]
 

@@ -5,3 +5,6 @@ __pycache__/
 *.egg-info/
 /data/
 /public/
+
+# мультики: кадры и рендеры
+cartoons/**/out/

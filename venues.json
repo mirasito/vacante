@@ -4843,6 +4843,13 @@
   "v": 3,
   "checked_at": "2026-11-08T08:43:15+00:00"
  },
+ "aktobe:ltm group": {
+  "name": "LTM GROUP",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-07T15:43:55+00:00"
+ },
  "aktobe:magic aktobe": {
   "name": "MAGIC AKTOBE",
   "city": "aktobe",
@@ -8672,6 +8679,13 @@
   "checked_at": "2026-10-31T10:43:49+00:00",
   "instagram": "altaihotel",
   "source": "https://2gis.kz/almaty/firm/70000001034138230"
+ },
+ "almaty:altami logistics s l": {
+  "name": "ALTAMI LOGISTICS, S.L.",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-07T15:43:55+00:00"
  },
  "almaty:altay food gida qazaqstan алтай фуд гида казахстан": {
   "name": "ALTAY FOOD GIDA QAZAQSTAN (Алтай Фуд Гида Казахстан)",
@@ -34283,6 +34297,13 @@
   "avatar": "0d57ee143b185155.jpg",
   "avatar_source": "website"
  },
+ "almaty:глеков а а": {
+  "name": "Глеков А.А.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-07T15:43:55+00:00"
+ },
  "almaty:глобал медикал": {
   "name": "Глобал Медикал",
   "city": "almaty",
@@ -47645,6 +47666,13 @@
   "instagram": "shlyap.po",
   "source": "https://2gis.kz/almaty/firm/70000001028804242"
  },
+ "almaty:шмакова а ю": {
+  "name": "Шмакова А.Ю.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-07T15:43:55+00:00"
+ },
  "almaty:шуақ": {
   "name": "ШУАҚ",
   "city": "almaty",
@@ -57728,6 +57756,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:original market": {
+  "name": "ORIGINAL MARKET",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-07T15:43:55+00:00",
+  "instagram": "original_market_official",
+  "source": "https://2gis.kz/astana/firm/70000001025371871"
  },
  "astana:orken business finance": {
   "name": "Orken Business Finance",
@@ -76066,6 +76103,15 @@
   "instagram": "bereke.market.atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001035163008"
  },
+ "atyrau:berloga": {
+  "name": "BERLOGA",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-07T15:43:55+00:00",
+  "instagram": "beerloga_atyrau",
+  "source": "https://2gis.kz/atyrau/firm/70000001035864406"
+ },
  "atyrau:bertys construction": {
   "name": "BERTYS CONSTRUCTION",
   "city": "atyrau",
@@ -89302,6 +89348,13 @@
   "v": 3,
   "checked_at": "2026-11-09T10:43:43+00:00"
  },
+ "kostanay:кх жанибек": {
+  "name": "Кх Жанибек",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-07T15:43:55+00:00"
+ },
  "kostanay:кх ип емельянов андрей вячеславович": {
   "name": "КХ ИП ЕМЕЛЬЯНОВ АНДРЕЙ ВЯЧЕСЛАВОВИЧ",
   "city": "kostanay",
@@ -93979,6 +94032,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T05:43:28+00:00"
+ },
+ "pavlodar:садыков нурлан": {
+  "name": "Садыков Нурлан",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-07T15:43:55+00:00"
  },
  "pavlodar:сантос": {
   "name": "Сантос",
@@ -104608,6 +104668,13 @@
   "instagram": "cdnie_neurolife",
   "source": "https://2gis.kz/shymkent/firm/70000001046302412"
  },
+ "shymkent:центр здоровья и реабилитации": {
+  "name": "Центр здоровья и реабилитации",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-07T15:43:55+00:00"
+ },
  "shymkent:центр подготовки aiplus": {
   "name": "Центр подготовки (AIPLUS)",
   "city": "shymkent",
@@ -105951,6 +106018,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "taraz:lpp kazakhstan лпп казахстан": {
+  "name": "LPP Kazakhstan (ЛПП Казахстан)",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-07T15:43:55+00:00",
+  "instagram": "sinsaykz",
+  "source": "https://2gis.kz/taraz/firm/70000001051429320"
  },
  "taraz:luco90": {
   "name": "LUCO90",
@@ -111751,6 +111827,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-04T06:44:47+00:00"
+ },
+ "ust-kamenogorsk:schaefer enterprises": {
+  "name": "Schaefer Enterprises",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-07T15:43:55+00:00"
  },
  "ust-kamenogorsk:sd trade in": {
   "name": "SD Trade In",

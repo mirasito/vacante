@@ -17,61 +17,93 @@
     }
   },
   "samples": {
-    "text": "Ищешь работу в Телеграме? Подписался на со́рок кана́лов, а там «зарплата договорная»… На вака́нтэ все вакансии Казахстана в одной ленте. Найди работу сегодня!",
-    "speed": 1.1,
-    "voices": [
-      [
-        "alexander",
-        "good"
-      ],
-      [
-        "ermil",
-        "good"
-      ],
-      [
-        "zahar",
-        "good"
-      ],
-      [
-        "anton",
-        "good"
-      ],
-      [
-        "kirill",
-        "good"
-      ],
-      [
-        "filipp",
-        null
-      ],
-      [
-        "madi_ru",
-        null
-      ],
-      [
-        "dasha",
-        "friendly"
-      ],
-      [
-        "masha",
-        "friendly"
-      ],
-      [
-        "lera",
-        "friendly"
-      ],
-      [
-        "alena",
-        "good"
-      ],
-      [
-        "jane",
-        "good"
-      ],
-      [
-        "zamira_ru",
-        "friendly"
+    "ru": {
+      "text": "Ищешь работу в Телеграме? Подписался на со́рок кана́лов, а там «зарплата договорная»… На вака́нтэ все вакансии Казахстана в одной ленте. Найди работу сегодня!",
+      "speed": 1.1,
+      "voices": [
+        [
+          "alexander",
+          "good"
+        ],
+        [
+          "ermil",
+          "good"
+        ],
+        [
+          "zahar",
+          "good"
+        ],
+        [
+          "anton",
+          "good"
+        ],
+        [
+          "kirill",
+          "good"
+        ],
+        [
+          "filipp",
+          null
+        ],
+        [
+          "madi_ru",
+          null
+        ],
+        [
+          "dasha",
+          "friendly"
+        ],
+        [
+          "masha",
+          "friendly"
+        ],
+        [
+          "lera",
+          "friendly"
+        ],
+        [
+          "alena",
+          "good"
+        ],
+        [
+          "jane",
+          "good"
+        ],
+        [
+          "zamira_ru",
+          "friendly"
+        ],
+        [
+          "zhanar_ru",
+          "friendly"
+        ],
+        [
+          "saule_ru",
+          null
+        ]
       ]
-    ]
+    },
+    "kk": {
+      "text": "Жұмысты Телеграмнан іздейсің бе? Қырық арнаға жазылдың, ал онда «жалақы келісім бойынша»… Вакантэде Қазақстанның барлық вакансиясы бір лентада. Жұмысты бүгін тап!",
+      "speed": 1.1,
+      "voices": [
+        [
+          "madi",
+          null
+        ],
+        [
+          "amira",
+          null
+        ],
+        [
+          "zhanar",
+          "friendly"
+        ],
+        [
+          "saule",
+          null
+        ]
+      ]
+    }
   }
 }

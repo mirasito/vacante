@@ -156,40 +156,43 @@ def lines(lang: str) -> None:
 
 
 def samples() -> None:
-    cfg = json.loads((HERE / "voice.json").read_text("utf-8")).get("samples")
-    if not cfg:
-        return
+    """Образцы голосов: по каждому языку из voice.json → samples одна и та же фраза разными голосами SpeechKit."""
+    sets = json.loads((HERE / "voice.json").read_text("utf-8")).get("samples") or {}
     out = HERE / "voice" / "samples"
     out.mkdir(parents=True, exist_ok=True)
     idx_path = out / "index.json"
     index = json.loads(idx_path.read_text("utf-8")) if idx_path.exists() else {}
-    new = []
-    todo = []
-    for n, (voice, role) in enumerate(cfg["voices"], 1):
-        name = f"{n:02d}-{voice}" + (f"-{role}" if role else "")
-        h = hashlib.sha1(json.dumps([cfg["text"], voice, role, cfg.get("speed")], ensure_ascii=False).encode()).hexdigest()[:12]
-        if index.get(name) != h or not (out / f"{name}.ogg").exists():
-            todo.append((n, name, voice, role, h))
+    todo, wanted = [], set()
+    for lang, cfg in sets.items():
+        for n, (voice, role) in enumerate(cfg["voices"], 1):
+            name = f"{lang}-{n:02d}-{voice}" + (f"-{role}" if role else "")
+            wanted.add(name)
+            h = hashlib.sha1(json.dumps([cfg["text"], voice, role, cfg.get("speed")], ensure_ascii=False).encode()).hexdigest()[:12]
+            if index.get(name) != h or not (out / f"{name}.ogg").exists():
+                caption = f"{lang.upper()} · голос {n}: {voice}" + (f", {ROLES.get(role, role)}" if role else "")
+                todo.append((name, cfg, voice, role, h, caption))
+    for name in list(index):
+        if name not in wanted:
+            index.pop(name)
+            (out / f"{name}.ogg").unlink(missing_ok=True)
+    for f in out.glob("*.ogg"):
+        if f.stem not in wanted:
+            f.unlink()
     if todo and not os.environ.get("YANDEX_TTS_API_KEY"):
         note("notice", f"{len(todo)} образцов голосов ждут ключа SpeechKit (секрет YANDEX_TTS_API_KEY) — пропускаю")
         return
-    errors = []
-    for n, name, voice, role, h in todo:
+    new, errors = [], []
+    for name, cfg, voice, role, h, caption in todo:
         try:
             ogg = yandex_tts(cfg["text"], voice, role, cfg.get("speed"), ogg=True)
         except RuntimeError as e:
             errors.append(f"{name}: {e}")
-            if len(errors) >= 2:  # ключ или оплата не в порядке — дальше то же самое
+            if len(errors) >= 3 and not new:  # ключ или оплата не в порядке — дальше то же самое
                 break
             continue
         (out / f"{name}.ogg").write_bytes(ogg)
         index[name] = h
-        caption = f"Голос {n}: {voice}" + (f", {ROLES.get(role, role)}" if role else "")
         new.append([str(out / f"{name}.ogg"), caption])
-    for name in list(index):
-        if not any(name.startswith(f"{n:02d}-{v}") for n, (v, _) in enumerate(cfg["voices"], 1)):
-            index.pop(name)
-            (out / f"{name}.ogg").unlink(missing_ok=True)
     idx_path.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", "utf-8")
     (HERE / "out").mkdir(exist_ok=True)
     (HERE / "out" / "samples-new.json").write_text(json.dumps(new, ensure_ascii=False), "utf-8")

@@ -21,7 +21,7 @@ def voices(client: httpx.Client, token: str, chats: list[int], items: list[list[
     for chat in chats:
         tg.check(client.post(tg.url(token, "sendMessage"), data={
             "chat_id": chat, "text": f"Образцы голосов Yandex SpeechKit для мультика ({len(items)} шт.). "
-                                     "Ответьте в чате с Claude номером голоса, который нравится."}))
+                                     "Напишите в чате с Claude, какие голоса нравятся, например «RU 3, KZ 2»."}))
         for path, caption in items:
             try:
                 tg.check(client.post(tg.url(token, "sendVoice"), data={"chat_id": chat, "caption": caption},

@@ -44,6 +44,7 @@ jobs:
         run: |
           pip install piper-tts numpy scipy
           python $EP/voice.py ru
+          python $EP/voice.py kk
           python $EP/voice.py samples
 
       - name: Сохранить озвучку в ветку
@@ -74,7 +75,7 @@ jobs:
           cd $EP
           npm i --no-save playwright@1.49.1
           npx playwright install --with-deps chromium
-          ./make.sh ru
+          ./make.sh ru kk
 
       - name: Отправить в Telegram
         if: env.BUILD == 'true'
@@ -84,7 +85,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           pip install .
-          python $EP/send_tg.py $EP/out/vacante-multik-ru.mp4 "$(cat $EP/caption-ru.txt)"
+          for L in ru kk; do
+            python $EP/send_tg.py $EP/out/vacante-multik-$L.mp4 "$(cat $EP/caption-$L.txt)"
+          done
 
       - uses: actions/upload-artifact@v4
         if: env.BUILD == 'true'

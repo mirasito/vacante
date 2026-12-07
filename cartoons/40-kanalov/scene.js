@@ -22,9 +22,7 @@ const TXT = {
     capC: ['Половина — без зарплаты', 'и адреса'],
     capD: ['И каждый раз…'],
     capE: ['А если всё', 'в одном месте?'],
-    capF: ['Вакансии из 70 каналов', 'и сайтов — в одной ленте'],
-    capG: ['Зарплата и адрес', 'видны сразу'],
-    capH: ['Отклик —', 'в одно касание'],
+    plus: ['Все вакансии в одной ленте', 'Зарплата и адрес сразу', 'Отклик в 1 клик'],
     capI: ['Работа', 'найдена!'],
     posts: [
       ['Работа Алматы', 'Требуется сотрудник. Подробности в лс'],
@@ -43,7 +41,8 @@ const TXT = {
       ['Продавец-кассир', 'Супермаркет · мкр Самал', '230 000 ₸/мес', '2 ч назад', 'С'],
     ],
     reply: ['Кафе в центре', 'Приходите завтра в 10:00 на стажировку'], now: 'сейчас',
-    endLine: '11 000 вакансий по Казахстану', endPill: 'Бесплатно для соискателей',
+    endLine: 'Все вакансии Казахстана', endPill: 'Найди работу сегодня',
+    cities: ['Алматы', 'Астана', 'Шымкент', 'Караганда', 'Актау', 'Атырау', 'Павлодар', 'Усть-Каменогорск', 'Семей', 'Костанай', 'Актобе', 'Уральск', 'Тараз', 'Кызылорда'],
   },
   kk: {
     capA: ['POV: Telegram-арналардан', 'жұмыс іздейсің'],
@@ -51,9 +50,7 @@ const TXT = {
     capC: ['Жартысында жалақы да,', 'мекенжай да жоқ'],
     capD: ['Және әр жолы…'],
     capE: ['Ал бәрі бір', 'жерде болса?'],
-    capF: ['70 арна мен сайттың', 'вакансиясы — бір лентада'],
-    capG: ['Жалақы мен мекенжай', 'бірден көрінеді'],
-    capH: ['Өтінім —', 'бір түртумен'],
+    plus: ['Барлық вакансия бір лентада', 'Жалақы мен мекенжай бірден', 'Өтінім бір басумен'],
     capI: ['Жұмыс', 'табылды!'],
     posts: [
       ['Жұмыс Алматы', 'Қызметкер керек. Жеке хатқа жазыңыз'],
@@ -72,23 +69,58 @@ const TXT = {
       ['Сатушы-кассир', 'Супермаркет · Самал ш/а', '230 000 ₸/ай', '2 сағ бұрын', 'С'],
     ],
     reply: ['Орталықтағы кафе', 'Ертең сағат 10:00-де тағылымдамаға келіңіз'], now: 'қазір',
-    endLine: 'Қазақстан бойынша 11 000 бос орын', endPill: 'Іздеушілерге тегін',
+    endLine: 'Қазақстанның барлық вакансиясы', endPill: 'Жұмысты бүгін тап',
+    cities: ['Алматы', 'Астана', 'Шымкент', 'Қарағанды', 'Ақтау', 'Атырау', 'Павлодар', 'Өскемен', 'Семей', 'Қостанай', 'Ақтөбе', 'Орал', 'Тараз', 'Қызылорда'],
   },
 };
 const L = TXT[LANG];
 
 // ---------- тайминг ----------
-const T = {
-  capA: [0.05, 1.55], capB: [1.62, 3.05], pings: [0.18, 2.95],
-  posts: [3.15, 3.72, 4.29, 4.86, 5.43, 6.0], capC: [3.95, 7.3],
-  dim: 7.38, capD: [7.5, 9.8], chat: [7.62, 8.05, 8.5, 8.93, 9.38], seen: 9.84,
-  cloud: 10.02, dot: [10.55, 10.95], dotUp: [11.0, 11.42], expand: [11.62, 12.02],
-  capE: [11.0, 12.3], phoneIn: [11.98, 12.42], cards: [12.55, 12.75, 12.95], count: [12.5, 13.4],
-  capF: [12.45, 13.82], capG: [13.88, 14.82], mark: 13.95, capH: [14.88, 16.62],
-  tap: [14.95, 15.38], sent: 15.48, banner: 16.05, phoneOut: [16.72, 17.05],
-  heroJump: [16.95, 17.3], confetti: 17.08, capI: [17.08, 18.62], wipe: [18.66, 19.08], end: 19.12,
-  dur: 22.0,
-};
+// Сцены подстраиваются под длину реплик озвучки (window.VOICE = {id: секунды}, его подставляет render.mjs);
+// без озвучки (казахская версия) остаются базовые длины.
+const VOICE = window.VOICE || {};
+const vd = id => VOICE[id] || 0;
+const T = (() => {
+  const T = { vo: {} };
+  // 1. хук: уведомления сыплются
+  const hookLen = Math.max(3.1, 0.15 + vd('v1') + 0.25);
+  T.vo.v1 = 0.15;
+  T.capA = [0.05, hookLen * 0.5]; T.capB = [hookLen * 0.5 + 0.07, hookLen - 0.05]; T.pings = [0.18, hookLen - 0.15];
+  // 2. посты без зарплаты
+  const P = hookLen, postsLen = Math.max(4.3, 0.1 + vd('v2') + 0.35);
+  T.vo.v2 = P + 0.1;
+  T.posts = [0, 1, 2, 3, 4, 5].map(i => P + 0.05 + i * (postsLen - 1.3) / 5);
+  T.capC = [P + 0.85, P + postsLen - 0.08]; T.sweat = P + 1.5; T.calm = P + 1.9;
+  // 3. «Актуально?» — «Уже нашли»
+  const Ch = P + postsLen;
+  T.dim = Ch; T.vo.v3 = Ch + 0.15;
+  T.seen = vd('v3') ? Ch + 0.15 + vd('v3') + 0.05 : Ch + 2.46;
+  T.chat = [0.24, 0.67, 1.12, 1.55, 2.0].map(x => Ch + 0.24 + (x - 0.24) * (T.seen - Ch - 0.46) / 1.76);
+  T.capD = [Ch + 0.12, T.seen - 0.04]; T.cloud = T.seen + 0.18;
+  // 4. точка vacante падает и раскрывается
+  const D = T.seen + 0.7;
+  T.dot = [D, D + 0.4]; T.dotUp = [D + 0.45, D + 0.87]; T.vo.v4 = D + 0.5;
+  const dotLen = Math.max(1.47, 0.5 + vd('v4') + 0.05);
+  T.capE = [D + 0.45, D + dotLen + 0.28]; T.expand = [D + dotLen - 0.4, D + dotLen];
+  // 5. лента vacante и три плюса
+  const A = D + dotLen;
+  T.phoneIn = [A - 0.04, A + 0.4]; T.cards = [A + 0.53, A + 0.73, A + 0.93]; T.count = [A + 0.48, A + 1.38];
+  const p1 = A + 0.45, p2 = Math.max(A + 1.9, p1 + vd('v5') + 0.15), p3 = Math.max(p2 + 1.0, p2 + vd('v6') + 0.15);
+  T.vo.v5 = p1; T.vo.v6 = p2; T.vo.v7 = p3; T.plus = [p1, p2, p3]; T.mark = p2 + 0.07;
+  T.tap = [0, p3 + Math.max(0.5, vd('v7') * 0.8)]; T.tap[0] = T.tap[1] - 0.43;
+  T.sent = T.tap[1] + 0.1; T.banner = T.sent + 0.57;
+  const appEnd = Math.max(T.banner + 0.75, p3 + vd('v7') + 0.25);
+  T.phoneOut = [appEnd, appEnd + 0.33];
+  // 6. радость
+  const J = appEnd + 0.23;
+  T.heroJump = [J, J + 0.35]; T.confetti = J + 0.13; T.vo.v8 = J + 0.15;
+  const joyLen = Math.max(1.71, 0.15 + vd('v8') + 0.4);
+  T.capI = [J + 0.13, J + joyLen - 0.04];
+  // 7. концовка
+  T.wipe = [J + joyLen, J + joyLen + 0.42]; T.end = T.wipe[1] + 0.04; T.vo.v9 = T.end + 0.3;
+  T.dur = Math.round((T.end + Math.max(2.88, 0.3 + vd('v9') + 1.3)) * 30) / 30;
+  return T;
+})();
 window.DURATION = T.dur;
 
 // ---------- утилиты ----------
@@ -144,6 +176,30 @@ function caption(lines, t, [t0, t1], { y = 410, size = 76, rot = -2, bg = C.ink,
       text(0, sz * 0.36, l, sz, { w: 900, fam: 'VD', fill, anchor: 'middle' }) + '</g>';
   });
   return out;
+}
+
+// ---------- три плюса над телефоном ----------
+function pluses(t) {
+  if (t < T.plus[0] || t > T.phoneOut[0] + 0.3) return '';
+  let sz = 62; while (Math.max(...L.plus.map(l => tw_(l, sz, 900))) > 800 && sz > 40) sz -= 2;
+  const h = sz * 1.42, gap = sz * 1.68;
+  const widths = L.plus.map(l => tw_(l, sz, 900) + sz * 0.7);
+  const x0 = 540 - (Math.max(...widths) + 96) / 2;
+  const out1 = E.inCubic(prog(t, T.phoneOut[0], T.phoneOut[0] + 0.25));
+  let s = '';
+  L.plus.forEach((l, i) => {
+    const sc = pop(t, T.plus[i], 0.36) * (1 - out1);
+    if (sc <= 0.001) return;
+    const cy = 312 + i * gap, w = widths[i];
+    const now = t < (T.plus[i + 1] || T.phoneOut[0]);
+    s += `<g transform="translate(${f2(x0 + 40)} ${cy}) scale(${f2(sc)}) translate(${f2(-x0 - 40)} ${-cy})">`;
+    s += `<circle cx="${f2(x0 + 44)}" cy="${f2(cy + 4)}" r="38" fill="${C.ink}"/><circle cx="${f2(x0 + 40)}" cy="${cy}" r="38" fill="${now ? C.yellow : C.green}" stroke="${C.ink}" stroke-width="6"/>`;
+    s += `<path d="M${f2(x0 + 40)},${cy - 18} v36 M${f2(x0 + 22)},${cy} h36" stroke="${C.ink}" stroke-width="10" stroke-linecap="round"/>`;
+    s += `<rect x="${f2(x0 + 96)}" y="${f2(cy - h / 2)}" width="${f2(w)}" height="${h}" rx="18" fill="${C.ink}"/>`;
+    s += text(x0 + 96 + w / 2, cy + sz * 0.36, l, sz, { w: 900, fam: 'VD', fill: now ? C.yellow : '#fff', anchor: 'middle' });
+    s += '</g>';
+  });
+  return s;
 }
 
 // ---------- персонаж ----------
@@ -505,7 +561,7 @@ function frame(t) {
   // ===== ЧАСТЬ 1: хаос (бумага) =====
   if (t < T.expand[1] + 0.05) {
     s += `<rect x="-80" y="-80" width="${W + 160}" height="${H + 160}" fill="${C.paper}"/><rect x="-80" y="-80" width="${W + 160}" height="${H + 160}" fill="url(#dots)"/>`;
-    const chaos = clamp(prog(t, 2.0, 7.0)) * (1 - clamp(prog(t, T.dot[1], T.dot[1] + 0.4)));
+    const chaos = clamp(prog(t, T.capB[0], T.dim - 0.4)) * (1 - clamp(prog(t, T.dot[1], T.dot[1] + 0.4)));
     if (chaos > 0) s += `<rect x="-80" y="-80" width="${W + 160}" height="${H + 160}" fill="url(#vig)" opacity="${f2(chaos)}"/>`;
 
     // падение мусора после удара точки
@@ -515,7 +571,7 @@ function frame(t) {
 
     // пинги
     let pg = '';
-    const pingOp = 1 - 0.65 * clamp(prog(t, 3.0, 3.4));
+    const pingOp = 1 - 0.65 * clamp(prog(t, T.posts[0] - 0.1, T.posts[0] + 0.3));
     for (const p of PINGS) {
       if (t < p.t) continue;
       const u = prog(t, p.t, p.t + 0.3);
@@ -552,17 +608,17 @@ function frame(t) {
     ho.sq = wob(t, 0.9, 0.012);
     ho.ly = 0.75; ho.lx = wob(t, 0.3, 0.15);
     // моргание
-    const blinks = [1.2, 3.4, 6.6, 9.1];
+    const blinks = [1.2, T.posts[0] + 0.3, T.dim - 0.8, T.chat[3]];
     let open = 1; for (const b of blinks) if (t > b && t < b + 0.14) open = 1 - Math.sin(Math.PI * (t - b) / 0.14);
     ho.open = open;
     ho.badge = t < T.pings[0] ? 0 : (t < T.pings[1] ? Math.max(1, Math.round(40 * Math.pow(prog(t, T.pings[0], T.pings[1]), 1.3))) : 40);
     if (t > T.pings[1]) ho.badge = '40+';
-    ho.buzz = t > 0.4 && t < 7.3 ? clamp(Math.sin(t * 22) * 0.5 + 0.5) * clamp(prog(t, 0.4, 1.0)) : 0;
-    ho.shake = t > 0.4 && t < 7.3 ? clamp(prog(t, 0.4, 3.0)) * 1.2 : 0;
+    ho.buzz = t > 0.4 && t < T.dim - 0.1 ? clamp(Math.sin(t * 22) * 0.5 + 0.5) * clamp(prog(t, 0.4, 1.0)) : 0;
+    ho.shake = t > 0.4 && t < T.dim - 0.1 ? clamp(prog(t, 0.4, T.capB[1])) * 1.2 : 0;
     // эмоции по времени
-    if (t < 1.6) { ho.mouth = 'smile'; ho.eye = 1; ho.brow = 0; }
-    else if (t < 3.1) { ho.mouth = 'o'; ho.mo = tw(t, 1.6, 1.9, 0.6, 1); ho.eye = tw(t, 1.6, 1.9, 1, 1.22, E.outBack); ho.brow = -0.3; ho.browY = -8; ho.lx = wob(t, 1.7, 0.9); ho.ly = 0.2; }
-    else if (t < T.dim) { ho.mouth = 'worried'; ho.eye = 1.12; ho.brow = -0.9; ho.sweat = pop(t, 4.6, 0.35); ho.lx = wob(t, 0.9, 0.8); ho.ly = -0.2; ho.sq = wob(t, 7, 0.01); }
+    if (t < T.capB[0]) { ho.mouth = 'smile'; ho.eye = 1; ho.brow = 0; }
+    else if (t < T.posts[0]) { ho.mouth = 'o'; ho.mo = tw(t, T.capB[0], T.capB[0] + 0.3, 0.6, 1); ho.eye = tw(t, T.capB[0], T.capB[0] + 0.3, 1, 1.22, E.outBack); ho.brow = -0.3; ho.browY = -8; ho.lx = wob(t, 1.7, 0.9); ho.ly = 0.2; }
+    else if (t < T.dim) { ho.mouth = 'worried'; ho.eye = 1.12; ho.brow = -0.9; ho.sweat = pop(t, T.sweat, 0.35); ho.lx = wob(t, 0.9, 0.8); ho.ly = -0.2; ho.sq = wob(t, 7, 0.01); }
     else if (t < T.seen) { ho.mouth = 'flat'; ho.eye = 1; ho.brow = -0.5; ho.lx = 0.55; ho.ly = -0.75; ho.sweat = 1 - clamp(prog(t, T.dim, T.dim + 0.3)); }
     else if (t < T.dot[1] - 0.05) { ho.mouth = 'sad'; ho.eye = 1; ho.open = 0.45; ho.brow = -1; ho.ly = 0.8; ho.lx = 0; ho.sq = tw(t, T.seen, T.seen + 0.4, 0, 0.06, E.outBack); }
     else { // удар точки и взгляд вверх
@@ -581,7 +637,7 @@ function frame(t) {
       if (t < t0) return;
       const [x, y, r] = POSTS_POS[i];
       const sc = pop(t, t0, 0.36);
-      const jit = t > 5.0 && t < T.dim ? wob(t, 9 + i, 2.5, i) : 0;
+      const jit = t > T.sweat && t < T.dim ? wob(t, 9 + i, 2.5, i) : 0;
       const away = E.inBack(prog(t, T.dim + i * 0.025, T.dim + 0.32 + i * 0.025));
       const dir = x < 540 ? -1 : 1;
       if (away >= 1) return;
@@ -663,11 +719,21 @@ function frame(t) {
     const u2 = pop(t, e + 0.22, 0.4);
     if (u2 > 0) s += `<g transform="translate(540 1010) scale(${f2(u2)})">` + text(0, 0, 'vacante.kz', 88, { w: 900, fam: 'VD', fill: C.cyan, anchor: 'middle' }) + '</g>';
     const u3 = clamp(prog(t, e + 0.4, e + 0.75));
-    if (u3 > 0) s += `<g opacity="${f2(u3)}" transform="translate(0 ${f2((1 - E.outCubic(u3)) * 30)})">` + text(540, 1110, L.endLine, 46, { w: 700, fill: '#fff', anchor: 'middle' }) + '</g>';
+    if (u3 > 0) s += `<g opacity="${f2(u3)}" transform="translate(0 ${f2((1 - E.outCubic(u3)) * 30)})">` + text(540, 1118, L.endLine, tw_(L.endLine, 60, 900) > 940 ? 50 : 60, { w: 900, fam: 'VD', fill: '#fff', anchor: 'middle' }) + '</g>';
     const u4 = pop(t, e + 0.6, 0.4);
     if (u4 > 0) {
-      const pw = tw_(L.endPill, 40, 800, 'VU') + 80;
-      s += `<g transform="translate(540 1215) scale(${f2(u4)})"><rect x="${f2(-pw / 2)}" y="-44" width="${f2(pw)}" height="88" rx="44" fill="none" stroke="${C.cyan}" stroke-width="5"/>` + text(0, 14, L.endPill, 40, { w: 800, fill: C.cyan, anchor: 'middle' }) + '</g>';
+      const pw = tw_(L.endPill, 48, 900) + 110;
+      const ctaT = vd('v9') ? T.vo.v9 + vd('v9') - 1.5 : e + 1.0;
+      const pulse = 1 + 0.06 * Math.max(0, Math.sin(Math.PI * clamp(prog(t, ctaT, ctaT + 0.35)))) + 0.03 * Math.max(0, Math.sin((t - e - 1.0) * 5));
+      s += `<g transform="translate(540 1240) scale(${f2(u4 * pulse)})"><rect x="${f2(-pw / 2 + 8)}" y="-46" width="${f2(pw)}" height="104" rx="52" fill="#000" opacity=".45"/><rect x="${f2(-pw / 2)}" y="-54" width="${f2(pw)}" height="104" rx="52" fill="${C.cyan}"/>` + text(0, 15, L.endPill, 48, { w: 900, fam: 'VD', fill: C.ink, anchor: 'middle' }) + '</g>';
+    }
+    // бегущая строка городов
+    const mu = clamp(prog(t, e + 0.8, e + 1.2));
+    if (mu > 0) {
+      const line = L.cities.join('  ·  ') + '  ·  ';
+      const lw = tw_(line, 38, 700, 'VU');
+      const off = ((t - e) * 120) % lw;
+      s += `<g opacity="${f2(0.75 * mu)}">` + text(-off, 1372, line + line + line, 38, { w: 700, fill: '#8FA3AD' }) + '</g>';
     }
     // герой машет снизу
     const hu = E.outBack(prog(t, e + 0.3, e + 0.75));
@@ -688,9 +754,7 @@ function frame(t) {
   s += caption(L.capC, t, T.capC, { y: 400, accentLine: 0 });
   s += caption(L.capD, t, T.capD, { y: 440 });
   s += caption(L.capE, t, T.capE, { y: 400, accentLine: 1 });
-  s += caption(L.capF, t, T.capF, { y: 330, size: 68 });
-  s += caption(L.capG, t, T.capG, { y: 330, size: 68, accentLine: 0 });
-  s += caption(L.capH, t, T.capH, { y: 330, size: 72, accentLine: 1 });
+  s += pluses(t);
   s += caption(L.capI, t, T.capI, { y: 520, size: 120, accentLine: 1 });
   return s + '</svg>';
 }
@@ -700,10 +764,12 @@ window.SFX = (() => {
   const a = [];
   const add = (t, name, opt = {}) => a.push(Object.assign({ t: Math.round(t * 1000) / 1000, name }, opt));
   for (const [k, v] of Object.entries(T)) if (k.startsWith('cap') && k !== 'capD') add(v[0], 'caption');
+  T.plus.forEach(t => add(t, 'plus'));
   add(T.capD[0], 'caption');
   PINGS.forEach((p, i) => add(p.t, 'ping', { pitch: [0, 2, 4, 5, 7, 9][i % 6], gain: 0.55 + 0.45 * (i / PINGS.length) }));
   T.posts.forEach((t, i) => add(t, 'bubble', { pitch: i }));
-  add(4.6, 'sweat');
+  add(T.sweat, 'sweat');
+  for (const [id, at] of Object.entries(T.vo)) if (vd(id)) add(at, 'vo', { id, dur: vd(id) });
   add(T.dim, 'swoosh_soft');
   T.chat.forEach((t, i) => add(t, i % 2 ? 'nope' : 'send'));
   add(T.seen - 0.04, 'scratch');

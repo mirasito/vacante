@@ -15,6 +15,28 @@ from pathlib import Path
 HERE = Path(__file__).parent
 
 
+def trim(path: Path, lead: float = 0.03, tail: float = 0.1) -> float:
+    """Срезает тишину в начале и конце реплики (Piper оставляет ~0,25 с с краёв); возвращает длительность."""
+    import numpy as np
+
+    with wave.open(str(path), "rb") as w:
+        params, sr = w.getparams(), w.getframerate()
+        x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2")
+    env = np.convolve(np.abs(x.astype(float)) / 32768, np.ones(220) / 220, "same")
+    on = np.where(env > 0.02)[0]
+    if len(on):
+        a, b = max(0, on[0] - int(lead * sr)), min(len(x), on[-1] + int(tail * sr))
+        x = x[a:b].copy()
+        f = min(len(x) // 4, int(0.01 * sr))  # короткие фейды, чтобы не щёлкало
+        if f:
+            x[:f] = (x[:f] * np.linspace(0, 1, f)).astype("<i2")
+            x[-f:] = (x[-f:] * np.linspace(1, 0, f)).astype("<i2")
+    with wave.open(str(path), "wb") as w:
+        w.setparams(params)
+        w.writeframes(x.tobytes())
+    return len(x) / sr
+
+
 def main() -> None:
     lang = sys.argv[1] if len(sys.argv) > 1 else "ru"
     cfg = json.loads((HERE / "voice.json").read_text("utf-8"))[lang]
@@ -45,8 +67,7 @@ def main() -> None:
             path = out / f"{lid}.wav"
             with wave.open(str(path), "wb") as w:
                 voice.synthesize_wav(text, w, syn_config=syn)
-            with wave.open(str(path), "rb") as w:
-                dur = w.getnframes() / w.getframerate()
+            dur = trim(path)
             index[lid] = {"text": text, "hash": h, "dur": round(dur, 3)}
             print(f"{lid}: {dur:.2f} с — {text}")
     idx_path.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", "utf-8")

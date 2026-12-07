@@ -149,7 +149,7 @@ class Bus:
 
 
 # ---------- музыка ----------
-def music(dur, stop=9.84, start2=11.65):
+def music(dur, stop=9.84, start2=11.65, end=19.15):
     bus = Bus(dur)
     # Часть 1: ре минор, крадущееся пиццикато
     barA = [50, None, 53, None, 57, 56, 57, None]
@@ -201,45 +201,47 @@ def music(dur, stop=9.84, start2=11.65):
         [(0, 72), (1, 76), (2, 81), (3, 76)],
         [(0, 72), (1, 77), (2, 81), (3, 84)],
     ]
-    bar_len = SPB * 4
-    for b in range(6):
-        t0 = start2 + b * bar_len
-        if t0 >= dur:
+    # темп подгоняем так, чтобы финальный аккорд пришёлся ровно на концовку (end)
+    nb = 4
+    spb = (end - start2) / (4 * nb)
+    if not 60 / 140 <= spb <= 60 / 100:
+        spb = min(max(spb, 60 / 140), 60 / 100)
+        nb = max(1, round((end - start2) / (4 * spb)))
+        spb = (end - start2) / (4 * nb)
+    bar_len = spb * 4
+    for bi in range(nb + 12):
+        t0 = start2 + bi * bar_len
+        if t0 >= dur - 0.3:
             break
-        if b == 5:  # последний удар: аккорд звенит до конца
-            for si, m in enumerate(prog_[4]):
-                bus.add(t0 + si * 0.02, ks(mtof(m), 1.2, decay=0.9993, bright=0.55, seed=si + 77), 0.3, pan=-0.2 + si * 0.13)
-            bus.add(t0, bass(mtof(36), 0.9), 0.5)
-            bus.add(t0, glock(mtof(96), 1.0), 0.15)
-            break
+        b = bi if bi < nb else (4 if bi == nb else 6)  # 4 — финальный аккорд на логотипе, 6 — тихий грув до конца
         if b == 4:  # финальный аккорд на логотипе
             for si, m in enumerate(prog_[4]):
                 bus.add(t0 + si * 0.018, ks(mtof(m), 1.8, decay=0.9993, bright=0.55, seed=si + 99), 0.38, pan=-0.2 + si * 0.13)
             bus.add(t0, crash(), 0.5)
             for i, m in enumerate([84, 88, 91, 96]):
                 bus.add(t0 + 0.07 * i, glock(mtof(m), 1.6), 0.22, pan=-0.3 + 0.2 * i)
-        ch = prog_[b]
-        soft = 0.6 if b == 4 else 1.0
+        ch = prog_[b % 4] if b < 4 else (prog_[4] if b == 4 or bi % 2 == 0 else prog_[3])
+        soft = 1.0 if b < 4 else 0.55
         for st in strum:
             if b == 4 and st == 0:
                 continue
-            tn = t0 + st * SPB
+            tn = t0 + st * spb
             down = st == int(st)
             order = ch if down else ch[::-1]
             for si, m in enumerate(order):
                 bus.add(tn + si * 0.012, ks(mtof(m), 0.6, decay=0.997, bright=0.5, seed=si + int(st * 10) + b * 31), (0.2 if down else 0.14) * soft, pan=-0.25 + si * 0.15)
         for k in range(4):
-            tn = t0 + k * SPB
+            tn = t0 + k * spb
             if k in (0, 2):
                 bus.add(tn, kick(), 0.85 * soft)
             else:
                 bus.add(tn, clap(), 0.55 * soft, pan=0.05)
         for k in range(16):
-            bus.add(t0 + k * SPB / 4, shaker(), (0.28 if k % 2 else 0.18) * soft, pan=0.4)
+            bus.add(t0 + k * spb / 4, shaker(), (0.28 if k % 2 else 0.18) * soft, pan=0.4)
         for bt in (0, 1.5, 2, 3.5):
-            bus.add(t0 + bt * SPB, bass(mtof(roots[b])), 0.75 * soft)
-        for bt, m in (melody[b] if b < 4 else []):
-            bus.add(t0 + bt * SPB, glock(mtof(m), 0.9), 0.2, pan=0.2)
+            bus.add(t0 + bt * spb, bass(mtof(roots[b % 4] if b < 4 else (48 if ch is prog_[4] else 41))), 0.75 * soft)
+        for bt, m in (melody[b % 4] if b < 4 else []):
+            bus.add(t0 + bt * spb, glock(mtof(m), 0.9), 0.2, pan=0.2)
     return bus
 
 
@@ -408,27 +410,81 @@ def sfx_sound(name, ev):
             o = int(i * 0.05 * SR)
             x[o:o + len(g)] += g[:len(x) - o]
         return 0.16 * x
+    if name == 'plus':
+        x = np.zeros(int(0.5 * SR))
+        for i, m in enumerate([84, 91]):
+            g = glock(mtof(m), 0.4)
+            o = int(i * 0.06 * SR)
+            x[o:o + len(g)] += g[:len(x) - o]
+        t = tt(0.08)
+        x[:len(t)] += 0.4 * sweep(400, 1100, 0.08) * np.exp(-t * 35)
+        return 0.35 * x
     if name == 'pop_small':
         t = tt(0.06)
         return 0.35 * sweep(500, 1300, 0.06) * np.exp(-t * 45)
     raise ValueError(name)
 
 
+def load_voice(path):
+    import wave
+    from scipy.signal import resample_poly
+    with wave.open(str(path), 'rb') as w:
+        sr, n = w.getframerate(), w.getnframes()
+        x = np.frombuffer(w.readframes(n), dtype='<i2').astype(float) / 32768
+        if w.getnchannels() == 2:
+            x = x.reshape(-1, 2).mean(1)
+    if sr != SR:
+        g = np.gcd(sr, SR)
+        x = resample_poly(x, SR // g, sr // g)
+    x = hp(x, 90)
+    x = x / (np.max(np.abs(x)) + 1e-9)
+    return np.tanh(1.6 * x) / np.tanh(1.6) * 0.92  # мягкая компрессия: голос ровнее и плотнее
+
+
+def follower(x, attack=0.06, release=0.35):
+    """Огибающая активности голоса 0..1 для приглушения музыки (ducking)."""
+    a = np.abs(x)
+    w = int(0.03 * SR)
+    a = np.convolve(a, np.ones(w) / w, mode='same')
+    act = np.clip(a / 0.05, 0, 1)
+    out = np.zeros_like(act)
+    ka, kr = 1 - np.exp(-1 / (attack * SR)), 1 - np.exp(-1 / (release * SR))
+    v = 0.0
+    step = 64
+    for i in range(0, len(act), step):
+        target = act[i:i + step].max()
+        k = ka if target > v else kr
+        v += (target - v) * (1 - (1 - k) ** step)
+        out[i:i + step] = v
+    return out
+
+
 def main():
     sfx_path, out = sys.argv[1], sys.argv[2]
-    dur = float(sys.argv[3]) if len(sys.argv) > 3 else 22.0
+    timing = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else {}
+    vdir = sys.argv[4] if len(sys.argv) > 4 else None
+    dur = timing.get('dur', 22.0)
     events = json.load(open(sfx_path))
-    mus = music(dur)
+    mus = music(dur, stop=timing.get('seen', 9.88) - 0.04, start2=timing.get('expand', [11.62, 12.02])[1] - 0.37,
+                end=timing.get('end', 19.12) + 0.03)
     fx = Bus(dur)
+    vo = Bus(dur)
     r = np.random.default_rng(5)
-    gains = {'ping': 0.8, 'bubble': 0.9, 'caption': 0.6, 'tick': 0.6, 'swish': 0.7}
+    gains = {'ping': 0.8, 'bubble': 0.9, 'caption': 0.6, 'tick': 0.6, 'swish': 0.7, 'plus': 0.8}
     for ev in events:
+        if ev['name'] == 'vo':
+            if vdir:
+                vo.add(ev['t'], load_voice(f"{vdir}/{ev['id']}.wav"), 1.0)
+            continue
         x = sfx_sound(ev['name'], ev)
         pan = r.uniform(-0.5, 0.5) if ev['name'] in ('ping', 'bubble') else 0
         fx.add(ev['t'], x, gains.get(ev['name'], 1.0) * ev.get('gain', 1.0), pan)
     n = int(dur * SR)
-    L = 0.55 * mus.L[:n] + 0.9 * fx.L[:n]
-    R = 0.55 * mus.R[:n] + 0.9 * fx.R[:n]
+    act = follower(vo.L[:n])
+    gm = 1 - 0.72 * act   # музыка под голосом тише примерно на 11 дБ
+    gs = 1 - 0.45 * act   # эффекты — на 5 дБ
+    L = 0.55 * mus.L[:n] * gm + 0.9 * fx.L[:n] * gs + 1.05 * vo.L[:n]
+    R = 0.55 * mus.R[:n] * gm + 0.9 * fx.R[:n] * gs + 1.05 * vo.R[:n]
     st = np.stack([L, R], 1)
     st = np.tanh(st / (np.max(np.abs(st)) + 1e-9) * 1.25) * 0.85  # мягкий лимитер
     fade = int(0.4 * SR)
@@ -439,7 +495,7 @@ def main():
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes((st * 32767).astype('<i2').tobytes())
-    print('ok', out, len(events), 'events')
+    print('ok', out, len(events), 'events', f'{dur:.2f} s')
 
 
 if __name__ == '__main__':

@@ -14,11 +14,16 @@ fs.mkdirSync(path.join(dir, 'out'), { recursive: true });
 const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--font-render-hinting=none'] });
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('PAGE ERROR', e.message));
+// длительности реплик озвучки → сцены подстраиваются под голос
+const vidx = path.join(dir, 'voice', lang, 'index.json');
+const voice = fs.existsSync(vidx) ? Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(vidx, 'utf8'))).map(([k, v]) => [k, v.dur])) : {};
+await page.addInitScript(v => { window.VOICE = v; }, voice);
 page.on('console', m => { if (m.type() === 'error') console.error('console', m.text()); });
 await page.goto('file://' + path.join(dir, 'scene.html') + '?lang=' + lang + (mode === 'cover' ? '&cover=1' : ''));
 await page.evaluate(() => window.ready);
 const dur = await page.evaluate(() => window.DURATION);
 fs.writeFileSync(path.join(dir, 'out', 'sfx.json'), JSON.stringify(await page.evaluate(() => window.SFX), null, 1));
+fs.writeFileSync(path.join(dir, 'out', 'timing.json'), JSON.stringify(await page.evaluate(() => window.TIMING), null, 1));
 
 if (mode === 'cover') {
   await page.evaluate(t => window.seek(t), parseFloat(arg || '6.9'));

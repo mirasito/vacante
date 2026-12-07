@@ -7,7 +7,7 @@ for L in "${@:-ru kk}"; do
   for lang in $L; do
     node render.mjs video "$lang" 30
     node render.mjs cover "$lang" 6.9
-    python3 audio.py out/sfx.json "out/audio-$lang.wav" 22
+    python3 audio.py out/sfx.json "out/audio-$lang.wav" out/timing.json "voice/$lang"
     ffmpeg -v error -y -i "out/video-$lang.mp4" -i "out/audio-$lang.wav" -map 0:v -map 1:a -c:v copy \
       -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:a aac -b:a 192k -ar 44100 -movflags +faststart -shortest \
       "out/vacante-multik-$lang.mp4"

@@ -155,8 +155,9 @@ def utc_bounds(period: Period) -> tuple[str, str]:
 
 BOT_QUERIES = {
     "subs_new": "SELECT COUNT(*) AS n FROM subscribers WHERE created_at >= ?1 AND created_at < ?2",
-    # Подписка была включена и выключилась в периоде: /stop или бот заблокирован (подборка выключает таких сама)
-    "subs_lost": "SELECT COUNT(*) AS n FROM subscribers WHERE active = 0 AND setup = 'done' "
+    # Подписка была включена и выключилась в периоде: /stop (setup stopped) или бот заблокирован (подборка
+    # выключает таких сама, setup остаётся done)
+    "subs_lost": "SELECT COUNT(*) AS n FROM subscribers WHERE active = 0 AND setup IN ('done', 'stopped') "
                  "AND updated_at >= ?1 AND updated_at < ?2",
     "subs_active": "SELECT coalesce(SUM(active), 0) AS n FROM subscribers",
     "emp_started": "SELECT COUNT(DISTINCT employer_chat) AS n FROM jobs WHERE created_at >= ?1 AND created_at < ?2",

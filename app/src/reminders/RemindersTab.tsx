@@ -115,7 +115,13 @@ export function RemindersTab(props: {
         <ScrollView contentContainerStyle={s.body}>
           {switcher}
           {props.notices ? (
-            <NoticesList c={c} lang={lang} items={props.notices.notices} onOpen={props.onNotice} />
+            <NoticesList
+              c={c}
+              lang={lang}
+              items={props.notices.notices}
+              // Своё напоминание без отклика: его кнопки здесь же, в разделе «Напоминания»
+              onOpen={(target) => (target === 'reminders' ? setView('reminders') : props.onNotice(target))}
+            />
           ) : (
             <Loading c={c} text="" />
           )}

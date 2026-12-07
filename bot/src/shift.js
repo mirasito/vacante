@@ -2,6 +2,7 @@
 // работодатель подтверждает, бот напоминает о смене, а после неё спрашивает, кто пришёл.
 // Из отметок «Пришёл» складывается надёжность соискателя: её видит следующий работодатель.
 // Здесь только тексты, даты и разбор ответов, без сети и базы, чтобы всё проверялось тестами.
+import { cardDetails, DETAILS_MAX } from "./details.js";
 import { esc } from "./employer.js";
 import options from "./options.json" with { type: "json" };
 
@@ -69,7 +70,7 @@ export const SHIFT_STEPS = [
   {
     field: "details",
     ask: "Что ещё важно: обязанности, форма одежды, питание, как оплачиваете. Одним сообщением. Телефон писать не нужно.",
-    max: 600,
+    max: DETAILS_MAX,
     optional: true,
   },
 ];
@@ -110,7 +111,7 @@ export function shiftCard(j, now = new Date()) {
     `💰 <b>${esc(j.salary)}</b>`,
   ];
   if (j.need) lines.push(`👥 Нужно: ${j.need} ${people(j.need)}`);
-  if (j.details) lines.push("", esc(j.details));
+  if (j.details) lines.push("", esc(cardDetails(j.details)));
   return lines.join("\n");
 }
 

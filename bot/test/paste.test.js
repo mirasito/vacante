@@ -134,3 +134,11 @@ test("ссылка hh: сначала страница вакансии на vac
   assert.equal((await fetchPasted({ kind: "hh", id: "140111123" }, async () => new Response(`<script type="application/ld+json">${JSON.stringify(ld)}</script>`))).salary, "от 15 000 ₸ за смену");
   assert.equal(await fetchPasted({ kind: "hh", id: "1" }, async () => new Response("nope", { status: 404 })), null);
 });
+
+test("длинное объявление попадает в подробности целиком, а не обрывается на 1000 знаках", () => {
+  const duties = Array.from({ length: 40 }, (_, i) => `Обязанность номер ${i + 1}: аккуратно и вовремя.`).join("\n");
+  const got = parseVacancy(`Требуется юрист\nЗарплата: 400 000 ₸ в месяц\n${duties}`);
+  assert.ok(duties.length > 1500);
+  assert.match(got.details, /Обязанность номер 40: аккуратно и вовремя/);
+  assert.ok(!got.details.endsWith("…"));
+});

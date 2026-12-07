@@ -9,6 +9,8 @@
 from __future__ import annotations
 
 import base64
+import functools
+import gzip
 import hashlib
 import json
 import os
@@ -169,24 +171,41 @@ def admin_data(data_dir: Path, vacancies: list[Vacancy], channels: dict[str, str
 
 # PBKDF2-SHA256 по рекомендации OWASP: перебор пароля дорогой, а в браузере это меньше секунды
 ITERATIONS = 600_000
+# Формат 2: JSON сжат gzip до шифрования. Шифротекст не сжимается, поэтому раньше админка весила 5+ МБ,
+# а со сжатием — в 6–8 раз меньше. Файлы новые (sealed-main.json и sealed-crm.json), чтобы старая
+# страница из кэша не приняла новый формат за неверный пароль и не стёрла сохранённый пароль.
+SEALED_MAIN = "sealed-main.json"
+SEALED_CRM = "sealed-crm.json"  # CRM заведений — самая большая часть, страница грузит её при открытии вкладки
 
 
+@functools.lru_cache(maxsize=4)
 def _key(password: str, salt: bytes, iterations: int) -> bytes:
-    # NFKC: один и тот же пароль, набранный на разных устройствах, даёт одинаковые байты
+    # NFKC: один и тот же пароль, набранный на разных устройствах, даёт одинаковые байты.
+    # Кэш: оба файла админки шифруются одним ключом (одна соль), PBKDF2 считаем один раз
     return hashlib.pbkdf2_hmac("sha256", unicodedata.normalize("NFKC", password).encode(), salt, iterations, 32)
 
 
-def seal(payload: dict, password: str) -> dict:
-    """Зашифровать данные админки паролем. Формат понимает страница admin.html (WebCrypto)."""
-    salt, iv = os.urandom(16), os.urandom(12)
-    plain = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
+def seal(payload, password: str, salt: bytes | None = None) -> dict:
+    """Зашифровать данные админки паролем. Формат понимает страница admin.html (WebCrypto + DecompressionStream).
+
+    salt: общая соль для нескольких файлов, чтобы браузер выводил ключ из пароля один раз."""
+    salt, iv = salt or os.urandom(16), os.urandom(12)
+    plain = gzip.compress(json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode(), compresslevel=9, mtime=0)
     data = AESGCM(_key(password, salt, ITERATIONS)).encrypt(iv, plain, None)  # шифротекст и тег вместе, как в WebCrypto
     b64 = lambda b: base64.b64encode(b).decode()  # noqa: E731
-    return {"v": 1, "iter": ITERATIONS, "salt": b64(salt), "iv": b64(iv), "data": b64(data)}
+    return {"v": 2, "iter": ITERATIONS, "salt": b64(salt), "iv": b64(iv), "zip": "gzip", "data": b64(data)}
 
 
-def unseal(box: dict, password: str) -> dict:
-    """Обратное к seal; неверный пароль даёт cryptography.exceptions.InvalidTag."""
+def seal_admin(payload: dict, password: str) -> dict[str, dict]:
+    """Данные админки двумя файлами с одной солью: основное (сразу) и CRM заведений (по вкладке)."""
+    salt = os.urandom(16)
+    main = {k: v for k, v in payload.items() if k != "crm"}
+    main["crm_sealed"] = SEALED_CRM
+    return {SEALED_MAIN: seal(main, password, salt), SEALED_CRM: seal(payload.get("crm") or [], password, salt)}
+
+
+def unseal(box: dict, password: str):
+    """Обратное к seal (оба формата); неверный пароль даёт cryptography.exceptions.InvalidTag."""
     raw = {k: base64.b64decode(box[k]) for k in ("salt", "iv", "data")}
     plain = AESGCM(_key(password, raw["salt"], box["iter"])).decrypt(raw["iv"], raw["data"], None)
-    return json.loads(plain)
+    return json.loads(gzip.decompress(plain) if box.get("zip") == "gzip" else plain)

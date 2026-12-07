@@ -47,6 +47,15 @@ export interface Config {
    * (server/src/business.ts): имена без @ через запятую из BUSINESS_ACCOUNTS, по умолчанию manager_vacante.
    */
   businessAccounts: string[];
+  /**
+   * Вход в кабинет работодателя через Google (server/src/cabinet-auth.ts): клиент OAuth «Веб-приложение» из Google Cloud
+   * с адресом возврата <profileOrigin>/e/google. Пусто — кнопки «Войти через Google» нет.
+   */
+  googleClientId: string;
+  googleClientSecret: string;
+  /** Вход по коду на почту: ключ Resend (resend.com) и отправитель, например «vacante.kz <no-reply@vacante.kz>». Пусто — входа по почте нет. */
+  resendApiKey: string;
+  emailFrom: string;
 }
 
 type Env = Record<string, string | undefined>;
@@ -81,6 +90,10 @@ export function loadConfig(env: Env = process.env): Config {
       .split(",")
       .map((a) => a.trim().replace(/^@/, "").toLowerCase())
       .filter(Boolean),
+    googleClientId: (env.GOOGLE_CLIENT_ID ?? "").trim(),
+    googleClientSecret: (env.GOOGLE_CLIENT_SECRET ?? "").trim(),
+    resendApiKey: (env.RESEND_API_KEY ?? "").trim(),
+    emailFrom: (env.EMAIL_FROM ?? "").trim() || "vacante.kz <no-reply@vacante.kz>",
   };
 }
 

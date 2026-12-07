@@ -2277,3 +2277,37 @@ test("большая переписка уходит серверу пачкам
   assert.ok(parts.every((p) => p.chat_id === 7));
   assert.deepEqual(parts.flatMap((p) => p.messages).map((m) => m.text), long.messages.map((m) => m.text));
 });
+
+test("ссылку на сводку работодателя (/start otk_…) и кнопки «es:» ведёт сервер, без него бот говорит, что сводка недоступна", async () => {
+  const env = fakeEnv();
+  const calls = [];
+  const telegram = fakeFetch(calls);
+  let up = true;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).startsWith("https://api.vacante.kz/")) {
+      calls.push({ method: "server", body: JSON.parse(init.body) });
+      if (!up) throw new TypeError("fetch failed");
+      return Response.json({ ok: true, handled: true });
+    }
+    return telegram(url, init);
+  };
+  const boss = user(610, "Айдос");
+  const relayed = () => calls.filter((c) => c.method === "server");
+  const link = `/start otk_8779-${"a1".repeat(10)}`;
+  await say(env, boss, link);
+  await press(env, boss, "es:stop:8779", 51);
+  assert.equal(relayed().length, 2);
+  assert.equal(relayed()[0].body.message.text, link);
+  assert.equal(relayed()[1].body.callback_query.data, "es:stop:8779");
+  assert.equal(sentTo(calls, 610).length, 0);
+
+  up = false;
+  await say(env, boss, link);
+  assert.match(sentTo(calls, 610).at(-1).body.text, /Сводка сейчас недоступна/);
+
+  // Похожая, но не наша ссылка — обычный /start, серверу не уходит
+  up = true;
+  const before = relayed().length;
+  await say(env, boss, "/start otk_8779-zz");
+  assert.equal(relayed().length, before);
+});

@@ -22,6 +22,7 @@ import { businessRoutes, createBusiness } from "./business.ts";
 import { botChatRoutes, createBotChats, type BotChats } from "./botchats.ts";
 import { createCrmBot, type CrmBot } from "./crm-bot.ts";
 import { olxRoutes } from "./olx.ts";
+import { cabinetRoutes } from "./employer-cabinet.ts";
 import { pageRoutes } from "./page.ts";
 import { v2Routes } from "./v2.ts";
 import { verifyInitData, verifySession, type Bot, type InitData } from "./telegram.ts";
@@ -204,6 +205,7 @@ function buildRoutes(ctx: Ctx): Route[] {
     ...(ctx.business ? businessRoutes(ctx, ctx.business) : []),
     ...(ctx.botChats ? botChatRoutes(ctx, ctx.botChats) : []),
     ...goRoutes(ctx),
+    ...cabinetRoutes(ctx),
     ...pageRoutes(ctx),
   ];
 }

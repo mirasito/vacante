@@ -285,6 +285,18 @@ export function mergeEmployers(db: Db, from: number, into: number, at: string) {
         "SELECT ?, tg_chat, name, claimed_at, confirmed_at, rejected_at FROM members WHERE employer_id = ?",
     ).run(into, from);
     db.prepare("DELETE FROM members WHERE employer_id = ?").run(from);
+    // Сводка в бот и вход в кабинет по ссылке (employer-cabinet.ts, cabinet-auth.ts) переходят тоже
+    db.prepare(
+      "INSERT OR IGNORE INTO employer_digests (employer_id, tg_chat, created_at, last_day, last_app, sent, stopped_at) " +
+        "SELECT ?, tg_chat, created_at, last_day, last_app, sent, stopped_at FROM employer_digests WHERE employer_id = ?",
+    ).run(into, from);
+    db.prepare("DELETE FROM employer_digests WHERE employer_id = ?").run(from);
+    db.prepare(
+      "INSERT OR IGNORE INTO cabinet_access (account_id, employer_id, via, created_at, removed_at) " +
+        "SELECT account_id, ?, via, created_at, removed_at FROM cabinet_access WHERE employer_id = ?",
+    ).run(into, from);
+    db.prepare("DELETE FROM cabinet_access WHERE employer_id = ?").run(from);
+    db.prepare("UPDATE cabinet_codes SET employer_id = ? WHERE employer_id = ?").run(into, from);
     db.prepare("UPDATE employer_aliases SET employer_id = ? WHERE employer_id = ?").run(into, from);
     db.prepare("INSERT OR REPLACE INTO employer_aliases (key, employer_id) VALUES (?, ?)").run(a.key as string, into);
     // Пустые поля into берут значения from: статус, заметка, данные hh

@@ -61,6 +61,10 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       # Из пароля админки выводится ключ закладки «Забрать в vacante» для объявлений OLX (server/src/olx-import.ts)
       ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+      # Вход в кабинет работодателя через Google и по коду на почту (server/src/cabinet-auth.ts). Без них этих кнопок нет
+      GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+      GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
       KEYS: ${{ github.workspace }}/.keys
       # Сервер, который раньше работал под другой проект: перед первой установкой его стирают
       WIPE_ONCE: "94.131.93.0"
@@ -254,7 +258,8 @@ jobs:
           else
             echo "::notice::Нет секрета ADMIN_PASSWORD: закладка «Забрать в vacante» для OLX (api.vacante.kz/olx/) работать не будет"
           fi
-          printf 'TELEGRAM_BOT_TOKEN=%s\nBACKUP_KEY=%s\nOLX_IMPORT_KEY=%s\nCRM_KEY=%s\n' "$TELEGRAM_BOT_TOKEN" "$BACKUP_KEY" "$OLX_IMPORT_KEY" "$CRM_KEY" \
+          printf 'TELEGRAM_BOT_TOKEN=%s\nBACKUP_KEY=%s\nOLX_IMPORT_KEY=%s\nCRM_KEY=%s\nGOOGLE_CLIENT_ID=%s\nGOOGLE_CLIENT_SECRET=%s\nRESEND_API_KEY=%s\n' \
+            "$TELEGRAM_BOT_TOKEN" "$BACKUP_KEY" "$OLX_IMPORT_KEY" "$CRM_KEY" "$GOOGLE_CLIENT_ID" "$GOOGLE_CLIENT_SECRET" "$RESEND_API_KEY" \
             | "$KEYS/ssh" 'umask 077; cat > /etc/vacante/env.new && mv /etc/vacante/env.new /etc/vacante/env'
 
       - name: Выкладка

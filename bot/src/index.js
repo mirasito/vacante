@@ -290,11 +290,16 @@ async function subscriptionButton(env, q) {
   }
 }
 
+// С этого времени бот записывает шаг настройки подписки (миграция 0014 выложена 30.11 вместе с PR #216, время UTC).
+// У строк до него шаг пуст у всех, и city NULL там же значит «весь Казахстан»: не отличить того, кто только нажал
+// /start, от того, кто подписался на весь Казахстан и потом нажал /stop
+export const SETUP_SINCE = "2026-11-30 06:00:00";
+
 /**
  * Раз в час: тем, кто начал настраивать подписку час–сутки назад и не включил её, одно напоминание днём.
- * С 07.12 (Мирас: «делай все рекомендации») — и тем, кто только нажал /start и город так и не выбрал, сколько бы
- * времени ни прошло: таких больше трети. Строки до миграции 0014 тоже: без города подписки у человека не было,
- * значит, и останавливать было нечего. Работодателям (есть анкета вакансии) не пишем. По 30 за час, только днём.
+ * С 07.12 (Мирас: «делай все рекомендации») — и тем, кто только нажал /start и настройку так и не открыл, сколько бы
+ * времени ни прошло: таких больше трети. Только строки после SETUP_SINCE: у старых неизвестно, кто остановил подписку
+ * сам. Работодателям (есть анкета вакансии) не пишем. По 30 за час, только днём.
  */
 export async function nudgeSubscribers(env, now = new Date()) {
   const hour = (now.getUTCHours() + 5) % 24;
@@ -303,9 +308,10 @@ export async function nudgeSubscribers(env, now = new Date()) {
   const { results } = await env.DB.prepare(
     `SELECT * FROM subscribers s WHERE active = 0 AND nudged = 0 AND updated_at <= ?
        AND ((setup IN ('city', 'cats', 'perks') AND updated_at >= ?)
-         OR (setup IS NULL AND city IS NULL AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.employer_chat = s.chat_id)))
+         OR (setup IS NULL AND city IS NULL AND created_at >= ?
+           AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.employer_chat = s.chat_id)))
        ORDER BY updated_at, chat_id LIMIT 30`,
-  ).bind(at(job.NUDGE_AFTER_MIN), at(24 * 60)).all();
+  ).bind(at(job.NUDGE_AFTER_MIN), at(24 * 60), SETUP_SINCE).all();
   let sent = 0;
   for (const row of results) {
     // Отметку ставим до отправки: сбой не даст второго напоминания. Кто за это время что-то нажал, того пропускаем

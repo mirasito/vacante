@@ -190,11 +190,12 @@ test("незаконченная подписка: одно напоминани
   await press(env, user(201, "Аян"), "settings");
   for (const data of ["settings", "city:almaty", "cat:horeca"]) await press(env, user(202, "Дана"), data);
   for (const data of ["settings", "city:all", "go:perks", "perk:0", "pay"]) await press(env, user(203, "Ерлан"), data);
-  // 204 только /start и 206 строка до миграции без города: тоже напоминаем, сколько бы времени ни прошло (с 07.12).
-  // Этим не пишем: 205 строка до миграции с городом, 207 включил подписку и потом менял город, 208 остановил,
-  // 215 нажал /start и начал анкету вакансии — работодатель
+  // 204 только /start: тоже напоминаем, сколько бы времени ни прошло (с 07.12).
+  // Этим не пишем: 205 и 206 строки до миграции (city NULL там — «весь Казахстан», мог сам нажать /stop), 207 включил
+  // подписку и потом менял город, 208 остановил, 215 нажал /start и начал анкету вакансии — работодатель
   await say(env, user(204, "Жанар"), "/start");
-  await env.DB.prepare("INSERT INTO subscribers (chat_id, city) VALUES (205, 'astana'), (206, NULL), (215, NULL)").run();
+  await env.DB.prepare(`INSERT INTO subscribers (chat_id, city, created_at) VALUES (205, 'astana', '2026-11-20 10:00:00'),
+    (206, NULL, '2026-11-29 10:00:00'), (215, NULL, datetime('now'))`).run();
   await env.DB.prepare("INSERT INTO jobs (employer_chat) VALUES (215)").run();
   for (const data of ["settings", "city:astana", "done", "go:city", "city:almaty"]) await press(env, user(207, "Тимур"), data);
   assert.deepEqual(env.DB.get("SELECT active, setup FROM subscribers WHERE chat_id = 207"), { active: 1, setup: "cats" });
@@ -213,12 +214,12 @@ test("незаконченная подписка: одно напоминани
   assert.equal(await nudgeSubscribers(env, new Date("2026-11-20T16:00:00Z")), 0); // поздно
   assert.equal(calls.length, 0);
   const day = new Date("2026-11-20T04:00:00Z");
-  assert.equal(await nudgeSubscribers(env, day), 5);
+  assert.equal(await nudgeSubscribers(env, day), 4);
   assert.equal(await nudgeSubscribers(env, day), 0); // только один раз
-  assert.deepEqual(calls.map((c) => c.body.chat_id), [201, 202, 203, 204, 206]);
+  assert.deepEqual(calls.map((c) => c.body.chat_id), [201, 202, 203, 204]);
   assert.ok(calls.every((c) => c.method === "sendMessage"));
   const nudged = () => env.DB.get("SELECT group_concat(chat_id) AS ids FROM (SELECT chat_id FROM subscribers WHERE nudged = 1 ORDER BY chat_id)").ids;
-  assert.equal(nudged(), "201,202,203,204,206");
+  assert.equal(nudged(), "201,202,203,204");
   // Только /start: вопрос о городе со словами, что бот будет присылать
   const onlyStart = calls[3].body;
   assert.match(onlyStart.text, /^Вы запустили бота, но город не выбрали, поэтому вакансии я пока не присылаю\.\n\n/);
@@ -244,7 +245,7 @@ test("незаконченная подписка: одно напоминани
   assert.equal(await nudgeSubscribers(env, new Date("2026-11-20T15:59:00Z")), 1);
   assert.equal(calls.at(-1).body.chat_id, 210);
   assert.equal(await nudgeSubscribers(env, new Date("2026-11-20T15:59:00Z")), 0);
-  assert.equal(nudged(), "201,202,203,204,206,210");
+  assert.equal(nudged(), "201,202,203,204,210");
 });
 
 test("кнопки под напоминанием о подписке: «Включить», «Настроить», «Не нужно» и выбор города", async () => {

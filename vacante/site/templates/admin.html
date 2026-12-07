@@ -459,15 +459,42 @@ td.nowrap { white-space: nowrap; }
     forget();
     try { (always ? localStorage : sessionStorage).setItem(SAVED, password); } catch (e) { /* без запоминания */ }
   }
+  // base64 → байты. Uint8Array.from(atob(s), fn) на 7 МБ занимал ~2 с, встроенный fromBase64 — десятки мс
+  function bytes(s) {
+    if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s);
+    const bin = atob(s), out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  // Ключ из пароля (PBKDF2, ~0,5 с) считаем один раз на соль: основной файл и CRM зашифрованы одним ключом
+  const keys = new Map();
+  function keyFor(box, password) {
+    const id = `${box.salt}:${box.iter}:${password}`;
+    if (!keys.has(id)) {
+      keys.set(id, (async () => {
+        const secret = new TextEncoder().encode(password.normalize("NFKC"));
+        const base = await crypto.subtle.importKey("raw", secret, "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: bytes(box.salt), iterations: box.iter, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      })().catch((e) => { keys.delete(id); throw e; }));
+    }
+    return keys.get(id);
+  }
+  // Формат 2 (vacante/site/admin.py, seal): JSON сжат gzip до шифрования, распаковывает браузер
   async function unseal(box, password) {
-    const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-    const secret = new TextEncoder().encode(password.normalize("NFKC"));
-    const base = await crypto.subtle.importKey("raw", secret, "PBKDF2", false, ["deriveKey"]);
-    const key = await crypto.subtle.deriveKey(
-      { name: "PBKDF2", salt: bytes(box.salt), iterations: box.iter, hash: "SHA-256" },
-      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const key = await keyFor(box, password);
     const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(box.iv) }, key, bytes(box.data));
-    return JSON.parse(new TextDecoder().decode(plain));
+    const text = box.zip === "gzip"
+      ? await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+      : new TextDecoder().decode(plain);
+    return JSON.parse(text);
+  }
+  async function loadSealed(name) {
+    const r = await fetch(name, { cache: "no-store" });
+    if (r.status === 404) throw new Error("Пароль для админки ещё не задан: добавьте секрет ADMIN_PASSWORD в настройках репозитория.");
+    if (!r.ok) throw new Error("Не удалось загрузить данные: " + r.status);
+    return r.json();
   }
   let adminPassword = "";
   function showData(data, password) {
@@ -503,11 +530,7 @@ td.nowrap { white-space: nowrap; }
   }
   $("#logout").addEventListener("click", () => { forget(); location.reload(); });
 
-  fetch("sealed.json", { cache: "no-store" }).then((r) => {
-    if (r.status === 404) throw new Error("Пароль для админки ещё не задан: добавьте секрет ADMIN_PASSWORD в настройках репозитория.");
-    if (!r.ok) throw new Error("Не удалось загрузить данные: " + r.status);
-    return r.json();
-  }).then(async (box) => {
+  loadSealed("sealed-main.json").then(async (box) => {
     const saved = savedPassword();
     if (saved) {
       try { return showData(await unseal(box, saved), saved); } catch (e) { forget(); }  // пароль сменили
@@ -695,7 +718,20 @@ td.nowrap { white-space: nowrap; }
       $("#bot").innerHTML = `<p class="quiet">Данных о подписчиках пока нет: они появятся после следующего часового обновления.</p>`;
     }
 
-    renderCrm(data.crm || [], now, data.crm_api);
+    // CRM заведений (6 000+ строк) — отдельным файлом, грузим при первом открытии вкладки
+    let crmLoaded = false;
+    const loadCrm = async () => {
+      $("#crm-count").textContent = "Загружаю заведения…";
+      let rows;
+      try {
+        rows = data.crm || await unseal(await loadSealed(data.crm_sealed), adminPassword);
+      } catch (e) {
+        crmLoaded = false;
+        $("#crm-count").textContent = `Не удалось загрузить заведения (${e.message}). Откройте вкладку ещё раз.`;
+        return;
+      }
+      renderCrm(rows, now, data.crm_api);
+    };
     let jobsLoaded = false, empLoaded = false, funnelLoaded = false, skLoaded = false, loginsLoaded = false, chatsLoaded = false, botLoaded = false, surveyLoaded = false;
     // Жалобы грузим сразу: число новых видно на вкладке, не открывая её
     if (data.reports_api) renderReports(data.reports_api);
@@ -709,6 +745,7 @@ td.nowrap { white-space: nowrap; }
       if (b.dataset.tab === "logins" && !loginsLoaded && data.logins_api) { loginsLoaded = true; renderLogins(data.logins_api); }
       if (b.dataset.tab === "survey" && !surveyLoaded && data.survey_api) { surveyLoaded = true; renderSurvey(data.survey_api); }
       if (b.dataset.tab === "jobs" && !jobsLoaded && data.jobs_api) { jobsLoaded = true; renderJobs(data.jobs_api, data.cities || {}); }
+      if (b.dataset.tab === "crm" && !crmLoaded) { crmLoaded = true; loadCrm(); }
       if (b.dataset.tab === "emp" && !empLoaded && data.employers_api) { empLoaded = true; renderEmployers(data.employers_api, data.cities || {}, data.crm_api); }
     }));
 

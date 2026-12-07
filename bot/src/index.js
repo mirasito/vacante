@@ -60,6 +60,10 @@ const PROFILE_DOWN = "Профиль сейчас недоступен, попр
 // Кнопка «Записать кружок» в приложении открывает чат с ботом командой /start video
 const VIDEO_START = /^\/start(@\w+)?\s+video$/;
 
+// Ссылка из нашего письма работодателю из канала: сводка по его вакансиям каждый день (server/src/employer-cabinet.ts)
+const OTK_START = /^\/start(@\w+)?\s+otk_\d{1,9}-[0-9a-f]{20}$/;
+const DIGEST_DOWN = "Сводка сейчас недоступна, попробуйте через несколько минут.";
+
 // Отклики и напоминания списком: они хранятся в профиле, поэтому отвечает сервер
 // Профиль работодателя /company тоже на сервере: там CRM работодателей и их заведения (server/src/crm-bot.ts)
 const SERVER_COMMAND = /^\/(otkliki|napominaniya|company)(@\w+)?$/;
@@ -149,13 +153,13 @@ async function handle(update, env, ctx) {
     // Обычное видео сервер берёт, только если у человека есть профиль (подскажет записать кружок),
     // иначе оно остаётся боту
     const text = (m.text || "").trim();
-    const command = VIDEO_START.test(text) || SERVER_COMMAND.test(text);
+    const command = VIDEO_START.test(text) || SERVER_COMMAND.test(text) || OTK_START.test(text);
     const answer = !!text && SERVER_REPLY.test(m.reply_to_message?.text || "");
     const profile = !!m.video_note || command || answer;
     if (command) await endDialog(env, m.chat.id); // команда прерывает анкету или отклик, как любая другая
     if (m.contact || m.video || profile) {
       if (await relayToServer(env, update)) return;
-      if (profile) return send(env, m.chat.id, PROFILE_DOWN);
+      if (profile) return send(env, m.chat.id, OTK_START.test(text) ? DIGEST_DOWN : PROFILE_DOWN);
     }
     return onMessage(m, env);
   }
@@ -163,7 +167,8 @@ async function handle(update, env, ctx) {
   if (!q || !q.message) return;
   const data = q.data || "";
   // Кнопки под сообщениями сервера: о кружке («Убрать из профиля») и под напоминаниями
-  if (data.startsWith("v:") || data.startsWith("r:") || data.startsWith("c:")) {
+  // и «Не присылать сводку» под сводкой работодателю («es:…», server/src/employer-cabinet.ts)
+  if (data.startsWith("v:") || data.startsWith("r:") || data.startsWith("c:") || data.startsWith("es:")) {
     if (await relayToServer(env, update)) return;
     return answerCallback(env, q, PROFILE_DOWN);
   }

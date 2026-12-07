@@ -32,7 +32,7 @@ from vacante.localtime import LOCAL
 from vacante.models import Vacancy
 from vacante.parse import CATEGORIES, CITIES
 from vacante.site import appfeed, i18n
-from vacante.site.admin import admin_data, seal
+from vacante.site.admin import admin_data, seal_admin
 from vacante.store import EMPLOYER_DAYS, days_on_site, load_vacancies
 
 HERE = Path(__file__).parent
@@ -907,8 +907,8 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     (out / "admin" / "index.html").write_text(env.get_template("admin.html").render(path="admin", page="admin"),
                                               "utf-8")
     if admin_password:
-        sealed = seal(admin_data(data_dir, vacancies, tg_channels, now), admin_password)
-        (out / "admin" / "sealed.json").write_text(json.dumps(sealed), "utf-8")
+        for name, box in seal_admin(admin_data(data_dir, vacancies, tg_channels, now), admin_password).items():
+            (out / "admin" / name).write_text(json.dumps(box), "utf-8")
     (out / "robots.txt").write_text(robots_txt(base_url, root), "utf-8")
     # sitemap.xml — то, что ждём в индексе Google (его отправляет seo.yml, на него ссылается robots.txt);
     # sitemap-all.xml — все страницы: по ней update.yml находит новые и снятые адреса для IndexNow (Bing и др.)

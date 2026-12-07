@@ -1,0 +1,72 @@
+# Кто откликнулся с профилем на вакансии работодателя — для писем работодателям «вот кто вам откликнулся»
+# (Мирас 07.12). Только чтение: заходит на сервер ключом выкладки, sqlite3 -readonly, запрос
+# server/deploy/applicants.sql. Там имена и телефоны соискателей, поэтому в лог идёт ОДНА зашифрованная строка:
+# её открывает только владелец закрытого ключа (vacante.write_employers.unseal). Открытый ключ — в поле key
+# (Run workflow) или, при пуше в ветку claude/**, в файле server/deploy/applicants.pub.
+name: Отклики работодателям
+
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: "Открытый ключ X25519 ассистента, base64 (write_employers.keypair)"
+        required: true
+      since:
+        description: "Контакты с какого дня (ГГГГ-ММ-ДД)"
+        default: "2026-11-27"
+      min:
+        description: "Сколько контактов у работодателя не меньше"
+        default: "10"
+      employers:
+        description: "Ещё работодатели из CRM: id через запятую (необязательно)"
+        default: ""
+  push:
+    branches: ["claude/**"]
+    paths: ["server/deploy/applicants.pub"]
+
+permissions:
+  contents: read
+
+jobs:
+  applicants:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SERVER_HOST: ${{ secrets.SERVER_HOST }}
+      SERVER_PASSWORD: ${{ secrets.SERVER_PASSWORD }}
+      SERVER_SECRET: ${{ secrets.SERVER_SECRET }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      KEY: ${{ inputs.key }}
+      SINCE: ${{ inputs.since || '2026-11-27' }}
+      MIN: ${{ inputs.min || '10' }}
+      EMPLOYERS: ${{ inputs.employers }}
+      KEYS: ${{ github.workspace }}/.keys
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Проверить поля
+        run: |
+          if [ -z "$KEY" ]; then KEY=$(tr -d '[:space:]' < server/deploy/applicants.pub); echo "KEY=$KEY" >> "$GITHUB_ENV"; fi
+          [[ $KEY =~ ^[A-Za-z0-9+/]{43}=$ ]] || { echo "::error::key: открытый ключ X25519 в base64 (44 символа)"; exit 1; }
+          [[ $SINCE =~ ^20[0-9]{2}-[01][0-9]-[0-3][0-9]$ ]] || { echo "::error::since: ГГГГ-ММ-ДД"; exit 1; }
+          [[ $MIN =~ ^[0-9]{1,5}$ ]] || { echo "::error::min: число"; exit 1; }
+          [[ $EMPLOYERS =~ ^[0-9,]*$ ]] || { echo "::error::employers: id через запятую"; exit 1; }
+          [[ $SERVER_HOST =~ ^[A-Za-z0-9.:-]+$ ]] || { echo "::error::Нет секрета SERVER_HOST"; exit 1; }
+      - run: pip install --quiet .
+      - name: Отклики
+        run: |
+          backup_key=$(python server/deploy/keys.py "$KEYS" "$SERVER_HOST")
+          echo "::add-mask::$backup_key"
+          sql=$(sed -e "s/:since/'$SINCE'/g" -e "s/:min/$MIN/g" -e "s/:employers/'$EMPLOYERS'/g" server/deploy/applicants.sql)
+          ssh -i "$KEYS/deploy_ed25519" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 \
+            -o UserKnownHostsFile="$KEYS/known_hosts" -o StrictHostKeyChecking=yes "root@$SERVER_HOST" \
+            "sqlite3 -readonly /var/lib/vacante/vacante.db" <<< "$sql" > "$RUNNER_TEMP/applicants.json"
+          # В лог — только числа и запечатанная строка
+          jq -r '"::notice title=Отклики::работодателей \(.employers | length), вакансий \(.vacancies | length), откликов с профилем \(.applicants | length)"' "$RUNNER_TEMP/applicants.json"
+          echo "SEALED:$(python server/deploy/seal_stdin.py "$KEY" --cabinets < "$RUNNER_TEMP/applicants.json")"
+      - name: Убрать ключи и данные
+        if: always()
+        run: rm -rf "$KEYS" "$RUNNER_TEMP/applicants.json"

@@ -403,7 +403,7 @@ test("разных источников визита и мест кнопки з
   assert.equal(count(s, "SELECT n FROM vacancy_clicks WHERE via = 'v0' AND source = 's0'"), 2);
 
   // Свои метки поток не вытесняет: источники визита, которые определяет сайт, и места кнопок пишутся как есть
-  const SITE_VIAS = ["direct", "other", "google", "yandex", "bing", "ddg", "chatgpt", "perplex", "gemini", "copilot", "claude", "tg", "ig", "2gis"];
+  const SITE_VIAS = ["direct", "other", "google", "yandex", "bing", "ddg", "chatgpt", "perplex", "gemini", "copilot", "claude", "tg", "ig", "tiktok", "2gis"];
   for (const via of SITE_VIAS) await beacon(s, { id: "hh-2", kind: "hh", via, s: "web" });
   assert.deepEqual(clicks(s, "vacancy_id = 'hh-2'").map((r) => [r.via, r.source, r.n]), [...SITE_VIAS].sort().map((via) => [via, "web", 1]));
   // tgt и tgc — неделя прямых кнопок под постами (Алматы и Астана для сравнения)

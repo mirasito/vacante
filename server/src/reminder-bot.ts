@@ -985,9 +985,9 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
 
   const [, rawId = "", action = ""] = (q.data ?? "").split(":");
   const r = seeker ? getReminder(db, seeker.id, Number(rawId)) : undefined;
-  // «Не присылать подборку» работает и вечером, когда сама подборка уже закрылась.
+  // «Не присылать подборку» и «Не присылать такие» под «Где вы живёте?» работают и вечером, когда само напоминание закрылось.
   // На вопрос опроса можно ответить и после срока, а «Рассказать подробнее» — после ответа кнопкой
-  const lateOff = (r?.kind === "digest" || r?.kind === "hot") && action === "off";
+  const lateOff = (r?.kind === "digest" || r?.kind === "hot" || r?.kind === "home") && action === "off";
   const lateSurvey = r?.kind === "survey" && surveyOpen(r, now);
   if (!r || (!isActive(r, now) && !lateOff && !lateSurvey)) {
     await answer(t.stale);

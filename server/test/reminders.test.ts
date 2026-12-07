@@ -809,8 +809,11 @@ test("«Где вы живёте?»: указал дом — не спрашив
   const m = sent[0]!;
   assert.match(String(m.body.text), /^📍 Профильде қай жерде тұратыныңызды көрсетіңіз/);
   assert.deepEqual(buttons(m).map((b) => b.text), ["📍 Тұратын жерімді көрсету", "🔕 Мұндайларды жібермеу"]);
-  // «Не присылать такие»: выключается группа «Профиль» (кружок и дом), больше не спрашиваем
-  await press(m, callbackOf(m, "off"), kk);
+  // «Не присылать такие» и поздно вечером, когда напоминание уже закрылось: выключается группа «Профиль» (кружок и дом)
+  clock = local("2026-11-05", "22:30");
+  await run(clock);
+  const off = await press(m, callbackOf(m, "off"), kk);
+  assert.ok(!off.some((x) => /неактуально|өзекті емес/.test(String(x.body.text))), JSON.stringify(off.map((x) => x.body.text)));
   assert.ok((await reminders(kk)).settings.off.includes("profile"));
   assert.deepEqual(await run(local("2026-11-06", "13:00")), []);
   assert.equal(count(s, "SELECT COUNT(*) AS n FROM reminders WHERE kind = 'home' AND seeker_id = ?", AIGERIM.id), 0);

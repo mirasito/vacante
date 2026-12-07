@@ -22,6 +22,7 @@ export const KINDS = [
   "contact_check",
   "digest",
   "survey",
+  "hot",
 ] as const;
 export type Kind = (typeof KINDS)[number];
 
@@ -32,7 +33,8 @@ export const GROUPS = {
   start: ["start_eve"],
   profile: ["profile"],
   week: ["week"],
-  digest: ["digest"],
+  // «🔥 Новая вакансия» с Про приходит сразу и выключается вместе с подборкой
+  digest: ["digest", "hot"],
   // Опрос (survey.ts): «🔕 Не спрашивать» под вопросом. В приложении такой группы нет
   survey: ["survey"],
 } as const satisfies Record<string, readonly Kind[]>;
@@ -78,10 +80,12 @@ export const WINDOW = { from: 9, to: 21, interviewFrom: 7 };
 /** В бот не больше двух напоминаний в день. */
 export const PER_DAY = 2;
 /**
- * Подборка новых вакансий по профессиям из профиля: раз в день в 11:00, до 20:00 ещё можно отправить.
- * Первая — на следующий день после профиля: в день профиля человек и так листает ленту.
+ * Подборка новых вакансий по профессиям из профиля: до четырёх раз в день, в 9, 12, 15 и 18 часов, каждая ждёт
+ * до следующей (последняя — до конца окна бота). Пустая не уходит. Первая — не раньше чем через три часа
+ * после профиля: в первые часы человек и так листает ленту. До 07.12 подборка была одна, в 11:00, и уступала
+ * другим подсказкам: из ~680 подборок в приложение перешли 6 раз, а на свежую вакансию звонят в первые часы.
  */
-export const DIGEST = { hour: 11, until: 20, fresh: 12 * HOUR };
+export const DIGEST = { hours: [9, 12, 15, 18], fresh: 3 * HOUR };
 
 const ACTIVE: readonly Stage[] = ["liked", "sent", "seen", "invited", "interview", "offer"];
 
@@ -235,16 +239,14 @@ function wanted(db: Db, seekerId: number, now: number): Wanted[] {
       out.push({ key: "profile", kind: "profile", application_id: null, due: firstSent + DAY_MS, expires: firstSent + 4 * DAY_MS, late: 3 * DAY_MS });
     }
     // Подборка вакансий: каждый день, пока человек не вышел на работу. Пустая (новых по его профессиям нет и
-    // в «Моих» ничего не ждёт отклика) не уходит: reminder-bot.ts её отменяет
-    const digestAt = localDayStart(now) + DIGEST.hour * HOUR;
-    if (seeker.profile && created <= digestAt - DIGEST.fresh && !apps.some((a) => a.stage === "hired")) {
-      out.push({
-        key: `digest:${localDay(digestAt)}`,
-        kind: "digest",
-        application_id: null,
-        due: digestAt,
-        expires: localDayStart(now) + DIGEST.until * HOUR,
-        late: (DIGEST.until - DIGEST.hour) * HOUR,
+    // в «Мои» ничего не ждёт отклика) не уходит: reminder-bot.ts её отменяет
+    if (seeker.profile && !apps.some((a) => a.stage === "hired")) {
+      const day = localDayStart(now);
+      DIGEST.hours.forEach((hour, i) => {
+        const due = day + hour * HOUR;
+        const expires = day + (DIGEST.hours[i + 1] ?? WINDOW.to) * HOUR;
+        if (created > due - DIGEST.fresh) return;
+        out.push({ key: `digest:${localDay(due)}:${String(hour).padStart(2, "0")}`, kind: "digest", application_id: null, due, expires, late: expires - due });
       });
     }
     // Опрос (survey.ts): один вопрос за волну, не раньше чем через FRESH_DAYS после профиля. В первый день волны — с 10:00
@@ -280,7 +282,8 @@ export function planReminders(db: Db, seekerId: number, now: number): void {
   const at = iso(now);
   tx(db, () => {
     const existing = db
-      .prepare("SELECT id, key, status, closed_by FROM reminders WHERE seeker_id = ? AND key IS NOT NULL")
+      // «🔥 Новая вакансия» заводит reminder-bot.ts по ленте (planHot), здесь её не трогаем
+      .prepare("SELECT id, key, status, closed_by FROM reminders WHERE seeker_id = ? AND key IS NOT NULL AND kind != 'hot'")
       .all(seekerId) as { id: number; key: string; status: Status; closed_by: string | null }[];
     const known = new Map(existing.map((r) => [r.key, r]));
     const keep = new Set(want.map((w) => w.key));
@@ -486,7 +489,7 @@ export function listReminders(db: Db, seekerId: number, now: number): { reminder
   expire(db, now, seekerId);
   const rows = db
     .prepare(
-      `SELECT * FROM reminders WHERE seeker_id = ? AND kind NOT IN ('digest', 'survey') AND coalesce(key, '') NOT LIKE '${DAY1}%' AND (
+      `SELECT * FROM reminders WHERE seeker_id = ? AND kind NOT IN ('digest', 'survey', 'hot') AND coalesce(key, '') NOT LIKE '${DAY1}%' AND (
          (status IN ('waiting', 'sent') AND (expires_at IS NULL OR expires_at > ?))
          OR (updated_at >= ? AND NOT (status = 'dismissed' AND closed_by = 'system'))
        ) ORDER BY due_at`,

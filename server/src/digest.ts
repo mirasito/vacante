@@ -1,8 +1,8 @@
-// Подборка новых вакансий для напоминания «digest» (reminder-bot.ts): раз в день в бот приходят новые вакансии
-// по профессиям из профиля, ближние к дому первыми. Вакансии сервер берёт из той же открытой ленты, что читает
-// телефон: vacante.kz/app/data/<город>.json и файлы профессий app/data/<город>/<ключ>.json
-// (vacante/site/appfeed.py). Наружу при этом ничего о человеке не уходит: город и профессии — только в адресе
-// общего файла, одного на всех.
+// Подборка новых вакансий для напоминания «digest» (reminder-bot.ts): до четырёх раз в день в бот приходят новые
+// вакансии по профессиям из профиля, ближние к дому первыми, а вакансия с Про — сразу («🔥 Новая вакансия», hot).
+// Вакансии сервер берёт из той же открытой ленты, что читает телефон: vacante.kz/app/data/<город>.json и файлы
+// профессий app/data/<город>/<ключ>.json (vacante/site/appfeed.py). Наружу при этом ничего о человеке не уходит:
+// город и профессии — только в адресе общего файла, одного на всех.
 import { createHash } from "node:crypto";
 
 import { distanceKm, type Point } from "./geo.ts";
@@ -32,7 +32,7 @@ export interface Picked {
 export const NEAR_KM = 5;
 /** Вакансий кнопками под сообщением. */
 export const SHOW = 5;
-/** Ленту города не берём чаще: подборки уходят пачкой в 11:00, файл один на всех в городе. */
+/** Ленту города не берём чаще: подборки уходят пачкой в свои часы, файл один на всех в городе. */
 const TTL = 20 * 60_000;
 
 // Кеш на функцию fetch: в тестах у каждого сервера своя
@@ -76,6 +76,10 @@ export async function cityFeed(fetcher: typeof fetch, siteUrl: string, city: str
   return [...seen.values()];
 }
 
+/** Сколько километров от дома до работы, если известны и дом, и точная точка работы. */
+export const distanceTo = (home: Point | null, item: FeedItem): number | null =>
+  home && typeof item.lat === "number" && typeof item.lon === "number" && !item.approx ? distanceKm(home, { lat: item.lat, lon: item.lon }) : null;
+
 /**
  * Новые с `since` вакансии по профессиям человека, кроме тех, что уже есть в его откликах:
  * «🔥 Срочно» первыми, дальше ближние к дому, дальше свежие.
@@ -87,13 +91,7 @@ export function pickNew(
   const roles = new Set(o.roles);
   const picked = items
     .filter((v) => Date.parse(v.posted_at) > o.since && !o.skip.has(v.id) && rolesOf(v.title).some((r) => roles.has(r)))
-    .map((item) => ({
-      item,
-      km:
-        o.home && typeof item.lat === "number" && typeof item.lon === "number" && !item.approx
-          ? distanceKm(o.home, { lat: item.lat, lon: item.lon })
-          : null,
-    }));
+    .map((item) => ({ item, km: distanceTo(o.home, item) }));
   const near = (p: Picked) => (p.km !== null && p.km <= NEAR_KM ? 1 : 0);
   return picked.sort(
     (a, b) => Number(!!b.item.top) - Number(!!a.item.top) || near(b) - near(a) || Date.parse(b.item.posted_at) - Date.parse(a.item.posted_at),

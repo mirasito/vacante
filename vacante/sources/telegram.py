@@ -22,6 +22,16 @@ BASE_URL = "https://t.me/s/{channel}"
 USER_AGENT = "Mozilla/5.0 (compatible; vacante.kz-bot/0.1; +https://vacante.kz)"
 
 
+class NoFeed(Exception):
+    """На t.me/s/<канал> нет ленты постов: превью канала выключено, канал закрыт, удалён или сменил адрес.
+    Без этой ошибки такой канал выглядел бы просто молчащим."""
+
+
+def has_feed(html: str) -> bool:
+    """Есть ли на странице лента постов (хотя бы один пост, даже без текста)."""
+    return 'data-post="' in html
+
+
 def parse_channel_page(html: str, channel: str, default_city: str | None = None) -> list[RawPost]:
     """Достаёт посты из HTML страницы t.me/s/<канал>. Посты без текста пропускаются."""
     soup = BeautifulSoup(html, "lxml")
@@ -72,6 +82,8 @@ def fetch_channel(
         params = {"before": before} if before else None
         resp = client.get(BASE_URL.format(channel=channel), params=params)
         resp.raise_for_status()
+        if before is None and not has_feed(resp.text):
+            raise NoFeed(channel)
         page = parse_channel_page(resp.text, channel, default_city)
         if not page:
             break

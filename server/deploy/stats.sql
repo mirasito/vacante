@@ -402,9 +402,9 @@ SELECT week, days, site_direct, site_out, app_sent, site_direct + site_out + app
   FROM weeks w
 ) ORDER BY week;
 
-SELECT '--- нажатия по источнику визита с периода (кнопки сайта; via — откуда человек пришёл на сайт; total — без miss) ---' AS '';
+SELECT '--- нажатия по источнику визита с периода (кнопки сайта; via — откуда человек пришёл на сайт; total — без miss; ig и map — ссылки заведения «Instagram» и «в 2ГИС», в total не входят) ---' AS '';
 SELECT coalesce(nullif(via, ''), '—') AS via,
-  SUM(CASE WHEN kind <> 'miss' THEN n ELSE 0 END) AS total,
+  SUM(CASE WHEN kind NOT IN ('miss', 'ig', 'map') THEN n ELSE 0 END) AS total,
   SUM(CASE WHEN kind = 'wa' THEN n ELSE 0 END) AS wa,
   SUM(CASE WHEN kind = 'call' THEN n ELSE 0 END) AS call,
   SUM(CASE WHEN kind = 'tg' THEN n ELSE 0 END) AS tg,
@@ -415,7 +415,9 @@ SELECT coalesce(nullif(via, ''), '—') AS via,
   SUM(CASE WHEN kind = 'take' THEN n ELSE 0 END) AS take,
   SUM(CASE WHEN kind = 'app' THEN n ELSE 0 END) AS app,
   SUM(CASE WHEN kind = 'pf' THEN n ELSE 0 END) AS pf,
-  SUM(CASE WHEN kind = 'miss' THEN n ELSE 0 END) AS miss
+  SUM(CASE WHEN kind = 'miss' THEN n ELSE 0 END) AS miss,
+  SUM(CASE WHEN kind = 'ig' THEN n ELSE 0 END) AS ig,
+  SUM(CASE WHEN kind = 'map' THEN n ELSE 0 END) AS map
 FROM vacancy_clicks WHERE day >= :since AND source = 'web' GROUP BY 1 ORDER BY 2 DESC, 1;
 
 -- Контакты по вакансиям из трёх мест в одном виде: нажатия на сайте и отклики без профиля из приложения
@@ -423,7 +425,7 @@ FROM vacancy_clicks WHERE day >= :since AND source = 'web' GROUP BY 1 ORDER BY 2
 -- способ отклика переведён в тот же вид, with_profile = 1). Отклики с профилем добавлены, чтобы в списки
 -- попадали и вакансии, на которые откликаются из каналов: там кнопка ведёт сразу в приложение, мимо сайта.
 CREATE TEMP VIEW touches AS
-  SELECT day, vacancy_id, kind, n, 0 AS with_profile FROM vacancy_clicks WHERE kind <> 'miss'
+  SELECT day, vacancy_id, kind, n, 0 AS with_profile FROM vacancy_clicks WHERE kind NOT IN ('miss', 'ig', 'map')
   UNION ALL
   SELECT date(a.sent_at, '+5 hours'), a.vacancy_id,
     CASE a.method WHEN 'whatsapp' THEN 'wa' WHEN 'telegram' THEN 'tg' WHEN 'call' THEN 'call' WHEN 'hh' THEN 'hh' WHEN 'bot' THEN 'bot' ELSE 'orig' END,
@@ -471,6 +473,10 @@ SELECT '--- все нажатия по неделям: где кнопка (sour
 SELECT date(day, 'weekday 0', '-6 days') AS week, source, kind, SUM(n) AS n FROM vacancy_clicks
 GROUP BY 1, 2, 3 ORDER BY 1, 2, 4 DESC;
 
+SELECT '--- ссылки заведения «Instagram» (ig) и «в 2ГИС» (map) на странице вакансии и в карточке заведения в приложении, по дням и месту (с 07.12) ---' AS '';
+SELECT day, source, kind, SUM(n) AS n, COUNT(DISTINCT vacancy_id) AS vacancies FROM vacancy_clicks
+WHERE kind IN ('ig', 'map') AND day >= date('now', '+5 hours', '-30 days') GROUP BY 1, 2, 3 ORDER BY 1, 2, 3;
+
 SELECT '--- нажатия людей, пришедших на сайт из Instagram (ig) и 2ГИС (2gis), по дням ---' AS '';
 SELECT day, via, kind, SUM(n) AS n FROM vacancy_clicks WHERE via IN ('ig', '2gis') GROUP BY 1, 2, 3 ORDER BY 1;
 
@@ -506,9 +512,10 @@ SELECT vkind, COUNT(*) AS employers, SUM(applies) AS applies, SUM(with_link) AS 
   SUM(answered > 0) AS employers_answered, SUM(invited > 0) AS employers_invited_by_seeker, SUM(hired > 0) AS employers_hired
 FROM emp_sum GROUP BY vkind ORDER BY 2 DESC;
 
-SELECT '--- работодатели, которым ушёл отклик со ссылкой на профиль: каждый (opened — сколько откликов открыл, views — открытий всего, phone — «Показать телефон», page — ответил на странице, invited/closed — что отметил соискатель) ---' AS '';
-SELECT substr(employer, 1, 36) AS employer, vkind, vacancies, applies, with_link, opened, views, phone, answered AS page, invited, closed, first, last
-FROM emp_sum WHERE with_link > 0 ORDER BY opened > 0 DESC, applies DESC, employer LIMIT 200;
+SELECT '--- работодатели, которым ушёл отклик со ссылкой на профиль, каждый: сначала кто открывал (opened — сколько откликов открыл, views — открытий всего, phone — «Показать телефон», page — ответил на странице, invited/closed — что отметил соискатель; vacancy — одна из его вакансий, vacante.kz/v/<id>/) ---' AS '';
+SELECT substr(employer, 1, 36) AS employer, vkind, vacancies, applies, with_link, opened, views, phone, answered AS page, invited, closed, first, last,
+  (SELECT MIN(a.vacancy_id) FROM emp_apps a WHERE a.ekey = emp_sum.ekey) AS vacancy
+FROM emp_sum WHERE with_link > 0 OR opened > 0 ORDER BY opened > 0 DESC, opened DESC, applies DESC, employer LIMIT 250;
 
 SELECT '--- работодатели: отклики без ссылки (hh.kz, звонок, пост) — сколько работодателей и откликов ---' AS '';
 SELECT vkind, coalesce(method, '—') AS method, COUNT(DISTINCT ekey) AS employers, COUNT(*) AS applies, SUM(invited) AS invited, SUM(closed) AS closed

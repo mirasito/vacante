@@ -271,6 +271,21 @@ export const sendSheetStep = (
     () => undefined,
   );
 
+/**
+ * Переход по ссылке заведения «Instagram» или «2ГИС» в карточке заведения: тот же маячок /hit, что у сайта
+ * (server/src/go.ts), с местом кнопки app. Только число за день по вакансии, без человека. Ответ не читаем.
+ */
+export const sendVenueHit = (vacancyId: string, kind: 'ig' | 'map'): void => {
+  fetch(`${API_URL}/hit`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ id: vacancyId, kind, s: 'app' }),
+    // Простой запрос без проверки CORS, как sendBeacon на сайте: ответ 204 без заголовков CORS нам не нужен
+    mode: 'no-cors',
+    keepalive: true,
+  }).catch(() => undefined);
+};
+
 /** Ответы карточки «Что помешало откликнуться?» (APP_SEGMENTS в server/src/survey.ts). */
 export type SheetCloseAnswer = 'not_fit' | 'no_answer' | 'what_write' | 'no_whatsapp' | 'later';
 

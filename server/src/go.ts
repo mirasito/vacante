@@ -28,8 +28,12 @@ const CHANNEL_VACANCY = /^([A-Za-z]\w{3,31})-(\d{1,10})$/;
 const KINDS = { wa: "whatsapp", call: "phone", tg: "telegram" } as const;
 type Kind = keyof typeof KINDS;
 const SOURCE_RE = /^[a-z0-9]{1,8}$/;
-/** Переходы, о которых сообщает маячок сайта. Какая кнопка какого вида, решает сайт (data-kind). */
-const HIT_KINDS = ["hh", "olx", "orig", "app", "pf", "bot", "take"] as const;
+/**
+ * Переходы, о которых сообщает маячок сайта. Какая кнопка какого вида, решает сайт (data-kind).
+ * ig и map — ссылки заведения «Instagram» и «в 2ГИС» на странице вакансии и в карточке заведения в приложении
+ * (с 07.12): это не контакт с работодателем, поэтому в North Star и «контакты по вакансиям» они не входят.
+ */
+const HIT_KINDS = ["hh", "olx", "orig", "app", "pf", "bot", "take", "ig", "map"] as const;
 /** Вид нажатия по вакансии (vacancy_clicks.kind). */
 export type ClickKind = Kind | "miss" | (typeof HIT_KINDS)[number];
 /** id вакансии на сайте: <канал>-<номер поста>, hh-…, olx-… или bot-…. */

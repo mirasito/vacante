@@ -9,7 +9,7 @@ import { Icon } from './icons';
 import { openUrl } from './platform';
 import type { Colors } from './theme';
 import type { Lang, Vacancy } from './types';
-import { venueReviews, type VenueReviews } from './server';
+import { sendVenueHit, venueReviews, type VenueReviews } from './server';
 import { Button } from './ui';
 import { V } from './v2texts';
 import { Avatar } from './VacancyCard';
@@ -66,10 +66,32 @@ export function VenueView(props: { v: Vacancy; all: Vacancy[]; lang: Lang; c: Co
       {links ? (
         <View style={styles.links}>
           {links.instagram ? (
-            <Button c={c} small ghost icon="link" label="Instagram" onPress={() => openUrl(`https://instagram.com/${links.instagram}`)} />
+            <Button
+              c={c}
+              small
+              ghost
+              icon="link"
+              label="Instagram"
+              onPress={() => {
+                sendVenueHit(v.id, 'ig');
+                openUrl(`https://instagram.com/${links.instagram}`);
+              }}
+            />
           ) : null}
           {links.website ? <Button c={c} small ghost icon="link" label={t.site} onPress={() => openUrl(links.website!)} /> : null}
-          {links.gis ? <Button c={c} small ghost icon="map" label={t.gis} onPress={() => openUrl(links.gis!)} /> : null}
+          {links.gis ? (
+            <Button
+              c={c}
+              small
+              ghost
+              icon="map"
+              label={t.gis}
+              onPress={() => {
+                sendVenueHit(v.id, 'map');
+                openUrl(links.gis!);
+              }}
+            />
+          ) : null}
         </View>
       ) : null}
       {reviews?.stars ? (

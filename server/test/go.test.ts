@@ -275,7 +275,7 @@ test("нажатия роботов и превью по вакансиям не
 
 test("маячок /hit считает переходы с сайта по вакансии, виду и источнику визита", async () => {
   const { s } = await server();
-  for (const kind of ["hh", "olx", "orig", "app", "pf", "bot", "take"]) {
+  for (const kind of ["hh", "olx", "orig", "app", "pf", "bot", "take", "ig", "map"]) {
     const r = await beacon(s, { id: "hh-139501020", kind, via: "chatgpt", s: "web" });
     assert.equal(r.status, 204, kind);
     assert.equal(r.text, "");
@@ -290,6 +290,8 @@ test("маячок /hit считает переходы с сайта по ва�
     row("hh-139501020", "app", "chatgpt", "web", 1),
     row("hh-139501020", "bot", "chatgpt", "web", 1),
     row("hh-139501020", "hh", "chatgpt", "web", 2),
+    row("hh-139501020", "ig", "chatgpt", "web", 1),
+    row("hh-139501020", "map", "chatgpt", "web", 1),
     row("hh-139501020", "olx", "chatgpt", "web", 1),
     row("hh-139501020", "orig", "chatgpt", "web", 1),
     row("hh-139501020", "pf", "chatgpt", "web", 1),

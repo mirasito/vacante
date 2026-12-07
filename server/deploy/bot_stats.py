@@ -131,6 +131,15 @@ QUERIES = [
      "COUNT(DISTINCT CASE WHEN EXISTS (SELECT 1 FROM applications a WHERE a.job_id = jobs.id) THEN employer_chat END) AS got_apply, "
      "(SELECT COUNT(*) FROM (SELECT employer_chat FROM jobs WHERE approved_at IS NOT NULL GROUP BY 1 HAVING COUNT(*) > 1)) AS repeat "
      "FROM jobs"),
+    ("заходы работодателей в кабинет по дням (UTC+5, с 07.12): людей / открытий / нажатий «Отклики»",
+     "SELECT day, COUNT(*) AS people, SUM(opens) AS opens, SUM(apps) AS apps FROM cabinet_visits WHERE day >= ? "
+     "GROUP BY 1 ORDER BY 1"),
+    ("заходы в кабинет по вакансиям, которые дошли до сайта (с 07.12): последний заход работодателя, дней с заходом, "
+     "нажатий «Отклики». Без имён и Telegram id",
+     "SELECT j.id, j.kind, j.status, (SELECT MAX(day) FROM cabinet_visits c WHERE c.chat_id = j.employer_chat) AS last_visit, "
+     "(SELECT COUNT(*) FROM cabinet_visits c WHERE c.chat_id = j.employer_chat) AS days, "
+     "(SELECT coalesce(SUM(apps), 0) FROM cabinet_visits c WHERE c.chat_id = j.employer_chat) AS apps_pressed "
+     "FROM jobs j WHERE j.approved_at IS NOT NULL ORDER BY j.id"),
     ("начатые диалоги сейчас", "SELECT mode, COUNT(*) AS n FROM dialogs GROUP BY mode"),
 ]
 

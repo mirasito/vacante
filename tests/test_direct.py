@@ -139,10 +139,10 @@ def test_paid_top_goes_first_on_site_and_stays_past_max_age(tmp_path):
     build(tmp_path / "data", tmp_path / "out", now=NOW)
     listing = (tmp_path / "out" / "almaty" / "index.html").read_text("utf-8")
     assert listing.index("/v/bot-8/") < listing.index("/v/bot-7/")  # старше, но оплачена
-    assert listing.count("🔥 Срочно") == 1 and 'class="card top"' in listing
+    assert listing.count("</svg> Срочно") == 1 and 'class="card top"' in listing
     # Когда «Срочно» кончилось, вакансия снова обычная
     build(tmp_path / "data", tmp_path / "out", now=datetime(2026, 11, 4, tzinfo=timezone.utc))
-    assert "🔥 Срочно" not in (tmp_path / "out" / "almaty" / "index.html").read_text("utf-8")
+    assert "</svg> Срочно" not in (tmp_path / "out" / "almaty" / "index.html").read_text("utf-8")
 
 
 def test_paid_top_is_posted_again_once_per_payment(tmp_path):

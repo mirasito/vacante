@@ -155,7 +155,10 @@ export function Retry({ c, lang, onRetry, text }: { c: Colors; lang: Lang; onRet
   return (
     <View style={styles.center}>
       <Text style={[styles.note, { color: c.quiet }]}>{text ?? i18n.t(lang, 'error')}</Text>
-      <Button c={c} label={i18n.t(lang, 'retry')} onPress={onRetry} />
+      {/* Обёртка: у Button flexGrow 1, и в столбце styles.center кнопка растягивалась на весь экран в высоту */}
+      <View style={styles.retry}>
+        <Button c={c} label={i18n.t(lang, 'retry')} onPress={onRetry} />
+      </View>
     </View>
   );
 }
@@ -504,6 +507,7 @@ export const styles = StyleSheet.create({
   skipText: { fontSize: 15, fontWeight: '700' },
   row: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 },
+  retry: { width: '100%', maxWidth: 320 },
   big: { fontSize: 48 },
   h1: { fontSize: 26, fontWeight: '800', letterSpacing: -0.4, lineHeight: 30, paddingHorizontal: 20, marginBottom: 12 },
   h2: { fontSize: 20, fontWeight: '800', letterSpacing: -0.3, textAlign: 'center' },

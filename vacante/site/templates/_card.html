@@ -4,10 +4,10 @@
     <span class="age">{{ age(v) }}</span>
   </div>
   {% set place = venue(v) %}
-  {% if v.employer %}<div class="employer">{% if place and place.avatar %}<img class="avatar" src="{{ root }}/venues/{{ place.avatar }}" alt="" width="28" height="28" loading="lazy">{% else %}{% set ch = initial(v.employer) %}<span class="avatar initial" style="background:{{ ch[1] }}" aria-hidden="true">{{ ch[0] }}</span>{% endif %}{{ v.employer }}</div>{% endif %}
+  {% if v.employer %}<div class="employer">{% if place and place.avatar %}<img class="avatar" src="{{ root }}/venues/{{ place.avatar }}" alt="" width="28" height="28" loading="lazy">{% else %}{% set ch = initial(v.employer, v.category) %}<span class="avatar initial" style="background:{{ ch[1] }}" aria-hidden="true">{{ ch[0] }}</span>{% endif %}{{ v.employer }}</div>{% endif %}
   <div class="meta">{{ city_name(v.city) }}{% if v.schedule %} · {{ v.schedule }}{% endif %}</div>
   <div class="pills">
-    {% if top(v) %}<span class="pill top-pill">{{ t("🔥 Срочно") }}</span>{% endif %}
+    {% if top(v) %}<span class="pill top-pill">{{ t("🔥 Срочно") | iconize }}</span>{% endif %}
     {% if v.source == "bot" %}<span class="pill direct-pill">{{ t("От работодателя") }}</span>{% endif %}
     {% set s = salary_label(v) %}
     {% if s %}<span class="pill salary">{{ s }}</span>{% endif %}

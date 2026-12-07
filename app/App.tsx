@@ -164,7 +164,7 @@ async function reportOpen(source: string | undefined) {
 // Значок на экран телефона предлагаем один раз, когда человек уже полистал ленту
 const HOME_AFTER = 5;
 
-// Шрифт Manrope в вебе и Mini App
+// Шрифт Onest в вебе и Mini App (design-system/vacante)
 loadWebFont();
 
 export default function App() {

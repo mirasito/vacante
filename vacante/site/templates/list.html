@@ -23,10 +23,10 @@
   <div class="chips">
     {# Та же карта, что «На карте» над списком: здесь её видно сразу, рядом с поиском. Первой в ряду: на телефоне
        обе кнопки в ширину не помещаются, и карта второй была видна только наполовину #}
-    {% if has_map %}<button type="button" id="map-chip" class="chip map-chip" hidden>🗺 {{ t("Вакансии на карте") }}</button>{% endif %}
+    {% if has_map %}<button type="button" id="map-chip" class="chip map-chip" hidden>{{ icon("map") }} {{ t("Вакансии на карте") }}</button>{% endif %}
     {% if show_shifts %}
     <nav aria-label="{{ t("Подработка и смены") }}">
-      <a class="chip shifts{% if shifts_page %} on{% endif %}"{% if shifts_page %} aria-current="page"{% endif %} href="{{ home }}/{% if city %}{{ city }}/{% endif %}{% if not shifts_page %}{{ SHIFTS }}/{% endif %}">⚡ {{ t("Подработка и смены") }}</a>
+      <a class="chip shifts{% if shifts_page %} on{% endif %}"{% if shifts_page %} aria-current="page"{% endif %} href="{{ home }}/{% if city %}{{ city }}/{% endif %}{% if not shifts_page %}{{ SHIFTS }}/{% endif %}">{{ icon("zap") }} {{ t("Подработка и смены") }}</a>
     </nav>
     {% endif %}
   </div>
@@ -83,7 +83,7 @@
 {% if has_map %}
 <div id="views" class="views" role="group" aria-label="{{ t("Как показать вакансии") }}" hidden>
   <button type="button" id="as-list" aria-pressed="true">{{ t("Списком") }}</button>
-  <button type="button" id="as-map" aria-pressed="false">🗺 {{ t("На карте") }}</button>
+  <button type="button" id="as-map" aria-pressed="false">{{ icon("map") }} {{ t("На карте") }}</button>
 </div>
 {% endif %}
 </div>

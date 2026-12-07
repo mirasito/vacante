@@ -17,6 +17,7 @@ import { employerView, getEmployer } from "./crm.ts";
 import type { Db } from "./db.ts";
 import { html, raw, type Html } from "./html.ts";
 import { cityName, experienceLabel, phoneLabel, startLabel } from "./labels.ts";
+import { LOGO } from "./logo.ts";
 import { getPhoto, getProfile } from "./seekers.ts";
 import { TelegramError, type Bot } from "./telegram.ts";
 import { dateLabel, dayStartOf, localDay, localHour } from "./time.ts";
@@ -246,42 +247,74 @@ const hasActivity = (s: Summary) => s.applicants.length > 0 || s.vacancies.some(
 
 // ---------- страница кабинета ----------
 
-const STYLE = raw(`:root{--bg:#fff;--ink:#14171a;--quiet:#667085;--line:#e4e7ec;--pill:#f2f4f7;--accent:#1f6feb;--on-accent:#fff;--tg:#229ed9;--note:#fff7e6}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--ink:#f2f4f7;--quiet:#98a2b3;--line:#2a2f37;--pill:#1b1f26;--accent:#4c8dff;--note:#2a2312}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
-main{max-width:720px;margin:0 auto;padding:20px 16px 40px}a{color:var(--accent)}
-h1{font-size:24px;margin:8px 0 2px}h2{font-size:18px;margin:26px 0 8px}.quiet{color:var(--quiet)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.top form{margin:0}.link{background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-decoration:underline}
-.card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}.card b{font-size:17px}
-.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pill{background:var(--pill);border-radius:10px;padding:3px 9px;font-size:14px}
-.off{opacity:.6}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
-.btn{display:block;flex:1 1 220px;text-align:center;background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:inherit;font-size:16px;font-weight:700;line-height:1.3;padding:12px 14px;border-radius:12px;border:0;cursor:pointer;width:100%}
-.btn svg{vertical-align:-3px;margin-right:8px}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.tg{background:var(--tg)}
-.who{display:flex;gap:12px;border-top:1px solid var(--line);padding:12px 0}.who:first-of-type{border-top:0}
-.who .acts a{margin-right:14px;white-space:nowrap}.ph{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;background:var(--pill)}
-.ph.none{display:flex;align-items:center;justify-content:center;font-size:24px}
+// Стиль по дизайн-системе vacante (design-system/vacante/MASTER.md): графит и бирюза логотипа, шрифт Onest
+// с сайта (font-src https://vacante.kz в CSP), кнопки 48 px, значки вместо эмодзи. Цвета — те же токены, что
+// в design-system/vacante/tokens.css (тест tests/test_design_system.py сверяет главные)
+const STYLE = raw(`@font-face{font-family:Onest;font-style:normal;font-weight:400 800;font-display:swap;src:url(https://vacante.kz/static/fonts/onest-vacante.woff2) format("woff2")}
+:root{color-scheme:light dark;--ink:#1B2023;--quiet:#5C666C;--line:#E3E6E8;--control:#868C95;--bg:#FFFFFF;--surface:#FFFFFF;--soft:#F4F6F7;--accent:#1B2023;--on-accent:#FFFFFF;--brand:#08758C;--pill:#E8F7FB;--hot:#C2410C;--warn:#7A4A08;--warn-soft:#FDF1E1;--focus:#08758C;--tg:#1C7DB5}
+@media (prefers-color-scheme:dark){:root{--ink:#F2F5F6;--quiet:#A3ADB3;--line:#323B40;--control:#78838A;--bg:#1B2023;--surface:#22292D;--soft:#252D31;--accent:#8AF0FF;--on-accent:#1B2023;--brand:#8AF0FF;--pill:#263A40;--warn:#FCD9A0;--warn-soft:#33260F;--focus:#8AF0FF}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:12px 16px 40px}a{color:var(--brand);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.i{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1{font-size:clamp(26px,6vw,32px);line-height:1.15;font-weight:800;letter-spacing:-.01em;margin:12px 0 6px}
+h2{font-size:20px;line-height:1.2;font-weight:700;margin:32px 0 12px}.quiet{color:var(--quiet)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;min-height:48px}
+.logo{display:inline-flex;text-decoration:none;color:var(--ink);font-weight:800}.logo img{height:26px;width:auto;display:block}.logo .on-dark{display:none}
+@media (prefers-color-scheme:dark){.logo .on-light{display:none}.logo .on-dark{display:block}}
+.top form{margin:0;display:flex;align-items:center;gap:4px}
+.link{background:none;border:0;min-height:44px;padding:0 6px;color:var(--brand);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 12px}.card b{font-size:18px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--pill);border-radius:999px;padding:4px 12px;font-size:14px}
+.off{opacity:.65}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;flex:1 1 220px;min-height:48px;text-align:center;background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:inherit;font-size:16px;font-weight:700;line-height:1.25;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;width:100%;transition:filter .16s}
+.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--control);font-weight:600}.btn.ghost:hover{background:var(--soft);filter:none}
+.btn.tg{background:var(--tg);color:#FFFFFF}
+.who{display:flex;gap:12px;border-top:1px solid var(--line);padding:14px 0}.who:first-of-type{border-top:0}
+.who .acts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px}.who .acts a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;white-space:nowrap}
+.ph{width:56px;height:56px;border-radius:16px;object-fit:cover;flex:none;background:var(--soft)}
+.ph.none{display:flex;align-items:center;justify-content:center;color:var(--quiet)}.ph.none .i{width:26px;height:26px}
 .hid{filter:blur(5px);user-select:none}
-.login{border:2px solid var(--accent);border-radius:16px;padding:16px;margin:12px 0}.login b{font-size:18px}
+.login{background:var(--surface);border:2px solid var(--accent);border-radius:20px;padding:18px;margin:16px 0}.login b{font-size:18px}
 .login form{margin:10px 0 0}.login .btn{margin-top:10px}.login form .btn{margin-top:0}
-.mail{display:flex;flex-wrap:wrap;gap:8px}.mail input{flex:1 1 200px;font:inherit;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.mail .btn{flex:1 1 160px;width:auto}.or{text-align:center;margin:10px 0 0;font-size:14px}
-.note{background:var(--note);border-radius:12px;padding:10px 12px;margin:12px 0}
-.people div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 0}.people form{margin:0}
+.mail{display:flex;flex-wrap:wrap;gap:8px}.mail input{flex:1 1 200px;min-height:48px;font:inherit;padding:10px 16px;border-radius:14px;border:1.5px solid var(--control);background:var(--bg);color:var(--ink)}
+.mail .btn{flex:1 1 160px;width:auto}.or{text-align:center;margin:12px 0 0;font-size:14px}
+.note{background:var(--warn-soft);color:var(--ink);border-radius:14px;padding:12px 14px;margin:12px 0}
+.people div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}.people form{margin:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 `);
 
+// Значки страницы кабинета: линии 24×24 в стиле Lucide (лицензия ISC), цвет — currentColor. В сводке бота остаются эмодзи
+const ICON = {
+  phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+  chat: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.4.3 1.6 1.4 2.9 2.5 2.9z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+};
+export const icon = (name: keyof typeof ICON) => raw(`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[name]}</svg>`);
+const logo = () =>
+  LOGO.dark && LOGO.light
+    ? html`<a class="logo" href="https://vacante.kz" aria-label="vacante.kz"><img class="on-light" src="${LOGO.dark}" alt="вакантэ"><img class="on-dark" src="${LOGO.light}" alt=""></a>`
+    : html`<a class="logo" href="https://vacante.kz">vacante.kz</a>`;
+
 function pills(c: Counts): Html {
-  const items: [string, number][] = [
-    ["💬 WhatsApp", c.wa],
-    ["📞 Позвонить", c.call],
-    ["✈️ Telegram", c.tg],
-    ["📄 Открыли пост", c.post],
-    ["👤 С профилем", c.profile],
+  const items: [keyof typeof ICON, string, number][] = [
+    ["chat", "WhatsApp", c.wa],
+    ["phone", "Позвонить", c.call],
+    ["send", "Telegram", c.tg],
+    ["file", "Открыли пост", c.post],
+    ["user", "С профилем", c.profile],
   ];
-  const shown = items.filter(([, n]) => n > 0);
+  const shown = items.filter(([, , n]) => n > 0);
   return shown.length
-    ? html`${shown.map(([label, n]) => html`<span class="pill">${label}: <b>${n}</b></span>`)}`
+    ? html`${shown.map(([name, label, n]) => html`<span class="pill">${icon(name)}${label}: <b>${n}</b></span>`)}`
     : html`<span class="quiet">нажатий не было</span>`;
 }
 
@@ -332,7 +365,7 @@ export function loginBox(key: string, methods: CabinetView["methods"], title: st
   const base = `/e/${key}`;
   return html`<div class="login" id="login"><b>${title}</b>
 <p class="quiet">${hint}</p>
-<form method="post" action="${base}/tg"><button class="btn tg" type="submit">✈️ Войти через Telegram</button></form>
+<form method="post" action="${base}/tg"><button class="btn tg" type="submit">${icon("send")}Войти через Telegram</button></form>
 ${methods.google ? html`<a class="btn ghost" href="${base}/google">${GOOGLE_G}Войти через Google</a>` : ""}
 ${methods.email ? html`<p class="or quiet">или по коду на почту</p><form class="mail" method="post" action="${base}/email"><input type="email" name="email" required maxlength="254" placeholder="Ваша почта" autocomplete="email" inputmode="email"><button class="btn ghost" type="submit">Получить код</button></form>` : ""}
 </div>`;
@@ -348,16 +381,16 @@ const LOGIN_HINT =
 
 function applicantCard(a: Applicant, d: ApplicantDetails | undefined, links: Links): Html {
   const about = d ? [d.roles.join(", "), d.experience ? `опыт: ${d.experience}` : "", d.start ? `выйти может ${d.start}` : ""].filter(Boolean).join(" · ") : "";
-  return html`<div class="who">${d?.photo && a.code ? html`<img class="ph" src="/${a.code}/photo.jpg" alt="" loading="lazy" width="56" height="56">` : html`<span class="ph none">👤</span>`}
+  return html`<div class="who">${d?.photo && a.code ? html`<img class="ph" src="/${a.code}/photo.jpg" alt="" loading="lazy" width="56" height="56">` : html`<span class="ph none">${icon("user")}</span>`}
 <div><b>${nameOf(a)}</b> <span class="quiet">· ${dayName(localDay(Date.parse(a.at)))}</span><br>
 <span class="quiet">Отклик на «${a.title}»</span>${about ? html`<br>${about}` : ""}
-<div class="acts">${a.phone ? html`<a href="tel:${a.phone}">📞 ${phoneLabel(a.phone)}</a><a href="https://wa.me/${a.phone.slice(1)}">💬 WhatsApp</a>` : ""}${a.code ? html`<a href="${links.profile(a.code)}">Профиль и видео</a>` : ""}</div></div></div>`;
+<div class="acts">${a.phone ? html`<a href="tel:${a.phone}">${icon("phone")}${phoneLabel(a.phone)}</a><a href="https://wa.me/${a.phone.slice(1)}">${icon("chat")}WhatsApp</a>` : ""}${a.code ? html`<a href="${links.profile(a.code)}">${icon("user")}Профиль и видео</a>` : ""}</div></div></div>`;
 }
 
 /** До входа: кто и когда откликнулся, без имён и телефонов. */
 const hiddenCard = (a: Applicant) =>
-  html`<div class="who"><span class="ph none">👤</span><div><b class="hid">Имя Фамилия</b> <span class="quiet">· ${dayName(localDay(Date.parse(a.at)))}</span><br>
-<span class="quiet">Отклик на «${a.title}»</span><br><span class="hid">📞 +7 7•• ••• •• ••</span></div></div>`;
+  html`<div class="who"><span class="ph none">${icon("user")}</span><div><b class="hid">Имя Фамилия</b> <span class="quiet">· ${dayName(localDay(Date.parse(a.at)))}</span><br>
+<span class="quiet">Отклик на «${a.title}»</span><br><span class="hid">+7 7•• ••• •• ••</span></div></div>`;
 
 export function cabinetPage(s: Summary, day: string, links: Links & { digest: string; post: string }, view: CabinetView): string {
   const vacancies = s.vacancies.map(
@@ -400,7 +433,7 @@ export function cabinetPage(s: Summary, day: string, links: Links & { digest: st
 <meta property="og:title" content="Кабинет работодателя vacante.kz"><meta property="og:description" content="Ваши вакансии, нажатия и отклики">
 <style>${STYLE}</style></head>
 <body><main>
-<div class="top"><a href="https://vacante.kz">vacante.kz</a>${
+<div class="top">${logo()}${
     view.account
       ? html`<form method="post" action="/e/logout"><input type="hidden" name="k" value="${view.key}"><span class="quiet">${view.account.label} · </span><button class="link" type="submit">Выйти</button></form>`
       : ""
@@ -410,12 +443,12 @@ export function cabinetPage(s: Summary, day: string, links: Links & { digest: st
 ${view.notice ? html`<div class="note">${view.notice}</div>` : ""}
 <h2>Откликнулись с профилем${n ? ` (${n})` : ""}</h2>
 ${people}
-<div class="btns"><a class="btn${view.full ? "" : " ghost"}" href="${links.digest}">📲 Сводка каждый день в Telegram</a><a class="btn ghost" href="${MANAGER}">🔥 Поднять вакансию: «Про»</a></div>
+<div class="btns"><a class="btn${view.full ? "" : " ghost"}" href="${links.digest}">${icon("bell")}Сводка каждый день в Telegram</a><a class="btn ghost" href="${MANAGER}">${icon("flame")}Поднять вакансию: «Про»</a></div>
 <h2>Вакансии (${s.count})</h2>
 ${vacancies.length ? vacancies : html`<p class="quiet">Сейчас вакансий на сайте нет.</p>`}
 ${s.count > s.vacancies.length ? html`<p class="quiet">Показаны ${s.vacancies.length} из ${s.count}.</p>` : ""}
 ${accessList}
-<div class="btns"><a class="btn ghost" href="${links.post}">➕ Разместить вакансию</a><a class="btn ghost" href="${MANAGER}">✉️ Написать менеджеру</a></div>
+<div class="btns"><a class="btn ghost" href="${links.post}">${icon("plus")}Разместить вакансию</a><a class="btn ghost" href="${MANAGER}">${icon("mail")}Написать менеджеру</a></div>
 </main></body></html>`.value;
 }
 
@@ -425,7 +458,7 @@ export function smallPage(title: string, body: Html, refresh = 0): string {
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">${refresh ? html`<meta http-equiv="refresh" content="${refresh}">` : ""}<title>${title} · vacante.kz</title>
 <style>${STYLE}</style></head>
-<body><main><div class="top"><a href="https://vacante.kz">vacante.kz</a></div>
+<body><main><div class="top">${logo()}</div>
 <h1>${title}</h1>
 ${body}
 </main></body></html>`.value;

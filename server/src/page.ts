@@ -61,18 +61,10 @@ import {
   unanswered,
   type Message,
 } from "./v2.ts";
-import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { LOGO } from "./logo.ts";
 
-/** Логотип «.вакантэ» прямо в странице (data:), чтобы не ослаблять CSP. Нет файла — просто текст. */
-function logoData(name: string): string | null {
-  try {
-    return `data:image/png;base64,${readFileSync(new URL(`../assets/${name}`, import.meta.url)).toString("base64")}`;
-  } catch {
-    return null;
-  }
-}
-const LOGO = { dark: logoData("logo-dark.png"), light: logoData("logo-light.png") };
+
 
 /** Программы, которые открывают ссылку ради превью или индекса, а не человек. */
 const PREVIEW_BOT =

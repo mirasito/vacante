@@ -15,6 +15,13 @@
   const $ = (id) => document.getElementById(id);
   const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k]);
 
+  // Кнопка «Рядом со мной»: значок метки (design-system/vacante/MASTER.md — без эмодзи) и подпись
+  const PIN = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>';
+  function nearLabel(button) {
+    button.innerHTML = PIN;
+    button.append(` ${T.near}`);
+  }
+
   // Метка места: число вакансий; «🔥 Срочно» среди них — оранжевая, примерная точка — с пунктиром
   function pinIcon(p) {
     const n = p.items.length;
@@ -127,7 +134,7 @@
     button.textContent = T.locating;
     navigator.geolocation.getCurrentPosition((pos) => {
       button.disabled = false;
-      button.textContent = `📍 ${T.near}`;
+      nearLabel(button);
       const at = [pos.coords.latitude, pos.coords.longitude];
       if (you) you.setLatLng(at);
       else you = L.circleMarker(at, { radius: 8, weight: 3, color: '#fff', fillColor: '#1a73e8', fillOpacity: 1, interactive: false })
@@ -137,7 +144,7 @@
       note.textContent = `${before} ${T.private}`;
     }, () => {
       button.disabled = false;
-      button.textContent = `📍 ${T.near}`;
+      nearLabel(button);
       note.textContent = T.locFailed;
     }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
   }
@@ -169,7 +176,7 @@
       onAdd() {
         const b = L.DomUtil.create('button', 'near-me');
         b.type = 'button';
-        b.textContent = `📍 ${T.near}`;
+        nearLabel(b);
         L.DomEvent.disableClickPropagation(b);
         b.addEventListener('click', () => locate(b));
         return b;

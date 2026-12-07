@@ -11386,6 +11386,15 @@
   "instagram": "blade_barbershop_kz",
   "source": "https://2gis.kz/almaty/firm/70000001059977556"
  },
+ "almaty:blaze": {
+  "name": "Blaze",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-07T20:41:58+00:00",
+  "instagram": "blazeshop.kz",
+  "source": "https://2gis.kz/almaty/firm/70000001110591895"
+ },
  "almaty:blesk kz": {
   "name": "BLESK.KZ",
   "city": "almaty",
@@ -28349,6 +28358,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T17:43:02+00:00"
+ },
+ "almaty:tots distribution company": {
+  "name": "TOTS DISTRIBUTION COMPANY",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-07T20:41:58+00:00",
+  "instagram": "tots.kz",
+  "website": "http://tots.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001078227106",
+  "avatar_checked_at": "2026-12-07T20:41:59+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "248399457e12b082.jpg",
+  "avatar_source": "website"
  },
  "almaty:toyota tsusho kazakhstan auto": {
   "name": "Toyota Tsusho Kazakhstan Auto",
@@ -57227,6 +57252,15 @@
   "instagram": "na_chile_food_astana01",
   "source": "https://2gis.kz/astana/firm/70000001101202169"
  },
+ "astana:naizza": {
+  "name": "Naizza",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-07T20:41:58+00:00",
+  "instagram": "naizza_01",
+  "source": "https://2gis.kz/astana/firm/70000001115845941"
+ },
  "astana:nami_sushi": {
   "name": "Nami_sushi",
   "city": "astana",
@@ -63400,6 +63434,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-27T07:46:33+00:00"
+ },
+ "astana:алтай дент kz": {
+  "name": "АЛТАЙ ДЕНТ KZ",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-07T20:41:58+00:00",
+  "instagram": "altay_dent",
+  "source": "https://2gis.kz/astana/firm/70000001040291536"
  },
  "astana:алтайулы сырым": {
   "name": "Алтайулы Сырым",

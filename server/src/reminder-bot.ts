@@ -3,16 +3,19 @@
 // передаёт нажатия серверу (internal.ts), и сервер сам меняет стадию отклика или напоминание.
 // В бот уходит не больше двух напоминаний в день и только с 9:00 до 21:00 по Казахстану.
 // Исключение одно: напоминание за два часа до собеседования приходит вовремя, но не раньше 7:00.
+// Подборка новых вакансий (до четырёх в день) и «🔥 Новая вакансия» с Про идут со своими ограничениями
+// и места двух напоминаний дня не занимают.
 import type { Ctx } from "./app.ts";
 import { ensureLink, getApplication, patchApplication, weekNumbers, type ApplicationRow, type Method, type Stage } from "./applications.ts";
 import { fetchPostContacts, POST_URL, type PostContacts } from "./contacts.ts";
-import { cityFeed, NEAR_KM, pickNew, SHOW, type Picked } from "./digest.ts";
+import { cityFeed, distanceTo, NEAR_KM, pickNew, SHOW, type FeedItem, type Picked } from "./digest.ts";
 import type { TgCallback } from "./internal.ts";
 import type { Lang } from "./labels.ts";
 import {
   actOn,
   expire,
   getReminder,
+  getSettings,
   groupOf,
   isActive,
   isDay1,
@@ -113,7 +116,7 @@ const T = {
     myApps: "📋 Мои отклики",
     feed: "🃏 Листать вакансии",
     digest: (n: number, days: number, roles: string[]) =>
-      `🆕 ${days > 1 ? `За ${days} ${plural(days, "день", "дня", "дней")}` : "За сутки"} ${n} ${plural(n, "новая вакансия", "новые вакансии", "новых вакансий")} ` +
+      `🆕 ${days > 1 ? `За ${days} ${plural(days, "день", "дня", "дней")} ` : ""}${n} ${plural(n, "новая вакансия", "новые вакансии", "новых вакансий")} ` +
       `по вашим профессиям: ${roles.join(", ")}.`,
     digestNear: (n: number) => `📍 ${n} из них ближе ${NEAR_KM} км от дома.`,
     digestLine: (title: string, employer: string | undefined, pay: string | undefined, km: number | null) =>
@@ -124,6 +127,8 @@ const T = {
     digestAll: "🃏 Все новые вакансии",
     digestMine: "📋 Откликнуться из «Мои»",
     digestOff: "🔕 Не присылать подборку",
+    hot: "🔥 Новая вакансия по вашей профессии:",
+    hotOpen: "Посмотреть и откликнуться",
     custom: (text: string) => `🔔 ${text}`,
     done: "✅ Готово",
     snooze: "⏰ Через час",
@@ -214,6 +219,7 @@ const T = {
       contact_check: "Удалось связаться?",
       digest: "Новые вакансии",
       survey: "Опрос",
+      hot: "Новая вакансия",
     } as Record<Kind, string>,
     stages: {
       liked: "нравится",
@@ -287,7 +293,7 @@ const T = {
     myApps: "📋 Менің өтінімдерім",
     feed: "🃏 Бос орындарды қарау",
     digest: (n: number, days: number, roles: string[]) =>
-      `🆕 ${days > 1 ? `Соңғы ${days} күнде` : "Бір тәулікте"} мамандықтарыңыз бойынша ${n} жаңа бос орын: ${roles.join(", ")}.`,
+      `🆕 ${days > 1 ? `Соңғы ${days} күнде мамандықтарыңыз` : "Мамандықтарыңыз"} бойынша ${n} жаңа бос орын: ${roles.join(", ")}.`,
     digestNear: (n: number) => `📍 Оның ${n} — үйден ${NEAR_KM} км-ден жақын.`,
     digestLine: (title: string, employer: string | undefined, pay: string | undefined, km: number | null) =>
       `• ${[title, employer, pay, km !== null ? `үйден ${kmLabel(km)}` : null].filter(Boolean).join(" · ")}`,
@@ -296,6 +302,8 @@ const T = {
     digestAll: "🃏 Барлық жаңа бос орындар",
     digestMine: "📋 «Менікі» бөлімінен өтінім беру",
     digestOff: "🔕 Іріктемені жібермеу",
+    hot: "🔥 Мамандығыңыз бойынша жаңа бос орын:",
+    hotOpen: "Қарау және өтінім беру",
     custom: (text: string) => `🔔 ${text}`,
     done: "✅ Дайын",
     snooze: "⏰ Бір сағаттан кейін",
@@ -383,6 +391,7 @@ const T = {
       contact_check: "Байланыса алдыңыз ба?",
       digest: "Жаңа бос орындар",
       survey: "Сауалнама",
+      hot: "Жаңа бос орын",
     } as Record<Kind, string>,
     stages: {
       liked: "ұнайды",
@@ -409,6 +418,9 @@ function appUrl(deps: BotDeps, params: Record<string, string | null | undefined>
   const query = new URLSearchParams(Object.entries(params).filter((e): e is [string, string] => !!e[1]));
   return `${deps.config.siteUrl}/app/?${query}`;
 }
+
+/** Приложение по ссылке запуска (app/src/launch.ts): sdg_v_<город>_<id> — вакансия из подборки с меткой «dg». */
+const launchUrl = (deps: BotDeps, param: string) => `${deps.config.siteUrl}/app/?${new URLSearchParams({ tgWebAppStartParam: param })}`;
 
 /** Контакт из поста отклика, только сейчас и только для этого сообщения. Не нашёлся — null. */
 async function contactOf(deps: BotDeps, a: ApplicationRow): Promise<PostContacts | null> {
@@ -461,7 +473,9 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
     )
     .get(r.seeker_id, r.id) ?? { at: null, feed_until: null }) as { at: string | null; feed_until: string | null };
   const lastSeen = last.feed_until ?? last.at;
-  const since = Math.max(lastSeen ? Date.parse(lastSeen) : now - DAY_MS, now - 3 * DAY_MS);
+  // Первая подборка — о том, что вышло после профиля (но не дальше суток): до него человек листал ленту сам
+  const created = Date.parse(getSeeker(db, r.seeker_id)?.created_at ?? "") || now - DAY_MS;
+  const since = Math.max(lastSeen ? Date.parse(lastSeen) : Math.max(now - DAY_MS, created), now - 3 * DAY_MS);
   const apps = db.prepare("SELECT vacancy_id, stage, tried_at FROM applications WHERE seeker_id = ?").all(r.seeker_id) as {
     vacancy_id: string;
     stage: Stage;
@@ -469,10 +483,17 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
   }[];
   // Попытки без «Да, отправлено» спрашивает «Удалось связаться?», здесь только сохранённые и не тронутые
   const liked = apps.filter((a) => a.stage === "liked" && !a.tried_at).length;
+  // Вакансия с Про приходит отдельным сообщением «🔥 Новая вакансия»: уже пришла или ждёт своей очереди
+  // (больше трёх за день — на следующее утро) — в подборке её нет, иначе человек получил бы её дважды
+  const hot = (
+    db.prepare("SELECT key FROM reminders WHERE seeker_id = ? AND kind = 'hot' AND (sent_at IS NOT NULL OR status = 'waiting')").all(r.seeker_id) as {
+      key: string;
+    }[]
+  ).map((h) => h.key.slice(HOT_KEY.length));
   let picked: Picked[] = [];
   try {
     const feed = await cityFeed(deps.fetch, deps.config.siteUrl, profile.city, profile.roles, now);
-    picked = pickNew(feed, { roles: profile.roles, since, home: profile.home, skip: new Set(apps.map((a) => a.vacancy_id)) });
+    picked = pickNew(feed, { roles: profile.roles, since, home: profile.home, skip: new Set([...apps.map((a) => a.vacancy_id), ...hot]) });
     // Самая свежая вакансия ленты — граница для следующей подборки. Пишется и до отправки: берётся только у отправленных
     const newest = Math.min(now, feed.reduce((m, v) => Math.max(m, Date.parse(v.posted_at) || 0), since));
     db.prepare("UPDATE reminders SET feed_until = ? WHERE id = ?").run(new Date(newest).toISOString(), r.id);
@@ -483,7 +504,7 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
   if (!picked.length && !liked) return null;
   // Только «В «Мои» ждут отклика», без новых вакансий — не чаще раза в три дня, иначе это одно и то же каждый день
   if (!picked.length && last.at && now - Date.parse(last.at) < 3 * DAY_MS) return null;
-  const start = (param: string) => `${deps.config.siteUrl}/app/?${new URLSearchParams({ tgWebAppStartParam: param })}`;
+  const start = (param: string) => launchUrl(deps, param);
   const lines: string[] = [];
   if (picked.length) {
     const days = Math.min(3, Math.max(1, Math.round((now - since) / DAY_MS)));
@@ -507,6 +528,79 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
   if (liked) keyboard.push([{ text: t.digestMine, web_app: { url: appUrl(deps, { tab: "applications", city: profile.city }) } }]);
   keyboard.push([{ text: t.digestOff, callback_data: cb(r, "off") }]);
   return { text: lines.join("\n"), keyboard };
+}
+
+/** Ключ «🔥 Новой вакансии»: hot:<id вакансии>, одна вакансия приходит человеку один раз. */
+const HOT_KEY = "hot:";
+/** «🔥 Новых вакансий» в день самое большее: вакансий с Про немного, но и их не должно быть потоком. */
+export const HOT_PER_DAY = 3;
+
+/**
+ * Вакансии с Про по профессиям человека приходят сразу, не дожидаясь подборки: вышедшие за сутки, но не раньше
+ * профиля, кроме тех, что уже есть в его откликах. Ленты городов и профессий digest.ts держит в кеше, поэтому
+ * проход раз в пять минут их не перегружает. Наружу о человеке ничего не уходит: только общие файлы ленты.
+ */
+async function planHot(deps: BotDeps, now: number): Promise<void> {
+  if (!inWindow("hot", now)) return;
+  const db = deps.db;
+  const people = db
+    .prepare("SELECT s.id, s.created_at FROM seekers s JOIN profiles p ON p.seeker_id = s.id WHERE s.reminders_bot = 1")
+    .all() as { id: number; created_at: string }[];
+  const insert = db.prepare(
+    `INSERT OR IGNORE INTO reminders (seeker_id, application_id, kind, key, due_at, expires_at, created_at, updated_at)
+     VALUES (?, NULL, 'hot', ?, ?, ?, ?, ?)`,
+  );
+  for (const person of people) {
+    if (getSettings(db, person.id).off.includes("digest")) continue;
+    const profile = getProfile(db, person.id);
+    if (!profile?.roles.length) continue;
+    const apps = db.prepare("SELECT vacancy_id, stage FROM applications WHERE seeker_id = ?").all(person.id) as {
+      vacancy_id: string;
+      stage: Stage;
+    }[];
+    if (apps.some((a) => a.stage === "hired")) continue;
+    let feed: FeedItem[];
+    try {
+      feed = await cityFeed(deps.fetch, deps.config.siteUrl, profile.city, profile.roles, now);
+    } catch {
+      continue; // лента не открылась: о ней пишет подборка, а срочную возьмём следующим проходом
+    }
+    const since = Math.max(now - DAY_MS, Date.parse(person.created_at) || now);
+    const skip = new Set(apps.map((a) => a.vacancy_id));
+    for (const { item } of pickNew(feed.filter((v) => v.top), { roles: profile.roles, since, home: null, skip })) {
+      insert.run(person.id, `${HOT_KEY}${item.id}`, iso(now), iso(now + DAY_MS), iso(now), iso(now));
+    }
+  }
+}
+
+/** «🔥 Новая вакансия»: одна вакансия с Про и кнопка прямо на неё. Закрыли или Про кончился, пока ждала утра, — null. */
+async function hotMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang, now: number): Promise<Message | null> {
+  const profile = getProfile(deps.db, r.seeker_id);
+  const id = r.key?.startsWith(HOT_KEY) ? r.key.slice(HOT_KEY.length) : null;
+  // Подборку выключили, на вакансию уже откликнулись или человек вышел на работу, пока сообщение ждало утра
+  // или своей очереди: planReminders такие не отменяет, поэтому проверяем здесь
+  if (!profile || !id || getSettings(deps.db, r.seeker_id).off.includes("digest")) return null;
+  const busy = deps.db
+    .prepare("SELECT 1 FROM applications WHERE seeker_id = ? AND (vacancy_id = ? OR stage = 'hired') LIMIT 1")
+    .get(r.seeker_id, id);
+  if (busy) return null;
+  let item: FeedItem | undefined;
+  try {
+    item = (await cityFeed(deps.fetch, deps.config.siteUrl, profile.city, profile.roles, now)).find((v) => v.id === id);
+  } catch (err) {
+    console.warn(`новая вакансия ${r.id}: лента ${profile.city}: ${err instanceof Error ? err.message : err}`);
+    return null;
+  }
+  if (!item?.top) return null;
+  const title = (lang === "kk" && item.title_kk) || item.title;
+  return {
+    text: `${t.hot}\n\n${t.digestLine(title, item.employer, (lang === "kk" && item.pay_kk) || item.pay, distanceTo(profile.home, item))}`,
+    // Метка «hot» в ссылке: в статистике видно, сколько пришло в приложение из таких сообщений
+    keyboard: [
+      [{ text: t.hotOpen, web_app: { url: launchUrl(deps, `shot_v_${profile.city}_${item.id}`) } }],
+      [{ text: t.digestOff, callback_data: cb(r, "off") }],
+    ],
+  };
 }
 
 /** Этап в кнопках опроса одной буквой: нажатие сохраняет ответ на тот вопрос, который человек видел. */
@@ -632,6 +726,8 @@ export async function render(deps: BotDeps, r: ReminderRow, now: number): Promis
       return { text: t.profile, keyboard: [[{ text: t.record, callback_data: cb(r, "video") }], ...off] };
     case "digest":
       return digestMessage(deps, r, t, lang, now);
+    case "hot":
+      return hotMessage(deps, r, t, lang, now);
     case "survey":
       return surveyMessage(deps, r, t);
     case "week": {
@@ -675,7 +771,8 @@ const PRIORITY: Record<Kind, number> = {
   profile: 8,
   // Вопрос опроса раз за волну важнее подборки: подборка придёт и завтра
   survey: 8.5,
-  // Подборка — подсказка: в день уходит одна из них, и «Что с откликом?» по конкретной вакансии важнее
+  // Подборка и «🔥 Новая вакансия» идут со своими ограничениями (OWN_LIMIT): порядок важен только в одном проходе
+  hot: 8.8,
   digest: 9,
   week: 10,
 };
@@ -694,7 +791,14 @@ export function inWindow(kind: Kind, now: number): boolean {
  * Подсказки, которые могут подождать: из них в бот уходит одна в день, чтобы второе место
  * осталось собеседованию, первому рабочему дню или своему напоминанию.
  */
-const NUDGES: readonly Kind[] = ["status_check", "write_again", "profile", "week", "digest", "survey"];
+const NUDGES: readonly Kind[] = ["status_check", "write_again", "profile", "week", "survey"];
+
+/**
+ * Со своими ограничениями: подборка — не чаще своих часов (reminders.ts DIGEST.hours, до четырёх в день),
+ * «🔥 Новая вакансия» — до HOT_PER_DAY. Места двух напоминаний дня они не занимают. До 07.12 подборка была
+ * подсказкой: одна в день и уступала «Что с откликом?».
+ */
+const OWN_LIMIT: readonly Kind[] = ["digest", "hot"];
 
 /**
  * Отправляет в бот напоминания, которым пора: по одному человеку, важные первыми, не больше двух
@@ -704,6 +808,7 @@ const NUDGES: readonly Kind[] = ["status_check", "write_again", "profile", "week
 export async function sendDue(deps: BotDeps, now: number): Promise<number> {
   const db = deps.db;
   expire(db, now);
+  await planHot(deps, now);
   const due = db
     .prepare(
       `SELECT r.* FROM reminders r JOIN seekers s ON s.id = r.seeker_id
@@ -718,16 +823,19 @@ export async function sendDue(deps: BotDeps, now: number): Promise<number> {
   let total = 0;
   for (const [seekerId, list] of bySeeker) {
     const sent = (counted.all(seekerId, today) as { kind: Kind }[]).map((r) => r.kind);
-    let sentToday = sent.length;
+    let sentToday = sent.filter((k) => !OWN_LIMIT.includes(k)).length;
     let nudgesToday = sent.filter((k) => NUDGES.includes(k)).length;
+    let hotToday = sent.filter((k) => k === "hot").length;
     list.sort((a, b) => priority(a) - priority(b) || (a.due_at < b.due_at ? -1 : 1));
     for (const r of list) {
       if (!inWindow(r.kind, now)) continue;
-      const exempt = r.kind === "interview_soon" || r.sent_at !== null;
+      if (r.kind === "hot" && hotToday >= HOT_PER_DAY) continue;
+      const exempt = r.kind === "interview_soon" || r.sent_at !== null || OWN_LIMIT.includes(r.kind);
       const nudge = NUDGES.includes(r.kind);
       if (!exempt && (sentToday >= PER_DAY || (nudge && nudgesToday >= 1))) continue;
       if ((await deliver(deps, r, now)) !== "sent") continue;
       total++;
+      if (r.kind === "hot") hotToday++;
       if (exempt) continue;
       sentToday++;
       if (nudge) nudgesToday++;
@@ -851,7 +959,7 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
   const r = seeker ? getReminder(db, seeker.id, Number(rawId)) : undefined;
   // «Не присылать подборку» работает и вечером, когда сама подборка уже закрылась.
   // На вопрос опроса можно ответить и после срока, а «Рассказать подробнее» — после ответа кнопкой
-  const lateOff = r?.kind === "digest" && action === "off";
+  const lateOff = (r?.kind === "digest" || r?.kind === "hot") && action === "off";
   const lateSurvey = r?.kind === "survey" && surveyOpen(r, now);
   if (!r || (!isActive(r, now) && !lateOff && !lateSurvey)) {
     await answer(t.stale);

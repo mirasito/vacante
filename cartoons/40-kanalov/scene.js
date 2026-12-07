@@ -294,7 +294,7 @@ function hero(o) {
     }
     g += `<rect x="-60" y="-262" width="120" height="204" rx="22" fill="${k}"/><rect x="-60" y="-262" width="120" height="204" rx="22" fill="none" stroke="#3A454B" stroke-width="5"/>`;
     g += `<circle cx="-30" cy="-234" r="10" fill="#39444A"/><circle cx="0" cy="-150" r="12" fill="${C.cyan}"/>`;
-    if (p.badge > 0) {
+    if (p.badge) {
       const bs = String(p.badge);
       const bw = Math.max(64, 24 + bs.length * 22);
       g += `<g transform="translate(50 -262)"><rect x="${-bw / 2}" y="-32" width="${bw}" height="64" rx="32" fill="${C.red}" stroke="${k}" stroke-width="7"/>` + text(0, 13, bs, 36, { w: 800, fill: '#fff', anchor: 'middle' }) + '</g>';

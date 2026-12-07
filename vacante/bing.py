@@ -10,8 +10,8 @@ Bing важен не сам по себе: из его индекса ищет C
     python -m vacante.bing report [строк]       — сводка; строк — сколько запросов и страниц показать (по умолчанию 30)
     python -m vacante.bing sitemap               — отправить карты сайта в Bing, если их там ещё нет
 
-Bing отдаёт всё, что у него есть, без выбора периода; показы и клики — недельными суммами (неделя кончается
-в пятницу по Тихоокеанскому времени), обход — по дням.
+Bing отдаёт всё, что у него есть, без выбора периода; показы, клики и обход — по дням (так отвечает API
+для vacante.kz 07.12; в старых описаниях API — недельные суммы).
 """
 import os
 import re
@@ -63,18 +63,26 @@ def site_url(sites: list[dict]) -> tuple[str, bool]:
     return ours[0]["Url"], bool(ours[0].get("IsVerified"))
 
 
+def cell(value) -> str:
+    """Значение для таблицы: даты Bing — ГГГГ-ММ-ДД, «никогда» (1601 год) — прочерк."""
+    if _DATE.search(str(value or "")):
+        d = day(value)
+        return "—" if d < "2000" else d
+    return "" if value is None else str(value)
+
+
 def table(rows: list[dict], columns: list[tuple[str, str]]) -> str:
     """Простая таблица: columns — (ключ, заголовок). Даты Bing переводим в ГГГГ-ММ-ДД."""
     if not rows:
         return "    (пусто)"
-    cells = [[day(r.get(k)) if k == "Date" else str(r.get(k, "")) for k, _ in columns] for r in rows]
+    cells = [[cell(r.get(k)) for k, _ in columns] for r in rows]
     heads = [h for _, h in columns]
     widths = [max(len(h), *(len(c[i]) for c in cells)) for i, h in enumerate(heads)]
     line = lambda values: "  ".join(v.ljust(w) for v, w in zip(values, widths)).rstrip()  # noqa: E731
     return "\n".join([line(heads), line(["-" * w for w in widths]), *(line(c) for c in cells)])
 
 
-def weekly(rows: list[dict]) -> list[dict]:
+def by_date(rows: list[dict]) -> list[dict]:
     """Строки Bing по датам: складываем показы и клики одной даты (в ответе бывает по строке на запрос)."""
     out: dict[str, dict] = {}
     for r in rows or []:
@@ -111,9 +119,9 @@ def report(bing: Bing, n: int = 30) -> str:
         parts.append("Сайт не подтверждён: данных Bing не даст, пока его не подтвердить в кабинете.")
         return "\n".join(parts)
     sections = [
-        ("показы и клики в Bing по неделям (дата — конец недели)",
-         lambda: table(weekly(bing.get("GetRankAndTrafficStats", siteUrl=url)),
-                       [("Date", "week"), ("Impressions", "impressions"), ("Clicks", "clicks")])),
+        ("показы и клики в Bing по дням",
+         lambda: table(by_date(bing.get("GetRankAndTrafficStats", siteUrl=url)),
+                       [("Date", "day"), ("Impressions", "impressions"), ("Clicks", "clicks")])),
         (f"запросы за всё время: топ-{n} по показам",
          lambda: table(top(bing.get("GetQueryStats", siteUrl=url), "Query", n),
                        [("Query", "query"), ("Impressions", "impressions"), ("Clicks", "clicks"), ("Position", "position")])),

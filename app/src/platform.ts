@@ -356,6 +356,12 @@ export function launchTab(): 'profile' | 'applications' | 'reminders' | 'chats' 
     : undefined;
 }
 
+/** Экран профиля из ссылки: напоминание бота «Где вы живёте?» открывает ?tab=profile&edit=home. */
+export function launchEdit(): 'home' | undefined {
+  if (!isWeb) return undefined;
+  return new URLSearchParams(window.location.search).get('edit') === 'home' ? 'home' : undefined;
+}
+
 /** Язык из ссылки: казахские страницы сайта открывают форму с ?lang=kk, раньше она всегда была на русском. */
 export function launchLang(): 'ru' | 'kk' | undefined {
   if (!isWeb) return undefined;

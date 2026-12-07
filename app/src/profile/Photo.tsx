@@ -120,6 +120,21 @@ export function PhotoSection(props: { c: Colors; lang: Lang; view: ProfileView; 
   );
 }
 
+/** «Зачем нужно фото» на экранах, где без фото дальше нельзя: в профиле и перед откликом. */
+export function PhotoWhy({ c, lang }: { c: Colors; lang: Lang }) {
+  const t = P[lang];
+  return (
+    <View style={[s.box, { backgroundColor: c.card, borderColor: c.line }]}>
+      <Text style={[s.whyTitle, { color: c.ink }]}>{t.photoWhyTitle}</Text>
+      {t.photoWhy.map((line) => (
+        <Text key={line} style={[s.text, { color: c.ink }]}>
+          {line}
+        </Text>
+      ))}
+    </View>
+  );
+}
+
 /**
  * Фото перед откликом: с 04.12 без фото окно отклика не открывается (решение Мираса). Как PhotoGate во вкладке
  * «Профиль», но с «Назад»: человек может передумать откликаться. Фото загрузилось — onPhoto, и если экран ещё
@@ -158,6 +173,7 @@ export function ApplyPhotoGate(props: {
       </View>
       <ScrollView contentContainerStyle={s.gate}>
         <Text style={[s.gateTitle, { color: c.ink }]}>{t.photoGateTitle}</Text>
+        <PhotoWhy c={c} lang={lang} />
         <Text style={[s.text, { color: c.quiet }]}>{t.photoApplyText}</Text>
         <View style={s.center}>
           <Avatar c={c} name={name} url={null} size={140} />
@@ -182,6 +198,7 @@ export const initials = (name: string) =>
 const s = StyleSheet.create({
   box: { borderWidth: 1, borderRadius: 18, padding: 16, gap: 10 },
   title: { fontSize: 17, fontWeight: '700' },
+  whyTitle: { fontSize: 16, fontWeight: '700' },
   text: { fontSize: 15, lineHeight: 21 },
   row: { flexDirection: 'row', gap: 14, alignItems: 'center' },
   avatar: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },

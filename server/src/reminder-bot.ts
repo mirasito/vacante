@@ -101,6 +101,14 @@ const T = {
     profile:
       "🎥 Профиль с кружком открывают охотнее. Расскажите о себе за минуту: как вас зовут, кем хотите работать и когда можете выйти.",
     record: "🎥 Записать кружок",
+    home:
+      "📍 Укажите в профиле, где живёте, это меньше минуты. Что это даст:\n" +
+      "• на каждой вакансии будет видно, сколько до неё ехать;\n" +
+      "• фильтр «Рядом с домом» и карта покажут работу поблизости;\n" +
+      "• в подборке в боте первыми пойдут вакансии рядом с домом;\n" +
+      "• работодатель увидит ваш район и поймёт, что вам удобно добираться.\n\n" +
+      "Адрес не сохраняем, только точку с точностью до 300–500 метров. Работодатель видит только район.",
+    homeSet: "📍 Указать, где живу",
     week: (sent: number, seen: number, invited: number, goal: string) =>
       `📊 Итог прошлой недели: ${sent} ${plural(sent, "отклик", "отклика", "откликов")}` +
       `, ${seen} посмотрели, ${invited} ${plural(invited, "приглашение", "приглашения", "приглашений")}.` +
@@ -214,6 +222,7 @@ const T = {
       how_was_it: "Как прошло собеседование?",
       start_eve: "Выход на работу",
       profile: "Записать кружок для профиля",
+      home: "Указать, где живёте",
       week: "Итог недели",
       custom: "Своё",
       contact_check: "Удалось связаться?",
@@ -280,6 +289,14 @@ const T = {
     profile:
       "🎥 Бейнехабары бар профильді жиірек ашады. Бір минутта өзіңіз туралы айтыңыз: атыңыз кім, кім болып жұмыс істегіңіз келеді және қашан шыға аласыз.",
     record: "🎥 Бейнехабар жазу",
+    home:
+      "📍 Профильде қай жерде тұратыныңызды көрсетіңіз, бұл бір минуттан аз уақыт алады. Бұл не береді:\n" +
+      "• әр бос орында оған дейін жол қанша екені көрінеді;\n" +
+      "• «Үйге жақын» сүзгісі мен карта жақын жердегі жұмысты көрсетеді;\n" +
+      "• боттағы іріктемеде алдымен үйге жақын бос орындар келеді;\n" +
+      "• жұмыс беруші ауданыңызды көріп, сізге жету оңай екенін түсінеді.\n\n" +
+      "Мекенжайды сақтамаймыз, тек 300–500 метр дәлдіктегі нүктені. Жұмыс беруші тек ауданды көреді.",
+    homeSet: "📍 Тұратын жерімді көрсету",
     week: (sent: number, seen: number, invited: number, goal: string) =>
       `📊 Өткен аптаның қорытындысы: ${sent} өтінім, ${seen} қаралды, ${invited} шақыру.` +
       `${goal ? `\n${goal}` : ""}\nЖаңа бос орындар лентада.`,
@@ -386,6 +403,7 @@ const T = {
       how_was_it: "Сұхбат қалай өтті?",
       start_eve: "Жұмысқа шығу",
       profile: "Профильге бейнехабар жазу",
+      home: "Тұратын жерді көрсету",
       week: "Апта қорытындысы",
       custom: "Өзімдікі",
       contact_check: "Байланыса алдыңыз ба?",
@@ -724,6 +742,14 @@ export async function render(deps: BotDeps, r: ReminderRow, now: number): Promis
     }
     case "profile":
       return { text: t.profile, keyboard: [[{ text: t.record, callback_data: cb(r, "video") }], ...off] };
+    case "home": {
+      // Пока сообщение ждало, дом могли указать: тогда не шлём
+      const profile = getProfile(deps.db, r.seeker_id);
+      if (!profile || profile.home) return null;
+      // edit=home: приложение сразу открывает «Где вы живёте?», после сохранения — лента с фильтром «Рядом с домом»
+      const url = appUrl(deps, { tab: "profile", edit: "home", city: profile.city });
+      return { text: t.home, keyboard: [[{ text: t.homeSet, web_app: { url } }], ...off] };
+    }
     case "digest":
       return digestMessage(deps, r, t, lang, now);
     case "hot":
@@ -771,6 +797,8 @@ const PRIORITY: Record<Kind, number> = {
   profile: 8,
   // Вопрос опроса раз за волну важнее подборки: подборка придёт и завтра
   survey: 8.5,
+  // «Где вы живёте?» спросим и завтра: уступает и откликам, и опросу
+  home: 8.7,
   // Подборка и «🔥 Новая вакансия» идут со своими ограничениями (OWN_LIMIT): порядок важен только в одном проходе
   hot: 8.8,
   digest: 9,
@@ -791,7 +819,7 @@ export function inWindow(kind: Kind, now: number): boolean {
  * Подсказки, которые могут подождать: из них в бот уходит одна в день, чтобы второе место
  * осталось собеседованию, первому рабочему дню или своему напоминанию.
  */
-const NUDGES: readonly Kind[] = ["status_check", "write_again", "profile", "week", "survey"];
+const NUDGES: readonly Kind[] = ["status_check", "write_again", "profile", "home", "week", "survey"];
 
 /**
  * Со своими ограничениями: подборка — не чаще своих часов (reminders.ts DIGEST.hours, до четырёх в день),
@@ -957,9 +985,9 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
 
   const [, rawId = "", action = ""] = (q.data ?? "").split(":");
   const r = seeker ? getReminder(db, seeker.id, Number(rawId)) : undefined;
-  // «Не присылать подборку» работает и вечером, когда сама подборка уже закрылась.
+  // «Не присылать подборку» и «Не присылать такие» под «Где вы живёте?» работают и вечером, когда само напоминание закрылось.
   // На вопрос опроса можно ответить и после срока, а «Рассказать подробнее» — после ответа кнопкой
-  const lateOff = (r?.kind === "digest" || r?.kind === "hot") && action === "off";
+  const lateOff = (r?.kind === "digest" || r?.kind === "hot" || r?.kind === "home") && action === "off";
   const lateSurvey = r?.kind === "survey" && surveyOpen(r, now);
   if (!r || (!isActive(r, now) && !lateOff && !lateSurvey)) {
     await answer(t.stale);

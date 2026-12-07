@@ -42,7 +42,7 @@ import { Bar, Button, Check, Chip, Field, Loading, Retry, styles as ui } from '.
 import { HomeStep, type HomeDraft } from './Home';
 import { kzPhone, PhoneStep } from './Phone';
 import { canPickPhoto } from './photo';
-import { Avatar, PhotoSection, usePhotoUpload, usePhotoUrl } from './Photo';
+import { Avatar, PhotoSection, PhotoWhy, usePhotoUpload, usePhotoUrl } from './Photo';
 import { isLooking, JOB_TERMS, skillLabel } from './skills';
 import { EMPLOYMENT, EXPERIENCE, label, LANGUAGES, money, P, phoneLabel, START, when } from './texts';
 import { useVideoRecording, VideoSection } from './Video';
@@ -296,6 +296,7 @@ function PhotoGate({ c, lang, view, onChange }: { c: Colors; lang: Lang; view: P
     <View style={ui.flex}>
       <ScrollView contentContainerStyle={s.body}>
         <Text style={[s.title, { color: c.ink }]}>{t.photoGateTitle}</Text>
+        <PhotoWhy c={c} lang={lang} />
         <Text style={[s.text, { color: c.quiet }]}>{t.photoGateText}</Text>
         <View style={{ alignItems: 'center', paddingVertical: 12 }}>
           <Avatar c={c} name={view.profile?.name ?? ''} url={null} size={140} />

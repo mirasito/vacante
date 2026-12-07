@@ -279,6 +279,16 @@ SELECT r.kind, r.status, coalesce(r.closed_by, '—') AS closed_by, COUNT(*) AS 
 WHERE r.seeker_id NOT IN (SELECT id FROM testers) AND r.due_at >= (SELECT cut FROM t)
 GROUP BY 1, 2, 3 ORDER BY 1, 4 DESC;
 
+-- Не доставлено: Telegram ответил 403/400 (бот заблокирован или не запущен), reminder-bot.ts отмечает отправленным без message_id.
+-- С 07.12 подборка до четырёх раз в день и «Где вы живёте?» раз в день: по этой таблице видно, не стали ли чаще блокировать бота
+SELECT '--- напоминания соискателям по дням (время Казахстана, 14 дней): ушло в бот / не доставлено / людей, кому не доставлено ---' AS '';
+SELECT date(r.sent_at, '+5 hours') AS day, r.kind, COUNT(*) AS sent, SUM(r.message_id IS NULL) AS undelivered,
+  COUNT(DISTINCT CASE WHEN r.message_id IS NULL THEN r.seeker_id END) AS people_undelivered
+FROM reminders r
+WHERE r.seeker_id NOT IN (SELECT id FROM testers) AND r.sent_at >= (SELECT cut FROM t)
+  AND r.sent_at >= strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-14 days')
+GROUP BY 1, 2 ORDER BY 1, 2;
+
 SELECT '--- путь отклика: прямые кнопки связи по дням и месту кнопки, 05.11–25.11 (до и после одной кнопки в каналах 16.11) ---' AS '';
 SELECT day, source, SUM(CASE WHEN kind IN ('wa', 'call', 'tg') THEN n ELSE 0 END) AS direct, SUM(CASE WHEN kind = 'miss' THEN n ELSE 0 END) AS miss
 FROM contact_clicks WHERE day BETWEEN '2026-11-05' AND '2026-11-25' AND source <> 'web'

@@ -534,18 +534,19 @@ def salary_date(day: date, lang: str) -> str:
     return f"{day.day} {MONTHS_RU[day.month - 1]} {day.year} года"
 
 
-def salary_ld(base_url: str, lang: str, total: int, day: date) -> str:
+def salary_ld(base_url: str, lang: str, total: int, shift_total: int, day: date) -> str:
     """Разметка Dataset: страница с данными о зарплатах для Google Dataset Search и других, кто ищет данные."""
     if lang == "kk":
         name = "Қазақстандағы жұмысшы мамандықтарының жалақысы"
-        about = (f"vacante.kz сайтындағы {total} белсенді вакансия бойынша мамандықтар мен қалалардағы жалақы медианасы "
-                 "және төменгі, жоғарғы ширек. Деректер әр сағат сайын жаңарады: Telegram-арналардағы және hh.kz "
-                 "сайтындағы хабарландырулар, жұмыс берушілер уәде еткен жалақы.")
+        about = (f"vacante.kz сайтындағы айлық төлемі бар {total} белсенді вакансия бойынша мамандықтар мен "
+                 "қалалардағы жалақы медианасы және төменгі, жоғарғы ширек, ауысым үшін төлемі бар "
+                 f"{shift_total} вакансия бойынша ауысым ақысы. Деректер әр сағат сайын жаңарады: Telegram-арналардағы "
+                 "және hh.kz сайтындағы хабарландырулар, жұмыс берушілер уәде еткен жалақы.")
     else:
         name = "Зарплаты рабочих профессий в Казахстане"
         about = (f"Медиана, нижняя и верхняя четверть зарплаты по профессиям и городам по {total} активным вакансиям "
-                 "на vacante.kz. Обновляется каждый час: объявления из Telegram-каналов и с hh.kz, зарплата, "
-                 "которую обещает работодатель.")
+                 f"с месячной оплатой на vacante.kz и оплата за смену по {shift_total} вакансиям. Обновляется каждый "
+                 "час: объявления из Telegram-каналов и с hh.kz, зарплата, которую обещает работодатель.")
     return ld_json({
         "@context": "https://schema.org", "@type": "Dataset", "name": name, "description": about,
         "url": f"{base_url}/{lang_path(lang, SALARY_PATH)}/", "inLanguage": lang, "isAccessibleForFree": True,
@@ -835,11 +836,13 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     salary_cities = [(slug, rows) for slug, _ in city_counts
                      if len(rows := salary_rows(by_prof[slug])) >= SALARY_CITY_ROWS]
     salary_shifts = salary_rows(all_prof, "day", least=SALARY_COUNTRY_MIN)
+    # Сколько вакансий за таблицами: с месячной оплатой и отдельно с оплатой за смену (их в месячном числе нет)
     salary_total = sum(1 for v in vacancies if pay_of(v))
+    salary_shift_total = sum(1 for v in vacancies if pay_of(v, "day"))
     local_day = now.astimezone(LOCAL).date()
     write(SALARY_PATH, "salaries.html", country=salary_country, cities=salary_cities, shift_rows=salary_shifts,
-          total=salary_total, as_of=lambda lang: salary_date(local_day, lang),
-          ld=lambda lang: salary_ld(base_url, lang, salary_total, local_day))
+          total=salary_total, shift_total=salary_shift_total, as_of=lambda lang: salary_date(local_day, lang),
+          ld=lambda lang: salary_ld(base_url, lang, salary_total, salary_shift_total, local_day))
     (out / SALARY_PATH / "zarplaty.csv").write_text(salary_csv(salary_country, salary_cities, salary_shifts), "utf-8")
 
     # Политика конфиденциальности: на неё ссылаются подвал сайта и страница приложения в Google Play

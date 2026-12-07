@@ -703,16 +703,33 @@ test("вакансия с Про приходит сразу отдельным 
   }
   assert.equal((await run(local("2026-11-05", "10:00"))).length, 2);
   assert.deepEqual(await run(local("2026-11-05", "10:30")), []);
-  // Утром — две оставшиеся и подборка с тем, что вышло без Про
+  // Две ждущие своей очереди в подборку не попадают: в ней только то, что вышло без Про
+  const [noon, ...noonRest] = await run(local("2026-11-05", "12:00"));
+  assert.deepEqual(noonRest, []);
+  assert.match(String(noon?.body.text), /^🆕 1 новая вакансия по вашим профессиям: Бариста\.\n\n• Бариста$/);
+  // Утром — две оставшиеся
   const morning = await run(local("2026-11-06", "09:00"));
-  assert.deepEqual(morning.map((m) => first(m)), ["🔥", "🔥", "🆕"]);
-  assert.match(String(morning[2]?.body.text), /^🆕 1 новая вакансия/);
+  assert.deepEqual(morning.map((m) => first(m)), ["🔥", "🔥"]);
 
   // «Не присылать подборку» под ней выключает и такие сообщения
   const off = await press(hot!, callbackOf(hot!, "off"));
   assert.match(String(off.find((m) => m.method === "editMessageText")?.body.text), /больше не придут/);
   feed.city.push({ id: "bot-9", title: "Бариста", posted_at: new Date(local("2026-11-06", "09:10")).toISOString(), employer: "Кофейня 9", top: true });
   assert.deepEqual(await run(local("2026-11-06", "09:30")), []);
+});
+
+test("вышел на работу: ждущие «🔥 Новая вакансия» не приходят", async () => {
+  const feed = feedFetch();
+  await setup(undefined, feed.fetcher);
+  await createProfile();
+  assert.deepEqual((await run(local("2026-11-05", "09:00"))).map((m) => first(m)), ["🔥", "🆕"]);
+  for (const n of [1, 2, 3, 4]) {
+    feed.city.push({ id: `bot-${n}`, title: "Бариста", posted_at: new Date(local("2026-11-05", "09:30")).toISOString(), employer: `Кофейня ${n}`, top: true });
+  }
+  assert.equal((await run(local("2026-11-05", "10:00"))).length, 2);
+  await application(1, { stage: "hired" });
+  assert.deepEqual(await run(local("2026-11-06", "09:00")), []);
+  assert.equal(count(s, "SELECT COUNT(*) AS n FROM reminders WHERE kind = 'hot' AND status = 'dismissed'"), 2);
 });
 
 test("отклик профилем в боте: что увидит работодатель, запись в «Мои» отправленным через бота", async () => {

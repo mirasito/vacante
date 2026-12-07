@@ -483,10 +483,13 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
   }[];
   // Попытки без «Да, отправлено» спрашивает «Удалось связаться?», здесь только сохранённые и не тронутые
   const liked = apps.filter((a) => a.stage === "liked" && !a.tried_at).length;
-  // Вакансия с Про уже пришла отдельным сообщением «🔥 Новая вакансия»: в подборке её не повторяем
-  const hot = (db.prepare("SELECT key FROM reminders WHERE seeker_id = ? AND kind = 'hot' AND sent_at IS NOT NULL").all(r.seeker_id) as {
-    key: string;
-  }[]).map((h) => h.key.slice(HOT_KEY.length));
+  // Вакансия с Про приходит отдельным сообщением «🔥 Новая вакансия»: уже пришла или ждёт своей очереди
+  // (больше трёх за день — на следующее утро) — в подборке её нет, иначе человек получил бы её дважды
+  const hot = (
+    db.prepare("SELECT key FROM reminders WHERE seeker_id = ? AND kind = 'hot' AND (sent_at IS NOT NULL OR status = 'waiting')").all(r.seeker_id) as {
+      key: string;
+    }[]
+  ).map((h) => h.key.slice(HOT_KEY.length));
   let picked: Picked[] = [];
   try {
     const feed = await cityFeed(deps.fetch, deps.config.siteUrl, profile.city, profile.roles, now);
@@ -574,9 +577,13 @@ async function planHot(deps: BotDeps, now: number): Promise<void> {
 async function hotMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang, now: number): Promise<Message | null> {
   const profile = getProfile(deps.db, r.seeker_id);
   const id = r.key?.startsWith(HOT_KEY) ? r.key.slice(HOT_KEY.length) : null;
-  // Подборку выключили или на вакансию уже откликнулись, пока сообщение ждало утра или своей очереди
+  // Подборку выключили, на вакансию уже откликнулись или человек вышел на работу, пока сообщение ждало утра
+  // или своей очереди: planReminders такие не отменяет, поэтому проверяем здесь
   if (!profile || !id || getSettings(deps.db, r.seeker_id).off.includes("digest")) return null;
-  if (deps.db.prepare("SELECT 1 FROM applications WHERE seeker_id = ? AND vacancy_id = ?").get(r.seeker_id, id)) return null;
+  const busy = deps.db
+    .prepare("SELECT 1 FROM applications WHERE seeker_id = ? AND (vacancy_id = ? OR stage = 'hired') LIMIT 1")
+    .get(r.seeker_id, id);
+  if (busy) return null;
   let item: FeedItem | undefined;
   try {
     item = (await cityFeed(deps.fetch, deps.config.siteUrl, profile.city, profile.roles, now)).find((v) => v.id === id);

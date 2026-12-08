@@ -29,15 +29,16 @@ if (mode === 'stills') {
   await page.evaluate(t => window.seek(t), Math.min(tl.segs[0].t1 - 0.2, 1.2));
   await page.screenshot({ path: path.join(dir, 'cover.jpg'), type: 'jpeg', quality: 92 });
   const n = Math.round(tl.dur * tl.fps);
-  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(tl.fps), '-c:v', 'png', '-i', '-',
+  // JPEG с высоким качеством снимается в разы быстрее PNG, а после x264 разницы не видно
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(tl.fps), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(tl.fps), path.join(dir, 'video.mp4')],
   { stdio: ['pipe', 'inherit', 'inherit'] });
   const t0 = Date.now();
   for (let i = 0; i < n; i++) {
     await page.evaluate(t => window.seek(t), i / tl.fps);
-    const buf = await page.screenshot({ type: 'png' });
+    const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
-    if (i % 150 === 0) console.log(`кадр ${i}/${n} ${((Date.now() - t0) / 1000).toFixed(0)} с`);
+    if (i % 300 === 0) console.log(`${path.basename(dir)}: кадр ${i}/${n} ${((Date.now() - t0) / 1000).toFixed(0)} с`);
   }
   ff.stdin.end();
   await new Promise(r => ff.on('close', r));

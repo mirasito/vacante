@@ -103,10 +103,12 @@ jobs:
           # Тот же секрет вычисляет бот (webhookSecret в bot/src/logic.js)
           secret=$(printf '%s' "$TELEGRAM_BOT_TOKEN" | sha256sum | cut -c1-32)
           tg="https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN"
+          # chat_member: кто вступил в свои каналы и кто вышел, только числа по дням (bot/src/members.js, отчёт Мирасу).
+          # Telegram шлёт его, только когда тип назван здесь явно и бот — админ канала.
           # business_*: личные чаты @manager_vacante, когда он подключил бота в Telegram Business → Чат-боты
           # (бот передаёт их серверу, server/src/business.ts). Режим Business Mode включается только в @BotFather.
           jq -n --arg url "https://vacante-bot.$sub.workers.dev/telegram" --arg secret "$secret" \
-            '{url: $url, secret_token: $secret, allowed_updates: ["message", "callback_query", "business_connection", "business_message", "edited_business_message", "deleted_business_messages"]}' \
+            '{url: $url, secret_token: $secret, allowed_updates: ["message", "callback_query", "chat_member", "business_connection", "business_message", "edited_business_message", "deleted_business_messages"]}' \
             | curl -fsS "$tg/setWebhook" -H "Content-Type: application/json" -d @- | jq -c '{ok, description}'
           # Оформление бота из bot/profile.json: описание (видно в пустом чате до «Старт»), короткое
           # описание (профиль и пересылка ссылки) и меню команд, по умолчанию на русском и отдельно

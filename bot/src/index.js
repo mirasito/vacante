@@ -15,6 +15,7 @@ import { endDialog, load, myJobs, save } from "./db.js";
 import * as job from "./employer.js";
 import * as bot from "./logic.js";
 import { cleanLogins, confirmLogin, loginApi, startLogin } from "./login.js";
+import { countMember } from "./members.js";
 import { becomeAdmin, moderate, moderationApi, reportApi } from "./moderation.js";
 import {
   askInvoice, boostFromCredit, boostJob, confirmPayment, invoiceAnswer, packPaid, packPay, paid, postLater, postPaid, postPay, proReports, showPacks,
@@ -150,6 +151,7 @@ const BUSINESS = ["business_connection", "business_message", "edited_business_me
 
 async function handle(update, env, ctx) {
   if (BUSINESS.some((k) => k in update)) return relayBusiness(update, env);
+  if (update.chat_member) return countMember(env, update.chat_member);  // вступили в свой канал или вышли
   const m = update.message;
   if (m && m.chat.type === "private") {
     // Номер из окна «Поделиться номером» в приложении сервер кладёт в профиль, если приложение

@@ -138,6 +138,22 @@ def _recent(state: dict, now: datetime) -> set[str]:
     return {k for k, at in state.get("employers", {}).items() if at >= cutoff}
 
 
+COUNT_DAYS = 120  # сколько дней счётчиков постов помнить (posted.json → город → counts)
+
+
+def count_post(state: dict, kind: str, now: datetime) -> None:
+    """Счётчик вышедших постов по дню (по Казахстану) и виду: источник вакансии (telegram, hh, bot, olx) или digest —
+    подборка списком (утренняя и «Смены на сегодня»), один пост на несколько вакансий. Список ids для этого не годится:
+    подборка добавляет туда несколько id, а повтор «Срочно» — ни одного. Суммирует отчёт Мирасу (vacante/report_data.py)."""
+    state.setdefault("counts_since", now.isoformat())
+    day = now.astimezone(LOCAL).date().isoformat()
+    counts = state.setdefault("counts", {})
+    counts.setdefault(day, {})
+    counts[day][kind] = counts[day].get(kind, 0) + 1
+    for old in sorted(counts)[:-COUNT_DAYS]:
+        del counts[old]
+
+
 def _remember(state: dict, keys: set[str], now: datetime) -> None:
     employers = state.setdefault("employers", {})
     for k in keys:
@@ -528,6 +544,7 @@ def run(data_dir: Path, base_url: str, send: Sender, now: datetime | None = None
                 try:
                     send_text(chat, text)
                     stats["shifts"] = stats.get("shifts", 0) + 1
+                    count_post(state, "digest", now)
                 except (httpx.HTTPError, RuntimeError) as exc:
                     log.warning("смены в %s: %s", chat, tg.error_text(exc))
         local_now = now.astimezone(LOCAL)
@@ -546,6 +563,7 @@ def run(data_dir: Path, base_url: str, send: Sender, now: datetime | None = None
                     log.warning("подборка в %s: %s", chat, tg.error_text(exc))
                 else:
                     stats["digest"] = stats.get("digest", 0) + 1
+                    count_post(state, "digest", now)
                     # Вакансии подборки вышли в канал: отдельным постом их не повторяем
                     state["ids"] = (state["ids"] + [v.id for v in items])[-KEEP:]
                     state["titles"] = (state["titles"] + [v.title for v in items])[-KEEP:]
@@ -573,6 +591,7 @@ def _publish(chat: str, v: Vacancy, base_url: str, send: Sender, state: dict, st
     state["ids"] = (state["ids"] + [v.id])[-KEEP:]
     state["titles"] = (state["titles"] + [v.title])[-KEEP:]
     stats["posted"] += 1
+    count_post(state, v.source or "telegram", now)
     return True, message_id
 
 

@@ -1097,7 +1097,8 @@
   "app_on": "2026-12-08",
   "announced": [
    "apply-button",
-   "employers-paste"
+   "employers-paste",
+   "multik-ryadom"
   ],
   "reach_try": "2026-12-08T09",
   "reach_on": "2026-12-08",
@@ -2368,7 +2369,8 @@
   "app_on": "2026-12-08",
   "announced": [
    "apply-button",
-   "employers-paste"
+   "employers-paste",
+   "multik-ryadom"
   ],
   "digest_on": "2026-12-08",
   "reach_try": "2026-12-08T09",
@@ -3627,7 +3629,8 @@
   "app_on": "2026-12-08",
   "announced": [
    "apply-button",
-   "employers-paste"
+   "employers-paste",
+   "multik-ryadom"
   ],
   "reach_try": "2026-12-08T09",
   "reach_on": "2026-12-08",
@@ -4883,7 +4886,8 @@
   "app_on": "2026-12-08",
   "announced": [
    "apply-button",
-   "employers-paste"
+   "employers-paste",
+   "multik-ryadom"
   ],
   "reach_try": "2026-12-08T09",
   "reach_on": "2026-12-08",
@@ -5991,7 +5995,8 @@
   "app_on": "2026-12-08",
   "announced": [
    "apply-button",
-   "employers-paste"
+   "employers-paste",
+   "multik-ryadom"
   ],
   "reach_try": "2026-12-08T09",
   "reach_on": "2026-12-08",
@@ -7249,7 +7254,8 @@
   "app_on": "2026-12-08",
   "announced": [
    "apply-button",
-   "employers-paste"
+   "employers-paste",
+   "multik-ryadom"
   ],
   "reach_try": "2026-12-08T09",
   "reach_on": "2026-12-08",
@@ -8516,7 +8522,8 @@
   "app_on": "2026-12-08",
   "announced": [
    "apply-button",
-   "employers-paste"
+   "employers-paste",
+   "multik-ryadom"
   ],
   "digest_on": "2026-12-08",
   "reach_try": "2026-12-08T09",
@@ -9587,7 +9594,8 @@
   "app_on": "2026-12-08",
   "announced": [
    "apply-button",
-   "employers-paste"
+   "employers-paste",
+   "multik-ryadom"
   ],
   "reach_try": "2026-12-08T09",
   "reach_on": "2026-12-08",
@@ -10815,7 +10823,8 @@
   "app_on": "2026-12-08",
   "announced": [
    "apply-button",
-   "employers-paste"
+   "employers-paste",
+   "multik-ryadom"
   ],
   "reach_try": "2026-12-08T09",
   "reach_on": "2026-12-08",
@@ -12043,7 +12052,8 @@
   "app_on": "2026-12-08",
   "announced": [
    "apply-button",
-   "employers-paste"
+   "employers-paste",
+   "multik-ryadom"
   ],
   "reach_try": "2026-12-08T09",
   "reach_on": "2026-12-08",
@@ -13200,7 +13210,8 @@
   "app_on": "2026-12-08",
   "announced": [
    "apply-button",
-   "employers-paste"
+   "employers-paste",
+   "multik-ryadom"
   ],
   "reach_try": "2026-12-08T09",
   "reach_on": "2026-12-08",
@@ -13605,7 +13616,10 @@
    "2026-12-08": {
     "telegram": 3
    }
-  }
+  },
+  "announced": [
+   "multik-ryadom"
+  ]
  },
  "petropavlovsk": {
   "ids": [
@@ -13792,7 +13806,10 @@
    "2026-12-08": {
     "hh": 4
    }
-  }
+  },
+  "announced": [
+   "multik-ryadom"
+  ]
  },
  "taraz": {
   "ids": [
@@ -14012,7 +14029,10 @@
    "2026-12-08": {
     "hh": 3
    }
-  }
+  },
+  "announced": [
+   "multik-ryadom"
+  ]
  },
  "turkestan": {
   "ids": [
@@ -14108,7 +14128,10 @@
    "2026-12-08": {
     "hh": 1
    }
-  }
+  },
+  "announced": [
+   "multik-ryadom"
+  ]
  },
  "kokshetau": {
   "ids": [
@@ -14281,7 +14304,10 @@
    "2026-12-08": {
     "hh": 2
    }
-  }
+  },
+  "announced": [
+   "multik-ryadom"
+  ]
  },
  "kyzylorda": {
   "ids": [
@@ -14405,7 +14431,10 @@
    "2026-12-08": {
     "hh": 1
    }
-  }
+  },
+  "announced": [
+   "multik-ryadom"
+  ]
  },
  "taldykorgan": {
   "ids": [
@@ -14501,6 +14530,9 @@
   ],
   "slot": "2026-12-07T10",
   "shifts_on": "2026-12-08",
-  "digest_on": "2026-12-03"
+  "digest_on": "2026-12-03",
+  "announced": [
+   "multik-ryadom"
+  ]
  }
 }

@@ -11,6 +11,7 @@ from vacante.models import RawPost
 from vacante.parse import REJECT_REASONS, explain
 from vacante.site.admin import unseal
 from vacante.site.build import build
+from vacante.store import save_vacancies
 
 NOW = datetime(2026, 10, 27, 12, tzinfo=timezone.utc)
 BARISTA = "Требуется бариста в кофейню «Зерно», 2/2, 12 000 тг за смену, обучение"
@@ -226,3 +227,64 @@ def test_disabled_channel_cards_leave_the_site(tmp_path):
                       "  - {username: chan_b, city: almaty, enabled: false}\n", "utf-8")
     collect.run(config, tmp_path / "data", fetch=lambda client, name, city, since_id=0, max_age_days=14: [], now=NOW)
     assert saved() == {"chan_a-1"}
+
+
+TAXI = [  # три объявления таксопарка из @rabota4almaty 28.11.2026 (шаблон poiskraboty.kz): вакансия одна
+    "🏭 Hella Good Taxi приглашает на работу (Алматы)\n\n• Требуются водители на авто компании с ежедневной оплатой "
+    "от 14.000 — З/П: 350 000 - 500 000 тг\n Водитель на авто компании. Ежедневные выплаты 50% водителю каждый день."
+    "\n\n📍 Адрес: Алматы, Бостандыкский район, Тимирязева 42к16\n\n#Алматы #вакансия #ежедневная_оплата",
+    "🏭 Hella Good Taxi приглашает на работу (Алматы)\n\n• Набор водителей с ежедневной оплатой — З/П: 400 000 - "
+    "600 000 тг\n Набор водителей на авто компании комфорт+ класса. Работа в режиме такси\n\n📍 Адрес: Алматы, "
+    "Жетысуский район, Айнабулак 2 42в\n\n#Алматы #вакансия #ежедневная_оплата #ночная_смена",
+    "🏭 Hella Good Taxi приглашает на работу (Алматы)\n\n• Требуются водители на Byd с ежедневной оплатой от 14.000 "
+    "за смену — З/П: 350 000 - 800 000 тг\n Дневная смена с 10:00 до 22:00, ночная с 22:00 до 10:00\n\n📍 Адрес: "
+    "Алматы, Бостандыкский район, Тимирязева 42\n\n#Алматы #вакансия #ночная_смена",
+]
+
+
+def test_collect_folds_rewritten_ads_of_one_employer(tmp_path):
+    channels = {"rabota4almaty": [raw("rabota4almaty", 6967, TAXI[0], 9)]}
+    run_collect(tmp_path, channels)
+    channels["rabota4almaty"] += [raw("rabota4almaty", 6970, TAXI[1], 11), raw("rabota4almaty", 6972, TAXI[2], 13)]
+    stats = run_collect(tmp_path, channels)
+    assert stats["folded"] == 2
+    data = tmp_path / "data"
+    vacancies = json.loads((data / "vacancies.json").read_text("utf-8"))
+    assert [(v["id"], v["title"], v["employer"]) for v in vacancies] == [
+        ("rabota4almaty-6967", "Водитель", "Hella Good Taxi")]
+    # Новые посты страниц на сайте не имели: переходы для них не нужны
+    assert vacancies[0]["merged_ids"] == [] and len(vacancies[0]["also_seen_in"]) == 2
+    assert vacancies[0]["posted_at"] == "2026-10-27T13:00:00+00:00"
+    journal = json.loads((data / "journal.json").read_text("utf-8"))
+    assert {p["id"]: (p["status"], p["vacancy"]) for p in journal["posts"]} == {
+        "rabota4almaty-6967": ("accepted", "rabota4almaty-6967"),
+        "rabota4almaty-6970": ("duplicate", "rabota4almaty-6967"),
+        "rabota4almaty-6972": ("duplicate", "rabota4almaty-6967")}
+
+
+def test_collect_folds_cards_already_on_the_site_and_their_pages_lead_to_the_kept_one(tmp_path):
+    """Карточки, которые до склейки по работодателю стояли на сайте порознь: остаётся первая, адреса других ведут
+    на неё, в архив закрытых (страница 404) они не попадают."""
+    channels = {"rabota4almaty": [raw("rabota4almaty", 6967 + 3 * i, text, 9 + i) for i, text in enumerate(TAXI)]}
+    data = tmp_path / "data"
+    saved = [explain(p)[0] for p in channels["rabota4almaty"]]
+    save_vacancies(data, saved)
+    run_collect(tmp_path, channels)
+    vacancies = json.loads((data / "vacancies.json").read_text("utf-8"))
+    assert [v["id"] for v in vacancies] == ["rabota4almaty-6967"]
+    assert vacancies[0]["merged_ids"] == ["rabota4almaty-6970", "rabota4almaty-6973"]
+    closed_file = data / "closed.json"
+    assert not closed_file.exists() or "rabota4almaty-6970" not in closed_file.read_text("utf-8")
+    out = tmp_path / "out"
+    build(data, out, "https://vacante.kz", now=NOW)
+    page = (out / "v" / "rabota4almaty-6970" / "index.html").read_text("utf-8")
+    assert 'url=/v/rabota4almaty-6967/"' in page and 'content="noindex"' in page
+    assert 'href="https://vacante.kz/v/rabota4almaty-6967/"' in page
+    assert 'url=/kk/v/rabota4almaty-6967/"' in (out / "kk" / "v" / "rabota4almaty-6973" / "index.html").read_text()
+    assert "rabota4almaty-6970" not in (out / "sitemap-all.xml").read_text("utf-8")
+    # Посты приходят снова (перечитывание каналов): карточки не возвращаются
+    (data / "journal.json").unlink()
+    run_collect(tmp_path, channels)
+    vacancies = json.loads((data / "vacancies.json").read_text("utf-8"))
+    assert [(v["id"], v["merged_ids"]) for v in vacancies] == [
+        ("rabota4almaty-6967", ["rabota4almaty-6970", "rabota4almaty-6973"])]

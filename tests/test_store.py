@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from vacante.collect import reparse
 from vacante.models import RawPost
 from vacante.parse import parse_post
-from vacante.store import days_on_site, expire, load_vacancies, merge, save_vacancies
+from vacante.store import days_on_site, expire, fold, load_vacancies, merge, save_vacancies
 
 TEXT = "Требуется бариста в кофейню «Зерно», 2/2, 12 000 тг за смену, обучение"
 
@@ -123,3 +123,70 @@ def test_merge_takes_the_new_date_when_the_same_vacancy_is_published_again():
     again = replace(old, posted_at="2026-11-10T09:00:00+00:00")
     assert merge([old], [again])[0].posted_at == "2026-11-10T09:00:00+00:00"
     assert merge([again], [old])[0].posted_at == "2026-11-10T09:00:00+00:00"
+
+
+def taxi(post_id: int, text: str, point=(43.2255, 76.9018), day: int = 27, **fields):
+    """Объявление «Водитель» таксопарка «Hella Good Taxi» в Алматы, как в @rabota4almaty 28.11.2026."""
+    lat, lon = point if point else (None, None)
+    return replace(make("chan_a", post_id, text, day), title="Водитель", employer="Hella Good Taxi", lat=lat, lon=lon,
+                   geo="osm" if point else None, **fields)
+
+
+HELLA = [
+    "Требуются водители на авто компании с ежедневной оплатой от 14.000. Водитель на авто компании. Ежедневные "
+    "выплаты 50% водителю каждый день. Набор водителей на авто компании комфорт+ класса",
+    "Набор водителей с ежедневной оплатой 400 000 - 600 000 тг. Набор водителей на авто компании комфорт+ класса. "
+    "Ежедневные выплаты 50% водителю каждый день после пересменки. Работа в режиме такси",
+    "Требуются водители на Byd с ежедневной оплатой от 14.000 за смену. Дневная смена с 10:00 до 22:00, ночная "
+    "с 22:00 до 10:00, план только по времени",
+]
+
+
+def test_fold_glues_rewritten_ads_of_one_employer():
+    """Три разных текста «Водитель» одного таксопарка: общих слов меньше половины, но вакансия одна. Остаётся
+    карточка, что раньше всех была на сайте, страницы двух других ведут на неё (merged_ids)."""
+    first = taxi(6967, HELLA[0], day=25)
+    other_garage = taxi(6970, HELLA[1], point=(43.3171, 76.9135), day=26)  # 10 км, но текст наполовину общий
+    near = taxi(6972, HELLA[2], point=(43.2243, 76.9102), day=27)  # в 700 м
+    assert make("chan_a", 1).employer == "Зерно"
+    kept, folded = fold([near, other_garage, first], {"chan_a-6967", "chan_a-6970", "chan_a-6972"})
+    assert [v.id for v in kept] == ["chan_a-6967"] and {v.id for v in folded} == {"chan_a-6970", "chan_a-6972"}
+    card = kept[0]
+    assert sorted(card.merged_ids) == ["chan_a-6970", "chan_a-6972"]
+    assert sorted(card.also_seen_in) == ["https://t.me/chan_a/6970", "https://t.me/chan_a/6972"]
+    assert card.posted_at.startswith("2026-10-27")
+    # Повтор пришёл снова (перечитывание каналов): merge узнаёт его по merged_ids, карточка не возвращается
+    assert [v.id for v in merge(kept, [taxi(6970, HELLA[1], day=26)])] == ["chan_a-6967"]
+    # Новой карточки ещё не было на сайте: её страницы нет, и переход на неё не нужен
+    kept, _ = fold([taxi(6967, HELLA[0], day=25), taxi(6972, HELLA[2], point=(43.2243, 76.9102))], {"chan_a-6967"})
+    assert kept[0].merged_ids == [] and kept[0].also_seen_in == ["https://t.me/chan_a/6972"]
+
+
+def test_fold_keeps_branches_and_other_jobs_apart():
+    first = taxi(1, HELLA[0])
+    # Другое место дальше 1,5 км и текст другой: филиал сети, своя вакансия
+    branch = taxi(2, "Водитель-экспедитор на склад, развозка по магазинам сети, 300 000 тг",
+                  point=(43.3171, 76.9135))
+    assert len(fold([first, branch], set())[0]) == 2
+    # Без точки место неизвестно: тот же работодатель и должность — одна вакансия
+    assert len(fold([first, replace(branch, lat=None, lon=None)], set())[0]) == 1
+    # Примерная точка (середина улицы) — тоже неизвестно где
+    assert len(fold([first, replace(branch, approx=True)], set())[0]) == 1
+    # Другая должность, другой работодатель, другой город, работодателя нет — разные вакансии
+    for other in (replace(branch, title="Диспетчер", lat=None), replace(branch, employer="Yandex Go", lat=None),
+                  replace(branch, city="astana", lat=None), replace(branch, employer=None, lat=None)):
+        assert len(fold([first, other], set())[0]) == 2
+    # Одна должность входит в набор другой: «Водитель» и «Водитель, Механик» — один пост, название шире
+    wide = replace(branch, id="chan_a-3", title="Водитель, Механик", lat=None)
+    kept, _ = fold([first, wide], set())
+    assert [(v.id, v.title) for v in kept] == [("chan_a-1", "Водитель, Механик")]
+
+
+def test_fold_never_glues_two_employer_vacancies():
+    """Каждую вакансию из бота работодатель разместил и оплатил сам. Повтор из канала клеится к ней, а не наоборот."""
+    paid = taxi(1, HELLA[0], day=27, id="bot-1", source="bot")
+    again = replace(paid, id="bot-2")
+    channel = taxi(5, HELLA[1], day=20)
+    kept, _ = fold([channel, paid, again], {"chan_a-5", "bot-1", "bot-2"})
+    assert [v.id for v in kept] == ["bot-1", "bot-2"] and kept[0].merged_ids == ["chan_a-5"]
+    assert kept[0].title == "Водитель" and kept[0].text == HELLA[0]

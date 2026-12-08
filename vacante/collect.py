@@ -16,7 +16,7 @@ from vacante.journal import Journal
 from vacante.models import RawPost, Vacancy
 from vacante.parse import explain, split_title
 from vacante.sources import hh, olx, telegram
-from vacante.store import MAX_AGE_DAYS, expire, load_state, load_vacancies, merge, save_state, save_vacancies
+from vacante.store import MAX_AGE_DAYS, expire, fold, load_state, load_vacancies, merge, save_state, save_vacancies
 
 log = logging.getLogger(__name__)
 
@@ -62,6 +62,7 @@ def reparse(vacancies: list[Vacancy], cities: dict[str, str | None],
                 dropped[old.id] = reason
             continue
         new.posted_at, new.fingerprint, new.also_seen_in = old.posted_at, old.fingerprint, old.also_seen_in
+        new.merged_ids = old.merged_ids
         new.contact = old.contact  # из очищенного текста контакты не узнать, они были в исходном посте
         result.append(new)
     return result
@@ -145,7 +146,7 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
         previous = {v.id: v for v in from_bot}
         for v in direct:
             if v.id in previous:
-                v.also_seen_in = previous[v.id].also_seen_in
+                v.also_seen_in, v.merged_ids = previous[v.id].also_seen_in, previous[v.id].merged_ids
                 v.posted_at = max(v.posted_at, previous[v.id].posted_at)
         from_bot = direct
         stats["direct"] = len(direct)
@@ -183,10 +184,6 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
         stats["opt_out"] = len(merged) - len(kept)
         merged = kept
     vacancies = [v for v in expire(merged, max_age_days, now) if v.id not in closed_on_hh]
-    journal.settle(vacancies, dropped, max_age_days, now)
-    for v in saved:
-        if v.id in dropped:
-            rejected[v.id] = quality.dropped_item(v, dropped[v.id])
     # Точка hh без номера дома — примерная (центр города или района): и у сохранённых раньше вакансий hh
     for v in vacancies:
         if v.geo == hh.SOURCE and v.lat is not None and hh.rough_point(v.address):
@@ -199,12 +196,22 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
                 v.lat = v.lon = v.geo = None
                 v.approx = False
         stats["geocode"] = locate(vacancies, data_dir, now)
+    # Одна вакансия одного работодателя под разными текстами — одна карточка (store.fold). После геокодера:
+    # по точкам видно, одно это место или разные филиалы
+    live = vacancies
+    vacancies, folded = fold(vacancies, {v.id for v in saved})
+    stats["folded"] = len(folded)
+    journal.settle(vacancies, dropped, max_age_days, now)
+    for v in saved:
+        if v.id in dropped:
+            rejected[v.id] = quality.dropped_item(v, dropped[v.id])
     save_vacancies(data_dir, vacancies)
     save_state(data_dir, state)
     journal.save(data_dir)
     quality.save_rejected(data_dir, rejected, journal.posts)
     # Архив для страницы 404 (vacante.closed): помним только тех, у кого вышел срок или кого закрыл работодатель
-    stats["closed"] = closed.update(data_dir, closed.leavers(saved, merged, vacancies, direct), vacancies,
+    # Склеенные fold не закрыты: их страницы ведут на оставшуюся карточку
+    stats["closed"] = closed.update(data_dir, closed.leavers(saved, merged, live, direct), vacancies,
                                     set(cities), now)
     stats["total"] = len(vacancies)
     return stats

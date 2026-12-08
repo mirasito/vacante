@@ -1,4 +1,5 @@
-# Мультики для Instagram (cartoons/): озвучка (Yandex SpeechKit или Piper, см. voice.json) и сборка ролика.
+# Мультики для Instagram (cartoons/<серия>/): озвучка (Yandex SpeechKit или Piper, см. voice.json) и сборка ролика.
+# Серия — папка в cartoons/, которую последней меняли коммиты ветки (или поле «Серия» при ручном запуске).
 # Push в ветку claude/** с изменениями в cartoons/ — синтезирует новые реплики озвучки и коммитит WAV обратно в ветку,
 # а новые образцы голосов SpeechKit (voice.json → samples) отправляет модераторам голосовыми сообщениями.
 # Если в сообщении коммита есть [tg] (или запуск вручную с галочкой) — собирает ролики и отправляет их модераторам
@@ -25,6 +26,10 @@ on:
         description: "Собрать ролик и отправить модераторам в Telegram"
         type: boolean
         default: true
+      episode:
+        description: "Серия: папка в cartoons/, например ryadom-s-domom (пусто — последняя изменённая)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -38,12 +43,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      EP: cartoons/40-kanalov
       TG: ${{ contains(github.event.head_commit.message, '[tg]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
       TIKTOK: ${{ contains(github.event.head_commit.message, '[tg]') || contains(github.event.head_commit.message, '[tiktok]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
       BUFFER: ${{ (contains(github.event.head_commit.message, '[buffer-now]') || inputs.buffer == 'сейчас') && 'now' || ((contains(github.event.head_commit.message, '[buffer]') || inputs.buffer == 'по расписанию') && 'schedule' || '') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+
+      - name: Какая серия
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          ep="$EPISODE"
+          [ -n "$ep" ] || ep=$(git log -30 --name-only --format= -- cartoons/ | grep -o '^cartoons/[^/]*/' | head -1 | cut -d/ -f2)
+          [ -n "$ep" ] && [ -f "cartoons/$ep/scene.js" ] || { echo "::error::нет серии «$ep» в cartoons/"; exit 1; }
+          echo "EP=cartoons/$ep" >> "$GITHUB_ENV"
+          echo "::notice title=Мультик::серия $ep"
 
       - uses: actions/setup-python@v5
         with:
@@ -140,5 +156,7 @@ jobs:
         if: env.TG == 'true' || steps.tiktok.outputs.connected == 'true' || env.BUFFER != ''
         with:
           name: cartoon
-          path: ${{ env.EP }}/out/*.mp4
+          path: |
+            ${{ env.EP }}/out/vacante-multik-*.mp4
+            ${{ env.EP }}/out/cover-*.jpg
           retention-days: 14

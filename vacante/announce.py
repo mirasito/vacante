@@ -1,6 +1,7 @@
-"""Разовое объявление во все свои Telegram-каналы: текст с кнопкой в мини-приложение.
+"""Разовое объявление во все свои Telegram-каналы: текст (или ролик с подписью) с кнопкой в мини-приложение.
 
 Запускается вручную (workflow «Объявление в каналы»): `python -m vacante announce --name <имя> --data-dir data`.
+Объявление с роликом (VIDEOS) берёт mp4 и обложку из папки --video-dir: их кладёт workflow из запуска «Мультик».
 Каждое объявление выходит в канале один раз: что уже вышло, записано в posted.json (город → "announced"),
 поэтому повторный запуск дошлёт только туда, куда не дошло. Кнопка ведёт в ленту города с меткой
 источника, чтобы воронка в админке показала, сколько людей пришло с объявления.
@@ -9,7 +10,9 @@
 from __future__ import annotations
 
 import html
+import json
 import logging
+from pathlib import Path
 
 import httpx
 
@@ -58,7 +61,60 @@ ANNOUNCEMENTS: dict[str, tuple[str, list[tuple[str, str]]]] = {
         [("⚡ Разместить вакансию · Орналастыру", BOT_POST),
          ("💼 Тарифы и кабинет · Тарифтер", EMPLOYERS_PAGE)],
     ),
+    # Мультик «Рядом с домом» (cartoons/ryadom-s-domom): ролик из VIDEOS, текст — его подпись
+    "multik-ryadom": (
+        "🥶 <b>−35 и два автобуса? Ищите работу рядом с домом</b>\n\n"
+        "В приложении vacante нажмите «Рядом с домом» и отметьте, где живёте: на карте сразу видно вакансии вокруг, "
+        "а на каждой — сколько до неё от дома. Вакансии {ru_in} — в одном месте.\n\n"
+        "🇰🇿 <b>−35 және екі автобус па? Үйге жақын жұмыс іздеңіз</b>\n"
+        "vacante қосымшасында «Үйге жақын» батырмасын басып, үйіңізді белгілеңіз: картада айналадағы вакансиялар "
+        "және әрқайсысына дейін үйден қанша екені бірден көрінеді.",
+        [("🗺 Найти работу рядом · Жақыннан жұмыс табу", "app:mult2")],
+    ),
 }
+
+
+# Объявления-ролики: имя → (файл ролика, обложка) в папке --video-dir; текст из ANNOUNCEMENTS идёт подписью
+# к видео, а она у Telegram до 1024 знаков. Мультик «Рядом с домом»: русская версия, подпись на двух языках.
+VIDEOS: dict[str, tuple[str, str]] = {
+    "multik-ryadom": ("vacante-multik-ru.mp4", "cover-ru.jpg"),
+}
+CAPTION_MAX = 1024
+
+
+def telegram_video_sender(client: httpx.Client, token: str, video: Path, cover: Path | None = None) -> ButtonSender:
+    """Ролик с подписью и url-кнопками. Файл загружается в первый канал, дальше — по file_id от Telegram."""
+    file_id: str | None = None
+
+    def send(chat: str, caption: str, buttons: list[tuple[str, str]]) -> int | None:
+        nonlocal file_id
+        data = {"chat_id": chat, "caption": caption, "parse_mode": "HTML", "supports_streaming": "true",
+                "width": "1080", "height": "1920",
+                "reply_markup": json.dumps({"inline_keyboard": [[{"text": t, "url": u}] for t, u in buttons]})}
+        files = {}
+        if file_id:
+            data["video"] = file_id
+        else:
+            files["video"] = (video.name, video.read_bytes(), "video/mp4")
+        if cover and cover.exists():
+            data["cover"] = "attach://cover"
+            files["cover"] = (cover.name, cover.read_bytes(), "image/jpeg")
+        r = client.post(tg.url(token, "sendVideo"), data=data, files=files or None, timeout=180)
+        tg.check(r)
+        msg = r.json().get("result", {})
+        file_id = file_id or (msg.get("video") or {}).get("file_id")
+        return msg.get("message_id")
+    return send
+
+
+def video_files(name: str, video_dir: Path) -> tuple[Path, Path | None] | None:
+    """Ролик и обложка объявления или None, если объявление текстовое. Нет ролика — ошибка до рассылки."""
+    if name not in VIDEOS:
+        return None
+    video, cover = (video_dir / f for f in VIDEOS[name])
+    if not video.exists():
+        raise SystemExit(f"объявление «{name}»: нет ролика {video} — укажите номер запуска «Мультик»")
+    return video, cover if cover.exists() else None
 
 
 def text_for(name: str, city: str) -> str:

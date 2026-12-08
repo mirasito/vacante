@@ -1,5 +1,7 @@
 # Разовое объявление во все свои каналы (vacante/announce.py). Запускается только вручную:
 # Actions → «Объявление в каналы» → Run workflow, имя объявления из ANNOUNCEMENTS.
+# Объявление-ролик (VIDEOS, например multik-ryadom): в поле «Запуск «Мультик»» — номер запуска workflow «Мультик»
+# (из адреса …/actions/runs/<номер>), ролик и обложка берутся из его артефакта cartoon (хранится 14 дней).
 # В каждом канале объявление выходит один раз: повторный запуск дошлёт только туда, куда не дошло.
 name: Объявление в каналы
 
@@ -10,9 +12,14 @@ on:
         description: "Имя объявления из vacante/announce.py"
         required: true
         default: "employers-paste"
+      video_run:
+        description: "Для ролика: номер запуска workflow «Мультик» с готовым артефактом"
+        required: false
+        default: ""
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: announce
@@ -29,6 +36,14 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install .
+      - name: Ролик из запуска «Мультик»
+        if: inputs.video_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: cartoon
+          run-id: ${{ inputs.video_run }}
+          github-token: ${{ github.token }}
+          path: video
       - name: Подготовить ветку data
         run: |
           git config user.name "vacante-bot"
@@ -41,7 +56,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ANNOUNCE_NAME: ${{ inputs.name }}
         run: |
-          python -m vacante announce --name "$ANNOUNCE_NAME" --data-dir data
+          python -m vacante announce --name "$ANNOUNCE_NAME" --data-dir data --video-dir video
           git -C data add posted.json
           git -C data diff --cached --quiet && exit 0
           git -C data commit -q -m "Объявление в каналы: $ANNOUNCE_NAME"

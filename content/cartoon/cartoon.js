@@ -315,10 +315,10 @@ function phone(sh, u, t) {
       }
       if (u < t0) return;
       const a = E.outBack(prog(u, t0, t0 + 0.3)), me = b[0] === 'me';
-      const ls = wrap(b[1], 36, 600, 'VU', CW * 0.72).slice(0, 4), bw = Math.max(...ls.map(l => tw_(l, 36, 600, 'VU'))) + 56, bh = ls.length * 46 + 40;
+      const ls = wrap(b[1], 42, 600, 'VU', CW * 0.8).slice(0, 4), bw = Math.max(...ls.map(l => tw_(l, 42, 600, 'VU'))) + 60, bh = ls.length * 54 + 44;
       const bx = me ? X1 - bw : X0;
       s += `<g transform="translate(${f2(bx + (me ? bw : 0))} ${f2(y)}) scale(${f2(a)}) translate(${f2(-(bx + (me ? bw : 0)))} ${f2(-y)})"><rect x="${f2(bx)}" y="${y}" width="${f2(bw)}" height="${bh}" rx="30" fill="${me ? C.teal : C.card2}"/>`;
-      ls.forEach((l, j) => { s += text(bx + 28, y + 56 + j * 46, l, 36, { w: 600, fill: '#fff' }); });
+      ls.forEach((l, j) => { s += text(bx + 30, y + 64 + j * 54, l, 42, { w: 600, fill: '#fff' }); });
       s += '</g>';
       y += bh + 26;
     });

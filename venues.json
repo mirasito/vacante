@@ -6475,6 +6475,13 @@
   "v": 3,
   "checked_at": "2026-11-17T13:45:06+00:00"
  },
+ "aktobe:кх сартай": {
+  "name": "Кх Сартай",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T15:42:32+00:00"
+ },
  "aktobe:лентелефонстрой ум": {
   "name": "Лентелефонстрой-УМ",
   "city": "aktobe",
@@ -7202,7 +7209,7 @@
   "instagram": "epirocgroup",
   "website": "https://www.epiroc.com/",
   "source": "https://2gis.kz/astana/firm/70000001027096922",
-  "avatar_checked_at": "2026-12-01T15:41:54+00:00",
+  "avatar_checked_at": "2026-12-08T15:42:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -12163,7 +12170,7 @@
   "instagram": "byfly.kz",
   "website": "https://byfly.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001090287171",
-  "avatar_checked_at": "2026-12-01T15:41:54+00:00",
+  "avatar_checked_at": "2026-12-08T15:42:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -15261,7 +15268,7 @@
   "checked_at": "2026-11-17T13:45:06+00:00",
   "website": "https://www.fabis.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001090108490",
-  "avatar_checked_at": "2026-12-01T15:41:54+00:00",
+  "avatar_checked_at": "2026-12-08T15:42:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -22107,7 +22114,7 @@
   "instagram": "migron_kz",
   "telegram": "migronkz",
   "source": "https://2gis.kz/almaty/firm/70000001067241721",
-  "avatar_checked_at": "2026-12-01T15:41:54+00:00",
+  "avatar_checked_at": "2026-12-08T15:42:33+00:00",
   "avatar_tried": [
    "telegram"
   ]
@@ -39009,6 +39016,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-27T09:47:00+00:00"
+ },
+ "almaty:конесса лабс": {
+  "name": "КОНЕССА ЛАБС",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T15:42:32+00:00"
  },
  "almaty:консультант бариста": {
   "name": "консультант — бариста",
@@ -61615,6 +61629,13 @@
   "v": 3,
   "checked_at": "2026-11-17T16:44:13+00:00"
  },
+ "astana:sts prom": {
+  "name": "STS PROM",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T15:42:32+00:00"
+ },
  "astana:subaru motor astana": {
   "name": "Subaru Motor Astana",
   "city": "astana",
@@ -62304,6 +62325,13 @@
   "v": 3,
   "checked_at": "2026-10-28T19:44:26+00:00"
  },
+ "astana:too msv kostelan export": {
+  "name": "TOO,, MSV Kostelan Export",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T15:42:32+00:00"
+ },
  "astana:top game": {
   "name": "Top Game",
   "city": "astana",
@@ -62687,7 +62715,7 @@
   "instagram": "united_dance_space",
   "website": "http://united-dance-space.com/",
   "source": "https://2gis.kz/astana/firm/70000001038891024",
-  "avatar_checked_at": "2026-12-01T15:41:54+00:00",
+  "avatar_checked_at": "2026-12-08T15:42:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -72094,7 +72122,7 @@
   "checked_at": "2026-11-17T13:45:06+00:00",
   "website": "https://www.mfa.gov.jo/ru/embassy/Nur-Sultan-Russian",
   "source": "https://2gis.kz/astana/firm/70000001074794197",
-  "avatar_checked_at": "2026-12-01T15:41:54+00:00",
+  "avatar_checked_at": "2026-12-08T15:42:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -79718,6 +79746,13 @@
   "checked_at": "2026-12-02T12:45:05+00:00",
   "instagram": "coffeeboom.zaman.atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001059656432"
+ },
+ "atyrau:кронатранс казахстан": {
+  "name": "КронаТранс Казахстан",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T15:42:32+00:00"
  },
  "atyrau:кульжанова с д": {
   "name": "Кульжанова С.Д.",
@@ -91051,6 +91086,15 @@
   "v": 3,
   "checked_at": "2026-11-03T21:45:41+00:00"
  },
+ "kostanay:кофейня тепло": {
+  "name": "Кофейня тепло",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T15:42:32+00:00",
+  "instagram": "teplo.davinci.kst",
+  "source": "https://2gis.kz/kostanaj/firm/70000001117609490"
+ },
  "kostanay:кочетыгов е а": {
   "name": "Кочетыгов Е.А.",
   "city": "kostanay",
@@ -97784,7 +97828,7 @@
   "checked_at": "2026-11-17T13:45:06+00:00",
   "website": "https://pcso.sko.kz/",
   "source": "https://2gis.kz/petropavlovsk/firm/70000001038563091",
-  "avatar_checked_at": "2026-12-01T15:41:54+00:00",
+  "avatar_checked_at": "2026-12-08T15:42:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -101587,6 +101631,13 @@
   ],
   "avatar": "a3c25c3ca6041f8e.jpg",
   "avatar_source": "website"
+ },
+ "shymkent:abella": {
+  "name": "ABELLA",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T15:42:32+00:00"
  },
  "shymkent:adg aulet development group": {
   "name": "ADG – AULET DEVELOPMENT GROUP",
@@ -115978,6 +116029,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-17T07:44:49+00:00"
+ },
+ "ust-kamenogorsk:сафина": {
+  "name": "Сафина",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T15:42:32+00:00"
  },
  "ust-kamenogorsk:свс восток": {
   "name": "СВС-Восток",

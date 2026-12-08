@@ -9,11 +9,14 @@ function hero(o) {
     x: 540, y: 1900, s: 1.3, sq: 0, rot: 0, lx: 0, ly: 0.7, open: 1, eye: 1, brow: 0, browY: 0,
     mouth: 'smile', mo: 1, cheeks: 0, arms: 'phone', wave: 0, shake: 0, hat: 0, hatRot: 0,
     happy: false, t: 0, skin: C.skin, legs: null, carrot: 0, snowcap: 0, frost: 0, chatter: 0,
+    // облик (по умолчанию — герой vacante): другие персонажи мультиков меняют куртку, шапку и причёску
+    coat: C.orange, coatD: C.orangeD, collar: '#F1E6D6', mitten: C.teal, cap: 'beanie', capC: C.teal, capD: C.tealD,
+    capR: C.tealR, pom: C.cyan, hair: null, hairC: C.hair, flip: false,
   }, o);
   const id = 'h' + (uid++);
   const sx = p.s * (1 + p.sq), sy = p.s * (1 - p.sq);
   const k = C.ink, sk = p.skin;
-  let g = `<g transform="translate(${f2(p.x)} ${f2(p.y)}) rotate(${f2(p.rot)}) scale(${f2(sx)} ${f2(sy)})">`;
+  let g = `<g transform="translate(${f2(p.x)} ${f2(p.y)}) rotate(${f2(p.rot)}) scale(${f2(p.flip ? -sx : sx)} ${f2(sy)})">`;
   // ноги (только когда герой виден целиком)
   if (p.legs !== null) {
     for (const side of [-1, 1]) {
@@ -26,13 +29,19 @@ function hero(o) {
   }
   // уши, туловище (куртка)
   g += `<circle cx="-150" cy="-392" r="30" fill="${sk}" stroke="${k}" stroke-width="9"/><circle cx="150" cy="-392" r="30" fill="${sk}" stroke="${k}" stroke-width="9"/>`;
-  g += `<path d="M-178,60 C-184,-110 -168,-228 -112,-264 L112,-264 C168,-228 184,-110 178,60 Z" fill="${C.orange}" stroke="${k}" stroke-width="10" stroke-linejoin="round"/>`;
-  g += `<path d="M0,-226 L0,56" stroke="${C.orangeD}" stroke-width="8" opacity=".7"/><path d="M-112,-150 C-120,-60 -116,0 -110,60 M112,-150 C120,-60 116,0 110,60" stroke="${C.orangeD}" stroke-width="8" fill="none" opacity=".5"/>`;
+  g += `<path d="M-178,60 C-184,-110 -168,-228 -112,-264 L112,-264 C168,-228 184,-110 178,60 Z" fill="${p.coat}" stroke="${k}" stroke-width="10" stroke-linejoin="round"/>`;
+  g += `<path d="M0,-226 L0,56" stroke="${p.coatD}" stroke-width="8" opacity=".7"/><path d="M-112,-150 C-120,-60 -116,0 -110,60 M112,-150 C120,-60 116,0 110,60" stroke="${p.coatD}" stroke-width="8" fill="none" opacity=".5"/>`;
   // меховой воротник пуховика
-  g += `<path d="M-132,-258 C-90,-206 90,-206 132,-258 C110,-282 -110,-282 -132,-258 Z" fill="#F1E6D6" stroke="${k}" stroke-width="9" stroke-linejoin="round"/>`;
+  g += `<path d="M-132,-258 C-90,-206 90,-206 132,-258 C110,-282 -110,-282 -132,-258 Z" fill="${p.collar}" stroke="${k}" stroke-width="9" stroke-linejoin="round"/>`;
+  // длинные волосы — за головой, до плеч
+  if (p.hair === 'long') g += `<path d="M-150,-440 C-190,-330 -186,-250 -150,-214 C-110,-200 -60,-230 -40,-260 L40,-260 C60,-230 110,-200 150,-214 C186,-250 190,-330 150,-440 Z" fill="${p.hairC}" stroke="${k}" stroke-width="9" stroke-linejoin="round"/>`;
   // голова
   g += `<ellipse cx="0" cy="-400" rx="152" ry="144" fill="${sk}" stroke="${k}" stroke-width="10"/>`;
-  g += `<path d="M-128,-452 q6,34 34,30 q-2,-20 10,-32 Z M128,-452 q-6,34 -34,30 q2,-20 -10,-32 Z" fill="${C.hair}"/>`;
+  g += `<path d="M-128,-452 q6,34 34,30 q-2,-20 10,-32 Z M128,-452 q-6,34 -34,30 q2,-20 -10,-32 Z" fill="${p.hairC}"/>`;
+  if (p.cap === 'none' || p.cap === 'chef') { // волосы видны: шапка волос с чёлкой, пучок сверху
+    if (p.hair === 'bun' && p.cap === 'none') g += `<circle cx="0" cy="-560" r="54" fill="${p.hairC}" stroke="${k}" stroke-width="9"/>`;
+    g += `<path d="M-156,-392 C-172,-520 -84,-560 0,-560 C84,-560 172,-520 156,-392 C134,-450 90,-478 40,-470 C10,-500 -60,-486 -90,-462 C-120,-450 -146,-420 -156,-392 Z" fill="${p.hairC}" stroke="${k}" stroke-width="9" stroke-linejoin="round"/>`;
+  }
   if (p.cheeks > 0) g += `<ellipse cx="-96" cy="-318" rx="25" ry="14" fill="#FF7E7E" opacity="${f2(0.6 * p.cheeks)}"/><ellipse cx="96" cy="-318" rx="25" ry="14" fill="#FF7E7E" opacity="${f2(0.6 * p.cheeks)}"/>`;
   // глаза
   for (const side of [-1, 1]) {
@@ -100,21 +109,31 @@ function hero(o) {
       g += `<path d="M-50,-310 L50,-310 L46,-292 L-46,-292 Z" fill="#fff"/>`;
       break;
   }
-  // шапка (и снег на ней)
+  // шапка (и снег на ней): вязаная с помпоном, поварской колпак, кепка или без шапки
   g += `<g transform="translate(0 ${f2(-p.hat * 90)}) rotate(${f2(p.hatRot)} 0 -470)">`;
-  g += `<path d="M-156,-474 C-162,-574 -90,-626 0,-626 C90,-626 162,-574 156,-474 Z" fill="${C.teal}" stroke="${k}" stroke-width="10" stroke-linejoin="round"/>`;
-  g += `<path d="M-70,-600 C-40,-614 10,-616 40,-606" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".25"/>`;
-  g += `<rect x="-170" y="-504" width="340" height="62" rx="28" fill="${C.tealD}" stroke="${k}" stroke-width="10"/>`;
-  for (let x = -138; x <= 138; x += 23) g += `<line x1="${x}" y1="-494" x2="${x}" y2="-452" stroke="${C.tealR}" stroke-width="5" stroke-linecap="round"/>`;
-  g += `<circle cx="0" cy="-640" r="38" fill="${C.cyan}" stroke="${k}" stroke-width="9"/><circle cx="-12" cy="-652" r="9" fill="#fff" opacity=".8"/>`;
+  if (p.cap === 'beanie') {
+    g += `<path d="M-156,-474 C-162,-574 -90,-626 0,-626 C90,-626 162,-574 156,-474 Z" fill="${p.capC}" stroke="${k}" stroke-width="10" stroke-linejoin="round"/>`;
+    g += `<path d="M-70,-600 C-40,-614 10,-616 40,-606" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".25"/>`;
+    g += `<rect x="-170" y="-504" width="340" height="62" rx="28" fill="${p.capD}" stroke="${k}" stroke-width="10"/>`;
+    for (let x = -138; x <= 138; x += 23) g += `<line x1="${x}" y1="-494" x2="${x}" y2="-452" stroke="${p.capR}" stroke-width="5" stroke-linecap="round"/>`;
+    g += `<circle cx="0" cy="-640" r="38" fill="${p.pom}" stroke="${k}" stroke-width="9"/><circle cx="-12" cy="-652" r="9" fill="#fff" opacity=".8"/>`;
+  } else if (p.cap === 'chef') {
+    g += `<path d="M-128,-500 C-196,-520 -184,-640 -104,-628 C-96,-720 96,-720 104,-628 C184,-640 196,-520 128,-500 Z" fill="#fff" stroke="${k}" stroke-width="10" stroke-linejoin="round"/>`;
+    g += `<path d="M-60,-520 C-56,-580 -40,-620 -20,-640 M50,-520 C52,-570 60,-600 76,-616" fill="none" stroke="#D9DEE2" stroke-width="8" stroke-linecap="round"/>`;
+    g += `<rect x="-140" y="-524" width="280" height="64" rx="16" fill="#fff" stroke="${k}" stroke-width="10"/>`;
+  } else if (p.cap === 'cap') {
+    g += `<path d="M-156,-470 C-160,-566 -90,-604 0,-604 C90,-604 160,-566 156,-470 Z" fill="${p.capC}" stroke="${k}" stroke-width="10" stroke-linejoin="round"/>`;
+    g += `<path d="M30,-482 C130,-506 236,-490 262,-462 C214,-444 120,-446 30,-454 Z" fill="${p.capD}" stroke="${k}" stroke-width="9" stroke-linejoin="round"/>`;
+    g += `<circle cx="0" cy="-602" r="14" fill="${p.capD}" stroke="${k}" stroke-width="7"/>`;
+  }
   if (p.snowcap > 0.01) {
     const h = 70 * p.snowcap;
     g += `<path d="M-150,-560 C-150,${f2(-600 - h)} -60,${f2(-640 - h * 1.2)} 0,${f2(-650 - h * 1.3)} C60,${f2(-640 - h * 1.2)} 150,${f2(-600 - h)} 150,-560 C110,-540 60,-556 20,-546 C-30,-560 -100,-540 -150,-560 Z" fill="${C.snow}" stroke="${k}" stroke-width="8" stroke-linejoin="round"/>`;
   }
   g += `</g>`;
   // руки
-  const arm = (d) => `<path d="${d}" fill="none" stroke="${k}" stroke-width="62" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${C.orange}" stroke-width="43" stroke-linecap="round"/>`;
-  const hand = (x, y) => `<circle cx="${f2(x)}" cy="${f2(y)}" r="31" fill="${C.teal}" stroke="${k}" stroke-width="9"/>`; // варежки
+  const arm = (d) => `<path d="${d}" fill="none" stroke="${k}" stroke-width="62" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${p.coat}" stroke-width="43" stroke-linecap="round"/>`;
+  const hand = (x, y) => `<circle cx="${f2(x)}" cy="${f2(y)}" r="31" fill="${p.mitten}" stroke="${k}" stroke-width="9"/>`; // варежки
   if (p.arms === 'phone') {
     const jx = p.shake ? wob(p.t, 31, 6 * p.shake) : 0, jy = p.shake ? wob(p.t, 27, 4 * p.shake, 1) : 0;
     g += arm('M-120,-236 Q-205,-120 -64,-140') + arm('M120,-236 Q205,-120 64,-140');
@@ -139,7 +158,7 @@ function hero(o) {
     const wv = Math.sin(p.wave) * 10;
     g += arm('M-120,-236 Q-215,-150 -128,-70') + hand(-128, -70);
     g += arm(`M120,-236 Q250,-250 ${f2(330 + wv)},${f2(-380 + wv)}`) + hand(330 + wv, -380 + wv);
-    g += `<path d="M${f2(352 + wv)},${f2(-398 + wv)} l34,-26" stroke="${k}" stroke-width="30" stroke-linecap="round"/><path d="M${f2(352 + wv)},${f2(-398 + wv)} l34,-26" stroke="${C.teal}" stroke-width="16" stroke-linecap="round"/>`;
+    g += `<path d="M${f2(352 + wv)},${f2(-398 + wv)} l34,-26" stroke="${k}" stroke-width="30" stroke-linecap="round"/><path d="M${f2(352 + wv)},${f2(-398 + wv)} l34,-26" stroke="${p.mitten}" stroke-width="16" stroke-linecap="round"/>`;
   } else if (p.arms === 'shrug') { // разводит руками
     g += arm('M-120,-236 Q-230,-160 -280,-250') + hand(-280, -250);
     g += arm('M120,-236 Q230,-160 280,-250') + hand(280, -250);

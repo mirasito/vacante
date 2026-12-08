@@ -12,3 +12,4 @@ cartoons/**/out/
 # контент-завод: кадры и рендеры
 content/**/out/
 content/**/node_modules/
+content/cartoon/voice-cache/

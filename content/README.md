@@ -5,8 +5,21 @@
 
 - `kit/` — общее для всех линий: палитра, текст, easing (`base.js`) и герой vacante (`hero.js`): один персонаж во всех
   слайдах и роликах. Позы рук: `phone`, `point`, `shrug`, `wave`, `up`, `hug`, `swing`; рот: `grin`, `o`, `talk`
-  (`mo` 0…1 — насколько открыт, для синхронизации с голосом).
-- `slides/` — линия 1, слайдшоу 6 кадров (1080×1350) из медиан зарплат в вакансиях:
+  (`mo` 0…1 — насколько открыт, для синхронизации с голосом). Облик меняется для других персонажей мультиков:
+  `coat`, `cap` (`beanie`, `chef`, `cap`, `none`), `hair` (`long`, `bun`), `skin`, `flip` — смотрит влево.
+- `cartoon/` — **мультик дня** (Мирас 8 декабря 2026: «мультик каждый день хочу»): 1080×1920, RU и KZ, каждый день
+  новая серия. Серия — `cartoon/episodes/<ГГГГ-ММ-ДД>-<имя>.json`: цепочка сцен из библиотеки `cartoon.js`
+  (`hook`, `street`, `bus`, `phone` с экранами `filter`/`feed`/`apply`/`map`/`chat`/`notify`, `place`, `dialog`,
+  `money`, `bars`, `calendar`, `versus`, `list`, `think`, `win`, `end`), у каждой реплика героя или диалог
+  (`hero`, `boss` — работодатель, `"boss": "chef"` — повар в колпаке, `friend` — подруга; голоса в `voice.json`).
+  Цифры не пишутся руками: `{shift:повар}`, `{month:курьер}`, `{perk:Без опыта}`, `{count:shift}` подставляются
+  из свежих вакансий при сборке. `cartoon.py check` проверяет серии (сцены, поля, данные, без «11 000» и
+  «Бесплатно»), `voice` озвучивает, `make.sh СЕРИЯ OUT --data DIR` собирает (кадры, музыка и звуки из `sound.py`,
+  субтитры), `send_tg.py` шлёт модераторам. Workflow «Мультик дня» (`.github/workflows/cartoon-daily.yml`)
+  каждый день в 8:20 по Астане собирает сегодняшнюю серию и шлёт в Telegram. Черновой вид без SpeechKit:
+  `STAND_IN=cartoons/ryadom-s-domom/voice/ru content/cartoon/make.sh 2026-12-09-do-zarplaty-mesyac /tmp/c --data /tmp/data`.
+- `slides/` — линия 1, слайдшоу 6 кадров (1080×1350) из медиан зарплат в вакансиях (с 8 декабря 2026 выключено:
+  Мирас выбрал мультики):
   `slides.py` выбирает темы и пишет `specs.json` + подписи, `render.mjs` рисует PNG через Playwright,
   `send_tg.py` шлёт альбомы модераторам. Запуск — workflow «Слайдшоу» (`.github/workflows/slides.yml`).
 - `talk/` — линия 4, говорящие ролики 1080×1920: герой говорит в камеру голосом SpeechKit (RU ermil, KZ madi),

@@ -2351,7 +2351,10 @@ test("подписки своих каналов: вступил и вышел �
   globalThis.fetch = fakeFetch(calls);
   const channel = { id: -1001, type: "channel", username: "VacanteAstana" };
   const member = (status, extra = {}) => ({ user: user(5, "Аян"), status, ...extra });
-  const change = (chat, from, to) => post(env, { chat_member: { chat, from: user(5, "Аян"), date: 1, old_chat_member: from, new_chat_member: to } });
+  // 7 декабря 18:59:59 UTC — 23:59:59 по Казахстану, последняя секунда 7-го; через секунду уже 8-е
+  const late = Date.UTC(2026, 11, 7, 18, 59, 59) / 1000;
+  const change = (chat, from, to, date = late) =>
+    post(env, { chat_member: { chat, from: user(5, "Аян"), date, old_chat_member: from, new_chat_member: to } });
   await change(channel, member("left"), member("member"));
   await change(channel, member("left"), member("member"));
   await change(channel, member("member"), member("left"));
@@ -2360,7 +2363,9 @@ test("подписки своих каналов: вступил и вышел �
   await change(channel, member("restricted", { is_member: false }), member("restricted", { is_member: true }));
   await change({ id: -1002, type: "channel" }, member("left"), member("member"));  // частный канал — по id
   await change({ id: -1003, type: "supergroup", username: "chat" }, member("left"), member("member"));  // не канал
-  const rows = env.DB.prepare("SELECT chat, joined, gone FROM channel_members ORDER BY chat").all();
-  assert.deepEqual((await rows).results.map((r) => [r.chat, r.joined, r.gone]), [["-1002", 1, 0], ["@vacanteastana", 3, 2]]);
+  await change(channel, member("left"), member("member"), late + 1);  // уже 8 декабря по Казахстану
+  const rows = env.DB.prepare("SELECT chat, day, joined, gone FROM channel_members ORDER BY chat, day").all();
+  assert.deepEqual((await rows).results.map((r) => [r.chat, r.day, r.joined, r.gone]),
+    [["-1002", "2026-12-07", 1, 0], ["@vacanteastana", "2026-12-07", 3, 2], ["@vacanteastana", "2026-12-08", 1, 0]]);
   assert.equal(calls.length, 0);  // никому ничего не пишем
 });

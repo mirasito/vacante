@@ -3,9 +3,9 @@
 сколько с тг каналов, сколько из других источников… по городам сколько каждый день постов сделано… сводку по тг
 каналам новые подписчики отписки»).
 
-Новые вакансии и посты — разница двух снимков ветки data: последний коммит до начала периода и последний до конца
-(полночь по Казахстану). Вакансия, которая появилась и ушла внутри периода, в разницу не попадёт: за день таких
-единицы. Подписчики: сколько сейчас (getChatMemberCount), пришли и ушли — счётчики бота (D1 channel_members, бот
+Новые вакансии — разница двух снимков ветки data: последний коммит до начала периода и последний до конца (полночь
+по Казахстану). Вакансия, которая появилась и ушла внутри периода, в разницу не попадёт: за день таких единицы.
+Посты — счётчики автопостинга по дням (posted.json → counts, с 08.12), за дни до них — новые id опубликованных. Подписчики: сколько сейчас (getChatMemberCount), пришли и ушли — счётчики бота (D1 channel_members, бот
 получает chat_member от Telegram), а за дни до счётчиков — разница с утренним замером охвата (posted.json reach).
 """
 from __future__ import annotations
@@ -24,6 +24,8 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "mirasito/vacante")
 BRANCH = "data"
 # Источник вакансии (поле source) → ключ в отчёте; посты в каналах узнаём по началу id
 SOURCES = ("telegram", "hh", "bot", "olx")
+# Посты: те же источники и digest — подборка списком (несколько вакансий одним постом)
+POST_KINDS = (*SOURCES, "digest")
 PREFIXES = {"hh-": "hh", "bot-": "bot", "olx-": "olx"}
 
 
@@ -100,7 +102,8 @@ def data_numbers(snap: Snapshots, period: Period) -> Numbers:
     out: Numbers = {"vac_new": 0.0, "posts": 0.0}
     for src in SOURCES:
         out[f"vac_src_{src}"] = 0.0
-        out[f"posts_src_{src}"] = 0.0
+    for kind in POST_KINDS:
+        out[f"posts_src_{kind}"] = 0.0
     if a == b:
         return out
     old, _ = snap.vacancies(a)
@@ -113,15 +116,30 @@ def data_numbers(snap: Snapshots, period: Period) -> Numbers:
         out[f"vac_city_{key(city)}"] = out.get(f"vac_city_{key(city)}", 0.0) + 1
     before = snap.json(a, "posted.json")
     after = snap.json(b, "posted.json")
+    start = boundary(period.start).isoformat()
     for city, state in after.items():  # type: ignore[union-attr]
         if not isinstance(state, dict):
             continue
-        seen = set((before.get(city) or {}).get("ids") or [])  # type: ignore[union-attr]
-        fresh = [i for i in state.get("ids") or [] if i not in seen]
-        out[f"posts_city_{key(city)}"] = float(len(fresh))
-        out["posts"] += len(fresh)
-        for i in fresh:
-            out[f"posts_src_{posted_source(i)}"] += 1
+        if (state.get("counts_since") or "9") <= start:
+            # Счётчики вышедших постов (vacante/autopost.count_post) шли весь период
+            kinds: dict[str, float] = {}
+            for day, row in (state.get("counts") or {}).items():
+                if period.start.isoformat() <= day <= period.end.isoformat():
+                    for kind, n in row.items():
+                        kinds[kind] = kinds.get(kind, 0.0) + n
+        else:
+            # До счётчиков: новые id в списке опубликованных. Подборка добавляет туда несколько id, повтор «Срочно» —
+            # ни одного, так что это примерно
+            seen = set((before.get(city) or {}).get("ids") or [])  # type: ignore[union-attr]
+            kinds = {}
+            for i in state.get("ids") or []:
+                if i not in seen:
+                    kinds[posted_source(i)] = kinds.get(posted_source(i), 0.0) + 1
+        total = sum(kinds.values())
+        out[f"posts_city_{key(city)}"] = total
+        out["posts"] += total
+        for kind, n in kinds.items():
+            out[f"posts_src_{kind}"] = out.get(f"posts_src_{kind}", 0.0) + n
     return out
 
 

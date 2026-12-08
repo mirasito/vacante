@@ -213,7 +213,12 @@ def snapshots():
             "posted.json": {"almaty": {"ids": ["ch-1", "ch-2"],
                                        "reach": [{"on": "2026-12-06", "subscribers": 100, "views": 10},
                                                  {"on": "2026-12-07", "subscribers": 103, "views": 14}]},
-                            "astana": {"ids": ["hh-2", "bot-7"], "reach": []}},
+                            "astana": {"ids": ["hh-2", "bot-7"], "reach": []},
+                            # Счётчики постов шли весь день: подборка — один пост, хотя id в ней несколько
+                            "aktau": {"ids": ["a-1", "a-2", "a-3", "a-4", "a-5"], "reach": [],
+                                      "counts_since": "2026-12-05T10:00:00+00:00",
+                                      "counts": {"2026-12-05": {"telegram": 9},
+                                                 "2026-12-06": {"telegram": 1, "digest": 1, "bot": 1}}}},
             "channels.json": {"@vacanteshymkent": {"city": "shymkent", "live": False}}}
     return FakeSnapshots([(datetime(2026, 12, 5, 19, tzinfo=UTC), day1), (datetime(2026, 12, 6, 19, tzinfo=UTC), day2)])
 
@@ -225,8 +230,10 @@ def test_data_numbers_new_vacancies_and_posts():
     assert n["vac_new"] == 4
     assert (n["vac_src_telegram"], n["vac_src_hh"], n["vac_src_bot"], n["vac_src_olx"]) == (2, 1, 1, 0)
     assert n["vac_city_almaty"] == 1 and n["vac_city_ust_kamenogorsk"] == 1 and n["vac_city_astana"] == 2
-    assert n["posts"] == 3 and n["posts_city_almaty"] == 1 and n["posts_city_astana"] == 2
-    assert (n["posts_src_telegram"], n["posts_src_hh"], n["posts_src_bot"]) == (1, 1, 1)
+    assert n["posts_city_almaty"] == 1 and n["posts_city_astana"] == 2  # до счётчиков: новые id
+    assert n["posts_city_aktau"] == 3  # по счётчикам, а не 5 новых id
+    assert n["posts"] == 6
+    assert (n["posts_src_telegram"], n["posts_src_hh"], n["posts_src_bot"], n["posts_src_digest"]) == (2, 1, 2, 1)
     assert posted_source("olx-12") == "olx" and posted_source("rabota_astana-5") == "telegram"
 
 
@@ -287,3 +294,20 @@ def test_caption_and_text_have_vacancies():
                                 "ch_almaty_subs": 1943, "ch_almaty_net": -2}, {}, [])
     assert "Новые: 10 (Telegram 4, hh.kz 6, работодатели 0, OLX 0)" in text
     assert "Каналы: подписчиков 1 943, за период -2" in text
+
+
+def test_autopost_counts_posts_by_day_and_kind():
+    from datetime import UTC, datetime, timedelta
+
+    from vacante.autopost import COUNT_DAYS, count_post
+
+    state: dict = {}
+    late = datetime(2026, 12, 7, 18, 59, tzinfo=UTC)  # 23:59 по Казахстану
+    count_post(state, "hh", late)
+    count_post(state, "digest", late + timedelta(minutes=2))  # уже 8-е
+    count_post(state, "hh", late + timedelta(minutes=3))
+    assert state["counts"] == {"2026-12-07": {"hh": 1}, "2026-12-08": {"digest": 1, "hh": 1}}
+    assert state["counts_since"] == late.isoformat()
+    for i in range(COUNT_DAYS + 5):
+        count_post(state, "telegram", late + timedelta(days=i + 2))
+    assert len(state["counts"]) == COUNT_DAYS and "2026-12-07" not in state["counts"]

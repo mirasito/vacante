@@ -21,11 +21,14 @@ export async function countMember(env, update) {
   const now = inside(update.new_chat_member);
   if (was === now) return;
   const what = now ? "joined" : "gone";
+  // День — по времени самого события (Telegram может доставить его позже, уже после полуночи), по Казахстану
+  const at = Number.isFinite(update.date) && update.date > 0 ? update.date * 1000 : Date.now();
+  const day = new Date(at + 5 * 3600 * 1000).toISOString().slice(0, 10);
   try {
     await env.DB.prepare(
-      `INSERT INTO channel_members (chat, day, ${what}) VALUES (?, date('now', '+5 hours'), 1)
+      `INSERT INTO channel_members (chat, day, ${what}) VALUES (?, ?, 1)
          ON CONFLICT (chat, day) DO UPDATE SET ${what} = ${what} + 1`,
-    ).bind(channelKey(chat)).run();
+    ).bind(channelKey(chat), day).run();
   } catch (e) {
     console.log(`подписка на канал не записана: ${e?.message ?? e}`);
   }

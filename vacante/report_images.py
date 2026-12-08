@@ -37,6 +37,7 @@ TRACK = "#e3eefb"
 # Источники вакансий: порядок и цвета постоянные, не зависят от того, кто больше
 SOURCES = [("telegram", "Telegram-каналы", "#257de0"), ("hh", "hh.kz", "#f47230"),
            ("bot", "Работодатели (бот и сайт)", "#00b894"), ("olx", "OLX", "#f2a600")]
+DIGEST = ("digest", "Подборки списком", "#ee7fac")  # только у постов: пятый цвет палитры
 ROW_H, TILE_H = 64, 196
 
 
@@ -161,7 +162,7 @@ class Page:
                 self.d.rounded_rectangle((x, self.y, x + w, self.y + h), radius=8, fill=color)
                 label = share(v, total)
                 if self.d.textlength(label, font=F["seg"]) + 24 < w:
-                    ink = INK if color in ("#f2a600", "#00b894") else BG
+                    ink = INK if color in ("#f2a600", "#00b894", "#ee7fac") else BG
                     self.d.text((x + 12, self.y + 13), label, font=F["seg"], fill=ink)
                 x += w + 4
         else:
@@ -349,10 +350,10 @@ def page_sources(period: Period, cur: Numbers, prev: Numbers) -> bytes:
                 for k, name, color in SOURCES])
     p.section(f"Посты в наших каналах: {num(g('posts', 0))}")
     p.segments([(name, g(f"posts_src_{k}", 0), color, change(g(f"posts_src_{k}", 0), prev.get(f"posts_src_{k}")))
-                for k, name, color in SOURCES])
+                for k, name, color in [*SOURCES, DIGEST]])
     p.note("Новые — каких не было на сайте в начале периода (повторы из разных каналов склеены). "
-           "Работодатели — вакансии из бота и формы на сайте. Посты — вакансии, которые вышли в наших "
-           "каналах по городам.")
+           "Работодатели — вакансии из бота и формы на сайте. Посты — сколько вышло в наших каналах по "
+           "городам; подборка — один пост со списком вакансий.")
     return p.png()
 
 

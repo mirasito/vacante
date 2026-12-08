@@ -494,6 +494,20 @@ export const digestKeyboard = (cabinet: string, employerId: number, on: boolean)
 export const yesterday = (nowMs: number) => localDay(nowMs - 86_400_000);
 
 /**
+ * Владелец кабинета убрал этот Telegram из доступа (cabinet-auth.ts, «Убрать»): сводка с именами и телефонами
+ * кандидатов ему больше не приходит, и включить её снова по ссылке otk_ или кнопкой он не может.
+ */
+const REMOVED_CHAT = `EXISTS (SELECT 1 FROM cabinet_access c JOIN cabinet_accounts a ON a.id = c.account_id
+  WHERE a.kind = 'tg' AND a.subject = CAST(%chat% AS TEXT) AND c.employer_id = %employer% AND c.removed_at IS NOT NULL)`;
+
+export function chatRemoved(db: Db, employerId: number, chat: number): boolean {
+  // Число из JS sqlite передаёт как REAL («777.0»), поэтому номер чата сразу строкой
+  return !!db.prepare(`SELECT ${REMOVED_CHAT.replace("CAST(%chat% AS TEXT)", "?").replace("%employer%", "?")} AS r`).get(String(chat), employerId)!.r;
+}
+
+const CLOSED_TEXT = "Владелец кабинета закрыл доступ для этого Telegram, поэтому сводку не присылаю. Если это ошибка, напишите @manager_vacante.";
+
+/**
  * Включить сводку тому, кто вошёл в кабинет через Telegram, если её ещё нет (выключенную не трогаем).
  * Старые отклики считаем уже показанными: в первой ежедневной сводке только новые. true — включили сейчас.
  */
@@ -515,6 +529,10 @@ export async function subscribe(d: DigestDeps, chat: number, key: string): Promi
   const s = employerId ? employerSummary(d.db, employerId, yesterday(now), now) : null;
   if (!employerId || !s) {
     await d.bot.call("sendMessage", { chat_id: chat, text: "Ссылка не подошла. Напишите, пожалуйста, @manager_vacante — пришлём новую." });
+    return false;
+  }
+  if (chatRemoved(d.db, employerId, chat)) {
+    await d.bot.call("sendMessage", { chat_id: chat, text: CLOSED_TEXT });
     return false;
   }
   const lastApp = s.applicants.reduce((m, a) => Math.max(m, a.app), 0);
@@ -540,6 +558,10 @@ export async function digestButton(d: DigestDeps, q: { id: string; from: { id: n
   if (!m) return false;
   const on = m[1] === "on";
   const employerId = Number(m[2]);
+  if (on && chatRemoved(d.db, employerId, q.from.id)) {
+    await d.bot.call("answerCallbackQuery", { callback_query_id: q.id, text: CLOSED_TEXT, show_alert: true });
+    return true;
+  }
   const changed = d.db
     .prepare(`UPDATE employer_digests SET stopped_at = ? WHERE employer_id = ? AND tg_chat = ?`)
     .run(on ? null : new Date(d.now()).toISOString(), employerId, q.from.id).changes;
@@ -567,7 +589,10 @@ export async function runDigests(d: DigestDeps): Promise<number> {
   if (hour < DIGEST_HOUR || hour >= DIGEST_UNTIL) return 0;
   const day = yesterday(now);
   const due = d.db
-    .prepare(`SELECT employer_id, tg_chat, last_app FROM employer_digests WHERE stopped_at IS NULL AND (last_day IS NULL OR last_day < ?)`)
+    .prepare(
+      `SELECT employer_id, tg_chat, last_app FROM employer_digests d WHERE stopped_at IS NULL AND (last_day IS NULL OR last_day < ?)
+       AND NOT ${REMOVED_CHAT.replace("%chat%", "d.tg_chat").replace("%employer%", "d.employer_id")}`,
+    )
     .all(day) as { employer_id: number; tg_chat: number; last_app: number }[];
   let sent = 0;
   for (const sub of due) {

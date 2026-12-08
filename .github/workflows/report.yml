@@ -22,7 +22,8 @@ on:
         default: true
   push:
     branches: ["claude/**"]
-    paths: ["vacante/report.py", "server/deploy/report.sql", ".github/workflows/report.yml"]
+    paths: ["vacante/report.py", "vacante/report_data.py", "vacante/report_images.py", "server/deploy/report.sql",
+            ".github/workflows/report.yml"]
 
 permissions:
   contents: read
@@ -66,13 +67,22 @@ jobs:
           METRIKA_TOKEN: ${{ secrets.METRIKA_TOKEN }}
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
           BING_WEBMASTER_KEY: ${{ secrets.BING_WEBMASTER_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}  # снимки ветки data (vacante/report_data.py), только чтение
         run: |
           [[ $KIND =~ ^(auto|day|week|month)$ ]] || { echo "::error::Вид отчёта: auto, day, week или month"; exit 1; }
           if [[ $SEND == true ]]; then
             python -m vacante.report "$KIND" --send
           else
-            python -m vacante.report "$KIND"
+            python -m vacante.report "$KIND" --out report-images
           fi
+      # Проверка без отправки: картинки отчёта (только сводные числа) — чтобы посмотреть, как они выглядят
+      - name: Картинки проверки
+        if: hashFiles('report-images/*.png') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-images
+          path: report-images/
+          retention-days: 3
       - name: Убрать ключи
         if: always()
         run: rm -rf "$KEYS"

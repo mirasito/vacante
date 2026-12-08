@@ -56,6 +56,11 @@ SELECT 'photos_new', (SELECT COUNT(*) FROM photos ph, p WHERE ph.uploaded_at >= 
 SELECT 'applied', (SELECT COUNT(*) FROM sent);
 SELECT 'applied_people', (SELECT COUNT(DISTINCT seeker_id) FROM sent);
 SELECT 'applied_link', (SELECT COUNT(*) FROM sent WHERE with_link = 1);
+-- По городам (картинка «По городам»): отклики — город вакансии, новые соискатели — город из профиля.
+-- В ключе только [a-z0-9_]: «ust-kamenogorsk» → «ust_kamenogorsk»
+SELECT 'city_applied_' || replace(coalesce(city, 'none'), '-', '_'), COUNT(*) FROM sent GROUP BY city;
+SELECT 'city_profiles_' || replace(pr.city, '-', '_'), COUNT(*) FROM prof JOIN profiles pr ON pr.seeker_id = prof.id, p
+  WHERE prof.created_at >= p.t1 AND prof.created_at < p.t2 GROUP BY pr.city;
 
 -- Работодатели и профили: открыли профиль (первый раз по отклику), «Показать телефон», ответ, сообщения
 SELECT 'emp_opened', (SELECT COUNT(*) FROM

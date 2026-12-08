@@ -64,6 +64,9 @@ class Vacancy:
     # id карточек, которые склеились с этой как та же вакансия того же работодателя (vacante.store.fold), когда
     # у них уже были страницы на сайте: эти страницы теперь ведут сюда (vacante.site.build)
     merged_ids: list[str] = field(default_factory=list)
+    # Отпечаток номера из исходного поста (vacante.contacts.phone_key): не номер, по нему store.fold узнаёт
+    # переписанные объявления одного человека
+    phone_key: str | None = None
 
     def is_top(self, now: datetime) -> bool:
         return self.top_until is not None and datetime.fromisoformat(self.top_until) > now

@@ -95,3 +95,14 @@ def test_phone_key_is_the_same_number_in_any_spelling_and_not_the_number():
     raw = post(TEXT + "\nWhatsApp 8 701 123 45 67")
     vacancy = with_contact(parse_post(raw), raw, secret)
     assert vacancy.phone_key == key and reparse([vacancy], {"almaty_jobs": "almaty"})[0].phone_key == key
+
+
+def test_text_duplicate_brings_its_phone_key_to_the_card():
+    """Повтор из другого канала склеился по тексту (merge): его номер достаётся карточке, чтобы следующее,
+    переписанное объявление с тем же номером склеилось уже по номеру (store.fold)."""
+    saved = parse_post(post(TEXT))
+    raw = post(TEXT + "\nWhatsApp 8 701 123 45 67", post_id=2)
+    repost = with_contact(parse_post(raw), raw, contacts.phone_secret("t"))
+    assert saved.phone_key is None and repost.phone_key
+    [card] = merge([saved], [repost])
+    assert card.id == saved.id and card.phone_key == repost.phone_key

@@ -133,6 +133,8 @@ def merge(existing: list[Vacancy], incoming: list[Vacancy]) -> list[Vacancy]:
             if new.source_url != twin.source_url and new.source_url not in twin.also_seen_in:
                 twin.also_seen_in.append(new.source_url)
             twin.posted_at = max(twin.posted_at, new.posted_at)
+            # Номер повтора нужен склейке по номеру (fold): следующее переписанное объявление найдётся по нему
+            twin.phone_key = twin.phone_key or new.phone_key
             by_id[new.id] = twin
             continue
         result.append(new)
@@ -180,12 +182,8 @@ def _fold_keys(v: Vacancy, shared: set[str]) -> list[str]:
     return keys
 
 
-def _same_employer(a: Vacancy, b: Vacancy) -> bool:
-    """Работодатели не противоречат друг другу: совпадают или хотя бы у одной карточки работодатель не назван
-    (тогда о том, что это один человек, говорит номер)."""
-    if not (a.employer or "").strip() or not (b.employer or "").strip():
-        return True
-    return employer_key(a.employer.strip(), a.city) == employer_key(b.employer.strip(), b.city)
+def _employer_of(v: Vacancy) -> str | None:
+    return employer_key(v.employer.strip(), v.city) if (v.employer or "").strip() else None
 
 
 def fold(vacancies: list[Vacancy], known: set[str]) -> tuple[list[Vacancy], list[Vacancy]]:
@@ -202,17 +200,31 @@ def fold(vacancies: list[Vacancy], known: set[str]) -> tuple[list[Vacancy], list
     order = sorted(vacancies, key=lambda v: (v.source != EMPLOYER_SOURCE, v.id not in known, v.posted_at, v.id))
     shared = _shared_numbers(vacancies)
     by_key: dict[str, list[Vacancy]] = defaultdict(list)
+    # Работодатель оставшейся карточки: её собственный или первый названный среди склеенных с ней. Карточка без
+    # работодателя, склеенная по номеру с «Zara», уже не примет «Mango» с тем же номером (агентство)
+    employer_of: dict[str, str | None] = {}
     words: dict[str, set[str]] = {}
     gone: set[str] = set()
     folded = []
     for v in order:
         keys = _fold_keys(v, shared) if v.city else []
-        twin = next((o for k in keys for o in by_key[k] if not o.source == v.source == EMPLOYER_SOURCE
-                     and _same_employer(o, v) and _same_job(o, v, words)), None)
+        name = _employer_of(v)
+
+        def fits(o: Vacancy) -> bool:
+            if o.source == v.source == EMPLOYER_SOURCE:
+                return False
+            # Работодатели не противоречат: совпадают или хотя бы один не назван (тогда говорит номер)
+            if name and employer_of[o.id] and name != employer_of[o.id]:
+                return False
+            return _same_job(o, v, words)
+
+        twin = next((o for k in keys for o in by_key[k] if fits(o)), None)
         if twin is None:
+            employer_of[v.id] = name
             for k in keys:
                 by_key[k].append(v)
             continue
+        employer_of[twin.id] = employer_of[twin.id] or name
         # Как в merge: у карточки название и текст той, где профессий больше. Текст работодателя не трогаем
         if twin.source != EMPLOYER_SOURCE and set(v.title.split(", ")) > set(twin.title.split(", ")):
             twin.title, twin.title_kk, twin.text = v.title, v.title_kk, v.text

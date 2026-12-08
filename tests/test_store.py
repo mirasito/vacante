@@ -214,6 +214,10 @@ def test_fold_glues_ads_of_one_phone_number_without_employer():
     # Карточка без номера (hh) склеилась по работодателю: номер ей достаётся от склеенной
     kept, _ = fold([seller(1, "Продавец", key=None, employer="Zara"), seller(2, "Продавец", employer="Zara")], set())
     assert [(v.id, v.phone_key) for v in kept] == [("chan_a-1", "k1")]
+    # Первая карточка без работодателя склеилась с «Zara»: «Mango» с тем же номером к ней уже не клеится
+    kept, _ = fold([seller(1, "Продавец"), seller(2, "Продавец", employer="Zara"),
+                    seller(3, "Продавец", employer="Mango")], set())
+    assert [v.id for v in kept] == ["chan_a-1", "chan_a-3"]
     # Номер в объявлениях четырёх разных должностей — подпись канала: по нему не клеим
     noisy = [seller(i, "Работа", key="chan", title=t) for i, t in enumerate(["Продавец", "Повар", "Кассир", "Грузчик"])]
     assert len(fold(noisy + [seller(9, "Продавец рынка", key="chan")], set())[0]) == 5

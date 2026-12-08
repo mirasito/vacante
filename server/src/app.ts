@@ -17,6 +17,8 @@ import { adminSeekerRoutes } from "./admin-seekers.ts";
 import { crmRoutes } from "./crm.ts";
 import { funnelRoutes } from "./funnel.ts";
 import { surveyRoutes } from "./survey.ts";
+import { usageRoutes } from "./usage.ts";
+import { noticeRoutes } from "./notices.ts";
 import { goRoutes } from "./go.ts";
 import { businessRoutes, createBusiness } from "./business.ts";
 import { botChatRoutes, createBotChats, type BotChats } from "./botchats.ts";
@@ -200,6 +202,8 @@ function buildRoutes(ctx: Ctx): Route[] {
     ...olxHourlyRoutes(ctx),
     ...crmRoutes(ctx),
     ...funnelRoutes(ctx),
+    ...usageRoutes(ctx),
+    ...noticeRoutes(ctx),
     ...surveyRoutes(ctx),
     ...adminSeekerRoutes(ctx),
     ...(ctx.business ? businessRoutes(ctx, ctx.business) : []),

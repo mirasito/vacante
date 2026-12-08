@@ -56,11 +56,13 @@ import { Onboarding } from './src/Onboarding';
 import { SURVEY_WAVE, SurveyCard, surveyOn } from './src/SurveyCard';
 import { findLaunched, findOnPages } from './src/openFromLink';
 import { dayOf, nextOpen, type Opens } from './src/opens';
+import { track } from './src/usage';
 import { ApplyPhotoGate } from './src/profile/Photo';
 import { canPickPhoto } from './src/profile/photo';
 import { ProfileTab } from './src/profile/ProfileTab';
 import { Wizard } from './src/profile/Wizard';
 import { almaty, P } from './src/profile/texts';
+import type { NoticeTarget } from './src/reminders/NoticesList';
 import { RemindersTab, type Write } from './src/reminders/RemindersTab';
 import { R } from './src/reminders/texts';
 import {
@@ -68,7 +70,9 @@ import {
   deleteApplication,
   exportData,
   getReliability,
+  listNotices,
   markTried,
+  readNotices,
   patchApplication,
   putGoal,
   seenAchievements,
@@ -83,6 +87,7 @@ import {
   type ApplicationPatch,
   type GoalValue,
   type Method,
+  type Notices,
   type Reliability,
   type Reminder,
   type VacancyCopy,
@@ -301,6 +306,7 @@ function Main() {
       setLiked(storedLiked);
       setGoalHistory(storedGoal);
       setBooted(true);
+      track('app');
       if (app) homeScreenStatus().then(setHome);
       // Вход на сервер Vacante: в Telegram сам, на сайте — если раньше вошли через бота (src/session.ts).
       // Пока сервер не ответил, просто ничего не показываем
@@ -525,6 +531,39 @@ function Main() {
     putApp,
   } = useServerTracker(tracker, liked, setLiked, goalHistory, setGoalHistory);
 
+  // Лента уведомлений под колокольчиком (server/src/notices.ts): при запуске — ради счётчика непрочитанных,
+  // и каждый раз, когда открывают колокольчик
+  const [notices, setNotices] = useState<Notices | null>(null);
+  useEffect(() => {
+    if (tracker !== 'server') return setNotices(null);
+    if (tab !== 'reminders' && notices) return;
+    let alive = true;
+    listNotices().then(
+      (n) => alive && setNotices(n),
+      () => undefined,
+    );
+    return () => {
+      alive = false;
+    };
+    // notices в зависимостях не нужен: грузим при входе на вкладку, а не после каждой отметки «прочитано»
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tracker, tab]);
+  const noticesSeen = useCallback(() => {
+    // Отметку «новое» на карточках оставляем до следующего открытия, счётчик на колокольчике гасим сразу
+    setNotices((n) => (n ? { ...n, unread: 0 } : n));
+    readNotices().catch(() => undefined);
+  }, []);
+  const openNotice = (target: NoticeTarget) => {
+    haptic();
+    if (target === 'feed' || target === 'profile' || target === 'reminders') return setTab(target);
+    if ('chat' in target) {
+      setChat(target.chat);
+      return setTab('chats');
+    }
+    setShowApp({ id: target.application, focus: null });
+    setTab('applications');
+  };
+
   // Профиль сделан сразу после отклика: когда отклик с телефона переехал на сервер (там он уже «Отправлен»),
   // открываем окно с готовым текстом и ссылкой на профиль. Раньше нельзя: окно заведёт отклик заново,
   // со стадией «Нравится», и перенос его уже не тронет. Ссылку можно отправить только в WhatsApp или Telegram
@@ -741,8 +780,10 @@ function Main() {
    * предлагает профиль за минуту и потом отправить работодателю ссылку на него.
    */
   const beginApply = (target: ApplyTarget) => setPendingApply(target);
-  const startApply = (v: Vacancy) =>
-    v.shift === 'slot' && v.source_url ? openUrl(v.source_url) : city && beginApply({ copy: copyOf(v, city), full: v });
+  const startApply = (v: Vacancy) => {
+    track('apply');
+    return v.shift === 'slot' && v.source_url ? openUrl(v.source_url) : city && beginApply({ copy: copyOf(v, city), full: v });
+  };
 
   /** Готовый текст работодателю из напоминания или «Написать ещё раз» в отклике. */
   const presetFor = (kind: Write, title: string, interviewAt?: string | null): Preset => {
@@ -809,7 +850,10 @@ function Main() {
     [mapOpen, feed, withExtra, filter.roles, seen, inCategory, isNear],
   );
   // Карта показывает весь город, а не только загруженные страницы ленты: догружает эффект выше
-  const openMap = () => setMapOpen(true);
+  const openMap = () => {
+    track('map');
+    setMapOpen(true);
+  };
 
   /** «Рядом со мной»: место телефона, округлённое до ~100 м, остаётся только на телефоне. */
   const locate = async () => {
@@ -830,6 +874,7 @@ function Main() {
   const skipped = useMemo(() => Object.values(seen).some((d) => d === 'l'), [seen]);
   const toggleNear = () => {
     haptic();
+    if (!near) track('near');
     if (near) setPref({ near: null });
     else if (homePoint) setPref({ near: DEFAULT_NEAR });
     else if (tracker === 'server') {
@@ -1054,9 +1099,9 @@ function Main() {
               accessibilityLabel={V[lang].reminders}
             >
               <Icon name="bell" color={tab === 'reminders' ? c.accent : c.ink} />
-              {reminders?.due ? (
+              {(reminders?.due ?? 0) + (notices?.unread ?? 0) ? (
                 <View style={[styles.dot, { backgroundColor: c.skip, borderColor: c.bg }]}>
-                  <Text style={styles.dotText}>{reminders.due}</Text>
+                  <Text style={styles.dotText}>{Math.min(99, (reminders?.due ?? 0) + (notices?.unread ?? 0))}</Text>
                 </View>
               ) : null}
             </Pressable>
@@ -1098,7 +1143,10 @@ function Main() {
                 icon="sliders"
                 label={sheetFilters ? `${t('filters')} · ${sheetFilters}` : t('filters')}
                 toggle={false}
-                onPress={() => setFiltersOpen(true)}
+                onPress={() => {
+                  track('filters');
+                  setFiltersOpen(true);
+                }}
               />
               {MAP_SUPPORTED ? <Chip c={c} active={false} toggle={false} icon="map" label={lang === 'kk' ? 'Картада' : 'На карте'} onPress={openMap} /> : null}
               <Chip
@@ -1139,7 +1187,10 @@ function Main() {
                 reason={reason}
                 tip={!prefs.hint}
                 onSwipe={onSwipe}
-                onOpen={setOpen}
+                onOpen={(v) => {
+                  track('details');
+                  setOpen(v);
+                }}
                 onApply={startApply}
                 header={
                   <View style={styles.countRow}>
@@ -1285,6 +1336,9 @@ function Main() {
           }}
           onRecord={() => setTab('profile')}
           onTab={setTab}
+          notices={notices}
+          onNoticesSeen={noticesSeen}
+          onNotice={openNotice}
         />
       ) : (
         <ApplicationsTab
@@ -1347,7 +1401,11 @@ function Main() {
                 lang={lang}
                 c={c}
                 home={homePoint}
-                onOpen={setOpen}
+                onOpen={(v) => {
+                  track('map_open');
+                  track('details');
+                  setOpen(v);
+                }}
                 onClose={() => setMapOpen(false)}
                 locate={locate}
               />
@@ -1365,15 +1423,20 @@ function Main() {
               c={c}
               home={homePoint}
               all={feed ?? []}
-              onOther={setOpen}
+              onOther={(v) => {
+                track('details');
+                setOpen(v);
+              }}
               onReport={account ? () => setReportFor(open) : undefined}
               onClose={() => setOpen(null)}
               onSave={() => {
+                track('save');
                 setOpen(null);
                 onSwipe(open, 'right');
               }}
               // То же, что свайп влево, но кнопкой: свайп доступен не всем (WCAG 2.5.7)
               onHide={() => {
+                track('hide');
                 setOpen(null);
                 onSwipe(open, 'left');
               }}

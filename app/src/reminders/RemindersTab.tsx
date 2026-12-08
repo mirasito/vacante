@@ -1,6 +1,6 @@
 // Вкладка «Напоминания»: сегодня, завтра, позже и история. У каждого напоминания кнопка
 // следующего шага (как в боте), а ещё «Через час» и «Убрать». Своё добавляется кнопкой сверху.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -8,10 +8,11 @@ import { days, toIso, type Focus } from '../applications/ApplicationsTab';
 import { dayLabel, whenRelative } from '../applications/texts';
 import { haptic, openUrl } from '../platform';
 import { almaty, when } from '../profile/texts';
-import { actOnReminder, addReminder, type Reminder, type Reminders, type Stage } from '../server';
+import { actOnReminder, addReminder, type Notices, type Reminder, type Reminders, type Stage } from '../server';
 import type { Colors } from '../theme';
 import type { Lang } from '../types';
 import { Button, Chip, Field, IconCircle, Loading, ModalArea, Retry, styles as ui } from '../ui';
+import { NoticesList, type NoticeTarget } from './NoticesList';
 import { R } from './texts';
 
 const DAY = 86_400_000;
@@ -73,15 +74,61 @@ export function RemindersTab(props: {
   onNotYet(applicationId: number): Promise<void>;
   onRecord(): void;
   onTab(tab: 'applications' | 'feed'): void;
+  /** Лента уведомлений (src/reminders/NoticesList.tsx); null — ещё не загрузилась. */
+  notices: Notices | null;
+  /** Человек открыл ленту: всё в ней прочитано. */
+  onNoticesSeen(): void;
+  onNotice(target: NoticeTarget): void;
 }) {
   const { c, lang, data } = props;
   const t = R[lang];
+  // Сначала лента уведомлений; сразу напоминания, если на сегодня есть дела, а нового в ленте нет
+  const [view, setView] = useState<'notices' | 'reminders'>(() =>
+    (data?.due ?? 0) > 0 && !props.notices?.unread ? 'reminders' : 'notices',
+  );
+  const unread = props.notices?.unread ?? 0;
+  const { onNoticesSeen } = props;
+  useEffect(() => {
+    if (view === 'notices' && unread > 0) onNoticesSeen();
+  }, [view, unread, onNoticesSeen]);
   const [adding, setAdding] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [busy, setBusy] = useState<number | null>(null);
   const [error, setError] = useState('');
   const now = Date.now();
   const parts = split(data?.reminders ?? [], now);
+
+  const switcher = (
+    <View style={s.switch}>
+      <Chip c={c} active={view === 'notices'} label={lang === 'kk' ? 'Хабарламалар' : 'Уведомления'} onPress={() => setView('notices')} />
+      <Chip
+        c={c}
+        active={view === 'reminders'}
+        label={`${t.title}${data?.due ? ` · ${data.due}` : ''}`}
+        onPress={() => setView('reminders')}
+      />
+    </View>
+  );
+  if (view === 'notices') {
+    return (
+      <View style={ui.flex}>
+        <ScrollView contentContainerStyle={s.body}>
+          {switcher}
+          {props.notices ? (
+            <NoticesList
+              c={c}
+              lang={lang}
+              items={props.notices.notices}
+              // Своё напоминание без отклика: его кнопки здесь же, в разделе «Напоминания»
+              onOpen={(target) => (target === 'reminders' ? setView('reminders') : props.onNotice(target))}
+            />
+          ) : (
+            <Loading c={c} text="" />
+          )}
+        </ScrollView>
+      </View>
+    );
+  }
 
   if (props.failed && !data) return <Retry c={c} lang={lang} onRetry={props.onRetry} />;
   if (!data) return <Loading c={c} text="" />;
@@ -126,6 +173,7 @@ export function RemindersTab(props: {
   return (
     <View style={ui.flex}>
       <ScrollView contentContainerStyle={s.body}>
+        {switcher}
         <View style={s.head}>
           <Text style={[s.title, { color: c.ink }]}>{t.title}</Text>
           <Button c={c} small label={t.add} onPress={() => setAdding(true)} />
@@ -396,6 +444,7 @@ function AddSheet(props: { c: Colors; lang: Lang; onClose(): void; onAdded(next:
 
 const s = StyleSheet.create({
   body: { padding: 16, gap: 12, paddingBottom: 32 },
+  switch: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   title: { fontSize: 22, fontWeight: '800' },
   empty: { alignItems: 'center', gap: 12, paddingVertical: 40 },

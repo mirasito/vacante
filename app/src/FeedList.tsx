@@ -1,12 +1,13 @@
 // Лента «Рядом» из макета vacante 2.0: список карточек. Карточку можно смахнуть:
 // вправо — сохранить в «Мои», влево — скрыть. Те же действия есть кнопками.
 import { useMemo, useRef, type ReactElement } from 'react';
-import { Animated, FlatList, PanResponder, Platform, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Animated, FlatList, PanResponder, Platform, StyleSheet, Text, useWindowDimensions, View, type ListViewToken } from 'react-native';
 
 import type { Point } from './geo';
 import * as i18n from './i18n';
 import type { Colors } from './theme';
 import type { Lang, Vacancy } from './types';
+import { track } from './usage';
 import { VacancyCard } from './VacancyCard';
 
 export type Dir = 'left' | 'right';
@@ -30,11 +31,32 @@ type Props = {
   onEnd?(): void;
 };
 
+// Какие карточки ленты человек уже видел за этот запуск: для счёта «сколько вакансий смотрят» (src/usage.ts).
+// Общий на запуск: лента пересоздаётся при смене фильтров, а одна и та же карточка — одна
+const shown = new Set<string>();
+/** С этой карточки считаем, что ленту листают, а не только смотрят первый экран. */
+const SCROLLED = 5;
+const VIEWABLE = { itemVisiblePercentThreshold: 60, minimumViewTime: 300 };
+function onViewable({ viewableItems }: { viewableItems: ListViewToken[] }) {
+  let fresh = 0;
+  for (const t of viewableItems) {
+    const id = (t.item as Vacancy | undefined)?.id;
+    if (!t.isViewable || !id || shown.has(id)) continue;
+    shown.add(id);
+    fresh++;
+  }
+  if (!fresh) return;
+  track('feed', fresh);
+  if (shown.size >= SCROLLED && shown.size - fresh < SCROLLED) track('scroll');
+}
+
 export function FeedList({ items, lang, c, home, header, tip, reason, onSwipe, onOpen, onApply, onEnd }: Props) {
   return (
     <FlatList
       data={items}
       keyExtractor={(v) => v.id}
+      viewabilityConfig={VIEWABLE}
+      onViewableItemsChanged={onViewable}
       ListHeaderComponent={header}
       contentContainerStyle={styles.list}
       initialNumToRender={6}
@@ -51,7 +73,10 @@ export function FeedList({ items, lang, c, home, header, tip, reason, onSwipe, o
               home={home}
               reason={reason?.(v)}
               onOpen={() => onOpen(v)}
-              onSave={() => onSwipe(v, 'right')}
+              onSave={() => {
+                track('save');
+                onSwipe(v, 'right');
+              }}
               onApply={() => onApply(v)}
             />
           </SwipeRow>
@@ -77,6 +102,8 @@ function SwipeRow({ c, lang, children, onSwipe }: { c: Colors; lang: Lang; child
       busy = true;
       Animated.timing(x, { toValue: (dir === 'right' ? 1 : -1) * span * 1.2, duration: 200, useNativeDriver: false }).start(
         () => {
+          // Смахнули пальцем (тот самый «тиндер»), а не кнопкой
+          track('swipe');
           latest.current(dir);
           // Строку могут и не убрать (например, окно отклика закрыли): возвращаем на место
           x.setValue(0);
@@ -115,7 +142,11 @@ function SwipeRow({ c, lang, children, onSwipe }: { c: Colors; lang: Lang; child
           { name: 'save', label: i18n.t(lang, 'like') },
           { name: 'hide', label: i18n.t(lang, 'skip') },
         ]}
-        onAccessibilityAction={(e) => onSwipe(e.nativeEvent.actionName === 'save' ? 'right' : 'left')}
+        onAccessibilityAction={(e) => {
+          const save = e.nativeEvent.actionName === 'save';
+          track(save ? 'save' : 'hide');
+          onSwipe(save ? 'right' : 'left');
+        }}
         {...pan.panHandlers}
       >
         {children}

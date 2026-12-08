@@ -681,6 +681,10 @@ export function pageRoutes(ctx: Ctx): Route[] {
       const viewed = cookies.includes(`v_${code}=1`);
       const phoned = cookies.includes(`p_${code}=1`);
       const setCookies: string[] = [];
+      // «Показать телефон» по ссылке отклика: работодатель, скорее всего, сейчас позвонит. Бот пишет об этом
+      // один раз на отклик: смотрим, открывали ли номер по этому отклику раньше, до записи нового просмотра
+      const phoneNews =
+        showPhone && !!app && !ctx.db.prepare("SELECT 1 FROM views WHERE application_id = ? AND phone_shown = 1 LIMIT 1").get(app.id);
       if (!viewed || (showPhone && !phoned)) {
         recordView(ctx.db, {
           seeker_id: link.seeker_id,
@@ -690,6 +694,7 @@ export function pageRoutes(ctx: Ctx): Route[] {
           phone: showPhone,
           now,
         });
+        if (phoneNews && app) ctx.background(sendNews(ctx, "phone", app));
       }
       // Одно открытие в полдня с одного телефона, чтобы обновление страницы не считалось новым просмотром
       const cookie = (name: string) => `${name}_${code}=1; Max-Age=43200; Path=/${code}; Secure; HttpOnly; SameSite=Lax`;

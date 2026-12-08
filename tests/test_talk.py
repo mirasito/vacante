@@ -56,7 +56,13 @@ def test_mouth_follows_loudness():
     assert min(m[2:14]) > 0.8 and max(m[22:]) < 0.05  # говорит — рот открыт, замолчал — закрылся за пару кадров
 
 
-def test_build_makes_timeline_with_hook_and_audio(tmp_path):
+def test_build_makes_timeline_with_hook_and_audio(tmp_path, monkeypatch):
+    # отдельная папка без озвучки: тест не зависит от того, какие реплики уже озвучены в репозитории
+    home = tmp_path / "talk"
+    (home / "scripts").mkdir(parents=True)
+    (home / "scripts" / "smeny.json").write_text((talk.HERE / "scripts" / "smeny.json").read_text("utf-8"), "utf-8")
+    (home / "voice.json").write_text((talk.HERE / "voice.json").read_text("utf-8"), "utf-8")
+    monkeypatch.setattr(talk, "HERE", home)
     sr = 48000
     stand = tmp_path / "wav"
     for i, dur in enumerate((1.0, 1.5)):

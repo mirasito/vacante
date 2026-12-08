@@ -28,9 +28,10 @@ def parser_version() -> str:
     return hashlib.sha1(rules).hexdigest()[:12]
 
 
-def with_contact(vacancy: Vacancy, post: RawPost) -> Vacancy:
-    """Виды контактов берём из исходного поста: в сохранённом тексте номеров и ссылок уже нет."""
+def with_contact(vacancy: Vacancy, post: RawPost, secret: bytes | None = None) -> Vacancy:
+    """Виды контактов и отпечаток номера берём из исходного поста: в сохранённом тексте номеров и ссылок уже нет."""
     vacancy.contact = contacts.kinds(post.text, post.links, post.channel)
+    vacancy.phone_key = contacts.phone_key(post.text, post.links, post.channel, secret)
     return vacancy
 
 
@@ -65,6 +66,7 @@ def reparse(vacancies: list[Vacancy], cities: dict[str, str | None],
         new.posted_at, new.fingerprint, new.also_seen_in = old.posted_at, old.fingerprint, old.also_seen_in
         new.merged_ids = old.merged_ids
         new.contact = old.contact  # из очищенного текста контакты не узнать, они были в исходном посте
+        new.phone_key = old.phone_key
         result.append(new)
     return result
 
@@ -96,6 +98,7 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
     journal = journal or Journal()
     stats = {"channels": len(channels), "failed": 0, "posts": 0, "vacancies": 0}
     incoming = []
+    secret = contacts.phone_secret()
     with telegram.make_client() as client:
         for ch in channels:
             name = ch["username"]
@@ -118,7 +121,7 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
                 vacancy, reason = explain(post)
                 journal.add(post, vacancy, reason)
                 if vacancy:
-                    incoming.append(with_contact(vacancy, post))
+                    incoming.append(with_contact(vacancy, post, secret))
                 else:
                     item = quality.rejected_item(post, reason)
                     rejected[item["id"]] = item

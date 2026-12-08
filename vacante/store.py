@@ -24,6 +24,10 @@ SAME_POST = 0.9
 # вакансия одна, только если и текст общий хотя бы наполовину
 SAME_EMPLOYER_FAR_KM = 1.5
 SAME_EMPLOYER_FAR_TEXT = 0.5
+# Номер в объявлениях больше чем SHARED_NUMBER_TITLES разных должностей или больше чем SHARED_NUMBER_CARDS карточек —
+# номер канала (подпись поста) или кадрового агентства: по нему не склеиваем (store.fold)
+SHARED_NUMBER_TITLES = 3
+SHARED_NUMBER_CARDS = 10
 # Сколько дней вакансия живёт на сайте (expire). По этому же числу страница вакансии называет Google
 # срок объявления: validThrough в разметке JobPosting (vacante/site/build.py)
 MAX_AGE_DAYS = 14
@@ -90,6 +94,9 @@ def merge(existing: list[Vacancy], incoming: list[Vacancy]) -> list[Vacancy]:
                 known.contact = new.contact
             if known.id == new.id and not known.contact and new.contact:
                 known.contact = new.contact
+            # и отпечаток номера (карточки, собранные до отпечатков, получают его при перечитывании каналов)
+            if known.id == new.id and new.phone_key:
+                known.phone_key = new.phone_key
             # Сохранённой раньше вакансии hh достаётся id работодателя на hh (для карточки компании в CRM)
             if known.id == new.id and new.employer_hh and not known.employer_hh:
                 known.employer_hh = new.employer_hh
@@ -154,10 +161,37 @@ def _same_job(a: Vacancy, b: Vacancy, words: dict[str, set[str]]) -> bool:
     return _jaccard(words[a.id], words[b.id]) >= SAME_EMPLOYER_FAR_TEXT
 
 
+def _shared_numbers(vacancies: list[Vacancy]) -> set[str]:
+    """Отпечатки номеров, по которым склеивать нельзя: номер стоит в объявлениях многих разных должностей. Это номер
+    канала в подписи поста или кадрового агентства, он общий у разных работодателей."""
+    titles: dict[str, set[str]] = defaultdict(set)
+    cards: dict[str, int] = defaultdict(int)
+    for v in vacancies:
+        if v.phone_key:
+            titles[v.phone_key].add(v.title)
+            cards[v.phone_key] += 1
+    return {k for k in titles if len(titles[k]) > SHARED_NUMBER_TITLES or cards[k] > SHARED_NUMBER_CARDS}
+
+
+def _fold_keys(v: Vacancy, shared: set[str]) -> list[str]:
+    keys = [employer_key(v.employer.strip(), v.city)] if (v.employer or "").strip() else []
+    if v.phone_key and v.phone_key not in shared:
+        keys.append(f"tel:{v.city}:{v.phone_key}")
+    return keys
+
+
+def _same_employer(a: Vacancy, b: Vacancy) -> bool:
+    """Работодатели не противоречат друг другу: совпадают или хотя бы у одной карточки работодатель не назван
+    (тогда о том, что это один человек, говорит номер)."""
+    if not (a.employer or "").strip() or not (b.employer or "").strip():
+        return True
+    return employer_key(a.employer.strip(), a.city) == employer_key(b.employer.strip(), b.city)
+
+
 def fold(vacancies: list[Vacancy], known: set[str]) -> tuple[list[Vacancy], list[Vacancy]]:
-    """Склеивает карточки одной вакансии одного работодателя: тот же работодатель (vacante.venues.key), город и
-    должность, а разные места — см. SAME_EMPLOYER_FAR_KM. Возвращает (оставшиеся карточки в прежнем порядке,
-    склеенные).
+    """Склеивает карточки одной вакансии одного работодателя: тот же город и должность и тот же работодатель
+    (vacante.venues.key) или номер в посте (phone_key; работодатели при этом не должны различаться), а разные
+    места — см. SAME_EMPLOYER_FAR_KM. Возвращает (оставшиеся карточки в прежнем порядке, склеенные).
 
     Остаётся карточка от работодателя (бот, сайт, кабинет), потом та, что уже была на сайте (known — id прошлого
     прогона), потом самая ранняя. Две карточки от работодателей не склеиваются: каждую он разместил и оплатил сам.
@@ -166,19 +200,18 @@ def fold(vacancies: list[Vacancy], known: set[str]) -> tuple[list[Vacancy], list
     узнаёт этот пост, когда он придёт снова. Точки по адресам ставит геокодер, поэтому fold идёт после него.
     """
     order = sorted(vacancies, key=lambda v: (v.source != EMPLOYER_SOURCE, v.id not in known, v.posted_at, v.id))
-    by_employer: dict[str, list[Vacancy]] = defaultdict(list)
+    shared = _shared_numbers(vacancies)
+    by_key: dict[str, list[Vacancy]] = defaultdict(list)
     words: dict[str, set[str]] = {}
     gone: set[str] = set()
     folded = []
     for v in order:
-        name = (v.employer or "").strip()
-        if not name or not v.city:
-            continue
-        group = by_employer[employer_key(name, v.city)]
-        twin = next((o for o in group
-                     if not o.source == v.source == EMPLOYER_SOURCE and _same_job(o, v, words)), None)
+        keys = _fold_keys(v, shared) if v.city else []
+        twin = next((o for k in keys for o in by_key[k] if not o.source == v.source == EMPLOYER_SOURCE
+                     and _same_employer(o, v) and _same_job(o, v, words)), None)
         if twin is None:
-            group.append(v)
+            for k in keys:
+                by_key[k].append(v)
             continue
         # Как в merge: у карточки название и текст той, где профессий больше. Текст работодателя не трогаем
         if twin.source != EMPLOYER_SOURCE and set(v.title.split(", ")) > set(twin.title.split(", ")):
@@ -191,6 +224,11 @@ def fold(vacancies: list[Vacancy], known: set[str]) -> tuple[list[Vacancy], list
             if old_id not in twin.merged_ids:
                 twin.merged_ids.append(old_id)
         twin.posted_at = max(twin.posted_at, v.posted_at)
+        # Номер склеенной карточки теперь знает и оставшаяся: по нему найдутся следующие повторы
+        twin.phone_key = twin.phone_key or v.phone_key
+        for k in _fold_keys(twin, shared):
+            if twin not in by_key[k]:
+                by_key[k].append(twin)
         gone.add(v.id)
         folded.append(v)
     kept = [v for v in vacancies if v.id not in gone]

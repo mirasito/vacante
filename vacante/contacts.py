@@ -1,12 +1,15 @@
 """Какими способами можно откликнуться на пост из канала: WhatsApp, звонок, Telegram.
 
 Сами номера и имена в открытые данные не попадают: разбор вырезает их из текста (parse.clean_text).
-Здесь только виды контактов. По ним сайт, каналы и приложение показывают нужные кнопки, а номер
+Здесь только виды контактов и отпечаток номера (phone_key). По ним сайт, каналы и приложение показывают нужные кнопки, а номер
 берёт из исходного поста и хранит сервер в Казахстане (server/src/go.ts, server/src/contacts.ts).
 """
 
 from __future__ import annotations
 
+import hashlib
+import hmac
+import os
 import re
 
 # Те же номера, что вырезает разбор: +7 701 123 45 67, 8(701)1234567, 701-123-45-67
@@ -38,3 +41,30 @@ def kinds(text: str, links: list[str] | tuple[str, ...] = (), channel: str = "")
     if names:
         found.add("telegram")
     return [k for k in KINDS if k in found]
+
+
+def phone_secret(token: str | None = None) -> bytes | None:
+    """Секрет для отпечатков номеров: из токена бота (TELEGRAM_BOT_TOKEN), его знает только сбор. Нет токена —
+    нет и отпечатков."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN") if token is None else token
+    if not token or not token.strip():
+        return None
+    return hmac.new(token.strip().encode(), b"vacante-phone-key", hashlib.sha256).digest()
+
+
+def phone_key(text: str, links: list[str] | tuple[str, ...] = (), channel: str = "",
+              secret: bytes | None = None) -> str | None:
+    """Отпечаток первого номера поста (те же номера, что видит kinds): HMAC от 10 цифр номера с секретом
+    phone_secret, 12 знаков. По нему store.fold узнаёт переписанные объявления одного человека, даже когда
+    работодатель не назван. Сам номер по отпечатку без секрета не восстановить. None — номера или секрета нет."""
+    if not secret:
+        return None
+    body = "\n".join(line for line in text.splitlines() if not PROMO.search(line))
+    hrefs = [h for h in links if h.lower().startswith("tel:") or re.search(r"wa\.me/\d", h)]
+    for found in [m.group(0) for m in PHONE.finditer(body)] + hrefs:
+        digits = re.sub(r"\D", "", found)
+        if len(digits) == 11 and digits[0] in "78":
+            digits = digits[1:]
+        if len(digits) == 10:
+            return hmac.new(secret, digits.encode(), hashlib.sha256).hexdigest()[:12]
+    return None

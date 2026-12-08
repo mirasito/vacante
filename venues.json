@@ -790,6 +790,22 @@
   "instagram": "jamesburger.kz",
   "source": "https://2gis.kz/aktau/firm/70000001028700502"
  },
+ "aktau:jarqyn 2019": {
+  "name": "Jarqyn-2019",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00",
+  "instagram": "jarqyn_aktau_klinika",
+  "website": "http://jarqyn.kz/",
+  "source": "https://2gis.kz/aktau/firm/70000001038640857",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "5a58ac8e9717e682.jpg",
+  "avatar_source": "website"
+ },
  "aktau:jeti": {
   "name": "Jeti",
   "city": "aktau",
@@ -1917,6 +1933,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T07:44:13+00:00"
+ },
+ "aktau:ардагер": {
+  "name": "Ардагер",
+  "city": "aktau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
  },
  "aktau:арман": {
   "name": "Арман",
@@ -3526,6 +3549,15 @@
   "v": 3,
   "checked_at": "2026-11-20T14:43:24+00:00"
  },
+ "aktau:төрт ағайын": {
+  "name": "Төрт ағайын",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00",
+  "instagram": "4agaiyn_mal.bazar",
+  "source": "https://2gis.kz/aktau/firm/70000001052316931"
+ },
  "aktau:филиал частной компании aktau tоurism city ltd в городе актау": {
   "name": "Филиал частной компании Aktau Tоurism City Ltd. в городе Актау",
   "city": "aktau",
@@ -4312,7 +4344,7 @@
   "instagram": "defacto.kazakhstan",
   "website": "http://www.defacto.com/",
   "source": "https://2gis.kz/aktobe/firm/70000001031767168",
-  "avatar_checked_at": "2026-12-01T07:45:39+00:00",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -6908,7 +6940,7 @@
   "instagram": "ttc_kz",
   "website": "http://ttc.kz/",
   "source": "https://2gis.kz/aktobe/firm/70000001032400852",
-  "avatar_checked_at": "2026-12-01T07:45:39+00:00",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -6978,6 +7010,13 @@
   ],
   "avatar": "715af05d67269d83.jpg",
   "avatar_source": "website"
+ },
+ "aktobe:халяльное кафе": {
+  "name": "Халяльное кафе",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
  },
  "aktobe:центр красоты и здоровья айгерим тоо цкиз айгерим": {
   "name": "Центр красоты и здоровья Айгерим ТОО ЦКиЗ «Айгерим»",
@@ -14954,7 +14993,7 @@
   "checked_at": "2026-11-24T07:44:46+00:00",
   "website": "http://expro.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001118769015",
-  "avatar_checked_at": "2026-12-01T07:45:39+00:00",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -15576,7 +15615,7 @@
   "instagram": "freestyle.kazakhstan",
   "website": "http://free-style.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000829024",
-  "avatar_checked_at": "2026-12-01T07:45:39+00:00",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -16928,6 +16967,20 @@
   "website": "http://healthfood.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001037323186",
   "avatar_checked_at": "2026-12-02T10:44:29+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "almaty:healthcity": {
+  "name": "HealthCity",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00",
+  "instagram": "healthcitykz",
+  "website": "http://healthcity.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001018226425",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -43209,6 +43262,13 @@
   "instagram": "beles_complex",
   "source": "https://2gis.kz/almaty/firm/9429940000793556"
  },
+ "almaty:рау и к": {
+  "name": "РАУ И К",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
+ },
  "almaty:рауза аде": {
   "name": "Рауза АДЕ",
   "city": "almaty",
@@ -46999,7 +47059,7 @@
   "instagram": "f.c.kairat",
   "website": "https://fckairat.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940001206321",
-  "avatar_checked_at": "2026-12-01T07:45:39+00:00",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -52336,6 +52396,15 @@
   "v": 3,
   "checked_at": "2026-11-02T18:01:00+00:00"
  },
+ "astana:deloras bear richi": {
+  "name": "Deloras Bear Richi",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00",
+  "instagram": "deloras_bearrichi",
+  "source": "https://2gis.kz/astana/firm/70000001119607142"
+ },
  "astana:delta consulting group": {
   "name": "Delta Consulting Group",
   "city": "astana",
@@ -54066,6 +54135,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-05T09:44:32+00:00"
+ },
+ "astana:gsburger джи эс бургер": {
+  "name": "GSBurger (Джи Эс Бургер)",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
  },
  "astana:gsco group": {
   "name": "GSCO Group",
@@ -59944,7 +60020,7 @@
   "telegram": "sandyksklad",
   "website": "http://sandyksklad.kz/",
   "source": "https://2gis.kz/astana/firm/70000001084109076",
-  "avatar_checked_at": "2026-12-01T07:45:39+00:00",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -71170,7 +71246,7 @@
   "instagram": "akashi.datacenter",
   "website": "http://akashi.cloud/",
   "source": "https://2gis.kz/astana/firm/70000001103898634",
-  "avatar_checked_at": "2026-12-01T07:45:39+00:00",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -71241,7 +71317,7 @@
   "instagram": "polimerplast.kaz",
   "website": "http://www.polimerplast.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018110180",
-  "avatar_checked_at": "2026-12-01T07:45:39+00:00",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -71728,7 +71804,7 @@
   "instagram": "gosgradkadastr.kz",
   "website": "https://gov.ggk.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018084040",
-  "avatar_checked_at": "2026-12-01T07:45:39+00:00",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -76862,7 +76938,7 @@
   "instagram": "defacto.kazakhstan",
   "website": "http://www.defacto.com/",
   "source": "https://2gis.kz/atyrau/firm/70000001034695870",
-  "avatar_checked_at": "2026-12-01T07:45:39+00:00",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -77834,6 +77910,13 @@
   "instagram": "colins.kazakhstan",
   "source": "https://2gis.kz/atyrau/firm/70000001086771663"
  },
+ "atyrau:uniquestone": {
+  "name": "Uniquestone",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
+ },
  "atyrau:v i p clinic": {
   "name": "V.I.P. CLINIC",
   "city": "atyrau",
@@ -78754,6 +78837,13 @@
   ],
   "avatar": "6457b7127fa6c2f7.jpg",
   "avatar_source": "website"
+ },
+ "atyrau:каспиан": {
+  "name": "Каспиан",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
  },
  "atyrau:кафе marimo ип рысмендиева озкурт": {
   "name": "кафе Marimo (ИП Рысмендиева-Озкурт)",
@@ -83072,6 +83162,20 @@
   "v": 3,
   "checked_at": "2026-11-13T17:42:38+00:00"
  },
+ "karaganda:вираж": {
+  "name": "Вираж",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00",
+  "instagram": "virazh_kz",
+  "website": "http://virazh.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001038166948",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "karaganda:витрина плюс": {
   "name": "Витрина плюс",
   "city": "karaganda",
@@ -83826,6 +83930,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "karaganda:карагандинский колледж актуального образования болашак": {
+  "name": "Карагандинский колледж актуального образования Болашак",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00",
+  "instagram": "kvkbolashaq",
+  "source": "https://2gis.kz/karaganda/firm/11822477302826384"
  },
  "karaganda:карагандинский мясокомбинат 1": {
   "name": "КАРАГАНДИНСКИЙ МЯСОКОМБИНАТ №1",
@@ -84803,6 +84916,13 @@
   ],
   "avatar": "a8f101d23d47bef9.jpg",
   "avatar_source": "telegram"
+ },
+ "karaganda:разнорабочий": {
+  "name": "Разнорабочий",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
  },
  "karaganda:резинотехника": {
   "name": "Резинотехника",
@@ -87377,6 +87497,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T02:44:07+00:00"
+ },
+ "kokshetau:шлымов ж б": {
+  "name": "ШЛЫМОВ Ж.Б.",
+  "city": "kokshetau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
  },
  "kokshetau:штейнбах а в": {
   "name": "Штейнбах А.В",
@@ -90856,6 +90983,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-01T13:46:28+00:00"
+ },
+ "kostanay:сто тарлан": {
+  "name": "СТО Тарлан",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00",
+  "instagram": "tarlan.auto",
+  "website": "http://tarlan-auto.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001035754645",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "kostanay:стоматологический центр водники": {
   "name": "Стоматологический центр Водники",
@@ -101477,6 +101618,13 @@
    "website"
   ]
  },
+ "shymkent:etalon med": {
+  "name": "Etalon Med",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
+ },
  "shymkent:eurasia group kazakhstan": {
   "name": "Eurasia Group Kazakhstan",
   "city": "shymkent",
@@ -104639,6 +104787,13 @@
   "v": 3,
   "checked_at": "2026-11-02T03:43:32+00:00"
  },
+ "shymkent:магазин женской одежды salko федоскина н в": {
+  "name": "Магазин женской одежды Salko (Федоскина Н.В.)",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
+ },
  "shymkent:мардан жангир": {
   "name": "Мардан Жангир",
   "city": "shymkent",
@@ -106570,6 +106725,13 @@
   "instagram": "brand_online_kz",
   "source": "https://2gis.kz/taraz/firm/70000001101719401"
  },
+ "taraz:build lite": {
+  "name": "Build lite",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
+ },
  "taraz:caspian international restaurants company": {
   "name": "Caspian International Restaurants company",
   "city": "taraz",
@@ -108118,6 +108280,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T14:44:24+00:00"
+ },
+ "taraz:ясли сад жансая": {
+  "name": "Ясли-сад Жансая",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
  },
  "turkestan:aknazar holding": {
   "name": "AKNAZAR HOLDING",
@@ -110462,6 +110631,13 @@
   "v": 3,
   "checked_at": "2026-11-21T09:42:15+00:00"
  },
+ "uralsk:жалын": {
+  "name": "Жалын",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T08:44:49+00:00"
+ },
  "uralsk:жалын 2040": {
   "name": "Жалын 2040",
   "city": "uralsk",
@@ -111962,7 +112138,7 @@
   "instagram": "defacto.kazakhstan",
   "website": "http://www.defacto.com/",
   "source": "https://2gis.kz/aktobe/firm/70000001031767168",
-  "avatar_checked_at": "2026-12-01T07:45:39+00:00",
+  "avatar_checked_at": "2026-12-08T08:44:50+00:00",
   "avatar_tried": [
    "website"
   ]

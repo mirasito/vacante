@@ -11,7 +11,7 @@ import httpx
 import yaml
 
 from vacante import direct as direct_jobs
-from vacante import closed, contacts, geocode, parse, quality
+from vacante import closed, contacts, geocode, optout, parse, quality
 from vacante.journal import Journal
 from vacante.models import RawPost, Vacancy
 from vacante.parse import explain, split_title
@@ -177,6 +177,11 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
         stats["hh_checked"] = {"open": still_open, "closed": len(closed_on_hh)}
     # Вакансии от работодателей первыми: повтор той же вакансии из канала склеится с ними, а не наоборот
     merged = merge(from_bot + existing + from_hh_saved + from_olx_saved, incoming)
+    # Работодатели, попросившие убрать вакансии (config/opt_out.yaml): уходят с сайта, в архив закрытых не попадают
+    if rules := optout.load(config_path.parent):
+        kept = [v for v in merged if not optout.blocked(v, rules)]
+        stats["opt_out"] = len(merged) - len(kept)
+        merged = kept
     vacancies = [v for v in expire(merged, max_age_days, now) if v.id not in closed_on_hh]
     journal.settle(vacancies, dropped, max_age_days, now)
     for v in saved:

@@ -50,11 +50,27 @@
   function addCities() {
     const data = $('map-cities');
     if (!data) return;
-    for (const c of JSON.parse(data.textContent)) {
+    // Города уже по убыванию вакансий: при наложении подписей остаётся город, где их больше
+    const marks = JSON.parse(data.textContent).map((c) =>
       L.marker(c.at, { icon: cityIcon(c), keyboard: true, title: fill(T.city, { city: c.name }), zIndexOffset: -1000 })
         .on('click', () => location.assign(c.url))
-        .addTo(map);
-    }
+        .addTo(map));
+    map.on('zoomend', () => declutter(marks));
+    declutter(marks);
+  }
+
+  // Карта всей страны мелкая, и подписи соседних городов (Костанай, Кокшетау, Петропавловск) налезают друг на друга:
+  // прячем подпись, которая задевает уже показанную. Спрятанная появляется, когда карту приблизят
+  function declutter(marks) {
+    const els = marks.map((m) => m.getElement()).filter(Boolean);
+    els.forEach((el) => { el.style.display = ''; });
+    const boxes = els.map((el) => el.firstElementChild.getBoundingClientRect());
+    const kept = [];
+    boxes.forEach((r, i) => {
+      const hit = kept.some((k) => r.left < k.right + 4 && r.right + 4 > k.left && r.top < k.bottom + 4 && r.bottom + 4 > k.top);
+      if (hit) els[i].style.display = 'none';
+      else kept.push(r);
+    });
   }
 
   // Вакансии с одной точкой — одно место, в порядке списка (сначала «🔥 Срочно», дальше как отсортировано)

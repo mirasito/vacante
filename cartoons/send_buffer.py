@@ -12,7 +12,8 @@ python cartoons/send_buffer.py cartoons/<серия> now    → сразу
 Расписание: русский ролик — ближайший слот «вторник или четверг, 19:00» не раньше чем через час, казахский —
 следующий за ним (сетка из стратегии SMM, Мирас выбрал Buffer 2026-12-08). Обложка в Instagram и TikTok — кадр,
 с которого make.sh серии снимает cover (render.mjs cover <язык> <секунда>).
-Повторный запуск не дублирует: пост с тем же текстом в том же канале за последние 14 дней пропускается.
+Повторный запуск не дублирует: пост с тем же текстом в том же канале за последние 14 дней пропускается;
+если очередь Buffer проверить не удалось, скрипт ничего не ставит.
 
 Нужен секрет BUFFER_API_KEY: publish.buffer.com/settings/api, ключ с правом публиковать посты и загружать файлы
 (assets:write). Мирас вводит его сам. Без ключа ничего не публикует и пишет модераторам, чего не хватает.
@@ -39,6 +40,7 @@ NAMES = {"instagram": "Instagram", "tiktok": "TikTok", "youtube": "YouTube"}
 LANGS = (("ru", "RU"), ("kk", "KZ"))
 DAYS = ("пн", "вт", "ср", "чт", "пт", "сб", "вс")
 YOUTUBE_CATEGORY = "22"  # People & Blogs
+MAX_PAGES = 20  # проверка повторов: до 2 000 постов в очереди и за 14 дней
 MAX_UPLOAD = 100 * 1024 * 1024  # больше — только кусками, наши ролики по несколько мегабайт
 
 
@@ -152,12 +154,20 @@ class Buffer:
         return [c for c in self.gql(query, {"input": {"organizationId": org}})["channels"] if c["service"] in SERVICES]
 
     def recent(self, org: str, channel_ids: list[str], since: datetime) -> set[tuple[str, str]]:
-        """(канал, текст) постов, которые уже стоят в очереди или вышли с since: их не дублируем."""
-        query = ("query Posts($input: PostsInput!) { posts(first: 100, input: $input) "
-                 "{ edges { node { channelId text } } } }")
-        data = self.gql(query, {"input": {"organizationId": org, "filter": {
-            "channelIds": channel_ids, "status": ["scheduled", "sending", "sent"], "startDate": iso_utc(since)}}})
-        return {(e["node"]["channelId"], (e["node"]["text"] or "").strip()) for e in data["posts"]["edges"]}
+        """(канал, текст) постов, которые уже стоят в очереди или вышли с since: их не дублируем. Все страницы."""
+        query = ("query Posts($after: String, $input: PostsInput!) { posts(first: 100, after: $after, input: $input) "
+                 "{ edges { node { channelId text } } pageInfo { hasNextPage endCursor } } }")
+        found: set[tuple[str, str]] = set()
+        after = None
+        for _ in range(MAX_PAGES):
+            data = self.gql(query, {"after": after, "input": {"organizationId": org, "filter": {
+                "channelIds": channel_ids, "status": ["scheduled", "sending", "sent"],
+                "startDate": iso_utc(since)}}})["posts"]
+            found |= {(e["node"]["channelId"], (e["node"]["text"] or "").strip()) for e in data["edges"]}
+            if not data["pageInfo"]["hasNextPage"]:
+                return found
+            after = data["pageInfo"]["endCursor"]
+        raise RuntimeError(f"в очереди больше {MAX_PAGES * 100} постов, повторы не проверить")
 
     def upload(self, org: str, path: Path) -> str:
         size = path.stat().st_size
@@ -207,9 +217,8 @@ def publish(buffer: Buffer, ep: Path, now: bool, at: datetime) -> list[str]:
                 "Подключите каналы в Buffer и запустите ещё раз."]
     try:
         done = buffer.recent(org, [c["id"] for c in channels], at - timedelta(days=14))
-    except (httpx.HTTPError, RuntimeError) as exc:
-        note("warning", f"не проверил очередь на повторы: {exc}")
-        done = set()
+    except (httpx.HTTPError, RuntimeError) as exc:  # без проверки повторный запуск выложил бы ролики второй раз
+        raise RuntimeError(f"не смог проверить, что уже стоит в очереди, поэтому ничего не ставлю: {exc}") from exc
     report = []
     times = [None] * len(LANGS) if now else slots(at, len(LANGS))
     for (lang, label), due in zip(LANGS, times):

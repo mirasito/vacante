@@ -135,3 +135,38 @@ def test_publish_now_reports_failures_and_missing_video(tmp_path):
 def test_publish_without_channels(tmp_path):
     report = sb.publish(FakeBuffer([]), episode(tmp_path), False, at(7, 10))
     assert len(report) == 1 and "не подключены" in report[0]
+
+
+def test_recent_reads_every_page():
+    pages = [{"edges": [{"node": {"channelId": "ig", "text": "подпись ru\n"}}],
+              "pageInfo": {"hasNextPage": True, "endCursor": "c1"}},
+             {"edges": [{"node": {"channelId": "tt", "text": None}}],
+              "pageInfo": {"hasNextPage": False, "endCursor": None}}]
+    calls = []
+
+    class Paged(sb.Buffer):
+        def __init__(self):
+            pass
+
+        def gql(self, query, variables=None):
+            calls.append(variables)
+            return {"posts": pages[len(calls) - 1]}
+
+    assert Paged().recent("org1", ["ig", "tt"], at(7, 10)) == {("ig", "подпись ru"), ("tt", "")}
+    assert [c["after"] for c in calls] == [None, "c1"]
+    assert calls[0]["input"]["filter"]["startDate"] == "2026-12-07T05:00:00.000Z"
+
+
+def test_publish_stops_when_queue_check_fails(tmp_path):
+    class Broken(FakeBuffer):
+        def recent(self, org, channel_ids, since):
+            raise RuntimeError("Buffer 429: too many requests")
+
+    fake = Broken(CHANNELS)
+    try:
+        sb.publish(fake, episode(tmp_path), True, at(7, 10))
+    except RuntimeError as exc:
+        assert "ничего не ставлю" in str(exc) and "429" in str(exc)
+    else:
+        raise AssertionError("без проверки очереди публиковать нельзя")
+    assert fake.uploaded == [] and fake.created == []

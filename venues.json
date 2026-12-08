@@ -3629,6 +3629,13 @@
   "avatar": "db6d233e2b5710ee.jpg",
   "avatar_source": "website"
  },
+ "aktau:хайролла": {
+  "name": "Хайролла",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T18:42:48+00:00"
+ },
  "aktau:хаким": {
   "name": "Хаким",
   "city": "aktau",
@@ -6638,6 +6645,13 @@
   "checked_at": "2026-11-05T15:45:29+00:00",
   "instagram": "nurdaulet_td",
   "source": "https://2gis.kz/aktobe/firm/70000001032174444"
+ },
+ "aktobe:обеды": {
+  "name": "Обеды",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T18:42:48+00:00"
  },
  "aktobe:олжа": {
   "name": "ОЛЖА",
@@ -12045,7 +12059,7 @@
   "instagram": "brusnikabrand.kz",
   "website": "https://brusnika.me/",
   "source": "https://2gis.kz/almaty/firm/70000001083025491",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -12842,7 +12856,7 @@
   "instagram": "compass.kz",
   "website": "https://compass.express/",
   "source": "https://2gis.kz/almaty/firm/70000001089151938",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -13110,7 +13124,7 @@
   "instagram": "dfitness_almaty",
   "website": "https://www.dfitness.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940001396013",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -20264,6 +20278,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-13T00:44:06+00:00"
+ },
+ "almaty:l aroush jewelry": {
+  "name": "L`aroush Jewelry",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T18:42:48+00:00",
+  "instagram": "l_aroush",
+  "website": "https://kz.laroushjewelry.com/",
+  "source": "https://2gis.kz/almaty/firm/70000001119277419",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "3eb7316efd45c376.jpg",
+  "avatar_source": "website"
  },
  "almaty:l group": {
   "name": "L-Group",
@@ -38522,7 +38552,7 @@
   "instagram": "r_keeper.ala",
   "website": "http://r-keeper.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001035052795",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -44346,7 +44376,7 @@
   "instagram": "salonatmosfera.almaty",
   "website": "http://salonatmosfera.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001081895134",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -54526,7 +54556,7 @@
   "instagram": "goodnight.astana",
   "website": "https://astana.goodnight.show/",
   "source": "https://2gis.kz/astana/firm/70000001080254407",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -63421,7 +63451,7 @@
   "instagram": "zagranizza.kz",
   "website": "https://www.zagranizza.kz/",
   "source": "https://2gis.kz/astana/firm/70000001045006952",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -65432,6 +65462,13 @@
   "v": 3,
   "checked_at": "2026-11-03T22:43:58+00:00"
  },
+ "astana:батт": {
+  "name": "БАТТ",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T18:42:48+00:00"
+ },
  "astana:батыр секьюрити": {
   "name": "Батыр Секьюрити",
   "city": "astana",
@@ -66659,7 +66696,7 @@
   "instagram": "shashlikoff_kz",
   "website": "https://www.shashlikoff.com/",
   "source": "https://2gis.kz/astana/firm/70000001046104600",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -71730,7 +71767,7 @@
   "instagram": "ostin.kz",
   "website": "https://ostin.kz/",
   "source": "https://2gis.kz/astana/firm/70000001046674874",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -73688,7 +73725,7 @@
   "instagram": "snabtechmet",
   "website": "http://snabtechmet.kz/",
   "source": "https://2gis.kz/astana/firm/70000001044430764",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -84194,6 +84231,15 @@
   "avatar": "42364fe332a8bb89.jpg",
   "avatar_source": "website"
  },
+ "karaganda:гильдия 3 s": {
+  "name": "Гильдия 3-S",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T18:42:48+00:00",
+  "instagram": "gildiya.kz",
+  "source": "https://2gis.kz/karaganda/firm/11822477302931800"
+ },
  "karaganda:гк sabyrzhan group": {
   "name": "ГК SABYRZHAN GROUP",
   "city": "karaganda",
@@ -87061,6 +87107,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kokshetau:bika": {
+  "name": "BIKA",
+  "city": "kokshetau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T18:42:48+00:00"
  },
  "kokshetau:blic terminal": {
   "name": "BLIC TERMINAL",
@@ -102752,6 +102805,13 @@
   "v": 3,
   "checked_at": "2026-12-03T15:44:55+00:00"
  },
+ "shymkent:elite spa": {
+  "name": "Elite spa",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T18:42:48+00:00"
+ },
  "shymkent:energy logistics": {
   "name": "ENERGY LOGISTICS",
   "city": "shymkent",
@@ -103588,6 +103648,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-04T07:44:30+00:00"
+ },
+ "shymkent:mowork": {
+  "name": "MOWORK",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T18:42:48+00:00"
  },
  "shymkent:msq man": {
   "name": "MSQ Man",
@@ -105160,7 +105227,7 @@
   "instagram": "bnb.shymkent",
   "website": "https://bnb-hotel.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001069130382",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113530,7 +113597,7 @@
   "instagram": "forward_school_kazakhstan",
   "website": "http://forwardschool.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721400565",
-  "avatar_checked_at": "2026-12-01T17:43:08+00:00",
+  "avatar_checked_at": "2026-12-08T18:42:49+00:00",
   "avatar_tried": [
    "website"
   ]

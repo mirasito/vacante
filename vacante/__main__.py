@@ -62,6 +62,8 @@ def main() -> None:
     p_announce = sub.add_parser("announce", help="разовое объявление во все свои Telegram-каналы")
     p_announce.add_argument("--name", required=True, help="имя объявления из vacante/announce.py")
     p_announce.add_argument("--data-dir", type=Path, default=Path("data"))
+    p_announce.add_argument("--video-dir", type=Path, default=Path("video"),
+                            help="для объявлений-роликов: папка с mp4 и обложкой из запуска «Мультик»")
 
     p_digest = sub.add_parser("digest", help="разослать подписчикам бота подборки новых вакансий")
     p_digest.add_argument("--data-dir", type=Path, default=Path("data"))
@@ -166,8 +168,11 @@ def main() -> None:
         if not token:
             raise SystemExit("объявление: нет TELEGRAM_BOT_TOKEN")
         posted = autopost.load_posted(args.data_dir)
+        video = announce.video_files(args.name, args.video_dir)
         with httpx.Client(timeout=30) as client:
-            stats = announce.run(args.name, posted, channels.live(args.data_dir), autopost.telegram_button_sender(client, token))
+            send = (announce.telegram_video_sender(client, token, *video) if video
+                    else autopost.telegram_button_sender(client, token))
+            stats = announce.run(args.name, posted, channels.live(args.data_dir), send)
         autopost.save_posted(args.data_dir, posted)
         logging.info("объявление «%s»: %s", args.name, stats)
         if stats["failed"]:

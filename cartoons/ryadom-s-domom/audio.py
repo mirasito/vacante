@@ -1,8 +1,9 @@
-"""Музыка и звуки для мультика vacante: всё синтезируется кодом (без сэмплов и платных сервисов).
+"""Музыка и звуки для мультика vacante «Рядом с домом»: всё синтезируется кодом (без сэмплов и платных сервисов).
 
-python3 audio.py out/sfx.json out/audio.wav [duration]
-Часть 1 (0–9.84 с): «крадущаяся» пиццикато-тема ре минор, нарастает к «Актуально?», обрывается скретчем.
-Часть 2 (с 11.65 с): весёлый грув до мажор, укулеле, бас, колокольчики, финальный аккорд на 19.15 с.
+python3 audio.py out/sfx.json out/audio.wav out/timing.json voice/ru
+Часть 1 (до сугроба, timing.seen): «крадущаяся» пиццикато-тема ре минор, обрывается скретчем.
+Часть 2 (с раскрытия точки, timing.expand): весёлый грув до мажор, финальный аккорд на концовке (timing.end).
+Зимние звуки: ветер, стук зубов, проезжающий автобус, хруст снега под ногами, колокольчик двери кафе.
 """
 import json
 import sys
@@ -422,6 +423,79 @@ def sfx_sound(name, ev):
     if name == 'pop_small':
         t = tt(0.06)
         return 0.35 * sweep(500, 1300, 0.06) * np.exp(-t * 45)
+    if name == 'wind':  # метель: шум с медленно гуляющим фильтром
+        dur = ev.get('dur', 6.0)
+        t = tt(dur)
+        n = noise(dur)
+        out = np.zeros_like(n)
+        seg = 2205
+        for i in range(0, len(n), seg):
+            fc = 700 + 300 * np.sin(2 * np.pi * 0.37 * t[i]) + 150 * np.sin(2 * np.pi * 0.91 * t[i] + 1)
+            out[i:i + seg] = bp(n[max(0, i - 4000):i + seg], fc * 0.6, fc * 1.6)[-len(n[i:i + seg]):]
+        e = np.minimum(1, t / 0.8) * np.minimum(1, (dur - t) / 0.6)
+        return 0.35 * out * e
+    if name == 'brr':  # стук зубов
+        x = np.zeros(int(0.75 * SR))
+        for k in range(16):
+            tk = tt(0.018)
+            c = 0.6 * hp(noise(0.018), 2500) * np.exp(-tk * 260) + 0.3 * np.sin(2 * np.pi * 1700 * tk) * np.exp(-tk * 300)
+            o = int(k * 0.042 * SR)
+            x[o:o + len(c)] += c
+        return 0.5 * x
+    if name == 'bus':  # автобус проезжает мимо: гул мотора и шорох шин, панорама слева направо
+        dur = ev.get('dur', 1.1) + 0.3
+        t = tt(dur)
+        f = 62 * (1 + 0.08 * np.tanh((t - dur / 2) * -6))  # допплер
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        eng = np.tanh(2.2 * (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph)))
+        eng = lp(eng, 900) + 0.4 * bp(noise(dur), 300, 2500)
+        e = np.exp(-((t - dur * 0.45) / (dur * 0.28)) ** 2)
+        return 0.7 * eng * e
+    if name == 'freeze':  # иней: хрустальные искры
+        dur = ev.get('dur', 2.0)
+        x = np.zeros(int((dur + 1.0) * SR))
+        r = np.random.default_rng(17)
+        for k in range(int(dur * 9)):
+            o = int(r.uniform(0, dur) * SR)
+            g = glock(mtof(96 + r.integers(0, 10)), 0.5) * (0.05 + 0.06 * o / len(x))
+            x[o:o + len(g)] += g[:len(x) - o]
+        return x
+    if name == 'boing_small':
+        t = tt(0.25)
+        f = 500 + 400 * (1 - np.exp(-t * 18)) + 60 * np.sin(2 * np.pi * 22 * t)
+        return 0.3 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 10)
+    if name == 'snowburst':  # снег разлетается
+        t = tt(0.7)
+        x = 0.8 * lp(noise(0.7), 1600) * np.minimum(1, t / 0.004) * np.exp(-t * 7)
+        x += 0.4 * hp(noise(0.7), 4000) * np.exp(-t * 12)
+        return x
+    if name == 'thud':  # дом встаёт на карту
+        t = tt(0.4)
+        f = 90 + 120 * np.exp(-t * 25)
+        return 0.7 * np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-t * 11)
+    if name == 'radar':
+        x = np.zeros(int(1.6 * SR))
+        for i in range(2):
+            g = glock(mtof(81), 1.2, decay=1.4) * np.sin(np.pi * np.clip(tt(1.2) / 1.2, 0, 1))
+            o = int(i * 0.5 * SR)
+            x[o:o + len(g)] += g[:len(x) - o] * (0.6 if i else 1)
+        return 0.3 * x
+    if name == 'pin':  # метка вакансии появляется на карте
+        t = tt(0.16)
+        f = mtof(79 + p) * np.where(t < 0.04, 0.6 + 0.4 * t / 0.04, 1.0)  # короткий подъём тона и щелчок
+        return 0.28 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.minimum(1, t / 0.003) * np.exp(-t * 22)
+    if name == 'step':  # хруст снега
+        t = tt(0.16)
+        n = bp(noise(0.16), 1200 + 500 * p, 6500)
+        grain = (RNG.uniform(0, 1, len(t)) < 0.25).astype(float)
+        return 0.45 * n * (0.5 + grain) * np.minimum(1, t / 0.01) * np.exp(-t * 22)
+    if name == 'bell':  # колокольчик над дверью кафе
+        x = np.zeros(int(1.4 * SR))
+        for i, m in enumerate([93, 89, 93]):
+            g = glock(mtof(m), 1.0)
+            o = int(i * 0.09 * SR)
+            x[o:o + len(g)] += g[:len(x) - o]
+        return 0.3 * x
     raise ValueError(name)
 
 
@@ -470,14 +544,14 @@ def main():
     fx = Bus(dur)
     vo = Bus(dur)
     r = np.random.default_rng(5)
-    gains = {'ping': 0.8, 'bubble': 0.9, 'caption': 0.6, 'tick': 0.6, 'swish': 0.7, 'plus': 0.8}
+    gains = {'caption': 0.6, 'tick': 0.6, 'swish': 0.7, 'plus': 0.8, 'wind': 0.8, 'pin': 0.9, 'step': 0.8}
     for ev in events:
         if ev['name'] == 'vo':
             if vdir:
                 vo.add(ev['t'], load_voice(f"{vdir}/{ev['id']}.wav"), 1.0)
             continue
         x = sfx_sound(ev['name'], ev)
-        pan = r.uniform(-0.5, 0.5) if ev['name'] in ('ping', 'bubble') else 0
+        pan = r.uniform(-0.5, 0.5) if ev['name'] == 'pin' else 0.6 * ev.get('dir', 0)
         fx.add(ev['t'], x, gains.get(ev['name'], 1.0) * ev.get('gain', 1.0), pan)
     n = int(dur * SR)
     act = follower(vo.L[:n])

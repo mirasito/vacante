@@ -8274,6 +8274,13 @@
   "v": 3,
   "checked_at": "2026-11-07T14:44:39+00:00"
  },
+ "almaty:alba": {
+  "name": "ALBA",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
+ },
  "almaty:albakov group": {
   "name": "Albakov Group",
   "city": "almaty",
@@ -21821,7 +21828,7 @@
   "instagram": "tc_merey",
   "website": "http://www.merey.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000826320",
-  "avatar_checked_at": "2026-12-01T11:46:43+00:00",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -23681,7 +23688,7 @@
   "instagram": "orchestrakz",
   "website": "http://orchestra.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001046102854",
-  "avatar_checked_at": "2026-12-01T11:46:43+00:00",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -25172,6 +25179,13 @@
   "avatar": "6089b2693a2e328c.jpg",
   "avatar_source": "website"
  },
+ "almaty:real progress": {
+  "name": "Real Progress",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
+ },
  "almaty:real stroy capital": {
   "name": "Real Stroy Capital",
   "city": "almaty",
@@ -26323,6 +26337,19 @@
   "checked_at": "2026-11-01T07:43:00+00:00",
   "instagram": "sbdental.kz",
   "source": "https://2gis.kz/almaty/firm/70000001061846708"
+ },
+ "almaty:sb printpack": {
+  "name": "SB Printpack",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00",
+  "website": "https://sb-print.com/",
+  "source": "https://2gis.kz/almaty/firm/70000001038730442",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:science house": {
   "name": "Science House",
@@ -30980,6 +31007,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-29T08:44:59+00:00"
+ },
+ "almaty:авто магнат": {
+  "name": "Авто Магнат",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
  },
  "almaty:авто продукт": {
   "name": "Авто - Продукт",
@@ -36260,7 +36294,7 @@
   "instagram": "enpf.kz",
   "website": "https://enpf.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001062761144",
-  "avatar_checked_at": "2026-12-01T11:46:43+00:00",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -41069,6 +41103,13 @@
   "v": 3,
   "checked_at": "2026-10-28T10:43:31+00:00"
  },
+ "almaty:мое мороженое": {
+  "name": "Моё Мороженое",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
+ },
  "almaty:моисеева": {
   "name": "Моисеева",
   "city": "almaty",
@@ -42256,6 +42297,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T15:43:43+00:00"
+ },
+ "almaty:оо академия педагога": {
+  "name": "ОО Академия педагога",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00",
+  "instagram": "inclusive_school",
+  "website": "https://pedacademy.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001067240127",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "c6ba3c2aa6874a2d.jpg",
+  "avatar_source": "website"
  },
  "almaty:оо окп рк": {
   "name": "ОО ОКП РК",
@@ -52878,6 +52935,13 @@
   "instagram": "dora_bakery",
   "source": "https://2gis.kz/astana/firm/70000001118719154"
  },
+ "astana:dos service": {
+  "name": "DOS SERVICE",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
+ },
  "astana:doscar group": {
   "name": "DOSCAR GROUP",
   "city": "astana",
@@ -56419,6 +56483,13 @@
   "v": 3,
   "checked_at": "2026-12-03T17:43:38+00:00"
  },
+ "astana:kuzovnoy servis": {
+  "name": "Kuzovnoy servis",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
+ },
  "astana:kz construction": {
   "name": "Kz construction",
   "city": "astana",
@@ -56776,6 +56847,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-01T12:43:29+00:00"
+ },
+ "astana:logistic point": {
+  "name": "ТОО Logistic Point",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00",
+  "instagram": "logistic_point",
+  "website": "https://logistic-point.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018575377",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:lord": {
   "name": "Lord",
@@ -64738,6 +64823,13 @@
   "v": 3,
   "checked_at": "2026-10-29T21:43:48+00:00"
  },
+ "astana:асыл": {
+  "name": "Асыл",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
+ },
  "astana:асылбекова а у": {
   "name": "Асылбекова А.У",
   "city": "astana",
@@ -66744,6 +66836,20 @@
   "avatar": "8739e88ae3e9eef6.jpg",
   "avatar_source": "website"
  },
+ "astana:добродея": {
+  "name": "Добродея",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00",
+  "instagram": "dobrodeya.kz",
+  "website": "https://dobrodeya.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018085925",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:довеку": {
   "name": "Довеку",
   "city": "astana",
@@ -67301,6 +67407,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T20:45:03+00:00"
+ },
+ "astana:жақсылық жанайм кенжеғазықызы": {
+  "name": "ЖАҚСЫЛЫҚ ЖАНАЙМ КЕНЖЕҒАЗЫҚЫЗЫ",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
  },
  "astana:жаңа омiр kz": {
   "name": "Жаңа Омiр KZ",
@@ -73805,6 +73918,13 @@
   "v": 3,
   "checked_at": "2026-11-03T02:44:10+00:00"
  },
+ "astana:талдыбаев": {
+  "name": "ТАЛДЫБАЕВ",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
+ },
  "astana:талдықорған архитектура": {
   "name": "Талдықорған Архитектура",
   "city": "astana",
@@ -74433,6 +74553,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-05T03:44:22+00:00"
+ },
+ "astana:тотальэнерджиз реньюэблз сервисез казахстан": {
+  "name": "ТотальЭнерджиз Реньюэблз Сервисез Казахстан",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00",
+  "website": "https://totalenergies.com/en/kazakhstan",
+  "source": "https://totalenergies.com/en/kazakhstan",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:точка кофе ип коробейников д а": {
   "name": "Точка Кофе (ИП Коробейников Д.А.)",
@@ -77748,7 +77881,7 @@
   "instagram": "kolgu_horeca_kz",
   "website": "http://www.kolgu.com/",
   "source": "https://2gis.kz/atyrau/firm/70000001035898022",
-  "avatar_checked_at": "2026-12-01T11:46:43+00:00",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -81840,6 +81973,13 @@
   "v": 3,
   "checked_at": "2026-10-29T06:44:07+00:00"
  },
+ "karaganda:loftapart": {
+  "name": "LOFTAPART",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
+ },
  "karaganda:log4": {
   "name": "LOG4",
   "city": "karaganda",
@@ -83876,7 +84016,7 @@
   "instagram": "eurasianbank",
   "website": "https://eubank.kz/",
   "source": "https://2gis.kz/karaganda/firm/11822477302837461",
-  "avatar_checked_at": "2026-12-01T11:46:43+00:00",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -85662,6 +85802,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T23:44:10+00:00"
+ },
+ "karaganda:тауком": {
+  "name": "ТОО Тауком",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
  },
  "karaganda:твой": {
   "name": "ТВОЙ",
@@ -92036,6 +92183,20 @@
   "v": 3,
   "checked_at": "2026-11-09T21:43:37+00:00"
  },
+ "kyzylorda:apple city corps": {
+  "name": "Apple City Corps",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00",
+  "instagram": "applecity_careers",
+  "website": "https://applecity.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018062386",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kyzylorda:auto house kzo": {
   "name": "AUTO HOUSE KZO",
   "city": "kyzylorda",
@@ -97650,6 +97811,13 @@
   "checked_at": "2026-11-29T08:42:12+00:00",
   "instagram": "zolotay.rybka2015",
   "source": "https://2gis.kz/petropavlovsk/firm/70000001038390769"
+ },
+ "petropavlovsk:пицца": {
+  "name": "Пицца",
+  "city": "petropavlovsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00"
  },
  "petropavlovsk:премьерстройдизайн": {
   "name": "ПремьерСтройДизайн",
@@ -103339,6 +103507,15 @@
   "avatar": "82f22e72f3bf2521.jpg",
   "avatar_source": "telegram"
  },
+ "shymkent:robocleancar": {
+  "name": "ROBOCLEANCAR",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00",
+  "instagram": "robocleancar",
+  "source": "https://2gis.kz/shymkent/firm/70000001094350962"
+ },
  "shymkent:robopark": {
   "name": "RoboPark",
   "city": "shymkent",
@@ -105448,6 +105625,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T08:43:53+00:00"
+ },
+ "shymkent:мфо жеңіл ақша": {
+  "name": "МФО Жеңіл Ақша",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T12:44:31+00:00",
+  "instagram": "zhenilaksha_kz",
+  "website": "https://zhenilaksha.kz/",
+  "source": "https://2gis.kz/taraz/firm/70000001052299506",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "shymkent:мхм групп": {
   "name": "МХМ групп",
@@ -107819,7 +108010,7 @@
   "checked_at": "2026-12-01T11:46:42+00:00",
   "website": "http://veles-2015.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001054409502",
-  "avatar_checked_at": "2026-12-01T11:46:43+00:00",
+  "avatar_checked_at": "2026-12-08T12:44:32+00:00",
   "avatar_tried": [
    "website"
   ]

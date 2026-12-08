@@ -1,5 +1,43 @@
 [
  {
+  "id": "hh-136069028",
+  "title": "Комплектовщик заказов",
+  "category": "warehouse",
+  "city": "almaty",
+  "salary_min": 300000,
+  "salary_max": 600000,
+  "salary_period": "month",
+  "schedule": "2/2, 11 часов",
+  "perks": [
+   "Без опыта"
+  ],
+  "employer": "Ozon",
+  "text": "Обязанности: Активная работа на производственном участке. Комплектация заказов с использованием ручного терминала. Отбраковка товара при подборе.\nТребования: Готовность к насыщенной работе в условиях производства. Приглашаем кандидатов с опытом работы, а также без опыта работы.",
+  "source": "hh",
+  "source_url": "https://hh.kz/vacancy/136069028?tech_source=api",
+  "posted_at": "2026-12-08T01:00:51+00:00",
+  "fingerprint": "7738d039e6abd848",
+  "also_seen_in": [
+   "https://hh.kz/vacancy/136069148?tech_source=api",
+   "https://hh.kz/vacancy/136069021?tech_source=api",
+   "https://hh.kz/vacancy/136069143?tech_source=api",
+   "https://hh.kz/vacancy/136069025?tech_source=api"
+  ],
+  "address": "микрорайон Алтай-1",
+  "top_until": null,
+  "title_kk": null,
+  "contact": [],
+  "lat": 43.3452,
+  "lon": 76.9877,
+  "geo": "hh",
+  "approx": false,
+  "shift_date": null,
+  "shift_time": null,
+  "need": null,
+  "employer_hh": "2180",
+  "checked_at": "2026-12-06T01:25:54.876160+00:00"
+ },
+ {
   "id": "hh-139435578",
   "title": "Шеф-повар в новый ресторан восточной кухни",
   "category": "horeca",
@@ -348477,44 +348515,6 @@
   "need": null,
   "employer_hh": "575487",
   "checked_at": "2026-12-06T02:25:52.119232+00:00"
- },
- {
-  "id": "hh-136069028",
-  "title": "Комплектовщик заказов",
-  "category": "warehouse",
-  "city": "almaty",
-  "salary_min": 300000,
-  "salary_max": 600000,
-  "salary_period": "month",
-  "schedule": "2/2, 11 часов",
-  "perks": [
-   "Без опыта"
-  ],
-  "employer": "Ozon",
-  "text": "Обязанности: Активная работа на производственном участке. Комплектация заказов с использованием ручного терминала. Отбраковка товара при подборе.\nТребования: Готовность к насыщенной работе в условиях производства. Приглашаем кандидатов с опытом работы, а также без опыта работы.",
-  "source": "hh",
-  "source_url": "https://hh.kz/vacancy/136069028?tech_source=api",
-  "posted_at": "2026-11-23T01:00:55+00:00",
-  "fingerprint": "7738d039e6abd848",
-  "also_seen_in": [
-   "https://hh.kz/vacancy/136069148?tech_source=api",
-   "https://hh.kz/vacancy/136069021?tech_source=api",
-   "https://hh.kz/vacancy/136069143?tech_source=api",
-   "https://hh.kz/vacancy/136069025?tech_source=api"
-  ],
-  "address": "микрорайон Алтай-1",
-  "top_until": null,
-  "title_kk": null,
-  "contact": [],
-  "lat": 43.3452,
-  "lon": 76.9877,
-  "geo": "hh",
-  "approx": false,
-  "shift_date": null,
-  "shift_time": null,
-  "need": null,
-  "employer_hh": "2180",
-  "checked_at": "2026-12-06T01:25:54.876160+00:00"
  },
  {
   "id": "hh-136069046",

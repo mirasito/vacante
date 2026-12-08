@@ -8,3 +8,7 @@ __pycache__/
 
 # мультики: кадры и рендеры
 cartoons/**/out/
+
+# контент-завод: кадры и рендеры
+content/**/out/
+content/**/node_modules/

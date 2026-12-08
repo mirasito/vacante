@@ -1,0 +1,79 @@
+# Слайдшоу vacante (content/slides/): 6 кадров RU + KZ из свежих вакансий (ветка data) — фото-пост TikTok и карусель
+# Instagram. Темы дня берёт ротация slides.py (pick) или поле «Темы» при ручном запуске.
+# Push в ветку claude/** с изменениями в content/ — собирает кадры в артефакт «slides» (посмотреть, ничего не шлёт).
+# [tg] в сообщении коммита (или ручной запуск с галочкой) — ещё и отправляет альбомы с подписями модераторам в Telegram.
+# Каждое утро к 9:00 по Астане (Мирас 8 декабря 2026: «Да, каждое утро в 9:00») — 2 темы дня RU + KZ модераторам
+# в Telegram, выкладывают руками, пока не подключён Buffer. Расписание GitHub опаздывает на 5–15 минут, поэтому 8:50.
+name: Слайдшоу
+
+on:
+  schedule:
+    - cron: "50 3 * * *"  # 8:50 по Астане (UTC+5)
+  push:
+    branches: ["claude/**"]
+    paths: ["content/slides/**", "content/kit/**", ".github/workflows/slides.yml"]
+  workflow_dispatch:
+    inputs:
+      topics:
+        description: "Темы через пробел, например compare:Курьер:Повар cities:Повар city:astana shifts (пусто — темы дня)"
+        required: false
+        default: ""
+      send:
+        description: "Отправить модераторам в Telegram"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slides-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  slides:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TG: ${{ github.event_name == 'schedule' || contains(github.event.head_commit.message, '[tg]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
+      OUT: content/slides/out
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Вакансии из ветки data
+        run: |
+          git fetch --depth=1 origin data
+          mkdir -p "$RUNNER_TEMP/data"
+          git show FETCH_HEAD:vacancies.json > "$RUNNER_TEMP/data/vacancies.json"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Кадры
+        env:
+          TOPICS: ${{ inputs.topics }}
+        run: |
+          pip install .
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-inter
+          npm i --no-save --prefix content/slides playwright@1.49.1
+          npx --prefix content/slides playwright install --with-deps chromium
+          python content/slides/slides.py "$RUNNER_TEMP/data" $OUT $TOPICS
+          node content/slides/render.mjs $OUT
+
+      - name: Отправить в Telegram
+        if: env.TG == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python content/slides/send_tg.py $OUT
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slides
+          path: |
+            ${{ env.OUT }}/*/*.png
+            ${{ env.OUT }}/caption-*.txt
+          retention-days: 14

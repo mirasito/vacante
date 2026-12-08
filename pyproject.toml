@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "numpy>=1.26"]  # numpy — для тестов говорящих роликов (content/talk)
 
 [tool.setuptools.packages.find]
 include = ["vacante*"]

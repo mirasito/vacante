@@ -1,0 +1,98 @@
+# Говорящие ролики с героем vacante (content/talk/): сценарий → голос SpeechKit → ролик 1080×1920, 3 хука × RU/KZ.
+# Push в ветку claude/** с изменениями в content/talk или content/kit — озвучивает новые реплики (WAV коммитятся
+# обратно в ветку) и собирает ролики последнего изменённого сценария в артефакт «talk» (ничего не шлёт).
+# Ручной запуск: поле «Сценарий» и галочка «Отправить» — ролики с подписями модераторам в Telegram.
+# Публикация в Buffer — после «ок» Мираса на вид роликов и подключения Buffer.
+name: Говорящий ролик
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["content/talk/**", "content/kit/**", ".github/workflows/talk.yml"]
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Сценарий: файл в content/talk/scripts без .json (пусто — последний изменённый)"
+        required: false
+        default: ""
+      send:
+        description: "Отправить модераторам в Telegram"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: talk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  talk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TG: ${{ github.event_name == 'workflow_dispatch' && inputs.send }}
+      OUT: content/talk/out
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+
+      - name: Какой сценарий
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          s="$SCRIPT"
+          [ -n "$s" ] || s=$(git log -30 --name-only --format= -- content/talk/scripts/ | grep -o '[^/]*\.json$' | head -1 | sed 's/\.json$//')
+          [ -n "$s" ] || s=$(ls content/talk/scripts | head -1 | sed 's/\.json$//')
+          [ -f "content/talk/scripts/$s.json" ] || { echo "::error::нет сценария «$s»"; exit 1; }
+          echo "SCRIPT_ID=$s" >> "$GITHUB_ENV"
+          echo "::notice title=Говорящий ролик::сценарий $s"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Озвучка
+        env:
+          YANDEX_TTS_API_KEY: ${{ secrets.YANDEX_TTS_API_KEY }}
+        run: |
+          pip install . numpy
+          python content/talk/talk.py voice
+
+      - name: Сохранить озвучку в ветку
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "vacante-bot"
+          git config user.email "vacante-bot@users.noreply.github.com"
+          git add content/talk/voice
+          if ! git diff --cached --quiet; then
+            git commit -m "Озвучка говорящих роликов: новые реплики [skip ci]"
+            git push
+          fi
+
+      - name: Собрать ролики
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-inter ffmpeg
+          npm i --no-save --prefix content/talk playwright@1.49.1
+          npx --prefix content/talk playwright install --with-deps chromium
+          content/talk/make.sh $OUT "$SCRIPT_ID"
+
+      - name: Отправить в Telegram
+        if: env.TG == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python content/talk/send_tg.py $OUT
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: talk
+          path: |
+            ${{ env.OUT }}/*/talk.mp4
+            ${{ env.OUT }}/*/cover.jpg
+            ${{ env.OUT }}/*/caption.txt
+          retention-days: 14

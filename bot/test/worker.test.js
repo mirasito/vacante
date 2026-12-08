@@ -2344,3 +2344,23 @@ test("ссылку на сводку работодателя (/start otk_…) �
   await say(env, boss, "/start otk_8779-zz");
   assert.equal(relayed().length, before);
 });
+
+test("подписки своих каналов: вступил и вышел считаются числами по дню, смена роли и группы — нет", async () => {
+  const env = fakeEnv();
+  const calls = [];
+  globalThis.fetch = fakeFetch(calls);
+  const channel = { id: -1001, type: "channel", username: "VacanteAstana" };
+  const member = (status, extra = {}) => ({ user: user(5, "Аян"), status, ...extra });
+  const change = (chat, from, to) => post(env, { chat_member: { chat, from: user(5, "Аян"), date: 1, old_chat_member: from, new_chat_member: to } });
+  await change(channel, member("left"), member("member"));
+  await change(channel, member("left"), member("member"));
+  await change(channel, member("member"), member("left"));
+  await change(channel, member("member"), member("kicked"));
+  await change(channel, member("member"), member("administrator"));  // повысили — не новый подписчик
+  await change(channel, member("restricted", { is_member: false }), member("restricted", { is_member: true }));
+  await change({ id: -1002, type: "channel" }, member("left"), member("member"));  // частный канал — по id
+  await change({ id: -1003, type: "supergroup", username: "chat" }, member("left"), member("member"));  // не канал
+  const rows = env.DB.prepare("SELECT chat, joined, gone FROM channel_members ORDER BY chat").all();
+  assert.deepEqual((await rows).results.map((r) => [r.chat, r.joined, r.gone]), [["-1002", 1, 0], ["@vacanteastana", 3, 2]]);
+  assert.equal(calls.length, 0);  // никому ничего не пишем
+});

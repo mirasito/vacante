@@ -1,18 +1,20 @@
 """Отчёт Мирасу в личку от бота @vacantekz_bot: каждый день за вчера, по понедельникам за прошлую неделю,
 первого числа за прошлый месяц (Мирас 07.12: «единую аналитику полную и каждый день, неделю, месяц отчёт в личку»).
 
-Всё в одном сообщении, коротко: сайт (Яндекс Метрика), приложение и соискатели (сервер в Казахстане), как
-пользуются приложением (карта, лента, свайпы, карточки — server/src/usage.ts), бот и работодатели (Cloudflare D1),
-поиск (Google Search Console, Bing). Рядом с главными числами — изменение к прошлому такому же периоду: день
-сравнивается с тем же днём неделю назад (будни и выходные разные), неделя с прошлой, месяц с прошлым.
+Сайт (Яндекс Метрика), приложение и соискатели (сервер в Казахстане), как пользуются приложением (карта, лента,
+свайпы, карточки — server/src/usage.ts), бот и работодатели (Cloudflare D1), поиск (Google Search Console, Bing),
+новые вакансии и посты по источникам и городам, свои Telegram-каналы (ветка data, vacante/report_data.py). Рядом с
+главными числами — изменение к прошлому такому же периоду: день сравнивается с тем же днём неделю назад (будни и
+выходные разные), неделя с прошлой, месяц с прошлым. С 08.12 отчёт уходит альбомом картинок
+(vacante/report_images.py, Мирас: «все картинками делай»); текст ниже печатается в журнал при проверке.
 
 Кому: модератор бота (таблица admins), который владеет каналом vacante (статус creator в Telegram). Номер его
 чата нигде не хранится: бот находит его при каждой отправке. Источник, который не ответил, в отчёте отмечен
 «нет данных», остальное уходит как есть.
 
-    python -m vacante.report [auto|day|week|month] [--send]
+    python -m vacante.report [auto|day|week|month] [--send] [--out <папка>]
 
-Без --send отчёт только печатается (проверка в ветке). Цифры в журнале — те же сводные числа, что печатают
+Без --send отчёт только печатается (проверка в ветке), а с --out <папка> картинки ещё и сохраняются. Цифры в журнале — те же сводные числа, что печатают
 workflow «Статистика» и «Метрика»: без имён, телефонов и id.
 """
 from __future__ import annotations
@@ -40,6 +42,7 @@ CHANNELS = os.environ.get("CHANNELS", "@vacanteastana,@vacantealmaty")
 SITE_MAP_SINCE = date(2026, 12, 8)
 
 WEEKDAYS = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"]
+WEEKDAYS_FULL = ["понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье"]
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября",
           "ноября", "декабря"]
 MONTHS_NOM = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь",
@@ -328,7 +331,23 @@ def compose(period: Period, cur: Numbers, prev: Numbers, missing: list[str]) -> 
     if "subs_active" in cur:
         lines.append(f"Бот: подписка у {num(g('subs_active', 0))}, новых {num(g('subs_new', 0))}, "
                      f"выключили {num(g('subs_lost', 0))}")
+    subs = [k for k in cur if k.startswith("ch_") and k.endswith("_subs")]
+    if subs:
+        nets = [cur[k.replace("_subs", "_net")] for k in subs if k.replace("_subs", "_net") in cur]
+        net = sum(nets)
+        lines.append(f"Каналы: подписчиков {num(sum(cur[k] for k in subs))}"
+                     + (f", за период {'+' if net > 0 else ''}{num(net)}" if nets else ""))
     lines.append("")
+
+    # Вакансии и посты (ветка data)
+    if "vac_new" in cur:
+        names = (("telegram", "Telegram"), ("hh", "hh.kz"), ("bot", "работодатели"), ("olx", "OLX"))
+        lines.append("<b>Вакансии</b>")
+        lines.append(f"Новые: {num(g('vac_new', 0))}{delta(g('vac_new', 0), prev.get('vac_new'))} ("
+                     + ", ".join(f"{name} {num(g(f'vac_src_{k}', 0))}" for k, name in names) + ")")
+        lines.append(f"Постов в каналах: {num(g('posts', 0))}{delta(g('posts', 0), prev.get('posts'))} ("
+                     + ", ".join(f"{name} {num(g(f'posts_src_{k}', 0))}" for k, name in names) + ")")
+        lines.append("")
 
     # Соискатели
     if "profiles_new" in cur:
@@ -447,6 +466,30 @@ def send(client: httpx.Client, token: str, chat: int, text: str) -> None:
     tg.check(r)
 
 
+def caption(period: Period, missing: list[str]) -> str:
+    out = f"<b>📊 Vacante {period.title()}</b>"
+    return out + (f"\n<i>Нет данных: {', '.join(missing)}</i>" if missing else "")
+
+
+def send_album(client: httpx.Client, token: str, chat: int, images: list[bytes], text: str) -> None:
+    """Картинки одним альбомом (до 10), подпись под первой. Одна картинка — обычным фото."""
+    import json
+
+    from vacante import tg
+
+    if len(images) == 1:
+        r = client.post(tg.url(token, "sendPhoto"), data={"chat_id": chat, "caption": text, "parse_mode": "HTML"},
+                        files={"photo": ("report.png", images[0], "image/png")})
+        tg.check(r)
+        return
+    media = [{"type": "photo", "media": f"attach://p{i}", **({"caption": text, "parse_mode": "HTML"} if i == 0 else {})}
+             for i in range(len(images[:10]))]
+    files = {f"p{i}": (f"report-{i + 1}.png", png, "image/png") for i, png in enumerate(images[:10])}
+    r = client.post(tg.url(token, "sendMediaGroup"), data={"chat_id": chat, "media": json.dumps(media)}, files=files,
+                    timeout=120)
+    tg.check(r)
+
+
 # ---------- сборка ----------
 
 def collect(period: Period, sources: dict[str, Callable[[Period], Numbers]]) -> tuple[Numbers, list[str]]:
@@ -489,26 +532,85 @@ def main(argv: list[str]) -> None:
         if os.environ.get("BING_WEBMASTER_KEY"):
             sources["Bing"] = lambda p: bing_numbers(client, os.environ["BING_WEBMASTER_KEY"], p)
 
-        texts = []
+        snap = None
+        if os.environ.get("REPORT_DATA", "1") != "0":
+            from vacante.report_data import Snapshots, data_numbers
+
+            snap = Snapshots(client, os.environ.get("GITHUB_TOKEN", ""))
+            sources["вакансии и посты"] = lambda p: data_numbers(snap, p)
+        token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+
+        reports: list[tuple[Period, str, list[bytes], str]] = []
         for period in periods:
             cur, missing = collect(period, sources)
             prev, _ = collect(period.previous(), sources)
-            texts.append(compose(period, cur, prev, missing))
+            if snap is not None:
+                cur.update(channels(client, token, snap, period, d1, missing))
+            images: list[bytes] = []
+            try:
+                from vacante import report_images
 
+                images = report_images.render(period, cur, prev, missing)
+            except Exception as exc:  # noqa: BLE001 — без картинок уйдёт текст
+                print(f"::warning title=Отчёт::картинки не нарисовались: {type(exc).__name__}: {exc}")
+            reports.append((period, compose(period, cur, prev, missing), images, caption(period, missing)))
+
+        out_dir = next((argv[i + 1] for i, a in enumerate(argv[:-1]) if a == "--out"), None)
+        if out_dir:
+            Path(out_dir).mkdir(parents=True, exist_ok=True)
+            for period, _, images, _ in reports:
+                for i, png in enumerate(images, 1):
+                    (Path(out_dir) / f"{period.kind}-{period.start.isoformat()}-{i}.png").write_bytes(png)
         if not really:
-            for text in texts:
-                print(text, end="\n\n")
+            for _, text, images, _ in reports:
+                print(text, end=f"\n(картинок: {len(images)})\n\n")
             return
-        token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
         if not token or d1 is None:
             sys.exit("Нет TELEGRAM_BOT_TOKEN или доступа к базе бота: некому отправить")
         admins = [int(r["chat_id"]) for r in d1.query("SELECT chat_id FROM admins")]
         chat = owner_chat(client, token, admins, [c.strip() for c in CHANNELS.split(",") if c.strip()])
         if chat is None:
             sys.exit("Среди модераторов бота нет владельца канала vacante: отчёт некому отправить")
-        for text in texts:
+        for _, text, images, head in reports:
+            if images:
+                try:
+                    send_album(client, token, chat, images, head)
+                    continue
+                except (RuntimeError, httpx.HTTPError) as exc:
+                    from vacante import tg
+
+                    print(f"::warning title=Отчёт::альбом не ушёл, отправляю текстом: {tg.error_text(exc)}")
             send(client, token, chat, text)
-        print(f"Отправлено отчётов: {len(texts)} ({', '.join(p.kind for p in periods)})")
+        print(f"Отправлено отчётов: {len(reports)} ({', '.join(p.kind for p, _, _, _ in reports)})")
+
+
+def channels(client: httpx.Client, token: str, snap, period: Period, d1, missing: list[str]) -> Numbers:
+    """Свои Telegram-каналы (только за текущий период: подписчики — сколько сейчас)."""
+    from vacante import tg
+    from vacante.report_data import channel_numbers
+
+    def count(chat: str) -> int | None:
+        if not token:
+            return None
+        try:
+            r = client.get(tg.url(token, "getChatMemberCount"), params={"chat_id": chat})
+            return int(r.json()["result"]) if r.status_code == 200 else None
+        except (httpx.HTTPError, KeyError, ValueError):
+            return None
+
+    def members(p: Period) -> tuple[dict[str, tuple[float, float]], date | None]:
+        rows = d1.query("SELECT lower(chat) AS chat, SUM(joined) AS j, SUM(gone) AS g FROM channel_members "
+                        "WHERE day BETWEEN ?1 AND ?2 GROUP BY lower(chat)", [p.start.isoformat(), p.end.isoformat()])
+        first = d1.query("SELECT MIN(day) AS d FROM channel_members")
+        since = date.fromisoformat(first[0]["d"]) if first and first[0].get("d") else None
+        return {r["chat"]: (float(r["j"] or 0), float(r["g"] or 0)) for r in rows}, since
+
+    try:
+        return channel_numbers(snap, period, datetime.now(UTC), count, members if d1 is not None else None)
+    except Exception as exc:  # noqa: BLE001 — каналы не должны останавливать отчёт
+        print(f"::warning title=Отчёт::каналы: {tg.error_text(exc) if isinstance(exc, RuntimeError) else type(exc).__name__}")
+        missing.append("каналы")
+        return {}
 
 
 if __name__ == "__main__":

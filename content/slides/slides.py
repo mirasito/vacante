@@ -305,20 +305,23 @@ def shifts(stats: Stats, lang: str, teaser: str) -> Show | None:
     top = sorted(stats.shifts.items(), key=lambda x: -x[1][1])[:6]
     cities = sorted(stats.shift_cities.items(), key=lambda x: -x[1])[:5]
     total = sum(stats.shift_cities.values())
+    best, (_, best_m, _, _) = top[0]
+    if best_m <= 10_000:  # хук спорит с «больше 10 000 не платят» — без такой цифры теме нечего показать
+        return None
     if lang == "kk":
         hook = "Досым: «Ауысымға 10 000 ₸-ден артық төлемейді». Мен вакансияларды тексердім"
-        setup = {"kind": "setup", "title": "Күнделікті төлем: ауысымға қанша?",
-                 "lines": [f"Ауысым үшін төлемі бар {vac_count(total, lang)}", "Ақша сол күні немесе ертеңіне"],
+        setup = {"kind": "setup", "title": "Ауысымдық жұмыс: қанша төлейді?",
+                 "lines": [f"Ауысым үшін төлемі бар {vac_count(total, lang)}", "Әр шыққан ауысымға төлем"],
                  "text": "Жұмыс берушілер вакансияда уәде ететін сома"}
-        t1, unit1, b1 = "Ауысымға қанша төлейді", "медиана, ₸/ауысым", "Ауысымға 20 000-ға дейін!"
+        t1, unit1, b1 = "Ауысымға қанша төлейді", "медиана, ₸/ауысым", f"{prof_name(best, lang)}: ауысымға {money(best_m)}!"
         t2, b2 = "Ауысым қай қалада көп", "Өз қалаңды тексер"
         city_rows = [(build.city_name(c, lang), n, "") for c, n in cities]
     else:
         hook = "Друг: «За смену больше 10 000 ₸ не платят». Я проверил вакансии"
-        setup = {"kind": "setup", "title": "Оплата каждый день: сколько за смену?",
-                 "lines": [f"{vac_count(total, lang)} с оплатой за смену", "Деньги в тот же день или назавтра"],
+        setup = {"kind": "setup", "title": "Работа по сменам: сколько платят?",
+                 "lines": [f"{vac_count(total, lang)} с оплатой за смену", "Платят за каждый выход"],
                  "text": "Сравниваю то, что работодатели обещают в вакансиях"}
-        t1, unit1, b1 = "Сколько платят за смену", "медиана, ₸ за смену", "До 20 000 за смену!"
+        t1, unit1, b1 = "Сколько платят за смену", "медиана, ₸ за смену", f"{best}: {money(best_m)} за смену!"
         t2, b2 = "Где больше всего смен", "Проверь свой город"
         city_rows = [(build.city_name(c, lang), n, "") for c, n in cities]
     nums = {"kind": "bars", "title": t1, **bars([(prof_name(p, lang), s[1], vac_count(s[0], lang)) for p, s in top], unit1),

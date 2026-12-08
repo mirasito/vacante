@@ -115,3 +115,11 @@ def test_pairs_with_equal_medians_are_not_in_rotation():
     pool = sl.topics(s)
     assert "compare:Пекарь:Повар" not in pool
     assert all(sl.make(s, t, "ru") for t in pool)
+
+
+def test_shift_bubble_comes_from_data():
+    show = sl.make(stats(), "shifts", "ru")
+    assert show.frames[2]["bubble"] == f"Повар: {sl.money(17_000)} за смену!"
+    s = stats()
+    s.shifts = {k: (n, 9_000, q1, q3) for k, (n, _, q1, q3) in s.shifts.items()}
+    assert sl.make(s, "shifts", "ru") is None  # хуку «больше 10 000 не платят» нечего возразить

@@ -73,7 +73,8 @@ jobs:
 
       - name: Серии нет — сказать модераторам
         if: env.EP == '' && env.TG == 'true'
-        run: python content/cartoon/send_tg.py note "Мультик дня: на сегодня серии нет. Попросите Claude написать серии на следующие дни."
+        run: |
+          python content/cartoon/send_tg.py note "Мультик дня: на сегодня серии нет. Попросите Claude написать серии на следующие дни."
 
       - uses: actions/cache@v4
         if: env.EP != ''
@@ -102,7 +103,8 @@ jobs:
 
       - name: Сборка упала — сказать модераторам
         if: failure() && env.TG == 'true'
-        run: python content/cartoon/send_tg.py note "Мультик дня не собрался ($EP). Запуск: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+        run: |
+          python content/cartoon/send_tg.py note "Мультик дня не собрался ($EP). Запуск: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
 
       - uses: actions/upload-artifact@v4
         if: env.EP != ''

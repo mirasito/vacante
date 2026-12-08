@@ -21,7 +21,9 @@ export type IconName =
   | 'search'
   | 'clock'
   | 'settings'
-  | 'sliders';
+  | 'sliders'
+  | 'flame'
+  | 'zap';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   pin: (
@@ -79,6 +81,11 @@ const PATHS: Record<IconName, React.ReactNode> = {
     </>
   ),
   sliders: <Path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4" />,
+  // Огонь «Срочно» и молния смен: те же линии, что у значков сайта (vacante/site/build.py ICONS)
+  flame: (
+    <Path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.4.3 1.6 1.4 2.9 2.5 2.9z" />
+  ),
+  zap: <Path d="M13 2 3 14h9l-1 8 10-12h-9z" />,
 };
 
 export function Icon(props: { name: IconName; color: string; size?: number; width?: number; fill?: string }) {

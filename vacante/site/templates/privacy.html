@@ -3,6 +3,7 @@
 {% block description %}{% if lang == "kk" %}vacante.kz сайты, Vacante қосымшасы және @vacantekz_bot боты қандай деректерді алады және не үшін.{% else %}Какие данные получают сайт vacante.kz, приложение Vacante и бот @vacantekz_bot и зачем.{% endif %}{% endblock %}
 {% block content %}
 <article class="privacy">
+{% filter toc(t("Содержание")) %}
 {% if lang == "kk" %}
 <h1>Құпиялылық саясаты</h1>
 <p>Жаңартылған күні: 2026 жылғы 2 желтоқсан.</p>
@@ -168,5 +169,6 @@
 <h2>Контакты</h2>
 <p>Сервисом управляет ТОО «Vacante» (разработчик приложения Vacante в Google Play). Вопросы и запросы на удаление данных: <a href="mailto:vacante.kz@gmail.com">vacante.kz@gmail.com</a>.</p>
 {% endif %}
+{% endfilter %}
 </article>
 {% endblock %}

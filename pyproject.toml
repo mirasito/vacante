@@ -21,7 +21,7 @@ include = ["vacante*"]
 
 [tool.setuptools.package-data]
 "vacante" = ["fonts/*"]
-"vacante.site" = ["templates/*.html", "static/*"]
+"vacante.site" = ["templates/*.html", "static/*", "static/fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

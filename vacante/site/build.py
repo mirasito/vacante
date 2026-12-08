@@ -324,6 +324,7 @@ def _env(lang: str = "ru") -> Environment:
     env.filters["plural"] = lambda n, *forms: plural(n, *forms, lang=lang)
     env.filters["tenge"] = lambda n: f"{money(n)} ₸"
     env.filters["iconize"] = iconize
+    env.filters["toc"] = toc
     env.globals["icon"] = icon
     return env
 
@@ -370,6 +371,15 @@ ICONS = {
     "plus": '<path d="M12 5v14M5 12h14"/>',
     "key": '<path d="M2.6 18.4A2 2 0 0 0 2 19.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1'
            'a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r="1"/>',
+    "shield": '<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 '
+              '6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    "check": '<path d="M20 6 9 17l-5-5"/>',
+    "minus": '<path d="M5 12h14"/>',
+    "pencil": '<path d="M21.2 6.8a2.8 2.8 0 0 0-4-4L3.8 16.2a2 2 0 0 0-.5.8l-1.3 4.4a.5.5 0 0 0 .6.6l4.4-1.3'
+              'a2 2 0 0 0 .8-.5z"/><path d="m15 5 4 4"/>',
+    "eye": '<path d="M2.1 12.3a1 1 0 0 1 0-.7 10.8 10.8 0 0 1 19.8 0 1 1 0 0 1 0 .7 10.8 10.8 0 0 1-19.8 0"/>'
+           '<circle cx="12" cy="12" r="3"/>',
+    "card": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
 }
 # Эмодзи в начале подписи → значок. Подписи с эмодзи остаются в переводах и в боте, где эмодзи уместны
 EMOJI_ICONS = {"🔥": "flame", "⚡": "zap", "🗺": "map", "📍": "pin", "📞": "phone", "💬": "chat", "✈️": "send",
@@ -387,6 +397,24 @@ def iconize(label: str) -> Markup:
         if label.startswith(emoji):
             return icon(name) + " " + escape(label[len(emoji):].lstrip("\ufe0f").lstrip())
     return escape(label)
+
+
+def toc(body: str, label: str) -> Markup:
+    """Оглавление длинного текста (оферта, политика): у каждого <h2> якорь p1, p2…, перед первым — ряд ссылок на
+    разделы, чтобы работодатель с вопросом про возврат сразу нашёл пункт. Меньше трёх разделов — без оглавления."""
+    heads: list[str] = []
+
+    def anchor(m: re.Match) -> str:
+        heads.append(m.group(1))
+        return f'<h2 id="p{len(heads)}">{m.group(1)}</h2>'
+
+    body = re.sub(r"<h2>(.*?)</h2>", anchor, str(body))
+    if len(heads) < 3:
+        return Markup(body)
+    links = "".join(f'<li><a href="#p{n}">{re.sub(r"<[^>]+>", "", h)}</a></li>' for n, h in enumerate(heads, 1))
+    nav = f'<nav class="toc" aria-label="{escape(label)}"><p>{escape(label)}</p><ul>{links}</ul></nav>\n'
+    first = body.index('<h2 id="p1">')
+    return Markup(body[:first] + nav + body[first:])
 
 
 def instagram_url(venue: dict | None) -> str | None:

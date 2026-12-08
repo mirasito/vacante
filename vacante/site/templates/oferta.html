@@ -8,6 +8,7 @@
 {% set employers = home ~ "/rabotodatelyam/" %}
 {% block content %}
 <article class="legal">
+{% filter toc(t("Содержание")) %}
 {% if lang == "kk" %}
 <h1>Вакансияларды орналастыруға арналған жария оферта</h1>
 <p class="quiet">{{ edition_kk }} редакция.</p>
@@ -245,5 +246,6 @@
   <dt>Сайт</dt><dd><a href="{{ home }}/">vacante.kz</a></dd>
 </dl>
 {% endif %}
+{% endfilter %}
 </article>
 {% endblock %}

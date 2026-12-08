@@ -1152,7 +1152,8 @@ function Main() {
               <Chip
                 c={c}
                 active={!!filter.shift}
-                label={lang === 'kk' ? '⚡ Ауысымдар' : '⚡ Смены'}
+                icon="zap"
+                label={lang === 'kk' ? 'Ауысымдар' : 'Смены'}
                 onPress={() => setPref({ filter: { ...filter, shift: !filter.shift || undefined } })}
               />
               <Chip c={c} active={!!near} icon="home" label={near ? i18n.upToKm(near, lang) : t('near')} onPress={toggleNear} />
@@ -1186,6 +1187,7 @@ function Main() {
                 home={homePoint}
                 reason={reason}
                 tip={!prefs.hint}
+                onTipDone={() => setPref({ hint: true })}
                 onSwipe={onSwipe}
                 onOpen={(v) => {
                   track('details');
@@ -1222,14 +1224,7 @@ function Main() {
             )}
             {surveyAsk && prefs.survey !== SURVEY_WAVE.id ? (
               <SurveyCard c={c} lang={lang} onDone={closeSurvey} />
-            ) : feed && cards.length && !prefs.hint ? (
-              <View style={[styles.hint, { backgroundColor: c.strong }]}>
-                <Text style={[styles.hintText, { color: c.onStrong }]}>{t('hint')}</Text>
-                <Pressable onPress={() => setPref({ hint: true })} hitSlop={8} accessibilityRole="button" style={styles.hintButton}>
-                  <Text style={[styles.hintOk, { color: c.onStrong }]}>{t('hintOk')}</Text>
-                </Pressable>
-              </View>
-            ) : askHome && cards.length ? (
+            ) : askHome && cards.length && prefs.hint ? (
               <View style={[styles.hint, { backgroundColor: c.strong }]}>
                 <Text style={[styles.hintText, { color: c.onStrong }]}>{t('homeText')}</Text>
                 <Pressable

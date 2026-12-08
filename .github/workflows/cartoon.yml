@@ -5,6 +5,9 @@
 # в Telegram и черновиком во «Входящие» TikTok; [tiktok] — только в TikTok. Готовые ролики лежат в артефактах.
 # TikTok: send_tiktok.py, токены в D1 (их кладёт бот после «Разрешить», bot/src/tiktok.js); пока аккаунт не
 # подключён, вместо роликов модераторам уходит ссылка для подключения.
+# [buffer] — собирает ролики и ставит их в Buffer (Instagram Reels, TikTok, YouTube Shorts) на вт и чт 19:00 по Астане,
+# [buffer-now] — публикует сразу; то же полем «Buffer» при ручном запуске. Ставить только после «ок» Мираса на превью.
+# Скрипт общий для всех серий: cartoons/send_buffer.py, секрет BUFFER_API_KEY.
 name: Мультик
 
 on:
@@ -13,6 +16,11 @@ on:
     paths: ["cartoons/**", ".github/workflows/cartoon.yml"]
   workflow_dispatch:
     inputs:
+      buffer:
+        description: "Buffer: поставить ролики в Instagram, TikTok и YouTube"
+        type: choice
+        options: ["нет", "по расписанию", "сейчас"]
+        default: "нет"
       send:
         description: "Собрать ролик и отправить модераторам в Telegram"
         type: boolean
@@ -33,6 +41,7 @@ jobs:
       EP: cartoons/40-kanalov
       TG: ${{ contains(github.event.head_commit.message, '[tg]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
       TIKTOK: ${{ contains(github.event.head_commit.message, '[tg]') || contains(github.event.head_commit.message, '[tiktok]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
+      BUFFER: ${{ (contains(github.event.head_commit.message, '[buffer-now]') || inputs.buffer == 'сейчас') && 'now' || ((contains(github.event.head_commit.message, '[buffer]') || inputs.buffer == 'по расписанию') && 'schedule' || '') }}
     steps:
       - uses: actions/checkout@v4
 
@@ -85,7 +94,7 @@ jobs:
           python $EP/send_tiktok.py check
 
       - name: Собрать ролик
-        if: env.TG == 'true' || steps.tiktok.outputs.connected == 'true'
+        if: env.TG == 'true' || steps.tiktok.outputs.connected == 'true' || env.BUFFER != ''
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q fonts-inter ffmpeg
           cd $EP
@@ -116,8 +125,19 @@ jobs:
         run: |
           python $EP/send_tiktok.py $EP/out/vacante-multik-ru.mp4 tiktok-ru.txt $EP/out/vacante-multik-kk.mp4 tiktok-kk.txt
 
+      - name: В Buffer
+        if: env.BUFFER != ''
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          pip install .
+          python cartoons/send_buffer.py "$EP" $([ "$BUFFER" = now ] && echo now)
+
       - uses: actions/upload-artifact@v4
-        if: env.TG == 'true' || steps.tiktok.outputs.connected == 'true'
+        if: env.TG == 'true' || steps.tiktok.outputs.connected == 'true' || env.BUFFER != ''
         with:
           name: cartoon
           path: ${{ env.EP }}/out/*.mp4

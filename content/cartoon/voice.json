@@ -1,0 +1,12 @@
+{
+  "ru": {
+    "hero": {"voice": "ermil", "role": "good", "speed": 1.1},
+    "boss": {"voice": "jane", "role": "good", "speed": 1.05},
+    "friend": {"voice": "masha", "role": "friendly", "speed": 1.1}
+  },
+  "kk": {
+    "hero": {"voice": "madi", "role": null, "speed": 1.1},
+    "boss": {"voice": "amira", "role": null, "speed": 1.05},
+    "friend": {"voice": "zhanar", "role": "friendly", "speed": 1.1}
+  }
+}

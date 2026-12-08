@@ -1,0 +1,117 @@
+# Мультик дня (content/cartoon/): каждый день новая серия с героем vacante, RU и KZ, модераторам в Telegram.
+# По расписанию в 8:20 по Астане (ролики приходят примерно к 8:45): серия episodes/<сегодня>-*.json, цифры —
+# из свежих вакансий (ветка data). Серий нет — бот пишет модераторам. Серии на месяц вперёд пишет ежемесячная задача.
+# Push в claude/** с изменениями в content/cartoon или content/kit — собирает ближайшую серию в артефакт «cartoon-day»
+# (ничего не шлёт). Ручной запуск: поле «Серия» (пусто — сегодняшняя) и галочка «Отправить».
+# Публикация в Instagram/TikTok через Buffer — когда Мирас подключит Buffer (секрет BUFFER_API_KEY).
+name: Мультик дня
+
+on:
+  schedule:
+    - cron: "20 3 * * *"  # 8:20 по Астане (UTC+5)
+  push:
+    branches: ["claude/**"]
+    paths: ["content/cartoon/**", "content/kit/**", ".github/workflows/cartoon-daily.yml"]
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Серия: файл в content/cartoon/episodes без .json (пусто — сегодняшняя)"
+        required: false
+        default: ""
+      send:
+        description: "Отправить модераторам в Telegram"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cartoon-day-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  cartoon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TG: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send) }}
+      OUT: content/cartoon/out
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Python и вакансии из ветки data
+        run: |
+          pip install . numpy scipy
+          git fetch --depth=1 origin data
+          mkdir -p "$RUNNER_TEMP/data"
+          git show FETCH_HEAD:vacancies.json > "$RUNNER_TEMP/data/vacancies.json"
+
+      - name: Какая серия
+        env:
+          EPISODE: ${{ inputs.episode }}
+        run: |
+          ep="$EPISODE"
+          if [ -z "$ep" ]; then
+            if [ "$GITHUB_EVENT_NAME" = push ]; then ep=$(python content/cartoon/cartoon.py next); else ep=$(python content/cartoon/cartoon.py today); fi
+          fi
+          echo "EP=$ep" >> "$GITHUB_ENV"
+          if [ -z "$ep" ]; then
+            echo "::warning title=Мультик дня::на сегодня серии нет (content/cartoon/episodes)"
+          else
+            echo "::notice title=Мультик дня::серия $ep"
+            python content/cartoon/cartoon.py check "$ep" --data "$RUNNER_TEMP/data"
+          fi
+
+      - name: Серии нет — сказать модераторам
+        if: env.EP == '' && env.TG == 'true'
+        run: |
+          python content/cartoon/send_tg.py note "Мультик дня: на сегодня серии нет. Попросите Claude написать серии на следующие дни."
+
+      - uses: actions/cache@v4
+        if: env.EP != ''
+        with:
+          path: content/cartoon/voice-cache
+          key: cartoon-voice-${{ github.run_id }}
+          restore-keys: cartoon-voice-
+
+      - name: Озвучка
+        if: env.EP != ''
+        env:
+          YANDEX_TTS_API_KEY: ${{ secrets.YANDEX_TTS_API_KEY }}
+        run: python content/cartoon/cartoon.py voice "$EP" --data "$RUNNER_TEMP/data"
+
+      - name: Собрать ролики
+        if: env.EP != ''
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q fonts-inter ffmpeg
+          npm i --no-save --prefix content/cartoon playwright@1.49.1
+          npx --prefix content/cartoon playwright install --with-deps chromium
+          content/cartoon/make.sh "$EP" $OUT --data "$RUNNER_TEMP/data"
+
+      - name: Отправить в Telegram
+        if: env.EP != '' && env.TG == 'true'
+        run: python content/cartoon/send_tg.py $OUT
+
+      - name: Сборка упала — сказать модераторам
+        if: failure() && env.TG == 'true'
+        run: |
+          python content/cartoon/send_tg.py note "Мультик дня не собрался ($EP). Запуск: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+      - uses: actions/upload-artifact@v4
+        if: env.EP != ''
+        with:
+          name: cartoon-day
+          path: |
+            ${{ env.OUT }}/*/cartoon.mp4
+            ${{ env.OUT }}/*/cover.jpg
+            ${{ env.OUT }}/*/caption.txt
+          retention-days: 14

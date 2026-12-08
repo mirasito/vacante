@@ -329,6 +329,17 @@ def card(client: httpx.Client, vacancy_id: str, sleep: Callable[[float], None] =
     return datetime.fromisoformat(data["published_at"]).astimezone(timezone.utc).isoformat()
 
 
+_VACANCY_URL = re.compile(r"https?://(?:www\.)?hh\.(?:kz|ru)/vacancy/(\d+)")
+
+
+def twin_ids(v: Vacancy) -> list[str]:
+    """id других объявлений hh, склеенных с карточкой как та же вакансия (store.merge, store.fold). Работодатель
+    может закрыть одно и оставить открытым другое: тогда вакансия остаётся (collect.run)."""
+    found = [i for i in v.merged_ids if i.startswith(SOURCE + "-")]
+    found += [f"{SOURCE}-{m.group(1)}" for url in v.also_seen_in if (m := _VACANCY_URL.match(url))]
+    return [i for i in dict.fromkeys(found) if i != v.id]
+
+
 def recheck(vacancies: list[Vacancy], now: datetime, client: httpx.Client | None = None,
             sleep: Callable[[float], None] = time.sleep) -> dict[str, str | None] | None:
     """Открыты ли ещё на hh вакансии, которым пора проверки (due_for_recheck): {id: дата публикации на hh или

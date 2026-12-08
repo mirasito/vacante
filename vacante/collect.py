@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -175,6 +176,17 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
                 v.checked_at = now.isoformat()
                 v.posted_at = max(v.posted_at, published)
                 still_open += 1
+        # Работодатель закрыл на hh объявление карточки, а склеенное с ним (store.merge, store.fold) ещё открыто:
+        # вакансия остаётся, пока открыто хоть одно
+        twins = {v.id: hh.twin_ids(v) for v in from_hh_saved if v.id in closed_on_hh}
+        stubs = [replace(v, id=t, checked_at=None) for v in from_hh_saved for t in twins.get(v.id, [])]
+        if stubs and (again := check_hh(stubs, now)):
+            for v in from_hh_saved:
+                if open_twins := [at for t in twins.get(v.id, []) if (at := again.get(t))]:
+                    closed_on_hh.discard(v.id)
+                    v.checked_at = now.isoformat()
+                    v.posted_at = max(v.posted_at, *open_twins)
+                    still_open += 1
         stats["hh_checked"] = {"open": still_open, "closed": len(closed_on_hh)}
     # Вакансии от работодателей первыми: повтор той же вакансии из канала склеится с ними, а не наоборот
     merged = merge(from_bot + existing + from_hh_saved + from_olx_saved, incoming)

@@ -289,7 +289,25 @@ export function MapView(props: {
           .on('click', () => switchCity.current(ct))
           .addTo(m);
       });
-    return () => marks.forEach((mk: Leaflet) => mk.remove());
+    // Подписи соседних городов на мелкой карте налезают друг на друга: прячем ту, что задевает уже показанную
+    // (города идут по убыванию вакансий), при приближении она появляется. Так же на сайте (static/map.js)
+    const declutter = () => {
+      const els: HTMLElement[] = marks.map((mk: Leaflet) => mk.getElement()).filter(Boolean);
+      els.forEach((el) => (el.style.display = ''));
+      const boxes = els.map((el) => (el.firstElementChild as HTMLElement).getBoundingClientRect());
+      const kept: DOMRect[] = [];
+      boxes.forEach((r, i) => {
+        const hit = kept.some((k) => r.left < k.right + 4 && r.right + 4 > k.left && r.top < k.bottom + 4 && r.bottom + 4 > k.top);
+        if (hit) els[i].style.display = 'none';
+        else kept.push(r);
+      });
+    };
+    m.on('zoomend', declutter);
+    declutter();
+    return () => {
+      m.off('zoomend', declutter);
+      marks.forEach((mk: Leaflet) => mk.remove());
+    };
   }, [state, cities, city?.slug, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Дом из профиля — домиком на карте

@@ -41430,6 +41430,13 @@
   "v": 3,
   "checked_at": "2026-11-10T05:43:22+00:00"
  },
+ "almaty:нургазин т": {
+  "name": "Нургазин Т.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T04:42:14+00:00"
+ },
  "almaty:нурдаулет": {
   "name": "Нурдаулет",
   "city": "almaty",
@@ -56655,6 +56662,19 @@
   "instagram": "medeor.kz",
   "source": "https://2gis.kz/astana/firm/70000001113175076"
  },
+ "astana:medhouse kazakhstan": {
+  "name": "MedHouse Kazakhstan",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T04:42:14+00:00",
+  "website": "https://medhouse.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018070263",
+  "avatar_checked_at": "2026-12-08T04:42:16+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:media center astana": {
   "name": "MEDIA CENTER ASTANA",
   "city": "astana",
@@ -64528,6 +64548,13 @@
   "avatar": "770061b8ce07b854.jpg",
   "avatar_source": "website"
  },
+ "astana:береке": {
+  "name": "Береке",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T04:42:14+00:00"
+ },
  "astana:береке aj 2050": {
   "name": "БЕРЕКЕ AJ 2050",
   "city": "astana",
@@ -64708,6 +64735,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-31T18:42:42+00:00"
+ },
+ "astana:ботестамыр": {
+  "name": "БОТЕСТАМЫР",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T04:42:14+00:00"
  },
  "astana:бравый": {
   "name": "Бравый",
@@ -66976,6 +67010,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-03T11:44:54+00:00"
+ },
+ "astana:инжинерные сети казахстан": {
+  "name": "Инжинерные Сети Казахстан",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T04:42:14+00:00"
  },
  "astana:инсолвент": {
   "name": "ТОО Инсолвент",

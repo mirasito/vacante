@@ -190,3 +190,34 @@ def test_fold_never_glues_two_employer_vacancies():
     kept, _ = fold([channel, paid, again], {"chan_a-5", "bot-1", "bot-2"})
     assert [v.id for v in kept] == ["bot-1", "bot-2"] and kept[0].merged_ids == ["chan_a-5"]
     assert kept[0].title == "Водитель" and kept[0].text == HELLA[0]
+
+
+def test_fold_glues_ads_of_one_phone_number_without_employer():
+    """Работодатель не назван, но номер тот же: переписанное объявление того же человека. Номер, который стоит
+    в объявлениях многих должностей (подпись канала, агентство), не в счёт. Разные работодатели с одним номером
+    (агентство) — разные вакансии."""
+    def seller(post_id, text, key="k1", **fields):
+        fields = {"title": "Продавец", "employer": None, **fields}
+        return replace(make("chan_a", post_id), text=text, phone_key=key, **fields)
+    a = seller(1, "Требуется продавец в бутик женской одежды, график 2/2, 200 000 тг")
+    b = seller(2, "Ищем девушку продавца, без опыта, обучим, ЦУМ 2 этаж, оплата 200 000")
+    kept, _ = fold([a, b], set())
+    assert [v.id for v in kept] == ["chan_a-1"] and kept[0].also_seen_in == ["https://t.me/chan_a/2"]
+    # Другой номер или другая должность — разные вакансии
+    assert len(fold([seller(1, "Продавец"), seller(2, "Продавец", key="k2")], set())[0]) == 2
+    assert len(fold([seller(1, "Продавец"), seller(2, "Кассир", title="Кассир")], set())[0]) == 2
+    # Номер агентства: работодатели названы и разные
+    assert len(fold([seller(1, "Продавец", employer="Zara"), seller(2, "Продавец", employer="Mango")], set())[0]) == 2
+    # Работодатель назван только у одной: тот же номер говорит, что это тот же человек
+    kept, _ = fold([seller(1, "Продавец"), seller(2, "Продавец", employer="Zara")], set())
+    assert [v.id for v in kept] == ["chan_a-1"]
+    # Карточка без номера (hh) склеилась по работодателю: номер ей достаётся от склеенной
+    kept, _ = fold([seller(1, "Продавец", key=None, employer="Zara"), seller(2, "Продавец", employer="Zara")], set())
+    assert [(v.id, v.phone_key) for v in kept] == [("chan_a-1", "k1")]
+    # Первая карточка без работодателя склеилась с «Zara»: «Mango» с тем же номером к ней уже не клеится
+    kept, _ = fold([seller(1, "Продавец"), seller(2, "Продавец", employer="Zara"),
+                    seller(3, "Продавец", employer="Mango")], set())
+    assert [v.id for v in kept] == ["chan_a-1", "chan_a-3"]
+    # Номер в объявлениях четырёх разных должностей — подпись канала: по нему не клеим
+    noisy = [seller(i, "Работа", key="chan", title=t) for i, t in enumerate(["Продавец", "Повар", "Кассир", "Грузчик"])]
+    assert len(fold(noisy + [seller(9, "Продавец рынка", key="chan")], set())[0]) == 5

@@ -288,3 +288,18 @@ def test_collect_folds_cards_already_on_the_site_and_their_pages_lead_to_the_kep
     vacancies = json.loads((data / "vacancies.json").read_text("utf-8"))
     assert [(v["id"], v["merged_ids"]) for v in vacancies] == [
         ("rabota4almaty-6967", ["rabota4almaty-6970", "rabota4almaty-6973"])]
+
+
+def test_collect_folds_rewritten_ads_with_the_same_number(tmp_path, monkeypatch):
+    """Работодатель не назван, текст переписан, номер тот же: одна карточка. В данных только отпечаток номера."""
+    monkeypatch.setenv("TELEGRAM_BOT_TOKEN", "123:token")
+    channels = {"chan_a": [
+        raw("chan_a", 1, "Требуется продавец в бутик женской одежды, график 2/2, 200 000 тг. Звоните 8 701 123 45 67", 8),
+        raw("chan_a", 2, "Ищем продавца! Без опыта, обучим. ЦУМ, 2 этаж. Оплата 200 000 тг. WhatsApp +7 701 123-45-67", 10),
+        raw("chan_a", 3, "Требуется продавец в магазин продуктов, 180 000 тг. Тел 8 702 000 11 22", 11)]}
+    stats = run_collect(tmp_path, channels)
+    assert stats["folded"] == 1
+    data = (tmp_path / "data" / "vacancies.json").read_text("utf-8")
+    vacancies = json.loads(data)
+    assert sorted((v["id"], v["title"]) for v in vacancies) == [("chan_a-1", "Продавец"), ("chan_a-3", "Продавец")]
+    assert all(v["phone_key"] for v in vacancies) and "701" not in data and "1234567" not in data

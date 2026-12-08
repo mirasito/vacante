@@ -77,3 +77,32 @@ def test_salary_range_is_not_a_phone():
     card = parse_post(post(text + "\nТел: 87011234567"))
     assert card.salary_min == 237000
     assert contacts.kinds(text + "\nТел: 87011234567") == ["phone"]
+
+
+def test_phone_key_is_the_same_number_in_any_spelling_and_not_the_number():
+    secret = contacts.phone_secret("123:token")
+    key = contacts.phone_key(TEXT + "\nWhatsApp 8 701 123 45 67", secret=secret)
+    assert key and len(key) == 12 and "701" not in key
+    assert contacts.phone_key(TEXT + "\nТел: +7 (701) 123-45-67", secret=secret) == key
+    assert contacts.phone_key(TEXT + "\nНаписать", ["https://wa.me/77011234567"], secret=secret) == key
+    assert contacts.phone_key(TEXT + "\nТел: 87011234568", secret=secret) != key
+    # Номер в подписи канала («по вопросам рекламы») не номер работодателя
+    assert contacts.phone_key(TEXT + "\nПо вопросам рекламы: 8 701 123 45 67", secret=secret) is None
+    # Без секрета (нет токена бота) отпечатков нет; другой секрет — другой отпечаток
+    assert contacts.phone_key(TEXT + "\nWhatsApp 8 701 123 45 67") is None and contacts.phone_secret("") is None
+    assert contacts.phone_key(TEXT + "\nWhatsApp 8 701 123 45 67", secret=contacts.phone_secret("other")) != key
+    # Отпечаток переживает повторный разбор, как виды контактов
+    raw = post(TEXT + "\nWhatsApp 8 701 123 45 67")
+    vacancy = with_contact(parse_post(raw), raw, secret)
+    assert vacancy.phone_key == key and reparse([vacancy], {"almaty_jobs": "almaty"})[0].phone_key == key
+
+
+def test_text_duplicate_brings_its_phone_key_to_the_card():
+    """Повтор из другого канала склеился по тексту (merge): его номер достаётся карточке, чтобы следующее,
+    переписанное объявление с тем же номером склеилось уже по номеру (store.fold)."""
+    saved = parse_post(post(TEXT))
+    raw = post(TEXT + "\nWhatsApp 8 701 123 45 67", post_id=2)
+    repost = with_contact(parse_post(raw), raw, contacts.phone_secret("t"))
+    assert saved.phone_key is None and repost.phone_key
+    [card] = merge([saved], [repost])
+    assert card.id == saved.id and card.phone_key == repost.phone_key

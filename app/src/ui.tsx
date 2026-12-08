@@ -212,12 +212,29 @@ export function Seg<T extends string>(props: {
 }
 
 /** Бейдж: ok — зелёный («Проверен»), warn — янтарный, иначе серый. */
+// Эмодзи в начале подписи бейджа → линейный значок (design-system/vacante/MASTER.md: эмодзи на каждом телефоне
+// разные и не красятся в цвет текста). Сами подписи с эмодзи остаются: их же шлёт бот, где эмодзи уместны
+const BADGE_ICONS: [string, IconName][] = [
+  ['🔥', 'flame'],
+  ['⚡', 'zap'],
+];
+
+/** «🔥 Срочно» → значок огня и «Срочно». Подпись без эмодзи в начале — как есть. */
+export function splitIcon(label: string): [IconName | null, string] {
+  for (const [emoji, name] of BADGE_ICONS) {
+    if (label.startsWith(emoji)) return [name, label.slice(emoji.length).replace(/^\uFE0F/, '').trimStart()];
+  }
+  return [null, label];
+}
+
 export function Badge({ c, label, tone }: { c: Colors; label: string; tone?: 'ok' | 'warn' }) {
   const bg = tone === 'ok' ? c.okBg : tone === 'warn' ? c.warnBg : c.pill;
   const color = tone === 'ok' ? c.okInk : tone === 'warn' ? c.hot : c.quiet;
+  const [icon, text] = splitIcon(label);
   return (
     <View style={[styles.badgeChip, { backgroundColor: bg }]}>
-      <Text style={[styles.badgeChipText, { color }]}>{label}</Text>
+      {icon ? <Icon name={icon} color={color} size={14} /> : null}
+      <Text style={[styles.badgeChipText, { color }]}>{text}</Text>
     </View>
   );
 }
@@ -524,7 +541,7 @@ export const styles = StyleSheet.create({
   },
   segText: { fontSize: 14, fontWeight: '700' },
   segTextSmall: { fontSize: 13 },
-  badgeChip: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
+  badgeChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8 },
   badgeChipText: { fontSize: 12, fontWeight: '700' },
   chip: {
     flexDirection: 'row',
@@ -541,7 +558,8 @@ export const styles = StyleSheet.create({
   disabled: { opacity: 0.4 },
   iconCircle: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
   tab: { flex: 1, alignItems: 'center', paddingTop: 10, paddingBottom: 8, paddingHorizontal: 2, gap: 4 },
-  tabText: { fontSize: 11, fontWeight: '700' },
+  // 12 px, а не 11: мельче подписи нижнего меню читаются плохо (дизайн-отчёт 07.12, min-font-size)
+  tabText: { fontSize: 12, fontWeight: '700' },
   badge: {
     position: 'absolute',
     top: -5,

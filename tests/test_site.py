@@ -216,8 +216,12 @@ def test_privacy_page_in_both_languages_and_linked_from_footer(tmp_path):
     assert "<h1>Политика конфиденциальности</h1>" in ru and "только на вашем устройстве" in ru
     assert "<h1>Құпиялылық саясаты</h1>" in kk and '<html lang="kk">' in kk
     # Профиль соискателя хранится на сервере в Казахстане, а не на устройстве
-    assert "<h2>Профиль соискателя</h2>" in ru and "на сервере Vacante в Казахстане" in ru
-    assert "<h2>Үміткер профилі</h2>" in kk and "Қазақстандағы Vacante серверінде" in kk
+    assert '<h2 id="p2">Профиль соискателя</h2>' in ru and "на сервере Vacante в Казахстане" in ru
+    assert '<h2 id="p2">Үміткер профилі</h2>' in kk and "Қазақстандағы Vacante серверінде" in kk
+    # Оглавление сверху: ссылки на каждый раздел, на казахском — своя подпись
+    assert '<nav class="toc" aria-label="Содержание">' in ru and '<a href="#p2">Профиль соискателя</a>' in ru
+    assert '<nav class="toc" aria-label="Мазмұны">' in kk
+    assert ru.index('<nav class="toc"') < ru.index('<h2 id="p1">')
     # Видеокружок: что хранится и как его убрать
     assert "Видеокружок до минуты" in ru and "«Удалить кружок»" in ru
     assert "бейнехабарды бот чатында" in kk and "«Бейнехабарды жою»" in kk
@@ -231,16 +235,16 @@ def test_privacy_page_in_both_languages_and_linked_from_footer(tmp_path):
     assert "«Сілтеме превьюінде фото мен бейнехабарды көрсету»" in kk and "Telegram-да қалады" in kk
     # Отклики: номер работодателя берётся из открытого поста и хранится на сервере в Казахстане,
     # на страницах сайта и в открытых данных его нет; нажатия на кнопки связи считаются без имён
-    assert "<h2>Отклики</h2>" in ru and "храним на сервере в Казахстане" in ru and "работает 60 дней" in ru
+    assert "<h2 id=\"p3\">Отклики</h2>" in ru and "храним на сервере в Казахстане" in ru and "работает 60 дней" in ru
     assert "На страницах сайта и в открытых данных номеров нет" in ru and "не записываем, кто нажал" in ru
     assert "Мы его не сохраняем" not in ru and "Біз оны сақтамаймыз" not in kk
-    assert "<h2>Өтінімдер</h2>" in kk and "Қазақстандағы серверде сақтаймыз" in kk and "60 күн жұмыс істейді" in kk
+    assert '<h2 id="p3">Өтінімдер</h2>' in kk and "Қазақстандағы серверде сақтаймыз" in kk and "60 күн жұмыс істейді" in kk
     # Напоминания: не больше двух в день с 9 до 21
-    assert "<h2>Напоминания</h2>" in ru and "не больше двух напоминаний в день" in ru
-    assert "<h2>Еске салғыштар</h2>" in kk and "күніне екіден көп емес" in kk
+    assert '<h2 id="p5">Напоминания</h2>' in ru and "не больше двух напоминаний в день" in ru
+    assert '<h2 id="p5">Еске салғыштар</h2>' in kk and "күніне екіден көп емес" in kk
     # Цель недели и достижения: видит только сам человек, рейтинга нет
-    assert "<h2>Цель недели и достижения</h2>" in ru and "Рейтингов и сравнения с другими людьми нет" in ru
-    assert "<h2>Апта мақсаты және жетістіктер</h2>" in kk and "Рейтинг және басқа адамдармен салыстыру жоқ" in kk
+    assert '<h2 id="p6">Цель недели и достижения</h2>' in ru and "Рейтингов и сравнения с другими людьми нет" in ru
+    assert '<h2 id="p6">Апта мақсаты және жетістіктер</h2>' in kk and "Рейтинг және басқа адамдармен салыстыру жоқ" in kk
     home = (out / "index.html").read_text("utf-8")
     assert 'href="/privacy/"' in home and 'href="/app/"' in home
     assert 'href="/kk/privacy/"' in (out / "kk" / "index.html").read_text("utf-8")
@@ -312,6 +316,11 @@ def test_employers_page_linked_from_header_and_feed_has_channels(tmp_path):
     prices = site.employer_prices()
     assert prices and f"{site.money(prices['pro'])} ₸" in ru and f"{site.money(prices['post'])} ₸" in ru
     assert "Пакеты Про:" in ru and "Про пакеттері:" in kk
+    # Шаги карточками со значками, тарифы таблицей: что входит в Базовый и что добавляет Про
+    assert ru.count('<span class="step-icon">') == 4 and kk.count('<span class="step-icon">') == 4
+    assert '<table class="compare">' in ru and '<table class="compare">' in kk
+    assert '<th scope="row">Первой в списке города с пометкой «Срочно»</th><td class="no">' in ru
+    assert '<th scope="row">Отклики сразу в Telegram</th><td><svg' in ru and "🔥" not in ru
     # В шапке каждой страницы кнопка формы размещения на сайте, в подвале ссылка на тарифы
     home = (out / "index.html").read_text("utf-8")
     assert 'class="post-job" href="/app/?tab=post&amp;from=site_header"' in home and "Разместить вакансию" in home
@@ -335,6 +344,9 @@ def test_vacancy_page_has_whatsapp_and_call_buttons_when_post_has_contacts(tmp_p
     assert "</svg> Написать в WhatsApp</a>" in page and "💬" not in page  # значок вместо эмодзи
     assert '<a class="apply" href="https://api.vacante.kz/go/chan-31/call?s=web&amp;t=%D0%9F%D0%BE%D0%B2%D0%B0%D1%80" rel="nofollow"><svg' in page
     assert "</svg> Позвонить</a>" in page
+    # Под кнопками отклика строка о безопасности со ссылкой, куда написать, если просят деньги
+    assert '<p class="safety"><svg class="i"' in page and "Не платите за трудоустройство, обучение или форму" in page
+    assert page.index('<p class="safety">') < page.index("<h2>Описание</h2>")
     assert "Откликнуться в приложении" not in page  # есть способы связи: общая кнопка не нужна
     assert "wa.me" not in page and "tel:" not in page
     # Профиль можно сделать и придя с сайта: кнопка ведёт в приложение на эту вакансию

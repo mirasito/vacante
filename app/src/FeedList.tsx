@@ -1,7 +1,7 @@
 // Лента «Рядом» из макета vacante 2.0: список карточек. Карточку можно смахнуть:
 // вправо — сохранить в «Мои», влево — скрыть. Те же действия есть кнопками.
 import { useMemo, useRef, type ReactElement } from 'react';
-import { Animated, FlatList, PanResponder, Platform, StyleSheet, Text, useWindowDimensions, View, type ListViewToken } from 'react-native';
+import { Animated, FlatList, PanResponder, Platform, Pressable, StyleSheet, Text, useWindowDimensions, View, type ListViewToken } from 'react-native';
 
 import type { Point } from './geo';
 import * as i18n from './i18n';
@@ -20,8 +20,9 @@ type Props = {
   home?: Point | null;
   /** Строка над карточками: сколько вакансий, «Вернуть». */
   header?: ReactElement;
-  /** Подсказка под первой карточкой. */
+  /** Подсказка про свайпы строкой под первой карточкой, пока её не закрыли «Понятно». */
   tip?: boolean;
+  onTipDone?(): void;
   /** «Почему вам: …» под карточкой. */
   reason?(v: Vacancy): string | null;
   onSwipe(v: Vacancy, dir: Dir): void;
@@ -50,7 +51,7 @@ function onViewable({ viewableItems }: { viewableItems: ListViewToken[] }) {
   if (shown.size >= SCROLLED && shown.size - fresh < SCROLLED) track('scroll');
 }
 
-export function FeedList({ items, lang, c, home, header, tip, reason, onSwipe, onOpen, onApply, onEnd }: Props) {
+export function FeedList({ items, lang, c, home, header, tip, onTipDone, reason, onSwipe, onOpen, onApply, onEnd }: Props) {
   return (
     <FlatList
       data={items}
@@ -80,7 +81,17 @@ export function FeedList({ items, lang, c, home, header, tip, reason, onSwipe, o
               onApply={() => onApply(v)}
             />
           </SwipeRow>
-          {tip && index === 0 ? <Text style={[styles.tip, { color: c.quiet }]}>{i18n.t(lang, 'swipeTip')}</Text> : null}
+          {/* Внутри ленты, а не плашкой над нижним меню: та закрывала вторую карточку (дизайн-отчёт 07.12) */}
+          {tip && index === 0 ? (
+            <View style={[styles.tip, { backgroundColor: c.pill }]}>
+              <Text style={[styles.tipText, { color: c.quiet }]}>{i18n.t(lang, 'hint')}</Text>
+              {onTipDone ? (
+                <Pressable onPress={onTipDone} accessibilityRole="button" style={styles.tipOk}>
+                  <Text style={[styles.tipOkText, { color: c.ink }]}>{i18n.t(lang, 'hintOk')}</Text>
+                </Pressable>
+              ) : null}
+            </View>
+          ) : null}
         </>
       )}
     />
@@ -160,7 +171,10 @@ const noSelect = Platform.OS === 'web' ? ({ userSelect: 'none' } as object) : {}
 
 const styles = StyleSheet.create({
   list: { paddingHorizontal: 20, paddingBottom: 24, gap: 12 },
-  tip: { textAlign: 'center', fontSize: 13, paddingTop: 10 },
+  tip: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10, paddingLeft: 14, paddingRight: 4, borderRadius: 12 },
+  tipText: { flex: 1, fontSize: 13, lineHeight: 18, paddingVertical: 10 },
+  tipOk: { minHeight: 44, paddingHorizontal: 12, justifyContent: 'center' },
+  tipOkText: { fontSize: 14, fontWeight: '800', textDecorationLine: 'underline' },
   under: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, borderRadius: 16, justifyContent: 'center', paddingHorizontal: 20 },
   underLeft: { alignItems: 'flex-start' },
   underRight: { alignItems: 'flex-end' },

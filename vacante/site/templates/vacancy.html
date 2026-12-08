@@ -66,6 +66,9 @@
   {# С кнопками связи оригинал — третья по важности: тихая ссылка-кнопка, не рамка как у отклика с профилем #}
   <a class="apply{% if replies %} tertiary{% endif %}" href="{{ v.source_url }}" data-kind="{{ source_kind }}" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ t("Откликнуться в оригинальном объявлении") }}</a>
   {% endif %}
+  {# Строка о безопасности под кнопками отклика (дизайн-отчёт 07.12, trust-signals): соискатели рабочих профессий —
+     частая цель мошенников с «оплатой за форму» и «платным обучением» #}
+  <p class="safety">{{ icon("shield") }} <span>{{ t("Не платите за трудоустройство, обучение или форму до выхода на работу.") }} <a href="https://t.me/manager_vacante" rel="nofollow noopener" target="_blank">{{ t("Просят деньги? Напишите нам") }}</a></span></p>
   <h2>{{ t("Описание") }}</h2>
   {% if lang != "ru" %}<p class="note">{{ t("Текст объявления на языке оригинала.") }}</p>{% endif %}
   <div class="text">{{ v.text }}</div>

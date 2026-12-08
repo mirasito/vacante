@@ -182,6 +182,11 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var
 .also, .source, .direct { color: var(--quiet); font-size: var(--fs-small); word-break: break-all; }
 .direct { word-break: normal; margin-top: calc(-1 * var(--s-1)); }
 .pill.direct-pill { background: var(--accent); color: var(--on-accent); }
+/* Строка о безопасности под кнопками отклика: спокойная плашка, зелёный щит, ссылка «Напишите нам» */
+.safety { display: flex; gap: var(--s-2); align-items: flex-start; margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md); background: var(--ok-soft); color: var(--ink); font-size: var(--fs-small); line-height: var(--lh-body); }
+.safety .i { flex: none; width: 20px; height: 20px; margin-top: 1px; color: var(--ok); }
+.safety a { color: inherit; font-weight: 600; }
 .pill.top-pill { background: var(--hot); color: var(--on-hot); font-weight: 700; }  /* 5.2:1 */
 .card.top { background: var(--hot-soft); border-left: 3px solid var(--hot); padding-left: var(--s-3); padding-right: var(--s-3); border-radius: 0 var(--r-md) var(--r-md) 0; }
 .empty { color: var(--quiet); padding: var(--s-5) 0; }
@@ -243,14 +248,38 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var
 .employers .btn:hover { filter: brightness(1.15); }
 .employers .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--control); font-weight: 600; }
 .employers .btn.ghost:hover { background: var(--soft); filter: none; }
-.employers .steps { padding-left: 1.3em; display: grid; gap: 8px; }
-.employers .tariffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.employers .tariff { border: 1.5px solid var(--line); border-radius: var(--r-lg); padding: 20px; background: var(--surface); }
-.employers .tariff.pro { border: 2px solid var(--hot); }
-.employers .tariff h3 { margin: 0; }
-.employers .tariff .price { font-size: 26px; font-weight: 800; margin: 4px 0 8px; letter-spacing: -.01em; }
-.employers .tariff .price small { font-size: 14px; font-weight: 400; color: var(--quiet); }
-.employers .tariff p { margin: 0; }
+/* Шаги карточками: значок в мягком круге, заголовок и пара строк. На компьютере по два в ряд */
+.employers .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s-3); }
+.employers .steps li { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-4); border: 1.5px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.employers .steps .step-icon { flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%; background: var(--pill); color: var(--brand); }
+.employers .steps .step-icon .i { width: 22px; height: 22px; }
+.employers .steps b { display: block; font-size: var(--fs-h3); line-height: var(--lh-tight); }
+.employers .steps li { counter-increment: step; }
+.employers .steps b::before { content: counter(step) ". "; color: var(--quiet); font-weight: 700; }
+.employers .steps p { margin: var(--s-1) 0 0; color: var(--quiet); font-size: var(--fs-small); }
+/* Тарифы таблицей: строки — что входит, столбцы — Базовый и Про. Про — единственный оранжевый, как «Срочно» */
+.employers .compare { width: 100%; border-collapse: separate; border-spacing: 0; margin: var(--s-2) 0 var(--s-4); font-size: var(--fs-small); }
+.employers .compare th, .employers .compare td { padding: var(--s-3) var(--s-2); border-bottom: 1px solid var(--line); text-align: center; vertical-align: middle; }
+.employers .compare tbody th { text-align: left; font-weight: 500; padding-left: 0; }
+.employers .compare thead th { vertical-align: bottom; font-size: var(--fs-body); font-weight: 700; width: 27%; }
+.employers .compare thead th:first-child { width: auto; }
+.employers .compare .price { display: block; font-size: var(--fs-h3); font-weight: 800; letter-spacing: -.01em; margin-top: 2px; white-space: nowrap; }
+@media (min-width: 560px) { .employers .compare .price { font-size: var(--fs-price); } }
+.employers .compare thead small { display: block; font-size: var(--fs-caption); font-weight: 500; color: var(--quiet); }
+.employers .compare .pro { background: var(--hot-soft); }
+.employers .compare thead .pro { border-top: 3px solid var(--hot); border-radius: var(--r-md) var(--r-md) 0 0; color: var(--hot-ink); }
+.employers .compare thead .pro .price { color: var(--ink); }
+.employers .compare tbody tr:last-child .pro { border-radius: 0 0 var(--r-md) var(--r-md); }
+.employers .compare td .i { width: 20px; height: 20px; color: var(--ok); }
+.employers .compare td.no .i { color: var(--control); }
+.employers .shift-pro { margin: 0 0 var(--s-3); }
+.employers .packs { padding: var(--s-4); border-radius: var(--r-lg); background: var(--soft); margin-bottom: var(--s-4); }
+.employers .packs p { margin: 0 0 var(--s-2); }
+.employers .packs ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.employers .packs li { flex: 1 1 180px; padding: var(--s-3); border-radius: var(--r-md); background: var(--surface); border: 1.5px solid var(--line); }
+.employers .packs li b, .employers .packs li .price, .employers .packs li small { display: block; }
+.employers .packs li .price { font-size: var(--fs-h3); font-weight: 800; }
+.employers .packs li small { color: var(--quiet); }
 /* Страница «Зарплаты»: таблицы медиан по профессиям */
 .salaries .pay-table { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
 .salaries .pay-table th, .salaries .pay-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
@@ -264,6 +293,14 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var
 .legal { max-width: 760px; padding-bottom: 24px; line-height: 1.55; }
 .legal h2 { margin-top: 28px; font-size: 20px; }
 .legal .quiet { color: var(--quiet); }
+/* Оглавление оферты и политики (build.toc): ряд ссылок-чипов на разделы */
+.toc { margin: var(--s-4) 0 var(--s-2); padding: var(--s-4); border-radius: var(--r-lg); background: var(--soft); }
+.toc p { margin: 0 0 var(--s-2); font-weight: 700; }
+.toc ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.toc a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--s-3); border-radius: var(--r-pill);
+  background: var(--surface); border: 1.5px solid var(--line); color: var(--ink); font-size: var(--fs-small); text-decoration: none; line-height: 1.25; }
+.toc a:hover { border-color: var(--control); }
+.legal h2[id], .privacy h2[id] { scroll-margin-top: var(--s-4); }
 .legal .requisites { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0; }
 .legal .requisites dt { color: var(--quiet); }
 .legal .requisites dd { margin: 0; overflow-wrap: anywhere; }

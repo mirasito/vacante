@@ -36,7 +36,7 @@ def load(config_dir: Path) -> list[dict]:
 
 def blocked(vacancy: Vacancy, rules: list[dict]) -> bool:
     """Просил ли работодатель этой вакансии её убрать."""
-    ids = {vacancy.id, *vacancy.also_seen_in}
+    ids = {vacancy.id, *vacancy.also_seen_in, *vacancy.merged_ids}
     name = _name(vacancy.employer)
     for rule in rules:
         if ids & rule["ids"]:

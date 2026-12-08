@@ -934,6 +934,19 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
               pay_note=pay_note(v), job=lambda lang: job if lang == "ru" else None, nearby=nearby.get(v.id, 0),
               crumbs=lambda lang, v=v: vacancy_crumbs(v, base_url, lang, prof_of(v)))
 
+    # Карточки, склеенные с другой как та же вакансия того же работодателя (store.fold): их старые адреса (посты
+    # наших каналов, сообщения работодателям, поиск) ведут на оставшуюся карточку. В sitemap их нет
+    written = {path for path, *_ in pages}
+    for v in vacancies:
+        for old_id in v.merged_ids:
+            if f"v/{old_id}" in written or not _SAFE_ID.fullmatch(old_id):
+                continue
+            for lang in envs:
+                target = out / lang_path(lang, f"v/{old_id}") / "index.html"
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(redirect_page(f"{base_url}/v/{v.id}/", f"{root}/{lang_path(lang, f'v/{v.id}')}/"),
+                                  "utf-8")
+
     # Страница 404 и архив закрытых вакансий для неё: по ссылке на ушедшую вакансию она называет её и ведёт к похожим
     parts = closed_parts(closed.load(data_dir), {v.id for v in vacancies}, {path for path, *_ in pages})
     if parts:
@@ -971,6 +984,18 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     if base_url.startswith("https://") and "github.io" not in base_url:
         (out / "CNAME").write_text(base_url.removeprefix("https://") + "\n", "utf-8")
     return len(pages) * len(i18n.LANGS)
+
+
+_SAFE_ID = re.compile(r"[A-Za-z0-9_-]+")
+
+
+def redirect_page(canonical: str, href: str) -> str:
+    """Страница-переход на другую вакансию: поисковики её не индексируют, браузер сразу уходит по href."""
+    canonical, href = html.escape(canonical), html.escape(href)
+    return ('<!DOCTYPE html>\n<html lang="ru"><head><meta charset="utf-8"><title>vacante.kz</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{canonical}">'
+            f'<meta http-equiv="refresh" content="0; url={href}"></head>'
+            f'<body><a href="{href}">{href}</a></body></html>\n')
 
 
 def google_vacancy(v: Vacancy, job: str | None) -> bool:

@@ -330,6 +330,38 @@ def test_pipeline_keeps_open_hh_vacancies_past_two_weeks_and_drops_closed_ones(t
     assert [v.id for v in load_vacancies(data)] == ["hh-1"]
 
 
+def test_hh_vacancy_stays_while_a_glued_twin_ad_is_open(tmp_path):
+    """Работодатель дал на hh два объявления одной вакансии, они склеились в одну карточку. Закрыл то, что у
+    карточки, а второе оставил: вакансия остаётся. Закрыты оба — уходит."""
+    config = tmp_path / "channels.yaml"
+    config.write_text("channels: []\n", "utf-8")
+    data = tmp_path / "data"
+    start = NOW - timedelta(days=13, hours=1)
+    card = hh.to_vacancy(item(1, name="Официант"))
+    card.posted_at = start.isoformat()
+    card.also_seen_in = ["https://hh.kz/vacancy/9?tech_source=api", "https://t.me/chan/5"]
+    card.merged_ids = ["hh-7", "chan-6"]
+    assert hh.twin_ids(card) == ["hh-7", "hh-9"]
+    collect.run(config, data, fetch=None, now=NOW, from_hh=lambda state, now: [card], check_hh=lambda vs, now: {})
+    asked = []
+
+    def check(answers):
+        def check_hh(vs, now):
+            asked.append([v.id for v in vs])
+            return {v.id: answers[v.id] for v in vs if v.id in answers}
+        return check_hh
+
+    stats = collect.run(config, data, fetch=None, now=NOW, from_hh=lambda state, now: [],
+                        check_hh=check({"hh-1": None, "hh-7": None, "hh-9": start.isoformat()}))
+    assert asked == [["hh-1"], ["hh-7", "hh-9"]] and stats["hh_checked"] == {"open": 1, "closed": 0}
+    kept = load_vacancies(data)
+    assert [v.id for v in kept] == ["hh-1"] and kept[0].checked_at == NOW.isoformat()
+    later = NOW + timedelta(days=hh.RECHECK_EVERY.days + 1)
+    collect.run(config, data, fetch=None, now=later, from_hh=lambda state, now: [],
+                check_hh=check({"hh-1": None, "hh-7": None, "hh-9": None}))
+    assert load_vacancies(data) == []
+
+
 def test_one_app_token_per_job(monkeypatch, tmp_path):
     """hh не выдаёт новый токен приложения сразу после прошлого (403 «app token refresh too early»): сбор, проверка
     вакансий и CRM в одном задании берут один токен — из памяти процесса или из файла во временной папке задания."""

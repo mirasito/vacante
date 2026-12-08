@@ -3,17 +3,27 @@
 from __future__ import annotations
 
 import json
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from vacante.direct import SOURCE as EMPLOYER_SOURCE
+from vacante.geo import distance_km
 from vacante.models import Vacancy
 from vacante.parse import word_set
+from vacante.venues import key as employer_key
 
 NEAR_DUPLICATE = 0.85  # доля общих слов, начиная с которой два поста считаем одной вакансией
 # Тот же пост с чуть другим набором профессий в заголовке («Кассир, Бариста» и «Бариста»): общая профессия и почти
 # весь текст общий. Разные вакансии одного заведения по одному шаблону («Пекарь» и «Официант») профессий не делят
 SAME_POST = 0.9
+# Один работодатель, одна должность, один город — одна вакансия, даже если объявление переписали: другой заголовок,
+# зарплата, адрес. Hella Good Taxi за четыре часа 28.11.2026 дал в @rabota4almaty три разных текста «Водитель»
+# (общих слов 37–52%), склейка по тексту их не узнала, и на сайте стояли три карточки (vacante.store.fold).
+# Разные места — точки дальше SAME_EMPLOYER_FAR_KM — это разные филиалы сети (Magnum на двух складах), и тогда
+# вакансия одна, только если и текст общий хотя бы наполовину
+SAME_EMPLOYER_FAR_KM = 1.5
+SAME_EMPLOYER_FAR_TEXT = 0.5
 # Сколько дней вакансия живёт на сайте (expire). По этому же числу страница вакансии называет Google
 # срок объявления: validThrough в разметке JobPosting (vacante/site/build.py)
 MAX_AGE_DAYS = 14
@@ -66,6 +76,10 @@ def merge(existing: list[Vacancy], incoming: list[Vacancy]) -> list[Vacancy]:
     """
     result = list(existing)
     by_id = {v.id: v for v in result}
+    # Карточки, которые fold склеил с другой: пост пришёл снова (hh, перечитывание каналов) — это та же карточка
+    for v in result:
+        for old_id in v.merged_ids:
+            by_id.setdefault(old_id, v)
     by_fp = {v.fingerprint: v for v in result}
     words = {v.id: word_set(v.text) for v in result}
     for new in incoming:
@@ -84,7 +98,7 @@ def merge(existing: list[Vacancy], incoming: list[Vacancy]) -> list[Vacancy]:
                 known.lat, known.lon, known.geo, known.approx = new.lat, new.lon, new.geo, new.approx
             # Работодатель поднял вакансию на hh (или объявление на OLX): дата публикации новая, как у повторов ниже,
             # значит место ещё открыто
-            if known.id == new.id and new.posted_at > known.posted_at:
+            if new.posted_at > known.posted_at:
                 known.posted_at = new.posted_at
             continue
         twin = by_fp.get(new.fingerprint)
@@ -119,6 +133,72 @@ def merge(existing: list[Vacancy], incoming: list[Vacancy]) -> list[Vacancy]:
         by_fp[new.fingerprint] = new
         words[new.id] = word_set(new.text)
     return result
+
+
+def _exact(v: Vacancy) -> bool:
+    return v.lat is not None and v.lon is not None and not v.approx
+
+
+def _same_job(a: Vacancy, b: Vacancy, words: dict[str, set[str]]) -> bool:
+    """Одна ли это вакансия у одного работодателя в одном городе (ключ работодателя совпал, см. fold)."""
+    # Профессии те же, или одна карточка целиком входит в другую («Повар» и «Повар, Бариста»), как в merge
+    a_roles, b_roles = set(a.title.split(", ")), set(b.title.split(", "))
+    if not (a_roles <= b_roles or b_roles <= a_roles):
+        return False
+    # Точки нет или она примерная — место неизвестно, считаем тем же
+    if not (_exact(a) and _exact(b) and distance_km((a.lat, a.lon), (b.lat, b.lon)) > SAME_EMPLOYER_FAR_KM):
+        return True
+    for v in (a, b):
+        if v.id not in words:
+            words[v.id] = word_set(v.text)
+    return _jaccard(words[a.id], words[b.id]) >= SAME_EMPLOYER_FAR_TEXT
+
+
+def fold(vacancies: list[Vacancy], known: set[str]) -> tuple[list[Vacancy], list[Vacancy]]:
+    """Склеивает карточки одной вакансии одного работодателя: тот же работодатель (vacante.venues.key), город и
+    должность, а разные места — см. SAME_EMPLOYER_FAR_KM. Возвращает (оставшиеся карточки в прежнем порядке,
+    склеенные).
+
+    Остаётся карточка от работодателя (бот, сайт, кабинет), потом та, что уже была на сайте (known — id прошлого
+    прогона), потом самая ранняя. Две карточки от работодателей не склеиваются: каждую он разместил и оплатил сам.
+    Склеенная уходит в also_seen_in оставшейся, как повтор в merge. Если у неё уже была страница на сайте (id в
+    known), id идёт в merged_ids: страница становится переходом на оставшуюся (vacante.site.build), а merge
+    узнаёт этот пост, когда он придёт снова. Точки по адресам ставит геокодер, поэтому fold идёт после него.
+    """
+    order = sorted(vacancies, key=lambda v: (v.source != EMPLOYER_SOURCE, v.id not in known, v.posted_at, v.id))
+    by_employer: dict[str, list[Vacancy]] = defaultdict(list)
+    words: dict[str, set[str]] = {}
+    gone: set[str] = set()
+    folded = []
+    for v in order:
+        name = (v.employer or "").strip()
+        if not name or not v.city:
+            continue
+        group = by_employer[employer_key(name, v.city)]
+        twin = next((o for o in group
+                     if not o.source == v.source == EMPLOYER_SOURCE and _same_job(o, v, words)), None)
+        if twin is None:
+            group.append(v)
+            continue
+        # Как в merge: у карточки название и текст той, где профессий больше. Текст работодателя не трогаем
+        if twin.source != EMPLOYER_SOURCE and set(v.title.split(", ")) > set(twin.title.split(", ")):
+            twin.title, twin.title_kk, twin.text = v.title, v.title_kk, v.text
+            words.pop(twin.id, None)
+        for url in (v.source_url, *v.also_seen_in):
+            if url != twin.source_url and url not in twin.also_seen_in:
+                twin.also_seen_in.append(url)
+        for old_id in ([v.id] if v.id in known else []) + v.merged_ids:
+            if old_id not in twin.merged_ids:
+                twin.merged_ids.append(old_id)
+        twin.posted_at = max(twin.posted_at, v.posted_at)
+        gone.add(v.id)
+        folded.append(v)
+    kept = [v for v in vacancies if v.id not in gone]
+    # Карточка снова своя (разбор поменял работодателя или должность): у неё опять своя страница, не переход
+    live = {v.id for v in kept}
+    for v in kept:
+        v.merged_ids = [i for i in v.merged_ids if i not in live]
+    return kept, folded
 
 
 def days_on_site(v: Vacancy, max_age_days: int = MAX_AGE_DAYS) -> int:

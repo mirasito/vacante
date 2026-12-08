@@ -9,6 +9,13 @@
 - `slides/` — линия 1, слайдшоу 6 кадров (1080×1350) из медиан зарплат в вакансиях:
   `slides.py` выбирает темы и пишет `specs.json` + подписи, `render.mjs` рисует PNG через Playwright,
   `send_tg.py` шлёт альбомы модераторам. Запуск — workflow «Слайдшоу» (`.github/workflows/slides.yml`).
+- `talk/` — линия 4, говорящие ролики 1080×1920: герой говорит в камеру голосом SpeechKit (RU ermil, KZ madi),
+  рот открывается по громкости голоса, сверху — хук или цифра/график/фильтр/телефон, посередине — крупные субтитры.
+  Сценарий `talk/scripts/<id>.json`: три хука (каждый ролик выходит в трёх вариантах начала), реплики с `show`
+  (`big`, `bars`, `pill`, `phone`, `end`) и `arms`, подписи RU/KZ. `talk.py voice` озвучивает новые реплики
+  (кэш `talk/voice/<lang>/<hash>.wav`), `make.sh OUT` собирает ролики, `send_tg.py` шлёт модераторам.
+  Запуск — workflow «Говорящий ролик» (`.github/workflows/talk.yml`). Без ключа SpeechKit вид можно проверить
+  черновым голосом: `STAND_IN=cartoons/ryadom-s-domom/voice/ru content/talk/make.sh /tmp/talk smeny`.
 
 Локально:
 

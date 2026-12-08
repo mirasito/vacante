@@ -8,7 +8,7 @@ name: Слайдшоу
 on:
   push:
     branches: ["claude/**"]
-    paths: ["content/**", ".github/workflows/slides.yml"]
+    paths: ["content/slides/**", "content/kit/**", ".github/workflows/slides.yml"]
   workflow_dispatch:
     inputs:
       topics:

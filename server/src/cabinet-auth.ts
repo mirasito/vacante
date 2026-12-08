@@ -630,9 +630,15 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
       if (!account || accessOf(ctx.db, account.id, id) !== "ok" || ownerOf(ctx.db, id) !== account.id || target === account.id) {
         return redirect(`/e/${key}`);
       }
-      ctx.db
-        .prepare("UPDATE cabinet_access SET removed_at = ? WHERE account_id = ? AND employer_id = ? AND removed_at IS NULL")
-        .run(iso(ctx.now()), target, id);
+      const at = iso(ctx.now());
+      ctx.db.prepare("UPDATE cabinet_access SET removed_at = ? WHERE account_id = ? AND employer_id = ? AND removed_at IS NULL").run(at, target, id);
+      // Убранный Telegram не получает и сводку: в ней те же имена и телефоны (снова её не включить, employer-cabinet.ts)
+      const removed = getAccount(ctx.db, target);
+      if (removed?.kind === "tg") {
+        ctx.db
+          .prepare("UPDATE employer_digests SET stopped_at = coalesce(stopped_at, ?) WHERE employer_id = ? AND tg_chat = ?")
+          .run(at, id, Number(removed.subject));
+      }
       return redirect(`/e/${key}?m=removed`);
     }),
 

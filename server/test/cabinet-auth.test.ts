@@ -4,8 +4,8 @@ import { after, test } from "node:test";
 
 import { googleClaims, makeCabinetSession, maskEmail, normalizeEmail, readCabinetSession } from "../src/cabinet-auth.ts";
 import { mergeEmployers } from "../src/crm.ts";
-import { cabinetKey } from "../src/employer-cabinet.ts";
-import { startServer, TOKEN, type TestServer } from "./helpers.ts";
+import { cabinetKey, runDigests } from "../src/employer-cabinet.ts";
+import { fakeBot, startServer, TOKEN, type Sent, type TestServer } from "./helpers.ts";
 
 const internal = { authorization: `Bearer ${createHmac("sha256", TOKEN).update("vacante-server-internal").digest("hex")}` };
 const NOW = Date.parse("2026-12-07T06:00:00Z");
@@ -270,6 +270,45 @@ test("вход через Google: выбор аккаунта, обмен код
   await b.call("GET", `/e/${KEY}/google`);
   assert.equal((await b.call("GET", "/e/google?state=0000&code=x")).headers.location, `/e/${KEY}?m=fail`);
   assert.equal((await browser().call("GET", "/e/google?state=1&code=x")).status, 400);
+});
+
+test("убранный из кабинета Telegram перестаёт получать сводку и не может включить её снова", async () => {
+  const { s, tg, out, browser, setClock } = await setup(MAIL);
+  // Владелец входит по почте первым
+  const owner = browser();
+  const path = String((await owner.call("POST", `/e/${KEY}/email`, { email: "boss@mail.ru" })).headers.location);
+  const digits = /^(\d{6})/.exec(JSON.parse(out.at(-1)!.body).subject)![1]!;
+  assert.equal((await owner.call("POST", path, { code: digits })).status, 303);
+
+  // Ссылку переслали: чужой входит через Telegram, сводка ему включилась
+  const stranger = browser();
+  const wait = String((await stranger.call("POST", `/e/${KEY}/tg`, {})).headers.location);
+  const code = wait.split("/").pop()!;
+  await tg(start(`/start ecab_${code}`, 777));
+  await tg(press(`ec:${code}`, 777));
+  await stranger.call("GET", wait);
+  assert.equal(s.db.prepare("SELECT count(*) AS n FROM employer_digests WHERE tg_chat = 777 AND stopped_at IS NULL").get()!.n, 1);
+
+  const id = (s.db.prepare("SELECT id FROM cabinet_accounts WHERE kind = 'tg'").get() as { id: number }).id;
+  await owner.call("POST", `/e/${KEY}/remove`, { a: String(id) });
+  assert.ok((s.db.prepare("SELECT stopped_at FROM employer_digests WHERE tg_chat = 777").get() as { stopped_at: string | null }).stopped_at);
+
+  // Новый отклик: сводка ему не уходит, даже если бы её кто-то снова включил в базе
+  s.db.exec(`UPDATE employer_digests SET stopped_at = NULL WHERE tg_chat = 777;
+    INSERT INTO vacancy_clicks (day, vacancy_id, source, kind, n) VALUES ('2026-12-07', 'rabota4almaty-6919', 'web', 'wa', 2);`);
+  const sent: Sent[] = [];
+  const deps = { db: s.db, bot: fakeBot(sent), botToken: TOKEN, profileOrigin: "https://p.vacante.kz", botUsername: "vacantekz_bot" };
+  assert.equal(await runDigests({ ...deps, now: () => Date.parse("2026-12-08T06:00:00Z") }), 0);
+  s.db.exec(`UPDATE employer_digests SET stopped_at = 't' WHERE tg_chat = 777`);
+
+  // Ни ссылка otk_, ни кнопка «Присылать сводку» её не возвращают
+  s.sent.length = 0;
+  await tg(start(`/start otk_${KEY}`, 777));
+  assert.match(String(s.sent.at(-1)!.body.text), /закрыл доступ/);
+  await tg(press("es:on:5", 777));
+  assert.match(String(s.sent.find((m) => m.method === "answerCallbackQuery")!.body.text), /закрыл доступ/);
+  assert.equal(s.db.prepare("SELECT count(*) AS n FROM employer_digests WHERE tg_chat = 777 AND stopped_at IS NULL").get()!.n, 0);
+  setClock(NOW);
 });
 
 test("без ключей Google и почты их кнопок и адресов нет", async () => {

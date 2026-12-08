@@ -10,6 +10,7 @@ import type { Ctx } from "./app.ts";
 import { internalGuard } from "./auth.ts";
 import { applicationText, ensureLink, parseVacancy, patchApplication, upsertApplication } from "./applications.ts";
 import { isBusinessUpdate, type BizUpdate } from "./business.ts";
+import { CABINET_BUTTON, CABINET_START, confirmTelegramLogin, startTelegramLogin } from "./cabinet-auth.ts";
 import { DIGEST_BUTTON, digestButton, OTK_START, subscribe } from "./employer-cabinet.ts";
 import { HttpError, route, type Route } from "./http.ts";
 import { videoScript } from "./labels.ts";
@@ -305,6 +306,10 @@ export function internalRoutes(ctx: Ctx): Route[] {
           // Работодатель из канала нажал ссылку из нашего письма: сводка по его вакансиям (employer-cabinet.ts)
           await subscribe(digestDeps(), m.chat.id, OTK_START.exec(m.text!.trim())![1]!);
           handled = true;
+        } else if (CABINET_START.test(m.text?.trim() ?? "")) {
+          // «Войти через Telegram» на странице кабинета работодателя (cabinet-auth.ts)
+          await startTelegramLogin(digestDeps(), m.chat.id, CABINET_START.exec(m.text!.trim())![1]!);
+          handled = true;
         } else if (VIDEO_START.test(m.text?.trim() ?? "")) {
           const t = textsFor(m.from);
           if (!hasProfile(m.from.id)) await reply(m.chat.id, t.videoNoProfile, [[appButton(t)]]);
@@ -331,7 +336,9 @@ export function internalRoutes(ctx: Ctx): Route[] {
         const q = update.callback_query;
         handled = DIGEST_BUTTON.test(q.data ?? "")
           ? await digestButton(digestDeps(), q)
-          : q.data?.startsWith("c:") && ctx.crmBot
+          : CABINET_BUTTON.test(q.data ?? "")
+            ? await confirmTelegramLogin(digestDeps(), q)
+            : q.data?.startsWith("c:") && ctx.crmBot
             ? await ctx.crmBot.onCallback(q)
             : await onCallback(q);
       }

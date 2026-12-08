@@ -1,0 +1,62 @@
+/* tokens:start — дизайн-токены vacante.kz (design-system/vacante/MASTER.md).
+   Этот блок один и тот же в design-system/vacante/tokens.css и в начале vacante/site/static/style.css:
+   тест tests/test_design_system.py следит, чтобы они не разъехались. */
+@font-face { font-family: Onest; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(fonts/onest-vacante.woff2) format("woff2"); }
+:root {
+  color-scheme: light dark;
+  /* Цвет: графит и голубая точка логотипа «.вакантэ» */
+  --ink: #1B2023;        /* основной текст, главная кнопка */
+  --quiet: #5C666C;      /* второстепенный текст: 5.9:1 на белом */
+  --faint: #9AA0A8;      /* значки, которые не надо читать; текстом не набирать */
+  --line: #E3E6E8;       /* разделители */
+  --control: #868C95;    /* рамки полей и чипов: 3.4:1, норма для элементов 3:1 */
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;    /* карточки поверх фона */
+  --soft: #F4F6F7;       /* плашки фактов, подложка второстепенных кнопок */
+  --hero: #1B2023;       /* тёмный блок поиска */
+  --on-hero: #FFFFFF;
+  --accent: #1B2023;     /* главная кнопка */
+  --on-accent: #FFFFFF;
+  --brand: #08758C;      /* ссылки, счётчики, бирюзовые акценты: 5.3:1 на белом */
+  --on-brand: #FFFFFF;
+  --brand-dot: #8AF0FF;  /* точка логотипа: только декоративно, на тёмном */
+  --pill: #E8F7FB;       /* фон бейджей условий: текст --ink 15:1 */
+  --hot: #C2410C;        /* «Срочно», Про: белый текст 5.2:1 */
+  --on-hot: #FFFFFF;
+  --hot-soft: #FDF0E9;   /* подсветка карточки «Срочно» */
+  --hot-ink: #C2410C;    /* оранжевый текст: 4.6:1 на --hot-soft */
+  --ok: #166534;  --ok-soft: #E3F4EA;
+  --warn: #7A4A08; --warn-soft: #FDF1E1;
+  --danger: #B42318; --danger-soft: #FDECEA;
+  --focus: #08758C;      /* кольцо фокуса с клавиатуры */
+  /* Цвет аватара-буквы по сфере: белая буква на каждом не ниже 4.5:1. Оранжевого нет: он у «Срочно» */
+  --cat-horeca: #C2255C; --cat-retail: #0878C9; --cat-warehouse: #7048E8; --cat-delivery: #29843B;
+  --cat-service: #0B7F92; --cat-construction: #B35D00; --cat-callcenter: #9C36B5; --cat-other: #495057;
+  /* Шрифт: Onest, свой файл с кириллицей, казахскими буквами и ₸ (32 КБ) */
+  --font: Onest, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Шкала текста: подпись 13, мелкий 14, основной 16, крупный 18, h3 18, h2 22, h1 28→36 */
+  --fs-caption: 13px; --fs-small: 14px; --fs-body: 16px; --fs-lead: 18px;
+  --fs-h3: 18px; --fs-h2: 22px; --fs-h1: clamp(28px, 5vw, 36px); --fs-price: 20px;
+  --lh-tight: 1.2; --lh-body: 1.5;
+  /* Отступы по сетке 4/8 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+  /* Скругления */
+  --r-sm: 10px; --r-md: 14px; --radius: 16px; --r-lg: 20px; --r-pill: 999px;
+  /* Размер нажатия: кнопки 48, чипы и фильтры 44, ничего кликабельного меньше 24 */
+  --tap: 44px; --tap-lg: 48px;
+  --shadow-pop: 0 6px 24px rgba(27, 32, 35, .16);
+  --ease: 160ms cubic-bezier(.2, 0, 0, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #F2F5F6; --quiet: #A3ADB3; --faint: #6B767C; --line: #323B40; --control: #78838A;
+    --bg: #1B2023; --surface: #22292D; --soft: #252D31; --hero: #22292D; --on-hero: #F2F5F6;
+    --accent: #8AF0FF; --on-accent: #1B2023; --brand: #8AF0FF; --on-brand: #1B2023; --pill: #263A40;
+    --hot: #C2410C; --on-hot: #FFFFFF; --hot-soft: #3A2518; --hot-ink: #FF9F66;
+    --ok: #86EFAC; --ok-soft: #173524; --warn: #FCD9A0; --warn-soft: #33260F; --danger: #FCA5A5; --danger-soft: #3B1A1A;
+    --focus: #8AF0FF; --shadow-pop: 0 6px 24px rgba(0, 0, 0, .5);
+  }
+}
+@media (prefers-reduced-motion: reduce) { :root { --ease: 0s linear; } }
+/* tokens:end */

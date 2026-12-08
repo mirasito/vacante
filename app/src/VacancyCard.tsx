@@ -173,14 +173,16 @@ export function VacancyFull({ v, lang, c, home }: Props) {
 }
 
 /** Цвет значка по сфере, как на картинках постов в Telegram (vacante/card.py COLORS). */
+// Цвет аватара-буквы по сфере — --cat-* из design-system/vacante/tokens.css, как на сайте: белая буква на каждом
+// не ниже 4.5:1, оранжевого нет (он у «Срочно»)
 const CATEGORY_COLORS: Record<string, string> = {
-  horeca: '#e8590c',
-  retail: '#0a8ff0',
-  warehouse: '#7048e8',
-  delivery: '#2b8a3e',
-  service: '#0c8599',
-  construction: '#e67700',
-  callcenter: '#d6336c',
+  horeca: '#C2255C',
+  retail: '#0878C9',
+  warehouse: '#7048E8',
+  delivery: '#29843B',
+  service: '#0B7F92',
+  construction: '#B35D00',
+  callcenter: '#9C36B5',
   other: '#495057',
 };
 

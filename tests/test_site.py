@@ -23,8 +23,8 @@ def test_build_writes_city_category_and_vacancy_pages(tmp_path):
     assert 'href="https://t.me/chan/5"' in page
     # Главная кнопка ведёт в веб-приложение на эту вакансию (Telegram не нужен); оригинал объявления второй ссылкой
     assert 'class="apply" href="https://vacante.kz/app/?tgWebAppStartParam=sweb_a_almaty_chan-5"' in page
-    assert 'class="apply second" href="https://t.me/chan/5"' in page
-    assert page.index('tgWebAppStartParam=sweb_a_almaty_chan-5') < page.index('class="apply second"')
+    assert 'class="apply tertiary" href="https://t.me/chan/5"' in page
+    assert page.index('tgWebAppStartParam=sweb_a_almaty_chan-5') < page.index('class="apply tertiary"')
     assert '"@type": "JobPosting"' in page
     assert (out / "almaty" / "horeca" / "index.html").exists()
     assert "https://vacante.kz/almaty/" in (out / "sitemap.xml").read_text("utf-8")
@@ -331,13 +331,15 @@ def test_vacancy_page_has_whatsapp_and_call_buttons_when_post_has_contacts(tmp_p
     build(tmp_path / "data", tmp_path / "public", "https://vacante.kz", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
     page = (tmp_path / "public" / "v" / "chan-31" / "index.html").read_text("utf-8")
     # Кнопки сразу ведут к работодателю через сервер, где хранится номер; на самой странице номера нет
-    assert '<a class="apply" href="https://api.vacante.kz/go/chan-31/wa?s=web&amp;t=%D0%9F%D0%BE%D0%B2%D0%B0%D1%80" rel="nofollow">💬 Написать в WhatsApp</a>' in page
-    assert '<a class="apply" href="https://api.vacante.kz/go/chan-31/call?s=web&amp;t=%D0%9F%D0%BE%D0%B2%D0%B0%D1%80" rel="nofollow">📞 Позвонить</a>' in page
+    assert '<a class="apply" href="https://api.vacante.kz/go/chan-31/wa?s=web&amp;t=%D0%9F%D0%BE%D0%B2%D0%B0%D1%80" rel="nofollow"><svg class="i"' in page
+    assert "</svg> Написать в WhatsApp</a>" in page and "💬" not in page  # значок вместо эмодзи
+    assert '<a class="apply" href="https://api.vacante.kz/go/chan-31/call?s=web&amp;t=%D0%9F%D0%BE%D0%B2%D0%B0%D1%80" rel="nofollow"><svg' in page
+    assert "</svg> Позвонить</a>" in page
     assert "Откликнуться в приложении" not in page  # есть способы связи: общая кнопка не нужна
     assert "wa.me" not in page and "tel:" not in page
     # Профиль можно сделать и придя с сайта: кнопка ведёт в приложение на эту вакансию
     assert ('<a class="apply second" href="https://t.me/vacantekz_bot?startapp=swebpf_a_almaty_chan-31" data-kind="pf" '
-            'data-id="chan-31" rel="nofollow">👤 Откликнуться с профилем</a>') in page
+            'data-id="chan-31" rel="nofollow"><svg class="i"') in page and "</svg> Откликнуться с профилем</a>" in page
     assert "С профилем отвечают охотнее" in page
     kk = (tmp_path / "public" / "kk" / "v" / "chan-31" / "index.html").read_text("utf-8")
     assert "WhatsApp-қа жазу" in kk and "Қоңырау шалу" in kk

@@ -1,124 +1,225 @@
+/* tokens:start — дизайн-токены vacante.kz (design-system/vacante/MASTER.md).
+   Этот блок один и тот же в design-system/vacante/tokens.css и в начале vacante/site/static/style.css:
+   тест tests/test_design_system.py следит, чтобы они не разъехались. */
+@font-face { font-family: Onest; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(fonts/onest-vacante.woff2) format("woff2"); }
 :root {
-  /* Стиль логотипа «.вакантэ»: графит и голубая точка */
-  --ink: #1B2023; --quiet: #5C666C; --line: #E3E6E8; --bg: #ffffff;
-  --hero: #1B2023; --accent: #1B2023; --on-accent: #ffffff; --brand: #08758C; --pill: #E8F7FB; --radius: 16px;
+  color-scheme: light dark;
+  /* Цвет: графит и голубая точка логотипа «.вакантэ» */
+  --ink: #1B2023;        /* основной текст, главная кнопка */
+  --quiet: #5C666C;      /* второстепенный текст: 5.9:1 на белом */
+  --faint: #9AA0A8;      /* значки, которые не надо читать; текстом не набирать */
+  --line: #E3E6E8;       /* разделители */
+  --control: #868C95;    /* рамки полей и чипов: 3.4:1, норма для элементов 3:1 */
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;    /* карточки поверх фона */
+  --soft: #F4F6F7;       /* плашки фактов, подложка второстепенных кнопок */
+  --hero: #1B2023;       /* тёмный блок поиска */
+  --on-hero: #FFFFFF;
+  --accent: #1B2023;     /* главная кнопка */
+  --on-accent: #FFFFFF;
+  --brand: #08758C;      /* ссылки, счётчики, бирюзовые акценты: 5.3:1 на белом */
+  --on-brand: #FFFFFF;
+  --brand-dot: #8AF0FF;  /* точка логотипа: только декоративно, на тёмном */
+  --pill: #E8F7FB;       /* фон бейджей условий: текст --ink 15:1 */
+  --hot: #C2410C;        /* «Срочно», Про: белый текст 5.2:1 */
+  --on-hot: #FFFFFF;
+  --hot-soft: #FDF0E9;   /* подсветка карточки «Срочно» */
+  --hot-ink: #C2410C;    /* оранжевый текст: 4.6:1 на --hot-soft */
+  --ok: #166534;  --ok-soft: #E3F4EA;
+  --warn: #7A4A08; --warn-soft: #FDF1E1;
+  --danger: #B42318; --danger-soft: #FDECEA;
+  --focus: #08758C;      /* кольцо фокуса с клавиатуры */
+  /* Цвет аватара-буквы по сфере: белая буква на каждом не ниже 4.5:1. Оранжевого нет: он у «Срочно» */
+  --cat-horeca: #C2255C; --cat-retail: #0878C9; --cat-warehouse: #7048E8; --cat-delivery: #29843B;
+  --cat-service: #0B7F92; --cat-construction: #B35D00; --cat-callcenter: #9C36B5; --cat-other: #495057;
+  /* Шрифт: Onest, свой файл с кириллицей, казахскими буквами и ₸ (32 КБ) */
+  --font: Onest, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Шкала текста: подпись 13, мелкий 14, основной 16, крупный 18, h3 18, h2 22, h1 28→36 */
+  --fs-caption: 13px; --fs-small: 14px; --fs-body: 16px; --fs-lead: 18px;
+  --fs-h3: 18px; --fs-h2: 22px; --fs-h1: clamp(28px, 5vw, 36px); --fs-price: 20px;
+  --lh-tight: 1.2; --lh-body: 1.5;
+  /* Отступы по сетке 4/8 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px;
+  /* Скругления */
+  --r-sm: 10px; --r-md: 14px; --radius: 16px; --r-lg: 20px; --r-pill: 999px;
+  /* Размер нажатия: кнопки 48, чипы и фильтры 44, ничего кликабельного меньше 24 */
+  --tap: 44px; --tap-lg: 48px;
+  --shadow-pop: 0 6px 24px rgba(27, 32, 35, .16);
+  --ease: 160ms cubic-bezier(.2, 0, 0, 1);
 }
 @media (prefers-color-scheme: dark) {
-  :root { --ink: #F2F5F6; --quiet: #A3ADB3; --line: #323B40; --bg: #1B2023; --hero: #22292D; --accent: #8AF0FF; --on-accent: #1B2023; --brand: #8AF0FF; --pill: #263A40; }
+  :root {
+    --ink: #F2F5F6; --quiet: #A3ADB3; --faint: #6B767C; --line: #323B40; --control: #78838A;
+    --bg: #1B2023; --surface: #22292D; --soft: #252D31; --hero: #22292D; --on-hero: #F2F5F6;
+    --accent: #8AF0FF; --on-accent: #1B2023; --brand: #8AF0FF; --on-brand: #1B2023; --pill: #263A40;
+    --hot: #C2410C; --on-hot: #FFFFFF; --hot-soft: #3A2518; --hot-ink: #FF9F66;
+    --ok: #86EFAC; --ok-soft: #173524; --warn: #FCD9A0; --warn-soft: #33260F; --danger: #FCA5A5; --danger-soft: #3B1A1A;
+    --focus: #8AF0FF; --shadow-pop: 0 6px 24px rgba(0, 0, 0, .5);
+  }
 }
+@media (prefers-reduced-motion: reduce) { :root { --ease: 0s linear; } }
+/* tokens:end */
 * { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+body { margin: 0; font: var(--fs-body)/var(--lh-body) var(--font); color: var(--ink); background: var(--bg);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: inherit; }
-.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
-.topbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px; padding: 16px; max-width: 920px; margin: 0 auto; }
+/* Фокус с клавиатуры виден везде: бирюзовое кольцо 3 px */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Значки (build.icon): линия 2 px цвета текста, размер по тексту */
+.i { width: 1.15em; height: 1.15em; vertical-align: -.2em; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 var(--s-4); }
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); padding: var(--s-3) var(--s-4); max-width: 920px; margin: 0 auto; }
 /* Длинное слово в заголовке («конфиденциальности», «телекоммуникационного») переносится, а не тянет страницу вбок */
-h1, h2, h3 { overflow-wrap: break-word; }
+h1, h2, h3 { overflow-wrap: break-word; line-height: var(--lh-tight); letter-spacing: -.01em; }
+h1 { font-size: var(--fs-h1); font-weight: 800; }
+h2 { font-size: var(--fs-h2); font-weight: 700; margin: var(--s-6) 0 var(--s-3); }
+h3 { font-size: var(--fs-h3); font-weight: 700; }
 .logo { display: inline-flex; align-self: center; text-decoration: none; }
 .logo img { height: 30px; width: auto; display: block; }
-.tagline { color: var(--quiet); font-size: 14px; }
-/* «＋ Разместить вакансию»: заметная кнопка в шапке на каждой странице */
-.post-job { margin-left: auto; align-self: center; font-size: 15px; font-weight: 700; white-space: nowrap; text-decoration: none;
-  background: var(--brand); color: #fff; border-radius: 999px; padding: 8px 16px; }
+.tagline { color: var(--quiet); font-size: var(--fs-small); }
+/* «＋ Разместить вакансию»: заметная кнопка в шапке на каждой странице, 44 px в высоту */
+.post-job { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap);
+  font-size: 15px; font-weight: 700; white-space: nowrap; text-decoration: none;
+  background: var(--brand); color: var(--on-brand); border-radius: var(--r-pill); padding: 0 18px; transition: filter var(--ease); }
 /* Тёмнее, а не светлее: белый текст на бирюзовом должен держать контраст 4.5:1 (#08758C = 5.3:1) */
 .post-job:hover { filter: brightness(0.9); }
 .post-job .short { display: none; }
-@media (prefers-color-scheme: dark) { .post-job { color: #1B2023; } }
-/* Переключатель языка: Рус · Қаз */
-.langs { margin-left: auto; display: flex; gap: 8px; font-size: 14px; }
+/* Переключатель языка: Рус · Қаз — по 44 px в высоту, чтобы попадать пальцем */
+.langs { margin-left: auto; display: flex; gap: 2px; font-size: 15px; }
+.langs a, .langs b { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 10px; border-radius: var(--r-pill); }
 .langs a { color: var(--quiet); text-decoration: none; }
+.langs a:hover { background: var(--soft); color: var(--ink); }
 .langs + .post-job { margin-left: 0; }
-.hero { background: var(--hero); color: #fff; border-radius: var(--radius); padding: 28px 20px; margin: 8px 0 20px; }
-.hero h1 { margin: 0 0 16px; font-size: clamp(26px, 5vw, 40px); line-height: 1.15; }
+.hero { background: var(--hero); color: var(--on-hero); border-radius: var(--r-lg); padding: 28px 20px; margin: var(--s-2) 0 20px; }
+.hero h1 { margin: 0 0 var(--s-4); font-size: clamp(26px, 5vw, 40px); line-height: 1.15; }
 /* Прозрачная рамка видна в режиме высокой контрастности (forced-colors), где фон поля пропадает */
-.search input { width: 100%; font: inherit; padding: 12px 18px; border-radius: 999px; border: 2px solid transparent; color: #1d1d1f; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.chip { border: 1.5px solid #fff; border-radius: 999px; padding: 6px 14px; text-decoration: none; font-weight: 600; font-size: 15px; }
-.chip small { opacity: .6; font-weight: 400; }
-.chip.on { background: #fff; color: #161616; }
-/* «🗺 Вакансии на карте» в шапке списка: кнопка, а не ссылка, но выглядит как остальные */
-.map-chip { font: inherit; font-weight: 600; font-size: 15px; background: none; color: #fff; cursor: pointer; }
+.search input { width: 100%; min-height: 52px; font: inherit; font-size: 16px; padding: 12px 20px; border-radius: var(--r-pill);
+  border: 2px solid transparent; color: #1B2023; background: #FFFFFF; }
+.search input:focus-visible { outline-color: var(--brand-dot); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: 14px; }
+/* Чипы городов и сфер: 44 px, как остальные нажимаемые элементы */
+.chip { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); border: 1.5px solid rgba(255, 255, 255, .7);
+  border-radius: var(--r-pill); padding: 0 16px; text-decoration: none; font-weight: 600; font-size: 15px;
+  transition: background-color var(--ease), color var(--ease); }
+.chip:hover { border-color: #FFFFFF; }
+.chip small { opacity: .75; font-weight: 500; font-size: var(--fs-caption); }
+.chip.on { background: #FFFFFF; color: #1B2023; border-color: #FFFFFF; }
+/* «Вакансии на карте» в шапке списка: кнопка, а не ссылка, но выглядит как остальные */
+.map-chip { font: inherit; font-weight: 600; font-size: 15px; background: none; color: inherit; cursor: pointer; }
 .map-chip[hidden] { display: none; }
-.map-chip[aria-pressed="true"] { background: #fff; color: #161616; }
-.subscribe { display: block; background: var(--pill); border-radius: 12px; padding: 12px 16px; text-decoration: none; font-weight: 600; margin-bottom: 16px; }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.filters select, .toggle { font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.map-chip[aria-pressed="true"] { background: #FFFFFF; color: #1B2023; }
+.subscribe { display: flex; align-items: center; min-height: var(--tap); background: var(--pill); border-radius: var(--r-md); padding: 10px 16px;
+  text-decoration: none; font-weight: 600; margin-bottom: var(--s-4); }
+.filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-3); }
+.filters select, .toggle { min-height: var(--tap); font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background-color: var(--bg);
+  border: 1.5px solid var(--control); border-radius: var(--r-pill); padding: 0 16px; cursor: pointer; transition: background-color var(--ease); }
+.toggle:hover, .filters select:hover { background-color: var(--soft); }
 .toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.note { color: var(--quiet); font-size: 13px; margin: 0 0 8px; }
+.note { color: var(--quiet); font-size: var(--fs-caption); margin: 0 0 var(--s-2); }
 .note[hidden], .empty[hidden] { display: none; }
-.count { color: var(--quiet); font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+.count { color: var(--quiet); font-weight: 600; border-bottom: 1px solid var(--line); padding-bottom: var(--s-3); }
 /* Строка «Результаты» с переключателем «Списком / На карте» */
-.count-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin: 16px 0 0; }
+.count-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-3); border-bottom: 1px solid var(--line); padding-bottom: var(--s-3); margin: var(--s-4) 0 0; }
 .count-row .count { border: 0; padding: 0; margin: 0; }
-.views { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px; }
+.views { display: inline-flex; border: 1.5px solid var(--control); border-radius: var(--r-pill); padding: 2px; }
 .views[hidden], .map-view[hidden] { display: none; }
-.views button { font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: none; border: 0; border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.views button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font: inherit; font-size: 15px; font-weight: 600;
+  color: var(--ink); background: none; border: 0; border-radius: var(--r-pill); padding: 0 16px; cursor: pointer; }
 .views button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .card { display: block; text-decoration: none; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .card[hidden] { display: none; }
-.card-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-.card h3 { margin: 0; font-size: 20px; min-width: 0; overflow-wrap: anywhere; }
-.age { color: var(--quiet); font-size: 13px; white-space: nowrap; flex: none; }
-.employer { font-size: 17px; margin-top: 2px; display: flex; align-items: center; gap: 8px; }
-.employer .avatar { width: 28px; height: 28px; border-radius: 50%; flex: none; object-fit: cover; background: var(--line); }
-.vacancy .employer { font-size: 19px; margin-top: 8px; }
-.employer .initial { display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 14px; font-weight: 700; line-height: 1; }
-.vacancy .employer .avatar { width: 40px; height: 40px; }
+.card:hover h3 { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.card-head { display: flex; justify-content: space-between; gap: var(--s-3); align-items: baseline; }
+.card h3 { margin: 0; font-size: 19px; min-width: 0; overflow-wrap: anywhere; }
+.age { color: var(--quiet); font-size: var(--fs-caption); white-space: nowrap; flex: none; }
+.employer { font-size: 16px; margin-top: 6px; display: flex; align-items: center; gap: 10px; }
+/* Аватар — скруглённый квадрат, как в приложении; буква на цвете сферы (--cat-*) */
+.employer .avatar { width: 28px; height: 28px; border-radius: 8px; flex: none; object-fit: cover; background: var(--line); }
+.vacancy .employer { font-size: var(--fs-lead); margin-top: var(--s-3); font-weight: 600; }
+.employer .initial { display: inline-flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 14px; font-weight: 800; line-height: 1; }
+.vacancy .employer .avatar { width: 44px; height: 44px; border-radius: 13px; }
 .vacancy .employer .initial { font-size: 19px; }
-.meta { color: var(--quiet); font-size: 14px; margin-top: 4px; }
+.meta { color: var(--quiet); font-size: var(--fs-small); margin-top: var(--s-1); }
 .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.pill { background: var(--pill); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
-.pill.salary { font-weight: 700; }
+.pill { display: inline-flex; align-items: center; gap: 4px; background: var(--pill); border-radius: var(--r-pill); padding: 4px 12px; font-size: var(--fs-small); }
+/* Зарплата — главное для соискателя: крупнее и жирнее остальных бейджей */
+.pill.salary { font-weight: 800; font-size: 15px; }
 .pill.monthly { background: none; border: 1.5px solid var(--line); color: var(--quiet); padding: 2.5px 10.5px; }
-.more { margin: 24px 0 12px; color: var(--quiet); }
+.more { margin: var(--s-5) 0 var(--s-3); color: var(--quiet); }
 .more a { font-weight: 600; }
-a.employer { display: block; border: 1px dashed var(--quiet); border-radius: 12px; padding: 12px 16px; text-decoration: none; font-weight: 600; }
-.by-category { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 16px; }
-.by-category h2 { width: 100%; font-size: 18px; margin: 0; }
+a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var(--r-md); padding: 12px 16px; text-decoration: none; font-weight: 600; }
+.by-category { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+.by-category h2 { width: 100%; font-size: var(--fs-lead); margin: 0; }
 .by-category a { font-weight: 600; text-decoration: none; }
 .by-category small { color: var(--quiet); font-weight: 400; }
-.crumbs { color: var(--quiet); font-size: 14px; }
-.vacancy h1 { font-size: clamp(28px, 6vw, 44px); margin: 8px 0 4px; line-height: 1.1; }
-.facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 18px 0; }
+.crumbs { color: var(--quiet); font-size: var(--fs-small); }
+.vacancy h1 { font-size: clamp(28px, 6vw, 40px); margin: var(--s-2) 0 var(--s-1); line-height: 1.1; }
+/* Факты вакансии — плашкой: зарплата, график, адрес читаются одним взглядом */
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px var(--s-4); margin: 18px 0; padding: var(--s-4);
+  background: var(--soft); border-radius: var(--radius); }
 .facts dt { color: var(--quiet); }
-.facts dd { margin: 0; font-weight: 600; }
-.apply { display: block; text-align: center; background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 700; padding: 16px; border-radius: 999px; margin: 20px 0; }
-/* Вторая кнопка отклика: оригинал объявления под кнопками приложения */
-.apply + .apply { margin-top: -8px; }
-.apply.second { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); padding: 12px; font-weight: 600; margin-top: 12px; }
-.text { white-space: pre-line; }
-.also, .source, .direct { color: var(--quiet); font-size: 14px; word-break: break-all; }
-.direct { word-break: normal; margin-top: -8px; }
+.facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+/* Кнопки отклика: главная залитая, вторая с рамкой, третья тихая; все не ниже 52 px */
+.apply { display: flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 52px; text-align: center;
+  background: var(--accent); color: var(--on-accent); text-decoration: none; font-weight: 700; font-size: 17px; padding: 12px 20px;
+  border-radius: var(--r-pill); margin: var(--s-3) 0; transition: filter var(--ease), background-color var(--ease); }
+.apply:hover { filter: brightness(1.15); }
+.apply .i { width: 20px; height: 20px; }
+.apply.second { background: transparent; color: var(--ink); border: 1.5px solid var(--control); font-weight: 600; }
+.apply.second:hover { background: var(--soft); filter: none; }
+.apply.tertiary { background: transparent; color: var(--brand); min-height: var(--tap); font-weight: 600; font-size: 15px;
+  text-decoration: underline; text-underline-offset: 3px; margin-top: 0; }
+.apply.tertiary:hover { filter: none; text-decoration-thickness: 2px; }
+/* Липкая копия главной кнопки внизу экрана телефона (vacancy.html) */
+.cta-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 10px var(--s-4) calc(10px + env(safe-area-inset-bottom));
+  background: var(--bg); border-top: 1px solid var(--line); box-shadow: var(--shadow-pop); }
+.cta-bar .apply { margin: 0; }
+.cta-bar[hidden] { display: none; }
+@media (min-width: 601px) { .cta-bar { display: none; } }
+.text { white-space: pre-line; max-width: 68ch; }
+.also, .source, .direct { color: var(--quiet); font-size: var(--fs-small); word-break: break-all; }
+.direct { word-break: normal; margin-top: calc(-1 * var(--s-1)); }
 .pill.direct-pill { background: var(--accent); color: var(--on-accent); }
-.pill.top-pill { background: #C2410C; color: #fff; font-weight: 600; }  /* 5.2:1, у #e8590c было 3.6:1 */
-.card.top { background: rgba(232, 89, 12, 0.08); border-left: 3px solid #e8590c; padding-left: 12px; padding-right: 12px; }
-.empty { color: var(--quiet); padding: 24px 0; }
-.footer { color: var(--quiet); font-size: 13px; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 12px; padding-bottom: 32px; }
+.pill.top-pill { background: var(--hot); color: var(--on-hot); font-weight: 700; }  /* 5.2:1 */
+.card.top { background: var(--hot-soft); border-left: 3px solid var(--hot); padding-left: var(--s-3); padding-right: var(--s-3); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.empty { color: var(--quiet); padding: var(--s-5) 0; }
+.footer { color: var(--quiet); font-size: var(--fs-small); border-top: 1px solid var(--line); margin-top: 40px; padding-top: var(--s-3); padding-bottom: var(--s-6); }
+.footer a { text-underline-offset: 3px; }
 @media (max-width: 600px) {
   .tagline { display: none; }
-  .topbar { gap: 12px; }
-  .post-job { padding: 7px 12px; font-size: 14px; }
+  .topbar { gap: var(--s-2); padding: var(--s-2) var(--s-4); }
+  .post-job { padding: 0 14px; font-size: 14px; }
   .post-job .long { display: none; }
   .post-job .short { display: inline; }
+  /* На телефоне в шапке только ссылка на другой язык: иначе «Работодателям» уходит на вторую строку */
+  .langs { font-size: 15px; }
+  .langs b { display: none; }
+  .langs a { padding: 0 10px; }
   /* Города и сферы в одну прокручиваемую строку, чтобы фильтры и вакансии были видны сразу */
   .hero .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -20px; padding-right: 20px; }
   .hero .chips::-webkit-scrollbar { display: none; }
   .chip { flex: none; white-space: nowrap; }
   /* Сортировка, фильтры и условия — каждые одной прокручиваемой строкой */
   /* Первая вакансия на первом экране телефона (было ниже 880 px): шапка плотнее, фильтры одной строкой */
-  .hero { padding: 18px 16px; margin-bottom: 12px; }
+  .hero { padding: 18px 16px; margin-bottom: var(--s-3); }
   .hero h1 { margin-bottom: 10px; font-size: 24px; }
-  .subscribe { padding: 9px 14px; font-size: 14px; margin-bottom: 10px; }
-  .count-row { margin-top: 8px; padding-bottom: 8px; }
+  .subscribe { padding: 9px 14px; font-size: var(--fs-small); margin-bottom: 10px; }
+  .count-row { margin-top: var(--s-2); padding-bottom: var(--s-2); }
   .filters.selects { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
   .filters.selects::-webkit-scrollbar { display: none; }
   .filters.selects select { flex: none; }
   .filters.perks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
   .filters.perks::-webkit-scrollbar { display: none; }
   .filters.perks .toggle { flex: none; white-space: nowrap; }
+  .facts { padding: 14px; gap: 8px 12px; }
 }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 
 /* SEO-проход: «Показать ещё», профессии, зарплаты, похожие вакансии, города в подвале */
-.show-more{display:block;width:100%;margin:12px 0;padding:12px;border:1px solid currentColor;border-radius:12px;background:none;color:inherit;font:inherit;cursor:pointer;opacity:.85}
+.show-more{display:block;width:100%;min-height:var(--tap-lg);margin:12px 0;padding:12px;border:1.5px solid var(--control);border-radius:var(--r-pill);background:none;color:inherit;font:inherit;font-weight:600;cursor:pointer;transition:background-color var(--ease)}
+.show-more:hover{background:var(--soft)}
 .show-more[hidden]{display:none}
 .list[aria-busy="true"]{opacity:.6}
 /* Только для скринридера */
@@ -130,22 +231,24 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: 12p
 .pay-stats{margin:4px 0 10px;opacity:.8;font-size:.95em}
 .pay-block{margin:16px 0 4px}
 .similar{margin-top:28px}
-.footer .cities{margin:8px 0;line-height:1.8}
+.footer .cities{margin:8px 0;line-height:2.2}
 .by-category a[aria-current="page"]{font-weight:600}
 .similar-list{list-style:none;padding:0;margin:8px 0}
-.similar-list li{padding:10px 0;border-bottom:1px solid rgba(127,127,127,.2);line-height:1.4}
+.similar-list li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.4}
 /* Страница «Работодателям» */
 .employers { max-width: 680px; padding-bottom: 24px; }
 .employers .lead { font-size: 18px; color: var(--quiet); }
 .employers .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 8px; }
-.employers .btn { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
-.employers .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.employers .btn { display: inline-flex; align-items: center; gap: 8px; min-height: var(--tap-lg); padding: 0 22px; border-radius: var(--r-pill); background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; transition: filter var(--ease), background-color var(--ease); }
+.employers .btn:hover { filter: brightness(1.15); }
+.employers .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--control); font-weight: 600; }
+.employers .btn.ghost:hover { background: var(--soft); filter: none; }
 .employers .steps { padding-left: 1.3em; display: grid; gap: 8px; }
 .employers .tariffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.employers .tariff { border: 1.5px solid var(--line); border-radius: var(--radius); padding: 16px; }
-.employers .tariff.pro { border-color: #E5560B; }
+.employers .tariff { border: 1.5px solid var(--line); border-radius: var(--r-lg); padding: 20px; background: var(--surface); }
+.employers .tariff.pro { border: 2px solid var(--hot); }
 .employers .tariff h3 { margin: 0; }
-.employers .tariff .price { font-size: 24px; font-weight: 700; margin: 4px 0 8px; }
+.employers .tariff .price { font-size: 26px; font-weight: 800; margin: 4px 0 8px; letter-spacing: -.01em; }
 .employers .tariff .price small { font-size: 14px; font-weight: 400; color: var(--quiet); }
 .employers .tariff p { margin: 0; }
 /* Страница «Зарплаты»: таблицы медиан по профессиям */
@@ -165,28 +268,28 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: 12p
 .legal .requisites dt { color: var(--quiet); }
 .legal .requisites dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 480px) { .legal .requisites { grid-template-columns: 1fr; gap: 2px; } .legal .requisites dd { margin-bottom: 8px; } }
-.footer .preferred{display:inline-block;padding:10px 14px;border:1px solid rgba(127,127,127,.4);border-radius:12px;text-decoration:none;color:inherit;font-weight:600}
+.footer .preferred{display:inline-flex;align-items:center;gap:8px;min-height:var(--tap);padding:8px 16px;border:1.5px solid var(--control);border-radius:var(--r-pill);text-decoration:none;color:var(--ink);font-weight:600}
 /* Высокая контрастность: выбранный город, сфера и нажатый фильтр отличаются не только фоном, который система заменяет */
 @media (forced-colors: active) {
   .chip.on, .toggle[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
 }
 
 /* Карта вакансий (static/map.js): метки с числом вакансий, кружки с суммой, окошко с карточками */
-.map { height: min(68vh, 640px); min-height: 340px; border-radius: 12px; margin: 12px 0 8px; background: var(--line); z-index: 0; font-family: inherit; }
+.map { height: min(68vh, 640px); min-height: 340px; border-radius: var(--r-md); margin: 12px 0 8px; background: var(--line); z-index: 0; font-family: inherit; }
 .map-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 .map-head h2 { font-size: 18px; margin: 8px 0 0; }
 .map-head .toggle[hidden] { display: none; }
 .pin-wrap { background: none; border: 0; }
-.pin { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; background: #08758C; color: #fff; font: 700 13px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
+.pin { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; background: #08758C; color: #fff; font: 700 13px/1 var(--font); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
 .pin.group { background: #1B2023; font-size: 14px; }
-.pin.hot { background: #C2410C; }
+.pin.hot { background: var(--hot); }
 .pin.approx { border-style: dashed; }
 /* Другой город на карте города: подпись «Астана 2518», нажатие открывает его карту */
 .city-wrap { background: none; border: 0; }
-.city-pin { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 700 14px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #fff; color: #1B2023; border: 2px solid #08758C; border-radius: 999px; padding: 7px 12px; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); cursor: pointer; }
+.city-pin { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 700 14px/1 var(--font); background: #fff; color: #1B2023; border: 2px solid #08758C; border-radius: 999px; padding: 7px 12px; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); cursor: pointer; }
 .city-pin b { color: #08758C; }
 .map-country a { font-weight: 600; }
-.near-me { font: 600 14px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #fff; color: #1B2023; border: 0; border-radius: 999px; padding: 9px 14px; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); cursor: pointer; }
+.near-me { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap); font: 600 14px/1.2 var(--font); background: #fff; color: #1B2023; border: 0; border-radius: 999px; padding: 9px 14px; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); cursor: pointer; }
 .map-pop .leaflet-popup-content-wrapper, .map-pop .leaflet-popup-tip { background: var(--bg); color: var(--ink); }
 .map-pop .leaflet-popup-content { margin: 12px 14px; font-size: 15px; line-height: 1.4; }
 .map-pop .pop-list { max-height: 260px; overflow-y: auto; }
@@ -201,7 +304,7 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: 12p
 .map-pop .pill.monthly { padding: 1px 7px; }
 .pop-head { font-weight: 700; margin: 0 !important; }
 .pop-note { color: var(--quiet); font-size: 13px; margin: 2px 0 0 !important; }
-.pop-rest { font: inherit; font-weight: 600; font-size: 14px; color: var(--ink); background: none; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 12px; margin-top: 8px; cursor: pointer; }
+.pop-rest { min-height: var(--tap); font: inherit; font-weight: 600; font-size: 14px; color: var(--ink); background: none; border: 1.5px solid var(--control); border-radius: 999px; padding: 6px 14px; margin-top: 8px; cursor: pointer; }
 /* Ссылка «Посмотреть на карте» и «Рядом ещё N вакансий» на странице вакансии */
 .nearby { margin: -6px 0 16px; }
 .nearby a { font-weight: 600; }

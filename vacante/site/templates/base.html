@@ -31,6 +31,8 @@
 {% endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ base_url }}/{{ page ~ '/' if page else '' }}">
 {% endif %}
+{# Шрифт Onest (design-system/vacante): один файл 32 КБ с кириллицей, казахскими буквами и ₸, грузится сразу со стилями #}
+<link rel="preload" href="{{ root }}/static/fonts/onest-vacante.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ root }}/static/style.css">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ root }}/static/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="{{ root }}/static/icon-192.png">
@@ -57,7 +59,7 @@
   {# Кнопка размещения на каждой странице, как «Разместить вакансию» у hh и «Подать объявление» у OLX: форма сразу на сайте.
      На телефоне «Работодателям», а не «＋ Вакансия»: короткую надпись соискатели из ChatGPT принимали за свою кнопку
      (2026-11: 30 из 48 открытий формы с ChatGPT, ни одного черновика) #}
-  <a class="post-job" href="{{ root }}{{ form_url }}site_header" rel="nofollow"><span class="long"><span aria-hidden="true">＋</span> {{ t("Разместить вакансию") }}</span><span class="short">{{ t("Работодателям") }}<span class="sr-only">: {{ t("Разместить вакансию") }}</span></span></a>
+  <a class="post-job" href="{{ root }}{{ form_url }}site_header" rel="nofollow"><span class="long">{{ icon("plus") }} {{ t("Разместить вакансию") }}</span><span class="short">{{ t("Работодателям") }}<span class="sr-only">: {{ t("Разместить вакансию") }}</span></span></a>
 </header>
 <main class="wrap">
 {% block content %}{% endblock %}
@@ -68,7 +70,7 @@
   <p>{{ t("Владелец канала и хотите, чтобы его не было в сборе? Напишите нам, уберём сразу.") }}</p>
   {# Кнопка Google «Предпочтительные источники»: человек отмечает vacante.kz, и Google чаще показывает нас
      ему в «Главных новостях», Discover и ответах ИИ (developers.google.com/search/docs/appearance/preferred-sources) #}
-  <p><a class="preferred" href="https://www.google.com/preferences/source?q=vacante.kz" rel="noopener" target="_blank">★ {{ t("Добавить vacante.kz в предпочитаемые источники Google") }}</a></p>
+  <p><a class="preferred" href="https://www.google.com/preferences/source?q=vacante.kz" rel="noopener" target="_blank">{{ icon("star") }} {{ t("Добавить vacante.kz в предпочитаемые источники Google") }}</a></p>
   {% if all_cities %}
   <nav class="cities" aria-label="{{ t("Работа по городам") }}"><b>{{ t("Работа по городам:") }}</b>
     {% for slug, n in all_cities %}<a href="{{ home }}/{{ slug }}/">{{ city_name(slug) }}</a>{% if not loop.last %} · {% endif %}{% endfor %}

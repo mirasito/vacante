@@ -23,6 +23,7 @@ from urllib.parse import quote, urlparse
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup, escape
 
 from vacante import channels, closed, launch, shifts
 from vacante import venues as venue_store
@@ -322,6 +323,8 @@ def _env(lang: str = "ru") -> Environment:
                        CITY_CENTRES=CENTRES)
     env.filters["plural"] = lambda n, *forms: plural(n, *forms, lang=lang)
     env.filters["tenge"] = lambda n: f"{money(n)} ₸"
+    env.filters["iconize"] = iconize
+    env.globals["icon"] = icon
     return env
 
 
@@ -330,15 +333,60 @@ def lang_path(lang: str, path: str) -> str:
     return "/".join(p for p in (i18n.PREFIX[lang], path) if p)
 
 
-# Фон заглушки вместо аватара: спокойные тона, на всех читается белая буква в светлой и тёмной теме
-INITIAL_COLORS = ["#5b7db1", "#4f9a8a", "#b0735a", "#8a6bb0", "#a3864a", "#5e8f5a", "#b05f7a", "#6a7f8f"]
+# Фон заглушки вместо аватара, когда сфера неизвестна: на всех белая буква не ниже 4.5:1
+INITIAL_COLORS = ["#4F6FA3", "#3E7D70", "#9E5F45", "#7A5BA3", "#7D6630", "#4C7A49", "#A24A68", "#5A6E7D"]
 
 
-def initial(name: str) -> tuple[str, str]:
-    """Заглушка аватара: первая буква названия (без кавычек и «ТОО») и цвет, постоянный для этого названия."""
+def initial(name: str, category: str | None = None) -> tuple[str, str]:
+    """Заглушка аватара: первая буква названия (без кавычек и «ТОО») и цвет. Цвет — сферы вакансии, как в
+    приложении (--cat-* в дизайн-системе), без сферы — постоянный для этого названия."""
     clean = venue_store.key(name, None).split(":", 1)[1]
     letter = next((c for c in clean if c.isalnum()), "•").upper()
+    if category in CATEGORIES:
+        return letter, f"var(--cat-{category})"
     return letter, INITIAL_COLORS[zlib.crc32(clean.encode()) % len(INITIAL_COLORS)]
+
+
+# Значки вместо эмодзи (design-system/vacante/MASTER.md): эмодзи выглядят по-разному на каждом телефоне и не
+# красятся в цвет текста. Линии 24×24 в стиле Lucide (лицензия ISC), цвет — currentColor
+ICONS = {
+    "flame": '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 '
+             '3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.4.3 1.6 1.4 2.9 2.5 2.9z"/>',
+    "zap": '<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>',
+    "map": '<path d="M14.1 5.1 9.9 3a2 2 0 0 0-1.8 0L3.6 5.3A1 1 0 0 0 3 6.2v13.2a1 1 0 0 0 1.4.9l3.7-1.9a2 2 0 0 1 '
+           '1.8 0l4.2 2.1a2 2 0 0 0 1.8 0l4.5-2.3a1 1 0 0 0 .6-.9V4.6a1 1 0 0 0-1.4-.9l-3.7 1.9a2 2 0 0 1-1.8 0z"/>'
+           '<path d="M15 5.8v15M9 3.2v15"/>',
+    "pin": '<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/>'
+           '<circle cx="12" cy="10" r="3"/>',
+    "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 '
+             '4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3'
+             'a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+    "chat": '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
+    "send": '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+    "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    "clipboard": '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6'
+                 'a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+    "star": '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+    "plus": '<path d="M12 5v14M5 12h14"/>',
+    "key": '<path d="M2.6 18.4A2 2 0 0 0 2 19.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1'
+           'a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r="1"/>',
+}
+# Эмодзи в начале подписи → значок. Подписи с эмодзи остаются в переводах и в боте, где эмодзи уместны
+EMOJI_ICONS = {"🔥": "flame", "⚡": "zap", "🗺": "map", "📍": "pin", "📞": "phone", "💬": "chat", "✈️": "send",
+               "👤": "user", "📋": "clipboard", "★": "star", "＋": "plus",
+               "🔑": "key"}
+
+
+def icon(name: str) -> Markup:
+    return Markup(f'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">{ICONS[name]}</svg>')
+
+
+def iconize(label: str) -> Markup:
+    """«🔥 Срочно» → значок огня и «Срочно». Подпись без эмодзи в начале остаётся как есть (экранированной)."""
+    for emoji, name in EMOJI_ICONS.items():
+        if label.startswith(emoji):
+            return icon(name) + " " + escape(label[len(emoji):].lstrip("\ufe0f").lstrip())
+    return escape(label)
 
 
 def instagram_url(venue: dict | None) -> str | None:

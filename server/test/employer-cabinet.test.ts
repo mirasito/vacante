@@ -104,7 +104,7 @@ test("кабинет по ссылке без входа: вакансии и н
   assert.equal(ok.headers["x-robots-tag"], "noindex, nofollow, noarchive");
   assert.match(String(ok.headers["content-security-policy"]), /default-src 'none'/);
   assert.match(ok.text, /<h1>ПалетКз<\/h1>/);
-  assert.match(ok.text, /📞 Позвонить: <b>13<\/b>/);
+  assert.match(ok.text, /<\/svg>Позвонить: <b>13<\/b>/);
   assert.match(ok.text, /Откликнулись с профилем \(1\)/);
   assert.match(ok.text, /Войдите, чтобы увидеть 1 кандидата/);
   assert.match(ok.text, /Отклик на «Упаковщик»/);

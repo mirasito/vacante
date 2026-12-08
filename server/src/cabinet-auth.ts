@@ -28,6 +28,7 @@ import {
   employerOfKey,
   employerSummary,
   ensureDigest,
+  icon,
   linksFor,
   MANAGER,
   smallPage,
@@ -56,7 +57,8 @@ export const CABINET_START = /^\/start(?:@\w+)?\s+ecab_([0-9a-f]{24})$/;
 /** Кнопка «✅ Да, войти» под вопросом бота. */
 export const CABINET_BUTTON = /^ec:([0-9a-f]{24})$/;
 
-const CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
+// Шрифт Onest — с сайта vacante.kz (design-system/vacante), поэтому font-src
+const CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src https://vacante.kz; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
 
 const iso = (ms: number) => new Date(ms).toISOString();
 
@@ -546,7 +548,7 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
         smallPage(
           "Вход через Telegram",
           html`<p>1. Нажмите кнопку ниже — откроется наш бот @${ctx.config.botUsername}.<br>2. В боте нажмите «✅ Да, войти». Если Telegram сначала покажет кнопку «Запустить», нажмите её.<br>3. Вернитесь на эту страницу: кабинет откроется сам.</p>
-<a class="btn tg" href="${link}">✈️ Открыть Telegram</a>
+<a class="btn tg" href="${link}">${icon("send")}Открыть Telegram</a>
 <p class="quiet">Ссылка действует ${TG_MINUTES} минут. <a href="/e/${key}">Назад к кабинету</a></p>`,
           3,
         ),

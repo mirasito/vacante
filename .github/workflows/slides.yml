@@ -2,10 +2,13 @@
 # Instagram. Темы дня берёт ротация slides.py (pick) или поле «Темы» при ручном запуске.
 # Push в ветку claude/** с изменениями в content/ — собирает кадры в артефакт «slides» (посмотреть, ничего не шлёт).
 # [tg] в сообщении коммита (или ручной запуск с галочкой) — ещё и отправляет альбомы с подписями модераторам в Telegram.
-# Публикация в Buffer и ежедневное расписание добавятся после «ок» Мираса на вид слайдов и подключения Buffer.
+# Каждое утро к 9:00 по Астане (Мирас 8 декабря 2026: «Да, каждое утро в 9:00») — 2 темы дня RU + KZ модераторам
+# в Telegram, выкладывают руками, пока не подключён Buffer. Расписание GitHub опаздывает на 5–15 минут, поэтому 8:50.
 name: Слайдшоу
 
 on:
+  schedule:
+    - cron: "50 3 * * *"  # 8:50 по Астане (UTC+5)
   push:
     branches: ["claude/**"]
     paths: ["content/slides/**", "content/kit/**", ".github/workflows/slides.yml"]
@@ -32,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      TG: ${{ contains(github.event.head_commit.message, '[tg]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
+      TG: ${{ github.event_name == 'schedule' || contains(github.event.head_commit.message, '[tg]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
       OUT: content/slides/out
     steps:
       - uses: actions/checkout@v4

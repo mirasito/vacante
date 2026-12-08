@@ -1516,6 +1516,24 @@
    "website"
   ]
  },
+ "aktau:teez": {
+  "name": "Teez",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00",
+  "instagram": "teezkz",
+  "telegram": "teezkz",
+  "website": "https://teez.kz/",
+  "source": "https://2gis.kz/aktau/firm/70000001101706244",
+  "avatar_checked_at": "2026-12-08T10:44:27+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "1f52300d5d67fdc5.jpg",
+  "avatar_source": "telegram"
+ },
  "aktau:teniz capital investment banking": {
   "name": "TENIZ CAPITAL INVESTMENT BANKING",
   "city": "aktau",
@@ -5389,6 +5407,13 @@
    "website"
   ]
  },
+ "aktobe:zentrix group kz": {
+  "name": "ZENTRIX GROUP KZ",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
+ },
  "aktobe:абис про кз": {
   "name": "АБИС ПРО.КЗ",
   "city": "aktobe",
@@ -9229,6 +9254,21 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-04T07:45:11+00:00"
+ },
+ "almaty:apltech kazakhstan": {
+  "name": "AplTech Kazakhstan",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00",
+  "website": "https://www.apltech.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001025551871",
+  "avatar_checked_at": "2026-12-08T10:44:27+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "257635958def0676.jpg",
+  "avatar_source": "website"
  },
  "almaty:apm music land": {
   "name": "APM Music Land",
@@ -24108,6 +24148,13 @@
   "v": 3,
   "checked_at": "2026-11-04T21:44:03+00:00"
  },
+ "almaty:play smart": {
+  "name": "Play Smart",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
+ },
  "almaty:play theater": {
   "name": "Play Theater",
   "city": "almaty",
@@ -25353,6 +25400,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T17:48:14+00:00"
+ },
+ "almaty:rianiko тоо": {
+  "name": "RIANIKO, ТОО",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
  },
  "almaty:rich service": {
   "name": "RICH SERVICE",
@@ -27334,6 +27388,13 @@
   "v": 3,
   "checked_at": "2026-11-06T19:43:58+00:00"
  },
+ "almaty:staleks": {
+  "name": "STALEKS",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
+ },
  "almaty:standard union стандарт союз тоо kazautocert": {
   "name": "Standard Union (Стандарт Союз) / ТОО KAZAUTOCERT",
   "city": "almaty",
@@ -27804,6 +27865,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T01:43:26+00:00"
+ },
+ "almaty:tanauto kazakhstan": {
+  "name": "Tanauto Kazakhstan",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00",
+  "instagram": "tanautokazakhstan",
+  "website": "http://tanauto.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000790511",
+  "avatar_checked_at": "2026-12-08T10:44:27+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:tandaw company": {
   "name": "Tandaw Company",
@@ -32012,7 +32087,7 @@
   "instagram": "almani_kz",
   "website": "http://venezianka.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000843371",
-  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_checked_at": "2026-12-08T10:44:27+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -40977,7 +41052,7 @@
   "instagram": "mrt_lider_almaty",
   "website": "http://mrt-lider.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001027609200",
-  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_checked_at": "2026-12-08T10:44:27+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -42038,6 +42113,24 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-03T00:43:42+00:00"
+ },
+ "almaty:онлайн школа английского языка ieltsonline kz": {
+  "name": "ОНЛАЙН ШКОЛА АНГЛИЙСКОГО ЯЗЫКА IELTSONLINE.KZ",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00",
+  "instagram": "ieltsonline.kz",
+  "telegram": "ielts_byak",
+  "website": "http://ieltsonline.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001096269563",
+  "avatar_checked_at": "2026-12-08T10:44:27+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "7a0f080b8c285151.jpg",
+  "avatar_source": "telegram"
  },
  "almaty:оо sport asset management": {
   "name": "ОО SPORT ASSET MANAGEMENT",
@@ -50090,6 +50183,13 @@
   "v": 3,
   "checked_at": "2026-11-16T06:44:08+00:00"
  },
+ "astana:astana energy management": {
+  "name": "Astana Energy Management",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
+ },
  "astana:astana motor astana тойота центр астана моторс": {
   "name": "ASTANA MOTOR ASTANA (Тойота Центр Астана Моторс)",
   "city": "astana",
@@ -53336,6 +53436,13 @@
   ],
   "avatar": "58cdf2662c9f6858.jpg",
   "avatar_source": "website"
+ },
+ "astana:favor logistic kz": {
+  "name": "FAVOR LOGISTIC KZ",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
  },
  "astana:favorite foods": {
   "name": "Favorite Foods",
@@ -57890,6 +57997,13 @@
   "v": 3,
   "checked_at": "2026-11-12T14:43:56+00:00"
  },
+ "astana:next construction": {
+  "name": "Next construction",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
+ },
  "astana:nkb group kazakhstan": {
   "name": "NKB Group Kazakhstan",
   "city": "astana",
@@ -60580,7 +60694,7 @@
   "instagram": "slimway_astana",
   "website": "http://slimway.com.kz/",
   "source": "https://2gis.kz/astana/firm/70000001115092365",
-  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_checked_at": "2026-12-08T10:44:27+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -64696,6 +64810,13 @@
   "v": 3,
   "checked_at": "2026-11-12T22:44:50+00:00"
  },
+ "astana:байкиджанов": {
+  "name": "Байкиджанов",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
+ },
  "astana:байлық": {
   "name": "Байлық",
   "city": "astana",
@@ -66966,7 +67087,7 @@
   "instagram": "jantas_lombard",
   "website": "http://lomb.kz/",
   "source": "https://2gis.kz/astana/firm/70000001033199735",
-  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_checked_at": "2026-12-08T10:44:27+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -72408,6 +72529,13 @@
   "v": 3,
   "checked_at": "2026-11-08T08:43:15+00:00"
  },
+ "astana:сату менеджері": {
+  "name": "САТУ МЕНЕДЖЕРІ",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
+ },
  "astana:сауна": {
   "name": "Сауна",
   "city": "astana",
@@ -74500,6 +74628,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-14T13:42:30+00:00"
+ },
+ "astana:уралметаллинвест": {
+  "name": "УралМеталлинвест",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
  },
  "astana:урбанов": {
   "name": "ИП Урбанов",
@@ -80775,6 +80910,13 @@
   ],
   "avatar": "472ab5fbff15832c.jpg",
   "avatar_source": "telegram"
+ },
+ "karaganda:drive industry": {
+  "name": "Drive Industry",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
  },
  "karaganda:ds trading company": {
   "name": "DS Trading Company",
@@ -91252,7 +91394,7 @@
   "instagram": "aromika.info",
   "website": "http://aromika.info/",
   "source": "https://2gis.kz/kostanaj/firm/70000001069476444",
-  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_checked_at": "2026-12-08T10:44:27+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -93999,6 +94141,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T20:45:03+00:00"
+ },
+ "pavlodar:детский сад детвора": {
+  "name": "ИП Детский сад Детвора",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
  },
  "pavlodar:дико&полезно": {
   "name": "Дико&Полезно",
@@ -97643,6 +97792,15 @@
   "v": 3,
   "checked_at": "2026-10-31T18:42:42+00:00"
  },
+ "petropavlovsk:универсал": {
+  "name": "Универсал",
+  "city": "petropavlovsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00",
+  "instagram": "universal_sko",
+  "source": "https://2gis.kz/petropavlovsk/firm/70000001044089001"
+ },
  "petropavlovsk:утилизация и переработка": {
   "name": "Утилизация и переработка",
   "city": "petropavlovsk",
@@ -99309,7 +99467,7 @@
   "checked_at": "2026-11-24T09:44:12+00:00",
   "website": "https://vep.kz/",
   "source": "https://2gis.kz/semej/firm/70000001052645565",
-  "avatar_checked_at": "2026-12-01T09:45:08+00:00",
+  "avatar_checked_at": "2026-12-08T10:44:27+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -107506,6 +107664,15 @@
   "v": 3,
   "checked_at": "2026-11-03T22:43:58+00:00"
  },
+ "taraz:а стом kz": {
+  "name": "А стом.KZ",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00",
+  "instagram": "astomshop.kz",
+  "source": "https://www.instagram.com/astomshop.kz/"
+ },
  "taraz:алель агро": {
   "name": "Алель Агро",
   "city": "taraz",
@@ -108434,6 +108601,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T14:44:24+00:00"
+ },
+ "taraz:ясли сад дарига апа": {
+  "name": "Ясли-сад Дарига апа",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
  },
  "taraz:ясли сад жансая": {
   "name": "Ясли-сад Жансая",
@@ -114592,6 +114766,13 @@
   ],
   "avatar": "f071559ad9d4bf7e.jpg",
   "avatar_source": "website"
+ },
+ "ust-kamenogorsk:медведева ю м": {
+  "name": "МЕДВЕДЕВА Ю.М.",
+  "city": "ust-kamenogorsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-08T10:44:26+00:00"
  },
  "ust-kamenogorsk:мхо казинтерэтнос": {
   "name": "МХО Казинтерэтнос",

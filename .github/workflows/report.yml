@@ -1,16 +1,20 @@
-# Отчёт Мирасу в личку от бота @vacantekz_bot (vacante/report.py): каждый день в 9:00 по Астане за вчера,
+# Отчёт Мирасу в личку от бота @vacantekz_bot (vacante/report.py): каждый день около 9:25 по Астане за вчера,
 # по понедельникам ещё за прошлую неделю, первого числа — за прошлый месяц. Сайт, приложение (и как им пользуются:
-# карта, лента, свайпы, карточки), соискатели, бот, работодатели и деньги, поиск Google и Bing — одним сообщением.
+# карта, лента, свайпы, карточки), соискатели, бот, работодатели и деньги, поиск, вакансии и посты по источникам и
+# городам, свои Telegram-каналы — альбомом картинок (vacante/report_images.py).
 #
 # Только чтение: сервер — sqlite3 -readonly по ssh (server/deploy/report.sql), база бота — SELECT-запросы,
 # Метрика, Search Console и Bing — их API. Кому слать, бот узнаёт сам: модератор, который владеет каналом vacante.
 # Запуск вручную: Actions → «Отчёт» → Run workflow (вид отчёта и отправлять ли). Пуш в ветку claude/** с правкой
 # отчёта собирает его без отправки и печатает в журнал: в нём только сводные числа, как у «Статистики» и «Метрики».
 name: Отчёт
+# Отправку отличает от проверки название запуска: будильник бота (bot/src/cron.js, wakeReport) ищет «Отчёт в личку»
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.send && 'Отчёт в личку' || 'Отчёт: проверка' }}
 
+# Расписания GitHub здесь нет: в этом репозитории оно опаздывает на часы или пропускает запуск (09.12 отчёт в 9:00
+# не пришёл). Каждый день около 9:25 по Астане report.yml запускает будильник бота @vacantekz_bot (Cloudflare, тик в
+# :25 каждого часа), один раз в день, с kind=auto и send=true.
 on:
-  schedule:
-    - cron: "0 4 * * *"  # 9:00 по Астане (UTC+5)
   workflow_dispatch:
     inputs:
       kind:
@@ -60,7 +64,7 @@ jobs:
       - name: Отчёт
         env:
           KIND: ${{ inputs.kind || 'auto' }}
-          SEND: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send) }}
+          SEND: ${{ github.event_name == 'workflow_dispatch' && inputs.send }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

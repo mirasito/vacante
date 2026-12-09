@@ -10,7 +10,7 @@ import { applyAnswer, applyButton, startApply } from "./applying.js";
 import { freeText, noteUpdate, scope } from "./botlog.js";
 import { cabinetApi, cors } from "./cabinet.js";
 import { cleanTries, crmApi, jobsApi } from "./crm.js";
-import { wakeDaily, wakeUpdate } from "./cron.js";
+import { wakeDaily, wakeReport, wakeUpdate } from "./cron.js";
 import { endDialog, load, myJobs, save } from "./db.js";
 import * as job from "./employer.js";
 import * as bot from "./logic.js";
@@ -132,6 +132,9 @@ function wake(env, ctx) {
   ctx.waitUntil(wakeUpdate(env).then((result) => console.log(`update.yml: ${result}`)));
   // Утренние ролики и черновик поста: расписания GitHub у них нет, запускает только этот будильник
   ctx.waitUntil(wakeDaily(env).then((result) => console.log(`утро: ${JSON.stringify(result)}`)));
+  // Отчёт Мирасу в личку около 9:25 по Казахстану: расписание GitHub его пропускало
+  ctx.waitUntil(wakeReport(env).then((result) => console.log(`отчёт: ${result}`))
+    .catch((err) => console.error(err && err.stack ? err.stack : err)));
   // Смены: напоминания, вопрос «кто пришёл» и закрытие прошедших
   ctx.waitUntil(shiftCron(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
   // Напоминание тем, кто бросил анкету работодателя

@@ -603,6 +603,8 @@ def channels(client: httpx.Client, token: str, snap, period: Period, d1, missing
                         "WHERE day BETWEEN ?1 AND ?2 GROUP BY lower(chat)", [p.start.isoformat(), p.end.isoformat()])
         first = d1.query("SELECT MIN(day) AS d FROM channel_members")
         since = date.fromisoformat(first[0]["d"]) if first and first[0].get("d") else None
+        # В журнал: с какого дня бот считает подписки (Telegram шлёт chat_member только после allowed_updates)
+        print(f"Каналы: бот считает подписки {'с ' + since.isoformat() if since else 'ещё ни одной не получил'}")
         return {r["chat"]: (float(r["j"] or 0), float(r["g"] or 0)) for r in rows}, since
 
     try:

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { wakeDaily, wakeUpdate } from "../src/cron.js";
+import { REPORT_TITLE, wakeDaily, wakeReport, wakeUpdate } from "../src/cron.js";
 
 const NOW = Date.parse("2026-10-27T13:25:00Z");
 const env = { GH_DISPATCH_TOKEN: "gh-test", GITHUB_REPO: "mirasito/vacante" };
@@ -85,4 +85,36 @@ test("утро: мультик дня — с 8:25 по Казахстану, с�
   assert.deepEqual(await wakeDaily(env, Date.parse("2026-12-09T03:25:00Z"), day(runs)), { "video.yml": "done", "draft.yml": "done", "cartoon-daily.yml": "dispatched" });
   assert.deepEqual(dispatched(runs), ["cartoon-daily.yml"]);
   assert.ok(runs.calls.filter((c) => c.method === "GET").every((c) => c.url.includes("branch=main")));
+});
+
+// Отчёт Мирасу: расписание GitHub его пропустило (09.12), запускает будильник, один раз в день
+const reportRuns = (runs, calls) => async (url, init = {}) => {
+  calls.push({ url, method: init.method ?? "GET", body: init.body });
+  if (url.includes("/runs")) return Response.json({ workflow_runs: runs });
+  return new Response(null, { status: 204 });
+};
+
+test("отчёт: в 9:25 по Казахстану будильник запускает report.yml с настройками по умолчанию", async () => {
+  const calls = [];
+  // Вчерашняя отправка и сегодняшняя проверка без отправки не считаются
+  const runs = [{ display_title: REPORT_TITLE, created_at: "2026-12-08T04:25:10Z" },
+    { display_title: "Отчёт: проверка", created_at: "2026-12-09T03:10:00Z" }];
+  assert.equal(await wakeReport(env, Date.parse("2026-12-09T04:25:00Z"), reportRuns(runs, calls)), "dispatched");
+  assert.equal(calls[0].url, "https://api.github.com/repos/mirasito/vacante/actions/workflows/report.yml/runs?per_page=20");
+  assert.equal(calls[1].url, "https://api.github.com/repos/mirasito/vacante/actions/workflows/report.yml/dispatches");
+  assert.deepEqual(JSON.parse(calls[1].body), { ref: "main" });
+});
+
+test("отчёт: сегодня уже отправлен — второй раз не шлёт; до 9:00 и после 15:00 не запускает", async () => {
+  const calls = [];
+  const runs = [{ display_title: REPORT_TITLE, created_at: "2026-12-09T04:25:10Z" }];
+  assert.equal(await wakeReport(env, Date.parse("2026-12-09T05:25:00Z"), reportRuns(runs, calls)), "done");
+  const before = [{ display_title: "Отчёт", event: "workflow_dispatch", created_at: "2026-12-09T04:22:00Z" }];
+  assert.equal(await wakeReport(env, Date.parse("2026-12-09T05:25:00Z"), reportRuns(before, calls)), "done");
+  assert.equal(calls.filter((c) => c.method === "POST").length, 0);
+  for (const at of ["2026-12-09T03:25:00Z", "2026-12-09T10:25:00Z", "2026-12-09T23:25:00Z"]) {
+    assert.equal(await wakeReport(env, Date.parse(at), async () => assert.fail()), "not-due");
+  }
+  assert.equal(await wakeReport({ GITHUB_REPO: "mirasito/vacante" }, Date.parse("2026-12-09T04:25:00Z"), async () => assert.fail()), "no-token");
+  await assert.rejects(wakeReport(env, Date.parse("2026-12-09T04:25:00Z"), async () => new Response(null, { status: 500 })), /GitHub runs: 500/);
 });

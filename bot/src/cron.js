@@ -84,3 +84,37 @@ export async function wakeDaily(env, now = Date.now(), fetchFn = fetch) {
   }
   return out;
 }
+
+// Отчёт Мирасу в личку (report.yml, vacante/report.py). Расписание GitHub в этом репозитории опаздывает на часы
+// или пропускает запуск (09.12.2026 отчёт в 9:00 не пришёл вовсе), поэтому его запускает этот будильник: первый тик
+// после 9:00 по Казахстану (04:00 UTC; тики в :25 — около 9:25), один раз в день, а если тик сорвался — до 15:00.
+// Отправку от проверки без отправки отличает название запуска (run-name в report.yml): проверку будильник не считает.
+export const REPORT = "report.yml";
+export const REPORT_TITLE = "Отчёт в личку";
+const REPORT_FROM = 4 * 60; // минут от полуночи UTC
+const REPORT_UNTIL = 10 * 60;
+
+export async function wakeReport(env, now = Date.now(), fetchFn = fetch) {
+  if (!env.GH_DISPATCH_TOKEN) return "no-token";
+  const at = new Date(now);
+  const minutes = at.getUTCHours() * 60 + at.getUTCMinutes();
+  if (minutes < REPORT_FROM || minutes >= REPORT_UNTIL) return "not-due";
+  const today = Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate());
+  const { headers } = github(env);
+  const api = `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/${REPORT}`;
+  const runs = await fetchFn(`${api}/runs?per_page=20`, { headers });
+  if (!runs.ok) throw new Error(`GitHub runs: ${runs.status}`);
+  // До run-name (09.12) ручной запуск назывался просто «Отчёт»: такой сегодняшний тоже считается, чтобы в день
+  // выкладки отчёт не пришёл второй раз
+  const sent = ((await runs.json()).workflow_runs || []).some((r) => Date.parse(r.created_at) >= today
+    && (r.display_title === REPORT_TITLE || (r.display_title === "Отчёт" && r.event === "workflow_dispatch")));
+  if (sent) return "done"; // сегодня уже отправляли, в том числе вручную
+  // Без inputs: kind=auto (вчера, по понедельникам неделя, первого — месяц) и send=true по умолчанию
+  const r = await fetchFn(`${api}/dispatches`, {
+    method: "POST",
+    headers: { ...headers, "Content-Type": "application/json" },
+    body: JSON.stringify({ ref: "main" }),
+  });
+  if (!r.ok) throw new Error(`GitHub dispatch: ${r.status}`);
+  return "dispatched";
+}

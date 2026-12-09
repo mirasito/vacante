@@ -6975,6 +6975,13 @@
   "v": 3,
   "checked_at": "2026-12-05T10:43:27+00:00"
  },
+ "aktobe:сапар": {
+  "name": "Сапар",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T17:43:42+00:00"
+ },
  "aktobe:сариев и к": {
   "name": "Сариев и К",
   "city": "aktobe",
@@ -31242,6 +31249,13 @@
   "v": 3,
   "checked_at": "2026-10-29T05:44:59+00:00"
  },
+ "almaty:zarina bissenbayeva": {
+  "name": "Zarina Bissenbayeva",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T17:43:42+00:00"
+ },
  "almaty:zaytun": {
   "name": "ZAYTUN",
   "city": "almaty",
@@ -50743,6 +50757,15 @@
   "v": 3,
   "checked_at": "2026-11-03T10:44:18+00:00"
  },
+ "astana:almadi home": {
+  "name": "almadi home",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T17:43:42+00:00",
+  "instagram": "al_madi_home",
+  "source": "https://2gis.kz/astana/firm/70000001114426035"
+ },
  "astana:almagest бизнес": {
   "name": "Almagest Бизнес",
   "city": "astana",
@@ -54495,7 +54518,7 @@
   "instagram": "europafurs_astana",
   "website": "https://europafurs.kz/",
   "source": "https://2gis.kz/astana/firm/70000001044513989",
-  "avatar_checked_at": "2026-12-02T16:44:50+00:00",
+  "avatar_checked_at": "2026-12-09T17:43:43+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -66142,6 +66165,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:астанамит": {
+  "name": "АстанаМит",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T17:43:42+00:00"
  },
  "astana:астанинский электротехнический завод": {
   "name": "Астанинский электротехнический завод",
@@ -89584,6 +89614,22 @@
   "v": 3,
   "checked_at": "2026-11-03T18:45:16+00:00"
  },
+ "kokshetau:лосось 1": {
+  "name": "Лосось №1",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T17:43:42+00:00",
+  "instagram": "losos1_kokshetau",
+  "website": "https://losos1.kz/",
+  "source": "https://2gis.kz/kokshetau/firm/70000001090726288",
+  "avatar_checked_at": "2026-12-09T17:43:43+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "a0f1a0fbee4e5627.jpg",
+  "avatar_source": "website"
+ },
  "kokshetau:максим максим": {
   "name": "Максим Максим",
   "city": "kokshetau",
@@ -89620,6 +89666,13 @@
   "checked_at": "2026-12-07T04:43:32+00:00",
   "instagram": "molokosadovoe",
   "source": "https://2gis.kz/kokshetau/firm/70000001035045060"
+ },
+ "kokshetau:мята": {
+  "name": "Мята",
+  "city": "kokshetau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T17:43:42+00:00"
  },
  "kokshetau:нурабаева и б": {
   "name": "Нурабаева И.Б.",
@@ -89722,6 +89775,19 @@
   "v": 3,
   "checked_at": "2026-11-19T05:44:05+00:00"
  },
+ "kokshetau:сдэк": {
+  "name": "СДЭК",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T17:43:42+00:00",
+  "website": "https://cdek.kz/",
+  "source": "https://2gis.kz/kokshetau/firm/70000001075899080",
+  "avatar_checked_at": "2026-12-09T17:43:43+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kokshetau:сей нар": {
   "name": "Сей-Нар",
   "city": "kokshetau",
@@ -89735,6 +89801,24 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T04:43:59+00:00"
+ },
+ "kokshetau:семейный": {
+  "name": "Семейный",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T17:43:42+00:00",
+  "instagram": "semeiniy.kz",
+  "telegram": "trcsemeiniy",
+  "website": "https://www.semeiniy.kz/",
+  "source": "https://2gis.kz/kokshetau/firm/70000001101980959",
+  "avatar_checked_at": "2026-12-09T17:43:43+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "706fac89ac35ada8.jpg",
+  "avatar_source": "telegram"
  },
  "kokshetau:сеть магазинов цифровой и бытовой техники днс казахстан": {
   "name": "Сеть магазинов цифровой и бытовой техники ДНС КАЗАХСТАН",
@@ -93062,6 +93146,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kostanay:парусимова": {
+  "name": "ИП ПАРУСИМОВА",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T17:43:42+00:00"
  },
  "kostanay:пастушенко н н": {
   "name": "Пастушенко Н.Н.",
@@ -98039,7 +98130,7 @@
   "instagram": "toraighyrov.university",
   "website": "https://tou.edu.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018654542",
-  "avatar_checked_at": "2026-12-02T16:44:50+00:00",
+  "avatar_checked_at": "2026-12-09T17:43:43+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -115696,6 +115787,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-29T04:44:51+00:00"
+ },
+ "ust-kamenogorsk:express print ип литвинко": {
+  "name": "Express Print (ИП Литвинко)",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T17:43:42+00:00",
+  "instagram": "expressprint_uka",
+  "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001057019564"
  },
  "ust-kamenogorsk:filuet kazakhstan": {
   "name": "Filuet Kazakhstan",

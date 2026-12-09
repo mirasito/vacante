@@ -2014,6 +2014,13 @@
   "v": 3,
   "checked_at": "2026-10-28T09:43:33+00:00"
  },
+ "aktau:арс": {
+  "name": "Арс",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00"
+ },
  "aktau:аружан": {
   "name": "Аружан",
   "city": "aktau",
@@ -4025,6 +4032,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T03:43:44+00:00"
+ },
+ "aktobe:altynex company": {
+  "name": "AltynEx Company",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00",
+  "instagram": "altynex_company",
+  "website": "http://altynex.com/",
+  "source": "https://2gis.kz/aktobe/firm/70000001032535752",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "aktobe:amsterdam boutiqe hotel": {
   "name": "Amsterdam Boutiqe Hotel",
@@ -6310,7 +6331,7 @@
   "instagram": "ilek_hotel_aktobee",
   "website": "http://ilek.kz/",
   "source": "https://2gis.kz/aktobe/firm/70000001032411062",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -10379,7 +10400,7 @@
   "instagram": "atp.logistics",
   "website": "https://atpgroup.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001083911240",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -12243,6 +12264,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:bêrit": {
+  "name": "Bêrit",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00"
  },
  "almaty:c9 store": {
   "name": "C9 Store",
@@ -16485,6 +16513,13 @@
   "avatar": "57d06cca7d4b49f2.jpg",
   "avatar_source": "website"
  },
+ "almaty:global hr kz": {
+  "name": "GLOBAL HR kz",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00"
+ },
  "almaty:global mart": {
   "name": "GLOBAL MART",
   "city": "almaty",
@@ -18596,6 +18631,13 @@
   "v": 3,
   "checked_at": "2026-11-07T18:44:51+00:00"
  },
+ "almaty:itour": {
+  "name": "iTour",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00"
+ },
  "almaty:itsmartkazakhstan": {
   "name": "iTSmartKazakhstan",
   "city": "almaty",
@@ -18853,7 +18895,7 @@
   "instagram": "jetpay.kz",
   "website": "http://jetpay.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001051350520",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -21860,6 +21902,13 @@
   "avatar": "1c7ba9336c7ad92b.jpg",
   "avatar_source": "website"
  },
+ "almaty:medlinc consulting": {
+  "name": "MedLinc Consulting",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00"
+ },
  "almaty:medteka": {
   "name": "Medteka",
   "city": "almaty",
@@ -23506,7 +23555,7 @@
   "instagram": "nayada_almaty",
   "website": "http://www.nayada.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000788935",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -36981,7 +37030,7 @@
   "instagram": "zamenamasla.kz",
   "website": "http://www.zamenamasla.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001040606711",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -41010,6 +41059,13 @@
   ],
   "avatar": "51f8651468257c72.jpg",
   "avatar_source": "website"
+ },
+ "almaty:метал кз": {
+  "name": "Метал.кз",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00"
  },
  "almaty:металл профиль казахстан": {
   "name": "Металл Профиль - Казахстан",
@@ -46661,6 +46717,19 @@
   "v": 3,
   "checked_at": "2026-11-07T15:44:26+00:00"
  },
+ "almaty:торгово промышленный банк китая в городе алматы icbc": {
+  "name": "Торгово-промышленный Банк Китая в городе Алматы ICBC",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00",
+  "website": "https://kz.icbc.com.cn/",
+  "source": "https://kz.icbc.com.cn/en/column/1438058394388152460.html",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:торговый дом astana motors almaty": {
   "name": "ТОРГОВЫЙ ДОМ ASTANA MOTORS ALMATY",
   "city": "almaty",
@@ -49575,6 +49644,20 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-04T09:43:22+00:00"
+ },
+ "astana:7life 7лайф": {
+  "name": "7Life (7Лайф)",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00",
+  "instagram": "7life_kz",
+  "website": "https://7life.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001031937375",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:8 ка": {
   "name": "8-КА",
@@ -53755,7 +53838,7 @@
   "instagram": "etalon_holding",
   "website": "https://etalon-holding.kz/",
   "source": "https://2gis.kz/astana/firm/70000001027608111",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -54592,7 +54675,7 @@
   "instagram": "global_coffee_astana",
   "website": "https://globalcoffee.info/",
   "source": "https://2gis.kz/astana/firm/70000001115188858",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -58570,6 +58653,15 @@
   "v": 3,
   "checked_at": "2026-10-31T07:43:27+00:00"
  },
+ "astana:natural hair kz": {
+  "name": "Natural Hair KZ",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00",
+  "instagram": "natural_hair_kz",
+  "source": "https://2gis.kz/astana/firm/70000001034690935"
+ },
  "astana:naturalia": {
   "name": "Naturalia",
   "city": "astana",
@@ -59819,6 +59911,13 @@
   "checked_at": "2026-12-04T11:45:39+00:00",
   "instagram": "prodomkz",
   "source": "https://2gis.kz/astana/firm/70000001093975285"
+ },
+ "astana:profdent ast": {
+  "name": "PROFDENT AST",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00"
  },
  "astana:proff time": {
   "name": "PROFF TIME",
@@ -62772,7 +62871,7 @@
   "instagram": "tumar.group.astana",
   "website": "https://tumar-group.kz/",
   "source": "https://2gis.kz/astana/firm/70000001102633355",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70789,6 +70888,22 @@
    "website"
   ]
  },
+ "astana:медицинский центр iclinic": {
+  "name": "МЕДИЦИНСКИЙ ЦЕНТР ICLINIC",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00",
+  "instagram": "iclinic_astana",
+  "website": "http://iclinic.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001035014134",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "f6805255dcede5da.jpg",
+  "avatar_source": "website"
+ },
  "astana:медицинский центр unimed+": {
   "name": "Медицинский центр Unimed+",
   "city": "astana",
@@ -74768,7 +74883,7 @@
   "checked_at": "2026-11-11T04:44:03+00:00",
   "website": "https://www.teraline-telecom.net/",
   "source": "https://2gis.kz/astana/firm/70000001028908983",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -78804,6 +78919,13 @@
   "v": 3,
   "checked_at": "2026-12-02T21:45:28+00:00"
  },
+ "atyrau:pragma plus": {
+  "name": "Pragma Plus",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00"
+ },
  "atyrau:prima distribution": {
   "name": "Prima Distribution",
   "city": "atyrau",
@@ -80745,6 +80867,20 @@
   "checked_at": "2026-11-25T13:42:54+00:00",
   "instagram": "romeo__atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001102987292"
+ },
+ "atyrau:торгово развлекательный центр тамаша": {
+  "name": "Торгово-развлекательный центр Тамаша",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00",
+  "instagram": "tamasha_atyrau",
+  "website": "http://tamasha-center.kz/",
+  "source": "https://2gis.kz/atyrau/firm/70000001034846988",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "atyrau:торлайн": {
   "name": "ТорЛайн",
@@ -86009,7 +86145,7 @@
   "instagram": "ostin.kz",
   "website": "http://ostin.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001043732206",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -87947,6 +88083,21 @@
   "instagram": "terragd.kz",
   "source": "https://2gis.kz/kokshetau/firm/70000001060632668"
  },
+ "kokshetau:tez medikal": {
+  "name": "Tez Medikal",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00",
+  "website": "http://tezmedical.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001102827864",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "9114d465c46dc43b.jpg",
+  "avatar_source": "website"
+ },
  "kokshetau:tops group": {
   "name": "TOPS GROUP",
   "city": "kokshetau",
@@ -88738,7 +88889,7 @@
   "instagram": "tssp.kz",
   "website": "http://tssp.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001061960966",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -88914,7 +89065,7 @@
   "checked_at": "2026-11-18T05:44:46+00:00",
   "website": "https://podshipniki.otan2030.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001040348170",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -93365,6 +93516,21 @@
    "website"
   ]
  },
+ "kyzylorda:детский мир казахстан": {
+  "name": "Детский мир - Казахстан",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00",
+  "website": "http://detmir.kz/",
+  "source": "https://2gis.kz/kyzylorda/firm/70000001062409008",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "11c4f45cfbc38dbe.jpg",
+  "avatar_source": "website"
+ },
  "kyzylorda:достык": {
   "name": "Достык",
   "city": "kyzylorda",
@@ -93549,7 +93715,7 @@
   "checked_at": "2026-11-25T05:44:13+00:00",
   "website": "http://www.kdr.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001111570615",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -95957,6 +96123,22 @@
   "v": 3,
   "checked_at": "2026-11-14T05:42:43+00:00"
  },
+ "pavlodar:некоммерческое акционерное общество торайгыров университет": {
+  "name": "Некоммерческое акционерное общество Торайгыров университет",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00",
+  "instagram": "toraighyrov.university",
+  "website": "http://tou.edu.kz/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001018654542",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "51cd55d3e5db4694.jpg",
+  "avatar_source": "website"
+ },
  "pavlodar:омурзаков": {
   "name": "Омурзаков",
   "city": "pavlodar",
@@ -96762,7 +96944,7 @@
   "instagram": "stalnoy_soyuz",
   "website": "http://stalsoyuz.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018635482",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -99532,7 +99714,7 @@
   "checked_at": "2026-11-18T05:44:46+00:00",
   "website": "https://www.eurasia-agro-semey.com/",
   "source": "https://2gis.kz/semej/firm/70000001113174900",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -104924,6 +105106,13 @@
   "v": 3,
   "checked_at": "2026-11-13T10:43:49+00:00"
  },
+ "shymkent:turkistan": {
+  "name": "TURKISTAN",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00"
+ },
  "shymkent:tvin kazakhstan твин казахстан": {
   "name": "TVIN KAZAKHSTAN (ТВИН КАЗАХСТАН)",
   "city": "shymkent",
@@ -106634,6 +106823,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-04T12:46:20+00:00"
+ },
+ "shymkent:омаров": {
+  "name": "Омаров",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00"
  },
  "shymkent:омыртқа орталығы 1": {
   "name": "Омыртқа орталығы #1",
@@ -110261,7 +110457,7 @@
   "checked_at": "2026-12-02T06:45:02+00:00",
   "website": "https://fix-price.kz/",
   "source": "https://2gis.kz/turkestan/firm/70000001059642320",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -112630,7 +112826,7 @@
   "checked_at": "2026-11-25T05:44:13+00:00",
   "website": "http://kublei.kz/",
   "source": "https://2gis.kz/uralsk/firm/70000001024992749",
-  "avatar_checked_at": "2026-12-02T06:45:03+00:00",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113609,6 +113805,19 @@
   ],
   "avatar": "284728b27f64d079.jpg",
   "avatar_source": "website"
+ },
+ "ust-kamenogorsk:als казгеохимия": {
+  "name": "ALS Казгеохимия",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T07:45:25+00:00",
+  "website": "https://alsglobal.com/",
+  "source": "https://2gis.kz/kostanay/firm/70000001091829303",
+  "avatar_checked_at": "2026-12-09T07:45:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "ust-kamenogorsk:altai mai": {
   "name": "ALTAI MAI",

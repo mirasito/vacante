@@ -38,29 +38,33 @@ export async function wakeUpdate(env, now = Date.now(), fetchFn = fetch) {
   return "dispatched";
 }
 
-// Утренние workflow: ролики и черновик поста для модераторов. Расписание GitHub их пропускало целиком
-// (16.11.2026 не пришло ни то, ни другое), поэтому расписания у них нет: запускает только этот будильник.
-// Первый тик после 7:20 по Казахстану (02:20 UTC), один раз в день; если тик сорвался, догоняет до полудня.
-export const DAILY = ["video.yml", "draft.yml"];
-const DAILY_FROM = 2 * 60 + 20; // минут от полуночи UTC
+// Утренние workflow: ролики, черновик поста и мультик дня для модераторов. Расписание GitHub их пропускало
+// целиком (16.11.2026 не пришло ни то, ни другое; 09.12 мультик в 8:20 не запустился), поэтому расписания
+// у них нет: запускает только этот будильник. Каждый — с первого тика после своего часа (from, минут от
+// полуночи UTC), один раз в день; если тик сорвался, догоняет до полудня по Казахстану.
+export const DAILY = [
+  { workflow: "video.yml", from: 2 * 60 + 20 }, // 7:20 по Казахстану
+  { workflow: "draft.yml", from: 2 * 60 + 20 },
+  { workflow: "cartoon-daily.yml", from: 3 * 60 + 20 }, // 8:20: мультик дня приходит к ~8:50
+];
 const DAILY_UNTIL = 7 * 60; // 12:00 по Казахстану: позже утренние ролики уже не нужны
 
 export async function wakeDaily(env, now = Date.now(), fetchFn = fetch) {
   if (!env.GH_DISPATCH_TOKEN) return "no-token";
   const at = new Date(now);
   const minutes = at.getUTCHours() * 60 + at.getUTCMinutes();
-  const due = minutes >= DAILY_FROM && minutes < DAILY_UNTIL;
   const today = Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate());
   const { headers } = github(env);
   const out = {};
-  for (const workflow of DAILY) {
-    if (!due) {
+  for (const { workflow, from } of DAILY) {
+    if (minutes < from || minutes >= DAILY_UNTIL) {
       out[workflow] = "not-due";
       continue;
     }
     const api = `https://api.github.com/repos/${env.GITHUB_REPO}/actions/workflows/${workflow}`;
     try {
-      const runs = await fetchFn(`${api}/runs?per_page=1`, { headers });
+      // только main: сборки мультика на рабочих ветках (push) не значат, что сегодня его уже отправили
+      const runs = await fetchFn(`${api}/runs?per_page=1&branch=main`, { headers });
       if (!runs.ok) throw new Error(`GitHub runs: ${runs.status}`);
       const last = (await runs.json()).workflow_runs?.[0];
       if (last && Date.parse(last.created_at) >= today) {

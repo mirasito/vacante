@@ -1927,6 +1927,20 @@
   "instagram": "alya_market38",
   "source": "https://2gis.kz/aktau/firm/70000001110714428"
  },
+ "aktau:алма телекоммуникейшнс казахстан almaplus": {
+  "name": "Алма Телекоммуникейшнс Казахстан (almaPLUS)",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00",
+  "instagram": "alma__plus",
+  "website": "https://www.alma.plus/",
+  "source": "https://2gis.kz/aktau/firm/70000001028605371",
+  "avatar_checked_at": "2026-12-09T11:44:21+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "aktau:алтын ана": {
   "name": "алтын ана",
   "city": "aktau",
@@ -2319,6 +2333,13 @@
   ],
   "avatar": "0c19fb43d40aa811.jpg",
   "avatar_source": "website"
+ },
+ "aktau:горина к": {
+  "name": "ГОРИНА К",
+  "city": "aktau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
  },
  "aktau:гранд авеню": {
   "name": "Гранд Авеню",
@@ -6744,6 +6765,13 @@
   "checked_at": "2026-11-05T15:45:29+00:00",
   "instagram": "nurdaulet_td",
   "source": "https://2gis.kz/aktobe/firm/70000001032174444"
+ },
+ "aktobe:нуркасов алымжан омарович": {
+  "name": "НУРКАСОВ АЛЫМЖАН ОМАРОВИЧ",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
  },
  "aktobe:обеды": {
   "name": "Обеды",
@@ -14705,6 +14733,13 @@
   "v": 3,
   "checked_at": "2026-11-05T13:44:20+00:00"
  },
+ "almaty:elite dent элита дент": {
+  "name": "ELITE-DENT (ЭЛИТА-ДЕНТ)",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
+ },
  "almaty:elite personnel": {
   "name": "Elite personnel",
   "city": "almaty",
@@ -16962,6 +16997,13 @@
   "v": 3,
   "checked_at": "2026-11-10T02:45:03+00:00"
  },
+ "almaty:green park build": {
+  "name": "Green Park Build",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
+ },
  "almaty:green target": {
   "name": "Green TARGET",
   "city": "almaty",
@@ -17946,6 +17988,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T14:43:47+00:00"
+ },
+ "almaty:iclean": {
+  "name": "ICLEAN",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00",
+  "instagram": "iclean.kz",
+  "website": "https://iclean.com.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001029770306",
+  "avatar_checked_at": "2026-12-09T11:44:21+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "874455deb128cad8.jpg",
+  "avatar_source": "website"
  },
  "almaty:ideasbox": {
   "name": "Ideasbox",
@@ -19384,6 +19442,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-25T14:43:09+00:00"
+ },
+ "almaty:kaz thai corp каз тай корп": {
+  "name": "KAZ THAI CORP (КАЗ ТАЙ КОРП)",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
  },
  "almaty:kazaisystems": {
   "name": "KAZAISYSTEMS",
@@ -28909,6 +28974,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-22T07:42:58+00:00"
+ },
+ "almaty:tgb": {
+  "name": "TGB",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
  },
  "almaty:tgl kaz logistics тиджиэл каз логистикс": {
   "name": "TGL KAZ LOGISTICS (ТИДЖИЭЛ КАЗ ЛОГИСТИКС)",
@@ -55032,6 +55104,13 @@
   "instagram": "gold888_astana",
   "source": "https://2gis.kz/astana/firm/70000001068039243"
  },
+ "astana:gold star service": {
+  "name": "Gold Star Service",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
+ },
  "astana:golden doe": {
   "name": "Golden Doe",
   "city": "astana",
@@ -60734,6 +60813,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-13T05:44:11+00:00"
+ },
+ "astana:ramen mart": {
+  "name": "Ramen Mart",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00",
+  "instagram": "ramen_mart",
+  "source": "https://2gis.kz/astana/firm/70000001081868418"
  },
  "astana:rami": {
   "name": "RAMI",
@@ -76828,6 +76916,13 @@
   "v": 3,
   "checked_at": "2026-11-08T09:44:27+00:00"
  },
+ "astana:центр хк": {
+  "name": "ЦЕНТР ХК",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
+ },
  "astana:центр элит нс": {
   "name": "ЦЕНТР ЭЛИТ НС",
   "city": "astana",
@@ -81811,6 +81906,13 @@
   "v": 3,
   "checked_at": "2026-10-28T13:48:16+00:00"
  },
+ "karaganda:armánda logistics": {
+  "name": "Armánda Logistics",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
+ },
  "karaganda:arthall zhi haz": {
   "name": "ARTHALL ZHİHAZ",
   "city": "karaganda",
@@ -82488,6 +82590,13 @@
   ],
   "avatar": "b2015f15aff7b202.jpg",
   "avatar_source": "website"
+ },
+ "karaganda:excalibur corporation": {
+  "name": "EXCALIBUR Corporation",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
  },
  "karaganda:explosion solutions": {
   "name": "Explosion Solutions",
@@ -91616,6 +91725,13 @@
   "v": 3,
   "checked_at": "2026-12-02T17:44:46+00:00"
  },
+ "kostanay:индивидуальный предприниматель усманкулов": {
+  "name": "Индивидуальный предприниматель Усманкулов",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
+ },
  "kostanay:инжу kst": {
   "name": "Инжу KST",
   "city": "kostanay",
@@ -97034,6 +97150,13 @@
   "v": 3,
   "checked_at": "2026-11-11T18:43:31+00:00"
  },
+ "pavlodar:север": {
+  "name": "ИП Север",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
+ },
  "pavlodar:секвойя сервис": {
   "name": "СЕКВОЙЯ СЕРВИС",
   "city": "pavlodar",
@@ -97068,6 +97191,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "pavlodar:сибирский лес": {
+  "name": "Сибирский Лес",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
  },
  "pavlodar:слп инвестмент": {
   "name": "СЛП Инвестмент",
@@ -99555,6 +99685,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-04T05:44:16+00:00"
+ },
+ "petropavlovsk:супермаркет северный": {
+  "name": "Супермаркет Северный",
+  "city": "petropavlovsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00",
+  "instagram": "severnyi.kz",
+  "source": "https://2gis.kz/petropavlovsk/firm/70000001081602936"
  },
  "petropavlovsk:типография принта ип сигмаарт": {
   "name": "Типография ПРИНТА (ИП СигмаАрт)",
@@ -102058,6 +102197,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-14T18:42:32+00:00"
+ },
+ "semey:продар": {
+  "name": "ТОО ПроДар",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
  },
  "semey:промстрой": {
   "name": "Промстрой",
@@ -110189,6 +110335,13 @@
   "v": 3,
   "checked_at": "2026-12-02T22:45:05+00:00"
  },
+ "taraz:мясокомбинат аби": {
+  "name": "Мясокомбинат АБИ",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
+ },
  "taraz:мята platinum лаундж бар": {
   "name": "Мята Platinum, лаундж-бар",
   "city": "taraz",
@@ -116694,6 +116847,13 @@
   ],
   "avatar": "5dd8faa21b99bdc3.jpg",
   "avatar_source": "website"
+ },
+ "ust-kamenogorsk:кс рнп": {
+  "name": "КС РНП",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T11:44:19+00:00"
  },
  "ust-kamenogorsk:курмыш лтд": {
   "name": "курмыш лтд",

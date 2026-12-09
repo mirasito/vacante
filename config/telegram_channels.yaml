@@ -94,6 +94,18 @@ channels:
   - {username: rabota4semey, city: semey}
   - {username: rabota4kostanay, city: kostanay}
 
+  # Добавлены 08.12.2026 для городов, где в своём канале выходило 1–6 постов в день вместо ~15: в Кызылорде,
+  # Кокшетау и Талдыкоргане не было ни одного Telegram-источника, только hh.kz. Проверены по открытому превью
+  # t.me/s: у всех свежие посты с телефоном работодателя, пробный разбор принял 26 из 27 постов.
+  - {username: rabota4qyzylorda, city: kyzylorda}  # та же сеть poiskraboty.kz, ~10 постов в день
+  - {username: rabota_sko, city: petropavlovsk}  # «Работа Петропавловск», 3,5 тыс. подписчиков, ~10 постов в день
+  - {username: kokshetauwork, city: kokshetau}  # «Ярмарка вакансий Кокшетау», 5,8 тыс., 1–2 поста в день
+  # Та же сеть «Ярмарка вакансий», что и almaty_rabota01, в городах побольше: 1–2 поста в день
+  - {username: pavlodar_rabota01, city: pavlodar}
+  - {username: karagandawork, city: karaganda}
+  # Для Талдыкоргана и Туркестана живых публичных каналов с вакансиями не нашли (08.12.2026): rabota_taldykorgan,
+  # tdk_rabota и похожие молчат с 2018–2023, вакансии города живут в Instagram и WhatsApp.
+
   # Городские доски объявлений, где много вакансий. Продажи, аренду и услуги разбор отсеивает сам.
   - {username: vakankz, city: null, enabled: false}
   - {username: vacankz1, city: astana, enabled: false}

@@ -67,7 +67,7 @@ jobs:
             ("::notice title=WhatsApp::" + .whatsapp.state + (if .whatsapp.reason != "" then " (\(.whatsapp.reason))" else "" end)
               + (if .whatsapp.me != "" then "; номер …\(.whatsapp.me)" else "" end)
               + "; ограничение: " + (if .whatsapp.restricted.active then "ДА" + (if .whatsapp.restricted.ends then " до \(.whatsapp.restricted.ends)" else "" end) else "нет" end)
-              + "; квота новых чатов: " + (if .whatsapp.quota.total then "\(.whatsapp.quota.used // 0)/\(.whatsapp.quota.total)" else "?" end)),
+              + "; квота новых чатов: " + (if .whatsapp.quota then "\(.whatsapp.quota.used // 0)/\(.whatsapp.quota.total // 0)" + (if .whatsapp.quota.status then " (\(.whatsapp.quota.status))" else "" end) else "?" end)),
             ("::notice title=Рассылка::" + (if .paused then "на паузе (\(.pause_reason))" else "идёт" end)
               + "; сегодня ушло \(.sent_today) из \(.daily); в очереди \(.queued); следующее не раньше \(.next_at // "—")"),
             "::notice title=Чаты::всего \(.chats); ответили \(.answered); ждут ответа \(.waiting); просили не писать \(.stopped)"

@@ -4,8 +4,8 @@
 //   POST /pair   — начать привязку (QR-коды уходят серверу событиями);
 //   POST /send   — отправить текст { phone, text, first };
 //   POST /logout — отвязать устройство.
-// События (QR, состояние, сообщения из чатов с работодателями) служба отправляет серверу на
-// /internal/wa/event, список номеров этих чатов берёт у него же (/internal/wa/allow) раз в минуту.
+// События (QR, состояние, сообщения личных чатов) служба отправляет серверу на /internal/wa/event;
+// пока сервер недоступен, они ждут в очереди и уходят повторно.
 import { timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 
@@ -56,20 +56,6 @@ function emit(ev: WaEvent) {
 
 const wa = new WaClient({ dir: DIR, emit });
 
-async function refreshAllow() {
-  try {
-    const res = await fetch(`${API}/internal/wa/allow`, { headers: auth, signal: AbortSignal.timeout(15_000) });
-    if (!res.ok) throw new Error(`сервер ответил ${res.status}`);
-    const data = (await res.json()) as { phones?: unknown };
-    const phones = Array.isArray(data.phones) ? data.phones.map((p) => normalizePhone(String(p))).filter((p): p is string => !!p) : [];
-    wa.allow = new Set(phones);
-    return true;
-  } catch (err) {
-    console.warn(`whatsapp: список чатов не обновился: ${(err as Error).message}`);
-    return false;
-  }
-}
-
 function sameKey(header: string | undefined) {
   const given = Buffer.from(/^Bearer (.+)$/.exec(header ?? "")?.[1] ?? "");
   const want = Buffer.from(KEY);
@@ -101,7 +87,6 @@ function status() {
     me: wa.me,
     restricted: wa.restricted,
     quota: wa.quota,
-    chats: wa.allow.size,
   };
 }
 
@@ -141,9 +126,6 @@ const server = createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => console.log(`vacante-wa слушает ${HOST}:${PORT}`));
 
-// Сначала список чатов, потом соединение: иначе первые сообщения после запуска пропустим
-for (let i = 0; i < 30 && !(await refreshAllow()); i++) await new Promise((r) => setTimeout(r, 2_000));
-setInterval(() => void refreshAllow(), 60_000).unref();
 // Ограничение и квоту WhatsApp иногда меняет без уведомления: перепроверяем раз в полчаса
 setInterval(() => void wa.refreshLimits(), 30 * 60_000).unref();
 await wa.start();

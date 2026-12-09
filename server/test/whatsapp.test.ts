@@ -76,16 +76,29 @@ async function setup() {
   return { s, wa, calls, event, queue, manage, tick, toMiras, move: (ms: number) => void (clock += ms), at: (ms: number) => void (clock = ms) };
 }
 
-test("служба: только со своим ключом; список номеров — только наши чаты", async () => {
+test("служба: только со своим ключом; написал кто угодно — чат с именем из профиля ждёт ассистента", async () => {
   const t = await setup();
   assert.equal((await t.event({ type: "state", state: "open" }, internal)).status, 403);
-  assert.equal((await t.s.call("GET", "/internal/wa/allow", { headers: internal })).status, 403);
-  assert.deepEqual((await t.s.call("GET", "/internal/wa/allow", { headers: service })).json, { phones: [] });
-  await t.queue({ messages: [{ vacancy: "rabota4almaty-7141", phone: PHONE, text: "Здравствуйте!" }] });
-  assert.deepEqual((await t.s.call("GET", "/internal/wa/allow", { headers: service })).json, { phones: [PHONE] });
-  // Сообщение из чужого чата не сохраняется, даже если служба его прислала
-  await t.event({ type: "message", phone: OTHER, id: "X1", text: "личное", at: new Date(MORNING).toISOString() });
-  assert.equal(t.s.db.prepare("SELECT COUNT(*) AS n FROM wa_messages").get()!.n, 0);
+  assert.equal((await t.event({ type: "message", phone: OTHER, id: "X0", text: "Здравствуйте" }, internal)).status, 403);
+  // Человек сам написал на номер: заводим чат, имя из профиля WhatsApp
+  await t.event({ type: "message", phone: OTHER, id: "X1", name: "  Айдана\n Кафе ", text: "Здравствуйте, есть работа официанткой?" });
+  let chat = t.s.db.prepare("SELECT * FROM wa_chats WHERE phone = ?").get(OTHER)!;
+  assert.equal(chat.label, "Айдана Кафе");
+  assert.equal(chat.waiting, 1);
+  // «Нет» в чате, который начали не мы, — обычный ответ, а не отказ от наших писем
+  await t.event({ type: "message", phone: OTHER, id: "X2", text: "нет" });
+  chat = t.s.db.prepare("SELECT * FROM wa_chats WHERE phone = ?").get(OTHER)!;
+  assert.equal(chat.stopped_at, null);
+  assert.equal(chat.waiting, 1);
+  const agent = newKeyPair();
+  const r = await t.s.call("POST", "/internal/business/inbox", { headers: internal, body: { key: agent.publicKey } });
+  const [conv] = open<{ chats: { employer: string; we_wrote_first: boolean; messages: { from: string }[] }[] }>(r.json.box, agent.privateKey).chats;
+  assert.equal(conv!.employer, "Айдана Кафе");
+  assert.equal(conv!.we_wrote_first, false);
+  assert.deepEqual(conv!.messages.map((m) => m.from), ["client", "client"]);
+  // Правка и удаление в незнакомом чате новый чат не заводят
+  await t.event({ type: "edit", phone: "77050000000", id: "Y1", text: "x" });
+  assert.equal(t.s.db.prepare("SELECT COUNT(*) AS n FROM wa_chats").get()!.n, 1);
 });
 
 test("очередь: номер только из объявления этой вакансии и один раз", async () => {
@@ -122,24 +135,25 @@ test("рассылка: по одному письму с паузой, днём
   assert.equal(await t.tick(), "sent");
   assert.deepEqual(t.wa.sent[0], { phone: "77010000000", text: "Письмо 0", first: true });
   assert.equal(await t.tick(), "wait");
-  t.move(24 * MIN);
+  t.move(19 * MIN);
   assert.equal(await t.tick(), "wait");
-  t.move(12 * MIN);
+  t.move(22 * MIN);
   assert.equal(await t.tick(), "sent");
   // Вечером после 20:00 и ночью не пишем
   t.at(Date.parse("2026-12-09T15:01:00Z"));
   assert.equal(await t.tick(), "night");
   t.at(Date.parse("2026-12-09T23:00:00Z"));
   assert.equal(await t.tick(), "night");
-  // Следующий день по минутам с 10:00 до 20:00: паузы не короче 25 минут, писем не больше 20
+  // Следующий день по минутам с 10:00 до 20:00: паузы случайные, не короче 20 минут, писем не больше 20
   t.at(Date.parse("2026-12-10T05:00:00Z"));
   const times: number[] = [];
   for (let i = 0; i < 600; i++) {
     if ((await t.tick()) === "sent") times.push(i);
     t.move(MIN);
   }
-  assert.ok(times.length >= 17 && times.length <= DAILY, `писем за день: ${times.length}`);
-  assert.ok(times.every((m, i) => i === 0 || m - times[i - 1]! >= 25), `паузы: ${times.join(",")}`);
+  assert.ok(times.length >= 15 && times.length <= DAILY, `писем за день: ${times.length}`);
+  assert.ok(times.every((m, i) => i === 0 || m - times[i - 1]! >= 20), `паузы: ${times.join(",")}`);
+  assert.ok(new Set(times.slice(1).map((m, i) => m - times[i]!)).size > 1, `паузы одинаковые: ${times.join(",")}`);
   // Двадцать уже ушло — больше в этот день не пишем
   t.at(Date.parse("2026-12-11T05:00:00Z"));
   t.s.db.prepare("UPDATE wa_outbox SET sent_at = ? WHERE status = 'sent'").run("2026-12-11T05:00:00Z");
@@ -261,7 +275,7 @@ test("чаты, начатые раньше из WhatsApp Web: номер по �
     ],
   });
   assert.deepEqual(r.json.results.map((x: { status: string }) => x.status), ["known", "stopped", "skipped"]);
-  assert.deepEqual((await t.s.call("GET", "/internal/wa/allow", { headers: service })).json.phones, [PHONE, OTHER]);
+  assert.equal(t.s.db.prepare("SELECT COUNT(*) AS n FROM wa_chats").get()!.n, 2);
   // Им первое письмо больше не уходит
   const q = await t.queue({ messages: [{ vacancy: "rabota4almaty-7141", phone: PHONE, text: "Письмо" }] });
   assert.match(q.json.results[0].reason, /уже писали/);

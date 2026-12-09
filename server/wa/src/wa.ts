@@ -3,8 +3,8 @@
 // Что делает:
 // - привязка: по запросу сервера (/pair) показывает QR-код; сервер присылает его картинкой в Telegram;
 // - после привязки держит соединение и переподключается сам; отвязали на телефоне — стирает ключи;
-// - пропускает дальше только сообщения из личных чатов с номерами из списка allow (работодатели, которым
-//   мы писали). Остальные чаты, группы, статусы и каналы не читаются дальше этого файла и нигде не хранятся;
+// - пропускает дальше сообщения всех личных чатов (Мирас 09.12: «читай все чаты и отвечай везде где пишут,
+//   все это официально твой аккаунт теперь»). Группы, статусы и каналы не читаются дальше этого файла;
 // - не загружает историю чатов, не показывается «в сети» (чтобы телефон получал уведомления как раньше)
 //   и не ставит отметку «прочитано»;
 // - знает, ограничил ли WhatsApp номер (reachoutTimeLock) и сколько новых чатов ещё можно начать (квота).
@@ -26,7 +26,7 @@ import {
 } from "baileys";
 import QRCode from "qrcode";
 
-import { parse, phoneOfJid, typingMs, type WaContent } from "./messages.ts";
+import { parse, phoneOfJid, quotaSpent, typingMs, type WaContent } from "./messages.ts";
 
 export type WaState = "idle" | "pairing" | "connecting" | "open" | "stopped";
 
@@ -42,6 +42,8 @@ export interface Quota {
   total?: number;
   used?: number;
   ends?: string;
+  /** capping_status: NONE — ограничения нет, FIRST_WARNING / SECOND_WARNING — предупреждения, CAPPED — квота кончилась */
+  status?: string;
   at: string;
 }
 
@@ -49,7 +51,7 @@ export type WaEvent =
   | { type: "state"; state: WaState; reason?: string; me?: string }
   | { type: "qr"; png: string; n: number }
   | { type: "limits"; restricted: Restriction; quota: Quota | null }
-  | { type: "message"; phone: string; id: string; from_me: boolean; kind: string; text: string; at: string }
+  | { type: "message"; phone: string; id: string; from_me: boolean; kind: string; text: string; at: string; name?: string }
   | { type: "edit"; phone: string; id: string; kind: string; text: string; at: string }
   | { type: "delete"; phone: string; id: string; at: string };
 
@@ -108,7 +110,6 @@ export class WaClient {
   restricted: Restriction = { active: false };
   quota: Quota | null = null;
   /** Номера работодателей, чьи чаты мы читаем (только цифры). Остальные чаты пропускаем. */
-  allow = new Set<string>();
   since = iso(Date.now());
 
   private sock: WASocket | null = null;
@@ -280,13 +281,16 @@ export class WaClient {
   private async onMessage(sock: WASocket, m: WAMessage) {
     if (sock !== this.sock) return;
     const phone = await this.phoneOf(sock, m.key);
-    if (!phone || !this.allow.has(phone)) return; // чужой чат: дальше этой строки ничего не уходит
+    if (!phone) return; // группы, рассылки, каналы
     const parsed = parse(normalizeMessageContent(m.message) as WaContent | undefined);
     if (!parsed) return;
     const at = tsOf(m.messageTimestamp);
     if (parsed.type === "delete") this.opts.emit({ type: "delete", phone, id: parsed.target, at });
     else if (parsed.type === "edit") this.opts.emit({ type: "edit", phone, id: parsed.target, kind: parsed.kind, text: parsed.text, at });
-    else this.opts.emit({ type: "message", phone, id: m.key.id ?? "", from_me: !!m.key.fromMe, kind: parsed.kind, text: parsed.text, at });
+    else {
+      const name = !m.key.fromMe && typeof m.pushName === "string" ? m.pushName.trim().slice(0, 60) : "";
+      this.opts.emit({ type: "message", phone, id: m.key.id ?? "", from_me: !!m.key.fromMe, kind: parsed.kind, text: parsed.text, at, ...(name ? { name } : {}) });
+    }
   }
 
   /** Ограничение номера и квота новых чатов. Ошибку запроса не считаем ограничением. */
@@ -304,6 +308,7 @@ export class WaClient {
         ...(typeof c?.total_quota === "number" ? { total: c.total_quota } : {}),
         ...(typeof c?.used_quota === "number" ? { used: c.used_quota } : {}),
         ...(seconds(c?.cycle_end_timestamp) ? { ends: seconds(c?.cycle_end_timestamp)! } : {}),
+        ...(typeof c?.capping_status === "string" ? { status: c.capping_status } : {}),
         at: iso(Date.now()),
       };
     } catch (err) {
@@ -321,12 +326,11 @@ export class WaClient {
     if (!sock || this.state !== "open") throw new WaError("not_connected", "WhatsApp не подключён");
     if (firstMessage) await this.refreshLimits();
     if (this.restricted.active) throw new WaError("restricted", `WhatsApp ограничил номер${this.restricted.ends ? ` до ${this.restricted.ends}` : ""}`);
-    if (firstMessage && this.quota?.total !== undefined && (this.quota.used ?? 0) >= this.quota.total) {
+    if (firstMessage && quotaSpent(this.quota)) {
       throw new WaError("quota", "WhatsApp: квота новых чатов на этот цикл кончилась");
     }
     const [found] = (await sock.onWhatsApp(`${phone}@s.whatsapp.net`)) ?? [];
     if (!found?.exists) throw new WaError("not_on_whatsapp", "номера нет в WhatsApp");
-    this.allow.add(phone);
     let sent: WAMessage | undefined;
     try {
       await sock.sendPresenceUpdate("composing", found.jid).catch(() => undefined);

@@ -1,0 +1,23 @@
+{
+  "name": "vacante-wa",
+  "private": true,
+  "type": "module",
+  "description": "WhatsApp Мираса на сервере vacante: ответы работодателей, которым мы написали, и рассылка с интервалами",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "baileys": "7.2.0",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/qrcode": "1.5.6",
+    "typescript": "6.0.3"
+  }
+}

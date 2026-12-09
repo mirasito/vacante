@@ -1,0 +1,38 @@
+[Unit]
+Description=Vacante WhatsApp: номер Мираса как связанное устройство, только чаты с работодателями
+After=network-online.target vacante-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Свой пользователь: ключи WhatsApp лежат в его папке, сервер vacante-api до них не дотягивается
+User=vacante-wa
+Group=vacante-wa
+# WA_KEY — общий ключ со службой vacante-api (выкладка считает его из токена бота)
+EnvironmentFile=/etc/vacante/wa.env
+Environment=NODE_ENV=production WA_DIR=/var/lib/vacante-wa HOST=127.0.0.1 PORT=8091 API_URL=http://127.0.0.1:8080
+# Код службы release.sh кладёт в /opt/vacante/wa/<отпечаток> и переключает ссылку current
+WorkingDirectory=/opt/vacante/wa/current
+ExecStart=/usr/local/bin/node --disable-warning=ExperimentalWarning src/main.ts
+Restart=always
+# После падения не переподключаемся к WhatsApp чаще раза в полминуты
+RestartSec=30
+TimeoutStopSec=10
+MemoryMax=400M
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/vacante-wa
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictNamespaces=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

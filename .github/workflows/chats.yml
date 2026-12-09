@@ -1,4 +1,4 @@
-# Чаты @manager_vacante для ассистента (.claude/skills/answer-chats). Ассистент не может сам ходить на
+# Чаты @manager_vacante и WhatsApp Мираса с работодателями (server/src/whatsapp.ts) для ассистента (.claude/skills/answer-chats). Ассистент не может сам ходить на
 # api.vacante.kz, поэтому разговоры, которые ждут ответа, забирает этот workflow. Здесь всё видно публично,
 # поэтому сервер (server/src/business.ts) отдаёт их запечатанными одноразовым ключом ассистента (input key),
 # а ответы ассистент запечатывает ключом сервера (input replies). Ключ к серверу считается из токена бота,
@@ -66,8 +66,9 @@ jobs:
             exit 1
           fi
           count=$(jq '.count' inbox.json)
+          wa=$(jq '.whatsapp // 0' inbox.json)
           connected=$(jq -r 'if .connected then "да" else "нет" end' inbox.json)
-          echo "::notice title=Чаты::ждут ответа: $count; бот подключён: $connected; запуск: $GITHUB_RUN_ID"
+          echo "::notice title=Чаты::ждут ответа: $count (из них WhatsApp: $wa); бот подключён: $connected; запуск: $GITHUB_RUN_ID"
           [ "$count" -gt 0 ] || exit 0
           # Письмо в отдельную ветку из одного коммита: открыть его можно только закрытым ключом этого запуска ассистента
           mkdir box

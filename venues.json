@@ -12548,6 +12548,13 @@
   "v": 3,
   "checked_at": "2026-10-28T16:44:42+00:00"
  },
+ "almaty:ccg тоо коллекторское агентство": {
+  "name": "CCG, ТОО, коллекторское агентство",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
+ },
  "almaty:cdek analytics asia": {
   "name": "CDEK-Analytics Asia",
   "city": "almaty",
@@ -51648,6 +51655,21 @@
   "avatar": "5d0f1a668b9fd8ac.jpg",
   "avatar_source": "website"
  },
+ "astana:atomic shop": {
+  "name": "ATOMIC SHOP",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00",
+  "website": "https://atomic-shop.com/",
+  "source": "https://atomic-shop.com/pages/about-us",
+  "avatar_checked_at": "2026-12-09T16:44:38+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "4c1a5e105937216e.jpg",
+  "avatar_source": "website"
+ },
  "astana:attech": {
   "name": "ATTECH",
   "city": "astana",
@@ -89569,6 +89591,13 @@
   "v": 3,
   "checked_at": "2026-11-27T08:46:11+00:00"
  },
+ "kokshetau:масыгутов р р": {
+  "name": "Масыгутов Р.Р.",
+  "city": "kokshetau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
+ },
  "kokshetau:мирзаева г с": {
   "name": "Мирзаева Г.С.",
   "city": "kokshetau",
@@ -89734,6 +89763,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-16T12:44:10+00:00"
+ },
+ "kokshetau:солод": {
+  "name": "Солод",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00",
+  "instagram": "solod_kokshetau",
+  "source": "https://2gis.kz/kokshetau/firm/70000001113372109"
  },
  "kokshetau:спрейфорс": {
   "name": "Спрейфорс",
@@ -93172,6 +93210,13 @@
   "instagram": "itk_kostanay",
   "source": "https://2gis.kz/kostanaj/firm/70000001043875842"
  },
+ "kostanay:резникова": {
+  "name": "Резникова",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
+ },
  "kostanay:ремпуть 2015": {
   "name": "РемПуть 2015",
   "city": "kostanay",
@@ -94146,6 +94191,13 @@
   "v": 3,
   "checked_at": "2026-11-08T23:44:03+00:00"
  },
+ "kyzylorda:cnec сиэниси": {
+  "name": "CNEC (СиЭнИСи)",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
+ },
  "kyzylorda:common market corporation": {
   "name": "Common Market Corporation",
   "city": "kyzylorda",
@@ -94275,6 +94327,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-09T15:44:54+00:00"
+ },
+ "kyzylorda:orda kz сервис": {
+  "name": "Orda KZ Сервис",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
  },
  "kyzylorda:payda": {
   "name": "PAYDA",
@@ -94461,6 +94520,13 @@
   "v": 3,
   "checked_at": "2026-10-30T21:43:07+00:00"
  },
+ "kyzylorda:городской парк культуры и отдыха": {
+  "name": "Городской парк культуры и отдыха",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
+ },
  "kyzylorda:госконтакт": {
   "name": "ГОСКонтакт",
   "city": "kyzylorda",
@@ -94481,6 +94547,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-29T16:44:32+00:00"
+ },
+ "kyzylorda:дарибаева": {
+  "name": "ИП Дарибаева",
+  "city": "kyzylorda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
  },
  "kyzylorda:деке азия": {
   "name": "Дёке Азия",
@@ -94548,6 +94621,36 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-10T04:44:15+00:00"
+ },
+ "kyzylorda:жамал": {
+  "name": "ИП Жамал",
+  "city": "kyzylorda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
+ },
+ "kyzylorda:жаппас": {
+  "name": "ИП Жаппас",
+  "city": "kyzylorda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
+ },
+ "kyzylorda:жупар": {
+  "name": "ИП Жупар",
+  "city": "kyzylorda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
+ },
+ "kyzylorda:инновационная школа лицей ziyatker": {
+  "name": "Инновационная школа-лицей Ziyatker",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00",
+  "instagram": "zisschool",
+  "source": "https://2gis.kz/kyzylorda/firm/70000001062862577"
  },
  "kyzylorda:казнурэнерго": {
   "name": "КазНурЭнерго",
@@ -94793,6 +94896,13 @@
    "website"
   ]
  },
+ "kyzylorda:средняя общеобразовательная школа 280": {
+  "name": "Средняя общеобразовательная школа № 280",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
+ },
  "kyzylorda:стелл": {
   "name": "Стелл",
   "city": "kyzylorda",
@@ -94813,6 +94923,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-09T08:44:40+00:00"
+ },
+ "kyzylorda:сырэнергогазстрой": {
+  "name": "Сырэнергогазстрой",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
  },
  "kyzylorda:туранпроектстрой": {
   "name": "ТуранПроектСтрой",
@@ -97439,6 +97556,13 @@
   "v": 3,
   "checked_at": "2026-12-02T15:44:46+00:00"
  },
+ "pavlodar:пахомовский": {
+  "name": "Пахомовский",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
+ },
  "pavlodar:пекарня 5 kz": {
   "name": "Пекарня №5 KZ",
   "city": "pavlodar",
@@ -98554,6 +98678,20 @@
   "instagram": "dolce_mamma_petro",
   "source": "https://2gis.kz/petropavlovsk/firm/70000001052284037"
  },
+ "petropavlovsk:estetika": {
+  "name": "Estetika",
+  "city": "petropavlovsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00",
+  "instagram": "estetika.furshet",
+  "website": "https://estetika.org.kz/",
+  "source": "https://2gis.kz/petropavlovsk/firm/70000001088202212",
+  "avatar_checked_at": "2026-12-09T16:44:38+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "petropavlovsk:fertitrade": {
   "name": "FertiTrade",
   "city": "petropavlovsk",
@@ -98648,6 +98786,13 @@
   ],
   "avatar": "0f8d0c0415db4b2a.jpg",
   "avatar_source": "website"
+ },
+ "petropavlovsk:lion fruit": {
+  "name": "ТОО LION FRUIT",
+  "city": "petropavlovsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
  },
  "petropavlovsk:m1 сервис": {
   "name": "M1 Сервис",
@@ -100027,6 +100172,20 @@
   "avatar": "c2c14445b47b3b77.jpg",
   "avatar_source": "website"
  },
+ "petropavlovsk:радуга": {
+  "name": "ТОО Радуга",
+  "city": "petropavlovsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00",
+  "instagram": "radugakdr.kz",
+  "website": "https://kdr.kz/",
+  "source": "https://2gis.kz/petropavlovsk/firm/70000001077369902",
+  "avatar_checked_at": "2026-12-09T16:44:38+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "petropavlovsk:римские каникулы": {
   "name": "Римские Каникулы",
   "city": "petropavlovsk",
@@ -100035,6 +100194,13 @@
   "checked_at": "2026-12-02T10:44:27+00:00",
   "instagram": "rimskie_kanikuly_petropavlovsk",
   "source": "https://2gis.kz/petropavlovsk/firm/70000001080837180"
+ },
+ "petropavlovsk:ростан": {
+  "name": "ТОО Ростан",
+  "city": "petropavlovsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T16:44:36+00:00"
  },
  "petropavlovsk:рт стройгрупп": {
   "name": "Рт-Стройгрупп",

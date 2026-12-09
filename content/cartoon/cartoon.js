@@ -714,6 +714,30 @@ window.seek = t => {
   if (i > 0 && u < TR) g += subtitle(TL.shots[i - 1], t);
   document.getElementById('root').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
 };
+/**
+ * Обложка: первые кадры ролика (её TikTok по умолчанию берёт превью черновика) и превью в Telegram.
+ * У KZ другая раскладка и цвет: 09.12 TikTok снял KZ-версию, когда рядом вышли две одинаковые на вид серии.
+ */
+window.cover = () => {
+  uid = 0; cid = 0;
+  const sh = TL.shots[0], kk = TL.lang === 'kk', t = 0.05; // до первой реплики (рот закрыт), глаза открыты
+  const title = sh.title || TL.title;
+  let g = defs();
+  if (kk) {
+    g += `<rect width="${W}" height="${H}" fill="${C.ink}"/><circle cx="540" cy="1250" r="820" fill="url(#glow)"/>` + rays(540, 1250, '#2E373C', 8, 0.8);
+    g += pill(540, 330, 'ҚАЗАҚША', 54, C.cyan);
+    g += titleCard(title, 690, 2, { fill: C.yellow, rot: 3 });
+    g += bigIcon(sh.icon || 'question', 230, 1080, 1, 0);
+    g += actor('hero', sh, t, { x: 650, y: 1905, s: 1.3, arms: 'point', mood: 'happy', flip: true, lx: -0.6, ly: -0.3 });
+  } else {
+    const P = MOOD_BG[sh.mood] || MOOD_BG.neutral;
+    g += `<rect width="${W}" height="${H}" fill="${P[0]}"/>` + rays(540, 1250, P[1], 0);
+    g += bigIcon(sh.icon, 850, 1040, 1, 0);
+    g += actor('hero', sh, t, { x: 540, y: 1905, s: 1.3, arms: sh.arms || ARMS[sh.mood] || 'phone', ly: -0.2 });
+    g += titleCard(title, 740, 2);
+  }
+  document.getElementById('root').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+};
 /** Звуки всех сцен по времени ролика: [{t, name, …}] для sound.py. */
 window.sfx = () => {
   const ev = [];

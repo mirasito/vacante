@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{# Без работодателя заголовок различает зарплата, без неё адрес: иначе «Продавец-консультант — Астана» повторялся десятки раз #}
+{% block title %}{{ title(v) }}{% if v.employer %}, {{ v.employer }}{% else %}{% set s = salary_label(v) %}{% if s %}, {{ s }}{% elif v.address %}, {{ v.address[:40] }}{% endif %}{% endif %} — {{ city_name(v.city) }} | vacante.kz{% endblock %}
+{% block description %}{{ t("{title} в {where}", title=title(v), where=city_in(v.city), city=city_name(v.city)) }}{% set s = salary_label(v) %}{% if s %}, {{ s }}{% endif %}{% if v.schedule %}, {{ t("график {schedule}", schedule=v.schedule) }}{% endif %}. {{ v.text[:120] }}{% endblock %}
+{% block og_image %}{% set place = venue(v) %}{% if place and place.avatar %}{{ base_url }}/venues/{{ place.avatar }}{% else %}{{ base_url }}/static/icon-512.png{% endif %}{% endblock %}
+{% block head %}{% if job %}<script type="application/ld+json">{{ job | safe }}</script>
+{% endif %}<script type="application/ld+json">{{ crumbs | safe }}</script>{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ home }}/">{{ t("Вакансии") }}</a>{% if v.city %} / <a href="{{ home }}/{{ v.city }}/">{{ city_name(v.city) }}</a> / <a href="{{ home }}/{{ v.city }}/{{ v.category }}/">{{ cat_name(v.category) }}</a>{% set prof = prof_of(v) %}{% if prof %} / <a href="{{ home }}/{{ v.city }}/{{ prof }}/">{{ prof_name(prof) }}</a>{% endif %}{% endif %}</p>
+<article class="vacancy">
+  <h1>{{ title(v) }}</h1>
+  {% set place = venue(v) %}
+  {% if v.employer %}<div class="employer">{% if place and place.avatar %}<img class="avatar" src="{{ root }}/venues/{{ place.avatar }}" alt="" width="40" height="40">{% else %}{% set ch = initial(v.employer, v.category) %}<span class="avatar initial" style="background:{{ ch[1] }}" aria-hidden="true">{{ ch[0] }}</span>{% endif %}{{ v.employer }}</div>{% endif %}
+  <div class="meta">{{ city_name(v.city) }} · {{ t("опубликовано {age}", age=age(v)) }}</div>
+  <div class="pills">
+    {% if top(v) %}<span class="pill top-pill">{{ t("🔥 Срочно") | iconize }}</span>{% endif %}
+    {% for name in v.perks %}<span class="pill">{{ perk(name) }}</span>{% endfor %}
+  </div>
+  <dl class="facts">
+    {% set s = salary_label(v) %}
+    {% if s %}<dt>{{ t("Зарплата") }}</dt><dd>{{ s }}</dd>{% endif %}
+    {% if v.shift_date %}<dt>{{ t("Смена") }}</dt><dd>{{ shift_day(v) }}, {{ v.shift_time }}</dd>
+    {% if v.need %}<dt>{{ t("Нужно людей") }}</dt><dd>{{ v.need }}</dd>{% endif %}
+    {% elif v.schedule %}<dt>{{ t("График") }}</dt><dd>{{ v.schedule }}</dd>{% endif %}
+    {% set ig = instagram_url(place) %}
+    {% if ig %}<dt>Instagram</dt><dd><a href="{{ ig }}" data-kind="ig" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">@{{ place.instagram }}</a></dd>{% endif %}
+    {% if place and place.telegram %}<dt>Telegram</dt><dd><a href="https://t.me/{{ place.telegram }}" rel="nofollow noopener" target="_blank">@{{ place.telegram }}</a></dd>{% endif %}
+    {% if place and place.website %}<dt>{{ t("Сайт") }}</dt><dd><a href="{{ place.website }}" rel="nofollow noopener" target="_blank">{{ site_name(place.website) }}</a></dd>{% endif %}
+    {% if v.address %}<dt>{{ t("Адрес") }}</dt><dd>{{ v.address }}{% set map = twogis_url(v) %}{% if map %} · <a href="{{ map }}" data-kind="map" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ t("в 2ГИС") }}</a>{% endif %}</dd>{% endif %}
+  </dl>
+  {# Точка адреса есть: ссылка на карту города с этой вакансией и сколько вакансий в пределах километра (build.nearby_counts) #}
+  {% if v.lat is not none and v.city %}
+  <p class="nearby">{{ icon("pin") }} {% if nearby %}{{ t("Рядом, в пределах 1 км, ещё {n} {vacancies}.", n=nearby, vacancies=nearby | plural("вакансия", "вакансии", "вакансий")) }} {% endif %}<a href="{{ home }}/{{ v.city }}/#map={{ v.id }}">{{ t("Посмотреть на карте") }}</a></p>
+  {% endif %}
+  {% if pay_note %}{% set slug, is_prof, n, median, level = pay_note %}<p class="pay-stats"><a href="{{ home }}/{{ v.city }}/{{ slug }}/">{{ t("{title} в {where}", title=prof_name(slug) if is_prof else cat_name(slug), where=city_in(v.city), city=city_name(v.city)) }}</a>{{ t(": медианная зарплата по {n} {vacancies} — {median} ₸ в месяц, в этой вакансии {level}.", n=n, vacancies=n | plural("вакансии", "вакансиям", "вакансиям"), median=money(median), level=t(level)) }}</p>{% endif %}
+  {# data-kind и data-id: по ним static/via.js считает нажатия на кнопки отклика, без имён. У прямых кнопок связи
+     их нет: переход /go/ считает сам сервер. source_kind — вид ссылок на исходное объявление: hh.kz, OLX или пост #}
+  {% set source_kind = v.source if v.source in ("hh", "olx") else "orig" %}
+  {% if v.shift_date %}
+  <a class="apply" href="{{ v.source_url }}" data-kind="take" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ t("⚡ Беру смену") | iconize }}</a>
+  <p class="direct">{{ t("Смену разместил сам работодатель. Нажмите кнопку: бот попросит номер, работодатель подтвердит, а перед сменой бот напомнит.") }}</p>
+  {% elif v.source == "bot" %}
+  <a class="apply" href="{{ v.source_url }}" data-kind="bot" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ t("Откликнуться в Telegram") }}</a>
+  <p class="direct">{{ t("Вакансию разместил сам работодатель на vacante.kz. Отклик придёт ему через наш Telegram-бот.") }}</p>
+  {% elif v.source in ("hh", "olx") %}
+  {# hh.kz и OLX: откликнуться можно только у них (отклик через hh для сторонних приложений закрыт с 15.12.2025),
+     поэтому их кнопка главная, а приложение — второй: там отклик отмечают и следят за ответом #}
+  <a class="apply" href="{{ v.source_url }}" data-kind="{{ source_kind }}" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{% if v.source == "olx" %}{{ t("Откликнуться на OLX") }}{% else %}{{ t("Откликнуться на hh.kz") }}{% endif %}</a>
+  {% for label, url, kind in app_replies(v) %}
+  <a class="apply second" href="{{ url }}"{% if kind %} data-kind="{{ kind }}" data-id="{{ v.id }}"{% endif %} rel="nofollow">{{ t("📋 Следить за откликом в приложении") | iconize }}</a>
+  {% endfor %}
+  <p class="direct">{% if v.source == "olx" %}{{ t("Откликаются на OLX: там чат с работодателем. В приложении Vacante отклик можно отметить, а оно напомнит о следующем шаге.") }}{% else %}{{ t("Откликаются на hh.kz, с резюме на hh.kz. В приложении Vacante отклик можно отметить, а оно напомнит о следующем шаге.") }}{% endif %}</p>
+  {% else %}
+  {# Главные кнопки сразу ведут к работодателю: WhatsApp с готовым текстом, звонок или Telegram (через сервер,
+     где хранятся номера). Если контактов в посте нет — отклик в приложении. Оригинал остаётся второй ссылкой #}
+  {% set replies = app_replies(v) %}
+  {% for label, url, kind in replies %}
+  <a class="apply" href="{{ url }}"{% if kind %} data-kind="{{ kind }}" data-id="{{ v.id }}"{% endif %} rel="nofollow">{{ t(label) | iconize }}</a>
+  {% endfor %}
+  {# Прямые кнопки идут мимо приложения: рядом путь, где за минуту делается профиль и отклик уходит со ссылкой на него #}
+  {% set with_profile = profile_link(v) %}
+  {% if with_profile %}
+  <a class="apply second" href="{{ with_profile }}" data-kind="pf" data-id="{{ v.id }}" rel="nofollow">{{ t("👤 Откликнуться с профилем") | iconize }}</a>
+  <p class="direct">{{ t("С профилем отвечают охотнее: имя и профессия за минуту в Telegram, а работодатель получит ссылку на вас.") }}</p>
+  {% endif %}
+  {# С кнопками связи оригинал — третья по важности: тихая ссылка-кнопка, не рамка как у отклика с профилем #}
+  <a class="apply{% if replies %} tertiary{% endif %}" href="{{ v.source_url }}" data-kind="{{ source_kind }}" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ t("Откликнуться в оригинальном объявлении") }}</a>
+  {% endif %}
+  {# Строка о безопасности под кнопками отклика (дизайн-отчёт 07.12, trust-signals): соискатели рабочих профессий —
+     частая цель мошенников с «оплатой за форму» и «платным обучением» #}
+  <p class="safety">{{ icon("shield") }} <span>{{ t("Не платите за трудоустройство, обучение или форму до выхода на работу.") }} <a href="https://t.me/manager_vacante" rel="nofollow noopener" target="_blank">{{ t("Просят деньги? Напишите нам") }}</a></span></p>
+  <h2>{{ t("Описание") }}</h2>
+  {% if lang != "ru" %}<p class="note">{{ t("Текст объявления на языке оригинала.") }}</p>{% endif %}
+  <div class="text">{{ v.text }}</div>
+  {% if v.also_seen_in %}
+  <p class="also">{{ t("Эту вакансию также публиковали:") }}
+    {% for url in v.also_seen_in %}<a href="{{ url }}" rel="nofollow noopener" target="_blank">{{ url.split('/')[3] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+  </p>
+  {% endif %}
+  {% if v.source != "bot" %}
+  <p class="source">{{ t("Источник:") }} <a href="{{ v.source_url }}" data-kind="{{ source_kind }}" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ v.source_url }}</a></p>
+  {% endif %}
+</article>
+{% if similar %}
+<section class="similar">
+  <h2>{{ t("Похожие вакансии") }}{% if v.city %} {{ t("в городе {city}", city=city_name(v.city)) }}{% endif %}</h2>
+  <ul class="similar-list">
+  {% for o in similar %}
+  <li><a href="{{ home }}/v/{{ o.id }}/">{{ title(o) }}</a>{% if o.employer %} · {{ o.employer }}{% endif %}{% set s = salary_label(o) %}{% if s %} · <b>{{ s }}</b>{% endif %}</li>
+  {% endfor %}
+  </ul>
+  {% if v.city %}<p class="more"><a href="{{ home }}/{{ v.city }}/{{ v.category }}/">{{ t("Все вакансии: {name}", name=cat_name(v.category)) }} →</a></p>{% endif %}
+</section>
+{% endif %}
+{# Липкая кнопка отклика на телефоне (design-system/vacante/MASTER.md): когда главная кнопка ушла вверх, её копия
+   стоит внизу экрана, чтобы после длинного описания не листать обратно. Копия — та же ссылка с теми же data-kind,
+   via.js считает её нажатия так же. Без JS и на компьютере её нет #}
+<script>
+(function () {
+  var main = document.querySelector('.vacancy .apply');
+  if (!main || !('IntersectionObserver' in window)) return;
+  var bar = document.createElement('div');
+  bar.className = 'cta-bar';
+  bar.hidden = true;
+  var copy = main.cloneNode(true);
+  copy.className = 'apply';
+  bar.appendChild(copy);
+  document.body.appendChild(bar);
+  var end = document.querySelector('.similar') || document.querySelector('.footer');
+  var above = false, past = false;
+  var show = function () { bar.hidden = !above || past; };
+  new IntersectionObserver(function (e) { above = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; show(); }).observe(main);
+  if (end) new IntersectionObserver(function (e) { past = e[0].isIntersecting || e[0].boundingClientRect.top < 0; show(); }).observe(end);
+})();
+</script>
+{% endblock %}

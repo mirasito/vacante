@@ -121,10 +121,13 @@ def test_source_label_comes_from_utm_then_referrer():
         ("", "https://l.instagram.com/?u=x", "ig"), ("", "https://www.instagram.com/", "ig"),
         ("", "https://2gis.kz/almaty/firm/1", "2gis"), ("", "https://go.2gis.com/abc", "2gis"),
         ("", "https://www.tiktok.com/@vacante.kz", "tiktok"), ("", "https://m.tiktok.com/", "tiktok"),
+        ("", "https://www.threads.com/@vacante.kz", "threads"), ("", "https://l.threads.com/?u=x", "threads"),
+        ("", "https://www.threads.net/", "threads"), ("?utm_source=threads", "", "threads"),
         # Приложения на Android называют себя так вместо адреса сайта
         ("", "android-app://org.telegram.messenger/", "tg"), ("", "android-app://com.instagram.android/", "ig"),
         ("", "android-app://com.google.android.googlequicksearchbox/", "google"),
         ("", "android-app://com.zhiliaoapp.musically/", "tiktok"), ("", "android-app://com.ss.android.ugc.trill/", "tiktok"),
+        ("", "android-app://com.instagram.barcelona/", "threads"),
         # Остальные сайты не различаем
         ("", "https://hh.kz/vacancy/1", "other"), ("", "https://notgoogle.com/", "other"),
         ("", "https://vacante.kz.example.com/", "other"),

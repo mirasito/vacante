@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ t("vacante.kz — работа рядом с домом") }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ t("Свежие вакансии для официантов, поваров, продавцов, курьеров и других рабочих профессий в Алматы и Астане. Собираем объявления со всего Казахстана в одном месте.") }}{% endblock %}">
+{# ru_only: у страницы вакансии текст один (как его написал работодатель), поэтому каноническая у обеих
+   версий русская, а казахская копия не в sitemap и без hreflang: поисковик не тратит обход на дубли #}
+{% set canon_path = page if ru_only else path %}
+{% set canonical = base_url ~ "/" ~ (canon_path ~ "/" if canon_path else "") %}
+<link rel="canonical" href="{{ canonical }}">
+{# Закрыта только от Google: мало пользы для его индекса (site/build.py, GOOGLE_HH и GOOGLE_LIST_MIN). Людям, Bing
+   и ChatGPT страница открыта, ссылки с неё Google проходит #}
+{% if google_hidden %}<meta name="googlebot" content="noindex, follow">
+{% endif %}
+{% if page != "404" and page != "admin" %}
+<meta property="og:site_name" content="vacante.kz">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="{% block og_image %}{{ base_url }}/static/icon-512.png{% endblock %}">
+<meta property="og:locale" content="{{ 'kk_KZ' if lang == 'kk' else 'ru_RU' }}">
+<meta name="twitter:card" content="summary">
+{% endif %}
+{% if page != "404" and page != "admin" and not ru_only %}
+{% for l in LANGS %}
+{% set p = (("kk/" if l == "kk" else "") ~ page) | trim("/") %}
+<link rel="alternate" hreflang="{{ l }}" href="{{ base_url }}/{{ p ~ '/' if p else '' }}">
+{% endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ base_url }}/{{ page ~ '/' if page else '' }}">
+{% endif %}
+{# Шрифт Onest (design-system/vacante): один файл 32 КБ с кириллицей, казахскими буквами и ₸, грузится сразу со стилями #}
+<link rel="preload" href="{{ root }}/static/fonts/onest-vacante.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}/static/style.css">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ root }}/static/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ root }}/static/icon-192.png">
+<link rel="apple-touch-icon" href="{{ root }}/static/apple-touch-icon.png">
+<meta name="theme-color" content="#1B2023">
+{% if google_verification %}<meta name="google-site-verification" content="{{ google_verification }}">{% endif %}
+{% if yandex_verification %}<meta name="yandex-verification" content="{{ yandex_verification }}">{% endif %}
+{# Счётчики без имён: с какого сайта человек пришёл и на какую кнопку отклика нажал (static/via.js) #}
+<script defer src="{{ root }}/static/via.js" data-api="{{ api_url }}" data-metrika="{{ metrika_id }}"></script>
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="{{ home }}/">{# Один файл логотипа под тему: раньше качались оба по 20 КБ на каждой странице #}<picture><source media="(prefers-color-scheme: dark)" srcset="{{ root }}/static/logo-light.png"><img src="{{ root }}/static/logo-dark.png" alt="вакантэ" width="125" height="30"></picture></a>
+  <span class="tagline">{{ t("работа рядом с домом") }}</span>
+  {% if page != "404" and page != "admin" %}
+  <nav class="langs" aria-label="Тіл / Язык">
+    {% for l in LANGS %}
+    {% set p = (("kk/" if l == "kk" else "") ~ page) | trim("/") %}
+    {% if l == lang %}<b lang="{{ l }}">{{ "Рус" if l == "ru" else "Қаз" }}</b>{% else %}<a href="{{ root }}/{{ p ~ '/' if p else '' }}" hreflang="{{ l }}" lang="{{ l }}" title="{{ LANG_NAME[l] }}">{{ "Рус" if l == "ru" else "Қаз" }}</a>{% endif %}
+    {% endfor %}
+  </nav>
+  {% endif %}
+  {# Кнопка размещения на каждой странице, как «Разместить вакансию» у hh и «Подать объявление» у OLX: форма сразу на сайте.
+     На телефоне «Работодателям», а не «＋ Вакансия»: короткую надпись соискатели из ChatGPT принимали за свою кнопку
+     (2026-11: 30 из 48 открытий формы с ChatGPT, ни одного черновика) #}
+  <a class="post-job" href="{{ root }}{{ form_url }}site_header" rel="nofollow"><span class="long">{{ icon("plus") }} {{ t("Разместить вакансию") }}</span><span class="short">{{ t("Работодателям") }}<span class="sr-only">: {{ t("Разместить вакансию") }}</span></span></a>
+</header>
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+<footer class="footer wrap">
+  <p><b>{{ t("Работодателям:") }}</b> <a href="{{ root }}{{ form_url }}site_footer" rel="nofollow">{{ t("разместите вакансию прямо на сайте") }}</a>{{ t(", можно просто вставить готовый текст объявления.") }} {{ t("Она появится на сайте и в подборках соискателям, а отклики придут вам в Telegram.") }} <a href="{{ home }}/rabotodatelyam/">{{ t("Тарифы и как это работает") }}</a></p>
+  <p>{{ t("vacante.kz собирает вакансии из открытых источников: Telegram-каналов и сайтов работодателей. Контакты работодателя смотрите в оригинальном объявлении.") }}</p>
+  <p>{{ t("Владелец канала и хотите, чтобы его не было в сборе? Напишите нам, уберём сразу.") }}</p>
+  {# Кнопка Google «Предпочтительные источники»: человек отмечает vacante.kz, и Google чаще показывает нас
+     ему в «Главных новостях», Discover и ответах ИИ (developers.google.com/search/docs/appearance/preferred-sources) #}
+  <p><a class="preferred" href="https://www.google.com/preferences/source?q=vacante.kz" rel="noopener" target="_blank">{{ icon("star") }} {{ t("Добавить vacante.kz в предпочитаемые источники Google") }}</a></p>
+  {% if all_cities %}
+  <nav class="cities" aria-label="{{ t("Работа по городам") }}"><b>{{ t("Работа по городам:") }}</b>
+    {% for slug, n in all_cities %}<a href="{{ home }}/{{ slug }}/">{{ city_name(slug) }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+  </nav>
+  {% endif %}
+  <p><a href="{{ home }}/zarplaty/">{{ t("Зарплаты по профессиям") }}</a> · <a href="{{ root }}/app/">{{ t("Приложение: вакансии свайпами") }}</a> · <a href="{{ home }}/privacy/">{{ t("Политика конфиденциальности") }}</a> · <a href="{{ home }}/oferta/">{{ t("Публичная оферта") }}</a></p>
+</footer>
+{% if metrika_id %}
+<!-- Yandex.Metrika counter -->
+<script>
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+(window,document,"script","https://mc.yandex.ru/metrika/tag.js?id={{ metrika_id }}","ym");
+ym({{ metrika_id }}, "init", {ssr: true, webvisor: true, clickmap: true, referrer: document.referrer, url: location.href,
+    accurateTrackBounce: true, trackLinks: true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/{{ metrika_id }}" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+<!-- /Yandex.Metrika counter -->
+{% endif %}
+</body>
+</html>

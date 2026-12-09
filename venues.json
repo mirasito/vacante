@@ -18638,6 +18638,22 @@
   "v": 3,
   "checked_at": "2026-11-15T04:41:44+00:00"
  },
+ "almaty:it support group": {
+  "name": "IT Support Group",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00",
+  "instagram": "itsupport.kz",
+  "website": "http://itsupport.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000854178",
+  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "03b3e1223421da30.jpg",
+  "avatar_source": "website"
+ },
  "almaty:it услуги нурс": {
   "name": "IT Услуги Нурс",
   "city": "almaty",
@@ -22652,6 +22668,13 @@
   "v": 3,
   "checked_at": "2026-10-30T03:43:38+00:00"
  },
+ "almaty:moss bakery": {
+  "name": "Moss Bakery",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
+ },
  "almaty:moteakz": {
   "name": "Moteakz",
   "city": "almaty",
@@ -24258,6 +24281,22 @@
   "instagram": "parla.banya",
   "source": "https://2gis.kz/almaty/firm/70000001096956577"
  },
+ "almaty:parqour parking management": {
+  "name": "Parqour Parking Management",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00",
+  "instagram": "parqourai",
+  "website": "http://parqour.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001090407540",
+  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "28c6cec3ca51ca61.jpg",
+  "avatar_source": "website"
+ },
  "almaty:patentes talgo s l филиал в республике казахстан": {
   "name": "Patentes Talgo, S.L. Филиал в Республике Казахстан",
   "city": "almaty",
@@ -25076,6 +25115,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:q work": {
+  "name": "Q Work",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
  },
  "almaty:q17 construction": {
   "name": "ТОО Q17 Construction",
@@ -28664,7 +28710,7 @@
   "instagram": "tekled.kz",
   "website": "http://www.tekled.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000912772",
-  "avatar_checked_at": "2026-12-02T08:44:58+00:00",
+  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -30735,7 +30781,7 @@
   "checked_at": "2026-12-02T08:44:57+00:00",
   "website": "http://yes-logistics.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001103447219",
-  "avatar_checked_at": "2026-12-02T08:44:58+00:00",
+  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -36440,6 +36486,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-13T13:43:08+00:00"
+ },
+ "almaty:дэнслайкер": {
+  "name": "ДЭНСЛАЙКЕР",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00",
+  "instagram": "danceliker_almaty",
+  "source": "https://2gis.kz/almaty/firm/70000001065607276"
  },
  "almaty:дюсембинова онлайн учебный центр hopeland": {
   "name": "Дюсембинова (Онлайн учебный центр HOPELAND)",
@@ -53981,6 +54036,22 @@
    "website"
   ]
  },
+ "astana:europharma тм тоо ak niet group": {
+  "name": "EUROPHARMA, ТМ (ТОО AK NIET GROUP)",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00",
+  "instagram": "europharma",
+  "website": "http://europharma.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001036572086",
+  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "172dcbd7f25a9a13.jpg",
+  "avatar_source": "website"
+ },
  "astana:europroff": {
   "name": "EUROPROFF",
   "city": "astana",
@@ -62327,6 +62398,13 @@
    "website"
   ]
  },
+ "astana:tazakazakhstan": {
+  "name": "TAZAKAZAKHSTAN",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
+ },
  "astana:tazau завод очистных сооружений": {
   "name": "TAZAU Завод очистных сооружений",
   "city": "astana",
@@ -62398,7 +62476,7 @@
   "instagram": "tekled.kz",
   "website": "http://www.tekled.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000912772",
-  "avatar_checked_at": "2026-12-02T08:44:58+00:00",
+  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -66298,6 +66376,13 @@
   "v": 3,
   "checked_at": "2026-12-07T17:42:59+00:00"
  },
+ "astana:бтл мы планограмма": {
+  "name": "БТЛ МЫ (Планограмма)",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
+ },
  "astana:будапешт": {
   "name": "Будапешт",
   "city": "astana",
@@ -66404,6 +66489,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T20:46:07+00:00"
+ },
+ "astana:бәйтерек ломбард": {
+  "name": "Бәйтерек Ломбард",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00",
+  "instagram": "dem_lombard",
+  "website": "http://demfinance.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001100527515",
+  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "10b22e011b087e21.jpg",
+  "avatar_source": "website"
  },
  "astana:в квадрате недвижимости": {
   "name": "В Квадрате недвижимости",
@@ -78391,6 +78492,13 @@
    "website"
   ]
  },
+ "atyrau:ferrum": {
+  "name": "Ferrum",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
+ },
  "atyrau:fin weld azia": {
   "name": "Fin Weld Azia",
   "city": "atyrau",
@@ -83842,6 +83950,13 @@
   "v": 3,
   "checked_at": "2026-11-13T05:44:11+00:00"
  },
+ "karaganda:transform": {
+  "name": "Transform",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
+ },
  "karaganda:trdelnikgo": {
   "name": "TrdelnikGo",
   "city": "karaganda",
@@ -87253,6 +87368,13 @@
    "website"
   ]
  },
+ "karaganda:частная компания bmt holding limited": {
+  "name": "Частная компания BMT Holding Limited",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
+ },
  "karaganda:черемискина о а": {
   "name": "Черемискина О.А.",
   "city": "karaganda",
@@ -87764,6 +87886,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T06:44:38+00:00"
+ },
+ "kokshetau:food company 2020": {
+  "name": "Food company 2020",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00",
+  "instagram": "foodcompany_2020",
+  "source": "https://2gis.kz/kokshetau/firm/70000001118119195"
  },
  "kokshetau:food market 1": {
   "name": "FOOD MARKET 1",
@@ -89778,6 +89909,13 @@
   "v": 3,
   "checked_at": "2026-11-02T11:44:06+00:00"
  },
+ "kostanay:ibs pharm": {
+  "name": "IBS Pharm",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
+ },
  "kostanay:inci": {
   "name": "INCI",
   "city": "kostanay",
@@ -90047,6 +90185,15 @@
   "checked_at": "2026-11-12T21:43:52+00:00",
   "instagram": "nutrifit_kst",
   "source": "https://2gis.kz/kostanaj/firm/70000001035734905"
+ },
+ "kostanay:ogan": {
+  "name": "OGAN",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00",
+  "instagram": "ogan_shoes__",
+  "source": "https://2gis.kz/kostanaj/firm/70000001060236897"
  },
  "kostanay:oil центр": {
   "name": "Oil центр",
@@ -93219,6 +93366,20 @@
   "v": 3,
   "checked_at": "2026-11-09T21:43:37+00:00"
  },
+ "kyzylorda:aplle city corps": {
+  "name": "ТОО Aplle City Corps",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00",
+  "instagram": "applecity_careers",
+  "website": "http://applecity.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000785505",
+  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kyzylorda:apple city corps": {
   "name": "Apple City Corps",
   "city": "kyzylorda",
@@ -94476,7 +94637,7 @@
   "instagram": "ggdd.kz",
   "website": "http://ggdd.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001099990143",
-  "avatar_checked_at": "2026-12-02T08:44:58+00:00",
+  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -94856,6 +95017,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T17:43:02+00:00"
+ },
+ "pavlodar:ozon обязанности": {
+  "name": "Ozon Обязанности",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
  },
  "pavlodar:pako trade": {
   "name": "PAKO TRADE",
@@ -95409,6 +95577,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-03T08:44:55+00:00"
+ },
+ "pavlodar:бостан": {
+  "name": "Бостан",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
  },
  "pavlodar:бэст прайс казахстан": {
   "name": "Бэст Прайс Казахстан",
@@ -101052,6 +101227,13 @@
   ],
   "avatar": "b6b1b1f620b4eb8e.jpg",
   "avatar_source": "telegram"
+ },
+ "semey:гудалин а в": {
+  "name": "ГУДАЛИН А В",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
  },
  "semey:гульсарай": {
   "name": "ГУЛЬСАРАЙ",
@@ -109529,6 +109711,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-30T18:42:57+00:00"
+ },
+ "taraz:жабаев": {
+  "name": "ИП Жабаев",
+  "city": "taraz",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-09T09:44:58+00:00"
  },
  "taraz:жамбылская грэс им т и батурова": {
   "name": "ЖАМБЫЛСКАЯ ГРЭС ИМ. Т.И. БАТУРОВА",

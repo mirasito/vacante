@@ -81,6 +81,10 @@ node --version
 log "Пользователь и папки"
 id vacante >/dev/null 2>&1 || useradd --system --home-dir /var/lib/vacante --shell /usr/sbin/nologin vacante
 install -d -o vacante -g vacante -m 700 /var/lib/vacante /var/lib/vacante/videos /var/backups/vacante
+# WhatsApp Мираса (server/wa): свой пользователь и папка с ключами устройства. В резервные копии она не входит:
+# если сервер переедет, номер просто привяжут заново
+id vacante-wa >/dev/null 2>&1 || useradd --system --home-dir /var/lib/vacante-wa --shell /usr/sbin/nologin vacante-wa
+install -d -o vacante-wa -g vacante-wa -m 700 /var/lib/vacante-wa
 install -d -m 755 /opt/vacante /opt/vacante/releases
 install -d -m 700 /etc/vacante
 install -m 755 "$here/backup.sh" /usr/local/sbin/vacante-backup
@@ -88,6 +92,7 @@ install -m 755 "$here/restore.sh" /usr/local/sbin/vacante-restore
 
 log "Службы systemd и Caddy"
 install -m 644 "$here/vacante-api.service" /etc/systemd/system/vacante-api.service
+install -m 644 "$here/vacante-wa.service" /etc/systemd/system/vacante-wa.service
 install -m 644 "$here/vacante-backup.service" /etc/systemd/system/vacante-backup.service
 install -m 644 "$here/vacante-backup.timer" /etc/systemd/system/vacante-backup.timer
 # Сначала проверяем новый Caddyfile, и только потом кладём на место: с ошибкой в нём выкладка
@@ -96,6 +101,8 @@ caddy validate --config "$here/Caddyfile" --adapter caddyfile >/dev/null
 install -m 644 "$here/Caddyfile" /etc/caddy/Caddyfile
 systemctl daemon-reload
 systemctl enable vacante-api.service vacante-backup.timer caddy.service
+# vacante-wa запускает release.sh, когда в выкладке есть server/wa
+systemctl enable vacante-wa.service
 systemctl start vacante-backup.timer
 # Перечитать Caddyfile; заодно Caddy заново пробует выпустить сертификаты, если DNS только что появился
 systemctl reload caddy || systemctl restart caddy

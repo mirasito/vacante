@@ -56,6 +56,8 @@ export interface Config {
   /** Вход по коду на почту: ключ Resend (resend.com) и отправитель, например «vacante.kz <no-reply@vacante.kz>». Пусто — входа по почте нет. */
   resendApiKey: string;
   emailFrom: string;
+  /** Служба WhatsApp vacante-wa (server/wa) на этом же сервере. */
+  waUrl: string;
 }
 
 type Env = Record<string, string | undefined>;
@@ -94,6 +96,7 @@ export function loadConfig(env: Env = process.env): Config {
     googleClientSecret: (env.GOOGLE_CLIENT_SECRET ?? "").trim(),
     resendApiKey: (env.RESEND_API_KEY ?? "").trim(),
     emailFrom: (env.EMAIL_FROM ?? "").trim() || "vacante.kz <no-reply@vacante.kz>",
+    waUrl: (env.WA_URL ?? "").trim() || "http://127.0.0.1:8091",
   };
 }
 

@@ -11,13 +11,15 @@ import { startContactsBackfill } from "./go.ts";
 import { startOlxHourly } from "./olx-hourly.ts";
 import { startScheduler } from "./reminder-bot.ts";
 import { Bot } from "./telegram.ts";
+import { startWhatsAppOutbox } from "./whatsapp.ts";
 
 const config = loadConfig();
 mkdirSync(config.dataDir, { recursive: true });
 const db = openDb(join(config.dataDir, "vacante.db"));
 const bot = new Bot(config.botToken);
 
-const server = createServer(createApp({ config, db, bot }));
+const app = createApp({ config, db, bot });
+const server = createServer(app);
 // Caddy держит соединения открытыми: таймауты чуть больше, чем у него
 server.keepAliveTimeout = 65_000;
 server.headersTimeout = 70_000;
@@ -40,12 +42,15 @@ const stopDigests = startEmployerDigests({
 });
 // Вакансии OLX.kz: раз в час до пяти страниц рубрики «Работа», первый проход через полторы минуты после запуска
 const stopOlx = startOlxHourly({ config, db, now: Date.now, fetch });
+// WhatsApp Мираса (служба vacante-wa): первые письма работодателям по одному, не больше 20 в день
+const stopWhatsApp = app.ctx.whatsapp ? startWhatsAppOutbox(app.ctx.whatsapp) : () => undefined;
 
 function stop() {
   stopReminders();
   stopContacts();
   stopDigests();
   stopOlx();
+  stopWhatsApp();
   server.close(() => {
     db.close();
     process.exit(0);

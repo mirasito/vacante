@@ -50,6 +50,34 @@ if [ -z "$ok" ]; then
   exit 1
 fi
 
+# WhatsApp (server/wa) живёт в своей папке /opt/vacante/wa/<отпечаток кода>: перезапускаем службу, только
+# если поменялся её код (чтобы не переподключаться к WhatsApp при каждой выкладке сервера), а старые версии
+# сервера можно удалять, не трогая работающую службу
+if [ -d "$dir/server/wa" ] && [ -f /etc/vacante/wa.env ]; then
+  wa_hash=$(cd "$dir/server/wa" && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16)
+  wa_dir=$root/wa/$wa_hash
+  mkdir -p "$root/wa"
+  if [ ! -d "$wa_dir" ]; then
+    rm -rf "$wa_dir.new"
+    cp -a "$dir/server/wa" "$wa_dir.new"
+    mv "$wa_dir.new" "$wa_dir"
+  fi
+  if [ "$(readlink -f "$root/wa/current" 2>/dev/null || true)" != "$wa_dir" ] || ! systemctl is-active --quiet vacante-wa; then
+    ln -sfn "$wa_dir" "$root/wa/current"
+    systemctl restart vacante-wa
+    sleep 3
+    if systemctl is-active --quiet vacante-wa; then
+      echo "Служба WhatsApp запущена ($wa_hash)"
+    else
+      echo "::warning::Служба WhatsApp не запустилась:"
+      journalctl -u vacante-wa -n 20 --no-pager || true
+    fi
+  fi
+  # Три последние версии службы, работающую не трогаем
+  find "$root/wa" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' | sort -rn | tail -n +4 | cut -d' ' -f2- \
+    | while read -r old; do if [ "$old" != "$wa_dir" ]; then rm -rf "$old"; fi; done
+fi
+
 # Храним пять последних версий
 find "$root/releases" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' | sort -rn | tail -n +6 | cut -d' ' -f2- \
   | while read -r old; do [ "$old" != "$dir" ] && rm -rf "$old"; done

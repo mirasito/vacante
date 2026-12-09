@@ -175,8 +175,8 @@ export interface Business {
 }
 
 export function createBusiness(ctx: Ctx): Business & {
-  inbox(agentKey: string): { connected: boolean; count: number; box: Sealed | null; server_key: string };
-  replies(box: Sealed): Promise<{ conv: number; status: string; reason?: string }[]>;
+  inbox(agentKey: string): { connected: boolean; count: number; whatsapp: number; box: Sealed | null; server_key: string };
+  replies(box: Sealed): Promise<{ conv: number | string; status: string; reason?: string }[]>;
   conversations(): unknown;
   conversation(id: number): unknown;
 } {
@@ -380,24 +380,31 @@ export function createBusiness(ctx: Ctx): Business & {
           text: redact(m.text).slice(0, TEXT_LIMIT),
         })),
     }));
+    // Ответы работодателей в WhatsApp Мираса (whatsapp.ts): разговоры вида «wa-<номер>», в том же письме
+    const all = [...chats, ...(ctx.whatsapp?.inboxChats(INBOX_CHATS) ?? [])];
     return {
       connected: !!db.prepare("SELECT 1 FROM biz_connections WHERE enabled = 1 LIMIT 1").get(),
-      count: chats.length,
-      box: chats.length ? seal({ generated_at: iso(now), chats }, agentKey) : null,
+      count: all.length,
+      whatsapp: all.length - chats.length,
+      box: all.length ? seal({ generated_at: iso(now), chats: all }, agentKey) : null,
       server_key: publicText(own),
     };
   }
 
   /** Ответы ассистента: { replies: [{ conv, text } | { conv, skip: true }] }, запечатанные ключом сервера. */
   async function replies(box: Sealed) {
-    let data: { replies?: { conv?: unknown; text?: unknown; skip?: unknown }[] };
+    let data: { replies?: { conv?: unknown; text?: unknown; skip?: unknown; stop?: unknown }[] };
     try {
       data = open(box, own);
     } catch {
       throw new HttpError(400, "Письмо не открылось: запечатайте ответы ключом сервера из server_key");
     }
-    const out: { conv: number; status: string; reason?: string }[] = [];
-    for (const r of (data.replies ?? []).slice(0, INBOX_CHATS * 2)) {
+    const out: { conv: number | string; status: string; reason?: string }[] = [];
+    for (const r of (data.replies ?? []).slice(0, INBOX_CHATS * 4)) {
+      if (typeof r.conv === "string" && r.conv.startsWith("wa-")) {
+        out.push(ctx.whatsapp ? await ctx.whatsapp.reply(r.conv, r) : { conv: r.conv, status: "skipped", reason: "WhatsApp не подключён" });
+        continue;
+      }
       const conv = Number(r.conv);
       const chat = chatById.get(conv) as ChatRow | undefined;
       const skip = (reason: string) => out.push({ conv, status: "skipped", reason });

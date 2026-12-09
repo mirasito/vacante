@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { request as httpRequest, createServer, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 
-import { createApp, type Deps } from "../src/app.ts";
+import { createApp, type Ctx, type Deps } from "../src/app.ts";
 import { loadConfig, type Config } from "../src/config.ts";
 import { openDb, type Db } from "../src/db.ts";
 import { Bot } from "../src/telegram.ts";
@@ -67,6 +67,8 @@ export interface TestServer {
   config: Config;
   /** Порт на 127.0.0.1: для проверок, которые ходят к серверу сами (deploy/smoke.py). */
   port: number;
+  /** Контекст приложения: фоновые задачи, которые в жизни запускает main.ts (рассылка WhatsApp). */
+  ctx(): Ctx;
   sent: Sent[];
   /** Файлы, которые бот «получил»: file_id → байты. */
   files: Map<string, Buffer>;
@@ -94,22 +96,22 @@ export async function startServer(overrides: Partial<Deps> = {}, env: Record<str
   const sent: Sent[] = [];
   const files = new Map<string, Buffer>();
   const tasks: Promise<unknown>[] = [];
-  const server: Server = createServer(
-    createApp({
-      config,
-      db,
-      bot: fakeBot(sent, files),
-      now: () => NOW,
-      background: (task) => void tasks.push(task),
-      ...overrides,
-    }),
-  );
+  const app = createApp({
+    config,
+    db,
+    bot: fakeBot(sent, files),
+    now: () => NOW,
+    background: (task) => void tasks.push(task),
+    ...overrides,
+  });
+  const server: Server = createServer(app);
   await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
   const { port } = server.address() as AddressInfo;
   return {
     db,
     config,
     port,
+    ctx: () => app.ctx,
     sent,
     files,
     async idle() {

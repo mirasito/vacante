@@ -1,0 +1,74 @@
+# WhatsApp Мираса на сервере (server/wa, server/src/whatsapp.ts). Ассистент не может сам ходить на api.vacante.kz,
+# поэтому привязку, паузу рассылки и очередь первых писем он делает этим workflow. Репозиторий публичный: здесь
+# видны только состояние и числа, без номеров и текстов. Письма в очередь ассистент запечатывает ключом сервера
+# (server_key из chats.yml или node server/tools/box.ts), сервер сам сверяет номер с объявлением вакансии.
+name: WhatsApp
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "status — состояние; pair — QR-код Мирасу в Telegram; pause / resume — рассылка; limits — спросить ограничение и квоту; logout — отвязать"
+        required: false
+        default: status
+      box:
+        description: "Очередь писем или чаты, начатые раньше вручную: JSON письма, запечатанного ключом сервера"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: whatsapp
+  cancel-in-progress: false
+
+jobs:
+  whatsapp:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      ACTION: ${{ inputs.action }}   # через переменные, а не подстановкой в скрипт
+      BOX: ${{ inputs.box }}
+      API: https://api.vacante.kz
+    steps:
+      - name: Ключ сервера
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then echo "::error::Нет секрета TELEGRAM_BOT_TOKEN"; exit 1; fi
+          auth=$(printf '%s' "vacante-server-internal" | openssl dgst -sha256 -hmac "$TELEGRAM_BOT_TOKEN" -r | cut -d' ' -f1)
+          echo "::add-mask::$auth"
+          echo "AUTH=$auth" >> "$GITHUB_ENV"
+
+      - name: Очередь писем
+        if: inputs.box != ''
+        run: |
+          printf '%s' "$BOX" | jq -ce '{box: .} | select(.box.v == 1)' > body.json \
+            || { echo "::error::box: нужно запечатанное письмо {v, epk, iv, ct}"; exit 1; }
+          curl -sS -X POST "$API/internal/wa/queue" -H "Authorization: Bearer $AUTH" \
+            -H "Content-Type: application/json" -d @body.json -o out.json -w '%{http_code}' > code.txt
+          if [ "$(cat code.txt)" != 200 ]; then
+            echo "::error title=Очередь::сервер ответил $(cat code.txt): $(jq -r '.error // empty' out.json 2>/dev/null)"
+            exit 1
+          fi
+          # По каждой вакансии только статус: какие письма встали в очередь, какие нет и почему
+          jq -r '"::notice title=Очередь::" + ([.results[] | "\(.item) \(.status)" + (if .reason then " (\(.reason))" else "" end)] | join("; ") | if . == "" then "ничего" else . end)' out.json
+
+      - name: Действие
+        run: |
+          action=${ACTION:-status}
+          case "$action" in status|pair|pause|resume|limits|logout) ;; *) echo "::error::action: status, pair, pause, resume, limits или logout"; exit 1 ;; esac
+          jq -n --arg action "$action" '{action: $action}' > body.json
+          curl -sS -X POST "$API/internal/wa/manage" -H "Authorization: Bearer $AUTH" \
+            -H "Content-Type: application/json" -d @body.json -o out.json -w '%{http_code}' > code.txt
+          if [ "$(cat code.txt)" != 200 ]; then
+            echo "::error title=WhatsApp::сервер ответил $(cat code.txt): $(jq -r '.error // empty' out.json 2>/dev/null)"
+            exit 1
+          fi
+          jq -r '
+            ("::notice title=WhatsApp::" + .whatsapp.state + (if .whatsapp.reason != "" then " (\(.whatsapp.reason))" else "" end)
+              + (if .whatsapp.me != "" then "; номер …\(.whatsapp.me)" else "" end)
+              + "; ограничение: " + (if .whatsapp.restricted.active then "ДА" + (if .whatsapp.restricted.ends then " до \(.whatsapp.restricted.ends)" else "" end) else "нет" end)
+              + "; квота новых чатов: " + (if .whatsapp.quota.total then "\(.whatsapp.quota.used // 0)/\(.whatsapp.quota.total)" else "?" end)),
+            ("::notice title=Рассылка::" + (if .paused then "на паузе (\(.pause_reason))" else "идёт" end)
+              + "; сегодня ушло \(.sent_today) из \(.daily); в очереди \(.queued); следующее не раньше \(.next_at // "—")"),
+            "::notice title=Чаты::всего \(.chats); ответили \(.answered); ждут ответа \(.waiting); просили не писать \(.stopped)"
+          ' out.json

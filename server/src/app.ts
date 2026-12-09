@@ -22,6 +22,7 @@ import { noticeRoutes } from "./notices.ts";
 import { goRoutes } from "./go.ts";
 import { businessRoutes, createBusiness } from "./business.ts";
 import { botChatRoutes, createBotChats, type BotChats } from "./botchats.ts";
+import { createWhatsApp, httpWaService, waKey, whatsappRoutes, type WaService, type WhatsApp } from "./whatsapp.ts";
 import { createCrmBot, type CrmBot } from "./crm-bot.ts";
 import { olxRoutes } from "./olx.ts";
 import { cabinetRoutes } from "./cabinet-auth.ts";
@@ -38,6 +39,8 @@ export interface Deps {
   background?: (task: Promise<unknown>) => void;
   /** Запросы наружу, кроме Bot API: исходный пост на t.me в момент отклика. */
   fetch?: typeof fetch;
+  /** Служба WhatsApp vacante-wa (server/wa); в тестах — заглушка. */
+  wa?: WaService;
 }
 
 export interface Ctx extends Deps {
@@ -52,6 +55,8 @@ export interface Ctx extends Deps {
   business?: ReturnType<typeof createBusiness>;
   /** Переписка бота с работодателями и ответы менеджера им (server/src/botchats.ts). */
   botChats?: BotChats;
+  /** WhatsApp Мираса: чаты с работодателями и очередь первых писем (server/src/whatsapp.ts). */
+  whatsapp?: WhatsApp;
 }
 
 export function createApp(deps: Deps) {
@@ -77,6 +82,7 @@ export function createApp(deps: Deps) {
   ctx.crmBot = createCrmBot(ctx);
   ctx.business = createBusiness(ctx);
   ctx.botChats = createBotChats(ctx);
+  ctx.whatsapp = createWhatsApp(ctx, deps.wa ?? httpWaService(deps.config.waUrl, waKey(deps.config.botToken)));
   const routes = buildRoutes(ctx);
   const apiHost = hostOf(deps.config.apiOrigin);
   const profileHost = hostOf(deps.config.profileOrigin);
@@ -123,7 +129,7 @@ export function createApp(deps: Deps) {
     }
   };
   // Последняя страховка: ни один запрос не должен уронить процесс необработанным отказом промиса
-  return (raw: IncomingMessage, res: ServerResponse) => {
+  const app = (raw: IncomingMessage, res: ServerResponse) => {
     handle(raw, res).catch((err) => {
       console.error(err instanceof Error ? err.stack : err);
       if (!res.headersSent) {
@@ -134,6 +140,8 @@ export function createApp(deps: Deps) {
       }
     });
   };
+  // main.ts запускает по ним фоновые задачи (рассылка WhatsApp)
+  return Object.assign(app, { ctx });
 }
 
 function match(routes: Route[], method: string, site: Site, path: string) {
@@ -207,6 +215,7 @@ function buildRoutes(ctx: Ctx): Route[] {
     ...surveyRoutes(ctx),
     ...adminSeekerRoutes(ctx),
     ...(ctx.business ? businessRoutes(ctx, ctx.business) : []),
+    ...(ctx.whatsapp ? whatsappRoutes(ctx, ctx.whatsapp) : []),
     ...(ctx.botChats ? botChatRoutes(ctx, ctx.botChats) : []),
     ...goRoutes(ctx),
     ...cabinetRoutes(ctx),

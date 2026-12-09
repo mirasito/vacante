@@ -40,6 +40,12 @@ jobs:
         run: npm run typecheck
       - name: Тесты
         run: npm test
+      - name: WhatsApp (server/wa) — типы и тесты
+        working-directory: server/wa
+        run: |
+          npm ci --no-audit --no-fund --ignore-scripts
+          npm run typecheck
+          npm test
       - name: Скрипты установки
         run: |
           bash -n deploy/*.sh
@@ -91,6 +97,11 @@ jobs:
         if: steps.secrets.outputs.ready
         with:
           python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ready
+        with:
+          node-version: "24"
 
       - name: Ключи выкладки
         if: steps.secrets.outputs.ready
@@ -261,11 +272,18 @@ jobs:
           printf 'TELEGRAM_BOT_TOKEN=%s\nBACKUP_KEY=%s\nOLX_IMPORT_KEY=%s\nCRM_KEY=%s\nGOOGLE_CLIENT_ID=%s\nGOOGLE_CLIENT_SECRET=%s\nRESEND_API_KEY=%s\n' \
             "$TELEGRAM_BOT_TOKEN" "$BACKUP_KEY" "$OLX_IMPORT_KEY" "$CRM_KEY" "$GOOGLE_CLIENT_ID" "$GOOGLE_CLIENT_SECRET" "$RESEND_API_KEY" \
             | "$KEYS/ssh" 'umask 077; cat > /etc/vacante/env.new && mv /etc/vacante/env.new /etc/vacante/env'
+          # Службе WhatsApp (server/wa) нужен только общий ключ с сервером: тот же считает waKey в server/src/whatsapp.ts
+          WA_KEY=$(printf '%s' "vacante-wa" | openssl dgst -sha256 -hmac "$TELEGRAM_BOT_TOKEN" -r | cut -d' ' -f1)
+          echo "::add-mask::$WA_KEY"
+          printf 'WA_KEY=%s\n' "$WA_KEY" | "$KEYS/ssh" 'umask 077; cat > /etc/vacante/wa.env.new && mv /etc/vacante/wa.env.new /etc/vacante/wa.env'
 
       - name: Выкладка
         if: steps.secrets.outputs.ready
         run: |
+          # Служба WhatsApp едет со своими зависимостями (Baileys): ставим их здесь, на сервере npm не нужен
+          (cd server/wa && npm ci --omit=dev --no-audit --no-fund --ignore-scripts)
           tar -czf - server/package.json server/src server/migrations server/assets config/telegram_channels.yaml \
+            server/wa/package.json server/wa/src server/wa/node_modules \
             | "$KEYS/ssh" "cat > /root/vacante-release.tgz && bash /root/vacante-deploy/release.sh $GITHUB_SHA /root/vacante-release.tgz"
 
       - name: Проверка HTTPS

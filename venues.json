@@ -877,6 +877,15 @@
   "instagram": "kitsu.rolls",
   "source": "https://2gis.kz/aktau/firm/70000001102936200"
  },
+ "aktau:koktem обновляет команду": {
+  "name": "KOKTEM ОБНОВЛЯЕТ КОМАНДУ",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T06:43:10+00:00",
+  "instagram": "koktem.cafe1",
+  "source": "https://2gis.kz/aktau/firm/70000001089806061"
+ },
  "aktau:korkem alem": {
   "name": "Korkem Alem",
   "city": "aktau",
@@ -3218,6 +3227,20 @@
   "checked_at": "2026-11-04T21:44:03+00:00",
   "instagram": "rabiga_ana_balabaqsha",
   "source": "https://2gis.kz/aktau/firm/70000001101458008"
+ },
+ "aktau:развития предпринимательства даму": {
+  "name": "Развития предпринимательства Даму",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T06:43:10+00:00",
+  "instagram": "funddamu",
+  "website": "https://www.damu.kz/",
+  "source": "https://2gis.kz/aktau/firm/70000001028911633",
+  "avatar_checked_at": "2026-12-09T06:43:11+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "aktau:рауан": {
   "name": "Рауан",
@@ -18522,6 +18545,20 @@
   "v": 3,
   "checked_at": "2026-10-31T01:43:11+00:00"
  },
+ "almaty:istokpharm 2015": {
+  "name": "IstokPharm 2015",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T06:43:10+00:00",
+  "instagram": "istokpharm.kz",
+  "website": "https://istokpharm.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000893731",
+  "avatar_checked_at": "2026-12-09T06:43:11+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:it help": {
   "name": "iT Help",
   "city": "almaty",
@@ -21735,6 +21772,13 @@
    "website"
   ]
  },
+ "almaty:mediainsider": {
+  "name": "MediaInsider",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T06:43:10+00:00"
+ },
  "almaty:medical active group": {
   "name": "Medical Active Group",
   "city": "almaty",
@@ -24605,6 +24649,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-11T04:44:03+00:00"
+ },
+ "almaty:prime mart": {
+  "name": "Prime Mart",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T06:43:10+00:00"
  },
  "almaty:prime pharm": {
   "name": "Prime Pharm",
@@ -54180,6 +54231,20 @@
   "avatar": "8e6eeae11fe4a0fc.jpg",
   "avatar_source": "telegram"
  },
+ "astana:forum group kz": {
+  "name": "FORUM GROUP KZ",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T06:43:10+00:00",
+  "instagram": "forumgroup.kz",
+  "website": "http://forum-group.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001094311576",
+  "avatar_checked_at": "2026-12-09T06:43:11+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:fox": {
   "name": "FOX",
   "city": "astana",
@@ -69410,6 +69475,13 @@
   "v": 3,
   "checked_at": "2026-12-04T10:46:26+00:00"
  },
+ "astana:компания unex stroy": {
+  "name": "Компания Unex-stroy",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T06:43:10+00:00"
+ },
  "astana:компания wolt": {
   "name": "Компания Wolt",
   "city": "astana",
@@ -70827,6 +70899,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-04T05:45:09+00:00"
+ },
+ "astana:метал кз": {
+  "name": "Метал.кз",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T06:43:10+00:00"
  },
  "astana:металинг": {
   "name": "МеталИнг",
@@ -93052,6 +93131,13 @@
    "website"
   ]
  },
+ "kyzylorda:magnacore": {
+  "name": "Magnacore",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-09T06:43:10+00:00"
+ },
  "kyzylorda:monamie сеть парфюмерно косметических магазинов": {
   "name": "MonAmie, Сеть парфюмерно-косметических магазинов",
   "city": "kyzylorda",
@@ -104430,6 +104516,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T20:44:52+00:00"
+ },
+ "shymkent:santo member of polpharma group": {
+  "name": "Santo member of Polpharma Group",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-09T06:43:10+00:00",
+  "instagram": "santo_kazakhstan",
+  "website": "https://www.polpharma-santo.com/",
+  "source": "https://2gis.kz/shymkent/firm/70000001026027167",
+  "avatar_checked_at": "2026-12-09T06:43:11+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "shymkent:satu consult": {
   "name": "Satu Consult",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { contentOf, MESSAGE_EDIT, normalizePhone, parse, phoneOfJid, REVOKE, typingMs } from "../src/messages.ts";
+import { contentOf, MESSAGE_EDIT, normalizePhone, parse, phoneOfJid, quotaSpent, REVOKE, typingMs } from "../src/messages.ts";
 
 test("номер берём только из JID личного чата с номером", () => {
   assert.equal(phoneOfJid("77011234567@s.whatsapp.net"), "77011234567");
@@ -42,4 +42,13 @@ test("правка и «удалено для всех» указывают на
 test("«печатает…» от 3 до 8 секунд", () => {
   assert.equal(typingMs("", () => 0), 3000);
   assert.equal(typingMs("x".repeat(5000), () => 1), 8000);
+});
+
+test("квота новых чатов: 0 из 0 без ограничения — не помеха, CAPPED и исчерпанная квота — стоп", () => {
+  assert.equal(quotaSpent(null), false);
+  assert.equal(quotaSpent({ total: 0, used: 0, status: "NONE" }), false);
+  assert.equal(quotaSpent({ total: 0, used: 0 }), false);
+  assert.equal(quotaSpent({ total: 50, used: 12, status: "FIRST_WARNING" }), false);
+  assert.equal(quotaSpent({ total: 50, used: 50 }), true);
+  assert.equal(quotaSpent({ status: "CAPPED" }), true);
 });

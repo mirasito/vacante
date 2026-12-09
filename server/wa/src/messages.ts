@@ -107,3 +107,13 @@ export function parse(m: WaContent | null | undefined): Parsed {
 export function typingMs(text: string, random = Math.random): number {
   return Math.round(3000 + Math.min(3000, text.length * 3) + random() * 2000);
 }
+
+/**
+ * Кончилась ли квота новых чатов. WhatsApp отвечает и номерам без лимита: capping_status NONE и квота 0 из 0,
+ * поэтому 0 из 0 — это «не ограничено», а не «нельзя ни одного» (так было у номера Мираса 09.12).
+ */
+export function quotaSpent(q: { total?: number; used?: number; status?: string } | null | undefined): boolean {
+  if (!q) return false;
+  if (q.status === "CAPPED") return true;
+  return typeof q.total === "number" && q.total > 0 && (q.used ?? 0) >= q.total;
+}

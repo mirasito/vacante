@@ -1,11 +1,12 @@
 // WhatsApp Мираса на сервере (Мирас 09.12: «ватсапп на сервер подключили и тебя, чтобы ты там отвечал», выбрал
 // «Без API, мой номер»). Сам WhatsApp держит служба vacante-wa (server/wa): она привязана к его номеру как ещё одно
-// устройство и передаёт сюда только сообщения из чатов с работодателями, которым vacante написал сам.
+// устройство и передаёт сюда сообщения всех личных чатов (Мирас 09.12: «читай все чаты и отвечай везде где пишут,
+// все это официально твой аккаунт теперь»).
 //
 // Здесь:
-// - чаты с этими работодателями (миграция 0037_whatsapp.sql) и список их номеров для службы (/internal/wa/allow);
-// - очередь первых писем: не больше DAILY в день, с 10:00 до 20:00 по Астане, по одному раз в 25–35 минут
-//   (Мирас 08.12: «уменьшим рассылку до 20 человек в день … с интервалами»). Ограничил WhatsApp номер или
+// - чаты (миграция 0037_whatsapp.sql): работодатели, которым vacante написал сам, и все, кто написал на номер;
+// - очередь первых писем: не больше DAILY в день, с 10:00 до 20:00 по Астане, со случайной паузой 20–40 минут
+//   (Мирас 08.12: «уменьшим рассылку до 20 человек в день … с интервалами», 09.12: «рандомные интервалы»). Ограничил WhatsApp номер или
 //   письмо не ушло — рассылка встаёт на паузу, Мирасу приходит сообщение; снять паузу может только человек;
 // - ответы работодателей ассистенту раз в час вместе с чатами @manager_vacante (business.ts, workflow chats.yml);
 // - QR-код для привязки и важные события — Мирасу в чат @manager_vacante с ботом.
@@ -28,8 +29,8 @@ export const DAILY = 20;
 export const WINDOW_START = 10 * 60;
 export const WINDOW_END = 20 * 60;
 /** Пауза между первыми письмами. */
-export const GAP_MIN_MS = 25 * 60_000;
-export const GAP_MAX_MS = 35 * 60_000;
+export const GAP_MIN_MS = 20 * 60_000;
+export const GAP_MAX_MS = 40 * 60_000;
 /** На сообщения старше суток ассистент уже не отвечает. */
 export const REPLY_WINDOW_MS = 24 * 3_600_000;
 const TEXT_LIMIT = 1500;
@@ -46,7 +47,7 @@ export interface WaStatus {
   since?: string;
   me?: string;
   restricted?: { active: boolean; ends?: string; kind?: string };
-  quota?: { total?: number; used?: number; ends?: string } | null;
+  quota?: { total?: number; used?: number; ends?: string; status?: string } | null;
   chats?: number;
 }
 
@@ -144,7 +145,7 @@ export type WaEvent =
   | { type: "state"; state: WaState; reason?: string; me?: string }
   | { type: "qr"; png: string; n: number }
   | { type: "limits"; restricted?: WaStatus["restricted"]; quota?: WaStatus["quota"] }
-  | { type: "message"; phone: string; id: string; from_me?: boolean; kind?: string; text?: string; at?: string }
+  | { type: "message"; phone: string; id: string; from_me?: boolean; kind?: string; text?: string; at?: string; name?: string }
   | { type: "edit"; phone: string; id: string; kind?: string; text?: string; at?: string }
   | { type: "delete"; phone: string; id: string; at?: string };
 
@@ -170,6 +171,8 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
     else db.prepare("INSERT INTO wa_state (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value").run(key, value);
   };
   const chatByPhone = db.prepare("SELECT * FROM wa_chats WHERE phone = ?");
+  // Чат начали мы (письмо из очереди или вручную из WhatsApp Web): «нет» в нём — отказ от наших писем
+  const weWroteFirst = db.prepare("SELECT 1 FROM wa_messages WHERE chat_ref = ? AND author IN ('outreach', 'note') LIMIT 1");
   const chatById = db.prepare("SELECT * FROM wa_chats WHERE id = ?");
 
   // ——— Мирасу в Telegram: чат @manager_vacante с ботом (как пересылка писем работодателей, botchats.ts)
@@ -265,7 +268,7 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
         await dropQr();
         if (!linked) {
           setState("linked", "1");
-          await notify(`✅ WhatsApp подключён к серверу vacante.kz${ev.me ? ` (номер …${ev.me})` : ""}. Читаю только чаты с работодателями, которым мы писали; остальные ваши чаты сервер не видит.`);
+          await notify(`✅ WhatsApp подключён к серверу vacante.kz${ev.me ? ` (номер …${ev.me})` : ""}. Читаю личные чаты и отвечаю в них; группы и каналы сервер не видит.`);
         }
       } else if (ev.state === "idle") {
         if (linked) {
@@ -298,8 +301,15 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
       return;
     }
     const phone = waPhone(ev.phone);
-    const chat = phone ? (chatByPhone.get(phone) as ChatRow | undefined) : undefined;
-    if (!chat || !ev.id) return; // не наш чат: служба не должна такое присылать, но и хранить его не будем
+    let chat = phone ? (chatByPhone.get(phone) as ChatRow | undefined) : undefined;
+    // Новый собеседник: Мирас отдал номер целиком, поэтому чат заводим на первое же сообщение (имя — из профиля WhatsApp)
+    if (!chat && phone && ev.id && ev.type === "message") {
+      const name = typeof ev.name === "string" ? ev.name.replace(/\s+/g, " ").trim().slice(0, 60) : "";
+      const when = at(ev.at);
+      chat = db.prepare("INSERT INTO wa_chats (phone, label, vacancies, created_at, last_at) VALUES (?, ?, '[]', ?, ?) RETURNING *")
+        .get(phone, name, when, when) as unknown as ChatRow;
+    }
+    if (!chat || !ev.id) return;
     if (ev.type === "delete") {
       db.prepare("UPDATE wa_messages SET text = '', deleted_at = ? WHERE chat_ref = ? AND wa_id = ?").run(at(ev.at), chat.id, ev.id);
       return;
@@ -319,7 +329,7 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
       return;
     }
     const lang = text ? langOf(text) : chat.lang;
-    if (kind === "text" && STOP.test(text)) {
+    if (kind === "text" && STOP.test(text) && weWroteFirst.get(chat.id)) {
       // «Нет» на наше письмо: как обещали, больше не пишем, и отвечать на него не нужно
       tx(db, () => {
         db.prepare("UPDATE wa_chats SET last_at = max(last_at, ?), last_in_at = ?, waiting = 0, lang = ?, stopped_at = coalesce(stopped_at, ?) WHERE id = ?")
@@ -476,6 +486,8 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
       conv: `wa-${c.id}`,
       source: "whatsapp",
       employer: c.label || null,
+      // true — работодатель, которому vacante написал первым; false — человек написал на номер сам (кто угодно)
+      we_wrote_first: !!weWroteFirst.get(c.id),
       lang: c.lang === "kk" ? "kk" : "ru",
       messages: (recent.all(c.id, 12) as { author: string; kind: string; text: string; at: string }[]).reverse().map((m) => ({
         from: m.author === "client" ? "client" : m.author === "owner" ? "manager" : m.author === "agent" ? "assistant" : "vacante",
@@ -571,7 +583,6 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
     reply,
     overview,
     manage,
-    phones: () => (db.prepare("SELECT phone FROM wa_chats ORDER BY id").all() as { phone: string }[]).map((r) => r.phone),
     conversations() {
       return db.prepare(
         `SELECT c.id, c.label, c.lang, c.created_at, c.last_at, c.last_in_at, c.waiting, c.stopped_at,
@@ -607,17 +618,13 @@ export function whatsappRoutes(ctx: Ctx, wa: WhatsApp): Route[] {
     if (!sameKey(bearer(req), key)) throw new HttpError(403, "Нет доступа");
   };
   return [
-    // Служба vacante-wa: события и список номеров наших чатов
+    // Служба vacante-wa: события
     route("POST", "api", "/internal/wa/event", async (req) => {
       fromService(req);
       const ev = (await req.json<WaEvent>()) ?? ({} as WaEvent);
       if (!ev || typeof ev.type !== "string") throw new HttpError(400, "Нет события");
       await wa.event(ev);
       return { json: { ok: true } };
-    }),
-    route("GET", "api", "/internal/wa/allow", (req) => {
-      fromService(req);
-      return { json: { phones: wa.phones() } };
     }),
     // Workflow «WhatsApp» (whatsapp.yml): состояние, привязка, пауза и очередь писем (запечатано ключом сервера)
     route("POST", "api", "/internal/wa/manage", async (req) => {

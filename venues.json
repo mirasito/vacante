@@ -291,6 +291,13 @@
   "v": 3,
   "checked_at": "2026-11-02T20:42:52+00:00"
  },
+ "aktau:baza": {
+  "name": "BAZA",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
+ },
  "aktau:beautylife": {
   "name": "Beautylife",
   "city": "aktau",
@@ -1565,6 +1572,13 @@
   "instagram": "tasty_fish_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001082729557"
  },
+ "aktau:tatti&damdi": {
+  "name": "Tatti&Damdi",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
+ },
  "aktau:tauman shayhana": {
   "name": "Tauman Shayhana",
   "city": "aktau",
@@ -1863,6 +1877,13 @@
   "checked_at": "2026-11-30T14:43:39+00:00",
   "instagram": "zhebe.billiards",
   "source": "https://2gis.kz/aktau/firm/70000001062403164"
+ },
+ "aktau:zivo график 2": {
+  "name": "ZIVO. График 2",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
  },
  "aktau:zoomlion central asia": {
   "name": "ZOOMLION CENTRAL ASIA",
@@ -4485,6 +4506,13 @@
   "v": 3,
   "checked_at": "2026-11-02T07:45:36+00:00"
  },
+ "aktobe:cleopatra": {
+  "name": "ИП Cleopatra",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
+ },
  "aktobe:coca cola i çecek kazakhstan тоо сп кока кола алматы боттлерс": {
   "name": "Coca-Cola İçecek Kazakhstan  ( ТОО СП «Кока-Кола Алматы Боттлерс» )",
   "city": "aktobe",
@@ -5314,6 +5342,13 @@
   "instagram": "msq.aktobe",
   "source": "https://2gis.kz/aktobe/firm/70000001032180046"
  },
+ "aktobe:mutlular global service мутлулар глобал сервис": {
+  "name": "Mutlular Global Service (Мутлулар Глобал Сервис)",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
+ },
  "aktobe:nkb group kazakhstan": {
   "name": "NKB Group Kazakhstan",
   "city": "aktobe",
@@ -5684,6 +5719,13 @@
   ],
   "avatar": "ccff0ea215166ceb.jpg",
   "avatar_source": "website"
+ },
+ "aktobe:west parts актобе": {
+  "name": "ИП West-Parts Актобе",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
  },
  "aktobe:yango group": {
   "name": "Yango Group",
@@ -11549,6 +11591,15 @@
   ],
   "avatar": "11d76ec54925e718.jpg",
   "avatar_source": "telegram"
+ },
+ "almaty:be couture salon la biosthetique": {
+  "name": "Be Couture (Salon la biosthetique)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00",
+  "instagram": "salon_la_biosthetique",
+  "source": "https://yandex.kz/maps/ru/org/la_biosthetique/71534619320/"
  },
  "almaty:beat": {
   "name": "BEAT",
@@ -28442,6 +28493,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-06T17:42:10+00:00"
+ },
+ "almaty:ssgr": {
+  "name": "SSGr",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
  },
  "almaty:st alliance company": {
   "name": "ST-Alliance company",
@@ -52710,6 +52768,13 @@
   "instagram": "bauyrdaq_astana",
   "source": "https://www.instagram.com/bauyrdaq_astana/"
  },
+ "astana:bay building group": {
+  "name": "BAY BUILDING GROUP",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
+ },
  "astana:bbs trade": {
   "name": "BBS TRADE",
   "city": "astana",
@@ -63049,6 +63114,13 @@
   "instagram": "spaceoffice.kz",
   "source": "https://2gis.kz/astana/firm/70000001110533454"
  },
+ "astana:spark": {
+  "name": "Spark",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
+ },
  "astana:spark логистика": {
   "name": "Spark Логистика",
   "city": "astana",
@@ -69157,6 +69229,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T04:43:55+00:00"
+ },
+ "astana:дэнтал старс груп": {
+  "name": "Дэнтал Старс Груп",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
  },
  "astana:дюсенов": {
   "name": "Дюсенов",
@@ -111434,6 +111513,13 @@
   "v": 3,
   "checked_at": "2026-11-24T17:42:46+00:00"
  },
+ "taraz:alash motors": {
+  "name": "Alash Motors",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
+ },
  "taraz:alatau city bank": {
   "name": "Alatau City Bank",
   "city": "taraz",
@@ -113846,6 +113932,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T12:45:11+00:00"
+ },
+ "uralsk:7 26": {
+  "name": "7:26",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T19:44:34+00:00"
  },
  "uralsk:7пятниц": {
   "name": "7ПЯТНИЦ",

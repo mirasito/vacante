@@ -2742,6 +2742,15 @@
   "v": 3,
   "checked_at": "2026-11-13T09:43:52+00:00"
  },
+ "aktau:зефир": {
+  "name": "ЗЕФИР",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00",
+  "instagram": "zephyr.aktau",
+  "source": "https://yandex.kz/maps/ru/org/zephyr/151411231475/"
+ },
  "aktau:зп": {
   "name": "ЗП",
   "city": "aktau",
@@ -3137,6 +3146,20 @@
   "checked_at": "2026-11-18T05:44:46+00:00",
   "instagram": "mc_dr.pasenova",
   "source": "https://2gis.kz/aktau/firm/70000001042048960"
+ },
+ "aktau:мех и кожа": {
+  "name": "Мех и Кожа",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00",
+  "instagram": "mehikozha_aktau",
+  "website": "http://mehikozha.kz/",
+  "source": "https://yandex.kz/maps/ru/org/teri_zhane_mekh/125720976860/",
+  "avatar_checked_at": "2026-12-10T21:44:32+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "aktau:мир косметики": {
   "name": "Мир Косметики",
@@ -4786,6 +4809,13 @@
   "checked_at": "2026-11-09T20:44:15+00:00",
   "instagram": "gayaz_brand_aktobe",
   "source": "https://2gis.kz/aktobe/firm/70000001083360989"
+ },
+ "aktobe:geolineservice": {
+  "name": "GeoLineService",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
  },
  "aktobe:glasman trade": {
   "name": "GLASMAN TRADE",
@@ -16895,6 +16925,13 @@
   "checked_at": "2026-11-07T12:44:23+00:00",
   "instagram": "glamora_kz",
   "source": "https://2gis.kz/almaty/firm/70000001116773333"
+ },
+ "almaty:glamour nails": {
+  "name": "GLAMOUR NAILS",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
  },
  "almaty:glasman trade": {
   "name": "GLASMAN TRADE",
@@ -32839,6 +32876,13 @@
   "checked_at": "2026-10-29T17:43:26+00:00",
   "instagram": "akadembala",
   "source": "https://2gis.kz/almaty/firm/70000001116314241"
+ },
+ "almaty:академия здоровья тоо беркут 2016": {
+  "name": "Академия здоровья (ТОО БЕРКУТ-2016)",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
  },
  "almaty:академия кайрат 1995": {
   "name": "Академия Кайрат 1995",
@@ -51726,6 +51770,13 @@
    "website"
   ]
  },
+ "astana:argyn": {
+  "name": "ARGYN",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
+ },
  "astana:ariston kazakhstan": {
   "name": "Ariston Kazakhstan",
   "city": "astana",
@@ -64764,6 +64815,15 @@
   "avatar": "7684ca63fc95d6f7.jpg",
   "avatar_source": "website"
  },
+ "astana:vivid home ип сихимбаев ж с": {
+  "name": "VIVID HOME (ИП СИХИМБАЕВ Ж.С)",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00",
+  "instagram": "vividhome.kz",
+  "source": "https://yandex.kz/maps/ru/org/vivid_home/129841233643/"
+ },
  "astana:vivien wear жумагулов т у": {
   "name": "Vivien Wear (ЖУМАГУЛОВ Т У)",
   "city": "astana",
@@ -66978,6 +67038,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-09T17:43:42+00:00"
+ },
+ "astana:астанаспецобувь": {
+  "name": "АстанаСпецОбувь",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
  },
  "astana:астанинский электротехнический завод": {
   "name": "Астанинский электротехнический завод",
@@ -72185,6 +72252,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-02T05:43:53+00:00"
+ },
+ "astana:мадина": {
+  "name": "Мадина",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
  },
  "astana:макашев б ж": {
   "name": "Макашев Б.Ж.",
@@ -81520,6 +81594,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T19:44:04+00:00"
+ },
+ "atyrau:барз бол": {
+  "name": "БарЗ Бол",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
  },
  "atyrau:бастион гбр": {
   "name": "Бастион-ГБР",
@@ -90970,6 +91051,13 @@
   "avatar": "706fac89ac35ada8.jpg",
   "avatar_source": "telegram"
  },
+ "kokshetau:сервис запчасть": {
+  "name": "Сервис-Запчасть",
+  "city": "kokshetau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
+ },
  "kokshetau:сеть магазинов цифровой и бытовой техники днс казахстан": {
   "name": "Сеть магазинов цифровой и бытовой техники ДНС КАЗАХСТАН",
   "city": "kokshetau",
@@ -93404,6 +93492,13 @@
   "v": 3,
   "checked_at": "2026-12-02T22:45:05+00:00"
  },
+ "kostanay:зайченко д и": {
+  "name": "ЗАЙЧЕНКО Д.И",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
+ },
  "kostanay:запорощенко а а": {
   "name": "Запорощенко А.А",
   "city": "kostanay",
@@ -93722,6 +93817,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-18T08:44:10+00:00"
+ },
+ "kostanay:компания камкор": {
+  "name": "КОМПАНИЯ КАМКОР",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
  },
  "kostanay:компания по страхованию жизни nomad life": {
   "name": "«Компания по страхованию жизни «Nomad Life»",
@@ -110185,6 +110287,13 @@
   "v": 3,
   "checked_at": "2026-10-31T11:43:29+00:00"
  },
+ "shymkent:ресурс плюс kz": {
+  "name": "Ресурс Плюс KZ",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
+ },
  "shymkent:риа патрик": {
   "name": "Риа Патрик",
   "city": "shymkent",
@@ -118177,6 +118286,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T18:43:51+00:00"
+ },
+ "ust-kamenogorsk:proдвижение": {
+  "name": "PROДВИЖЕНИЕ",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T21:44:30+00:00"
  },
  "ust-kamenogorsk:qazaqoil petroretail": {
   "name": "QazaqOil (PetroRetail)",

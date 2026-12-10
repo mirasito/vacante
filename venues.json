@@ -13093,7 +13093,7 @@
   "instagram": "coffeelogia.kz",
   "website": "http://coffeelogia.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001024009865",
-  "avatar_checked_at": "2026-12-03T09:45:00+00:00",
+  "avatar_checked_at": "2026-12-10T10:44:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -20211,7 +20211,7 @@
   "instagram": "king_atelier_kz",
   "website": "http://kingatelier.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001117509420",
-  "avatar_checked_at": "2026-12-03T09:45:00+00:00",
+  "avatar_checked_at": "2026-12-10T10:44:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -26909,6 +26909,13 @@
   "v": 3,
   "checked_at": "2026-10-31T18:42:42+00:00"
  },
+ "almaty:samur group": {
+  "name": "SAMUR GROUP",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T10:44:08+00:00"
+ },
  "almaty:san bala": {
   "name": "San Bala",
   "city": "almaty",
@@ -32182,7 +32189,7 @@
   "instagram": "nazkhanovandpartners.kz",
   "website": "http://nazkhanovandpartners.com/",
   "source": "https://2gis.kz/almaty/firm/9429940001667716",
-  "avatar_checked_at": "2026-12-03T09:45:00+00:00",
+  "avatar_checked_at": "2026-12-10T10:44:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -38990,7 +38997,7 @@
   "checked_at": "2026-11-19T08:44:53+00:00",
   "website": "http://qasozen.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001109532365",
-  "avatar_checked_at": "2026-12-03T09:45:00+00:00",
+  "avatar_checked_at": "2026-12-10T10:44:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -54439,7 +54446,7 @@
   "instagram": "ecomaf.kz",
   "website": "http://ecomaf.kz/",
   "source": "https://2gis.kz/astana/firm/70000001040776702",
-  "avatar_checked_at": "2026-12-03T09:45:00+00:00",
+  "avatar_checked_at": "2026-12-10T10:44:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -60192,7 +60199,7 @@
   "instagram": "orient_1c",
   "website": "http://ors.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018342899",
-  "avatar_checked_at": "2026-12-03T09:45:00+00:00",
+  "avatar_checked_at": "2026-12-10T10:44:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -66461,7 +66468,7 @@
   "instagram": "astana_tazalyk_resmi",
   "website": "http://astanatazalyk.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018082841",
-  "avatar_checked_at": "2026-12-03T09:45:00+00:00",
+  "avatar_checked_at": "2026-12-10T10:44:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -71169,6 +71176,13 @@
   "v": 3,
   "checked_at": "2026-11-18T13:44:46+00:00"
  },
+ "astana:ктл": {
+  "name": "КТЛ",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T10:44:08+00:00"
+ },
  "astana:куаныш ат": {
   "name": "КУАНЫШ АТ",
   "city": "astana",
@@ -75520,7 +75534,7 @@
   "checked_at": "2026-11-19T08:44:53+00:00",
   "website": "http://stopharm.kz/",
   "source": "https://2gis.kz/astana/firm/70000001031371623",
-  "avatar_checked_at": "2026-12-03T09:45:00+00:00",
+  "avatar_checked_at": "2026-12-10T10:44:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -80633,7 +80647,7 @@
   "instagram": "adaltradeservice",
   "website": "http://www.adal-sauda.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001036219328",
-  "avatar_checked_at": "2026-12-03T09:45:00+00:00",
+  "avatar_checked_at": "2026-12-10T10:44:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -80658,6 +80672,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-01T07:45:38+00:00"
+ },
+ "atyrau:азия фуд": {
+  "name": "Азия Фуд",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T10:44:08+00:00"
  },
  "atyrau:айша": {
   "name": "Айша",
@@ -103699,10 +103720,12 @@
   "instagram": "jscsemeyengineering",
   "website": "http://se-btrz.com/",
   "source": "https://2gis.kz/semej/firm/70000001055259556",
-  "avatar_checked_at": "2026-12-03T09:45:00+00:00",
+  "avatar_checked_at": "2026-12-10T10:44:09+00:00",
   "avatar_tried": [
    "website"
-  ]
+  ],
+  "avatar": "885d52ad6ee92302.jpg",
+  "avatar_source": "website"
  },
  "semey:семей моторс": {
   "name": "Семей Моторс",
@@ -119650,7 +119673,7 @@
   "instagram": "mrt_kt_tomografia",
   "website": "http://magnesia.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001034503053",
-  "avatar_checked_at": "2026-12-03T09:45:00+00:00",
+  "avatar_checked_at": "2026-12-10T10:44:09+00:00",
   "avatar_tried": [
    "website"
   ]

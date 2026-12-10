@@ -176,7 +176,7 @@
   "telegram": "arabicacoffee",
   "website": "https://www.arabicacoffee.kz/",
   "source": "https://2gis.kz/aktau/firm/70000001062335875",
-  "avatar_checked_at": "2026-12-03T17:43:39+00:00",
+  "avatar_checked_at": "2026-12-10T17:44:18+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -5783,6 +5783,13 @@
    "website"
   ]
  },
+ "aktobe:агишан": {
+  "name": "Агишан",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00"
+ },
  "aktobe:агран": {
   "name": "Агран",
   "city": "aktobe",
@@ -8428,6 +8435,20 @@
   "checked_at": "2026-11-12T00:43:53+00:00",
   "instagram": "aka_snab_group",
   "source": "https://2gis.kz/almaty/firm/70000001059384679"
+ },
+ "almaty:akai": {
+  "name": "Akai",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00",
+  "instagram": "akai.rest",
+  "website": "https://akai-rest.kz/",
+  "source": "https://yandex.kz/maps/ru/org/akai/51352962411/",
+  "avatar_checked_at": "2026-12-10T17:44:18+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:akdess": {
   "name": "AKDESS",
@@ -36629,6 +36650,13 @@
   "v": 3,
   "checked_at": "2026-10-31T17:43:24+00:00"
  },
+ "almaty:дем": {
+  "name": "ДЕМ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00"
+ },
  "almaty:демер": {
   "name": "Демер",
   "city": "almaty",
@@ -48110,6 +48138,13 @@
   "v": 3,
   "checked_at": "2026-11-05T04:44:34+00:00"
  },
+ "almaty:упаковывать": {
+  "name": "Упаковывать",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00"
+ },
  "almaty:управляющая компания diamond 1": {
   "name": "Управляющая компания Diamond-1",
   "city": "almaty",
@@ -55502,6 +55537,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:fresh market": {
+  "name": "FRESH MARKET",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00",
+  "instagram": "fresh_market_ast",
+  "source": "https://yandex.kz/maps/ru/org/fresh_mart/202147604614/"
  },
  "astana:frnds": {
   "name": "Frnds",
@@ -74172,6 +74216,22 @@
   "v": 3,
   "checked_at": "2026-11-07T01:44:11+00:00"
  },
+ "astana:прокат сервис": {
+  "name": "Прокат Сервис",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00",
+  "instagram": "proks.kz",
+  "website": "https://www.proks.kz/",
+  "source": "https://yandex.kz/maps/ru/org/prokat_servis/75860093301/",
+  "avatar_checked_at": "2026-12-10T17:44:18+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "4b5663da1ebf89b6.jpg",
+  "avatar_source": "website"
+ },
  "astana:прокопенко": {
   "name": "Прокопенко",
   "city": "astana",
@@ -87572,6 +87632,13 @@
   "avatar_source": "website",
   "source": "https://2gis.kz/almaty/firm/9429940000797732"
  },
+ "karaganda:медицинский центр qarmed": {
+  "name": "Медицинский центр QarMed",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00"
+ },
  "karaganda:металл профиль казахстан": {
   "name": "Металл Профиль - Казахстан",
   "city": "karaganda",
@@ -92190,6 +92257,15 @@
   "instagram": "texas_kostanay",
   "source": "https://2gis.kz/kostanaj/firm/70000001037095465"
  },
+ "kostanay:therma park": {
+  "name": "Therma Park",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00",
+  "instagram": "therma_park_kst",
+  "source": "https://yandex.kz/maps/ru/org/therma_park/36975671781/"
+ },
  "kostanay:trend distribution": {
   "name": "Trend Distribution",
   "city": "kostanay",
@@ -94202,6 +94278,13 @@
   "v": 3,
   "checked_at": "2026-11-19T05:44:05+00:00"
  },
+ "kostanay:пятерочка ангарск": {
+  "name": "Пятерочка Ангарск",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00"
+ },
  "kostanay:работа вахтой в россии": {
   "name": "Работа Вахтой в России",
   "city": "kostanay",
@@ -95850,6 +95933,13 @@
   "v": 3,
   "checked_at": "2026-11-11T17:48:33+00:00"
  },
+ "kyzylorda:кызылорда су жуйеси": {
+  "name": "Кызылорда су жуйеси",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00"
+ },
  "kyzylorda:люма клиник": {
   "name": "ЛЮМА КЛИНИК",
   "city": "kyzylorda",
@@ -97026,6 +97116,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-05T00:43:57+00:00"
+ },
+ "pavlodar:novaforma": {
+  "name": "Novaforma",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00"
  },
  "pavlodar:nur life": {
   "name": "NUR LIFE",
@@ -103549,6 +103646,13 @@
   "v": 3,
   "checked_at": "2026-10-29T03:44:45+00:00"
  },
+ "semey:грузчик мерчендайзер мы": {
+  "name": "Грузчик-Мерчендайзер Мы",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00"
+ },
  "semey:группа компаний small": {
   "name": "Группа компаний Small",
   "city": "semey",
@@ -105585,6 +105689,15 @@
   "checked_at": "2026-11-13T14:45:29+00:00",
   "instagram": "block.industry",
   "source": "https://2gis.kz/shymkent/firm/70000001052438796"
+ },
+ "shymkent:blokc industry": {
+  "name": "BLOKC INDUSTRY",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T17:44:16+00:00",
+  "instagram": "block.industry",
+  "source": "https://yandex.kz/maps/ru/org/block_industry/155269062225/"
  },
  "shymkent:bm group 2022": {
   "name": "BM Group-2022",

@@ -5617,10 +5617,12 @@
   "instagram": "truckcenter.kz",
   "website": "https://truckcenter.kz/",
   "source": "https://2gis.kz/aktobe/firm/70000001117287077",
-  "avatar_checked_at": "2026-12-03T12:45:44+00:00",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
   "avatar_tried": [
    "website"
-  ]
+  ],
+  "avatar": "615ad0a969bce0c4.jpg",
+  "avatar_source": "website"
  },
  "aktobe:union space tm тоо brand hub group": {
   "name": "Union Space`TM (ТОО Brand Hub Group)",
@@ -13350,7 +13352,7 @@
   "instagram": "crinzo.official",
   "website": "https://linkscrinzo.tilda.ws/",
   "source": "https://2gis.kz/almaty/firm/70000001112068407",
-  "avatar_checked_at": "2026-12-03T12:45:44+00:00",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -13873,6 +13875,21 @@
    "website"
   ],
   "avatar": "fa86a11601b9714e.jpg",
+  "avatar_source": "website"
+ },
+ "almaty:del cappuccino": {
+  "name": "Del Cappuccino",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T13:44:35+00:00",
+  "website": "https://delcappuccino.kz/",
+  "source": "https://wolt.com/en/kaz/almaty/restaurant/del-cappuccino",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "87fca038b6f5bbc8.jpg",
   "avatar_source": "website"
  },
  "almaty:deli lavka": {
@@ -28112,7 +28129,7 @@
   "instagram": "sosmed_assistance",
   "website": "https://www.sosmed.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001025011167",
-  "avatar_checked_at": "2026-12-03T12:45:44+00:00",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -28245,6 +28262,15 @@
   ],
   "avatar": "78b578ca56c301c0.jpg",
   "avatar_source": "website"
+ },
+ "almaty:spiros": {
+  "name": "Spiros",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T13:44:35+00:00",
+  "instagram": "spiros.almaty",
+  "source": "https://yandex.com/maps/org/238055550147"
  },
  "almaty:sport center": {
   "name": "Sport Center",
@@ -32238,6 +32264,13 @@
   "v": 3,
   "checked_at": "2026-11-30T17:43:40+00:00"
  },
+ "almaty:агриматко юг": {
+  "name": "Агриматко Юг",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T13:44:35+00:00"
+ },
  "almaty:агрономика": {
   "name": "Агрономика",
   "city": "almaty",
@@ -34662,7 +34695,7 @@
   "checked_at": "2026-11-26T11:52:40+00:00",
   "website": "https://bataltrade.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001089543180",
-  "avatar_checked_at": "2026-12-03T12:45:44+00:00",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -35250,7 +35283,7 @@
   "instagram": "dem_lombard",
   "website": "http://lombard365.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001100136312",
-  "avatar_checked_at": "2026-12-03T12:45:44+00:00",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -48147,7 +48180,7 @@
   "instagram": "mtgu_edu",
   "website": "http://mtgu.edu.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000796150",
-  "avatar_checked_at": "2026-12-03T12:45:44+00:00",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -51653,7 +51686,7 @@
   "instagram": "asia.park",
   "website": "https://astana.asiapark.kz/ru/",
   "source": "https://2gis.kz/astana/firm/70000001018123410",
-  "avatar_checked_at": "2026-12-03T12:45:44+00:00",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -68445,6 +68478,19 @@
   "v": 3,
   "checked_at": "2026-12-06T11:42:58+00:00"
  },
+ "astana:данилайт": {
+  "name": "ДаниЛайт",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T13:44:35+00:00",
+  "website": "https://danilight.kz/",
+  "source": "https://hh.kz/employer/2592180",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:даниял": {
   "name": "Даниял",
   "city": "astana",
@@ -76904,6 +76950,13 @@
   "avatar": "86a6a66d49be3e13.jpg",
   "avatar_source": "website"
  },
+ "astana:ук ип артол": {
+  "name": "УК ИП АртОл",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T13:44:35+00:00"
+ },
  "astana:улар трейд хаус": {
   "name": "Улар Трейд Хаус",
   "city": "astana",
@@ -78312,7 +78365,7 @@
   "instagram": "starbuckskz",
   "website": "https://starbucks.com.kz/",
   "source": "https://2gis.kz/astana/firm/70000001024722232",
-  "avatar_checked_at": "2026-12-03T12:45:44+00:00",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -84865,6 +84918,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-07T07:44:42+00:00"
+ },
+ "karaganda:sarbaz": {
+  "name": "Sarbaz",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T13:44:35+00:00"
  },
  "karaganda:sary arka copper processing": {
   "name": "Sary-Arka Copper Processing",
@@ -93702,6 +93762,13 @@
   "v": 3,
   "checked_at": "2026-11-16T20:44:15+00:00"
  },
+ "kostanay:нур кос": {
+  "name": "ИП Нур-Кос",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T13:44:35+00:00"
+ },
  "kostanay:нью йоркер ритейл каз": {
   "name": "НЬЮ ЙОРКЕР Ритейл КАЗ",
   "city": "kostanay",
@@ -100214,6 +100281,15 @@
   "avatar": "2a0f713c8ad976fc.jpg",
   "avatar_source": "website"
  },
+ "petropavlovsk:арыстан": {
+  "name": "АРЫСТАН",
+  "city": "petropavlovsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T13:44:35+00:00",
+  "instagram": "bathhouse.arystan",
+  "source": "https://yandex.kz/maps/org/arystan/223274955657/"
+ },
  "petropavlovsk:атса": {
   "name": "АТСА",
   "city": "petropavlovsk",
@@ -100873,6 +100949,22 @@
    "website"
   ],
   "avatar": "687e518fa4544390.jpg",
+  "avatar_source": "website"
+ },
+ "petropavlovsk:петро кондитер": {
+  "name": "Петро-Кондитер",
+  "city": "petropavlovsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T13:44:35+00:00",
+  "instagram": "petrokonditer.kz",
+  "website": "https://petrokonditer.kz/",
+  "source": "https://yandex.kz/maps/ru/org/petro_konditer/177886334841/",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "96f497c7682a182b.jpg",
   "avatar_source": "website"
  },
  "petropavlovsk:петров а с": {
@@ -102010,6 +102102,19 @@
   ],
   "avatar": "bd65aee992605627.jpg",
   "avatar_source": "telegram"
+ },
+ "semey:fssa": {
+  "name": "FSSA",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T13:44:35+00:00",
+  "website": "https://www.fssa.kz/",
+  "source": "https://hh.kz/employer/4121231",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "semey:galanz bottlers ао": {
   "name": "Galanz Bottlers, АО",
@@ -106637,6 +106742,13 @@
   "v": 3,
   "checked_at": "2026-12-03T17:43:38+00:00"
  },
+ "shymkent:parkside group": {
+  "name": "parkside Group",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T13:44:35+00:00"
+ },
  "shymkent:pat & co": {
   "name": "Pat & Co",
   "city": "shymkent",
@@ -107352,7 +107464,7 @@
   "instagram": "shymkent_tehnoaltyn",
   "website": "http://shymkent.tehnoaltyn.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001090737679",
-  "avatar_checked_at": "2026-12-03T12:45:44+00:00",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -114250,7 +114362,7 @@
   "checked_at": "2026-11-19T11:44:02+00:00",
   "website": "https://uniserv.kz/",
   "source": "https://2gis.kz/uralsk/firm/70000001025147656",
-  "avatar_checked_at": "2026-12-03T12:45:44+00:00",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -118523,7 +118635,7 @@
   "instagram": "telecomkz",
   "website": "https://telecom.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721316135",
-  "avatar_checked_at": "2026-12-03T12:45:44+00:00",
+  "avatar_checked_at": "2026-12-10T13:44:36+00:00",
   "avatar_tried": [
    "website"
   ]

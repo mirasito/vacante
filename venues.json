@@ -74876,6 +74876,13 @@
   "v": 3,
   "checked_at": "2026-12-02T21:45:28+00:00"
  },
+ "astana:ремонт компани": {
+  "name": "Ремонт Компани",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T23:42:30+00:00"
+ },
  "astana:респект сауда астана": {
   "name": "Респект Сауда Астана",
   "city": "astana",
@@ -103713,6 +103720,13 @@
   "checked_at": "2026-11-13T10:43:49+00:00",
   "instagram": "argymaq.semey",
   "source": "https://2gis.kz/semej/firm/70000001051694015"
+ },
+ "semey:ас болсын": {
+  "name": "АС БОЛСЫН",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T23:42:30+00:00"
  },
  "semey:асоев к с": {
   "name": "АСОЕВ К. С",

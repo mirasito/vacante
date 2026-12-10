@@ -5639,6 +5639,21 @@
   "v": 3,
   "checked_at": "2026-11-08T07:43:16+00:00"
  },
+ "aktobe:west line ltd": {
+  "name": "West line ltd",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00",
+  "website": "http://www.wll.kz/",
+  "source": "https://hh.kz/employer/5712480",
+  "avatar_checked_at": "2026-12-10T11:44:23+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "ccff0ea215166ceb.jpg",
+  "avatar_source": "website"
+ },
  "aktobe:yango group": {
   "name": "Yango Group",
   "city": "aktobe",
@@ -8688,7 +8703,7 @@
   "checked_at": "2026-11-26T09:50:03+00:00",
   "website": "http://www.adskz.com/",
   "source": "https://2gis.kz/almaty/firm/9429940000934165",
-  "avatar_checked_at": "2026-12-03T10:45:45+00:00",
+  "avatar_checked_at": "2026-12-10T11:44:23+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -21637,7 +21652,7 @@
   "instagram": "luxalco.kz",
   "website": "https://luxalco.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001052500252",
-  "avatar_checked_at": "2026-12-03T10:45:45+00:00",
+  "avatar_checked_at": "2026-12-10T11:44:23+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -22353,6 +22368,13 @@
   ],
   "avatar": "2563a46bf44471f0.jpg",
   "avatar_source": "telegram"
+ },
+ "almaty:mega machinery kazakhstan": {
+  "name": "Mega Machinery Kazakhstan",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00"
  },
  "almaty:mega network": {
   "name": "Mega Network",
@@ -29551,6 +29573,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-25T08:45:11+00:00"
+ },
+ "almaty:toimart": {
+  "name": "TOIMART",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00",
+  "instagram": "toimart.supermarket",
+  "website": "https://toimart.kz/",
+  "source": "https://toimart.kz/shops",
+  "avatar_checked_at": "2026-12-10T11:44:23+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "3c35730de63beaa2.jpg",
+  "avatar_source": "website"
  },
  "almaty:toktaganov nurzhan": {
   "name": "Toktaganov Nurzhan",
@@ -41076,6 +41114,13 @@
    "website"
   ]
  },
+ "almaty:макпал": {
+  "name": "МАКПАЛ",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00"
+ },
  "almaty:макс дорстройсервис 21": {
   "name": "МАКС ДОРСТРОЙСЕРВИС-21",
   "city": "almaty",
@@ -43475,6 +43520,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-19T14:44:22+00:00"
+ },
+ "almaty:орасан табыс": {
+  "name": "Орасан табыс",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00",
+  "instagram": "doublecoffee_almaty",
+  "source": "https://sxodim.com/almaty/place/double-coffee"
  },
  "almaty:орбита дэнт": {
   "name": "Орбита-Дэнт",
@@ -57333,6 +57387,22 @@
   "avatar_source": "website",
   "source": "https://2gis.kz/astana/firm/70000001038545633"
  },
+ "astana:kai innovations": {
+  "name": "KAI INNOVATIONS",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00",
+  "instagram": "kai.kz_academy",
+  "website": "https://kai.kz/",
+  "source": "https://hh.kz/employer/13099071",
+  "avatar_checked_at": "2026-12-10T11:44:23+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "cdb9dbc9eb3184bf.jpg",
+  "avatar_source": "website"
+ },
  "astana:kainar group": {
   "name": "KAINAR GROUP",
   "city": "astana",
@@ -57506,6 +57576,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-04T07:44:30+00:00"
+ },
+ "astana:kazimport s": {
+  "name": "KAZIMPORT-S",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00"
  },
  "astana:kazital invest казитал инвест": {
   "name": "KazItal Invest” (КазИтал Инвест)",
@@ -69071,6 +69148,13 @@
   "checked_at": "2026-11-03T15:44:31+00:00",
   "instagram": "banya_janaru",
   "source": "https://2gis.kz/astana/firm/70000001083545229"
+ },
+ "astana:жандырбай": {
+  "name": "Жандырбай",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00"
  },
  "astana:жаннур": {
   "name": "Жаннур",
@@ -86805,7 +86889,7 @@
   "checked_at": "2026-11-19T09:42:46+00:00",
   "website": "https://www.kengroup.kz/",
   "source": "https://2gis.kz/karaganda/firm/11822477302907708",
-  "avatar_checked_at": "2026-12-03T10:45:45+00:00",
+  "avatar_checked_at": "2026-12-10T11:44:23+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -90683,6 +90767,21 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-08T12:43:42+00:00"
+ },
+ "kostanay:arcada": {
+  "name": "ARCADA",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00",
+  "website": "http://www.arcada.kz/",
+  "source": "https://hh.kz/employer/63085",
+  "avatar_checked_at": "2026-12-10T11:44:23+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "74787ef3c529caf3.jpg",
+  "avatar_source": "website"
  },
  "kostanay:asima": {
   "name": "Asima",
@@ -100201,6 +100300,13 @@
   "v": 3,
   "checked_at": "2026-12-09T15:44:54+00:00"
  },
+ "petropavlovsk:зенченко и компания": {
+  "name": "Зенченко и Компания",
+  "city": "petropavlovsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00"
+ },
  "petropavlovsk:зимыч": {
   "name": "Зимыч",
   "city": "petropavlovsk",
@@ -103532,6 +103638,13 @@
   ],
   "avatar": "83e88f30a69ab525.jpg",
   "avatar_source": "website"
+ },
+ "semey:пк эйкос": {
+  "name": "ТОО ПК ЭЙКОС",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00"
  },
  "semey:пкф семей сталь сервис": {
   "name": "ПКФ Семей Сталь Сервис",
@@ -110176,7 +110289,7 @@
   "checked_at": "2026-12-03T10:45:44+00:00",
   "website": "https://www.technodom.kz/",
   "source": "https://apps.apple.com/app/id1435756761",
-  "avatar_checked_at": "2026-12-03T10:45:45+00:00",
+  "avatar_checked_at": "2026-12-10T11:44:23+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -114302,6 +114415,19 @@
    "website"
   ]
  },
+ "uralsk:атг": {
+  "name": "АТГ",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00",
+  "website": "https://www.xn--80achsalxdemz4d.xn--p1ai/",
+  "source": "https://hh.kz/employer/9583814",
+  "avatar_checked_at": "2026-12-10T11:44:23+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "uralsk:атриум": {
   "name": "Атриум",
   "city": "uralsk",
@@ -117920,6 +118046,21 @@
    "website"
   ],
   "avatar": "6685ffdb4c2bd46a.jpg",
+  "avatar_source": "website"
+ },
+ "ust-kamenogorsk:детский мир казахстан": {
+  "name": "Детский мир - Казахстан",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T11:44:21+00:00",
+  "website": "https://kz.detmir.com/",
+  "source": "https://hh.kz/employer/1486301",
+  "avatar_checked_at": "2026-12-10T11:44:23+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "264d8055c4e19794.jpg",
   "avatar_source": "website"
  },
  "ust-kamenogorsk:добромир": {

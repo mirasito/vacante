@@ -119,6 +119,11 @@
    "date": "2026-12-09",
    "theme": "pay",
    "key": "Официант"
+  },
+  {
+   "date": "2026-12-10",
+   "theme": "venue",
+   "key": "almaty:ресторан kaspiyka"
   }
  ]
 }

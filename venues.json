@@ -1864,6 +1864,19 @@
   "instagram": "zhebe.billiards",
   "source": "https://2gis.kz/aktau/firm/70000001062403164"
  },
+ "aktau:zoomlion central asia": {
+  "name": "ZOOMLION CENTRAL ASIA",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T09:43:51+00:00",
+  "website": "https://www.zoomlion.com/",
+  "source": "https://hh.kz/employer/1526663",
+  "avatar_checked_at": "2026-12-10T09:43:52+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "aktau:а стом kz": {
   "name": "А стом.KZ",
   "city": "aktau",
@@ -23647,6 +23660,15 @@
   "v": 3,
   "checked_at": "2026-11-12T05:44:57+00:00"
  },
+ "almaty:nikko products": {
+  "name": "NIKKO PRODUCTS",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T09:43:51+00:00",
+  "instagram": "nikko.kz",
+  "source": "https://hh.kz/employer/5249654"
+ },
  "almaty:nk teck": {
   "name": "NK-teck",
   "city": "almaty",
@@ -30312,6 +30334,13 @@
   "checked_at": "2026-12-02T16:44:49+00:00",
   "instagram": "valmo_kazakhstan",
   "source": "https://2gis.kz/almaty/firm/70000001090234004"
+ },
+ "almaty:valtherm": {
+  "name": "VALTHERM",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T09:43:51+00:00"
  },
  "almaty:vanilla collection": {
   "name": "Vanilla Collection",
@@ -37915,6 +37944,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T00:43:46+00:00"
+ },
+ "almaty:икмен": {
+  "name": "ИКМЕН",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T09:43:51+00:00"
  },
  "almaty:илс": {
   "name": "ИЛС",
@@ -48729,6 +48765,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:хозоптторг": {
+  "name": "ХозОптТорг",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T09:43:51+00:00"
  },
  "almaty:хозу 77": {
   "name": "Хозу-77",
@@ -64084,6 +64127,13 @@
   "v": 3,
   "checked_at": "2026-11-08T19:44:34+00:00"
  },
+ "astana:valtherm": {
+  "name": "VALTHERM",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T09:43:51+00:00"
+ },
  "astana:vds": {
   "name": "VDS",
   "city": "astana",
@@ -70959,6 +71009,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-27T09:47:00+00:00"
+ },
+ "astana:кофейня": {
+  "name": "Кофейня",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-10T09:43:51+00:00"
  },
  "astana:кофейня discovery coffee": {
   "name": "Кофейня Discovery coffee",
@@ -81640,6 +81697,19 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-12T04:44:19+00:00"
+ },
+ "atyrau:полимер продакшн polymer production": {
+  "name": "Полимер Продакшн (Polymer Production)",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T09:43:51+00:00",
+  "website": "https://pp.com.kz/",
+  "source": "https://hh.kz/employer/1204275",
+  "avatar_checked_at": "2026-12-10T09:43:52+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "atyrau:продавец консультант": {
   "name": "ПРОДАВЕЦ-консультант",
@@ -115796,6 +115866,15 @@
   "checked_at": "2026-11-06T02:45:50+00:00",
   "instagram": "2gis.ukg",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721338726"
+ },
+ "ust-kamenogorsk:710 oil": {
+  "name": "710 OIL",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T09:43:51+00:00",
+  "instagram": "710oil_ukg",
+  "source": "https://hh.kz/employer/9394582"
  },
  "ust-kamenogorsk:adidas kazakhstan": {
   "name": "adidas Kazakhstan",

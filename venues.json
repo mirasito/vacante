@@ -12135,6 +12135,13 @@
    "website"
   ]
  },
+ "almaty:birge": {
+  "name": "BIRGE",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T22:43:35+00:00"
+ },
  "almaty:birinshi lombard бірінші ломбард": {
   "name": "Birinshi Lombard (Бірінші Ломбард)",
   "city": "almaty",
@@ -15291,6 +15298,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T16:45:18+00:00"
+ },
+ "almaty:entryx": {
+  "name": "Entryx",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T22:43:35+00:00"
  },
  "almaty:eok": {
   "name": "EOK",
@@ -63117,6 +63131,13 @@
    "website"
   ]
  },
+ "astana:smart stroy service": {
+  "name": "Smart stroy service",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T22:43:35+00:00"
+ },
  "astana:snd engineering": {
   "name": "SND Engineering",
   "city": "astana",
@@ -69277,6 +69298,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-18T08:44:10+00:00"
+ },
+ "astana:дос групп лимитед": {
+  "name": "ДОС-Групп лимитед",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T22:43:35+00:00"
  },
  "astana:досметов": {
   "name": "ДОСМЕТОВ",
@@ -85834,6 +85862,13 @@
   "v": 3,
   "checked_at": "2026-12-10T12:43:51+00:00"
  },
+ "karaganda:valentin ka": {
+  "name": "ValentiN KA",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T22:43:35+00:00"
+ },
  "karaganda:valtec asia": {
   "name": "Valtec Asia",
   "city": "karaganda",
@@ -90330,6 +90365,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-05T23:44:29+00:00"
+ },
+ "kokshetau:автотрейд": {
+  "name": "Автотрейд",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T22:43:35+00:00",
+  "instagram": "autotrade_kz",
+  "website": "https://autotrade.kz/",
+  "source": "https://yandex.kz/maps/ru/org/avtotreyd/98667251081/",
+  "avatar_checked_at": "2026-12-10T22:43:36+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "kokshetau:автоцентр nord mmc": {
   "name": "Автоцентр NORD MMC",
@@ -106927,6 +106976,13 @@
   "v": 3,
   "checked_at": "2026-11-13T01:44:50+00:00"
  },
+ "shymkent:kazbiolife": {
+  "name": "Kazbiolife",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T22:43:35+00:00"
+ },
  "shymkent:kazeliteservice": {
   "name": "KazEliteService",
   "city": "shymkent",
@@ -107521,6 +107577,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T18:42:42+00:00"
+ },
+ "shymkent:otbasi group": {
+  "name": "OTBASI GROUP",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T22:43:35+00:00"
  },
  "shymkent:pakko group": {
   "name": "Pakko Group",
@@ -114417,6 +114480,20 @@
   "checked_at": "2026-12-04T06:44:47+00:00",
   "instagram": "cafe_zhan_uralsk",
   "source": "https://2gis.kz/uralsk/firm/70000001053075420"
+ },
+ "uralsk:cash": {
+  "name": "CASH",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T22:43:35+00:00",
+  "instagram": "cash.karaoke.club",
+  "website": "https://cashkaraoke.kz/",
+  "source": "https://yandex.kz/maps/ru/org/karaoke_klub_cash/78692730854/",
+  "avatar_checked_at": "2026-12-10T22:43:36+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "uralsk:caspian international restaurants company": {
   "name": "Caspian International Restaurants company",

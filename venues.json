@@ -2330,6 +2330,13 @@
   "v": 3,
   "checked_at": "2026-11-09T22:43:40+00:00"
  },
+ "aktau:геофизическая компания гис сервис": {
+  "name": "Геофизическая Компания ГИС-сервис",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
+ },
  "aktau:гк мамыр": {
   "name": "ГК МАМЫР",
   "city": "aktau",
@@ -2756,6 +2763,13 @@
   "v": 3,
   "checked_at": "2026-11-19T12:44:58+00:00"
  },
+ "aktau:кат а": {
+  "name": "Кат А",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
+ },
  "aktau:кахети": {
   "name": "Кахети",
   "city": "aktau",
@@ -3131,6 +3145,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-09T07:44:13+00:00"
+ },
+ "aktau:нурлы жол строй стандарт": {
+  "name": "НУРЛЫ-ЖОЛ СТРОЙ СТАНДАРТ",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
  },
  "aktau:нью лифт солюшнс казахстан": {
   "name": "Нью Лифт Солюшнс Казахстан",
@@ -4328,6 +4349,13 @@
   ],
   "avatar": "75d46c709c47b802.jpg",
   "avatar_source": "website"
+ },
+ "aktobe:bio berry": {
+  "name": "Bio berry",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
  },
  "aktobe:birlik qurilis": {
   "name": "BIRLIK QURILIS",
@@ -26104,6 +26132,13 @@
   "v": 3,
   "checked_at": "2026-11-09T08:44:48+00:00"
  },
+ "almaty:resto bar orda": {
+  "name": "RESTO BAR ORDA",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
+ },
  "almaty:resurs ysyraptama": {
   "name": "RESURS YSYRAPTAMA",
   "city": "almaty",
@@ -37605,6 +37640,13 @@
   "v": 3,
   "checked_at": "2026-11-23T08:44:02+00:00"
  },
+ "almaty:зейнеп": {
+  "name": "ИП Зейнеп",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
+ },
  "almaty:зеленого базара": {
   "name": "зеленого базара",
   "city": "almaty",
@@ -42722,6 +42764,21 @@
   "v": 3,
   "checked_at": "2026-11-26T07:49:58+00:00"
  },
+ "almaty:новейшие технологии реабилитации": {
+  "name": "Новейшие технологии реабилитации",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00",
+  "website": "https://rekinetix.kz/",
+  "source": "https://sxodim.com/almaty/place/rekinetix",
+  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "f096cf8b1c81ee7d.jpg",
+  "avatar_source": "website"
+ },
  "almaty:новиков": {
   "name": "ИП Новиков",
   "city": "almaty",
@@ -43956,6 +44013,13 @@
   "v": 3,
   "checked_at": "2026-11-24T06:44:17+00:00"
  },
+ "almaty:пм классик": {
+  "name": "ПМ Классик",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
+ },
  "almaty:поваров 1200": {
   "name": "Поваров 1200",
   "city": "almaty",
@@ -44338,6 +44402,13 @@
   ],
   "avatar": "9a3b6db2fde67d92.jpg",
   "avatar_source": "telegram"
+ },
+ "almaty:промсвязьавтоматика": {
+  "name": "ПромСвязьАвтоматика",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
  },
  "almaty:промснаб альянс": {
   "name": "ПРОМСНАБ-АЛЬЯНС",
@@ -58271,7 +58342,7 @@
   "checked_at": "2026-12-03T05:44:55+00:00",
   "website": "http://lynkspm.com/",
   "source": "https://2gis.kz/astana/firm/70000001030461712",
-  "avatar_checked_at": "2026-12-03T05:44:56+00:00",
+  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -63339,6 +63410,13 @@
   ],
   "avatar": "b91ee8691306e9a3.jpg",
   "avatar_source": "website"
+ },
+ "astana:time out": {
+  "name": "Time Out",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
  },
  "astana:timeless": {
   "name": "Timeless",
@@ -70160,6 +70238,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-24T09:44:12+00:00"
+ },
+ "astana:керамическая плитка": {
+  "name": "ИП керамическая плитка",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
  },
  "astana:кереев": {
   "name": "Кереев",
@@ -83217,6 +83302,13 @@
   "v": 3,
   "checked_at": "2026-11-04T08:45:38+00:00"
  },
+ "karaganda:food group k": {
+  "name": "Food group-K",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
+ },
  "karaganda:fragrance almaty фрагранс алматы": {
   "name": "Fragrance almaty (Фрагранс алматы)",
   "city": "karaganda",
@@ -84895,6 +84987,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-03T09:44:59+00:00"
+ },
+ "karaganda:zhiger trade": {
+  "name": "ТОО Zhiger trade",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
  },
  "karaganda:zikeyev murat": {
   "name": "Zikeyev Murat",
@@ -96734,6 +96833,13 @@
   "v": 3,
   "checked_at": "2026-11-01T19:44:04+00:00"
  },
+ "pavlodar:вектор павлодар": {
+  "name": "Вектор Павлодар",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
+ },
  "pavlodar:витапрофи": {
   "name": "ВитаПрофи",
   "city": "pavlodar",
@@ -107271,6 +107377,13 @@
   "avatar": "61b5a76c4074e6a2.jpg",
   "avatar_source": "website"
  },
+ "shymkent:барыс металл групп": {
+  "name": "Барыс Металл Групп",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
+ },
  "shymkent:батырхан ltd": {
   "name": "Батырхан LTD",
   "city": "shymkent",
@@ -112188,6 +112301,21 @@
    "website"
   ]
  },
+ "turkestan:детский мир казахстан": {
+  "name": "Детский мир - Казахстан",
+  "city": "turkestan",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00",
+  "website": "https://detmir.kz/",
+  "source": "https://apps.apple.com/us/app/-/id1459646037",
+  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "b014e8f96e298352.jpg",
+  "avatar_source": "website"
+ },
  "turkestan:дико&полезно": {
   "name": "Дико&Полезно",
   "city": "turkestan",
@@ -112407,6 +112535,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-23T15:43:10+00:00"
+ },
+ "turkestan:қазына": {
+  "name": "Қазына",
+  "city": "turkestan",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
  },
  "turkestan:ұмай тәттілері": {
   "name": "Ұмай тәттілері",
@@ -112790,6 +112925,22 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "uralsk:doscar group": {
+  "name": "DOSCAR GROUP",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00",
+  "instagram": "doscargroup",
+  "website": "https://doscar.kz/",
+  "source": "https://doscar.kz/en/news/1",
+  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "36ee7134d175f22e.jpg",
+  "avatar_source": "website"
  },
  "uralsk:easyspeak": {
   "name": "EasySpeak",
@@ -113481,6 +113632,13 @@
   "v": 3,
   "checked_at": "2026-11-07T11:45:05+00:00"
  },
+ "uralsk:tuysqan": {
+  "name": "TUYSQAN",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
+ },
  "uralsk:two friends": {
   "name": "TWO FRIENDS",
   "city": "uralsk",
@@ -113930,6 +114088,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-08T06:43:43+00:00"
+ },
+ "uralsk:бизнесплан": {
+  "name": "БИЗНЕСПЛАН",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-10T06:44:05+00:00"
  },
  "uralsk:бородкин д в": {
   "name": "Бородкин Д.В.",
@@ -117181,7 +117346,7 @@
   "instagram": "bratina.kz",
   "website": "http://toobratina.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001018868847",
-  "avatar_checked_at": "2026-12-02T22:45:06+00:00",
+  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -117513,7 +117678,11 @@
   "checked_at": "2026-12-10T05:44:16+00:00",
   "instagram": "euromed.kz",
   "website": "https://euromed.kz/",
-  "source": "https://yandex.com/maps/org/euromed/1341958255/"
+  "source": "https://yandex.com/maps/org/euromed/1341958255/",
+  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "ust-kamenogorsk:евсеева к в": {
   "name": "ЕВСЕЕВА К.В.",
@@ -117969,7 +118138,7 @@
   "instagram": "5ballov.ukg",
   "website": "https://5-ballov.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721378852",
-  "avatar_checked_at": "2026-12-03T03:41:56+00:00",
+  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -118325,7 +118494,7 @@
   "instagram": "ostfarm_kz",
   "website": "http://ostfarm.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721317136",
-  "avatar_checked_at": "2026-12-03T05:44:56+00:00",
+  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -118339,7 +118508,7 @@
   "instagram": "ostin.kz",
   "website": "http://ostin.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001052084852",
-  "avatar_checked_at": "2026-12-03T03:41:56+00:00",
+  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -118930,7 +119099,7 @@
   "instagram": "tssp.kz",
   "website": "http://tssp.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001027118891",
-  "avatar_checked_at": "2026-12-03T03:41:56+00:00",
+  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
   "avatar_tried": [
    "website"
   ]

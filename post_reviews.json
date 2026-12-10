@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T18:57:05+00:00",
+ "updated_at": "2026-12-10T22:57:03+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -8883,32 +8883,6 @@
    "at": "2026-11-26T19:05:12+00:00",
    "reason": "Работа в Конаеве, а не в Алматы"
   },
-  "rabota_v_aktobe-3032": {
-   "verdict": "reject",
-   "at": "2026-11-26T20:01:36+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
-  "rabota_v_pavlodare-7385": {
-   "verdict": "reject",
-   "at": "2026-11-26T20:01:36+00:00",
-   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
-  },
-  "rabota_v_pavlodare-7386": {
-   "verdict": "reject",
-   "at": "2026-11-26T21:03:57+00:00",
-   "reason": "Мало сведений: оплата только процентом от заказа, нет заведения и адреса"
-  },
-  "rabota_v_pavlodare-7387": {
-   "verdict": "approve",
-   "at": "2026-11-26T21:03:57+00:00",
-   "fields": {
-    "title": "Сторож",
-    "salary_min": 100000,
-    "salary_max": null,
-    "salary_period": "month",
-    "schedule": "сутки через двое"
-   }
-  },
   "hh-139896116": {
    "verdict": "reject",
    "at": "2026-11-26T21:03:57+00:00",
@@ -8921,15 +8895,6 @@
     "title": "Кассир-администратор",
     "employer": "Магазин «My Cook»",
     "schedule": "6/1, 09:00–21:00"
-   }
-  },
-  "astana_job_vakansii-131144": {
-   "verdict": "approve",
-   "at": "2026-11-27T04:21:24+00:00",
-   "fields": {
-    "employer": "Магазин «Lichi»",
-    "schedule": "2/2, 10:00–22:00",
-    "address": "ТРЦ «Mega Silk Way»"
    }
   },
   "zhumys_astana_kz-17844": {
@@ -10410,15 +10375,6 @@
    "verdict": "reject",
    "at": "2026-11-28T05:01:14+00:00",
    "reason": "Адрес в Экибастузе, а не в Алматы"
-  },
-  "hh-139944454": {
-   "verdict": "approve",
-   "at": "2026-11-28T05:01:14+00:00",
-   "fields": {
-    "employer": "Gourmand Group",
-    "schedule": "2/2",
-    "address": "ул. Богенбай батыра, 85"
-   }
   },
   "rabota4almaty-6951": {
    "verdict": "approve",
@@ -40440,6 +40396,15 @@
     "employer": null,
     "schedule": "2/2, по 12 часов",
     "address": "пр. Нурсултана Назарбаева, 77/4"
+   }
+  },
+  "hh-140360792": {
+   "verdict": "approve",
+   "at": "2026-12-10T22:57:03+00:00",
+   "fields": {
+    "title": "Шоколатье-универсал",
+    "schedule": "6/1 или 2/2, по 12 часов",
+    "address": "ул. Турара Рыскулова, 58/3"
    }
   }
  }

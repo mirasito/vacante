@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T17:58:09+00:00",
+ "updated_at": "2026-12-10T18:57:05+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -10276,16 +10276,6 @@
     "employer": "Боксёрский клуб «Double Jab»",
     "schedule": "6/1, по 8 часов",
     "address": "ул. Жамбыла, 135/2"
-   }
-  },
-  "hh-139943995": {
-   "verdict": "approve",
-   "at": "2026-11-27T18:58:23+00:00",
-   "fields": {
-    "title": "Администратор клиники",
-    "employer": null,
-    "schedule": "2/2, по 9 часов, подработка",
-    "address": "ул. Генерала Дюсенова, 18/3"
    }
   },
   "rabota_v_semee-8005": {
@@ -40415,6 +40405,41 @@
     "salary_max": 180000,
     "salary_period": "month",
     "address": "ул. Желтоксан, 156"
+   }
+  },
+  "hh-140359668": {
+   "verdict": "reject",
+   "at": "2026-12-10T18:57:05+00:00",
+   "reason": "Офисная должность: работа с документами, Word, Excel, Bitrix"
+  },
+  "rabota4atyrau-2355": {
+   "verdict": "approve",
+   "at": "2026-12-10T18:57:05+00:00",
+   "fields": {
+    "title": "Администратор ресторана",
+    "employer": "Ресторан «Айда»",
+    "address": "ул. Астана, 10/1"
+   }
+  },
+  "rabota4pavlodar-2255": {
+   "verdict": "approve",
+   "at": "2026-12-10T18:57:05+00:00",
+   "fields": {
+    "title": "Механик",
+    "employer": "СДЮШОР №2",
+    "salary_min": 100000,
+    "salary_max": 150000,
+    "salary_period": "month",
+    "address": "ул. Бухар Жырау, 9/2"
+   }
+  },
+  "hh-140359762": {
+   "verdict": "approve",
+   "at": "2026-12-10T18:57:05+00:00",
+   "fields": {
+    "employer": null,
+    "schedule": "2/2, по 12 часов",
+    "address": "пр. Нурсултана Назарбаева, 77/4"
    }
   }
  }

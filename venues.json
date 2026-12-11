@@ -7954,6 +7954,15 @@
   "v": 3,
   "checked_at": "2026-11-09T18:44:06+00:00"
  },
+ "almaty:a & e lamgroup": {
+  "name": "A & E LAMGROUP",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T15:42:28+00:00",
+  "instagram": "lamgroup.construction",
+  "source": "https://2gis.kz/almaty/firm/70000001105141183"
+ },
  "almaty:a medical systems": {
   "name": "A-Medical Systems",
   "city": "almaty",
@@ -88260,6 +88269,13 @@
    "website"
   ]
  },
+ "karaganda:казпромстрой инжиниринг": {
+  "name": "КазПромСтрой Инжиниринг",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T15:42:28+00:00"
+ },
  "karaganda:казрост": {
   "name": "Казрост",
   "city": "karaganda",
@@ -97959,6 +97975,13 @@
   "instagram": "baspana.pvl",
   "source": "https://2gis.kz/pavlodar/firm/70000001084261520"
  },
+ "pavlodar:best milk": {
+  "name": "Best Milk",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T15:42:28+00:00"
+ },
  "pavlodar:bhk agro ag": {
   "name": "BHK Agro AG",
   "city": "pavlodar",
@@ -105790,6 +105813,15 @@
   ],
   "avatar": "08ba3634ee95262a.jpg",
   "avatar_source": "telegram"
+ },
+ "semey:луч": {
+  "name": "Луч",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T15:42:28+00:00",
+  "instagram": "rehab_luch_kz",
+  "source": "https://2gis.kz/semej/firm/70000001082742539"
  },
  "semey:марк формэль": {
   "name": "Марк Формэль",

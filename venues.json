@@ -38503,6 +38503,13 @@
   "v": 3,
   "checked_at": "2026-11-18T16:44:57+00:00"
  },
+ "almaty:ибраимова": {
+  "name": "ИБРАИМОВА",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
+ },
  "almaty:ибраһим": {
   "name": "Ибраһим",
   "city": "almaty",
@@ -55699,6 +55706,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T04:43:59+00:00"
+ },
+ "astana:farro saf": {
+  "name": "FARRO (SAF)",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00",
+  "instagram": "farro_jewellery",
+  "website": "https://farrojewellery.com/",
+  "source": "https://2gis.kz/astana/firm/70000001034661743",
+  "avatar_checked_at": "2026-12-11T12:44:36+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "0fa097a6374c780b.jpg",
+  "avatar_source": "website"
  },
  "astana:farш": {
   "name": "Farш",
@@ -74717,6 +74740,19 @@
   "instagram": "planeta.rechi",
   "source": "https://2gis.kz/astana/firm/70000001077382012"
  },
+ "astana:пмх тагильская сталь": {
+  "name": "ПМХ Тагильская Сталь",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00",
+  "website": "https://tagil-steel.ru/",
+  "source": "https://2gis.kz/astana/firm/70000001100414550",
+  "avatar_checked_at": "2026-12-11T12:44:36+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:пожкабель": {
   "name": "Пожкабель",
   "city": "astana",
@@ -79595,6 +79631,13 @@
   "v": 3,
   "checked_at": "2026-11-15T07:42:23+00:00"
  },
+ "astana:ысқақова ж р": {
+  "name": "Ысқақова Ж.Р.",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
+ },
  "astana:эверест": {
   "name": "Эверест",
   "city": "astana",
@@ -83032,6 +83075,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "atyrau:охранная фирма орион": {
+  "name": "Охранная фирма Орион",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
  },
  "atyrau:пауеден": {
   "name": "Пауеден",
@@ -88360,6 +88410,20 @@
   "v": 3,
   "checked_at": "2026-11-11T19:44:03+00:00"
  },
+ "karaganda:корзина": {
+  "name": "Корзина",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00",
+  "instagram": "korzina_supermarket",
+  "website": "https://korzinavdom.kz/",
+  "source": "https://2gis.kz/karaganda/firm/11822477302855346",
+  "avatar_checked_at": "2026-12-11T12:44:36+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "karaganda:корпорация казахмыс": {
   "name": "КОРПОРАЦИЯ КАЗАХМЫС",
   "city": "karaganda",
@@ -89782,6 +89846,13 @@
   "v": 3,
   "checked_at": "2026-11-07T01:44:11+00:00"
  },
+ "karaganda:устюжанин": {
+  "name": "Устюжанин",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
+ },
  "karaganda:утролит": {
   "name": "Утролит",
   "city": "karaganda",
@@ -90283,6 +90354,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kokshetau:als казгеохимия": {
+  "name": "ALS Казгеохимия",
+  "city": "kokshetau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
  },
  "kokshetau:altyntau kokshetau": {
   "name": "Altyntau Kokshetau",
@@ -92617,6 +92695,13 @@
   "instagram": "_garden_hall_",
   "source": "https://2gis.kz/kostanaj/firm/70000001119730459"
  },
+ "kostanay:giara overseas кмк modul": {
+  "name": "Giara Overseas (КМК MODUL)",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
+ },
  "kostanay:gl study": {
   "name": "GL STUDY",
   "city": "kostanay",
@@ -94675,6 +94760,13 @@
   "v": 3,
   "checked_at": "2026-11-26T09:50:03+00:00"
  },
+ "kostanay:костанай фасад": {
+  "name": "Костанай-фасад",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
+ },
  "kostanay:костанайавтогаз 7": {
   "name": "КостанайАвтоГаз-7",
   "city": "kostanay",
@@ -95292,6 +95384,13 @@
   "v": 3,
   "checked_at": "2026-11-09T12:45:04+00:00"
  },
+ "kostanay:полати": {
+  "name": "ПОЛАТИ",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
+ },
  "kostanay:полежаев андрей валерьевич": {
   "name": "Полежаев Андрей Валерьевич",
   "city": "kostanay",
@@ -95469,6 +95568,22 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-02T14:44:24+00:00"
+ },
+ "kostanay:сапа м": {
+  "name": "Сапа М",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00",
+  "instagram": "sapa.m_",
+  "website": "https://sapa-m.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001037053555",
+  "avatar_checked_at": "2026-12-11T12:44:36+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "39dbabc9b078b3d9.jpg",
+  "avatar_source": "website"
  },
  "kostanay:светотехника 1": {
   "name": "Светотехника-1",
@@ -98143,6 +98258,15 @@
   "instagram": "lavka.fresh",
   "source": "https://2gis.kz/pavlodar/firm/70000001067926039"
  },
+ "pavlodar:lf trade": {
+  "name": "LF-TRADE",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00",
+  "instagram": "pegaspvl",
+  "source": "https://2gis.kz/pavlodar/firm/70000001039706331"
+ },
  "pavlodar:lider pvl": {
   "name": "LIDER PVL",
   "city": "pavlodar",
@@ -100500,6 +100624,13 @@
   "v": 3,
   "checked_at": "2026-12-04T10:46:26+00:00"
  },
+ "pavlodar:техснабпартнер": {
+  "name": "ТехСнабПартнер",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
+ },
  "pavlodar:тк базальт": {
   "name": "ТК БАЗАЛЬТ",
   "city": "pavlodar",
@@ -101998,6 +102129,13 @@
   ],
   "avatar": "1b58c5ee501d456b.jpg",
   "avatar_source": "website"
+ },
+ "petropavlovsk:выход": {
+  "name": "Выход",
+  "city": "petropavlovsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
  },
  "petropavlovsk:глобал сервис": {
   "name": "Глобал Сервис",
@@ -103707,6 +103845,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "semey:forester group": {
+  "name": "Forester group",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
  },
  "semey:fortebank": {
   "name": "ForteBank",
@@ -108216,6 +108361,13 @@
   "instagram": "mg_logistics20",
   "source": "https://2gis.kz/shymkent/firm/70000001105342698"
  },
+ "shymkent:mgm": {
+  "name": "MGM",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
+ },
  "shymkent:millennium astana": {
   "name": "Millennium Astana",
   "city": "shymkent",
@@ -110632,6 +110784,13 @@
    "website"
   ]
  },
+ "shymkent:компания грандстрой": {
+  "name": "Компания Грандстрой",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00"
+ },
  "shymkent:компания пэк": {
   "name": "Компания ПЭК",
   "city": "shymkent",
@@ -110784,6 +110943,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-05T07:45:13+00:00"
+ },
+ "shymkent:ломбард партнер казахстан": {
+  "name": "Ломбард Партнер Казахстан",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00",
+  "instagram": "lomardpartner.shym",
+  "website": "https://lombard-partner.kz/",
+  "source": "https://2gis.kz/shymkent/firm/70000001025870717",
+  "avatar_checked_at": "2026-12-11T12:44:36+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "e7f900efdebeb9f1.jpg",
+  "avatar_source": "website"
  },
  "shymkent:ломбард серт а": {
   "name": "Ломбард Серт А",
@@ -111637,6 +111812,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T03:43:44+00:00"
+ },
+ "shymkent:транспортная компания bars": {
+  "name": "Транспортная компания BARS",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T12:44:34+00:00",
+  "instagram": "too_tk_bars",
+  "source": "https://2gis.kz/shymkent/firm/70000001103152637"
  },
  "shymkent:турдиева севара": {
   "name": "Турдиева Севара",
@@ -120473,7 +120657,7 @@
   "instagram": "invivokz",
   "website": "http://invivo.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001018509664",
-  "avatar_checked_at": "2026-12-04T11:45:40+00:00",
+  "avatar_checked_at": "2026-12-11T12:44:36+00:00",
   "avatar_tried": [
    "website"
   ]

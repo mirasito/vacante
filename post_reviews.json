@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T03:59:51+00:00",
+ "updated_at": "2026-12-11T04:58:38+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -2290,14 +2290,6 @@
    "verdict": "reject",
    "at": "2026-11-15T09:56:49+00:00",
    "reason": "Офисная должность: продажи туров"
-  },
-  "almaty_rabota_work-31861": {
-   "verdict": "approve",
-   "at": "2026-11-15T10:56:48+00:00",
-   "fields": {
-    "employer": "Moteakz",
-    "schedule": "08:00–19:00"
-   }
   },
   "vakansii_oskemen-9351": {
    "verdict": "reject",
@@ -8990,15 +8982,6 @@
    "verdict": "reject",
    "at": "2026-11-27T05:25:53+00:00",
    "reason": "Офисная должность: продажи средств защиты растений с агрономическим сопровождением клиентов"
-  },
-  "rabotaaktau-143358": {
-   "verdict": "approve",
-   "at": "2026-11-27T05:25:53+00:00",
-   "fields": {
-    "title": "Горничная в посуточные квартиры",
-    "schedule": "2/2, 09:00–19:00",
-    "perks": []
-   }
   },
   "hh-139899929": {
    "verdict": "reject",
@@ -40700,6 +40683,151 @@
     "schedule": "6/1",
     "address": "19 мкр, 34"
    }
+  },
+  "zhumys_astana_kz-18324": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "employer": "Selin Spa",
+    "schedule": "6/1, 15:00–00:00",
+    "address": "ул. Нажимеденова, 5/1"
+   }
+  },
+  "zhumys_astana_kz-18310": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "title": "Грузчик-экспедитор",
+    "schedule": "6/1, 09:00–18:00",
+    "address": "Кобда, 4/2"
+   }
+  },
+  "hh-139345713": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "schedule": "2/2, по 12 часов"
+   }
+  },
+  "almaty_rabota_work-32225": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "employer": "Loft Park",
+    "schedule": "1/2, сутки через двое",
+    "perks": [
+     "Без опыта",
+     "Обучение",
+     "Бонусы"
+    ]
+   }
+  },
+  "rabota4shymkent-5044": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "title": "Оператор линии переработки ПЭ-плёнки",
+    "address": "ул. Гани Иляева, 117"
+   }
+  },
+  "hh-140364406": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "title": "Водитель легкового автомобиля",
+    "employer": "ГидроСервис KZ",
+    "schedule": "5/2, по 8 часов",
+    "address": "пр. Бухар Жырау, 1Б"
+   }
+  },
+  "rabota4aktobe-2405": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "title": "Машинист экскаватора",
+    "address": "пр. Санкибай батыра, 173/1"
+   }
+  },
+  "rabota4atyrau-2357": {
+   "verdict": "reject",
+   "at": "2026-12-11T04:58:38+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "rabotaaktau-143970": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "title": "Продавец, кухонный работник в кондитерскую",
+    "salary_min": 8000,
+    "salary_max": 12000,
+    "salary_period": "day",
+    "address": "4 мкр, ТЦ «Shum»"
+   }
+  },
+  "rabotaaktau-144007": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "title": "Хостес, раннер",
+    "employer": "Ресторан «The Menu»",
+    "salary_min": 7000,
+    "salary_max": 10000,
+    "salary_period": "day",
+    "schedule": "4/3 или 2/2",
+    "address": "7 мкр"
+   }
+  },
+  "rabotaaktau-144000": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "employer": "Банный комплекс «BAZA»",
+    "salary_min": 15000,
+    "salary_max": null,
+    "salary_period": "day",
+    "schedule": "1/2, сутки через двое",
+    "perks": [
+     "Официально"
+    ]
+   }
+  },
+  "hh-138345565": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "title": "Водитель погрузчика",
+    "employer": "АО «Каустик»",
+    "schedule": "5/2, по 8 часов"
+   }
+  },
+  "rabota_uralsk-74985": {
+   "verdict": "approve",
+   "at": "2026-12-11T04:58:38+00:00",
+   "fields": {
+    "title": "Оператор АГЗС",
+    "employer": "Бейбарс Газ",
+    "schedule": "1/2, сутки через двое",
+    "address": "ост. «Меховой»",
+    "perks": [
+     "Официально",
+     "Бонусы"
+    ]
+   }
+  },
+  "rabota_uralsk-74983": {
+   "verdict": "reject",
+   "at": "2026-12-11T04:58:38+00:00",
+   "reason": "Мало сведений: только зарплата, нет хозяйства, места и графика"
+  },
+  "rabota_uralsk-74984": {
+   "verdict": "reject",
+   "at": "2026-12-11T04:58:38+00:00",
+   "reason": "Нет зарплаты и названия магазина, прямо отказывают мужчинам"
+  },
+  "rabota_uralsk-74982": {
+   "verdict": "reject",
+   "at": "2026-12-11T04:58:38+00:00",
+   "reason": "Мало сведений: сауна без названия, нет зарплаты и графика"
   }
  }
 }

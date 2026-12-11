@@ -4184,6 +4184,13 @@
   "v": 3,
   "checked_at": "2026-12-02T20:44:31+00:00"
  },
+ "aktobe:alpha aji gruppe": {
+  "name": "Alpha AJI Gruppe",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T04:42:07+00:00"
+ },
  "aktobe:altiora": {
   "name": "ALTIORA",
   "city": "aktobe",
@@ -40067,7 +40074,7 @@
   "checked_at": "2026-12-04T03:42:20+00:00",
   "website": "http://kamerton.com.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001036215090",
-  "avatar_checked_at": "2026-12-04T03:42:21+00:00",
+  "avatar_checked_at": "2026-12-11T04:42:08+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -58469,6 +58476,13 @@
   "instagram": "la_creme_astana",
   "source": "https://www.instagram.com/la_creme_astana/"
  },
+ "astana:la mama beauty spa": {
+  "name": "La Mama Beauty Spa",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T04:42:07+00:00"
+ },
  "astana:la maro": {
   "name": "La Maro",
   "city": "astana",
@@ -69626,6 +69640,13 @@
   "v": 3,
   "checked_at": "2026-11-01T10:43:41+00:00"
  },
+ "astana:есназарова": {
+  "name": "ИП Есназарова",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-11T04:42:07+00:00"
+ },
  "astana:есова": {
   "name": "Есова",
   "city": "astana",
@@ -77262,6 +77283,20 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-03T19:44:10+00:00"
+ },
+ "astana:трц asia park": {
+  "name": "ТРЦ Asia Park",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T04:42:07+00:00",
+  "instagram": "asia.park",
+  "website": "https://nursultan.asiapark.kz/",
+  "source": "https://sxodim.com/astana/place/asia-park",
+  "avatar_checked_at": "2026-12-11T04:42:08+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:трц jibek joly": {
   "name": "ТРЦ Jibek Joly",
@@ -86702,6 +86737,20 @@
   "website": "https://www.gsdm.kz/",
   "source": "https://2gis.kz/karaganda/firm/11822477302830373",
   "avatar_checked_at": "2026-12-08T09:44:34+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "karaganda:гидросервис kz": {
+  "name": "ГидроСервис kz",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T04:42:07+00:00",
+  "instagram": "gidroservis.kz",
+  "website": "http://www.hydroservis.kz/",
+  "source": "https://yandex.kz/maps/ru/org/gidro_servis_kz/1567740159/",
+  "avatar_checked_at": "2026-12-11T04:42:08+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -106493,6 +106542,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T17:44:21+00:00"
+ },
+ "shymkent:eco plast shym": {
+  "name": "Eco Plast Shym",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T04:42:07+00:00"
  },
  "shymkent:ecolife astana": {
   "name": "Ecolife Astana",

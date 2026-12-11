@@ -236,6 +236,10 @@ def fold(vacancies: list[Vacancy], known: set[str]) -> tuple[list[Vacancy], list
             if old_id not in twin.merged_ids:
                 twin.merged_ids.append(old_id)
         twin.posted_at = max(twin.posted_at, v.posted_at)
+        # Оплаченный в кабинете «Про» склеенной карточки переходит к оставшейся (vacante.collect.apply_boosts)
+        if v.top_until and (twin.top_until is None
+                            or datetime.fromisoformat(v.top_until) > datetime.fromisoformat(twin.top_until)):
+            twin.top_until = v.top_until
         # Номер склеенной карточки теперь знает и оставшаяся: по нему найдутся следующие повторы
         twin.phone_key = twin.phone_key or v.phone_key
         for k in _fold_keys(twin, shared):

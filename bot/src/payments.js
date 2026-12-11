@@ -2,6 +2,7 @@
 import { creditsLeft, endDialog, getJob, getPayment, setDialog, useCredit } from "./db.js";
 import * as job from "./employer.js";
 import { sendNotice, wakeSite } from "./notices.js";
+import { serverKey } from "./server.js";
 import { siteChannels } from "./site.js";
 import { answerCallback, edit, screen, send } from "./telegram.js";
 
@@ -178,7 +179,7 @@ export async function boostFromCredit(env, q, ctx) {
 }
 
 // Карточка оплаты всем модераторам; запоминаем сообщения, чтобы обновить их после решения
-async function notifyPayment(env, payment, found) {
+export async function notifyPayment(env, payment, found) {
   const { results } = await env.DB.prepare("SELECT chat_id FROM admins").all();
   for (const admin of results) {
     const r = await send(env, admin.chat_id, ...screen(job.paymentScreen(payment, found)));
@@ -215,6 +216,15 @@ export async function confirmPayment(env, q, ctx) {
     )
       .bind(payment.amount, payment.days, payment.days, payment.job_id)
       .run();
+  } else if (meta.changes && ok && payment.kind === "ext") {
+    // Про из кабинета на сайте: срок держит сбор (ext_boosts), продление — от конца текущего
+    await env.DB.prepare(
+      `INSERT INTO ext_boosts (vacancy_id, until, payment_id) VALUES (?, datetime('now', '+' || ? || ' days'), ?)
+       ON CONFLICT (vacancy_id) DO UPDATE SET until = datetime(MAX(ext_boosts.until, datetime('now')), '+' || ? || ' days'),
+         payment_id = excluded.payment_id, updated_at = datetime('now')`,
+    )
+      .bind(payment.vacancy, payment.days, payment.id, payment.days)
+      .run();
   } else if (meta.changes && ok && payment.kind !== "pack") {
     // Продление считаем от конца текущего «Срочно», если оно ещё идёт
     await env.DB.prepare(
@@ -227,6 +237,7 @@ export async function confirmPayment(env, q, ctx) {
   const decided = await getPayment(env, payment.id);
   const now = decided.invoice === "" && payment.invoice ? { ...decided, invoice: payment.invoice } : decided;
   if (payment.kind === "pack") return packDecided(env, now, meta.changes > 0, ok);
+  if (payment.kind === "ext") return extDecided(env, now, meta.changes > 0, ok, ctx);
   const found = await getJob(env, payment.job_id);
   const { results } = await env.DB.prepare("SELECT chat_id, message_id FROM payment_notices WHERE payment_id = ?").bind(now.id).all();
   const card = job.paymentScreen(now, found);
@@ -284,6 +295,39 @@ async function packDecided(env, payment, changed, ok) {
   ).bind(payment.employer_chat, payment.pack, payment.pack, payment.days, payment.id).run();
   const credit = await env.DB.prepare("SELECT expires_at FROM credits WHERE payment_id = ?").bind(payment.id).first();
   return send(env, payment.employer_chat, job.packReadyText(payment.pack, credit.expires_at));
+}
+
+// Решение по Про из кабинета на сайте: обновляем карточки модераторов, сайт пересобирается, а работодателю
+// пишет сервер (чат бота с ним есть не всегда: он вошёл по номеру из WhatsApp)
+async function extDecided(env, payment, changed, ok, ctx) {
+  const { results } = await env.DB.prepare("SELECT chat_id, message_id FROM payment_notices WHERE payment_id = ?").bind(payment.id).all();
+  const card = job.paymentScreen(payment, null);
+  for (const n of results) await edit(env, n.chat_id, n.message_id, card.text, card.keyboard);
+  if (!changed) return;
+  const boost = ok ? await env.DB.prepare("SELECT until FROM ext_boosts WHERE vacancy_id = ?").bind(payment.vacancy).first() : null;
+  if (ok) wakeSite(env, ctx);
+  await tellServer(env, {
+    order: Number(job.extOrder(payment).order) || 0,
+    payment: payment.id,
+    vacancy: payment.vacancy,
+    ok,
+    until: boost ? `${boost.until.replace(" ", "T")}Z` : null,
+  });
+}
+
+async function tellServer(env, decision) {
+  if (!env.SERVER_URL) return;
+  try {
+    const res = await fetch(`${env.SERVER_URL}/internal/xpro`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${await serverKey(env.TELEGRAM_BOT_TOKEN)}` },
+      body: JSON.stringify(decision),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) console.warn(`server /internal/xpro: ${res.status}`);
+  } catch (err) {
+    console.warn(`server /internal/xpro: ${err}`);
+  }
 }
 
 // Итог Про: когда срок кончился, работодатель получает число откликов и кнопку продлить.

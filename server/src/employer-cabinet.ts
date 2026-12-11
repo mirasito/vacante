@@ -209,6 +209,8 @@ const dayName = (day: string) => dateLabel(dayStartOf(day) + 12 * 3_600_000, "ru
 export interface Links {
   cabinet: string;
   profile: (code: string) => string;
+  /** Страница оплаты Про для вакансии (cabinet-pro.ts). */
+  pro?: (vacancy: string) => string;
 }
 
 /** Имя для работодателя: кто-то вместо имени ставит точку или одну букву. */
@@ -239,7 +241,10 @@ export function digestText(s: Summary, day: string, links: Links, daily: boolean
     lines.push("");
   }
   lines.push(`Все вакансии, нажатия и отклики: ${links.cabinet}`);
-  lines.push("🔥 Чтобы откликались чаще, «Про» поднимет вакансию первой в списке города и закрепит в нашем канале. Написать: @manager_vacante");
+  // Одна вакансия — сразу к оплате Про, несколько — в кабинет, там кнопка под каждой
+  const live = s.vacancies.filter((v) => v.active);
+  const top = live.length === 1 && links.pro ? links.pro(live[0]!.id) : links.cabinet;
+  lines.push(`🔥 Чтобы откликались чаще, поднимите вакансию в топ: первая в списке города и закреп в нашем канале. Подключить: ${top}`);
   return lines.join("\n");
 }
 
@@ -283,6 +288,8 @@ h2{font-size:20px;line-height:1.2;font-weight:700;margin:32px 0 12px}.quiet{colo
 .mail .btn{flex:1 1 160px;width:auto}.or{text-align:center;margin:12px 0 0;font-size:14px}
 .note{background:var(--warn-soft);color:var(--ink);border-radius:14px;padding:12px 14px;margin:12px 0}
 .people div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding:6px 0}.people form{margin:0}
+.btn.hot{background:var(--hot);color:#FFFFFF}.pill.hot{background:var(--warn-soft);color:var(--ink);font-weight:600}.card .btns{margin-top:12px}
+.list{padding-left:22px;margin:8px 0 16px}.list li{margin:6px 0}.price{font-size:18px;margin:16px 0 4px}.kaspi{font-weight:700;overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 `);
 
@@ -350,7 +357,9 @@ export interface CabinetView {
   full: boolean;
   /** Вошёл, но владелец кабинета убрал этот вход. */
   removed: boolean;
-  methods: { google: boolean; email: boolean };
+  methods: { google: boolean; email: boolean; phone: boolean };
+  /** Про по вакансиям: идёт до until или ждёт проверки перевода (cabinet-pro.ts). */
+  pro: Map<string, { until: string | null; pending: string | null }>;
   /** Кто ещё видит кабинет (только при full). */
   access: { id: number; label: string; owner: boolean; self: boolean }[];
   /** Этот вход — владелец: может убрать остальных. */
@@ -360,12 +369,19 @@ export interface CabinetView {
   notice?: string;
 }
 
-/** Кнопки входа: Telegram всегда, Google и почта — если настроены на сервере. */
-export function loginBox(key: string, methods: CabinetView["methods"], title: string, hint: string): Html {
+/**
+ * Кнопки входа: по номеру телефона первым (если у работодателя есть номер в объявлениях), Telegram всегда,
+ * Google и почта — если настроены на сервере. next — куда после входа по номеру: «pro:<вакансия>» — к оплате Про.
+ */
+export function loginBox(key: string, methods: CabinetView["methods"], title: string, hint: string, next = ""): Html {
   const base = `/e/${key}`;
+  const phone = methods.phone
+    ? html`<form class="mail" method="post" action="${base}/phone"><input type="tel" name="phone" required maxlength="20" placeholder="+7 7__ ___ __ __" autocomplete="tel" inputmode="tel" aria-label="Номер телефона">${next ? html`<input type="hidden" name="next" value="${next}">` : ""}<button class="btn" type="submit">Войти по номеру</button></form>
+<p class="or quiet">или</p>`
+    : "";
   return html`<div class="login" id="login"><b>${title}</b>
-<p class="quiet">${hint}</p>
-<form method="post" action="${base}/tg"><button class="btn tg" type="submit">${icon("send")}Войти через Telegram</button></form>
+<p class="quiet">${methods.phone ? PHONE_HINT : hint}</p>
+${phone}<form method="post" action="${base}/tg"><button class="btn tg" type="submit">${icon("send")}Войти через Telegram</button></form>
 ${methods.google ? html`<a class="btn ghost" href="${base}/google">${GOOGLE_G}Войти через Google</a>` : ""}
 ${methods.email ? html`<p class="or quiet">или по коду на почту</p><form class="mail" method="post" action="${base}/email"><input type="email" name="email" required maxlength="254" placeholder="Ваша почта" autocomplete="email" inputmode="email"><button class="btn ghost" type="submit">Получить код</button></form>` : ""}
 </div>`;
@@ -375,6 +391,9 @@ ${methods.email ? html`<p class="or quiet">или по коду на почту<
 const GOOGLE_G = raw(
   '<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',
 );
+
+const PHONE_HINT =
+  "Введите номер, на который пришло наше сообщение, — он указан в вашем объявлении. Войти нужно один раз: потом кабинет открывается сам 30 дней.";
 
 const LOGIN_HINT =
   "Имена, телефоны и профили кандидатов видит только работодатель, поэтому нужен вход. Войти нужно один раз: потом кабинет открывается сам 30 дней.";
@@ -393,12 +412,20 @@ const hiddenCard = (a: Applicant) =>
 <span class="quiet">Отклик на «${a.title}»</span><br><span class="hid">+7 7•• ••• •• ••</span></div></div>`;
 
 export function cabinetPage(s: Summary, day: string, links: Links & { digest: string; post: string }, view: CabinetView): string {
+  const proLine = (v: VacancyStat): Html | "" => {
+    const st = view.pro.get(v.id);
+    if (st?.until) {
+      return html`<div class="row"><span class="pill hot">${icon("flame")}Про до ${dayName(localDay(Date.parse(st.until)))}</span><a href="/e/${view.key}/pro/${v.id}">Продлить</a></div>`;
+    }
+    if (st?.pending) return html`<div class="row"><span class="pill">⏳ Сверяем перевод за Про</span></div>`;
+    return v.active ? html`<div class="btns"><a class="btn hot" href="/e/${view.key}/pro/${v.id}">${icon("flame")}Поднять в топ</a></div>` : "";
+  };
   const vacancies = s.vacancies.map(
     (v) => html`<div class="card${v.active ? "" : " off"}"><b>${v.title}</b>
 <div class="quiet">${v.city ? cityName(v.city, "ru") : ""}${v.active ? "" : " · снята с публикации"} · на vacante.kz с ${dayName(v.since)} · <a href="https://vacante.kz/v/${v.id}/">вакансия</a></div>
 <div class="row"><span class="quiet">Всего:</span> ${pills(v.total)}</div>
 <div class="row"><span class="quiet">За 7 дней:</span> ${pills(v.week)}</div>
-<div class="row"><span class="quiet">Вчера:</span> ${pills(v.day)}</div></div>`,
+<div class="row"><span class="quiet">Вчера:</span> ${pills(v.day)}</div>${proLine(v)}</div>`,
   );
   const n = s.applicants.length;
   let people: Html;
@@ -427,6 +454,9 @@ export function cabinetPage(s: Summary, day: string, links: Links & { digest: st
           }</div>`,
         )}</div><p class="quiet">Кто откроет вашу ссылку и войдёт, тоже увидит кандидатов. Если ссылку переслали не тому, уберите его здесь.</p>`
       : "";
+  // Одна вакансия на сайте — сразу к оплате Про, несколько — к списку, где под каждой своя кнопка
+  const live = s.vacancies.filter((v) => v.active);
+  const topHref = live.length === 1 ? `/e/${view.key}/pro/${live[0]!.id}` : "#vacancies";
   return html`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive"><title>Кабинет работодателя · vacante.kz</title>
@@ -443,8 +473,8 @@ export function cabinetPage(s: Summary, day: string, links: Links & { digest: st
 ${view.notice ? html`<div class="note">${view.notice}</div>` : ""}
 <h2>Откликнулись с профилем${n ? ` (${n})` : ""}</h2>
 ${people}
-<div class="btns"><a class="btn${view.full ? "" : " ghost"}" href="${links.digest}">${icon("bell")}Сводка каждый день в Telegram</a><a class="btn ghost" href="${MANAGER}">${icon("flame")}Поднять вакансию: «Про»</a></div>
-<h2>Вакансии (${s.count})</h2>
+<div class="btns"><a class="btn${view.full ? "" : " ghost"}" href="${links.digest}">${icon("bell")}Сводка каждый день в Telegram</a><a class="btn ghost" href="${topHref}">${icon("flame")}Поднять вакансию в топ</a></div>
+<h2 id="vacancies">Вакансии (${s.count})</h2>
 ${vacancies.length ? vacancies : html`<p class="quiet">Сейчас вакансий на сайте нет.</p>`}
 ${s.count > s.vacancies.length ? html`<p class="quiet">Показаны ${s.vacancies.length} из ${s.count}.</p>` : ""}
 ${accessList}
@@ -483,6 +513,7 @@ export function linksFor(d: Pick<DigestDeps, "botToken" | "profileOrigin" | "bot
     digest: `https://t.me/${d.botUsername}?start=otk_${key}`,
     post: `https://t.me/${d.botUsername}?start=post_otk`,
     profile: (code: string) => `${d.profileOrigin}/${code}`,
+    pro: (vacancy: string) => `${d.profileOrigin}/e/${key}/pro/${vacancy}`,
   };
 }
 

@@ -297,6 +297,7 @@ export function mergeEmployers(db: Db, from: number, into: number, at: string) {
     ).run(into, from);
     db.prepare("DELETE FROM cabinet_access WHERE employer_id = ?").run(from);
     db.prepare("UPDATE cabinet_codes SET employer_id = ? WHERE employer_id = ?").run(into, from);
+    db.prepare("UPDATE cabinet_pro SET employer_id = ? WHERE employer_id = ?").run(into, from);
     db.prepare("UPDATE employer_aliases SET employer_id = ? WHERE employer_id = ?").run(into, from);
     db.prepare("INSERT OR REPLACE INTO employer_aliases (key, employer_id) VALUES (?, ?)").run(a.key as string, into);
     // Пустые поля into берут значения from: статус, заметка, данные hh

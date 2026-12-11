@@ -67,15 +67,33 @@ def reparse(vacancies: list[Vacancy], cities: dict[str, str | None],
         new.merged_ids = old.merged_ids
         new.contact = old.contact  # из очищенного текста контакты не узнать, они были в исходном посте
         new.phone_key = old.phone_key
+        new.top_until = old.top_until  # «Про» из кабинета работодателя: срок обновляет apply_boosts
         result.append(new)
     return result
 
 
+def apply_boosts(vacancies: list[Vacancy], boosts: dict[str, str], now: datetime) -> int:
+    """«Про», оплаченный в кабинете работодателя на сайте (bot/src/xpro.js, таблица ext_boosts): вакансия из канала,
+    hh или OLX до этого срока первая в списке города с «🔥 Срочно», не уходит с сайта по возрасту и выходит в канал
+    с закрепом (vacante.autopost). Ищем по id карточки и по id склеенных с ней (store.fold). У вакансий из бота свой
+    срок (direct). Возвращает, сколько вакансий сейчас с таким Про."""
+    count = 0
+    for v in vacancies:
+        if v.source == direct_jobs.SOURCE:
+            continue
+        v.top_until = max((boosts[i] for i in (v.id, *v.merged_ids) if i in boosts),
+                          key=datetime.fromisoformat, default=None)
+        count += v.is_top(now)
+    return count
+
+
 def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fetch=telegram.fetch_channel,
         now: datetime | None = None, direct: list[Vacancy] | None = None, from_hh=hh.collect,
-        locate=None, from_olx=olx.collect, check_hh=hh.recheck) -> dict:
+        locate=None, from_olx=olx.collect, check_hh=hh.recheck, boosts: dict[str, str] | None = None) -> dict:
     """direct: одобренные вакансии от работодателей из бота (vacante.direct). None значит, что базу бота
     прочитать не удалось или её нет: тогда такие вакансии на сайте остаются как были.
+    boosts: «Про» из кабинета работодателя для вакансий из каналов, hh и OLX: id → до когда (apply_boosts).
+    None — базу бота не прочитать: сроки остаются как были.
     from_hh: новые вакансии hh.kz (vacante.sources.hh), None — источник выключен или недоступен.
     from_olx: новые вакансии OLX.kz (vacante.sources.olx), None — источник выключен или OLX не отдал данные.
     check_hh: открыты ли ещё на hh сохранённые вакансии hh, которым пора уходить (vacante.sources.hh.recheck):
@@ -193,6 +211,9 @@ def run(config_path: Path, data_dir: Path, max_age_days: int = MAX_AGE_DAYS, fet
         stats["hh_checked"] = {"open": still_open, "closed": len(closed_on_hh)}
     # Вакансии от работодателей первыми: повтор той же вакансии из канала склеится с ними, а не наоборот
     merged = merge(from_bot + existing + from_hh_saved + from_olx_saved, incoming)
+    if boosts is not None:
+        # До снятия по возрасту: оплаченная вакансия остаётся на сайте весь срок Про
+        stats["pro"] = apply_boosts(merged, boosts, now)
     # Работодатели, попросившие убрать вакансии (config/opt_out.yaml): уходят с сайта, в архив закрытых не попадают
     if rules := optout.load(config_path.parent):
         kept = [v for v in merged if not optout.blocked(v, rules)]

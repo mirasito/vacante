@@ -1014,6 +1014,75 @@ test("жалоба из приложения: только с ключом се�
   assert.match(msg.body.text, /Бариста &lt;b&gt;/);
 });
 
+test("Про из кабинета на сайте: цена и реквизиты серверу, «Я оплатил», модератор подтверждает, срок и ответ серверу", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "+7 700 000 00 00, Мирас Б.", BOOST_PRICE: "4000", BOOST_DAYS: "14", GH_DISPATCH_TOKEN: "gh" };
+  const calls = [];
+  globalThis.fetch = fakeFetch(calls);
+  env.DB.prepare("INSERT INTO admins (chat_id) VALUES (?)").bind(900).run();
+  const { serverKey } = await import("../src/server.js");
+  const key = await serverKey(env.TELEGRAM_BOT_TOKEN);
+  const api = async (body, auth = key) => {
+    const res = await worker.fetch(
+      new Request("https://bot.example/internal/xpro", { method: "POST", headers: { authorization: `Bearer ${auth}` }, body: JSON.stringify(body) }),
+      env,
+      ctx,
+    );
+    return { status: res.status, data: await res.json().catch(() => null) };
+  };
+  assert.equal((await api({ action: "offer" }, "nope")).status, 403);
+  assert.deepEqual((await api({ action: "offer" })).data, { offer: { price: 4000, days: 14, kaspi: "+7 700 000 00 00, Мирас Б." } });
+  assert.equal((await api({ action: "claim", vacancy: "a b", order: 1 })).status, 400);
+  const order = { action: "claim", order: 7, vacancy: "rabota4almaty-6919", title: "Упаковщик <b>", city: "almaty", employer: "ПалетКз",
+    who: "Телефон · +7 701 111 22 33", comment: "Про 5" };
+  const claimed = await api(order);
+  assert.equal(claimed.status, 200);
+  assert.deepEqual(claimed.data, { payment: 1, amount: 4000, days: 14 });
+  assert.equal((await api(order)).status, 409, "второй «Я оплатил», пока первый ждёт, не создаёт оплату");
+  const card = sentTo(calls, 900).at(-1);
+  assert.match(card.body.text, /Оплата Про из кабинета №1: <b>4 000 ₸<\/b> на 14 дней/);
+  assert.match(card.body.text, /«Упаковщик &lt;b&gt;», Алматы, ПалетКз/);
+  assert.match(card.body.text, /vacante\.kz\/v\/rabota4almaty-6919\//);
+  assert.match(card.body.text, /с комментарием «Про 5»/);
+  assert.deepEqual(card.body.reply_markup.inline_keyboard[0].map((b) => b.callback_data), ["pay:ok:1", "pay:no:1"]);
+
+  await press(env, user(900, "Мирас"), "pay:ok:1", card.body.message_id ?? 1);
+  await Promise.all(ctx.tasks.splice(0));
+  const boost = env.DB.get("SELECT * FROM ext_boosts WHERE vacancy_id = 'rabota4almaty-6919'");
+  assert.equal(boost.payment_id, 1);
+  const days = (Date.parse(boost.until.replace(" ", "T") + "Z") - Date.now()) / 86_400_000;
+  assert.ok(days > 13.9 && days <= 14, "Про на 14 дней с подтверждения");
+  const told = calls.filter((c) => c.method === "server" && c.url.endsWith("/internal/xpro"));
+  assert.equal(told.length, 1);
+  assert.equal(told[0].auth, `Bearer ${key}`);
+  assert.deepEqual({ ...told[0].body, until: undefined }, { order: 7, payment: 1, vacancy: "rabota4almaty-6919", ok: true, until: undefined });
+  assert.match(told[0].body.until, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
+  assert.ok(calls.some((c) => c.method === "github"), "сайт пересобирается сразу");
+  const edited = calls.filter((c) => c.method === "editMessageText").at(-1);
+  assert.match(edited.body.text, /✅ Деньги пришли: Мирас/);
+
+  // Продление: ещё 14 дней от конца текущего срока; «Не пришли» срок не трогает
+  assert.equal((await api(order)).data.payment, 2);
+  await press(env, user(900, "Мирас"), "pay:ok:2", 2);
+  const longer = env.DB.get("SELECT until FROM ext_boosts WHERE vacancy_id = 'rabota4almaty-6919'");
+  const more = (Date.parse(longer.until.replace(" ", "T") + "Z") - Date.now()) / 86_400_000;
+  assert.ok(more > 27.9 && more <= 28, "продление от конца срока");
+  assert.equal((await api(order)).data.payment, 3);
+  await press(env, user(900, "Мирас"), "pay:no:3", 3);
+  assert.equal(env.DB.get("SELECT until FROM ext_boosts").until, longer.until);
+  const last = calls.filter((c) => c.method === "server" && c.url.endsWith("/internal/xpro")).at(-1);
+  assert.equal(last.body.ok, false);
+  assert.equal(last.body.until, null);
+
+  // Без реквизитов Kaspi Про не продаём
+  const off = { ...fakeEnv() };
+  const res = await worker.fetch(
+    new Request("https://bot.example/internal/xpro", { method: "POST", headers: { authorization: `Bearer ${key}` }, body: JSON.stringify(order) }),
+    off,
+    ctx,
+  );
+  assert.equal(res.status, 409);
+});
+
 test("смена: /smena, «Беру смену», подтверждение, набор, отмена, напоминание и «кто пришёл»", async () => {
   const { shiftCron } = await import("../src/index.js");
   const shift = await import("../src/shift.js");

@@ -4076,6 +4076,13 @@
   "instagram": "orken_sadik_shkola",
   "source": "https://2gis.kz/aktau/firm/70000001051301773"
  },
+ "aktobe:13 сектор": {
+  "name": "13 Сектор",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T16:42:18+00:00"
+ },
  "aktobe:1с франчайзи alterra утениязов с с": {
   "name": "1С:Франчайзи ALTERRA (Утениязов С.С.)",
   "city": "aktobe",
@@ -11251,7 +11258,7 @@
   "instagram": "avtovozy_axios",
   "website": "http://axioslogistic.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001080550080",
-  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
+  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -55062,7 +55069,7 @@
   "instagram": "diaverum.kz",
   "website": "https://www.diaverum.com/",
   "source": "https://2gis.kz/astana/firm/70000001091213892",
-  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
+  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -66221,7 +66228,7 @@
   "instagram": "avangardstone",
   "website": "http://avangardstone.kz/",
   "source": "https://2gis.kz/astana/firm/70000001069618266",
-  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
+  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -72521,7 +72528,7 @@
   "instagram": "nelly_dental",
   "website": "http://www.nellydental.kz/",
   "source": "https://2gis.kz/astana/firm/70000001062508343",
-  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
+  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -76828,7 +76835,7 @@
   "instagram": "polyplastic.kz",
   "website": "https://www.polyplastic.kz/",
   "source": "https://2gis.kz/astana/firm/70000001033559684",
-  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
+  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -77317,6 +77324,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-12T18:43:14+00:00"
+ },
+ "astana:теймия": {
+  "name": "ИП Теймия",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T16:42:18+00:00",
+  "instagram": "dineia_mebel",
+  "source": "https://2gis.kz/astana/firm/70000001112709084"
  },
  "astana:телоfit": {
   "name": "ТелоFit",
@@ -87300,7 +87316,7 @@
   "instagram": "ayan_supermarket",
   "website": "https://ayan.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001023573470",
-  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
+  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -97115,6 +97131,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-12T13:43:44+00:00"
+ },
+ "kyzylorda:yong jun": {
+  "name": "Yong Jun",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T16:42:18+00:00"
  },
  "kyzylorda:автобусный парк кызылорда": {
   "name": "Автобусный парк Кызылорда",
@@ -108603,7 +108626,7 @@
   "instagram": "medcomfort.kz",
   "website": "http://www.medcomfort.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001056584033",
-  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
+  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -121825,7 +121848,7 @@
   "instagram": "produktoff.kz",
   "website": "http://produktoff.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721392351",
-  "avatar_checked_at": "2026-12-04T15:42:44+00:00",
+  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
   "avatar_tried": [
    "website"
   ]

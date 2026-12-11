@@ -628,6 +628,7 @@ export const PAYMENT_STATUS = { pending: "ждёт проверки", confirmed:
 
 // Карточка оплаты у модераторов: пока ждёт, с кнопками, потом с решением
 export function paymentScreen(p, j) {
+  if (p.kind === "ext") return extPaymentScreen(p);
   const pack = p.kind === "pack";
   const what = pack ? `Оплата пакета «${p.pack} Про»` : p.kind === "post" ? (j.pro ? "Оплата размещения Про" : "Оплата размещения") : "Оплата Про";
   const head =
@@ -645,6 +646,38 @@ export function paymentScreen(p, j) {
     text: head + invoice + (p.invoice == null
       ? `Проверьте в Kaspi перевод на ${money(p.amount)} с комментарием «${comment}».`
       : `Выставьте счёт на ${money(p.amount)}, в назначении платежа «${comment}». Когда деньги придут на счёт, нажмите «Деньги пришли».`),
+    keyboard: [[
+      { text: "✅ Деньги пришли", callback_data: `pay:ok:${p.id}` },
+      { text: "❌ Не пришли", callback_data: `pay:no:${p.id}` },
+    ]],
+  };
+}
+
+/** Заказ «Про» из кабинета работодателя на сайте (payments.kind = 'ext'): что прислал сервер, или пустой. */
+export function extOrder(p) {
+  try {
+    const o = JSON.parse(p.ext || "{}");
+    return o && typeof o === "object" ? o : {};
+  } catch {
+    return {};
+  }
+}
+
+// Карточка оплаты Про из кабинета p.vacante.kz: вакансия не из бота, а из чужого канала, hh или OLX
+function extPaymentScreen(p) {
+  const o = extOrder(p);
+  const place = [o.title ? `«${esc(o.title)}»` : "", o.city ? esc(CITY[o.city] || o.city) : ""].filter(Boolean).join(", ");
+  const head =
+    `💳 Оплата Про из кабинета №${p.id}: <b>${money(p.amount)}</b> на ${p.days} дней\n` +
+    `Вакансия ${place}${o.employer ? `, ${esc(o.employer)}` : ""}\n${SITE}/v/${esc(p.vacancy)}/\n` +
+    (o.who ? `Вошёл: ${esc(o.who)}\n` : "") + "\n";
+  if (p.status !== "pending") {
+    const by = p.decided_by ? `: ${esc(p.decided_by)}` : "";
+    return { text: head + (p.status === "confirmed" ? `✅ Деньги пришли${by}` : `❌ Перевод не найден${by}`), keyboard: [] };
+  }
+  return {
+    text: head + `Проверьте в Kaspi перевод на ${money(p.amount)}${o.comment ? ` с комментарием «${esc(o.comment)}»` : ""}. ` +
+      "После «Деньги пришли» вакансия станет первой в списке города с «🔥 Срочно», а пост в канале выйдет и закрепится.",
     keyboard: [[
       { text: "✅ Деньги пришли", callback_data: `pay:ok:${p.id}` },
       { text: "❌ Не пришли", callback_data: `pay:no:${p.id}` },

@@ -124,7 +124,8 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)  # иначе в лог попадают адреса запросов, а в них токен бота
     if args.command == "collect":
-        stats = collect.run(args.config, args.data_dir, args.max_age_days, direct=direct_vacancies(args.data_dir),
+        direct, boosts = direct_vacancies(args.data_dir)
+        stats = collect.run(args.config, args.data_dir, args.max_age_days, direct=direct, boosts=boosts,
                             locate=geocode.locate)
         stats["venues_queue"] = venues.write_queue(args.data_dir, load_vacancies(args.data_dir))
         stats["post_queue"] = autopost.write_review_queue(args.data_dir)
@@ -378,18 +379,24 @@ def run_draft(args: argparse.Namespace) -> None:
           f"не дошло {stats['failed']}")
 
 
-def direct_vacancies(data_dir: Path) -> list | None:
-    """Одобренные вакансии от работодателей из базы бота, или None, если её не прочитать.
+def direct_vacancies(data_dir: Path) -> tuple[list | None, dict | None]:
+    """Из базы бота: одобренные вакансии от работодателей и «Про», оплаченный в кабинете на сайте для вакансий
+    из каналов (id → до когда). None — базу (или таблицу Про, пока бот не выложен) не прочитать.
 
     Заодно выкладывает в data/moderation.json очередь на проверку для агента-модератора."""
     env = _secrets(D1_SECRETS)
     if not env:
-        return None
+        return None, None
     try:
         with httpx.Client(timeout=30) as client:
             d1 = _d1(client, env)
             if d1.database_id() is None:
-                return None
+                return None, None
+            try:
+                boosts = d1.ext_boosts()
+            except (httpx.HTTPError, RuntimeError) as exc:
+                logging.warning("Про из кабинета: %s", tg.error_text(exc))
+                boosts = None
             queue = {"updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                      "jobs": [direct.queue_item(job) for job in d1.review_queue()]}
             data_dir.mkdir(parents=True, exist_ok=True)
@@ -397,10 +404,10 @@ def direct_vacancies(data_dir: Path) -> list | None:
             today = datetime.now(LOCAL).date().isoformat()
             # Прошедшие смены бот закрывает сам, но до его будильника они не должны висеть на сайте
             return [direct.to_vacancy(job) for job in d1.approved_jobs()
-                    if not (direct.is_shift(job) and job["shift_date"] < today)]
+                    if not (direct.is_shift(job) and job["shift_date"] < today)], boosts
     except (httpx.HTTPError, RuntimeError) as exc:
         logging.warning("вакансии от работодателей: %s", tg.error_text(exc))
-        return None
+        return None, None
 
 
 if __name__ == "__main__":

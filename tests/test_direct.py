@@ -1,8 +1,10 @@
 import json
+from dataclasses import replace
 from datetime import datetime, timezone
 
 from vacante import autopost, collect, direct
 from vacante.models import RawPost
+from vacante.parse import explain
 from vacante.site.admin import unseal
 from vacante.site.build import build
 
@@ -186,3 +188,63 @@ def test_paid_top_is_posted_again_once_per_payment(tmp_path):
     assert autopost.run(tmp_path, "https://vacante.kz", send, now=at(9, 29), pin=pin)["unpinned"] == 1
     assert pins[-1] == ("@vacantealmaty", 502, False)
     assert autopost.load_posted(tmp_path)["almaty"]["pins"] == []
+
+
+def test_pro_from_cabinet_lifts_channel_vacancy_keeps_it_past_max_age_and_survives_db_outage(tmp_path):
+    """«Про» из кабинета работодателя на сайте (bot/src/xpro.js → ext_boosts) для вакансии из чужого канала."""
+    config = tmp_path / "channels.yaml"
+    config.write_text("channels:\n  - username: chan_a\n    city: almaty\n", "utf-8")
+    old = RawPost("telegram", "chan_a", 1, "https://t.me/chan_a/1", "Требуется повар в кафе «Луна», 300 000 тг, 5/2",
+                  datetime(2026, 10, 10, 9, tzinfo=timezone.utc), "almaty")
+    fresh = RawPost("telegram", "chan_a", 2, "https://t.me/chan_a/2", TG_TEXT, datetime(2026, 10, 27, 9, tzinfo=timezone.utc), "almaty")
+
+    def run(boosts, now=NOW):
+        def fetch(client, name, city, since_id=0, max_age_days=14):
+            return [p for p in (old, fresh) if p.post_id > since_id]
+        stats = collect.run(config, tmp_path / "data", fetch=fetch, now=now, direct=[], boosts=boosts)
+        return stats, {v["id"]: v for v in json.loads((tmp_path / "data" / "vacancies.json").read_text("utf-8"))}
+
+    # Пост 10.10 старше общего срока (14 дней), но с Про остаётся на сайте
+    stats, saved = run({"chan_a-1": "2026-11-05T10:00:00+00:00", "nope-1": "2026-11-05T10:00:00+00:00"})
+    assert stats["pro"] == 1
+    assert saved["chan_a-1"]["top_until"] == "2026-11-05T10:00:00+00:00" and saved["chan_a-2"]["top_until"] is None
+    # База бота недоступна (boosts=None): срок остаётся, как был
+    stats, saved = run(None)
+    assert "pro" not in stats and saved["chan_a-1"]["top_until"] == "2026-11-05T10:00:00+00:00"
+    later = datetime(2026, 10, 30, 12, tzinfo=timezone.utc)
+    _, saved = run({"chan_a-1": "2026-11-05T10:00:00+00:00"}, later)
+    assert "chan_a-1" in saved
+    build(tmp_path / "data", tmp_path / "out", now=later)
+    listing = (tmp_path / "out" / "almaty" / "index.html").read_text("utf-8")
+    assert listing.index("/v/chan_a-1/") < listing.index("/v/chan_a-2/")
+    assert listing.count("</svg> Срочно") == 1
+    # Про отменили (в базе бота срока нет): старая вакансия уходит по возрасту, свежая остаётся
+    _, saved = run({}, later)
+    assert list(saved) == ["chan_a-2"]
+
+
+def test_pro_from_cabinet_goes_to_channel_with_pin_without_agent_approval(tmp_path):
+    from vacante.store import save_vacancies
+    post = RawPost("telegram", "chan_a", 3, "https://t.me/chan_a/3", "Требуется грузчик на склад, 400 000 тг, 5/2",
+                   datetime(2026, 10, 25, 5, tzinfo=timezone.utc), "almaty")
+    v = explain(post)[0]
+    assert v.category == "warehouse"  # канал Алматы берёт из очереди только общепит, оплаченная идёт в любой сфере
+    v.top_until = "2026-11-08T07:00:00+00:00"
+    save_vacancies(tmp_path, [v])
+    # Агент вакансию отклонил, но за неё заплатили, и перевод проверил модератор
+    (tmp_path / "post_reviews.json").write_text(json.dumps({v.id: {"verdict": "reject", "at": "2026-10-25T06:00:00+00:00"}}), "utf-8")
+    autopost.save_posted(tmp_path, {"almaty": {"ids": [v.id], "titles": [], "last_at": "2026-10-27T06:55:00+00:00"}})
+    sent, pins = [], []
+
+    def send(chat, p):
+        sent.append((chat, p.caption))
+        return 700 + len(sent)
+
+    stats = autopost.run(tmp_path, "https://vacante.kz", send, now=datetime(2026, 10, 27, 8, tzinfo=timezone.utc),
+                         pin=lambda chat, mid, on: pins.append((chat, mid, on)))
+    assert stats["direct"] == 1 and stats["pinned"] == 1
+    assert sent[0][0] == "@vacantealmaty" and sent[0][1].startswith("🔥 <b>Срочно!</b>")
+    assert pins == [("@vacantealmaty", 701, True)]
+    # Без Про та же вакансия в канал без одобрения агента не идёт
+    save_vacancies(tmp_path, [explain(replace(post, post_id=4, url="https://t.me/chan_a/4"))[0]])
+    assert autopost.run(tmp_path, "https://vacante.kz", send, now=datetime(2026, 10, 27, 9, tzinfo=timezone.utc))["posted"] == 0

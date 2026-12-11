@@ -160,6 +160,12 @@ def test_fold_glues_rewritten_ads_of_one_employer():
     # Новой карточки ещё не было на сайте: её страницы нет, и переход на неё не нужен
     kept, _ = fold([taxi(6967, HELLA[0], day=25), taxi(6972, HELLA[2], point=(43.2243, 76.9102))], {"chan_a-6967"})
     assert kept[0].merged_ids == [] and kept[0].also_seen_in == ["https://t.me/chan_a/6972"]
+    # «Про» из кабинета работодателя был у склеенной карточки: он переходит к оставшейся (больший срок)
+    paid = replace(taxi(6972, HELLA[2], point=(43.2243, 76.9102)), top_until="2026-11-08T07:00:00+00:00")
+    kept, _ = fold([replace(taxi(6967, HELLA[0], day=25), top_until="2026-11-01T07:00:00+00:00"), paid],
+                   {"chan_a-6967", "chan_a-6972"})
+    assert kept[0].id == "chan_a-6967" and kept[0].top_until == "2026-11-08T07:00:00+00:00"
+    assert kept[0].merged_ids == ["chan_a-6972"]  # по нему сбор найдёт срок и в следующий раз (apply_boosts)
 
 
 def test_fold_keeps_branches_and_other_jobs_apart():

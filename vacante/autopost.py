@@ -257,14 +257,15 @@ def top_key(v: Vacancy) -> str:
 
 def direct_due(vacancies: list[Vacancy], city: str, state: dict, now: datetime) -> list[Vacancy]:
     """Вакансии от работодателей для канала города: свежие одобренные, которые ещё не выходили,
-    и оплатившие «🔥 Срочно», которые ещё не выходили с этой пометкой."""
+    и оплатившие «🔥 Срочно», которые ещё не выходили с этой пометкой. Оплатить Про можно и за вакансию
+    из чужого канала, hh или OLX — в кабинете работодателя на сайте (vacante.collect.apply_boosts)."""
     if now.astimezone(LOCAL).hour not in DIRECT_HOURS:
         return []
     seen, tops = set(state.get("ids", [])), set(state.get("tops", []))
     cutoff = (now - FRESH).isoformat()
-    due = [v for v in vacancies if v.source == direct.SOURCE and v.city == city
-           and ((v.id not in seen and v.posted_at >= cutoff) or (v.is_top(now) and top_key(v) not in tops)
-                or repost_due(v, state, now))]
+    due = [v for v in vacancies if v.city == city
+           and ((v.source == direct.SOURCE and v.id not in seen and v.posted_at >= cutoff)
+                or (v.is_top(now) and top_key(v) not in tops) or repost_due(v, state, now))]
     return sorted(due, key=lambda v: (not v.is_top(now), v.posted_at))[:MAX_DIRECT]
 
 
@@ -373,14 +374,16 @@ def awaiting_review(data_dir: Path) -> set[str]:
     return {f"{direct.SOURCE}-{job['id']}" for job in queue.get("jobs", [])}
 
 
-def checked_by_agent(vacancies: list[Vacancy], reviews: dict | None) -> list[Vacancy]:
-    """Что можно постить: вакансии работодателей и одобренные агентом вакансии из каналов, с его правками.
+def checked_by_agent(vacancies: list[Vacancy], reviews: dict | None, now: datetime | None = None) -> list[Vacancy]:
+    """Что можно постить: вакансии работодателей, одобренные агентом вакансии из каналов и оплаченные в кабинете
+    работодателя (Про: перевод проверил модератор), с правками агента, если они есть.
 
     Пока агент ещё ничего не проверял (post_reviews.json нет), постим как раньше, без проверки."""
     if reviews is None:
         return vacancies
+    now = now or datetime.now(timezone.utc)
     return [review.reviewed(v, reviews.get(v.id)) for v in vacancies
-            if v.source == direct.SOURCE or reviews.get(v.id, {}).get("verdict") == "approve"]
+            if v.source == direct.SOURCE or v.is_top(now) or reviews.get(v.id, {}).get("verdict") == "approve"]
 
 
 def review_queue(vacancies: list[Vacancy], posted: dict, reviews: dict, now: datetime,
@@ -501,7 +504,7 @@ def run(data_dir: Path, base_url: str, send: Sender, now: datetime | None = None
     base_url = base_url.rstrip("/")
     held = awaiting_review(data_dir)
     original = {v.id: v for v in load_vacancies(data_dir) if v.id not in held}
-    vacancies = checked_by_agent(list(original.values()), review.load(data_dir))
+    vacancies = checked_by_agent(list(original.values()), review.load(data_dir), now)
     posted = load_posted(data_dir)
     table = venues.load(data_dir)
     # Заведение ищем по названию из исходного объявления: агент мог оформить его иначе («DINO FEST» → «Рестопарк «Dino Fest»»)

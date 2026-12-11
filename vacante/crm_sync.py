@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import json
 import logging
 import os
 from collections import Counter, defaultdict
@@ -103,7 +104,7 @@ def from_bot(d1) -> dict:
                               "WHERE status = 'approved'")]
     payments = [{"id": r["id"], "job_id": r["job_id"], "kind": r.get("kind") or "boost", "amount": r["amount"],
                  "status": r["status"], "at": _utc(r.get("decided_at") or r.get("created_at")),
-                 **_keys(r.get("company"), r.get("city"))}
+                 **_keys(r.get("company") or _ext(r).get("employer"), r.get("city") or _ext(r).get("city"))}
                 for r in d1.query("SELECT p.*, j.company, j.city FROM payments p LEFT JOIN jobs j ON j.id = p.job_id")]
     try:
         marks = {r["venue"]: {"status": r["status"], "note": r["note"], "contacted_at": _utc(r.get("contacted_at"))}
@@ -111,6 +112,15 @@ def from_bot(d1) -> dict:
     except (httpx.HTTPError, RuntimeError):
         marks = {}
     return {"jobs": jobs, "payments": payments, "marks": marks}
+
+
+def _ext(row: dict) -> dict:
+    """Заказ «Про» из кабинета работодателя на сайте (payments.kind = 'ext', bot/src/xpro.js): работодатель и город."""
+    try:
+        data = json.loads(row.get("ext") or "{}")
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def _utc(value: str | None) -> str | None:

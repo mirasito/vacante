@@ -535,6 +535,29 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
     return { conv, status: "sent" };
   }
 
+  /**
+   * Сообщение работодателю о его же заказе (Про из кабинета включили или перевод не нашли, cabinet-pro.ts). Только в чат,
+   * где переписка уже есть: первым письмом это не уходит, очередь и дневной предел первых писем не трогает.
+   * true — ушло.
+   */
+  async function notice(phone: string, text: string): Promise<boolean> {
+    const digits = waPhone(phone);
+    const chat = digits ? (chatByPhone.get(digits) as ChatRow | undefined) : undefined;
+    if (!chat || !db.prepare("SELECT 1 FROM wa_messages WHERE chat_ref = ? LIMIT 1").get(chat.id)) return false;
+    let sent: { id: string };
+    try {
+      sent = await service.send(chat.phone, text, false);
+    } catch (err) {
+      console.warn(`whatsapp: сообщение о заказе: ${(err as Error).message}`);
+      return false;
+    }
+    const done = iso(ctx.now());
+    db.prepare("INSERT INTO wa_messages (chat_ref, wa_id, author, kind, text, at) VALUES (?, ?, 'agent', 'text', ?, ?) ON CONFLICT (chat_ref, wa_id) DO UPDATE SET author = 'agent'")
+      .run(chat.id, sent.id, text, done);
+    db.prepare("UPDATE wa_chats SET last_at = max(last_at, ?) WHERE id = ?").run(done, chat.id);
+    return true;
+  }
+
   // ——— Для workflow «WhatsApp» и админки: без номеров и текстов
   async function overview() {
     const now = ctx.now();
@@ -581,6 +604,7 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
     tick,
     inboxChats,
     reply,
+    notice,
     overview,
     manage,
     conversations() {

@@ -222,6 +222,13 @@ class D1:
         # SELECT *: новые поля (смены, миграция 0006) появляются без правки запроса
         return self.query("SELECT * FROM jobs WHERE status = 'approved'")
 
+    def ext_boosts(self) -> dict[str, str]:
+        """«Про», оплаченный в кабинете работодателя на сайте для вакансии из канала, hh или OLX (bot/src/xpro.js):
+        id вакансии → до когда (ISO 8601, UTC). Только идущие сейчас."""
+        rows = self.query("SELECT vacancy_id, until FROM ext_boosts WHERE until > datetime('now')")
+        return {r["vacancy_id"]: datetime.fromisoformat(r["until"]).replace(tzinfo=timezone.utc).isoformat()
+                for r in rows}
+
     def review_queue(self) -> list[dict]:
         """Что ждёт агента-модератора: вакансии на проверке, опубликованные модератором и ждущие оплаты без оформления."""
         return self.query("SELECT id, status, reviewed_at, created_at, city, title, company, salary, schedule, address, "

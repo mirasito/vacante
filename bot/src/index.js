@@ -27,6 +27,7 @@ import { attendance, shiftCron, shiftDecision, startTake, subscribeShifts, takeA
 import { answerCallback, screen, send, tg } from "./telegram.js";
 import { HELP } from "./texts.js";
 import { tiktokCallback } from "./tiktok.js";
+import { xproApi } from "./xpro.js";
 
 // Будильник смен вызывают тесты и scheduled ниже
 export { nudgeDrafts, proReports, shiftCron };
@@ -110,6 +111,7 @@ async function route(request, env, ctx) {
     return request.method === "OPTIONS" ? new Response(null, { status: 204, headers }) : loginApi(request, env, headers);
   }
   if (request.method === "POST" && url.pathname === "/internal/report") return reportApi(request, env);  // жалобы из приложения
+  if (request.method === "POST" && url.pathname === "/internal/xpro") return xproApi(request, env);  // Про из кабинета на сайте
   if (request.method === "GET" && url.pathname === "/tiktok/callback") return tiktokCallback(request, env);  // подключение TikTok
   if (request.method !== "POST" || url.pathname !== "/telegram") {
     return new Response("vacante.kz bot", { status: 200 });

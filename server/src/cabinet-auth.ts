@@ -13,6 +13,10 @@
 //   Google — GET /e/<ключ>/google → accounts.google.com → GET /e/google (OAuth с PKCE), если заданы
 //     GOOGLE_CLIENT_ID и GOOGLE_CLIENT_SECRET.
 //   Почта — POST /e/<ключ>/email → письмо с кодом через Resend → /e/<ключ>/email/<id>, если задан RESEND_API_KEY.
+//   Номер телефона (Мирас 11.12: «по входу верному номера, чтобы сразу видно было кабинет, все отклики») —
+//     POST /e/<ключ>/phone: номер, на который пришло наше письмо, стоит в его же объявлении (vacancy_contacts) или в
+//     чате WhatsApp, куда мы писали. Совпал — сразу в кабинет. Ссылка из письма и так доказывает, что это он (см. выше),
+//     номер — вторая проверка вместо аккаунта Telegram, Google или почты, которого у работодателя может не быть.
 // Вход живёт 30 дней в куке vac_e (путь /e), подписанной ключом из токена бота. Скриптов на страницах нет:
 // страница ожидания Telegram обновляется сама (meta refresh), начатый вход войдёт только в том браузере, где его начали.
 import { createHash, createHmac, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
@@ -22,6 +26,7 @@ import { getEmployer, employerView } from "./crm.ts";
 import type { Db } from "./db.ts";
 import {
   applicantDetails,
+  loginBox,
   cabinetKey,
   cabinetPage,
   digestKeyboard,
@@ -31,14 +36,31 @@ import {
   icon,
   linksFor,
   MANAGER,
+  plural,
   smallPage,
   yesterday,
   type CabinetView,
 } from "./employer-cabinet.ts";
+import {
+  benefits,
+  claimPro,
+  decide,
+  decisionText,
+  money,
+  offerSource,
+  payBody,
+  phoneAccountLabel,
+  proStates,
+  vacancyLine,
+  vacancyOf,
+  type ProVacancy,
+} from "./cabinet-pro.ts";
+import { internalGuard } from "./auth.ts";
 import { html } from "./html.ts";
 import { HttpError, route, type Reply, type Request, type Route } from "./http.ts";
 import { RateLimit } from "./limits.ts";
 import type { Bot } from "./telegram.ts";
+import { waPhone } from "./whatsapp.ts";
 
 export const SESSION_DAYS = 30;
 /** Сколько ждём «Да, войти» в боте и код из письма. */
@@ -100,7 +122,7 @@ const sameText = (a: string, b: string) => {
 
 // ---------- входы и доступ ----------
 
-export type Kind = "tg" | "google" | "email";
+export type Kind = "tg" | "google" | "email" | "phone";
 
 export interface Account {
   id: number;
@@ -132,7 +154,29 @@ export function accountLabel(a: Account, mine: boolean): string {
   const mail = (e: string) => (mine ? e : maskEmail(e));
   if (a.kind === "tg") return `Telegram · ${a.name || "без имени"}`;
   if (a.kind === "google") return `Google · ${a.email ? mail(a.email) : a.name || "без имени"}`;
+  if (a.kind === "phone") return `Телефон · ${phoneAccountLabel(a.subject, mine)}`;
   return `Почта · ${mail(a.subject)}`;
+}
+
+/**
+ * Номера работодателя, по которым можно войти: из его объявлений на сайте (vacancy_contacts — номер для звонка
+ * и WhatsApp) и из чатов WhatsApp, куда мы ему писали. Только цифры: 77011234567.
+ */
+export function employerPhones(db: Db, employerId: number): Set<string> {
+  const out = new Set<string>();
+  for (const r of db
+    .prepare(
+      `SELECT c.whatsapp, c.phone FROM vacancy_contacts c JOIN employer_vacancies v ON v.id = c.vacancy_id
+       JOIN venues p ON p.id = v.venue_id WHERE p.employer_id = ?`,
+    )
+    .all(employerId) as { whatsapp: string | null; phone: string | null }[]) {
+    for (const n of [waPhone(r.whatsapp), waPhone(r.phone)]) if (n) out.add(n);
+  }
+  for (const r of db.prepare("SELECT phone FROM wa_chats WHERE employer_id = ?").all(employerId) as { phone: string }[]) {
+    const n = waPhone(r.phone);
+    if (n) out.add(n);
+  }
+  return out;
 }
 
 export type AccessState = "ok" | "removed" | "none";
@@ -373,6 +417,17 @@ const NOTICES: Record<string, string> = {
   email: "Проверьте адрес почты.",
   busy: "Слишком много попыток. Попробуйте через час или войдите через Telegram.",
   unsent: "Не получилось отправить письмо. Попробуйте ещё раз или войдите через Telegram.",
+  phone: "Этот номер не указан в ваших вакансиях на vacante.kz. Введите номер, на который пришло наше сообщение, или войдите через Telegram.",
+  phonebad: "Введите номер полностью, например +7 701 123 45 67.",
+  paid: "Спасибо! Сверяем перевод: как только найдём, включим Про и напишем вам. Обычно это до пары часов с 8:00 до 22:00.",
+  gone: "Эта вакансия уже снята с сайта.",
+};
+
+/** Куда после входа по номеру: «pro:<вакансия>» — к оплате Про, иначе в кабинет. */
+const NEXT = /^pro:([\w.-]{1,80})$/;
+const afterLogin = (key: string, next: string | null | undefined) => {
+  const m = NEXT.exec(next ?? "");
+  return m ? `/e/${key}/pro/${m[1]}` : `/e/${key}`;
 };
 
 export function cabinetRoutes(ctx: Ctx): Route[] {
@@ -389,10 +444,15 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
     botUsername: ctx.config.botUsername,
     now: ctx.now,
   });
-  const methods = () => ({
+  const methods = (employerId: number) => ({
     google: !!(ctx.config.googleClientId && ctx.config.googleClientSecret),
     email: !!ctx.config.resendApiKey,
+    phone: employerPhones(ctx.db, employerId).size > 0,
   });
+  // Неверные номера на один кабинет: подбирать номер по ссылке нельзя. Восемь неверных за час — и вход по номеру
+  // закрыт до конца часа (проверка «take(…, 0)» пропускает, пока набрано не больше семи)
+  const phoneTries = new RateLimit(7, 60 * 60_000);
+  const offer = offerSource(ctx);
   const clientOf = (req: Request) => (req.header("x-forwarded-for") ?? "").split(",")[0]?.trim() || "local";
   const page = (body: string, status = 200, cookies: string[] = []): Reply => ({
     status,
@@ -424,9 +484,18 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
     const v = cookie(req, BROWSER_COOKIE);
     return v && /^[0-9a-f]{32}$/.test(v) ? v : randomBytes(16).toString("hex");
   };
-  /** Вошёл: кука входа на 30 дней и сразу в кабинет. */
-  const signedIn = (key: string, accountId: number, extra: string[] = []) =>
-    redirect(`/e/${key}`, [setCookie(SESSION_COOKIE, makeCabinetSession(token, accountId, ctx.now()), SESSION_DAYS * 86_400), ...extra]);
+  /** Вошёл: кука входа на 30 дней и сразу в кабинет (или куда шёл, next). */
+  const signedIn = (key: string, accountId: number, extra: string[] = [], next?: string | null) =>
+    redirect(afterLogin(key, next), [setCookie(SESSION_COOKIE, makeCabinetSession(token, accountId, ctx.now()), SESSION_DAYS * 86_400), ...extra]);
+
+  /** Вошёл и есть доступ к этому работодателю (по ссылке из письма доступ даётся сразу, как в render). */
+  const accessFor = (req: Request, employerId: number): { account: Account | null; state: AccessState } => {
+    const account = accountFrom(req);
+    if (!account) return { account, state: "none" };
+    let state = accessOf(ctx.db, account.id, employerId);
+    if (state === "none") state = grantAccess(ctx.db, account.id, employerId, "link", ctx.now());
+    return { account, state };
+  };
 
   const render = (req: Request, employerId: number, key: string, notice?: string, status = 200): Reply => {
     const now = ctx.now();
@@ -447,7 +516,8 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
       account: account ? { id: account.id, label: accountLabel(account, true) } : null,
       full,
       removed: state === "removed",
-      methods: methods(),
+      methods: methods(employerId),
+      pro: proStates(ctx.db, employerId, now),
       access: full
         ? accessList(ctx.db, employerId).map((a) => ({
             id: a.id,
@@ -461,6 +531,46 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
       notice,
     };
     return page(cabinetPage(s, day, linksFor(deps(), employerId), view), status);
+  };
+
+  const internal = internalGuard(ctx);
+  const REMOVED = "Владелец кабинета закрыл доступ для этого входа. Если это ошибка, напишите @manager_vacante.";
+
+  /** Про без входа: что даёт, цена и вход (по номеру первым), после входа — сразу к оплате. */
+  const proLogin = async (_req: Request, employerId: number, key: string, v: ProVacancy, notice?: string, status = 200) => {
+    const o = await offer();
+    const price = o ? html`<p class="price">Тариф «Про» на ${o.days} ${plural(o.days, "день", "дня", "дней")} — <b>${money(o.price)}</b></p>` : "";
+    const box = loginBox(key, methods(employerId), "Войдите, чтобы подключить Про", "Войдите, чтобы подключить Про и видеть отклики.", `pro:${v.id}`);
+    return page(
+      smallPage("Поднять вакансию в топ", html`${vacancyLine(v)}${notice ? html`<div class="note">${notice}</div>` : ""}${price}${benefits(o)}${box}<p><a href="/e/${key}">Посмотреть нажатия и отклики</a></p>`),
+      status,
+    );
+  };
+
+  /** Работодателю о решении: в WhatsApp, если вошёл по номеру и мы ему уже писали, и в Telegram (вход и сводка). */
+  const tellEmployer = async (orderId: number, ok: boolean) => {
+    const o = ctx.db.prepare("SELECT * FROM cabinet_pro WHERE id = ?").get(orderId) as
+      | { employer_id: number; vacancy_id: string; title: string; city: string | null; account_id: number | null; amount: number; until: string | null }
+      | undefined;
+    if (!o) return;
+    const links = linksFor(deps(), o.employer_id);
+    const text = decisionText(o as Parameters<typeof decisionText>[0], ok, { cabinet: links.cabinet, pro: links.pro(o.vacancy_id) }, o.employer_id);
+    const who = o.account_id ? getAccount(ctx.db, o.account_id) : undefined;
+    const chats = new Set<number>(
+      (ctx.db.prepare("SELECT tg_chat FROM employer_digests WHERE employer_id = ? AND stopped_at IS NULL").all(o.employer_id) as { tg_chat: number }[]).map(
+        (r) => Number(r.tg_chat),
+      ),
+    );
+    if (who?.kind === "tg" && Number(who.subject)) chats.add(Number(who.subject));
+    for (const chat of chats) {
+      await ctx.bot
+        .call("sendMessage", { chat_id: chat, text, link_preview_options: { is_disabled: true } })
+        .catch((err) => console.warn(`Про из кабинета: Telegram: ${err instanceof Error ? err.message : err}`));
+    }
+    if (who?.kind === "phone" && ctx.whatsapp) {
+      const sent = await ctx.whatsapp.notice(who.subject, text);
+      if (!sent) console.warn(`Про из кабинета: WhatsApp заказу ${orderId} не ушло`);
+    }
   };
 
   return [
@@ -489,7 +599,7 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
       const [state = "", verifier = "", key = ""] = (cookie(req, GOOGLE_COOKIE) ?? "").split(".");
       const clear = setCookie(GOOGLE_COOKIE, "", 0);
       const employerId = employerOfKey(token, key);
-      if (!state || !verifier || !employerId || !methods().google) {
+      if (!state || !verifier || !employerId || !methods(employerId).google) {
         return page(
           smallPage("Вход не получился", html`<p>Откройте ссылку на кабинет из нашего сообщения ещё раз и нажмите «Войти через Google».</p>`),
           400,
@@ -557,8 +667,8 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
 
     // Google: на страницу выбора аккаунта, состояние и PKCE в куке на 10 минут
     route("GET", "profile", "/e/:key/google", (req) => {
-      const { key } = employerFrom(req);
-      if (!methods().google) throw new HttpError(404, "Не найдено");
+      const { id, key } = employerFrom(req);
+      if (!methods(id).google) throw new HttpError(404, "Не найдено");
       const state = randomBytes(16).toString("hex");
       const verifier = randomBytes(32).toString("base64url");
       const url = new URL(GOOGLE_AUTH);
@@ -578,7 +688,7 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
     // Почта: отправить код
     route("POST", "profile", "/e/:key/email", async (req) => {
       const { id, key } = employerFrom(req);
-      if (!methods().email) throw new HttpError(404, "Не найдено");
+      if (!methods(id).email) throw new HttpError(404, "Не найдено");
       const email = normalizeEmail((await req.form()).get("email"));
       if (!email) return render(req, id, key, NOTICES.email, 400);
       const now = ctx.now();
@@ -640,6 +750,65 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
           .run(at, id, Number(removed.subject));
       }
       return redirect(`/e/${key}?m=removed`);
+    }),
+
+    // Вход по номеру: номер, на который пришло наше письмо, — из объявления работодателя
+    route("POST", "profile", "/e/:key/phone", async (req) => {
+      const { id, key } = employerFrom(req);
+      const form = await req.form();
+      const next = form.get("next");
+      const again = (notice: string, status: number) => {
+        const m = NEXT.exec(next ?? "");
+        const v = m ? vacancyOf(ctx.db, id, m[1]!) : null;
+        return v ? proLogin(req, id, key, v, notice, status) : render(req, id, key, notice, status);
+      };
+      const now = ctx.now();
+      if (!starts.take(clientOf(req), now)) return again(NOTICES.busy!, 429);
+      const phone = waPhone(form.get("phone"));
+      if (!phone || !/^7\d{10}$/.test(phone)) return again(NOTICES.phonebad!, 400);
+      if (!phoneTries.take(`e${id}`, now, 0)) return again(NOTICES.busy!, 429);
+      if (!employerPhones(ctx.db, id).has(phone)) {
+        phoneTries.take(`e${id}`, now);
+        return again(NOTICES.phone!, 403);
+      }
+      const account = upsertAccount(ctx.db, "phone", phone, null, null, now);
+      grantAccess(ctx.db, account, id, "phone", now);
+      return signedIn(key, account, [], next);
+    }),
+
+    // Про для вакансии: ссылка из нашего письма p.vacante.kz/e/<ключ>/pro/<вакансия> и кнопка «Поднять в топ»
+    route("GET", "profile", "/e/:key/pro/:vacancy", async (req) => {
+      const { id, key } = employerFrom(req);
+      const v = vacancyOf(ctx.db, id, req.params.vacancy ?? "");
+      if (!v) return redirect(`/e/${key}?m=gone`);
+      const { state } = accessFor(req, id);
+      if (state !== "ok") return proLogin(req, id, key, v, state === "removed" ? REMOVED : undefined);
+      return page(smallPage("Поднять вакансию в топ", payBody(v, await offer(), proStates(ctx.db, id, ctx.now()).get(v.id), key, id)));
+    }),
+    // «Я оплатил»
+    route("POST", "profile", "/e/:key/pro/:vacancy", async (req) => {
+      const { id, key } = employerFrom(req);
+      const v = vacancyOf(ctx.db, id, req.params.vacancy ?? "");
+      if (!v || !v.active) return redirect(`/e/${key}?m=gone`);
+      const { account, state } = accessFor(req, id);
+      if (!account || state !== "ok") return redirect(`/e/${key}/pro/${v.id}`);
+      if (!starts.take(clientOf(req), ctx.now())) return render(req, id, key, NOTICES.busy, 429);
+      const o = await offer();
+      if (!o) return redirect(`/e/${key}/pro/${v.id}`);
+      const error = await claimPro(ctx, { id, name: employerName(ctx.db, id) ?? "" }, v, { id: account.id, label: accountLabel(account, true) }, o);
+      if (error) return page(smallPage("Поднять вакансию в топ", payBody(v, o, proStates(ctx.db, id, ctx.now()).get(v.id), key, id, error)), 409);
+      return redirect(`/e/${key}?m=paid`);
+    }),
+
+    // Решение модератора по оплате Про из кабинета: бот (bot/src/payments.js, extDecided) сообщает его сюда
+    route("POST", "api", "/internal/xpro", async (req) => {
+      internal(req);
+      const b = ((await req.json<Record<string, unknown>>()) ?? {}) as Record<string, unknown>;
+      const order = Number(b.order);
+      if (!Number.isSafeInteger(order) || order <= 0 || typeof b.ok !== "boolean") throw new HttpError(400, "Нужны order и ok");
+      const row = decide(ctx.db, { order, ok: b.ok, until: typeof b.until === "string" ? b.until : null }, ctx.now());
+      if (row) ctx.background(tellEmployer(row.id, b.ok));
+      return { json: { ok: true, changed: !!row } };
     }),
 
     route("GET", "profile", "/e/:key", (req) => {

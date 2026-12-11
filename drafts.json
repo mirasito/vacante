@@ -124,6 +124,11 @@
    "date": "2026-12-10",
    "theme": "venue",
    "key": "almaty:ресторан kaspiyka"
+  },
+  {
+   "date": "2026-12-11",
+   "theme": "tip",
+   "key": "pay"
   }
  ]
 }

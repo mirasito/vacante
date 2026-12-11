@@ -3776,6 +3776,7 @@
 "rabota4almaty-6939": {"category": "retail", "city": "almaty", "closed": "2026-12-11", "title": "Продавец-консультант"},
 "rabota4almaty-6941": {"category": "warehouse", "city": "almaty", "closed": "2026-12-11", "title": "Шлифовщик, Слесарь, Мебельщик"},
 "rabota4almaty-6944": {"category": "horeca", "city": "almaty", "closed": "2026-12-11", "title": "Повар, Продавец"},
+"rabota4almaty-6945": {"category": "warehouse", "city": "almaty", "closed": "2026-12-11", "title": "Сборщик заказов"},
 "rabota4semey-1730": {"category": "delivery", "city": "semey", "closed": "2026-12-11", "title": "Водитель"},
 "rabota4semey-1731": {"category": "warehouse", "city": "semey", "closed": "2026-12-11", "title": "Разнорабочий"},
 "rabota4semey-1732": {"category": "service", "city": "semey", "closed": "2026-12-11", "title": "Уборщица"},
@@ -3978,6 +3979,7 @@
 "rabota_astanakz-31760": {"category": "service", "city": "astana", "closed": "2026-12-11", "title": "Технический персонал"},
 "rabota_astanakz-31762": {"category": "horeca", "city": "astana", "closed": "2026-12-11", "title": "Официант"},
 "rabota_astanakz-31765": {"category": "horeca", "city": "astana", "closed": "2026-12-11", "title": "Официант, Администратор, Кондитер"},
+"rabota_astanakz-31768": {"category": "retail", "city": "astana", "closed": "2026-12-11", "title": "Продавец"},
 "rabota_semey_official-6868": {"category": "service", "city": "semey", "closed": "2026-12-04", "title": "Горничная, Прачка, Официант"},
 "rabota_semey_official-6916": {"category": "retail", "city": "semey", "closed": "2026-11-27", "title": "Кассир"},
 "rabota_semey_official-6917": {"category": "service", "city": "semey", "closed": "2026-11-27", "title": "Технический персонал"},
@@ -4885,6 +4887,9 @@
 "rabotaaktau-143383": {"category": "retail", "city": "aktau", "closed": "2026-12-11", "title": "Продавец-кассир"},
 "rabotaaktau-143384": {"category": "retail", "city": "aktau", "closed": "2026-12-11", "title": "Продавец"},
 "rabotaaktau-143386": {"category": "service", "city": "aktau", "closed": "2026-12-11", "title": "Автомойщик, Рабочий"},
+"rabotaaktau-143391": {"category": "retail", "city": "aktau", "closed": "2026-12-11", "title": "Кассир"},
+"rabotaaktau-143392": {"category": "service", "city": "aktau", "closed": "2026-12-11", "title": "Прачка"},
+"rabotaaktau-143394": {"category": "service", "city": "aktau", "closed": "2026-12-11", "title": "Администратор ресепшн"},
 "rabotaalmatyyyy-15166": {"category": "retail", "city": "almaty", "closed": "2026-12-05", "title": "Продавец"},
 "rabotaalmatyyyy-15229": {"category": "horeca", "city": "almaty", "closed": "2026-12-04", "title": "Бариста"},
 "rabotaalmatyyyy-15364": {"category": "retail", "city": "almaty", "closed": "2026-12-02", "title": "Менеджер по продажам"},
@@ -5171,6 +5176,7 @@
 "vakansii_rabota_atyrau-50423": {"category": "service", "city": "atyrau", "closed": "2026-12-11", "title": "Администратор"},
 "vakansii_rabota_atyrau-50425": {"category": "construction", "city": "atyrau", "closed": "2026-12-11", "title": "Сварщик, Монтажник"},
 "vakansii_rabota_atyrau-50426": {"category": "retail", "city": "atyrau", "closed": "2026-12-11", "title": "Кассир"},
+"vakansii_rabota_atyrau-50427": {"category": "horeca", "city": "atyrau", "closed": "2026-12-11", "title": "Официант, Кассир"},
 "vakansiya_ukg-21716": {"category": "horeca", "city": "ust-kamenogorsk", "closed": "2026-11-30", "title": "Бармен, Кассир"},
 "vakansiya_ukg-21784": {"category": "retail", "city": "ust-kamenogorsk", "closed": "2026-12-02", "title": "Кассир, Продавец-кассир, Работник склада"},
 "vakansiya_ukg-21790": {"category": "retail", "city": "ust-kamenogorsk", "closed": "2026-12-01", "title": "Продавец"},
@@ -5335,5 +5341,6 @@
 "zhumys_astana_kz-17887": {"category": "service", "city": "astana", "closed": "2026-12-10", "title": "Технический персонал, Бармен"},
 "zhumys_astana_kz-17906": {"category": "service", "city": "astana", "closed": "2026-12-11", "title": "Уборщица"},
 "zhumys_astana_kz-17910": {"category": "service", "city": "astana", "closed": "2026-12-11", "title": "Банщик, Повар"},
-"zhumys_astana_kz-17915": {"category": "retail", "city": "astana", "closed": "2026-12-11", "title": "Продавец-консультант"}
+"zhumys_astana_kz-17915": {"category": "retail", "city": "astana", "closed": "2026-12-11", "title": "Продавец-консультант"},
+"zhumys_astana_kz-17916": {"category": "service", "city": "astana", "closed": "2026-12-11", "title": "Помощник воспитателя"}
 }

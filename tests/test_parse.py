@@ -2567,7 +2567,8 @@ def test_found_by_technologist_12_11_do_not_overreach(text, title):
     assert vacancy is not None and vacancy.title == title
 
 
-def test_cleaning_manager_is_not_a_cleaner():
-    text = "В клининговую компанию требуется клининг-менеджер: приём заявок, работа с клиентами. Оклад 250 000 тг"
+@pytest.mark.parametrize("manager", ["клининг-менеджер", "клининг менеджер", "клининг–менеджер", "клининг — менеджер"])
+def test_cleaning_manager_is_not_a_cleaner(manager):
+    text = f"В клининговую компанию требуется {manager}: приём заявок, работа с клиентами. Оклад 250 000 тг"
     vacancy = _post(text)
     assert vacancy is None or "Уборщица" not in vacancy.title

@@ -3619,7 +3619,7 @@
   "instagram": "sportmaster_kz",
   "website": "https://sportmaster.kz/",
   "source": "https://2gis.kz/aktau/firm/70000001028649046",
-  "avatar_checked_at": "2026-12-04T07:45:12+00:00",
+  "avatar_checked_at": "2026-12-11T08:44:23+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -17601,6 +17601,13 @@
   "v": 3,
   "checked_at": "2026-11-26T10:51:53+00:00"
  },
+ "almaty:guns": {
+  "name": "Guns",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T08:44:22+00:00"
+ },
  "almaty:h&b project": {
   "name": "H&B Project",
   "city": "almaty",
@@ -26829,7 +26836,7 @@
   "checked_at": "2026-12-04T07:45:11+00:00",
   "website": "http://hotelrp.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000789778",
-  "avatar_checked_at": "2026-12-04T07:45:12+00:00",
+  "avatar_checked_at": "2026-12-11T08:44:23+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -34936,6 +34943,13 @@
   "v": 3,
   "checked_at": "2026-11-10T09:46:44+00:00"
  },
+ "almaty:бану": {
+  "name": "Бану",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T08:44:22+00:00"
+ },
  "almaty:баня люкс": {
   "name": "Баня люкс",
   "city": "almaty",
@@ -37139,6 +37153,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T17:18:29+00:00"
+ },
+ "almaty:дидар": {
+  "name": "Дидар",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T08:44:22+00:00"
  },
  "almaty:дико&полезно": {
   "name": "Дико&Полезно",
@@ -57581,6 +57602,13 @@
    "website"
   ]
  },
+ "astana:iron security": {
+  "name": "IRON SECURITY",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T08:44:22+00:00"
+ },
  "astana:iron shell": {
   "name": "Iron Shell",
   "city": "astana",
@@ -62426,6 +62454,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-26T11:52:40+00:00"
+ },
+ "astana:rokos logistics": {
+  "name": "Rokos Logistics",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T08:44:22+00:00",
+  "instagram": "rokoslogistics",
+  "website": "https://www.rokoslogistics.kz/",
+  "source": "https://yandex.kz/maps/ru/org/rokos_logistik/174622796995/",
+  "avatar_checked_at": "2026-12-11T08:44:23+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:roman avto": {
   "name": "ROMAN-AVTO",
@@ -71302,7 +71344,7 @@
   "instagram": "keruen_tech_trade",
   "website": "http://keruen-tt.kz/",
   "source": "https://2gis.kz/astana/firm/70000001088214963",
-  "avatar_checked_at": "2026-12-04T07:45:12+00:00",
+  "avatar_checked_at": "2026-12-11T08:44:23+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -79623,6 +79665,21 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:энергостан": {
+  "name": "Энергостан",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T08:44:22+00:00",
+  "website": "https://energostan.kz/",
+  "source": "https://yandex.kz/maps/ru/org/too_energostan_servis/44871420583/",
+  "avatar_checked_at": "2026-12-11T08:44:23+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "748ffb0dffd1b552.jpg",
+  "avatar_source": "website"
  },
  "astana:энергострой": {
   "name": "ЭнергоСтрой",
@@ -93475,7 +93532,7 @@
   "instagram": "bkstroy.kst",
   "website": "http://bkstroy.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001093687721",
-  "avatar_checked_at": "2026-12-04T07:45:12+00:00",
+  "avatar_checked_at": "2026-12-11T08:44:23+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -95429,6 +95486,13 @@
   ],
   "avatar": "11274cb042cabe53.jpg",
   "avatar_source": "website"
+ },
+ "kostanay:тамаша маркет": {
+  "name": "ТАМАША-МАРКЕТ",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T08:44:22+00:00"
  },
  "kostanay:тарлан авто": {
   "name": "Тарлан Авто",
@@ -99889,6 +99953,13 @@
   "checked_at": "2026-11-12T03:44:21+00:00",
   "instagram": "ritam_pavlodar",
   "source": "https://2gis.kz/pavlodar/firm/70000001018635307"
+ },
+ "pavlodar:рубеж пв": {
+  "name": "РУБЕЖ-ПВ",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T08:44:22+00:00"
  },
  "pavlodar:рубиком": {
   "name": "Рубиком",
@@ -121300,6 +121371,13 @@
   ],
   "avatar": "8613b9c17d97ab5f.jpg",
   "avatar_source": "website"
+ },
+ "ust-kamenogorsk:торговые системы": {
+  "name": "Торговые Системы",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T08:44:22+00:00"
  },
  "ust-kamenogorsk:транспортная компания kit": {
   "name": "Транспортная компания Kit",

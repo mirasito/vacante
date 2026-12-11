@@ -1,21 +1,21 @@
 {
- "updated_at": "2026-12-11T19:26:55+00:00",
+ "updated_at": "2026-12-11T20:26:33+00:00",
  "vacancies": [
   {
-   "id": "rabotaaktau-144048",
+   "id": "rabotaaktau-144005",
    "city": "aktau",
-   "title": "Швея",
-   "employer": null,
-   "salary_min": 250000,
+   "title": "Продавец-кассир",
+   "employer": "ZIVO. График 2",
+   "salary_min": null,
    "salary_max": null,
-   "salary_period": "month",
-   "schedule": null,
+   "salary_period": null,
+   "schedule": "2/2",
    "address": null,
    "perks": [],
-   "category": "warehouse",
-   "posted_at": "2026-12-11T12:03:00+00:00",
-   "source_url": "https://t.me/rabotaaktau/144048",
-   "text": "📢 В мебельный цех требуется швея-закройщица!\n\n🧵 Зарплата: примерно 250 000 тг.\n\n📞 По всем вопросам обращаться по телефону"
+   "category": "retail",
+   "posted_at": "2026-12-10T10:20:25+00:00",
+   "source_url": "https://t.me/rabotaaktau/144005",
+   "text": "🛒 Требуются продавцы-кассиры. 16 мкр. 85 дом ЖК “B GROUP” магазин ZIVO. График 2/2. Оплата договорная. 📞 тел. 📞 тел."
   }
  ]
 }

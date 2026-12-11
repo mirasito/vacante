@@ -6296,6 +6296,13 @@
   "v": 3,
   "checked_at": "2026-11-12T14:43:56+00:00"
  },
+ "aktobe:бекас": {
+  "name": "Бекас",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T18:41:58+00:00"
+ },
  "aktobe:белый ветер kz": {
   "name": "Белый Ветер KZ",
   "city": "aktobe",
@@ -87214,6 +87221,13 @@
   "v": 3,
   "checked_at": "2026-10-28T15:44:53+00:00"
  },
+ "karaganda:альбатырова татьяна николаевна": {
+  "name": "ИП Альбатырова Татьяна Николаевна",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-11T18:41:58+00:00"
+ },
  "karaganda:альфа кт": {
   "name": "Альфа-КТ",
   "city": "karaganda",
@@ -99212,6 +99226,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "pavlodar:аиша": {
+  "name": "ИП Аиша",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T18:41:58+00:00"
  },
  "pavlodar:айронснаб": {
   "name": "АйронСнаб",

@@ -90,6 +90,13 @@
   "instagram": "airport_hotel_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001046401802"
  },
+ "aktau:alfa stroy garant": {
+  "name": "ALFA STROY GARANT",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
+ },
  "aktau:ali doner": {
   "name": "ALI DONER",
   "city": "aktau",
@@ -3794,6 +3801,13 @@
   "v": 3,
   "checked_at": "2026-11-26T05:42:51+00:00"
  },
+ "aktau:трк батыс": {
+  "name": "ТРК-Батыс",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
+ },
  "aktau:туран": {
   "name": "ТУРАН",
   "city": "aktau",
@@ -4243,6 +4257,13 @@
   "checked_at": "2026-11-06T13:44:26+00:00",
   "instagram": "amsterdamhotel_aktobe",
   "source": "https://2gis.kz/aktobe/firm/70000001032296621"
+ },
+ "aktobe:an logistics": {
+  "name": "AN Logistics",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
  },
  "aktobe:ansar": {
   "name": "ANSAR",
@@ -10228,6 +10249,20 @@
   "v": 3,
   "checked_at": "2026-10-30T20:45:03+00:00"
  },
+ "almaty:arolt": {
+  "name": "AROLT",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00",
+  "instagram": "aroltmetal",
+  "website": "http://aroltmetal.kz/",
+  "source": "https://yandex.kz/maps/ru/org/arolt/54527720948/",
+  "avatar_checked_at": "2026-12-11T10:45:20+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:aroma fragrances lab арома фрэгрэнсис лаб": {
   "name": "Aroma Fragrances Lab (Арома Фрэгрэнсис Лаб)",
   "city": "almaty",
@@ -10888,6 +10923,13 @@
   "checked_at": "2026-11-03T06:44:20+00:00",
   "instagram": "auris_restobar_almaty",
   "source": "https://2gis.kz/almaty/firm/70000001109861034"
+ },
+ "almaty:auto city ltd тоо": {
+  "name": "Auto City LTD, ТОО",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
  },
  "almaty:auto den": {
   "name": "Auto Den",
@@ -37907,6 +37949,13 @@
   "checked_at": "2026-12-07T17:42:59+00:00",
   "instagram": "jannat.flowers.kz",
   "source": "https://2gis.kz/almaty/firm/70000001118239634"
+ },
+ "almaty:жанафарм": {
+  "name": "Жанафарм",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
  },
  "almaty:жандосова 94а": {
   "name": "Жандосова 94А",
@@ -80293,6 +80342,13 @@
   "v": 3,
   "checked_at": "2026-11-10T07:44:34+00:00"
  },
+ "atyrau:auto city ltd тоо": {
+  "name": "Auto City LTD, ТОО",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
+ },
  "atyrau:avora group": {
   "name": "Avora Group",
   "city": "atyrau",
@@ -89231,6 +89287,20 @@
    "website"
   ]
  },
+ "karaganda:см корзина": {
+  "name": "см Корзина",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00",
+  "instagram": "korzina_supermarket",
+  "website": "https://korzinavdom.kz/",
+  "source": "https://yandex.kz/maps/ru/org/korzina/51215835857/",
+  "avatar_checked_at": "2026-12-11T10:45:20+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "karaganda:соколова шинко": {
   "name": "Соколова-Шинко",
   "city": "karaganda",
@@ -90877,6 +90947,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-04T01:44:23+00:00"
+ },
+ "kokshetau:unigroup юг": {
+  "name": "UniGroup Юг",
+  "city": "kokshetau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
  },
  "kokshetau:vita avto": {
   "name": "Vita-Avto",
@@ -94301,6 +94378,22 @@
   "v": 3,
   "checked_at": "2026-11-03T03:45:14+00:00"
  },
+ "kostanay:казахювелир ао": {
+  "name": "Казахювелир, АО",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00",
+  "instagram": "kazakhyuvelir_official",
+  "website": "http://kycollections.kz/",
+  "source": "https://yandex.kz/maps/ru/org/qazaq_vel_r/187061087841/",
+  "avatar_checked_at": "2026-12-11T10:45:20+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "31b761917670a8f2.jpg",
+  "avatar_source": "website"
+ },
  "kostanay:казспецснабсервис": {
   "name": "КАЗСПЕЦСНАБСЕРВИС",
   "city": "kostanay",
@@ -95140,6 +95233,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T12:45:04+00:00"
+ },
+ "kostanay:полежаев андрей валерьевич": {
+  "name": "Полежаев Андрей Валерьевич",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
  },
  "kostanay:полистерол xxi век": {
   "name": "Полистерол XXI век",
@@ -96585,6 +96685,13 @@
   "v": 3,
   "checked_at": "2026-11-12T13:43:44+00:00"
  },
+ "kyzylorda:автобусный парк кызылорда": {
+  "name": "Автобусный парк Кызылорда",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
+ },
  "kyzylorda:автосервис алеко": {
   "name": "Автосервис-Алеко",
   "city": "kyzylorda",
@@ -97113,6 +97220,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-04T11:45:39+00:00"
+ },
+ "kyzylorda:фридом банк казахстан": {
+  "name": "Фридом Банк Казахстан",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00",
+  "website": "https://bankffin.kz/",
+  "source": "https://bankffin.kz/en/about",
+  "avatar_checked_at": "2026-12-11T10:45:20+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "kyzylorda:фудмастер тм": {
   "name": "ФудМастер, ТМ",
@@ -99759,6 +99879,13 @@
   "checked_at": "2026-11-25T17:43:40+00:00",
   "instagram": "pavljol",
   "source": "https://2gis.kz/pavlodar/firm/70000001018653411"
+ },
+ "pavlodar:павлодаринтерbus": {
+  "name": "ПавлодарИнтерBus",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
  },
  "pavlodar:павлодармолоко": {
   "name": "Павлодармолоко",
@@ -103526,6 +103653,15 @@
   ],
   "avatar": "bd65aee992605627.jpg",
   "avatar_source": "telegram"
+ },
+ "semey:fresh coffee": {
+  "name": "Fresh Coffee",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00",
+  "instagram": "freshcoffee_semey",
+  "source": "https://yandex.kz/maps/ru/org/fresh_coffee/31390371916/"
  },
  "semey:fssa": {
   "name": "FSSA",
@@ -110242,6 +110378,20 @@
   "v": 3,
   "checked_at": "2026-11-02T19:45:07+00:00"
  },
+ "shymkent:казахювелир ао": {
+  "name": "Казахювелир, АО",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00",
+  "instagram": "kazakhyuvelir_official",
+  "website": "http://kazyuvelir.kz/",
+  "source": "https://yandex.kz/maps/ru/org/qazaqyuvelir/81868940660/",
+  "avatar_checked_at": "2026-12-11T10:45:20+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "shymkent:казстрой consulting": {
   "name": "КазСтрой consulting",
   "city": "shymkent",
@@ -115378,6 +115528,13 @@
   "instagram": "gayaz_brand_uralsk",
   "source": "https://2gis.kz/uralsk/firm/70000001081046832"
  },
+ "uralsk:global fish": {
+  "name": "GLOBAL FISH",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
+ },
  "uralsk:hazar ls": {
   "name": "HAZAR LS",
   "city": "uralsk",
@@ -117129,6 +117286,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-04T11:44:39+00:00"
+ },
+ "uralsk:ланкон": {
+  "name": "ЛАНКОН",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00",
+  "instagram": "lankon_07",
+  "source": "https://yandex.kz/maps/ru/org/lankon/21332271904/"
  },
  "uralsk:лентелефонстрой ум": {
   "name": "Лентелефонстрой-УМ",
@@ -119404,6 +119570,13 @@
   "checked_at": "2026-11-09T21:43:37+00:00",
   "instagram": "umar_perfume_uka",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001115205271"
+ },
+ "ust-kamenogorsk:unigroup юг": {
+  "name": "UniGroup Юг",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-11T10:45:18+00:00"
  },
  "ust-kamenogorsk:union space tm тоо brand hub group": {
   "name": "Union Space`TM (ТОО Brand Hub Group)",

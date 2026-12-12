@@ -12,7 +12,8 @@ python content/cartoon/cartoon.py build СЕРИЯ ЯЗЫК OUT [--data DIR] [--
 "boss": "chef" — повар в колпаке) и friend (подруга); голоса — voice.json. Ударение — U+0301 после гласной.
 Цифры из вакансий подставляются при сборке, чтобы не устаревали: {shift:повар} — медиана оплаты за смену,
 {month:курьер} — медиана за месяц, {perk:Без опыта} — сколько вакансий с отметкой (вниз до сотен), {count:shift}
-— сколько вакансий с оплатой за смену. Данные — vacancies.json из ветки data (папка --data).
+— сколько вакансий с оплатой за смену, {sched:2/2} — сколько вакансий с графиком 2/2 (5/2, 6/1, night — ночные).
+Данные — vacancies.json из ветки data (папка --data).
 """
 from __future__ import annotations
 
@@ -44,6 +45,8 @@ REQUIRED = {"hook": ("title",), "street": (), "bus": (), "phone": ("screen",), "
             "money": ("value", "label"), "bars": ("rows", "label"), "calendar": ("days",), "versus": ("left", "right"),
             "list": ("items",), "think": ("thought",), "win": ("badge",), "end": ("pill",)}
 MIN_SAMPLE = 8  # медиана только если вакансий с зарплатой не меньше
+SCHEDS = ("2/2", "5/2", "6/1")  # графики фильтра в приложении (app/src/feed.ts SCHEDS), плюс night — ночные
+NIGHT = re.compile(r"ноч|түн", re.I)
 
 
 def note(level: str, text: str) -> None:
@@ -101,7 +104,7 @@ def _num(n: float) -> str:
 
 
 def facts(data_dir: Path | None) -> dict[str, str]:
-    """Подстановки {shift:повар}, {month:курьер}, {perk:Без опыта}, {count:shift} по vacancies.json."""
+    """Подстановки {shift:повар}, {month:курьер}, {perk:Без опыта}, {count:shift}, {sched:2/2} по vacancies.json."""
     if not data_dir:
         return {}
     vacs = json.loads((data_dir / "vacancies.json").read_text("utf-8"))
@@ -125,6 +128,9 @@ def facts(data_dir: Path | None) -> dict[str, str]:
     for p, n in perks.items():
         out[f"perk:{p}"] = _num(floor(n))
     out["count:shift"] = _num(floor(sum(1 for v in vacs if v.get("salary_period") == "day")))
+    for sc in SCHEDS:  # как фильтр «График» в приложении: график вакансии содержит «2/2»
+        out[f"sched:{sc}"] = _num(floor(sum(1 for v in vacs if sc in (v.get("schedule") or ""))))
+    out["sched:night"] = _num(floor(sum(1 for v in vacs if NIGHT.search(f"{v.get('schedule') or ''} {(v.get('text') or '')[:200]}"))))
     return out
 
 

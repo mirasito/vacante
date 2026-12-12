@@ -12,9 +12,12 @@
   (`hook`, `street`, `bus`, `phone` с экранами `filter`/`feed`/`apply`/`map`/`chat`/`notify`, `place`, `dialog`,
   `money`, `bars`, `calendar`, `versus`, `list`, `think`, `win`, `end`), у каждой реплика героя или диалог
   (`hero`, `boss` — работодатель, `"boss": "chef"` — повар в колпаке, `friend` — подруга; голоса в `voice.json`).
-  Цифры не пишутся руками: `{shift:повар}`, `{month:курьер}`, `{perk:Без опыта}`, `{count:shift}` подставляются
-  из свежих вакансий при сборке. `cartoon.py check` проверяет серии (сцены, поля, данные, без «11 000» и
-  «Бесплатно»), `voice` озвучивает, `make.sh СЕРИЯ OUT --data DIR` собирает (кадры, музыка и звуки из `sound.py`,
+  Цифры не пишутся руками: `{shift:повар}`, `{month:курьер}`, `{perk:Без опыта}`, `{count:shift}`, `{sched:2/2}`
+  подставляются из свежих вакансий при сборке. Без повторов (Мирас 12.12: «сегодняшний мультик был уже»): у серии
+  `topic` — о чём она, никогда не повторяется, и `feature` — что из vacante показывает, одно и то же не чаще раза в
+  7 дней; сверяется и с мультиками вне серий (`cartoon/released.json`, туда же записывать каждый новый
+  `cartoons/<папка>`). `cartoon.py check` проверяет серии (сцены, поля, данные, без «11 000» и
+  «Бесплатно», повторы), `voice` озвучивает, `make.sh СЕРИЯ OUT --data DIR` собирает (кадры, музыка и звуки из `sound.py`,
   субтитры), `send_tg.py` шлёт модераторам. Workflow «Мультик дня» (`.github/workflows/cartoon-daily.yml`)
   каждое утро с 8:25 по Астане (запускает будильник бота) собирает сегодняшнюю серию, шлёт в Telegram и черновиками во «Входящие» TikTok. Черновой вид без SpeechKit:
   `STAND_IN=cartoons/ryadom-s-domom/voice/ru content/cartoon/make.sh 2026-12-09-do-zarplaty-mesyac /tmp/c --data /tmp/data`.

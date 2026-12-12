@@ -86,6 +86,51 @@ def test_forbidden_words(tmp_path, monkeypatch):
     assert any("бесплатно" in e for e in cartoon.check("2030-01-02-x"))
 
 
+def _ep(folder, name, topic, feature):
+    src = json.loads((ROOT / "content/cartoon/episodes/2026-12-09-do-zarplaty-mesyac.json").read_text("utf-8"))
+    src.update(topic=topic, feature=feature)
+    (folder / "episodes" / f"{name}.json").write_text(json.dumps(src, ensure_ascii=False), "utf-8")
+
+
+def test_repeats(tmp_path, monkeypatch):
+    """12.12 «Работа в 10 минутах от дома» пересказала мультик «Рядом с домом» (08.12) — такое ловит проверка."""
+    (tmp_path / "episodes").mkdir()
+    (tmp_path / "released.json").write_text(json.dumps(
+        [{"date": "2030-01-01", "name": "Рядом с домом", "topic": "ryadom-s-domom", "feature": "ryadom"}], ensure_ascii=False), "utf-8")
+    _ep(tmp_path, "2030-01-03-past", "smeny-past", "smeny")
+    _ep(tmp_path, "2030-01-05-ryadom-10-minut", "ryadom-s-domom", "ryadom")
+    _ep(tmp_path, "2030-01-06-a", "dengi-do-zarplaty", "smeny")
+    _ep(tmp_path, "2030-01-09-b", "dengi-na-podarki", "smeny")
+    _ep(tmp_path, "2030-01-20-c", "dengi-do-zarplaty", "zarplaty")
+    _ep(tmp_path, "2030-01-28-d", "v-teple", "ryadom")
+    monkeypatch.setattr(cartoon, "HERE", tmp_path)
+    day = "2030-01-05"
+    assert cartoon.repeats("2030-01-03-past", day) == [], "вышедшие серии не проверяем"
+    errs = cartoon.repeats("2030-01-05-ryadom-10-minut", day)
+    assert any("ryadom-s-domom" in e and "Рядом с домом" in e for e in errs), errs
+    errs = cartoon.repeats("2030-01-06-a", day)  # 3 дня после вышедшей 03.01 и 3 дня до 09.01
+    assert len(errs) == 2 and all("smeny" in e for e in errs), errs
+    errs = cartoon.repeats("2030-01-20-c", day)
+    assert errs == ["тема «dengi-do-zarplaty» уже была в серии 2030-01-06-a"], "тема — никогда, даже через две недели"
+    assert cartoon.repeats("2030-01-28-d", day) == [], "функцию через неделю показать можно"
+
+
+def test_episode_needs_topic_and_feature(tmp_path, monkeypatch):
+    (tmp_path / "episodes").mkdir()
+    _ep(tmp_path, "2030-02-01-x", "", "Смены")
+    monkeypatch.setattr(cartoon, "HERE", tmp_path)
+    errs = cartoon.check("2030-02-01-x")
+    assert any(e.startswith("нет topic") for e in errs) and any(e.startswith("нет feature") for e in errs)
+
+
+def test_released_cartoons_are_listed():
+    """Мультики вне серий (cartoons/<папка>) записаны в released.json, иначе их темы можно повторить."""
+    rel = cartoon.released()
+    assert {r["dir"] for r in rel} == {f"cartoons/{p.name}" for p in (ROOT / "cartoons").iterdir() if p.is_dir()}
+    for r in rel:
+        assert cartoon.SLUG.fullmatch(r["topic"]) and cartoon.SLUG.fullmatch(r["feature"]) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"])
+
+
 def test_chunks_keep_numbers_and_break_on_sentences():
     texts = [c["text"] for c in cartoon.chunks(f"Повару платят 15{NBSP}500 тенге. Всё просто.", 0, 3)]
     assert any(f"15{NBSP}500" in c for c in texts)

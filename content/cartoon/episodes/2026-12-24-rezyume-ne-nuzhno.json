@@ -4,6 +4,8 @@
   "kk": "Түйіндеме керек емес"
  },
  "about": "Короткая анкета vacante вместо резюме: город, телефон, кем хочешь работать, фото — один раз.",
+ "topic": "anketa-vmesto-rezyume",
+ "feature": "anketa",
  "shots": [
   {
    "scene": "hook",

@@ -14455,6 +14455,13 @@
   "v": 3,
   "checked_at": "2026-11-10T17:48:14+00:00"
  },
+ "almaty:dhub": {
+  "name": "DHUB",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00"
+ },
  "almaty:diamant ип шульгин в н": {
   "name": "Diamant(ИП Шульгин В.Н)",
   "city": "almaty",
@@ -27704,6 +27711,13 @@
   "checked_at": "2026-11-08T01:44:24+00:00",
   "instagram": "sass.almaty",
   "source": "https://2gis.kz/almaty/firm/70000001035292352"
+ },
+ "almaty:sata lg": {
+  "name": "ТОО Sata lg",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00"
  },
  "almaty:satelco": {
   "name": "SATELCO",
@@ -51903,6 +51917,15 @@
   "v": 3,
   "checked_at": "2026-10-29T12:47:32+00:00"
  },
+ "astana:alan mebel": {
+  "name": "Alan Mebel",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00",
+  "instagram": "alan.mebel.ast",
+  "source": "https://2gis.kz/astana/firm/70000001118964763"
+ },
  "astana:alatau city bank": {
   "name": "Alatau City Bank",
   "city": "astana",
@@ -70887,6 +70910,22 @@
   "v": 3,
   "checked_at": "2026-11-21T13:42:42+00:00"
  },
+ "astana:зейд": {
+  "name": "ЗЕЙД",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00",
+  "instagram": "dk_zeid",
+  "website": "http://zeid.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001114603430",
+  "avatar_checked_at": "2026-12-12T08:43:26+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "883ccea624681ad0.jpg",
+  "avatar_source": "website"
+ },
  "astana:зинулла а с": {
   "name": "Зинулла А.С",
   "city": "astana",
@@ -72145,6 +72184,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-04T10:46:26+00:00"
+ },
+ "astana:компания tamaq time": {
+  "name": "Компания Tamaq Time",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00",
+  "instagram": "tamaqtime.kz",
+  "website": "http://tamaqtime.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001119286920",
+  "avatar_checked_at": "2026-12-12T08:43:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:компания unex stroy": {
   "name": "Компания Unex-stroy",
@@ -80613,6 +80666,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-28T14:47:20+00:00"
+ },
+ "astana:ұмай тәттілері": {
+  "name": "Ұмай тәттілері",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00"
  },
  "astana:ұрпақ нс": {
   "name": "Ұрпақ НС",
@@ -96095,6 +96155,13 @@
   "v": 3,
   "checked_at": "2026-12-05T09:42:52+00:00"
  },
+ "kostanay:рахматов": {
+  "name": "ИП РАХМАТОВ",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00"
+ },
  "kostanay:ргу инспекция транспортного контроля по костанайской области комитета автомобильного транспорта и транспортного контроля министерства транспорта рк": {
   "name": "РГУ Инспекция транспортного контроля по Костанайской области Комитета автомобильного транспорта и транспортного контроля Министерства транспорта РК",
   "city": "kostanay",
@@ -96157,6 +96224,13 @@
   "checked_at": "2026-11-08T02:45:04+00:00",
   "instagram": "roszapchast",
   "source": "https://2gis.kz/kostanaj/firm/70000001087011772"
+ },
+ "kostanay:росток ст тоо": {
+  "name": "Росток-СТ, ТОО",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00"
  },
  "kostanay:с": {
   "name": "С",
@@ -101486,6 +101560,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "pavlodar:фирма мега плюс": {
+  "name": "фирма МЕГА-ПЛЮС",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00"
  },
  "pavlodar:фирма стальной союз": {
   "name": "Фирма Стальной союз",
@@ -114284,6 +114365,13 @@
   "v": 3,
   "checked_at": "2026-11-01T20:43:30+00:00"
  },
+ "taraz:sapapro company": {
+  "name": "SapaPro Company",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00"
+ },
  "taraz:sinsay": {
   "name": "SinSay",
   "city": "taraz",
@@ -114418,6 +114506,13 @@
   "checked_at": "2026-12-08T10:44:26+00:00",
   "instagram": "astomshop.kz",
   "source": "https://www.instagram.com/astomshop.kz/"
+ },
+ "taraz:айша": {
+  "name": "Айша",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00"
  },
  "taraz:алель агро": {
   "name": "Алель Агро",
@@ -114936,6 +115031,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-04T11:45:39+00:00"
+ },
+ "taraz:мир чай": {
+  "name": "МИР. ЧАЙ",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T08:43:25+00:00"
  },
  "taraz:мобилсекьюрити": {
   "name": "МобилСекьюрити",

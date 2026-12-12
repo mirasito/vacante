@@ -16536,6 +16536,13 @@
   "instagram": "fitness_food_almaty",
   "source": "https://2gis.kz/almaty/firm/70000001070146910"
  },
+ "almaty:fixapp": {
+  "name": "FixApp",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T15:42:21+00:00"
+ },
  "almaty:flacongroup": {
   "name": "FlaconGroup",
   "city": "almaty",
@@ -88515,6 +88522,13 @@
   "v": 3,
   "checked_at": "2026-11-01T16:42:40+00:00"
  },
+ "karaganda:дюсембаева": {
+  "name": "ИП Дюсембаева",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-12T15:42:21+00:00"
+ },
  "karaganda:дядя донер": {
   "name": "Дядя Донер",
   "city": "karaganda",
@@ -94576,6 +94590,15 @@
   ],
   "avatar": "ca31b3eb6c81d9c1.jpg",
   "avatar_source": "website"
+ },
+ "kostanay:азия": {
+  "name": "Азия",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T15:42:21+00:00",
+  "instagram": "azia_supermarket_kst",
+  "source": "https://2gis.kz/kostanaj/firm/70000001077527232"
  },
  "kostanay:аква маркет2": {
   "name": "Аква маркет2",
@@ -102117,6 +102140,15 @@
   "checked_at": "2026-12-03T05:44:55+00:00",
   "instagram": "43_balabaqsha_pvl",
   "source": "https://2gis.kz/pavlodar/firm/70000001018647447"
+ },
+ "pavlodar:ясли сад 79 города павлодара": {
+  "name": "Ясли-сад № 79 города Павлодара",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T15:42:21+00:00",
+  "instagram": "balabaksha79_pvl",
+  "source": "https://2gis.kz/pavlodar/firm/70000001018637636"
  },
  "pavlodar:ясли сад 8 города павлодара": {
   "name": "Ясли-сад № 8 города Павлодара",

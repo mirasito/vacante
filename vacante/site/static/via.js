@@ -14,7 +14,7 @@
     ['tg', 'tg'], ['instagram', 'ig'], ['ig', 'ig'], ['perplexity', 'perplex'], ['perplexity.ai', 'perplex']]);
   // Сайт, с которого пришли, по его адресу. Порядок важен: gemini.google.com раньше остальных адресов Google.
   // Приложение на Android приходит с именем вместо адреса (android-app://org.telegram.messenger): поэтому
-  // Telegram, Instagram, TikTok, Google и Яндекс узнаём по слову в любом месте имени
+  // Telegram, Threads, Instagram, TikTok, Google и Яндекс узнаём по слову в любом месте имени
   const SITES = [
     [/^gemini\.google\./, 'gemini'],
     [/(^|\.)google\./, 'google'],
@@ -26,6 +26,8 @@
     [/^copilot\.microsoft\.com$/, 'copilot'],
     [/(^|\.)claude\.ai$/, 'claude'],
     [/^t\.me$|(^|\.)telegram\./, 'tg'],
+    // Threads раньше Instagram: приложение на Android называет себя com.instagram.barcelona
+    [/(^|\.)threads\.(com|net)$|instagram\.barcelona/, 'threads'],
     [/(^|\.)instagram\./, 'ig'],
     [/(^|\.)2gis\./, '2gis'],
     // TikTok: сайт или приложение на Android (com.zhiliaoapp.musically, в Азии com.ss.android.ugc.trill)

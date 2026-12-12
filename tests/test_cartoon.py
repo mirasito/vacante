@@ -126,7 +126,7 @@ def test_episode_needs_topic_and_feature(tmp_path, monkeypatch):
 def test_released_cartoons_are_listed():
     """Мультики вне серий (cartoons/<папка>) записаны в released.json, иначе их темы можно повторить."""
     rel = cartoon.released()
-    assert {r["dir"] for r in rel} == {f"cartoons/{p.name}" for p in (ROOT / "cartoons").iterdir() if p.is_dir()}
+    assert {r["dir"] for r in rel} == {f"cartoons/{p.name}" for p in (ROOT / "cartoons").iterdir() if (p / "README.md").exists()}  # не __pycache__
     for r in rel:
         assert cartoon.SLUG.fullmatch(r["topic"]) and cartoon.SLUG.fullmatch(r["feature"]) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", r["date"])
 

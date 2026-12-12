@@ -49,6 +49,15 @@ def test_skips_known_chats_logs_optout_generic_and_mixed_numbers():
     assert candidates(export(vacancy("rabota4astana-1", active=0))) == []
 
 
+def test_applicants_counted_as_people_not_applications():
+    data = export(vacancy("rabota4astana-1"), vacancy("rabota4astana-2", title="Бармен"),
+                  applicants=[{"app": 1, "vacancy_id": "rabota4astana-1", "phone": "+77050000001"},
+                              {"app": 2, "vacancy_id": "rabota4astana-2", "phone": "+77050000001"},
+                              {"app": 3, "vacancy_id": "rabota4astana-2", "phone": "+77050000002"}])
+    [c] = candidates(data)
+    assert c["applicants"] == 2
+
+
 def test_known_name_prefix():
     assert known("Sezim market, мини-маркет", {"sezim market"})
     assert not known("Сайрам", {"с"})

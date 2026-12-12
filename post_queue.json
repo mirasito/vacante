@@ -1,21 +1,4 @@
 {
- "updated_at": "2026-12-12T01:26:27+00:00",
- "vacancies": [
-  {
-   "id": "hh-140413318",
-   "city": "semey",
-   "title": "Продавец",
-   "employer": "Канцеров",
-   "salary_min": 220000,
-   "salary_max": 360000,
-   "salary_period": "month",
-   "schedule": "5/2, 8 часов",
-   "address": "улица Кайым Мухамедханова",
-   "perks": [],
-   "category": "retail",
-   "posted_at": "2026-12-12T00:37:46+00:00",
-   "source_url": "https://hh.kz/vacancy/140413318?tech_source=api",
-   "text": "Обязанности: Розничные продажи. Участие в учетах. Изучение товаров.\nТребования: Дисциплина. Грамотная речь."
-  }
- ]
+ "updated_at": "2026-12-12T02:26:28+00:00",
+ "vacancies": []
 }

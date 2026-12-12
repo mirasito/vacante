@@ -108,9 +108,11 @@ def candidates(export: dict, skip_ids: set[str] = frozenset(), skip_names: set[s
     by_employer: dict[int, list[dict]] = {}
     for v in export.get("vacancies", []):
         by_employer.setdefault(v["employer_id"], []).append(v)
-    applicants: dict[str, int] = {}
+    # Кто откликнулся с профилем: один человек на трёх вакансиях работодателя — это один человек, не три
+    applicants: dict[str, set[str]] = {}
     for a in export.get("applicants", []):
-        applicants[a["vacancy_id"]] = applicants.get(a["vacancy_id"], 0) + 1
+        who = str(a.get("phone") or a.get("name") or a.get("app"))
+        applicants.setdefault(a["vacancy_id"], set()).add(who)
 
     out = []
     for e in export.get("employers", []):
@@ -143,7 +145,7 @@ def candidates(export: dict, skip_ids: set[str] = frozenset(), skip_names: set[s
                 break
         out.append({
             "employer_id": e["id"], "label": name, "cabinet": key, "phone": phone, "vacancies": picked,
-            "applicants": sum(applicants.get(v["id"], 0) for v in vacancies if mobile(v) == phone),
+            "applicants": len(set().union(*(applicants.get(v["id"], set()) for v in vacancies if mobile(v) == phone))),
             "score": sum(clicks(v) for v in picked),
         })
     out.sort(key=lambda c: max(v.get("posted_at") or "" for v in c["vacancies"]), reverse=True)

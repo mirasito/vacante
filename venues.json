@@ -4449,6 +4449,13 @@
   "instagram": "bakershop_aktobe",
   "source": "https://2gis.kz/aktobe/firm/70000001045344158"
  },
+ "aktobe:batystehservice": {
+  "name": "BatysTehService",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T04:42:39+00:00"
+ },
  "aktobe:bereke bank": {
   "name": "Bereke Bank",
   "city": "aktobe",
@@ -6197,6 +6204,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T18:42:42+00:00"
+ },
+ "aktobe:ассана дорстрой": {
+  "name": "АССАНА-ДорСтрой",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T04:42:39+00:00"
  },
  "aktobe:атэк актобе": {
   "name": "АТЭК Актобе",
@@ -47405,6 +47419,20 @@
   "v": 3,
   "checked_at": "2026-11-04T15:44:45+00:00"
  },
+ "almaty:сулем": {
+  "name": "ИП Сулем",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-12T04:42:39+00:00"
+ },
+ "almaty:сулемов": {
+  "name": "ИП Сулемов",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-12T04:42:39+00:00"
+ },
  "almaty:султан": {
   "name": "Султан",
   "city": "almaty",
@@ -51912,6 +51940,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-03T10:44:18+00:00"
+ },
+ "astana:alma premium": {
+  "name": "Alma Premium",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T04:42:39+00:00"
  },
  "astana:almadi home": {
   "name": "almadi home",
@@ -62505,6 +62540,13 @@
   "v": 3,
   "checked_at": "2026-11-05T01:43:37+00:00"
  },
+ "astana:rai thai spa": {
+  "name": "Rai Thai SPA",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T04:42:39+00:00"
+ },
  "astana:rainbow babybox": {
   "name": "Rainbow Babybox",
   "city": "astana",
@@ -66422,6 +66464,13 @@
   "checked_at": "2026-10-30T07:43:20+00:00",
   "instagram": "perekrestok_astana",
   "source": "https://2gis.kz/astana/firm/70000001091768466"
+ },
+ "astana:автосервис у батыра": {
+  "name": "Автосервис у Батыра",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T04:42:39+00:00"
  },
  "astana:автостеклоцентр астана": {
   "name": "Автостеклоцентр-Астана",
@@ -83918,6 +83967,13 @@
   "instagram": "nazy_flowers_atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001102715199"
  },
+ "atyrau:феникс интернешнл ресорсиз каспиан": {
+  "name": "Феникс Интернешнл Ресорсиз Каспиан",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T04:42:39+00:00"
+ },
  "atyrau:феникс клиник": {
   "name": "Феникс клиник",
   "city": "atyrau",
@@ -87269,6 +87325,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-06T10:44:16+00:00"
+ },
+ "karaganda:альянслогистик": {
+  "name": "АльянсЛогистик",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T04:42:39+00:00",
+  "instagram": "too_alianslogistik",
+  "website": "https://taplink.cc/alians_logistik",
+  "source": "https://2gis.kz/karaganda/firm/70000001081210457",
+  "avatar_checked_at": "2026-12-12T04:42:40+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "20abfc9dbb181106.jpg",
+  "avatar_source": "website"
  },
  "karaganda:амир": {
   "name": "АМИР",
@@ -106233,7 +106305,7 @@
   "checked_at": "2026-12-05T04:41:50+00:00",
   "website": "https://rika.kz/",
   "source": "https://2gis.kz/semej/firm/70000001063328179",
-  "avatar_checked_at": "2026-12-05T04:41:51+00:00",
+  "avatar_checked_at": "2026-12-12T04:42:40+00:00",
   "avatar_tried": [
    "website"
   ]

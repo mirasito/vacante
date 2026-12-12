@@ -6455,6 +6455,13 @@
   "v": 3,
   "checked_at": "2026-11-25T04:47:57+00:00"
  },
+ "aktobe:вектор авто": {
+  "name": "Вектор АВТО",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T17:43:20+00:00"
+ },
  "aktobe:великая": {
   "name": "Великая",
   "city": "aktobe",
@@ -13685,7 +13692,7 @@
   "checked_at": "2026-11-07T16:43:36+00:00",
   "website": "https://colvir.com/",
   "source": "https://colvir.com/about_company",
-  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-12T17:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -16513,6 +16520,13 @@
   "v": 3,
   "checked_at": "2026-10-29T08:44:59+00:00"
  },
+ "almaty:first group service": {
+  "name": "First group service",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T17:43:20+00:00"
+ },
  "almaty:first motor group": {
   "name": "First Motor Group",
   "city": "almaty",
@@ -17263,6 +17277,15 @@
   "status": "found",
   "v": 3,
   "checked_at": "2026-11-01T06:43:07+00:00",
+  "instagram": "geonan_almaty",
+  "source": "https://2gis.kz/almaty/firm/70000001063419978"
+ },
+ "almaty:geo nan гео нан": {
+  "name": "GEO NAN (Гео Нан)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T17:43:20+00:00",
   "instagram": "geonan_almaty",
   "source": "https://2gis.kz/almaty/firm/70000001063419978"
  },
@@ -32493,7 +32516,7 @@
   "instagram": "zoomlion_kazakhstan",
   "website": "https://zoomlion.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001061693221",
-  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-12T17:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -41389,7 +41412,7 @@
   "checked_at": "2026-10-31T15:43:32+00:00",
   "website": "https://www.medservice.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001066009845",
-  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-12T17:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -43578,6 +43601,13 @@
   "v": 3,
   "checked_at": "2026-11-06T03:43:44+00:00"
  },
+ "almaty:мягкий хвост": {
+  "name": "Мягкий Хвост",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T17:43:20+00:00"
+ },
  "almaty:мясная продукция": {
   "name": "Мясная продукция",
   "city": "almaty",
@@ -45565,7 +45595,7 @@
   "instagram": "trubnoereshenie_almaty",
   "website": "https://almaty.truboproduct.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001095376731",
-  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-12T17:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -47987,7 +48017,7 @@
   "checked_at": "2026-11-07T15:44:26+00:00",
   "website": "https://tangens.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001069923435",
-  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-12T17:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -53124,6 +53154,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T04:42:23+00:00"
+ },
+ "astana:atg construction": {
+  "name": "ATG Construction",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T17:43:20+00:00",
+  "instagram": "atg_construction01",
+  "website": "http://atg01.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001115002839",
+  "avatar_checked_at": "2026-12-12T17:43:21+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "496f25ecda443d11.jpg",
+  "avatar_source": "website"
  },
  "astana:atk global": {
   "name": "ATK Global",
@@ -74962,7 +75008,7 @@
   "instagram": "onegeli.kz",
   "website": "http://onegeli.kz/",
   "source": "https://2gis.kz/astana/firm/70000001094707651",
-  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-12T17:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -76649,6 +76695,13 @@
   "checked_at": "2026-11-03T06:44:20+00:00",
   "instagram": "sultani.astana",
   "source": "https://2gis.kz/astana/firm/70000001089434119"
+ },
+ "astana:семейные бани на дровах": {
+  "name": "Семейные бани на дровах",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-12T17:43:20+00:00"
  },
  "astana:семизбай": {
   "name": "Семизбай",
@@ -79121,6 +79174,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-19T17:42:12+00:00"
+ },
+ "astana:филидова": {
+  "name": "Филидова",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T17:43:20+00:00"
  },
  "astana:фирма айгерим": {
   "name": "фирма Айгерим",
@@ -88513,6 +88573,15 @@
   "avatar": "a4b0a08058a29957.jpg",
   "avatar_source": "website"
  },
+ "karaganda:детский сад армашка": {
+  "name": "Детский сад Армашка",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T17:43:20+00:00",
+  "instagram": "armashka_karaganda",
+  "source": "https://2gis.kz/karaganda/firm/70000001026532296"
+ },
  "karaganda:диакит": {
   "name": "ДиАКиТ",
   "city": "karaganda",
@@ -93406,7 +93475,7 @@
   "instagram": "aura_su_kostanay",
   "website": "https://aurasu.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001054756774",
-  "avatar_checked_at": "2026-12-05T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-12T17:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -96284,6 +96353,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-16T20:44:15+00:00"
+ },
+ "kostanay:ноутбуксервис": {
+  "name": "НоутбукСервис",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T17:43:20+00:00"
  },
  "kostanay:нур кос": {
   "name": "ИП Нур-Кос",

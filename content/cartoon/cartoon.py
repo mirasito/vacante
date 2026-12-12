@@ -2,7 +2,7 @@
 
 python content/cartoon/cartoon.py today [--date ГГГГ-ММ-ДД]     имя серии на сегодня по Астане (пусто — серии нет)
 python content/cartoon/cartoon.py next [--date ГГГГ-ММ-ДД]      ближайшая серия с сегодняшней (предпросмотр на ветке)
-python content/cartoon/cartoon.py check [СЕРИЯ ...] [--data DIR]  проверить серии: сцены, тексты, цифры из данных
+python content/cartoon/cartoon.py check [СЕРИЯ ...] [--data DIR]  проверить серии: сцены, тексты, цифры из данных, повторы
 python content/cartoon/cartoon.py voice СЕРИЯ [--data DIR]        озвучить реплики (кэш voice-cache/<язык>/<хэш>.wav)
 python content/cartoon/cartoon.py build СЕРИЯ ЯЗЫК OUT [--data DIR] [--stand-in DIR]
                                                                   OUT/timeline.json, voice.wav, caption.txt
@@ -10,9 +10,13 @@ python content/cartoon/cartoon.py build СЕРИЯ ЯЗЫК OUT [--data DIR] [--
 Серия — список кадров-сцен {"scene", общие поля, "ru": {...}, "kk": {...}}: в языковой части реплика "say"
 (или "lines": [{"who", "say"}] — диалог) и надписи сцены. Говорят hero (герой vacante), boss (работодатель:
 "boss": "chef" — повар в колпаке) и friend (подруга); голоса — voice.json. Ударение — U+0301 после гласной.
+Повторы: у серии "topic" — о чём она (никогда не повторяется) и "feature" — что из vacante показывает (одно и то же —
+не чаще раза в FEATURE_GAP дней). Сверяем серии с сегодняшней со всеми остальными и с мультиками, которые уже вышли
+вне серий (released.json); серии прошлых дней не сверяем между собой — они уже вышли.
 Цифры из вакансий подставляются при сборке, чтобы не устаревали: {shift:повар} — медиана оплаты за смену,
 {month:курьер} — медиана за месяц, {perk:Без опыта} — сколько вакансий с отметкой (вниз до сотен), {count:shift}
-— сколько вакансий с оплатой за смену. Данные — vacancies.json из ветки data (папка --data).
+— сколько вакансий с оплатой за смену, {sched:2/2} — сколько вакансий с графиком 2/2 (5/2, 6/1, night — ночные).
+Данные — vacancies.json из ветки data (папка --data).
 """
 from __future__ import annotations
 
@@ -44,6 +48,10 @@ REQUIRED = {"hook": ("title",), "street": (), "bus": (), "phone": ("screen",), "
             "money": ("value", "label"), "bars": ("rows", "label"), "calendar": ("days",), "versus": ("left", "right"),
             "list": ("items",), "think": ("thought",), "win": ("badge",), "end": ("pill",)}
 MIN_SAMPLE = 8  # медиана только если вакансий с зарплатой не меньше
+FEATURE_GAP = 7  # дней: одна и та же функция vacante в мультике не чаще раза в неделю
+SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+SCHEDS = ("2/2", "5/2", "6/1")  # графики фильтра в приложении (app/src/feed.ts SCHEDS), плюс night — ночные
+NIGHT = re.compile(r"ноч|түн", re.I)
 
 
 def note(level: str, text: str) -> None:
@@ -101,7 +109,7 @@ def _num(n: float) -> str:
 
 
 def facts(data_dir: Path | None) -> dict[str, str]:
-    """Подстановки {shift:повар}, {month:курьер}, {perk:Без опыта}, {count:shift} по vacancies.json."""
+    """Подстановки {shift:повар}, {month:курьер}, {perk:Без опыта}, {count:shift}, {sched:2/2} по vacancies.json."""
     if not data_dir:
         return {}
     vacs = json.loads((data_dir / "vacancies.json").read_text("utf-8"))
@@ -125,6 +133,9 @@ def facts(data_dir: Path | None) -> dict[str, str]:
     for p, n in perks.items():
         out[f"perk:{p}"] = _num(floor(n))
     out["count:shift"] = _num(floor(sum(1 for v in vacs if v.get("salary_period") == "day")))
+    for sc in SCHEDS:  # как фильтр «График» в приложении: график вакансии содержит «2/2»
+        out[f"sched:{sc}"] = _num(floor(sum(1 for v in vacs if sc in (v.get("schedule") or ""))))
+    out["sched:night"] = _num(floor(sum(1 for v in vacs if NIGHT.search(f"{v.get('schedule') or ''} {(v.get('text') or '')[:200]}"))))
     return out
 
 
@@ -216,6 +227,32 @@ def chunks(text: str, t0: float, t1: float, max_chars: int = 22) -> list[dict]:
     return res
 
 
+# ---------- повторы ----------
+def released() -> list[dict]:
+    """Мультики, которые вышли вне серий episodes/: {date, name, topic, feature}."""
+    p = HERE / "released.json"
+    return json.loads(p.read_text("utf-8")) if p.exists() else []
+
+
+def repeats(ep_id: str, day: str | None = None) -> list[str]:
+    """Чем серия повторяет другие: та же тема, что у более ранней, — всегда ошибка, та же функция — если ближе
+    FEATURE_GAP дней (в обе стороны). Серии раньше day (по умолчанию сегодня по Астане) уже вышли — их не проверяем."""
+    day = day or datetime.now(ASTANA).date().isoformat()
+    if ep_id[:10] < day:
+        return []
+    me, d0 = load(ep_id), datetime.fromisoformat(ep_id[:10])
+    others = [(e[:10], f"серии {e}", load(e), e < ep_id) for e in all_episodes() if e != ep_id]
+    others += [(r["date"], f"мультике «{r['name']}» ({r['date']})", r, True) for r in released()]
+    errs: list[str] = []
+    for date, name, other, before in others:
+        gap = abs((datetime.fromisoformat(date) - d0).days)
+        if before and me.get("topic") and me.get("topic") == other.get("topic"):
+            errs.append(f"тема «{me['topic']}» уже была в {name}")
+        elif me.get("feature") and me.get("feature") == other.get("feature") and gap < FEATURE_GAP:
+            errs.append(f"«{me['feature']}» уже показываем в {name}: между ними {gap} дн., нужно не меньше {FEATURE_GAP}")
+    return errs
+
+
 # ---------- проверка ----------
 def check(ep_id: str, values: dict[str, str] | None = None) -> list[str]:
     """Ошибки серии (пустой список — всё хорошо). values — цифры из данных; None — подстановки не проверять."""
@@ -227,6 +264,10 @@ def check(ep_id: str, values: dict[str, str] | None = None) -> list[str]:
         for lang in LANGS:
             if not (ep.get(k) or {}).get(lang):
                 errs.append(f"нет {k}.{lang}")
+    for k in ("topic", "feature"):
+        if not SLUG.fullmatch(str(ep.get(k) or "")):
+            errs.append(f"нет {k}: латиница через дефис (topic — о чём серия, feature — что из vacante показывает)")
+    errs += repeats(ep_id)
     if not ep.get("shots"):
         return errs + ["нет сцен"]
     if ep["shots"][-1].get("scene") != "end":

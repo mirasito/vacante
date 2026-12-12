@@ -4,6 +4,8 @@
   "kk": "Жаңа жыл — жаңа жұмыс"
  },
  "about": "Фильтры приложения vacante: Рядом с домом, Зарплата от, График (есть в app/src/Filters.tsx). Медианы месячной зарплаты.",
+ "topic": "novyy-god-novaya-rabota",
+ "feature": "filtry",
  "shots": [
   {
    "scene": "hook",

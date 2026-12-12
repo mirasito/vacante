@@ -50,7 +50,9 @@ WITH testers AS (
 SELECT json_object(
   'since', :since, 'min', :min, 'at', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'),
   'employers', json((SELECT json_group_array(json_object('id', employer_id, 'name', employer, 'total', total, 'direct', direct,
-      'wa', wa, 'call', call, 'tg', tg, 'out', out, 'to_app', to_app)) FROM (SELECT * FROM emp ORDER BY total DESC))),
+      'wa', wa, 'call', call, 'tg', tg, 'out', out, 'to_app', to_app,
+      -- Чатов WhatsApp Мираса с этим работодателем (server/src/whatsapp.ts): кому уже писали, первое письмо не нужно
+      'wa_chats', (SELECT COUNT(*) FROM wa_chats w WHERE w.employer_id = x.employer_id))) FROM (SELECT * FROM emp ORDER BY total DESC) AS x)),
   'vacancies', json((SELECT json_group_array(json_object('id', k.vacancy_id, 'employer_id', k.employer_id, 'title', k.title,
       'venue', k.venue, 'city', k.city, 'source', k.source, 'active', k.active, 'posted_at', k.posted_at, 'last_seen', k.last_seen,
       'touches', (SELECT coalesce(SUM(x.n), 0) FROM touches x WHERE x.vacancy_id = k.vacancy_id AND x.day >= :since),
@@ -59,7 +61,10 @@ SELECT json_object(
       -- Контакт работодателя из его же поста в канале (go.ts собирает его для кнопок «WhatsApp» и «Позвонить»)
       'whatsapp', (SELECT c.whatsapp FROM vacancy_contacts c WHERE c.vacancy_id = k.vacancy_id),
       'phone', (SELECT c.phone FROM vacancy_contacts c WHERE c.vacancy_id = k.vacancy_id),
-      'telegram', (SELECT c.telegram FROM vacancy_contacts c WHERE c.vacancy_id = k.vacancy_id)))
+      'telegram', (SELECT c.telegram FROM vacancy_contacts c WHERE c.vacancy_id = k.vacancy_id),
+      -- Есть ли уже чат WhatsApp с номером из этого поста (номер в чате — только цифры: 77011234567)
+      'wa_chat', EXISTS (SELECT 1 FROM vacancy_contacts c JOIN wa_chats w
+        ON w.phone IN (replace(c.whatsapp, '+', ''), replace(c.phone, '+', '')) WHERE c.vacancy_id = k.vacancy_id)))
     FROM known k WHERE k.employer_id IN (SELECT employer_id FROM emp)
       AND (k.active = 1 OR EXISTS (SELECT 1 FROM touches x WHERE x.vacancy_id = k.vacancy_id AND x.day >= :since)))),
   'applicants', json((SELECT json_group_array(json_object('app', id, 'vacancy_id', vacancy_id, 'employer_id', employer_id, 'title', title,

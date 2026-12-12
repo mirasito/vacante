@@ -2442,6 +2442,13 @@
   "v": 3,
   "checked_at": "2026-11-07T02:43:54+00:00"
  },
+ "aktau:глобал стандарт компани": {
+  "name": "Глобал стандарт компани",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00"
+ },
  "aktau:глоббинг": {
   "name": "Глоббинг",
   "city": "aktau",
@@ -14919,6 +14926,22 @@
   "v": 3,
   "checked_at": "2026-10-31T00:43:30+00:00"
  },
+ "almaty:double coffee": {
+  "name": "Double Coffee",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00",
+  "instagram": "doublecoffee_almaty",
+  "website": "https://doublecoffee.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001041258049",
+  "avatar_checked_at": "2026-12-12T12:43:39+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "2b9bf2543ddfd72a.jpg",
+  "avatar_source": "website"
+ },
  "almaty:double k group": {
   "name": "Double K Group",
   "city": "almaty",
@@ -21798,6 +21821,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-21T11:42:45+00:00"
+ },
+ "almaty:levelion promo": {
+  "name": "Levelion Promo",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00"
  },
  "almaty:li technology": {
   "name": "Li Technology",
@@ -38364,6 +38394,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-29T14:46:23+00:00"
+ },
+ "almaty:живой уголок": {
+  "name": "ЖИВОЙ УГОЛОК",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00",
+  "instagram": "zhivoiugolokalmaty",
+  "source": "https://2gis.kz/almaty/firm/70000001024975852"
  },
  "almaty:жилисбаева а т": {
   "name": "Жилисбаева А.Т",
@@ -56896,6 +56935,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-19T08:44:53+00:00"
+ },
+ "astana:go to university": {
+  "name": "GO TO UNIVERSITY",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00"
  },
  "astana:goals lab": {
   "name": "Goals lab",
@@ -78530,6 +78576,15 @@
   "v": 3,
   "checked_at": "2026-12-10T07:44:25+00:00"
  },
+ "astana:тұрар": {
+  "name": "Тұрар",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00",
+  "instagram": "turar_minimarket",
+  "source": "https://2gis.kz/astana/firm/70000001103007485"
+ },
  "astana:тәп тәтті": {
   "name": "Тәп-Тәтті",
   "city": "astana",
@@ -83931,6 +83986,13 @@
   "instagram": "samal.dveri.ruchki.atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001035677155"
  },
+ "atyrau:самга петролеум": {
+  "name": "Самга Петролеум",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00"
+ },
  "atyrau:самокат ооо изи лоджистик партнер сервиса": {
   "name": "Самокат (ООО ИЗИ Лоджистик — партнер сервиса)",
   "city": "atyrau",
@@ -87967,6 +88029,13 @@
   "avatar": "3dd43ff8d89130e7.jpg",
   "avatar_source": "telegram"
  },
+ "karaganda:береке": {
+  "name": "ИП Береке",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00"
+ },
  "karaganda:беспаева": {
   "name": "ИП Беспаева",
   "city": "karaganda",
@@ -88538,6 +88607,20 @@
   "website": "http://www.zhanatech.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001031725400",
   "avatar_checked_at": "2026-12-10T05:44:17+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "karaganda:жемчужина": {
+  "name": "Жемчужина",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00",
+  "instagram": "zhem.kz",
+  "website": "http://zhem.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001022393601",
+  "avatar_checked_at": "2026-12-12T12:43:39+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -101376,6 +101459,13 @@
   "instagram": "calzedonia.kz.pvl",
   "source": "https://2gis.kz/pavlodar/firm/70000001042674919"
  },
+ "pavlodar:смарт контроль пв": {
+  "name": "Смарт Контроль ПВ",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00"
+ },
  "pavlodar:снабди company": {
   "name": "СнабДи Company",
   "city": "pavlodar",
@@ -111952,6 +112042,15 @@
   "v": 3,
   "checked_at": "2026-11-02T03:43:32+00:00"
  },
+ "shymkent:магазин автозапчастей iris avtoparts": {
+  "name": "Магазин автозапчастей IRIS AVTOPARTS",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00",
+  "instagram": "iris.avtobolshekteri",
+  "source": "https://2gis.kz/shymkent/firm/70000001116393055"
+ },
  "shymkent:магазин женской одежды salko федоскина н в": {
   "name": "Магазин женской одежды Salko (Федоскина Н.В.)",
   "city": "shymkent",
@@ -114101,6 +114200,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-08T16:46:43+00:00"
+ },
+ "taraz:daer group": {
+  "name": "DAER GROUP",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T12:43:39+00:00"
  },
  "taraz:daryn online": {
   "name": "Daryn.online",

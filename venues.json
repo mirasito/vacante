@@ -6425,6 +6425,13 @@
   "v": 3,
   "checked_at": "2026-11-25T04:47:57+00:00"
  },
+ "aktobe:великая": {
+  "name": "Великая",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T07:42:52+00:00"
+ },
  "aktobe:венера atd": {
   "name": "Венера ATD",
   "city": "aktobe",
@@ -9021,6 +9028,13 @@
    "website"
   ]
  },
+ "almaty:aletagecompany": {
+  "name": "Aletagecompany",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T07:42:52+00:00"
+ },
  "almaty:alexa": {
   "name": "Alexa",
   "city": "almaty",
@@ -10264,6 +10278,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-28T10:43:31+00:00"
+ },
+ "almaty:ardali": {
+  "name": "ARDALI",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T07:42:52+00:00"
  },
  "almaty:arena s арена s": {
   "name": "Arena S (Арена S)",
@@ -59288,7 +59309,7 @@
   "instagram": "lanzhou_astana",
   "website": "http://lanzhou.kz/",
   "source": "https://2gis.kz/astana/firm/70000001087702459",
-  "avatar_checked_at": "2026-12-05T07:42:52+00:00",
+  "avatar_checked_at": "2026-12-12T07:42:53+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -82773,6 +82794,13 @@
   "instagram": "batysaliansstroi",
   "source": "https://2gis.kz/atyrau/firm/70000001035781078"
  },
+ "atyrau:бақ бастау": {
+  "name": "Бақ-Бастау",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T07:42:52+00:00"
+ },
  "atyrau:белорусская мебель": {
   "name": "Белорусская мебель",
   "city": "atyrau",
@@ -95231,6 +95259,13 @@
   "v": 3,
   "checked_at": "2026-10-30T12:44:25+00:00"
  },
+ "kostanay:компания gs костанай": {
+  "name": "Компания GS Костанай",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T07:42:52+00:00"
+ },
  "kostanay:компания акко": {
   "name": "Компания АККО",
   "city": "kostanay",
@@ -103218,6 +103253,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "petropavlovsk:мужской одежды": {
+  "name": "МУЖСКОЙ ОДЕЖДЫ",
+  "city": "petropavlovsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-12T07:42:52+00:00"
  },
  "petropavlovsk:мухаметжанов а": {
   "name": "Мухаметжанов А.",
@@ -112305,6 +112347,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-10T12:43:51+00:00"
+ },
+ "shymkent:строй сервис байтерек": {
+  "name": "Строй Сервис Байтерек",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T07:42:52+00:00"
  },
  "shymkent:строй экспресс рк": {
   "name": "Строй Экспресс РК",

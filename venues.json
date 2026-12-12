@@ -3788,6 +3788,13 @@
   "instagram": "toiypal_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001114211140"
  },
+ "aktau:тоо": {
+  "name": "ТОО",
+  "city": "aktau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-12T10:42:18+00:00"
+ },
  "aktau:топ стоп": {
   "name": "ТОП-СТОП",
   "city": "aktau",
@@ -7512,6 +7519,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-22T21:42:10+00:00"
+ },
+ "aktobe:тастау": {
+  "name": "ТОО тастау",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T10:42:18+00:00"
  },
  "aktobe:тат азс центр казахстан": {
   "name": "ТАТ АЗС Центр Казахстан",
@@ -16024,6 +16038,13 @@
   "v": 3,
   "checked_at": "2026-11-01T21:43:44+00:00"
  },
+ "almaty:everadom": {
+  "name": "EveraDom",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T10:42:18+00:00"
+ },
  "almaty:everest dental clinic": {
   "name": "Everest dental clinic",
   "city": "almaty",
@@ -17537,6 +17558,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-01T03:43:33+00:00"
+ },
+ "almaty:good mart": {
+  "name": "Good mart",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-12T10:42:18+00:00"
  },
  "almaty:goodvel": {
   "name": "GoodVel",
@@ -67131,6 +67159,13 @@
   "avatar": "82c3eadf1c468d03.jpg",
   "avatar_source": "telegram"
  },
+ "astana:акшалова": {
+  "name": "ИП Акшалова",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-12T10:42:18+00:00"
+ },
  "astana:акшеев": {
   "name": "Акшеев",
   "city": "astana",
@@ -101317,6 +101352,13 @@
    "website"
   ]
  },
+ "pavlodar:станкевич": {
+  "name": "ИП Станкевич",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-12T10:42:18+00:00"
+ },
  "pavlodar:стекломир": {
   "name": "СтеклоМир",
   "city": "pavlodar",
@@ -114452,6 +114494,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-12T08:43:25+00:00"
+ },
+ "taraz:senim auto 08": {
+  "name": "SENIM AUTO 08",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-12T10:42:18+00:00",
+  "instagram": "senim_auto08",
+  "source": "https://2gis.kz/taraz/firm/70000001113813310"
  },
  "taraz:sinsay": {
   "name": "SinSay",

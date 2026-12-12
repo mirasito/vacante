@@ -122,3 +122,22 @@ export function tidyJob(job) {
   }
   return { job: next, changed };
 }
+
+// Подсказки к предпросмотру: то, что работодатель поправит сам (сами поля не меняем). Коды, тексты у бота и формы.
+// details_cut — описание обрывается на «...» (скопировали начало объявления из ленты или превью).
+// company_person — в «Компании» ФИО («Ситкалиев А. К.», «ИП Иванов»): кандидаты ищут заведение по названию.
+const CUT = /(?:\.{3,}|…)\s*$/u;
+const PERSON = [
+  /^\p{Lu}\p{Ll}+\s+\p{Lu}\.\s*(?:\p{Lu}\.?)?$/u, // Ситкалиев А.К, Ситкалиев А. К.
+  /^\p{Lu}\.\s*(?:\p{Lu}\.\s*)?\p{Lu}\p{Ll}+$/u, // А. К. Ситкалиев
+  /^(?:ИП|ЖК)\s+\p{Lu}\p{Ll}+(?:\s+\p{Lu}\p{Ll}+)*(?:\s*\p{Lu}\.){0,2}$/u, // ИП Иванов, ИП Иванов Иван, ИП Иванов И.И. (не «ИП «Арман»»)
+];
+
+/** Коды подсказок к вакансии: [] — всё в порядке. */
+export function tidyHints(job) {
+  const hints = [];
+  if (CUT.test(String(job.details ?? "").trim())) hints.push("details_cut");
+  const company = String(job.company ?? "").trim();
+  if (company && PERSON.some((re) => re.test(company))) hints.push("company_person");
+  return hints;
+}

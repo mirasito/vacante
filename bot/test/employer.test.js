@@ -188,3 +188,13 @@ test("агент-модератор сокращает длинное описа
   assert.equal(job.reviewFields(long, { details: "Работа в зале.\nПитание за счёт компании." }).job.details, "Работа в зале.\nПитание за счёт компании.");
   assert.equal(job.reviewFields(long, { title: "Официант" }).job.details, long.details); // описание не трогал — остаётся как есть
 });
+
+test("предпросмотр: подсказки про обрезанное описание и ФИО вместо названия; оплата с «Изменить»", () => {
+  const cut = { ...filled, company: "Ситкалиев А.К", details: "Маникюр и педикюр, работа с длиной..." };
+  const text = job.previewScreen(cut, 1000).text;
+  assert.match(text, /✂️ Описание обрывается на «…»/);
+  assert.match(text, /🏢 В названии компании ФИО/);
+  assert.doesNotMatch(job.previewScreen(filled, 1000).text, /обрывается|ФИО/);
+  const pay = job.postPayScreen({ ...filled, status: "payment" }, { kaspi: "+7 700", price: 4000, days: 14, postPrice: 1000 });
+  assert.ok(pay.keyboard.some((row) => row[0].callback_data === "postedit:5" && row[0].text === job.EDIT_BUTTON));
+});

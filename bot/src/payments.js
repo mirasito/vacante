@@ -178,17 +178,44 @@ export async function boostFromCredit(env, q, ctx) {
     `${job.boostedText(r.job, await siteChannels(env))}\n\nОсталось Про в пакетах: ${r.left}.`);
 }
 
+/**
+ * Другие «Я оплатил» того же работодателя в пределах суток от этого: модератор видит их в карточке и не подтверждает
+ * две вакансии по одному переводу (№84 и №85 11.12.2026 подтвердили за 10 секунд). Про из кабинета (ext) не считаем.
+ */
+export async function samePayer(env, p) {
+  if (!p.employer_chat || p.kind === "ext") return [];
+  const { results } = await env.DB.prepare(
+    `SELECT id, job_id, kind, pack, amount, status FROM payments WHERE employer_chat = ? AND id != ? AND kind != 'ext'
+       AND created_at BETWEEN datetime(?, '-1 day') AND datetime(?, '+1 day') ORDER BY id`,
+  ).bind(p.employer_chat, p.id, p.created_at, p.created_at).all();
+  return results;
+}
+
+// Обновить карточки модераторов по оплатам этого работодателя, которые ещё ждут решения: в них строка о других оплатах
+async function refreshPending(env, p) {
+  for (const other of await samePayer(env, p)) {
+    if (other.status !== "pending") continue;
+    const payment = await getPayment(env, other.id);
+    const found = payment.kind === "pack" ? { employer_name: payment.employer_name } : await getJob(env, payment.job_id);
+    const card = job.paymentScreen(payment, found, await samePayer(env, payment));
+    const { results } = await env.DB.prepare("SELECT chat_id, message_id FROM payment_notices WHERE payment_id = ?").bind(payment.id).all();
+    for (const n of results) await edit(env, n.chat_id, n.message_id, card.text, card.keyboard);
+  }
+}
+
 // Карточка оплаты всем модераторам; запоминаем сообщения, чтобы обновить их после решения
 export async function notifyPayment(env, payment, found) {
+  const others = await samePayer(env, payment);
   const { results } = await env.DB.prepare("SELECT chat_id FROM admins").all();
   for (const admin of results) {
-    const r = await send(env, admin.chat_id, ...screen(job.paymentScreen(payment, found)));
+    const r = await send(env, admin.chat_id, ...screen(job.paymentScreen(payment, found, others)));
     if (r && r.result && r.result.message_id) {
       await env.DB.prepare("INSERT INTO payment_notices (payment_id, chat_id, message_id) VALUES (?, ?, ?)")
         .bind(payment.id, admin.chat_id, r.result.message_id)
         .run();
     }
   }
+  if (others.some((o) => o.status === "pending")) await refreshPending(env, payment);
 }
 
 export async function confirmPayment(env, q, ctx) {
@@ -236,6 +263,7 @@ export async function confirmPayment(env, q, ctx) {
   }
   const decided = await getPayment(env, payment.id);
   const now = decided.invoice === "" && payment.invoice ? { ...decided, invoice: payment.invoice } : decided;
+  if (meta.changes) await refreshPending(env, decided);
   if (payment.kind === "pack") return packDecided(env, now, meta.changes > 0, ok);
   if (payment.kind === "ext") return extDecided(env, now, meta.changes > 0, ok, ctx);
   const found = await getJob(env, payment.job_id);

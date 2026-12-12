@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { tidyAddress, tidyCompany, tidyDetails, tidyJob, tidySalary, tidySchedule, tidyTitle } from "../src/tidy.js";
+import { tidyAddress, tidyCompany, tidyDetails, tidyHints, tidyJob, tidySalary, tidySchedule, tidyTitle } from "../src/tidy.js";
 
 test("должность и название: без капса, «Требуется» и «!!!», кавычки-ёлочки", () => {
   assert.equal(tidyTitle("ТРЕБУЕТСЯ ОФИЦИАНТ!!!"), "Официант");
@@ -36,4 +36,15 @@ test("описание: пункты списка, пустые строки, к
   const { job, changed } = tidyJob({ kind: "shift", title: "повар", schedule: "Смена 07.11, 10:00–22:00", salary: "15000тг", address: "" });
   assert.deepEqual(changed, ["title", "salary"]);  // график смены бот собирает сам
   assert.equal(job.schedule, "Смена 07.11, 10:00–22:00");
+});
+
+test("подсказки: описание обрывается на «...», в «Компании» ФИО или ИП без названия", () => {
+  const hints = (company, details = "") => tidyHints({ company, details });
+  assert.deepEqual(hints("Ситкалиев А.К", "Работа с разными формами и длиной..."), ["details_cut", "company_person"]);
+  for (const name of ["Ситкалиев А. К.", "А. К. Ситкалиев", "ИП Иванов", "ИП Иванов И.И.", "ИП Иванов Иван Иванович"]) {
+    assert.deepEqual(hints(name), ["company_person"], name);
+  }
+  for (const name of ["La Mama Beauty Spa", "ИП «Арман»", "Кафе «Зерно»", "KFC", "Магнум", "Coffee Boom"]) assert.deepEqual(hints(name), [], name);
+  assert.deepEqual(hints("Кафе", "Обучение за счёт салона…"), ["details_cut"]);
+  assert.deepEqual(hints("Кафе", "Питание и развозка."), []);
 });

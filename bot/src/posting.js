@@ -229,6 +229,12 @@ export async function postButton(env, q, ctx) {
   if (q.data === "jobfree") return draft.step ? null : submit(env, chatId, messageId, draft, ctx, "free");
   if (q.data === "jobpro") return draft.step ? null : submit(env, chatId, messageId, draft, ctx, "pro");
   if (q.data === "jobcredit") return draft.step ? null : submit(env, chatId, messageId, draft, ctx, "credit");
+  // Ответ на «Похоже, это та же вакансия»: новая (jobnew:тариф) или вместо старой (jobrep:тариф:номер)
+  const [dupAction, dupTariff, dupOld] = q.data.split(":");
+  if ((dupAction === "jobnew" || dupAction === "jobrep") && !draft.step && DUP_TARIFFS[dupTariff]) {
+    const dup = dupAction === "jobnew" ? "new" : Number(dupOld);
+    return submit(env, chatId, messageId, draft, ctx, DUP_TARIFFS[dupTariff], dup);
+  }
   const next = job.pressed(draft, q.data);
   return next && advance(env, chatId, next, messageId);
 }
@@ -258,12 +264,83 @@ async function advance(env, chatId, draft, messageId, note) {
   return messageId ? edit(env, chatId, messageId, text, keyboard) : send(env, chatId, text, keyboard);
 }
 
+// Кнопки «Это другая вакансия» / «Заменить» помнят, какой тариф выбрали: jobsend — Базовый, jobpro — Про
+const DUP_TARIFFS = { jobsend: "basic", jobpro: "pro" };
+const TARIFF_BUTTON = { basic: "jobsend", pro: "jobpro" };
+
+const sameText = (a, b) => {
+  const norm = (s) => String(s ?? "").toLowerCase().replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  return !!norm(a) && norm(a) === norm(b);
+};
+
+/**
+ * Похожая вакансия того же работодателя, которая ещё ждёт оплаты (или оплачена и на проверке меньше суток):
+ * тот же адрес, то же название компании или та же должность. Так работодатель, который хотел исправить
+ * отправленную вакансию, подавал её второй раз и платил дважды (№84 и №85, 11.12.2026). Смены не сверяем:
+ * у одного заведения их много на разные дни. → { old, paid } или null
+ */
+export async function similarJob(env, chatId, draft) {
+  if (draft.kind === "shift") return null;
+  const { results } = await env.DB.prepare(
+    `SELECT j.*, EXISTS (SELECT 1 FROM payments p WHERE p.job_id = j.id AND p.status IN ('pending', 'confirmed')) AS paid
+     FROM jobs j WHERE j.employer_chat = ? AND j.id != ? AND j.kind = 'vacancy'
+       AND (j.status = 'payment' OR (j.status = 'pending' AND j.updated_at >= datetime('now', '-1 day'))) ORDER BY j.id DESC`,
+  ).bind(chatId, draft.id).all();
+  const old = results.find((o) => sameText(o.address, draft.address) || sameText(o.company, draft.company) || sameText(o.title, draft.title));
+  return old ? { old, paid: !!old.paid || old.status !== "payment" } : null;
+}
+
+/** «Заменить №… этой»: старая вакансия на оплате, за которую не платили, закрывается. → true, если закрыли */
+async function replaceOld(env, chatId, oldId) {
+  const { meta } = await env.DB.prepare(
+    `UPDATE jobs SET status = 'closed', updated_at = datetime('now') WHERE id = ? AND employer_chat = ? AND status = 'payment'
+       AND NOT EXISTS (SELECT 1 FROM payments p WHERE p.job_id = jobs.id AND p.status IN ('pending', 'confirmed'))`,
+  ).bind(oldId, chatId).run();
+  return meta.changes > 0;
+}
+
+/**
+ * «✏️ Изменить или отменить» под реквизитами: вакансия на оплате, за которую ещё не нажали «Я оплатил»,
+ * возвращается в черновик под тем же номером. → { draft } или { error }
+ */
+export async function unsubmitJob(env, chatId, id) {
+  const found = await getJob(env, id);
+  if (!found || found.employer_chat !== chatId || found.status !== "payment") return { error: "Эта вакансия уже не ждёт оплаты: /myjobs" };
+  const waiting = await env.DB.prepare("SELECT 1 AS x FROM payments WHERE job_id = ? AND status = 'pending'").bind(id).first();
+  if (waiting) return { error: "Уже сверяем ваш перевод. Что поправить, напишите в чат с ботом: исправим без второй оплаты" };
+  // reviewed_at: агент оформит текст заново, когда вакансия снова уйдёт на оплату. Напоминания о черновике — с начала
+  await env.DB.prepare(
+    `UPDATE jobs SET status = 'draft', step = NULL, pro = 0, cancelled_at = NULL, nudged = 0, nudged_at = NULL, reviewed_at = NULL,
+       updated_at = datetime('now') WHERE id = ? AND status = 'payment'`,
+  ).bind(id).run();
+  return { draft: await getJob(env, id) };
+}
+
+export async function postEdit(env, q) {
+  const chatId = q.message.chat.id;
+  const r = await unsubmitJob(env, chatId, Number(q.data.split(":")[1]));
+  if (r.error) return answerCallback(env, q, r.error);
+  await answerCallback(env, q);
+  await setDialog(env, chatId, "post", r.draft.id);
+  return send(env, chatId, ...screen(await preview(env, chatId, r.draft, job.editedNote(r.draft))));
+}
+
 // tariff: basic (Базовый), pro (Про с оплатой сразу за размещение и подъём), credit (Про из пакета)
 // или free (только модератору: без оплаты). Возвращает { job, outcome: payment | pending } или { error }.
+// Платный тариф, а у работодателя похожая вакансия ждёт оплаты: { duplicate: { old, paid } } без отправки,
+// пока он не ответит dup: "new" (это другая) или номер старой (заменить её этой).
 // Общая для кнопок бота и формы на сайте (webSubmit).
-export async function submitDraft(env, chatId, draft, tariff = "basic", ctx) {
+export async function submitDraft(env, chatId, draft, tariff = "basic", ctx, dup = null) {
   const boost = job.boostOffer(env);
   const price = await postPriceFor(env);
+  if (price && (tariff === "basic" || tariff === "pro")) {
+    if (typeof dup === "number" && dup > 0) {
+      if (!(await replaceOld(env, chatId, dup))) return { error: `№${dup} уже не заменить: за неё оплатили или её закрыли. Ваши вакансии: /myjobs` };
+    } else if (dup !== "new") {
+      const similar = await similarJob(env, chatId, draft);
+      if (similar) return { duplicate: similar };
+    }
+  }
   if (tariff === "credit") {
     // Про из пакета: без оплаты, срок Про считаем с этой минуты (проверка обычно до часа)
     if (draft.kind === "shift" || !price || !boost) return { error: "Про из пакета сейчас недоступен" };
@@ -296,9 +373,15 @@ export async function submitDraft(env, chatId, draft, tariff = "basic", ctx) {
 
 const SENT = "⏳ Отправили на проверку, обычно это до часа. Напишу, когда опубликуем. Ваши вакансии: /myjobs";
 
-async function submit(env, chatId, messageId, draft, ctx, tariff = "basic") {
-  const r = await submitDraft(env, chatId, draft, tariff, ctx);
-  if (r.error) return edit(env, chatId, messageId, ...screen(await preview(env, chatId, draft)));
+async function submit(env, chatId, messageId, draft, ctx, tariff = "basic", dup = null) {
+  const r = await submitDraft(env, chatId, draft, tariff, ctx, dup);
+  if (r.duplicate) {
+    return edit(env, chatId, messageId, ...screen(job.duplicateScreen(draft, r.duplicate.old, TARIFF_BUTTON[tariff], r.duplicate.paid)));
+  }
+  if (r.error) {
+    const view = await preview(env, chatId, draft);
+    return edit(env, chatId, messageId, ...screen(typeof dup === "number" ? { ...view, text: `${r.error}\n\n${view.text}` } : view));
+  }
   if (r.outcome === "payment") return edit(env, chatId, messageId, ...screen(job.postPayScreen(r.job, job.boostOffer(env))));
   const extra = tariff === "credit" ? `🔥 Тариф Про из пакета, осталось: ${r.credits}.\n` : tariff === "free" ? "🛡 Без оплаты, как модератор.\n" : "";
   return edit(env, chatId, messageId, `${job.card(draft)}\n\n${extra}${SENT}`);

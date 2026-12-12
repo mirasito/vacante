@@ -1335,7 +1335,7 @@ test("счёт на ТОО или ИП вместо перевода: в каб�
   const erlan = user(200, "Ерлан");
   await press(env, erlan, "postpay:2");
   const pay = sentTo(calls, 200).at(-1).body;
-  assert.deepEqual(pay.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["postpaid:2", "postinv:2", "postlater:2"]);
+  assert.deepEqual(pay.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["postpaid:2", "postinv:2", "postedit:2", "postlater:2"]);
   await press(env, erlan, "postinv:2");
   assert.match(sentTo(calls, 200).at(-1).body.text, /Счёт на вакансию №2/);
   await say(env, erlan, "ТОО Склад, почта sklad@mail.kz");
@@ -1875,6 +1875,127 @@ test("форма на сайте: разбор текста, черновик, �
   assert.ok(r.admin && r.tariffs.post === 1000);
   r = await api("/api/cabinet", miras, { action: "submit", fields: { ...full, title: "Бариста" }, tariff: "free" });
   assert.equal(r.outcome, "pending");
+});
+
+test("та же вакансия дважды (№84 и №85, 11.12.2026): «Изменить» на оплате, вопрос о дубле, вторая оплата в карточке", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "+7 700 000 00 00, Мирас Б.", POST_PRICE: "1000", BOOST_PRICE: "4000", BOOST_DAYS: "14" };
+  const calls = [];
+  globalThis.fetch = fakeFetch(calls);
+  const admin = user(900, "Мирас");
+  await say(env, admin, "/admin");
+  const api = (auth, body) => worker.fetch(new Request("https://bot.example/api/cabinet", {
+    method: "POST",
+    headers: { Origin: "https://vacante.kz", Authorization: `tma ${auth}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body) }), env, ctx).then(async (r) => ({ status: r.status, ...(await r.json()) }));
+  const aliya = initData(env.TELEGRAM_BOT_TOKEN, { id: 160, first_name: "Алия" });
+
+  // Подсказки к карточке: описание обрывается на «...», в «Компании» ФИО
+  const tidy = await worker.fetch(new Request("https://bot.example/api/post", { method: "POST", headers: { Origin: "https://vacante.kz" },
+    body: JSON.stringify({ action: "tidy", fields: { title: "Мастер ногтевого сервиса", company: "Ситкалиев А.К", details: "Маникюр и педикюр, работа с длиной..." } }) }), env, ctx)
+    .then((r) => r.json());
+  assert.deepEqual(tidy.hints, ["details_cut", "company_person"]);
+
+  // Первая вакансия ушла на оплату
+  const first = { city: "astana", title: "Мастер ногтевого сервиса", company: "Ситкалиев А.К", salary: "300000-500000", schedule: "2/2",
+    address: "ул. Сыганак, 32", details: "" };
+  let r = await api(aliya, { action: "submit", fields: first, tariff: "basic", from: "miniapp" });
+  assert.equal(r.outcome, "payment");
+  assert.equal(r.submitted, 1);
+  // Вторая с того же адреса: бот не ставит её на оплату, а спрашивает, та же ли это
+  const second = { ...first, title: "Нейл-мастер, лэшмейкер", company: "La Mama Beauty Spa", salary: "400000", schedule: "10:00–19:00" };
+  r = await api(aliya, { action: "submit", fields: second, tariff: "basic", from: "miniapp" });
+  assert.deepEqual(r.duplicate, { id: 1, title: "Мастер ногтевого сервиса", waiting: true, paid: false, replace: true });
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 2").status, "draft");
+  // «Заменить №1 этой»: первая закрыта, платить только за вторую
+  r = await api(aliya, { action: "submit", fields: second, tariff: "basic", dup: 1, from: "miniapp" });
+  assert.equal(r.outcome, "payment");
+  assert.deepEqual((await env.DB.prepare("SELECT id, status FROM jobs ORDER BY id").all()).results,
+    [{ id: 1, status: "closed" }, { id: 2, status: "payment" }]);
+
+  // «Изменить вакансию» после отправки: снова черновик под тем же номером, правка и отправка без вопроса о дубле
+  r = await api(aliya, { action: "unsubmit", id: 2 });
+  assert.equal(r.draft.id, 2);
+  assert.equal(r.draft.company, "La Mama Beauty Spa");
+  assert.deepEqual(env.DB.get("SELECT status, step, pro FROM jobs WHERE id = 2"), { status: "draft", step: null, pro: 0 });
+  assert.match(sentTo(calls, 160).at(-1).body.text, /№2 снова в черновике, номер тот же/);
+  r = await api(aliya, { action: "save", fields: { ...second, details: "Обучение за счёт салона." }, draft_id: 2, from: "miniapp" });
+  assert.equal(env.DB.get("SELECT details FROM jobs WHERE id = 2").details, "Обучение за счёт салона.");
+  r = await api(aliya, { action: "submit", fields: { ...second, details: "Обучение за счёт салона." }, tariff: "basic", draft_id: 2, from: "miniapp" });
+  assert.equal(r.outcome, "payment");
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM jobs").n, 2);
+
+  // Правда другая вакансия: «Это другая вакансия» — обе ждут оплаты
+  r = await api(aliya, { action: "submit", fields: { ...first, title: "Лэшмейкер", company: "La Mama Beauty Spa" }, tariff: "basic", from: "miniapp" });
+  assert.equal(r.duplicate.id, 2);
+  r = await api(aliya, { action: "submit", fields: { ...first, title: "Лэшмейкер", company: "La Mama Beauty Spa" }, tariff: "basic", dup: "new", from: "miniapp" });
+  assert.equal(r.outcome, "payment");
+  assert.equal(r.submitted, 3);
+
+  // «Я оплатил» на обеих: в каждой карточке модератора видна вторая оплата этого работодателя
+  await api(aliya, { action: "paid_post", id: 3 });
+  const one = sentTo(calls, 900).at(-1).body.text;
+  assert.doesNotMatch(one, /оплачивает ещё/);
+  await api(aliya, { action: "paid_post", id: 2 });
+  assert.match(sentTo(calls, 900).at(-1).body.text, /⚠️ Этот работодатель за сутки оплачивает ещё: №3 — 1 000 ₸, ждёт[\s\S]*или один на 2 000 ₸/);
+  const refreshed = calls.filter((c) => c.method === "editMessageText" && c.body.chat_id === 900).at(-1).body.text;
+  assert.match(refreshed, /Вакансия №3[\s\S]*оплачивает ещё: №2 — 1 000 ₸, ждёт/);
+  // Изменить после «Я оплатил» нельзя: перевод уже сверяют
+  r = await api(aliya, { action: "unsubmit", id: 2 });
+  assert.match(r.error, /Уже сверяем ваш перевод/);
+  // Одну подтвердили: в карточке второй это видно
+  const notice = env.DB.get("SELECT message_id FROM payment_notices WHERE payment_id = 1");
+  await press(env, admin, "pay:ok:1", notice.message_id);
+  const after = calls.filter((c) => c.method === "editMessageText" && c.body.chat_id === 900 && /Вакансия №2/.test(c.body.text)).at(-1).body.text;
+  assert.match(after, /№3 — 1 000 ₸, ✅ пришла/);
+});
+
+test("бот: «Изменить» под реквизитами и вопрос о той же вакансии в анкете", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "+7 700 000 00 00, Мирас Б.", POST_PRICE: "1000" };
+  const calls = [];
+  globalThis.fetch = fakeFetch(calls);
+  const boss = user(170, "Дана");
+  const fill = async (title, messageId) => {
+    await say(env, boss, "/vacancy");
+    await press(env, boss, "jobcity:astana", messageId);
+    for (const text of [title, "Кафе «Арман»", "300 000 ₸"]) await say(env, boss, text);
+    for (const f of ["schedule", "address", "details"]) await press(env, boss, `skip:${f}`, messageId);
+  };
+  await fill("Повар", 11);
+  await press(env, boss, "jobsend", 11);
+  const pay = calls.at(-1).body;
+  assert.deepEqual(pay.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["postpaid:1", "postinv:1", "postedit:1", "postlater:1"]);
+
+  // «Изменить или отменить»: та же №1 снова в предпросмотре с тарифами
+  await press(env, boss, "postedit:1", 11);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 1").status, "draft");
+  const back = sentTo(calls, 170).at(-1).body;
+  assert.match(back.text, /№1 снова в черновике[\s\S]*Проверьте вакансию/);
+  assert.equal(back.reply_markup.inline_keyboard[0][0].callback_data, "jobsend");
+  await press(env, boss, "postedit:1", 11); // второй раз: уже черновик
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM jobs").n, 1);
+  await press(env, boss, "jobsend", 12);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 1").status, "payment");
+
+  // Ещё одна с тем же названием заведения: вопрос, «Заменить №1 этой»
+  await fill("Повар горячего цеха", 13);
+  await press(env, boss, "jobsend", 13);
+  const ask = calls.at(-1).body;
+  assert.match(ask.text, /Похоже, это та же вакансия, что №1 «Повар»: она ещё ждёт оплаты/);
+  assert.deepEqual(ask.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["jobrep:jobsend:1", "jobnew:jobsend", "jobcancel"]);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 2").status, "draft");
+  await press(env, boss, "jobrep:jobsend:1", 13);
+  assert.deepEqual((await env.DB.prepare("SELECT id, status FROM jobs ORDER BY id").all()).results,
+    [{ id: 1, status: "closed" }, { id: 2, status: "payment" }]);
+  assert.match(calls.at(-1).body.text, /переведите <b>1 000 ₸<\/b>[\s\S]*«№2»/);
+
+  // По №2 уже нажали «Я оплатил»: заменить нельзя, только «другая» или написать, что поправить
+  await press(env, boss, "postpaid:2", 13);
+  await fill("Повар", 14);
+  await press(env, boss, "jobsend", 14);
+  assert.match(calls.at(-1).body.text, /По №2 вы уже нажали «Я оплатил»/);
+  assert.deepEqual(calls.at(-1).body.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["jobnew:jobsend", "jobcancel"]);
+  await press(env, boss, "jobnew:jobsend", 14);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 3").status, "payment");
 });
 
 test("воронка формы размещения: шаги числами по меткам from и via, без меток открытая часть не считается", async () => {

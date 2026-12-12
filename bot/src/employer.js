@@ -4,6 +4,7 @@ import options from "./options.json" with { type: "json" };
 import { utm } from "./logic.js";
 import { cardDetails, DETAILS_MAX, DETAILS_SHORT, longNote } from "./details.js";
 import { NEED, parseTime, SHIFT_STEPS, shiftButtons, shiftCard, validDate } from "./shift.js";
+import { tidyHints } from "./tidy.js";
 
 const CITY = Object.fromEntries(options.cities);
 export const BOT_USERNAME = "vacantekz_bot";
@@ -130,6 +131,12 @@ export function card(job) {
   return lines.join("\n");
 }
 
+// Подсказки к предпросмотру (tidy.js tidyHints): поля не меняем, работодатель поправит сам
+export const HINTS = {
+  details_cut: "✂️ Описание обрывается на «…». Если скопировали только начало объявления, нажмите «Заполнить заново» и вставьте его целиком.",
+  company_person: "🏢 В названии компании ФИО. Кандидаты ищут заведение по названию: лучше написать его, например «Салон Арай» или «Кафе Зерно».",
+};
+
 // Предпросмотр анкеты и выбор тарифа. price: цена «Базового» (postPrice) или 0, если размещение бесплатное
 // (модератору или без реквизитов). boost: условия «Про» (boostOffer) или null. credits: сколько «Про» осталось в пакетах.
 // admin: модератор каналов, ему ещё кнопка «🛡 Без оплаты (модератор)».
@@ -138,8 +145,8 @@ export function previewScreen(job, price = 0, boost = null, credits = 0, now = n
   const where = job.kind === "shift"
     ? "смена появится на vacante.kz в разделе «Подработка и смены» и в подборках"
     : "вакансия появится на vacante.kz и в подборках подписчикам бота";
-  const long = longNote(job.details);
-  const head = `Проверьте ${what}:\n\n${card(job)}\n\n${long ? `${long}\n\n` : ""}`;
+  const notes = [longNote(job.details), ...tidyHints(job).map((h) => HINTS[h])].filter(Boolean);
+  const head = `Проверьте ${what}:\n\n${card(job)}\n\n${notes.map((n) => `${n}\n\n`).join("")}`;
   const redo = [{ text: "Заполнить заново", callback_data: "jobredo" }, CANCEL];
   if (!price) {
     return {
@@ -504,9 +511,32 @@ export function postPayScreen(j, boost, now = new Date()) {
     keyboard: [
       [{ text: "✅ Я оплатил", callback_data: `postpaid:${j.id}` }],
       [{ ...INVOICE_BUTTON, callback_data: `postinv:${j.id}` }],
+      [{ text: EDIT_BUTTON, callback_data: `postedit:${j.id}` }],
       [{ text: "Оплачу позже", callback_data: `postlater:${j.id}` }],
     ],
   };
+}
+
+// Ушла на оплату, а в тексте ошибка: вакансия возвращается в черновик под тем же номером (posting.unsubmitJob).
+// Без этой кнопки работодатель подавал вакансию ещё раз и платил за обе (№84 и №85, 11.12.2026)
+export const EDIT_BUTTON = "✏️ Изменить или отменить";
+export const editedNote = (j) =>
+  `✏️ Вакансия №${j.id} снова в черновике, номер тот же. Поправьте её («Заполнить заново» — и можно вставить объявление целиком) ` +
+  "и выберите тариф. Платить нужно один раз.";
+
+/** Похожая вакансия того же работодателя ещё ждёт оплаты (posting.similarJob): та же или новая? tariff — jobsend, jobpro. */
+export function duplicateScreen(draft, old, tariff, oldPaid) {
+  const what = `№${old.id} «${esc(old.title)}»`;
+  const text =
+    `⚠️ Похоже, это та же вакансия, что ${what}: ${old.status === "payment" ? "она ещё ждёт оплаты" : "она на проверке"}.\n\n` +
+    (oldPaid
+      ? `По №${old.id} вы уже нажали «Я оплатил». Если хотели её исправить, напишите сюда, что поменять: поправим без второй оплаты.`
+      : `Если хотели исправить №${old.id}, замените её этой: платить нужно только за одну.`);
+  const keyboard = [];
+  if (!oldPaid && old.status === "payment") keyboard.push([{ text: `🔄 Заменить №${old.id} этой`, callback_data: `jobrep:${tariff}:${old.id}` }]);
+  keyboard.push([{ text: "✅ Это другая вакансия", callback_data: `jobnew:${tariff}` }]);
+  keyboard.push([CANCEL]);
+  return { text, keyboard };
 }
 
 // Счёт на компанию: ТОО и ИП платят с расчётного счёта, на личный Kaspi перевести не могут. Работодатель присылает
@@ -627,7 +657,18 @@ export function boostScreen(j, boost, now = new Date(), channels = DEFAULT_CHANN
 export const PAYMENT_STATUS = { pending: "ждёт проверки", confirmed: "подтверждена", rejected: "не найдена" };
 
 // Карточка оплаты у модераторов: пока ждёт, с кнопками, потом с решением
-export function paymentScreen(p, j) {
+// Другие «Я оплатил» того же работодателя за сутки (payments.samePayer): один перевод мог уйти за две вакансии
+const PAY_STATE = { pending: "ждёт", confirmed: "✅ пришла", rejected: "❌ не пришла" };
+function othersLine(others, p) {
+  if (!others?.length) return "";
+  const what = (o) => (o.kind === "pack" ? `пакет «${o.pack} Про»` : `№${o.job_id}`);
+  const list = others.map((o) => `${what(o)} — ${money(o.amount)}, ${PAY_STATE[o.status] || o.status}`).join("; ");
+  const total = others.reduce((sum, o) => sum + Number(o.amount || 0), Number(p.amount || 0));
+  return `⚠️ Этот работодатель за сутки оплачивает ещё: ${list}. Проверьте, что пришёл отдельный перевод на каждую ` +
+    `(или один на ${money(total)}), а не один на ${money(p.amount)} за всё.\n\n`;
+}
+
+export function paymentScreen(p, j, others = []) {
   if (p.kind === "ext") return extPaymentScreen(p);
   const pack = p.kind === "pack";
   const what = pack ? `Оплата пакета «${p.pack} Про»` : p.kind === "post" ? (j.pro ? "Оплата размещения Про" : "Оплата размещения") : "Оплата Про";
@@ -643,7 +684,7 @@ export function paymentScreen(p, j) {
     return { text: head + invoice + (p.status === "confirmed" ? `✅ Деньги пришли${by}` : `${no}${by}`), keyboard: [] };
   }
   return {
-    text: head + invoice + (p.invoice == null
+    text: head + invoice + othersLine(others, p) + (p.invoice == null
       ? `Проверьте в Kaspi перевод на ${money(p.amount)} с комментарием «${comment}».`
       : `Выставьте счёт на ${money(p.amount)}, в назначении платежа «${comment}». Когда деньги придут на счёт, нажмите «Деньги пришли».`),
     keyboard: [[

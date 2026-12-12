@@ -21,7 +21,7 @@ import {
   askInvoice, boostFromCredit, boostJob, confirmPayment, invoiceAnswer, packPaid, packPay, paid, postLater, postPaid, postPay, proReports, showPacks,
 } from "./payments.js";
 import { postApi } from "./webpost.js";
-import { closeJob, employerButton, employerMenu, nudgeButton, nudgeDrafts, postAnswer, postButton, repeatButton, resumeButton, showApplications, startPost } from "./posting.js";
+import { closeJob, employerButton, employerMenu, nudgeButton, nudgeDrafts, postAnswer, postButton, postEdit, repeatButton, resumeButton, showApplications, startPost } from "./posting.js";
 import { relayToServer } from "./server.js";
 import { attendance, shiftCron, shiftDecision, startTake, subscribeShifts, takeAnswer } from "./taking.js";
 import { answerCallback, screen, send, tg } from "./telegram.js";
@@ -197,6 +197,7 @@ async function handle(update, env, ctx) {
   if (data.startsWith("postpay:")) return postPay(env, q);
   if (data.startsWith("postpaid:")) return postPaid(env, q);
   if (data.startsWith("postlater:")) return postLater(env, q);
+  if (data.startsWith("postedit:")) return postEdit(env, q);
   if (data.startsWith("postinv:") || data.startsWith("packinv:")) return askInvoice(env, q);
   if (data.startsWith("jobresume:") || data.startsWith("jobdrop:")) return resumeButton(env, q);
   if (data.startsWith("nudge:")) return nudgeButton(env, q);

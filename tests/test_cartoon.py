@@ -140,6 +140,31 @@ def test_chunks_keep_numbers_and_break_on_sentences():
     assert cartoon.spoken(f"платят 15{NBSP}500 и 800-ден") == "платят 15500 и 800-ден"
 
 
+@pytest.mark.parametrize("ep", cartoon.all_episodes())
+def test_upcoming_episodes_follow_reach_rules(ep):
+    """Охват по Instagram Agent Skill (Мирас 12.12): хук до 3 с, без приветствий, надпись до 6 слов, в конце одна
+    просьба, подпись с хука и хештеги последним абзацем. Сегодняшняя серия уже вышла или собирается — смотрим с завтра."""
+    tomorrow = (cartoon.datetime.now(cartoon.ASTANA) + cartoon.timedelta(days=1)).date().isoformat()
+    assert cartoon.reach(ep, tomorrow) == []
+
+
+def test_reach_notes(tmp_path, monkeypatch):
+    (tmp_path / "episodes").mkdir()
+    src = json.loads((ROOT / "content/cartoon/episodes/2026-12-09-do-zarplaty-mesyac.json").read_text("utf-8"))
+    src["shots"][0]["ru"].update(say="Привет! Сегодня расскажу, где найти работу с зарплатой {month:курьер} тенге.",
+                                 title="Где найти работу с хорошей зарплатой в Алматы")
+    src["shots"][-1]["ru"]["say"] = "Сохрани и отправь другу!"
+    src["caption"]["ru"] = "#работа #вакансии"
+    (tmp_path / "episodes" / "2030-01-02-x.json").write_text(json.dumps(src, ensure_ascii=False), "utf-8")
+    monkeypatch.setattr(cartoon, "HERE", tmp_path)
+    notes = [n for n in cartoon.reach("2030-01-02-x", "2030-01-01") if n.startswith("ru:")]
+    assert len(notes) == 5 and "сократите" in notes[0] and "приветствие" in notes[1], notes
+    assert "6 слов" in notes[2] and "отправить, сохранить" in notes[3] and "хештеги" in notes[4], notes
+    assert cartoon.reach("2030-01-02-x", "2030-01-03") == [], "вышедшие серии не смотрим"
+    assert cartoon.hook_secs("Курьер или повар — кто получает больше?", "ru") < cartoon.HOOK_MAX
+    assert cartoon.hook_secs("За смену {shift:повар} тенге", "ru") == cartoon.hook_secs("За смену 15 500 тенге", "ru")
+
+
 def test_today_and_next(monkeypatch, tmp_path):
     (tmp_path / "episodes").mkdir()
     for n in ("2030-01-02-a", "2030-01-04-b"):

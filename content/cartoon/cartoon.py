@@ -49,6 +49,15 @@ REQUIRED = {"hook": ("title",), "street": (), "bus": (), "phone": ("screen",), "
             "list": ("items",), "think": ("thought",), "win": ("badge",), "end": ("pill",)}
 MIN_SAMPLE = 8  # медиана только если вакансий с зарплатой не меньше
 FEATURE_GAP = 7  # дней: одна и та же функция vacante в мультике не чаще раза в неделю
+# Охват (правила Instagram Agent Skill, .claude/skills/cartoon-reach): хук — до 3 секунд, надпись — до 6 слов,
+# без приветствий и «в этом видео»; в конце одна просьба; подпись начинается с хука, хештеги — последним абзацем.
+HOOK_MAX = 3.0  # секунд от начала ролика до конца первой реплики
+CPS = {"ru": 17.0, "kk": 16.0}  # знаков в секунду у голосов SpeechKit (ermil и madi, скорость 1.1, замер 12.12)
+HOOK_WORDS = 6
+CAPTION_PREVIEW = 125  # столько знаков подписи Instagram показывает до «… ещё»
+HOOK_BANNED = re.compile(r"привет|здравствуй|в этом видео|до конца|досмотри|\bстоп\b|подпиш|сәлем|осы видео|соңына дейін|жазыл", re.I)
+ASKS = {r"\bотправь\b|\bперешли\b|жібер\b": "отправить", r"\bсохрани\b|сақта(п қой|\b)": "сохранить",
+        r"коммент|пікір": "комментарий", r"подпиш|жазыл": "подписаться"}  # жібер\b — не «жібердің»
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 SCHEDS = ("2/2", "5/2", "6/1")  # графики фильтра в приложении (app/src/feed.ts SCHEDS), плюс night — ночные
 NIGHT = re.compile(r"ноч|түн", re.I)
@@ -253,6 +262,39 @@ def repeats(ep_id: str, day: str | None = None) -> list[str]:
     return errs
 
 
+# ---------- охват ----------
+def hook_secs(say: str, lang: str) -> float:
+    """Сколько секунд займёт хук: вступление + текст по скорости голоса; число читается словами (~10 знаков)."""
+    text = re.sub(r"\{[^{}]+\}|\d+(?:[  ]\d{3})*", "x" * 10, plain(say))
+    return LEAD + len(text) / CPS[lang]
+
+
+def reach(ep_id: str, day: str | None = None) -> list[str]:
+    """Замечания по охвату (не ошибки: ролик всё равно соберётся). Серии раньше day уже вышли — их не смотрим."""
+    day = day or datetime.now(ASTANA).date().isoformat()
+    if ep_id[:10] < day:
+        return []
+    ep, notes = load(ep_id), []
+    for lang in LANGS:
+        sh = shots(ep, lang)
+        hook, end = sh[0], sh[-1]
+        say = " ".join(ln["say"] for ln in hook["lines"])
+        secs = hook_secs(say, lang)
+        if secs > HOOK_MAX:
+            notes.append(f"{lang}: хук «{plain(say)}» ~{secs:.1f} с — нужно до {HOOK_MAX:.0f} с, сократите")
+        if HOOK_BANNED.search(say) or HOOK_BANNED.search(str(hook.get("title", ""))):
+            notes.append(f"{lang}: в хуке приветствие или «досмотри/в этом видео» — начинайте сразу с сути")
+        if len(str(hook.get("title", "")).split()) > HOOK_WORDS:
+            notes.append(f"{lang}: надпись хука длиннее {HOOK_WORDS} слов")
+        asks = {v for ln in end["lines"] for k, v in ASKS.items() if re.search(k, ln["say"].lower())}
+        if len(asks) > 1:
+            notes.append(f"{lang}: в конце просьб {len(asks)} ({', '.join(sorted(asks))}) — оставьте одну")
+        body, _, tags = ep["caption"][lang].strip().rpartition("\n\n")
+        if "#" in body or not body.strip():
+            notes.append(f"{lang}: подпись начинается с хука (первые {CAPTION_PREVIEW} знаков видны до «… ещё»), хештеги — последним абзацем")
+    return notes
+
+
 # ---------- проверка ----------
 def check(ep_id: str, values: dict[str, str] | None = None) -> list[str]:
     """Ошибки серии (пустой список — всё хорошо). values — цифры из данных; None — подстановки не проверять."""
@@ -380,6 +422,8 @@ def build(ep_id: str, lang: str, out: Path, values: dict[str, str], stand_in: Pa
                 "turn": round(turn, 3), "end": res[-1]["t0"], "cover": round(min(res[0]["t1"] - 0.2, 1.2), 3),
                 "stand_in": bool(k)}
     (out / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False), "utf-8")
+    if res[0]["lines"] and res[0]["lines"][-1]["t1"] > HOOK_MAX and not k:
+        note("warning", f"{ep_id}-{lang}: хук звучит {res[0]['lines'][-1]['t1']:.1f} с — для охвата нужно до {HOOK_MAX:.0f} с")
     caption = fill(ep["caption"][lang], values, set())
     (out / "caption.txt").write_text(caption.strip() + "\n", "utf-8")
     return timeline
@@ -415,6 +459,8 @@ def main(argv: list[str] | None = None) -> int:
             errs = check(ep, values if args.data else None)
             for e in errs:
                 note("error", f"{ep}: {e}")
+            for w in reach(ep):
+                note("warning", f"{ep}: {w}")
             bad += bool(errs)
             print(f"{ep}: {'ошибок ' + str(len(errs)) if errs else 'ок'}")
         return 1 if bad else 0

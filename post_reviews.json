@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T13:58:04+00:00",
+ "updated_at": "2026-12-12T15:00:18+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -2290,14 +2290,6 @@
    "verdict": "reject",
    "at": "2026-11-16T10:56:53+00:00",
    "reason": "Реклама подборки каналов, не вакансия"
-  },
-  "vakansii_oskemen-9360": {
-   "verdict": "approve",
-   "at": "2026-11-16T10:56:53+00:00",
-   "fields": {
-    "title": "Техник-монтажник ВОЛС и кабельных систем",
-    "schedule": "5/2, 09:00–18:00"
-   }
   },
   "hh-139547809": {
    "verdict": "approve",
@@ -6667,19 +6659,6 @@
     ]
    }
   },
-  "astana_job_vakansii-131075": {
-   "verdict": "approve",
-   "at": "2026-11-25T03:57:24+00:00",
-   "fields": {
-    "title": "Официант, хостес, пекарь, повар",
-    "employer": "Ресторан «Grace»",
-    "schedule": "2/2, 08:30–20:30 или 11:00–23:30",
-    "perks": [
-     "Питание",
-     "Развозка"
-    ]
-   }
-  },
   "rabota_astanakz-31726": {
    "verdict": "approve",
    "at": "2026-11-25T03:57:24+00:00",
@@ -8342,15 +8321,6 @@
     "title": "Менеджер call-центра",
     "employer": "Romantic Pavlodar",
     "schedule": "2/2"
-   }
-  },
-  "hh-139885732": {
-   "verdict": "approve",
-   "at": "2026-11-26T13:12:43+00:00",
-   "fields": {
-    "employer": "Holiday Life",
-    "schedule": "5/2, по 6 часов",
-    "address": "пр. Нурсултана Назарбаева, 58"
    }
   },
   "hh-139887050": {
@@ -43002,6 +42972,198 @@
     "employer": "Магазин «Zarina»",
     "schedule": "5/2",
     "address": "ул. Осипенко, 1"
+   }
+  },
+  "rabota4shymkent-5080": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {}
+  },
+  "hh-140418090": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "employer": "ИП Саульский В. В.",
+    "schedule": "6/1, по 12 часов"
+   }
+  },
+  "rabota4karagandy-2614": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "employer": "Детсад «Алтын Мирас»",
+    "address": "ул. Сатыбалдина, 31А"
+   }
+  },
+  "rabota4karagandy-2607": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "title": "Мастер по корпусной мебели",
+    "address": "ул. Гоголя / Сатпаева"
+   }
+  },
+  "rabota4aktobe-2441": {
+   "verdict": "reject",
+   "at": "2026-12-12T15:00:18+00:00",
+   "reason": "Сомнительная зарплата: 600 000–650 000 ₸ неквалифицированному строительному рабочему, мало сведений"
+  },
+  "rabota4aktobe-2442": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "employer": "Реабцентр «Акбобек»",
+    "address": "ул. Ватутина, 1В"
+   }
+  },
+  "rabota4atyrau-2392": {
+   "verdict": "reject",
+   "at": "2026-12-12T15:00:18+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "rabotaaktau-144083": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "title": "Продавец-консультант (аквариумистика)",
+    "employer": "Магазин «Green»",
+    "schedule": "5/2, 09:00–19:00",
+    "address": "12 мкр",
+    "perks": []
+   }
+  },
+  "rabotaaktau-144078": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "title": "Повар горячего цеха",
+    "schedule": "5/2 или 6/1, 11:00–23:00, в пт–сб до 00:00"
+   }
+  },
+  "rabotaaktau-144072": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "title": "Блинщица-пекарь",
+    "schedule": "2/2, 07:30–15:30"
+   }
+  },
+  "rabotaaktau-144070": {
+   "verdict": "reject",
+   "at": "2026-12-12T15:00:18+00:00",
+   "reason": "Повтор: та же дәмхана без названия и адреса (мангальщик 15 000 ₸, 2/2, 10:00–03:00) вышла в канал 09.12 (rabotaaktau-143901)"
+  },
+  "rabotaaktau-144082": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "title": "Повар горячего цеха в кофейню",
+    "address": "18А мкр"
+   }
+  },
+  "rabotaaktau-144069": {
+   "verdict": "reject",
+   "at": "2026-12-12T15:00:18+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "rabotaaktau-144068": {
+   "verdict": "reject",
+   "at": "2026-12-12T15:00:18+00:00",
+   "reason": "Мало сведений: нет зарплаты, заведения и адреса"
+  },
+  "rabotaaktau-144073": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "title": "Официант, кассир, диджей",
+    "employer": "Ресторан «Айтан»",
+    "salary_min": null,
+    "salary_max": null,
+    "salary_period": null,
+    "schedule": "официант 09:00–21:00 или 21:00–09:00; кассир 2/2, 11:00–23:00",
+    "address": "16 мкр, 85"
+   }
+  },
+  "rabotaaktau-144077": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "employer": "Магазин «Qara Bala»"
+   }
+  },
+  "rabotaaktau-144075": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "schedule": "10:00–22:00 или 14:00–02:00"
+   }
+  },
+  "rabotaaktau-144086": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "title": "Продавец в самсовую",
+    "schedule": "ежедневно, 08:00–20:00",
+    "address": "21 мкр"
+   }
+  },
+  "rabota4pavlodar-2286": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "title": "Рабочий по обслуживанию зданий",
+    "employer": "Школа-лицей №8",
+    "address": "ул. Астана, 12"
+   }
+  },
+  "hh-140417295": {
+   "verdict": "reject",
+   "at": "2026-12-12T15:00:18+00:00",
+   "reason": "Вахтовый посёлок в селе имени Академика Алькея Маргулана, зарплаты нет (как сварщик Fonet)"
+  },
+  "rabota4kostanay-2750": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "employer": "Автомойка «Рако»",
+    "schedule": "18:00–00:00",
+    "address": "ул. Хакимжановой, 5/2"
+   }
+  },
+  "rabota4kostanay-2749": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "title": "Продавец живых ёлок",
+    "schedule": "10:00–21:00"
+   }
+  },
+  "rabota_uralsk-75016": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "schedule": "3/2, 13:00–15:00",
+    "address": "ул. Курмангазы, 171"
+   }
+  },
+  "hh-140418341": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "employer": "Fruitline",
+    "salary_min": 263000,
+    "salary_max": null,
+    "salary_period": "month",
+    "address": "ул. Чокана Валиханова"
+   }
+  },
+  "hh-140418337": {
+   "verdict": "approve",
+   "at": "2026-12-12T15:00:18+00:00",
+   "fields": {
+    "title": "Продавец-консультант электротоваров",
+    "employer": "ЭлектроLine",
+    "schedule": "6/1, по 8 часов"
    }
   }
  }

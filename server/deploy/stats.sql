@@ -349,16 +349,18 @@ FROM contact_clicks WHERE day BETWEEN '2026-11-05' AND '2026-11-25' AND source <
   -- 18.11 и 23.11 — обход роботом под видом браузера (до RobotGuard): в сравнении «до и после» эти дни не считаем
   AND day NOT IN ('2026-11-18', '2026-11-23') GROUP BY 1, 2 ORDER BY 1, 2;
 
-SELECT '--- неделя прямых кнопок под постами 03.12–09.12: Алматы tgt (WhatsApp/звонок + «С профилем») против Астаны tgc (одна кнопка в приложение) ---' AS '';
-SELECT 'кнопки связи' AS what, source, kind AS step, SUM(n) AS n FROM contact_clicks
-WHERE source IN ('tgt', 'tgc') AND day BETWEEN '2026-12-03' AND '2026-12-09' GROUP BY 1, 2, 3
+SELECT '--- прямые кнопки под постами 03.12–23.12 по неделям (1 — 03–09, 2 — 10–16, 3 — 17–23; 10.12 до вливания продления кнопок не было): Алматы tgt (WhatsApp/звонок + «С профилем») против Астаны tgc (одна кнопка в приложение) ---' AS '';
+SELECT 'кнопки связи' AS what, source, kind AS step,
+  CASE WHEN day <= '2026-12-09' THEN '1' WHEN day <= '2026-12-16' THEN '2' ELSE '3' END AS week, SUM(n) AS n FROM contact_clicks
+WHERE source IN ('tgt', 'tgc') AND day BETWEEN '2026-12-03' AND '2026-12-23' GROUP BY 1, 2, 3, 4
 UNION ALL
-SELECT 'приложение', source, step, SUM(n) FROM funnel_counts
-WHERE source IN ('tgt', 'tgc', 'tgtpf', 'tgcpf') AND day BETWEEN '2026-12-03' AND '2026-12-09' GROUP BY 1, 2, 3
+SELECT 'приложение', source, step, CASE WHEN day <= '2026-12-09' THEN '1' WHEN day <= '2026-12-16' THEN '2' ELSE '3' END, SUM(n)
+FROM funnel_counts WHERE source IN ('tgt', 'tgc', 'tgtpf', 'tgcpf') AND day BETWEEN '2026-12-03' AND '2026-12-23' GROUP BY 1, 2, 3, 4
 UNION ALL
-SELECT 'окно отклика', source, step, SUM(n) FROM apply_steps
-WHERE source IN ('tgt', 'tgc', 'tgtpf', 'tgcpf') AND day BETWEEN '2026-12-03' AND '2026-12-09' GROUP BY 1, 2, 3
-ORDER BY 1, 2, 4 DESC;
+SELECT 'окно отклика', source, step, CASE WHEN day <= '2026-12-09' THEN '1' WHEN day <= '2026-12-16' THEN '2' ELSE '3' END, SUM(n)
+FROM apply_steps WHERE source IN ('tgt', 'tgc', 'tgtpf', 'tgcpf') AND day BETWEEN '2026-12-03' AND '2026-12-23'
+  AND step IN ('open', 'opened', 'yes') GROUP BY 1, 2, 3, 4
+ORDER BY 1, 2, 3, 4;
 
 SELECT '--- опрос соискателей, волна 03.12–16.12 (server/src/survey.ts): ответы числами, тексты — только в админке ---' AS '';
 -- bot: один вопрос на человека по его этапу, answer пусто — ответил только словами (words — сколько написали словами).

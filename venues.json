@@ -21371,7 +21371,7 @@
   "checked_at": "2026-12-05T18:42:53+00:00",
   "website": "https://maslozamena.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001115201955",
-  "avatar_checked_at": "2026-12-05T18:42:54+00:00",
+  "avatar_checked_at": "2026-12-12T19:41:41+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -40003,6 +40003,13 @@
   ],
   "avatar": "36b707ac4d35900f.jpg",
   "avatar_source": "telegram"
+ },
+ "almaty:каримова": {
+  "name": "Каримова",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-12T19:41:40+00:00"
  },
  "almaty:карина": {
   "name": "Карина",

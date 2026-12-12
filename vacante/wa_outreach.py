@@ -39,7 +39,10 @@ MAX_VACANCIES = 3
 
 # В CRM под одним общим названием склеены разные фирмы: кабинет показал бы им чужие отклики (12-07)
 GENERIC = {"шаверма", "мико", "coffee boom", "саяхат", "аура", "jana post", "барс", "тойып ал", "сотрудники",
-           "работа", "вакансия", "ип", "тоо", "кафе", "ресторан", "магазин"}
+           "работа", "вакансия", "ип", "тоо", "кафе", "ресторан", "магазин", "записаться в офис"}
+# Кому писали не с этого WhatsApp (Telegram @manager_vacante) или кто уже платит: на сервере их чата нет.
+# Остальных, кому писали в декабре из WhatsApp Web, сервер знает (импорт 12-09) и сам не даст написать снова.
+OUTSIDE = {"cubanos", "ilp group", "bravos", "seventy", "lamaro", "la maro", "dodo pizza", "додо пицца"}
 
 
 def wa_phone(raw: str | None) -> str | None:
@@ -54,7 +57,7 @@ def mobile(v: dict) -> str | None:
     """Мобильный номер Казахстана из поста вакансии: сначала WhatsApp, потом телефон."""
     for raw in (v.get("whatsapp"), v.get("phone")):
         phone = wa_phone(raw)
-        if phone and re.fullmatch(r"77\d{9}", phone):
+        if phone and re.fullmatch(r"7(?:70\d|747|77\d)\d{7}", phone):  # мобильные коды, не городские 7172…
             return phone
     return None
 
@@ -114,7 +117,7 @@ def candidates(export: dict, skip_ids: set[str] = frozenset(), skip_names: set[s
         name = (e.get("name") or "").strip()
         key = e.get("cabinet")
         vacancies = by_employer.get(e["id"], [])
-        if not name or not key or norm(name) in GENERIC or norm(name) in blocked or known(name, skip_names):
+        if not name or not key or norm(name) in GENERIC or norm(name) in blocked or known(name, skip_names | OUTSIDE):
             continue
         if e.get("wa_chats"):  # у сервера уже есть чат WhatsApp с этим работодателем
             continue
@@ -204,11 +207,11 @@ def compose(c: dict, rng: random.Random, channels: dict[str, str | None] | None 
         lines.append(pick([
             "Ваша вакансия «{t}» ({w}) есть у нас на сайте: {u}",
             "Нашли у себя вашу вакансию «{t}» ({w}): {u}",
-            "Ваше объявление «{t}» ({w}) опубликовано у нас: {u}",
+            "Ваша вакансия «{t}» ({w}) опубликована у нас: {u}",
         ]).format(t=first["title"], w=where(first), u=f"{SITE}/v/{first['id']}/"))
     else:
         lines.append(pick(["Ваши вакансии есть у нас на сайте:", "Нашли у себя ваши вакансии:",
-                           "Ваши объявления опубликованы у нас:"]))
+                           "Ваши вакансии опубликованы у нас:"]))
         lines.append("\n".join(f"• «{v['title']}» ({where(v)}): {SITE}/v/{v['id']}/" for v in vs))
 
     calls = sum(int((v.get("by_kind") or {}).get("call", 0)) for v in vs)

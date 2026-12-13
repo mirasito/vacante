@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T16:57:31+00:00",
+ "updated_at": "2026-12-13T17:57:40+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -43892,6 +43892,58 @@
      "Ежедневная оплата"
     ]
    }
+  },
+  "almatyvacancies-11299": {
+   "verdict": "approve",
+   "at": "2026-12-13T17:57:40+00:00",
+   "fields": {
+    "title": "Пекарь, помощник пекаря, тестомес",
+    "salary_min": 13333,
+    "salary_max": null,
+    "salary_period": "day",
+    "schedule": "6/1, ночные смены, 20:00–07:00",
+    "perks": []
+   }
+  },
+  "almatyvacancies-11297": {
+   "verdict": "approve",
+   "at": "2026-12-13T17:57:40+00:00",
+   "fields": {
+    "title": "Кондитер",
+    "employer": null,
+    "salary_min": 180000,
+    "salary_max": 250000,
+    "salary_period": "month",
+    "schedule": "6/1, 08:00–18:00",
+    "address": "мкр. Айнабулак",
+    "perks": [
+     "Без опыта"
+    ]
+   }
+  },
+  "hh-140425149": {
+   "verdict": "reject",
+   "at": "2026-12-13T17:57:40+00:00",
+   "reason": "Офисные продажи: менеджер автосалона «стример», не рабочая специальность (как SAPA AUTO hh-140367231 11.12)"
+  },
+  "rabota4shymkent-5089": {
+   "verdict": "approve",
+   "at": "2026-12-13T17:57:40+00:00",
+   "fields": {
+    "title": "Водитель погрузчика",
+    "employer": "ИП «Автокомбинат 2030»",
+    "salary_min": 295000,
+    "salary_max": null,
+    "salary_period": "month",
+    "schedule": null,
+    "address": "ж/м Тассай, 337",
+    "perks": []
+   }
+  },
+  "rabota_v_aktobe-3044": {
+   "verdict": "reject",
+   "at": "2026-12-13T17:57:40+00:00",
+   "reason": "Мало сведений: нет зарплаты и заведения, адрес только район («Капитал Плаза»)"
   }
  }
 }

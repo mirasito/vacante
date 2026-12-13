@@ -1,39 +1,21 @@
 {
- "updated_at": "2026-12-13T19:26:51+00:00",
+ "updated_at": "2026-12-13T20:26:31+00:00",
  "vacancies": [
   {
-   "id": "rabota4almaty-7342",
-   "city": "almaty",
-   "title": "Посудомойщица",
-   "employer": null,
+   "id": "hh-140426025",
+   "city": "uralsk",
+   "title": "Рабочий (курьер на велосипеде)",
+   "employer": "Самокат (партнер сервиса ООО Ритм доставки)",
    "salary_min": null,
    "salary_max": null,
    "salary_period": null,
-   "schedule": "5/2",
-   "address": null,
-   "perks": [
-    "Ежедневная оплата"
-   ],
-   "category": "horeca",
-   "posted_at": "2026-12-13T17:41:03+00:00",
-   "source_url": "https://t.me/rabota4almaty/7342",
-   "text": "💼 Вакансии в Алматы\n\n• Посудамойщица — З/П: зарплата не указана\n График работы 5/2 оплата каждый день\n\n#Алматы #вакансия #ежедневная_оплата"
-  },
-  {
-   "id": "hh-140425620",
-   "city": "shymkent",
-   "title": "Продавец-консультант",
-   "employer": "Yumi_stek",
-   "salary_min": 380000,
-   "salary_max": null,
-   "salary_period": "month",
-   "schedule": "Другое, Другое",
-   "address": null,
+   "schedule": "6/1, 12 часов",
+   "address": "Тольятти",
    "perks": [],
-   "category": "retail",
-   "posted_at": "2026-12-13T17:43:23+00:00",
-   "source_url": "https://hh.kz/vacancy/140425620?tech_source=api",
-   "text": "Обязанности: Консультирование, обслуживание клиентов. Приветствие клиентов.\nТребования: Знание казахского и русского языка. Клиентоориентированность."
+   "category": "delivery",
+   "posted_at": "2026-12-13T19:36:21+00:00",
+   "source_url": "https://hh.kz/vacancy/140426025?tech_source=api",
+   "text": "Обязанности: Приезжай доставлять заказы клиентам Самоката и получай доход на карту."
   }
  ]
 }

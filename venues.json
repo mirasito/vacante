@@ -6967,6 +6967,22 @@
   "v": 3,
   "checked_at": "2026-10-31T14:43:47+00:00"
  },
+ "aktobe:киат лтд": {
+  "name": "Киат ЛТД",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-13T04:42:35+00:00",
+  "instagram": "kiat_ltd",
+  "website": "http://kiat.kz/",
+  "source": "https://2gis.kz/aktobe/firm/70000001053459257",
+  "avatar_checked_at": "2026-12-13T04:42:36+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "a247afd7c9d70dd1.jpg",
+  "avatar_source": "website"
+ },
  "aktobe:киреева а н": {
   "name": "Киреева А. Н.",
   "city": "aktobe",
@@ -7768,6 +7784,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T00:43:00+00:00"
+ },
+ "aktobe:центр развития дошкольников mir": {
+  "name": "Центр развития дошкольников Mir",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-13T04:42:35+00:00"
  },
  "aktobe:чaстный фонд благотворительный фонд жаңа ұрпақ 2025": {
   "name": "Чaстный фонд Благотворительный фонд Жаңа Ұрпақ 2025",
@@ -34329,7 +34352,7 @@
   "instagram": "lyubimaya.stom",
   "website": "https://lyubimaya.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000792594",
-  "avatar_checked_at": "2026-12-06T03:42:00+00:00",
+  "avatar_checked_at": "2026-12-13T04:42:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -45337,6 +45360,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T03:43:38+00:00"
+ },
+ "almaty:полежаев андрей валерьевич": {
+  "name": "Полежаев Андрей Валерьевич",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-13T04:42:35+00:00"
  },
  "almaty:полимерсбыт": {
   "name": "Полимерсбыт",
@@ -70816,6 +70846,13 @@
   "v": 3,
   "checked_at": "2026-11-07T03:44:24+00:00"
  },
+ "astana:жайлы диван": {
+  "name": "Жайлы Диван",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-13T04:42:35+00:00"
+ },
  "astana:жайык": {
   "name": "Жайык",
   "city": "astana",
@@ -94545,6 +94582,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T07:45:36+00:00"
+ },
+ "kostanay:turkish kebab house": {
+  "name": "Turkish kebab house",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-13T04:42:35+00:00",
+  "instagram": "turkish_kebab_house_kst",
+  "source": "https://2gis.kz/kostanaj/firm/70000001059754032"
  },
  "kostanay:tvin kazakhstan твин казахстан": {
   "name": "TVIN KAZAKHSTAN (ТВИН КАЗАХСТАН)",

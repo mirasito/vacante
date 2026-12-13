@@ -16767,6 +16767,13 @@
   "instagram": "flowersbox.kz",
   "source": "https://2gis.kz/almaty/firm/70000001044448854"
  },
+ "almaty:fly shine": {
+  "name": "Fly Shine",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-13T09:42:21+00:00"
+ },
  "almaty:food republic": {
   "name": "Food Republic",
   "city": "almaty",
@@ -42835,6 +42842,13 @@
   ],
   "avatar": "9566e78aafc0072b.jpg",
   "avatar_source": "telegram"
+ },
+ "almaty:мейрманова макпал солтанбековна": {
+  "name": "МЕЙРМАНОВА МАКПАЛ СОЛТАНБЕКОВНА",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-13T09:42:21+00:00"
  },
  "almaty:мекс стор mex store": {
   "name": "МЕКС СТОР(MEX STORE)",
@@ -90075,6 +90089,13 @@
   "v": 3,
   "checked_at": "2026-11-19T11:44:02+00:00"
  },
+ "karaganda:навин": {
+  "name": "ТОО Навин",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-13T09:42:21+00:00"
+ },
  "karaganda:народный банк казахстана": {
   "name": "Народный банк Казахстана",
   "city": "karaganda",
@@ -94633,6 +94654,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-13T15:43:30+00:00"
+ },
+ "kostanay:sushist_kostanay": {
+  "name": "sushist_kostanay",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-13T09:42:21+00:00"
  },
  "kostanay:sweet city": {
   "name": "Sweet City",
@@ -102013,6 +102041,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-12T10:42:18+00:00"
+ },
+ "pavlodar:стеблюкова": {
+  "name": "Стеблюкова",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-13T09:42:21+00:00"
  },
  "pavlodar:стекломир": {
   "name": "СтеклоМир",

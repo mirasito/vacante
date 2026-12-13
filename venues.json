@@ -4016,7 +4016,7 @@
   "instagram": "shashliki_ot_dyadi_gadima__",
   "website": "https://gadimaktau.kz/",
   "source": "https://2gis.kz/aktau/firm/70000001028576480",
-  "avatar_checked_at": "2026-12-06T19:41:57+00:00",
+  "avatar_checked_at": "2026-12-13T19:42:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -19349,7 +19349,7 @@
   "instagram": "innovodent.kz",
   "website": "https://innovodent.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001057240980",
-  "avatar_checked_at": "2026-12-06T19:41:57+00:00",
+  "avatar_checked_at": "2026-12-13T19:42:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -39028,7 +39028,7 @@
   "checked_at": "2026-11-01T16:42:40+00:00",
   "website": "https://zinagroup.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001074358688",
-  "avatar_checked_at": "2026-12-06T19:41:57+00:00",
+  "avatar_checked_at": "2026-12-13T19:42:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -42507,7 +42507,7 @@
   "instagram": "maria_clinic_almaty",
   "website": "http://mariaklinic.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001041179919",
-  "avatar_checked_at": "2026-12-06T18:42:34+00:00",
+  "avatar_checked_at": "2026-12-13T19:42:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -44079,6 +44079,13 @@
   ],
   "avatar": "dd46839f56bd27df.jpg",
   "avatar_source": "website"
+ },
+ "almaty:начальник охраны": {
+  "name": "Начальник Охраны",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-13T19:42:34+00:00"
  },
  "almaty:нео медикал": {
   "name": "Нео медикал",
@@ -54723,6 +54730,13 @@
   "instagram": "capitolcafe",
   "source": "https://2gis.kz/astana/firm/70000001019949712"
  },
+ "astana:caps lock": {
+  "name": "CAPS LOCK",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-13T19:42:34+00:00"
+ },
  "astana:carpetti": {
   "name": "Carpetti",
   "city": "astana",
@@ -64603,6 +64617,13 @@
   "avatar": "8ec0f50d9c2846c4.jpg",
   "avatar_source": "website"
  },
+ "astana:stamina group": {
+  "name": "STAMINA GROUP",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-13T19:42:34+00:00"
+ },
  "astana:standartstroy kz": {
   "name": "StandartStroy KZ",
   "city": "astana",
@@ -65052,7 +65073,7 @@
   "instagram": "tazazher_capital001",
   "website": "https://tazazher.kz/",
   "source": "https://2gis.kz/astana/firm/70000001090248194",
-  "avatar_checked_at": "2026-12-06T19:41:57+00:00",
+  "avatar_checked_at": "2026-12-13T19:42:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -111555,6 +111576,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T11:44:26+00:00"
+ },
+ "shymkent:yumi_stek": {
+  "name": "Yumi_stek",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-13T19:42:34+00:00",
+  "instagram": "yumi_stek",
+  "source": "https://2gis.kz/shymkent/firm/70000001096913951"
  },
  "shymkent:zharyq power": {
   "name": "ZHARYQ POWER",

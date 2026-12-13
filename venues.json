@@ -17357,7 +17357,7 @@
   "instagram": "genex.kz",
   "website": "http://genexe.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001090396286",
-  "avatar_checked_at": "2026-12-06T12:42:50+00:00",
+  "avatar_checked_at": "2026-12-13T13:42:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -20785,6 +20785,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-06T14:42:17+00:00"
+ },
+ "almaty:keenfort": {
+  "name": "KEENFORT",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-13T13:42:20+00:00",
+  "instagram": "keenfort",
+  "website": "https://keenfort.com/",
+  "source": "https://2gis.kz/almaty/firm/70000001116670956",
+  "avatar_checked_at": "2026-12-13T13:42:21+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:kelbar": {
   "name": "KELBAR",
@@ -78072,6 +78086,13 @@
    "website"
   ]
  },
+ "astana:тао": {
+  "name": "ТАО",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-13T13:42:20+00:00"
+ },
  "astana:таргенетика": {
   "name": "Таргенетика",
   "city": "astana",
@@ -78955,6 +78976,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-10T07:44:25+00:00"
+ },
+ "astana:тұлпар": {
+  "name": "Тұлпар",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-13T13:42:20+00:00"
  },
  "astana:тұрар": {
   "name": "Тұрар",
@@ -100500,6 +100528,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T10:44:27+00:00"
+ },
+ "pavlodar:антон распопов": {
+  "name": "Антон Распопов",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-13T13:42:20+00:00"
  },
  "pavlodar:арка пв": {
   "name": "АРКА-ПВ",

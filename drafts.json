@@ -134,6 +134,11 @@
    "date": "2026-12-12",
    "theme": "pay",
    "key": "Бариста"
+  },
+  {
+   "date": "2026-12-13",
+   "theme": "venue",
+   "key": "almaty:ресторан manana"
   }
  ]
 }

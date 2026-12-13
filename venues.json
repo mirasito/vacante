@@ -640,6 +640,15 @@
   "instagram": "gammadoro.aktau",
   "source": "https://2gis.kz/aktau/firm/70000001084004875"
  },
+ "aktau:ganami": {
+  "name": "Ganami",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-13T12:42:18+00:00",
+  "instagram": "ganami_aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001103443831"
+ },
  "aktau:garden 3": {
   "name": "Garden 3",
   "city": "aktau",
@@ -37979,6 +37988,13 @@
   "v": 3,
   "checked_at": "2026-11-24T08:44:32+00:00"
  },
+ "almaty:дос": {
+  "name": "ИП дос",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-13T12:42:18+00:00"
+ },
  "almaty:дос групп лимитед": {
   "name": "ДОС-Групп лимитед",
   "city": "almaty",
@@ -68025,7 +68041,7 @@
   "checked_at": "2026-12-06T11:42:58+00:00",
   "website": "http://www.loftpark.kz/",
   "source": "https://2gis.kz/astana/firm/70000001079848095",
-  "avatar_checked_at": "2026-12-06T11:42:59+00:00",
+  "avatar_checked_at": "2026-12-13T12:42:18+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -73708,6 +73724,13 @@
   "v": 3,
   "checked_at": "2026-11-09T18:44:06+00:00"
  },
+ "astana:максат": {
+  "name": "ИП Максат",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-13T12:42:18+00:00"
+ },
  "astana:максимальный размах corporation": {
   "name": "Максимальный размах corporation",
   "city": "astana",
@@ -75287,6 +75310,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:орта": {
+  "name": "ОРТА",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-13T12:42:18+00:00",
+  "instagram": "orta_astana",
+  "source": "https://2gis.kz/astana/firm/70000001117238493"
  },
  "astana:орынбай": {
   "name": "Орынбай",
@@ -84823,6 +84855,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-29T04:44:51+00:00"
+ },
+ "atyrau:хрулев игорь": {
+  "name": "ХРУЛЁВ ИГОРЬ",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-13T12:42:18+00:00"
  },
  "atyrau:центр подготовки aiplus": {
   "name": "Центр подготовки (AIPLUS)",
@@ -106889,6 +106928,15 @@
   "v": 3,
   "checked_at": "2026-12-03T00:44:35+00:00"
  },
+ "semey:жануя": {
+  "name": "Жануя",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-13T12:42:18+00:00",
+  "instagram": "januya_semey",
+  "source": "https://2gis.kz/semej/firm/70000001104063603"
+ },
  "semey:жанұя": {
   "name": "ЖАНҰЯ",
   "city": "semey",
@@ -115819,6 +115867,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-03T17:44:34+00:00"
+ },
+ "taraz:залиний": {
+  "name": "Залиний",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-13T12:42:18+00:00"
  },
  "taraz:зауытбекқызы балжан": {
   "name": "Зауытбекқызы Балжан",

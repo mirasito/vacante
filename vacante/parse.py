@@ -376,12 +376,31 @@ ABROAD = re.compile(
 # командировки: работодатель тогда в Казахстане
 _ABROAD_IN = re.compile(r"(?:(?<![а-я])(?:в|во|на|по)\s+|\(\s*)" + _ABROAD_PLACE + r"|(?:түркия|корея|ресей|дубай|польша|еуропа)(?:ға|ге|да|де|та|те|ға)\b")
 _RUBLES = re.compile(r"\d\s*(?:₽|руб(?:\.|л\w*|\b))")  # зарплата в рублях — работа в России
-_TRAVEL_JOB = re.compile(r"командировк|іссапар|международ|дальнобой|рейс|грузоперевоз|перевозк|экспедитор|логист")
+_TRAVEL_JOB = re.compile(
+    r"командировк|іссапар|международ|дальнобой|рейс|грузоперевоз|перевозк|экспедитор|логист|"
+    # Грузовики дальних рейсов: «водитель на трал в Китай», «на фуру в Европу»
+    r"(?<![а-я])трал(?![а-я])|(?<![а-я])фур(?:а|у|ы|е|ой|ах)?(?![а-я])|тягач|рефр[иеэ]жератор|автоцистерн"
+)
+# Водитель-международник с маршрутом через Казахстан: «Маршрут: Шымкент (Казахстан) — Навои (Узбекистан)»,
+# «Направление Казахстан-Европа-Казахстан», «Выезды по Казахстану и России». Работодатель в Казахстане, а виза
+# и страна в маршруте — часть рейса. Работа водителем внутри другой страны («самосвалы, направление РФ»,
+# «вахта в России», рубли) так и остаётся за границей
+_DRIVER = re.compile(r"водител|дальнобой|жүргізуші")
+_KZ_ROUTE = re.compile(r"казахстан\w*\)?\s*[-–—]|[-–—]\s*казахстан|по казахстану и\b")
+_ABROAD_STAY = re.compile(r"вахт\w*?\s*(?:в\s+|по\s+)?росси|рабоч\w* виз")
+
+
+def _intl_driver(low: str) -> bool:
+    return bool(_DRIVER.search(low) and _KZ_ROUTE.search(low) and not _ABROAD_STAY.search(low))
 
 
 def works_abroad(low: str) -> bool:
     """Вакансия с работой за пределами Казахстана (текст уже в нижнем регистре)."""
-    return bool(ABROAD.search(low) or _RUBLES.search(low) or (_ABROAD_IN.search(low) and not _TRAVEL_JOB.search(low)))
+    if _RUBLES.search(low):
+        return True
+    if _intl_driver(low):
+        return False
+    return bool(ABROAD.search(low) or (_ABROAD_IN.search(low) and not _TRAVEL_JOB.search(low)))
 # «Аренда» в условиях работы или в описании компании: уборка квартир посуточной аренды, аренда жилья
 # или байка за счёт компании, «компания по аренде прицепов». Это не объявление о сдаче
 _RENT_IN_JOB = re.compile(
@@ -857,15 +876,30 @@ _ADDRESS_LABEL = re.compile(
     r"(?im)^[^\w\n]*(?:адрес\w*|мекенжай\w*|место работы|локаци\w*)(?:[ \t][^:\n]{1,30})?[ \t]*[:.\-–—][ \t]*(.*)$"
 )
 _PIN_LINE = re.compile(r"(?m)^[ \t]*📍[ \t]*(.+)$")
-_INLINE_LABEL = re.compile(r"(?i)^(?:[^:\d\n]{0,25}?\b(?:место(?: работы)?|мекенжай\w*|район|локаци\w*)\s*:|.{0,40}?по адресу\s*:?)\s*")
-_NOT_PLACE = re.compile(r"(?i)график|зарплат|з/п|оплат|опыт|требован|обязанност|точ(?:ек|ки)\b|по (?:всему )?город|ближайш|филиал|@|почт")
+# Подпись перед адресом в строке «📍 …»: «Место/Места работы:», «Место работы Ростовская 50», «Жұмыс орны:», «Город:»
+_INLINE_LABEL = re.compile(
+    r"(?i)^(?:[^:\d\n]{0,25}?\b(?:мест[оа](?: работы)?|мекенжай\w*|район|локаци\w*|жұмыс орн\w*|город)\s*:|"
+    r"мест[оа] работы\s+|.{0,40}?по адресу\s*:?)\s*"
+)
+# Пометки в конце адреса: «ул. Толе Би, 189 (место работы)», «6А-14/2 (2ГИС-те бар)» — «есть в 2ГИС»
+_ADDRESS_NOTE = re.compile(r"(?i)\s*\((?:место работы|2\s*(?:гис|gis)\W?те бар)\)")
+_NOT_PLACE = re.compile(
+    r"(?i)график|зарплат|з/п|оплат|опыт|требован|обязанност|точ(?:ек|ки)\b|по (?:всему )?город|ближайш|филиал|@|почт|"
+    r"кестес|уақыт"  # «Жұмыс кестесі 5/2», «жұмыс уақыты 2/2» — график по-казахски
+)
 _PLACE_WORD = re.compile(
     r"(?i)\d|\bул\b|улиц|проспект|\bпр\b|переул|мкр|микрорайон|\b(?:жк|трц|трк|тц|тд|бц)\b|көше|даңғыл|район|берег|рынок|базар"
 )
 _CITY_NAMES = "|".join(name for name, _ in CITIES.values()) + "|нур-султан"
-_CITY_PREFIX = re.compile(rf"(?i)^(?:(?:г\.\s*|город\s+)(?:{_CITY_NAMES})\b|(?:{_CITY_NAMES})(?=\s*[,(]|\s*$))[\s,]*")
+# «г. Алматы», «г.КОСТАНАЙ», «Г Шымкент», «Город: Астана», «Алматы,»; по-казахски «Орал қаласы», «Астана қ.»
+_CITY_PREFIX = re.compile(
+    rf"(?i)^(?:(?:г\.\s*|г\s+|город\s*:?\s*)(?:{_CITY_NAMES})\b|(?:{_CITY_NAMES})(?=\s*[,(]|\s*$)|"
+    r"[^\W\d_]+(?:-[^\W\d_]+)?\s+қ(?:аласы(?![^\W\d_])|\.))[\s,]*"
+)
 _CITY_SUFFIX = re.compile(rf"(?i),\s*(?:г\.?\s*)?(?:{_CITY_NAMES})\s*$")
 _DISTRICT_PREFIX = re.compile(r"^[А-ЯЁ][а-яё]+ский район,\s*(?=\S)")
+# Адрес в Актау без слов: микрорайон-дом(/квартира) — «16-43», «18А-10», «17-23/1», «6А-14/2»
+_MKR_HOUSE = re.compile(r"(?i)\d{1,2}[а-яa-z]?\s?[-–]\s?\d{1,3}[а-яa-z]?(?:/\d{1,3})?")
 
 
 def _shorten(text: str, limit: int) -> str:
@@ -885,13 +919,15 @@ def detect_address(text: str) -> str | None:
     else:
         pins = (_INLINE_LABEL.sub("", p[1].strip()) for p in _PIN_LINE.finditer(text))
         line = next((p for p in pins if _PLACE_WORD.search(p) and not _NOT_PLACE.search(p)), "")
-    line = re.split(r";|\s/\s", line)[0]
+    line = _ADDRESS_NOTE.sub("", re.split(r";|\s/\s", line)[0])
     line = re.sub(r"^[^\w«\"(]+", "", line).strip(" \t.,:")
     line = _CITY_SUFFIX.sub("", _CITY_PREFIX.sub("", line))
     if line.startswith("(") and line.endswith(")"):
         line = line[1:-1].strip()
-    line = _DISTRICT_PREFIX.sub("", line).strip(" .,")
-    if _NOT_PLACE.search(line) or not _PLACE_WORD.search(line) or not re.search(r"[^\W\d_]{3}", line):
+    # Лента poiskraboty: «Алматы, Медеуский район, г. Алматы, мкр. Атырау 159/8» — город ещё раз после района
+    line = _CITY_PREFIX.sub("", _DISTRICT_PREFIX.sub("", line)).strip(" .,")
+    if _NOT_PLACE.search(line) or not _PLACE_WORD.search(line) or (
+            not re.search(r"[^\W\d_]{3}", line) and not _MKR_HOUSE.fullmatch(line)):
         return None
     return _shorten(line, 70)
 
@@ -949,9 +985,8 @@ def explain(post: RawPost) -> tuple[Vacancy | None, str | None]:
     if works_abroad(low):
         return None, "abroad"
     city = detect_city(post.text, post.default_city)
-    if FOREIGN.search(_FOREIGN_NOT_PLACE.sub(" ", low)) and city == post.default_city and not any(
-        re.search(rx, low) for _, rx in CITIES.values()
-    ):
+    if FOREIGN.search(_FOREIGN_NOT_PLACE.sub(" ", low)) and city == post.default_city and not _intl_driver(low) \
+            and not any(re.search(rx, low) for _, rx in CITIES.values()):
         return None, "foreign"
     title = ", ".join(t for t, _ in titles[:3])
     salary_min, salary_max, period = parse_salary(post.text)

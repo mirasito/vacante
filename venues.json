@@ -17252,6 +17252,13 @@
   "v": 3,
   "checked_at": "2026-11-07T13:43:51+00:00"
  },
+ "almaty:garaj service": {
+  "name": "Garaj Service",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-13T15:42:25+00:00"
+ },
  "almaty:garden parkinn": {
   "name": "Garden Parkinn",
   "city": "almaty",
@@ -64108,6 +64115,13 @@
   "checked_at": "2026-10-31T05:43:11+00:00",
   "instagram": "shejire_astana",
   "source": "https://2gis.kz/astana/firm/70000001118760535"
+ },
+ "astana:shelter 33": {
+  "name": "Shelter 33",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-13T15:42:25+00:00"
  },
  "astana:sheraton astana hotel": {
   "name": "Sheraton Astana Hotel",
@@ -122970,6 +122984,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-04T06:44:59+00:00"
+ },
+ "ust-kamenogorsk:кутюрина": {
+  "name": "Кутюрина",
+  "city": "ust-kamenogorsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-13T15:42:25+00:00"
  },
  "ust-kamenogorsk:кц костанай контакт центр 1010 тм": {
   "name": "КЦ Костанай (Контакт центр 1010 ТМ)",

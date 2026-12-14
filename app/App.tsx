@@ -471,6 +471,7 @@ function Main() {
     else if (reliabilityOpen) setReliabilityOpen(false);
     else if (booking) setBooking(null);
     else if (tab === 'chats' && chat) setChat(null);
+    else if (tab === 'chats') setTab('applications');
     else if (filtersOpen) setFiltersOpen(false);
     else if (settingsOpen) setSettingsOpen(false);
     else if (pendingApply) setPendingApply(null);
@@ -1301,6 +1302,16 @@ function Main() {
           extra={
             tracker === 'server' ? (
               <View style={styles.extra}>
+                {/* Переписка с работодателями: только когда она есть */}
+                {unread || (apps ?? []).some((a) => (a.messages ?? 0) > 0) ? (
+                  <Button
+                    c={c}
+                    ghost={!unread}
+                    icon="chat"
+                    label={unread ? `${V[lang].chats} · ${unread}` : V[lang].chats}
+                    onPress={() => setTab('chats')}
+                  />
+                ) : null}
                 <ReliabilityCard c={c} lang={lang} data={reliability} onOpen={() => setReliabilityOpen(true)} />
                 <Button c={c} ghost icon="user" label={V[lang].invite} onPress={() => setInviteOpen(true)} />
               </View>
@@ -1391,15 +1402,17 @@ function Main() {
 
       <View ref={tabsRef} style={[styles.tabs, { borderColor: c.line, backgroundColor: c.card }]} role="tablist" {...focusTarget}>
         <Tab c={c} active={tab === 'feed'} icon="pin" label={t('feed')} onPress={() => setTab('feed')} />
+        {/* «Чаты» не отдельной вкладкой, а внутри «Мои» (разбор UX 14.12: с 01.12 работодатели написали 1 сообщение).
+            Новое сообщение видно красным значком на «Мои» */}
         <Tab
           c={c}
-          active={tab === 'applications'}
+          active={tab === 'applications' || tab === 'chats'}
           icon="calendar"
           label={A[lang].tab}
-          badge={trackerItems?.length}
+          badge={unread || trackerItems?.length}
+          alert={!!unread}
           onPress={() => setTab('applications')}
         />
-        <Tab c={c} active={tab === 'chats'} icon="chat" label={V[lang].chats} badge={unread} alert onPress={() => setTab('chats')} />
         <Tab c={c} active={tab === 'profile'} icon="user" label={P[lang].tab} onPress={() => setTab('profile')} />
       </View>
 

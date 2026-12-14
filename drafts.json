@@ -139,6 +139,11 @@
    "date": "2026-12-13",
    "theme": "venue",
    "key": "almaty:ресторан manana"
+  },
+  {
+   "date": "2026-12-14",
+   "theme": "tip",
+   "key": "whatsapp"
   }
  ]
 }

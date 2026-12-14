@@ -2,6 +2,7 @@
 // работодатель подтверждает, бот напоминает о смене, а после неё спрашивает, кто пришёл.
 // Из отметок «Пришёл» складывается надёжность соискателя: её видит следующий работодатель.
 // Здесь только тексты, даты и разбор ответов, без сети и базы, чтобы всё проверялось тестами.
+import { COMPANY, PRIVATE_PERSON } from "./company.js";
 import { cardDetails, DETAILS_MAX } from "./details.js";
 import { esc } from "./employer.js";
 import options from "./options.json" with { type: "json" };
@@ -61,7 +62,6 @@ export function scheduleText(j) {
 export const SHIFT_STEPS = [
   { field: "city", ask: "В каком городе смена?" },
   { field: "title", ask: "Кто нужен? Например «Официант», «Грузчик» или «Помощник повара».", max: 80 },
-  { field: "company", ask: "Как называется заведение или компания?", max: 80 },
   { field: "shift_date", ask: "Когда смена?" },
   { field: "shift_start", ask: "Во сколько начало и конец? Например «10:00–22:00» или «с 9 до 18».", max: 40 },
   { field: "salary", ask: "Сколько платите за смену? Например «12 000 ₸ за смену, оплата в конце дня».", max: 80 },
@@ -73,6 +73,8 @@ export const SHIFT_STEPS = [
     max: DETAILS_MAX,
     optional: true,
   },
+  // Копия: по самому объекту вопроса employer.js узнаёт, из какой он анкеты («Вопрос 9 из 9»)
+  { ...COMPANY },
 ];
 
 export const shiftIntro = (price = 0) =>
@@ -105,7 +107,7 @@ export function shiftCard(j, now = new Date()) {
   const place = [CITY[j.city] || "Казахстан", j.address].filter(Boolean).join(", ");
   const lines = [
     `⚡ <b>Смена: ${esc(j.title)}</b>`,
-    `🏢 ${esc(j.company)}`,
+    `🏢 ${esc(j.company || PRIVATE_PERSON)}`,
     `📅 ${esc(when(j, now))}`,
     `📍 ${esc(place)}`,
     `💰 <b>${esc(j.salary)}</b>`,

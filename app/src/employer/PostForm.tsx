@@ -54,7 +54,8 @@ const T = {
     jobTitle: 'Кого ищете',
     jobTitleHint: 'Например, «Официант» или «Повар, помощник повара»',
     company: 'Заведение или компания',
-    companyHint: 'Например, кафе «Арман»',
+    companyHint: 'Например, кафе «Арман». Нанимаете для себя — оставьте пустым',
+    privatePerson: 'Частное лицо',
     salary: 'Зарплата',
     salaryHint: 'Например, 250 000 ₸ в месяц или 12 000 ₸ за смену',
     schedule: 'График',
@@ -134,7 +135,8 @@ const T = {
     jobTitle: 'Кім керек',
     jobTitleHint: 'Мысалы, «Даяшы» немесе «Аспаз, аспаз көмекшісі»',
     company: 'Мекеме немесе компания',
-    companyHint: 'Мысалы, «Арман» кафесі',
+    companyHint: 'Мысалы, «Арман» кафесі. Өзіңізге іздесеңіз — бос қалдырыңыз',
+    privatePerson: 'Жеке тұлға',
     salary: 'Жалақы',
     salaryHint: 'Мысалы, айына 250 000 ₸ немесе ауысымына 12 000 ₸',
     schedule: 'Кесте',
@@ -201,8 +203,9 @@ const DETAILS_MAX = 4096;
 const DETAILS_SHORT = 1000;
 const FILE_ACCEPT = 'image/*,.pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain';
 
-const FIELD_ORDER: (keyof PostFields)[] = ['title', 'company', 'salary', 'schedule', 'address', 'details'];
-const REQUIRED: (keyof PostFields)[] = ['city', 'title', 'company', 'salary'];
+// «Компания» последней и необязательной, как в боте (разбор UX 14.12: на ней бросали анкету); пусто — «Частное лицо»
+const FIELD_ORDER: (keyof PostFields)[] = ['title', 'salary', 'schedule', 'address', 'details', 'company'];
+const REQUIRED: (keyof PostFields)[] = ['city', 'title', 'salary'];
 
 export function PostForm(props: {
   c: Colors;
@@ -664,7 +667,7 @@ export function PostForm(props: {
         <Text style={[s.sec, { color: c.quiet }]}>{t.checkTitle}</Text>
         <View style={[s.card, { borderColor: c.line, backgroundColor: c.card }]}>
           <Text style={[s.cardTitle, { color: c.ink }]}>{fields.title}</Text>
-          <Text style={[s.cardCompany, { color: c.accent }]}>{fields.company}</Text>
+          <Text style={[s.cardCompany, { color: c.accent }]}>{fields.company.trim() || t.privatePerson}</Text>
           <Text style={[s.small, { color: c.quiet }]}>📍 {[cityName, fields.address].filter(Boolean).join(', ')}</Text>
           <Text style={[s.strong, { color: c.ink }]}>💰 {fields.salary}</Text>
           {fields.schedule ? <Text style={[s.small, { color: c.ink }]}>🕒 {fields.schedule}</Text> : null}

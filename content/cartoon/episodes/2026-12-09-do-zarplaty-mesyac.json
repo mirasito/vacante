@@ -4,6 +4,8 @@
   "kk": "Жалақыға дейін әлі бір ай"
  },
  "about": "Смены: оплата за смену (salary_period day), медианы по вакансиям vacante на день сборки. Не обещаем выплату в тот же день.",
+ "topic": "dengi-do-zarplaty",
+ "feature": "smeny",
  "shots": [
   {
    "scene": "hook",

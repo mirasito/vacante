@@ -560,6 +560,64 @@ test("«Работодатель ответил?» через сутки пос�
   assert.equal((await api("GET", `/me/applications/${b}`, undefined, kk)).stage, "invited");
 });
 
+test("«Работодатель молчит»: через сутки три похожие вакансии с номером в объявлении вместо вопроса", async () => {
+  const at = (day: string, time: string) => new Date(local(day, time)).toISOString();
+  const wa = { contact: ["whatsapp", "phone"] };
+  const city = [
+    // Тот же работодатель, что молчит, без номера (hh.kz), старше недели и уже в откликах — мимо
+    { id: "almatyrabota1-11", title: "Бариста", employer: "Кафе «Зерно»", posted_at: at("2026-11-04", "08:00"), ...wa },
+    { id: "hh-12", title: "Бариста", employer: "Кофе Хаус", posted_at: at("2026-11-04", "09:00") },
+    { id: "almatyrabota1-13", title: "Бариста", employer: "Старая", posted_at: at("2026-10-20", "09:00"), ...wa },
+    { id: "almatyrabota1-14", title: "Бариста", employer: "Уже есть", posted_at: at("2026-11-04", "10:00"), ...wa },
+    { id: "almatyrabota1-15", title: "Бариста, Официант", employer: "Кафе Б", pay: "8 000 ₸/смена", posted_at: at("2026-11-04", "12:00"), ...wa },
+    { id: "almatyrabota1-16", title: "Бариста", employer: "Кофейня А", posted_at: at("2026-11-04", "15:00"), contact: ["phone"] },
+    { id: "almatyrabota1-17", title: "Повар", employer: "Столовая", posted_at: at("2026-11-04", "16:00"), ...wa },
+    { id: "almatyrabota1-18", title: "Бариста", employer: "Кофейня В", posted_at: at("2026-11-04", "11:00"), ...wa },
+    { id: "almatyrabota1-19", title: "Бариста", employer: "Кофейня Г", posted_at: at("2026-11-04", "07:00"), ...wa },
+  ];
+  const fetcher = (async (url: string | URL) =>
+    String(url) === "https://vacante.kz/app/data/almaty.json"
+      ? Response.json({ city: "almaty", vacancies: city })
+      : new Response("not found", { status: 404 })) as typeof fetch;
+  await setup(undefined, fetcher);
+  await createProfile();
+  const a = await application(1, { stage: "sent", method: "whatsapp" }, AIGERIM, { title: "Бариста" });
+  await api("POST", "/me/applications", { vacancy: vacancy(2, { id: "almatyrabota1-14", title: "Бариста" }) });
+
+  const [msg, digest, ...rest] = await run(local("2026-11-05", "11:00"));
+  assert.deepEqual(rest, []);
+  // Подборка в тот же час их не повторяет: новых, кроме них, нет, остаётся «В «Мои» ждёт отклика»
+  assert.equal(digest?.body.text, "📋 В «Мои» 1 вакансия ждёт отклика: откликнуться можно в два касания.");
+  assert.equal(
+    msg?.body.text,
+    "⏳ По отклику «Бариста» (Кафе «Зерно») пока тишина? Многие отвечают через день-два. Чтобы не ждать впустую, вот " +
+      "3 похожие вакансии с номером прямо в объявлении: нажмите, и окно отклика откроется сразу.\n\n" +
+      "• Бариста · Кофейня А\n• Бариста, Официант · Кафе Б · 8 000 ₸/смена\n• Бариста · Кофейня В",
+  );
+  assert.deepEqual(
+    buttons(msg!).map((b) => b.text),
+    ["Бариста · Кофейня А", "Бариста, Официант · Кафе Б", "Бариста · Кофейня В", "🎉 Меня уже пригласили", "🔕 Не присылать такие"],
+  );
+  // Кнопка сразу на окно отклика, с меткой «sim»
+  assert.equal(buttons(msg!)[0]!.web_app!.url, "https://vacante.kz/app/?tgWebAppStartParam=ssim_a_almaty_almatyrabota1-16");
+  // Какие вакансии ушли, записано: по ним статистика считает отклики
+  assert.equal(
+    (s.db.prepare("SELECT text FROM reminders WHERE key LIKE 'answer_day1:%'").get() as { text: string }).text,
+    "similar:almatyrabota1-16,almatyrabota1-15,almatyrabota1-18",
+  );
+  await press(msg!, callbackOf(msg!, "invited"));
+  assert.equal((await api("GET", `/me/applications/${a}`)).stage, "invited");
+
+  // Похожих нет (лента без номеров) — прежний вопрос
+  for (const v of city) delete (v as { contact?: string[] }).contact;
+  const kk = { id: 7003, first_name: "Ерлан", language_code: "kk" };
+  clock = NOW;
+  await createProfile(kk, "kk");
+  await application(3, { stage: "sent", method: "telegram" }, kk, { title: "Бариста" });
+  const [ask] = await run(local("2026-11-05", "12:00"));
+  assert.match(String(ask?.body.text), /^❓ .*жұмыс беруші жауап берді ме\?/);
+});
+
 /**
  * Лента приложения vacante.kz/app/data: город и файл профессии «Бариста», остальное 404. В ленте только то,
  * что уже вышло к часу теста, как на сайте. hh-5 — вакансия с Про (top), если не сказано иначе.

@@ -8,7 +8,7 @@
 import type { Ctx } from "./app.ts";
 import { ensureLink, getApplication, patchApplication, weekNumbers, type ApplicationRow, type Method, type Stage } from "./applications.ts";
 import { fetchPostContacts, POST_URL, type PostContacts } from "./contacts.ts";
-import { cityFeed, distanceTo, NEAR_KM, pickNew, SHOW, type FeedItem, type Picked } from "./digest.ts";
+import { cityFeed, distanceTo, NEAR_KM, pickNew, pickSimilar, rolesOf, SHOW, SIMILAR, type FeedItem, type Picked } from "./digest.ts";
 import type { TgCallback } from "./internal.ts";
 import type { Lang } from "./labels.ts";
 import {
@@ -73,6 +73,11 @@ const T = {
     answerCheck: (title: string, who: string) =>
       `❓ Работодатель ответил на отклик «${title}»${who}? Пригласили — отметьте, и Vacante напомнит о собеседовании.`,
     notYetAnswer: "Пока нет",
+    silent: (n: number, title: string, who: string) =>
+      `⏳ По отклику «${title}»${who} пока тишина? Многие отвечают через день-два. Чтобы не ждать впустую, вот ` +
+      `${n} ${plural(n, "похожая вакансия", "похожие вакансии", "похожих вакансий")} с номером прямо в объявлении: ` +
+      "нажмите, и окно отклика откроется сразу.",
+    silentInvited: "🎉 Меня уже пригласили",
     contactCheck: (how: string, title: string, who: string) =>
       `📨 Вы ${how} по вакансии «${title}»${who}. Удалось связаться с работодателем?`,
     tried: {
@@ -270,6 +275,10 @@ const T = {
     answerCheck: (title: string, who: string) =>
       `❓ «${title}»${who} өтінімі бойынша жұмыс беруші жауап берді ме? Шақырса, белгілеңіз: Vacante сұхбат туралы еске салады.`,
     notYetAnswer: "Әзірге жоқ",
+    silent: (n: number, title: string, who: string) =>
+      `⏳ «${title}»${who} өтінімі бойынша әзірге үнсіз бе? Көбі бір-екі күннен кейін жауап береді. Бекер күтпеу үшін ` +
+      `хабарландыруда нөмірі бар ${n} ұқсас бос орын: басыңыз, өтінім терезесі бірден ашылады.`,
+    silentInvited: "🎉 Мені шақырып қойды",
     contactCheck: (how: string, title: string, who: string) =>
       `📨 «${title}»${who} бос орны бойынша ${how}. Жұмыс берушімен байланыса алдыңыз ба?`,
     tried: {
@@ -556,10 +565,16 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
       key: string;
     }[]
   ).map((h) => h.key.slice(HOT_KEY.length));
+  // Ушедшие в «Работодатель молчит» тоже не повторяем: в одном проходе оно идёт раньше подборки
+  const similar = (
+    db
+      .prepare("SELECT text FROM reminders WHERE seeker_id = ? AND kind = 'status_check' AND sent_at IS NOT NULL AND text LIKE ?")
+      .all(r.seeker_id, `${SIMILAR_MARK}%`) as { text: string }[]
+  ).flatMap((x) => x.text.slice(SIMILAR_MARK.length).split(","));
   let picked: Picked[] = [];
   try {
     const feed = await cityFeed(deps.fetch, deps.config.siteUrl, profile.city, profile.roles, now);
-    picked = pickNew(feed, { roles: profile.roles, since, home: profile.home, skip: new Set([...apps.map((a) => a.vacancy_id), ...hot]) });
+    picked = pickNew(feed, { roles: profile.roles, since, home: profile.home, skip: new Set([...apps.map((a) => a.vacancy_id), ...hot, ...similar]) });
     // Самая свежая вакансия ленты — граница для следующей подборки. Пишется и до отправки: берётся только у отправленных
     const newest = Math.min(now, feed.reduce((m, v) => Math.max(m, Date.parse(v.posted_at) || 0), since));
     db.prepare("UPDATE reminders SET feed_until = ? WHERE id = ?").run(new Date(newest).toISOString(), r.id);
@@ -599,6 +614,59 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
   else if (opened) keyboard.push([{ text: t.digestOften, callback_data: cb(r, "often") }]);
   keyboard.push([{ text: t.digestOff, callback_data: cb(r, "off") }]);
   return { text: lines.join("\n"), keyboard };
+}
+
+/** Отметка в reminders.text у «Работодатель молчит»: какие вакансии ушли, по ним статистика считает отклики. */
+export const SIMILAR_MARK = "similar:";
+
+/**
+ * «Работодатель молчит» через сутки после отклика: вместо вопроса «Работодатель ответил?» (на него за две недели
+ * ответили 7 из 68) три похожие вакансии с номером прямо в объявлении и кнопки сразу на окно отклика.
+ * Похожих нет или лента не открылась — null, и уходит прежний вопрос.
+ */
+async function silentMessage(deps: BotDeps, r: ReminderRow, a: ApplicationRow, t: Texts, lang: Lang, now: number): Promise<Message | null> {
+  const profile = getProfile(deps.db, r.seeker_id);
+  const city = a.city || profile?.city;
+  if (!city) return null;
+  // Сначала та же профессия, что в отклике, остальное — по профессиям из профиля: у вакансии из бота название
+  // своими словами («Продавец-консультант в бутик») и с профессиями ленты может не совпасть
+  const own = rolesOf(a.title);
+  const mine = profile?.roles ?? [];
+  const skip = new Set(
+    (deps.db.prepare("SELECT vacancy_id FROM applications WHERE seeker_id = ?").all(r.seeker_id) as { vacancy_id: string }[]).map((x) => x.vacancy_id),
+  );
+  let picked: Picked[];
+  try {
+    const feed = await cityFeed(deps.fetch, deps.config.siteUrl, city, [...new Set([...own, ...mine])], now);
+    const o = { home: city === profile?.city ? profile.home : null, employer: a.employer, now };
+    picked = pickSimilar(feed, { ...o, roles: own, skip });
+    if (picked.length < SIMILAR && mine.length) {
+      const more = pickSimilar(feed, { ...o, roles: mine, skip: new Set([...skip, ...picked.map((p) => p.item.id)]) });
+      picked = [...picked, ...more].slice(0, SIMILAR);
+    }
+  } catch (err) {
+    console.warn(`похожие ${r.id}: лента ${city}: ${err instanceof Error ? err.message : err}`);
+    return null;
+  }
+  if (!picked.length) return null;
+  deps.db.prepare("UPDATE reminders SET text = ? WHERE id = ?").run(`${SIMILAR_MARK}${picked.map((p) => p.item.id).join(",")}`, r.id);
+  const lines = picked.map(({ item, km }) =>
+    t.digestLine((lang === "kk" && item.title_kk) || item.title, item.employer, (lang === "kk" && item.pay_kk) || item.pay, km),
+  );
+  return {
+    text: `${t.silent(picked.length, titleOf(a, lang), whoOf(a))}\n\n${lines.join("\n")}`,
+    // a_ — сразу окно отклика, метка «sim» — переходы из этого сообщения в статистике приложения
+    keyboard: [
+      ...picked.map(({ item }) => [
+        {
+          text: short([(lang === "kk" && item.title_kk) || item.title, item.employer].filter(Boolean).join(" · "), 48),
+          web_app: { url: launchUrl(deps, `ssim_a_${city}_${item.id}`) },
+        },
+      ]),
+      [{ text: t.silentInvited, callback_data: cb(r, "invited") }],
+      [{ text: t.off, callback_data: cb(r, "off") }],
+    ],
+  };
 }
 
 /** Ключ «🔥 Новой вакансии»: hot:<id вакансии>, одна вакансия приходит человеку один раз. */
@@ -727,8 +795,11 @@ export async function render(deps: BotDeps, r: ReminderRow, now: number): Promis
         ],
       };
     case "status_check":
-      // Через сутки рано говорить «Тишина»: третья кнопка — «Пока нет», стадия не меняется
+      // Через сутки рано говорить «Тишина»: сначала похожие вакансии, а если их нет — вопрос, где третья кнопка
+      // «Пока нет» стадию не меняет
       if (isDay1(r)) {
+        const similar = await silentMessage(deps, r, a!, t, lang, now);
+        if (similar) return similar;
         return {
           text: t.answerCheck(titleOf(a!, lang), whoOf(a!)),
           keyboard: [

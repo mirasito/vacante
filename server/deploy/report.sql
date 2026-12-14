@@ -116,3 +116,11 @@ SELECT 'kpi_consent_reached', (SELECT coalesce(SUM(reached), 0) FROM funnel_form
 SELECT 'kpi_consent_passed', (SELECT coalesce(SUM(passed), 0) FROM funnel_form, p WHERE screen IN ('consent', 'q_consent') AND day BETWEEN d1 AND d2);
 SELECT 'kpi_start_filled', (SELECT COUNT(*) FROM prof JOIN profiles pr ON pr.seeker_id = prof.id, p
   WHERE prof.created_at >= p.t1 AND prof.created_at < p.t2 AND coalesce(pr.start, '') != '');
+-- «Работодатель молчит» (server/src/reminder-bot.ts silentMessage): в reminders.text «similar:<id>,<id>,<id>» —
+-- какие вакансии ушли. Отклик из него — отправленный после сообщения отклик на одну из них
+SELECT 'kpi_sim_sent', (SELECT COUNT(*) FROM reminders r, p
+  WHERE r.kind = 'status_check' AND r.text LIKE 'similar:%' AND r.message_id IS NOT NULL AND r.sent_at >= p.t1 AND r.sent_at < p.t2);
+SELECT 'kpi_sim_applied', (SELECT COUNT(DISTINCT a.id) FROM applications a
+  JOIN reminders r ON r.seeker_id = a.seeker_id AND r.kind = 'status_check' AND r.text LIKE 'similar:%' AND r.sent_at IS NOT NULL
+    AND instr(',' || substr(r.text, 9) || ',', ',' || a.vacancy_id || ',') > 0, p
+  WHERE a.sent_at >= r.sent_at AND a.sent_at >= p.t1 AND a.sent_at < p.t2 AND a.seeker_id NOT IN (SELECT id FROM testers));

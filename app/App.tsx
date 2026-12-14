@@ -1362,6 +1362,18 @@ function Main() {
           onShown={clearShowApp}
           onBooking={tracker === 'server' ? setBooking : undefined}
           onInvite={tracker === 'server' ? () => setInviteOpen(true) : undefined}
+          onSimilar={(a) => {
+            // Лента с профессией отклика (и городом вакансии): то, что знает лента, иначе профессии из стартовых вопросов
+            const known = new Set(index?.roles?.map((r) => r.title) ?? []);
+            const own = a.vacancy.title.split(', ').filter((r) => known.has(r));
+            const roles = own.length ? own : (prefs.want?.roles ?? []);
+            setPref({
+              ...(a.vacancy.city && a.vacancy.city !== city ? { city: a.vacancy.city } : {}),
+              filter: { ...(prefs.filter ?? {}), roles },
+            });
+            track('similar');
+            setTab('feed');
+          }}
         />
       )}
 

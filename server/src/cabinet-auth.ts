@@ -26,6 +26,7 @@ import { getEmployer, employerView } from "./crm.ts";
 import type { Db } from "./db.ts";
 import {
   applicantDetails,
+  botProLink,
   loginBox,
   cabinetKey,
   cabinetPage,
@@ -34,6 +35,7 @@ import {
   employerSummary,
   ensureDigest,
   icon,
+  isBotVacancy,
   linksFor,
   MANAGER,
   plural,
@@ -57,6 +59,8 @@ import {
 } from "./cabinet-pro.ts";
 import { internalGuard } from "./auth.ts";
 import { html } from "./html.ts";
+import { isPreviewBot } from "./page.ts";
+import { localDay } from "./time.ts";
 import { HttpError, route, type Reply, type Request, type Route } from "./http.ts";
 import { RateLimit } from "./limits.ts";
 import type { Bot } from "./telegram.ts";
@@ -497,6 +501,17 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
     return { account, state };
   };
 
+  // Открыл кабинет или «Поднять в топ»: число в день на работодателя для воронки писем (migrations/0040_cabinet_hits.sql)
+  const hit = (req: Request, employerId: number, page: "cabinet" | "pro") => {
+    if (isPreviewBot(req.header("user-agent"))) return;
+    ctx.db
+      .prepare(
+        `INSERT INTO cabinet_hits (day, employer_id, page, n) VALUES (?, ?, ?, 1)
+         ON CONFLICT (day, employer_id, page) DO UPDATE SET n = n + 1`,
+      )
+      .run(localDay(ctx.now()), employerId, page);
+  };
+
   const render = (req: Request, employerId: number, key: string, notice?: string, status = 200): Reply => {
     const now = ctx.now();
     const day = yesterday(now);
@@ -779,6 +794,8 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
     // Про для вакансии: ссылка из нашего письма p.vacante.kz/e/<ключ>/pro/<вакансия> и кнопка «Поднять в топ»
     route("GET", "profile", "/e/:key/pro/:vacancy", async (req) => {
       const { id, key } = employerFrom(req);
+      if (isBotVacancy(req.params.vacancy ?? "")) return redirect(botProLink(ctx.config.botUsername));
+      hit(req, id, "pro");
       const v = vacancyOf(ctx.db, id, req.params.vacancy ?? "");
       if (!v) return redirect(`/e/${key}?m=gone`);
       const { state } = accessFor(req, id);
@@ -788,6 +805,7 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
     // «Я оплатил»
     route("POST", "profile", "/e/:key/pro/:vacancy", async (req) => {
       const { id, key } = employerFrom(req);
+      if (isBotVacancy(req.params.vacancy ?? "")) return redirect(botProLink(ctx.config.botUsername));
       const v = vacancyOf(ctx.db, id, req.params.vacancy ?? "");
       if (!v || !v.active) return redirect(`/e/${key}?m=gone`);
       const { account, state } = accessFor(req, id);
@@ -813,6 +831,7 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
 
     route("GET", "profile", "/e/:key", (req) => {
       const { id, key } = employerFrom(req);
+      hit(req, id, "cabinet");
       const m = req.query.get("m") ?? "";
       return render(req, id, key, Object.hasOwn(NOTICES, m) ? NOTICES[m] : undefined);
     }),

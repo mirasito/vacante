@@ -56,6 +56,29 @@ def employer_prices(wrangler: Path = HERE.parents[1] / "bot" / "wrangler.toml") 
         return None
 
 
+NUMBERS_FRESH = timedelta(days=2)
+
+
+def employer_numbers(data_dir: Path, vacancies: int, now: datetime) -> dict | None:
+    """Живые цифры для «Работодателям» (разбор UX 14.12): вакансий на сайте сейчас и с сервера (data/numbers.json,
+    vacante.crm_sync) переходы к работодателям за 7 дней, прямые контакты, анкеты соискателей. Подписчики подборок
+    в боте — из bot.json. Цифры сервера старше двух суток не показываем: значит, он давно не отвечал."""
+    try:
+        raw = json.loads((data_dir / "numbers.json").read_text("utf-8"))
+        fresh = now - datetime.fromisoformat(raw["updated_at"]) <= NUMBERS_FRESH
+        server = {k: int(raw[k]) for k in ("clicks", "direct", "reached", "profiles")} if fresh else None
+    except (OSError, ValueError, KeyError, TypeError):
+        server = None
+    if not server or not server["clicks"]:
+        return None
+    try:
+        bot = json.loads((data_dir / "bot.json").read_text("utf-8"))
+        subscribers = sum(int(c.get("active") or 0) for c in bot.get("subscribers", []))
+    except (OSError, ValueError, TypeError, AttributeError):
+        subscribers = 0
+    return {"vacancies": vacancies, "subscribers": subscribers, **server}
+
+
 # Реквизиты исполнителя для публичной оферты: пустые поля страница не показывает
 COMPANY_DEFAULTS = {"name": "ТОО «Vacante»", "name_kk": "«Vacante» ЖШС", "email": "vacante.kz@gmail.com",
                     "telegram": "@vacantekz_bot"}
@@ -310,7 +333,7 @@ def _env(lang: str = "ru") -> Environment:
                        monthly_pay=monthly_pay, sort_pay=sort_pay, monthly_label=lambda v: monthly_label(v, lang),
                        search_text=lambda v: search_text(v, lang), money=money, perks_of=shifts.perks,
                        shift_day=lambda v: shifts.day_label(v.shift_date, lang),
-                       SHIFTS=shifts.SLUG, shift_post_url=f"https://t.me/{BOT_USERNAME}?start=smena_site",
+                       SHIFTS=shifts.SLUG, SOON=shifts.SOON, BOT_USERNAME=BOT_USERNAME, shift_post_url=f"https://t.me/{BOT_USERNAME}?start=smena_site",
                        FILTER_PERKS=FILTER_PERKS, PAGE_SIZE=PAGE_SIZE, employer_url=POST_URL, instagram_url=instagram_url,
                        # С казахских страниц форма открывается на казахском (?lang=kk), раньше всегда была русской
                        form_url=FORM_URL.replace("?tab=post&", "?tab=post&lang=kk&") if lang == "kk" else FORM_URL,
@@ -323,6 +346,7 @@ def _env(lang: str = "ru") -> Environment:
                        CITY_CENTRES=CENTRES)
     env.filters["plural"] = lambda n, *forms: plural(n, *forms, lang=lang)
     env.filters["tenge"] = lambda n: f"{money(n)} ₸"
+    env.filters["num"] = money
     env.filters["iconize"] = iconize
     env.filters["toc"] = toc
     env.globals["icon"] = icon
@@ -730,6 +754,19 @@ def closed_parts(archive: dict[str, dict], live: set[str], written: set[str]) ->
     return parts
 
 
+DIRECT_ALTS = 3
+
+
+def direct_alternatives(v: Vacancy, items: list) -> list:
+    """На hh.kz откликаются только своим аккаунтом hh. Под его кнопкой — похожие вакансии той же сферы города
+    с номером прямо в посте (WhatsApp или телефон), чтобы без аккаунта откликнуться сразу (разбор UX 14.12).
+    items — сфера города, как для «Похожих»: Про первыми, дальше новые. «Другое» не сфера: по нему не подбираем."""
+    if v.source != "hh" or v.category == "other":
+        return []
+    direct = [o for o in items if o.id != v.id and o.source == "telegram" and {"whatsapp", "phone"} & set(o.contact)]
+    return direct[:DIRECT_ALTS]
+
+
 def similar_of(items: list, i: int, k: int = SIMILAR) -> list:
     """«Похожие» для items[i] из той же сферы города (список от новых к старым): соседи по времени, по два с каждой
     стороны, и два прыжка на треть и две трети списка. Раньше все вакансии ссылались на одни и те же шесть новейших,
@@ -774,9 +811,15 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     # root: путь сайта без домена, чтобы ссылки работали и на vacante.kz, и на <user>.github.io/vacante;
     # home: начало ссылок на страницы этого языка (/kk для казахской версии)
     root = urlparse(base_url).path.rstrip("/")
+    # Условия для фильтров сайта: с «Сегодня или завтра» по сегодняшнему дню в Казахстане (vacante.shifts.soon)
+    local_today = now.astimezone(LOCAL).date()
+
+    def perks_now(v: Vacancy) -> list[str]:
+        return shifts.perks(v, local_today)
+
     for lang, lang_env in envs.items():
         lang_env.globals.update(age=lambda v, lang=lang: age_label(v.posted_at, now, lang), base_url=base_url,
-                                channel_sphere=channels.sphere,
+                                channel_sphere=channels.sphere, perks_of=perks_now,
                                 top=lambda v: v.is_top(now), root=root,
                                 home=root + (f"/{i18n.PREFIX[lang]}" if i18n.PREFIX[lang] else ""),
                                 venue=lambda v: venue_store.lookup(venues, v), **SITE_TAGS)
@@ -816,7 +859,7 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         key = (lang, v.id)
         if key not in card_cache:
             card = _DATA_ATTRS.sub("", envs[lang].get_template("_card.html").render(v=v))
-            card_cache[key] = [v.id, card, v.posted_at, monthly_pay(v) or 0, v.category, "|".join(shifts.perks(v)),
+            card_cache[key] = [v.id, card, v.posted_at, monthly_pay(v) or 0, v.category, "|".join(perks_now(v)),
                                search_text(v, lang), *map_point(v)]
         return card_cache[key]
 
@@ -840,6 +883,12 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         day, three = fresh_counts(items, now)
         # Главная, города и все смены открыты всегда; списки внутри города — когда в них хватает вакансий
         google = "/" not in path or len(items) >= GOOGLE_LIST_MIN
+        if ctx.get("shifts_page"):
+            # Сколько в разделе подработки, сменного графика и полной недели (порядок списка, shifts.tier) и
+            # сколько можно выйти сегодня–завтра: кнопка фильтра только если такие есть
+            tiers = [shifts.tier(v) for v in items]
+            ctx.update(shift_tiers=(tiers.count(0) + tiers.count(1), tiers.count(2), tiers.count(3)),
+                       soon_count=sum(1 for v in items if shifts.soon(v, local_today)))
         write(path, "list.html", google=google, vacancies=items, total=len(items), cards=src, ids=ids,
               stats=pay_stats(items), shift_stats=pay_stats(items, "day") if ctx.get("shifts_page") else None,
               fresh=lambda lang: fresh_line(day, three, now, lang), **ctx)
@@ -925,7 +974,8 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     write("privacy", "privacy.html")
     # Страница для работодателей: где выйдет вакансия, как придут отклики, сколько стоит. На неё ведёт кнопка в шапке
     prices = employer_prices()
-    write("rabotodatelyam", "employers.html", channels=tg_channels, prices=prices)
+    write("rabotodatelyam", "employers.html", channels=tg_channels, prices=prices,
+          numbers=employer_numbers(data_dir, len(vacancies), now), find_cities=[slug for slug, _ in city_counts])
     # Публичная оферта для работодателей: на неё ссылаются подвал, «Работодателям», шаг оплаты в приложении и в боте
     write("oferta", "oferta.html", lastmod=OFERTA_EDITION.isoformat(), prices=prices, post_days=EMPLOYER_DAYS,
           company=company_details(),
@@ -958,7 +1008,7 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         job = job_posting_ld(v, base_url, venue_store.lookup(venues, v))
         similar = similar_of(by_city_cat[(v.city, v.category)], place_in[v.id])
         write(f"v/{v.id}", "vacancy.html", lastmod=v.posted_at[:10], ru_only=True, google=google_vacancy(v, job),
-              v=v, similar=similar, channels=tg_channels,
+              v=v, similar=similar, channels=tg_channels, direct_alts=direct_alternatives(v, by_city_cat[(v.city, v.category)]),
               pay_note=pay_note(v), job=lambda lang: job if lang == "ru" else None, nearby=nearby.get(v.id, 0),
               crumbs=lambda lang, v=v: vacancy_crumbs(v, base_url, lang, prof_of(v)))
 

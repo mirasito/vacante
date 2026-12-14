@@ -11,8 +11,9 @@ import { internalGuard } from "./auth.ts";
 import { applicationText, ensureLink, parseVacancy, patchApplication, upsertApplication } from "./applications.ts";
 import { isBusinessUpdate, type BizUpdate } from "./business.ts";
 import { CABINET_BUTTON, CABINET_START, confirmTelegramLogin, startTelegramLogin } from "./cabinet-auth.ts";
-import { DIGEST_BUTTON, digestButton, OTK_START, subscribe } from "./employer-cabinet.ts";
+import { cabinetsOfChat, DIGEST_BUTTON, digestButton, OTK_START, subscribe } from "./employer-cabinet.ts";
 import { HttpError, route, type Route } from "./http.ts";
+import { DAY_MS, localDay } from "./time.ts";
 import { videoScript } from "./labels.ts";
 import { normalizePhone } from "./profile.ts";
 import { applicationsMessage, pressReminder, remindersMessage, surveyReply } from "./reminder-bot.ts";
@@ -386,5 +387,63 @@ export function internalRoutes(ctx: Ctx): Route[] {
       const message = applicationText(profile, vacancy.title, `${ctx.config.profileOrigin}/${code}`, video, lang, { ask: false });
       return { json: { card: `${message.text}\n${message.link_text}`, phone: profile.phone, video, application_id: id } };
     }),
+
+    // Итог «Про» работодателю из бота (bot/src/payments.js, proEnding): сколько раз на сайте и в приложении нажали
+    // «Позвонить», WhatsApp, Telegram, «Откликнуться в боте» или «Беру смену» на его вакансии bot-<id> с даты since
+    // (день по Казахстану). Только одно число: кто нажимал, сервер и так не знает
+    // Живые цифры для страницы «Работодателям» на сайте (разбор UX 14.12): сбор раз в час берёт их вместе со снимком
+    // CRM (vacante/crm_sync.py → data/numbers.json). Только суммы за 7 полных дней по Казахстану, без имён и вакансий
+    route("GET", "api", "/internal/numbers", (req) => {
+      check(req);
+      return { json: publicNumbers(ctx.db, ctx.now()) };
+    }),
+
+    route("POST", "api", "/internal/job-clicks", async (req) => {
+      check(req);
+      const body = (await req.json<{ job_id?: unknown; since?: unknown }>()) ?? {};
+      const jobId = Number(body.job_id);
+      const since = typeof body.since === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.since) ? body.since : null;
+      if (!Number.isSafeInteger(jobId) || jobId <= 0 || !since) throw new HttpError(400, "Нужны job_id и since (ГГГГ-ММ-ДД)");
+      const row = ctx.db
+        .prepare(
+          `SELECT coalesce(SUM(n), 0) AS n FROM vacancy_clicks
+           WHERE vacancy_id = ? AND day >= ? AND kind IN ('wa', 'call', 'tg', 'bot', 'take')`,
+        )
+        .get(`bot-${jobId}`, since) as { n: number };
+      return { json: { contacts: Number(row.n) } };
+    }),
+
+    // Кабинеты p.vacante.kz/e/ человека из бота: компании, где он подтверждённый участник (members). Бот показывает
+    // ссылку в «Мои вакансии» и в кабинете Mini App — один кабинет для работодателей из каналов и из бота
+    route("POST", "api", "/internal/cabinets", async (req) => {
+      check(req);
+      const body = (await req.json<{ chat?: unknown }>()) ?? {};
+      const chat = Number(body.chat);
+      if (!Number.isSafeInteger(chat) || chat <= 0) throw new HttpError(400, "Нужен chat");
+      return { json: { cabinets: cabinetsOfChat(digestDeps(), chat) } };
+    }),
   ];
+}
+
+/** Числа для страницы «Работодателям»: переходы к работодателям, прямые контакты, сколько вакансий их получили, анкеты. */
+export function publicNumbers(db: Ctx["db"], now: number) {
+  const to = localDay(now - DAY_MS);
+  const from = localDay(now - 7 * DAY_MS);
+  const sum = (kinds: string) =>
+    Number((db.prepare(`SELECT coalesce(SUM(n), 0) AS n FROM vacancy_clicks WHERE day BETWEEN ? AND ? AND kind IN (${kinds})`).get(from, to) as { n: number }).n);
+  const direct = sum("'wa', 'call', 'tg'");
+  const reached = Number(
+    (db.prepare("SELECT COUNT(DISTINCT vacancy_id) AS n FROM vacancy_clicks WHERE day BETWEEN ? AND ? AND kind IN ('wa', 'call', 'tg')").get(from, to) as { n: number }).n,
+  );
+  // Анкеты без тестовых (проверка выкладки и имена «тест/test»), как в отчёте
+  const profiles = Number(
+    (db
+      .prepare(
+        `SELECT COUNT(*) AS n FROM profiles pr JOIN seekers s ON s.id = pr.seeker_id
+         WHERE s.id != 9007199254740991 AND lower(s.first_name) NOT LIKE '%test%' AND s.first_name NOT LIKE '%тест%'
+           AND s.first_name NOT LIKE '%Тест%' AND lower(pr.name) NOT LIKE '%test%' AND pr.name NOT LIKE '%тест%' AND pr.name NOT LIKE '%Тест%'`,
+      )
+      .get() as { n: number }).n,
+  );
+  return { from, to, clicks: direct + sum("'hh', 'olx', 'orig', 'bot', 'take'"), direct, reached, profiles };
 }

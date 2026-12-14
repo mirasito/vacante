@@ -76,8 +76,9 @@ def test_run_without_bot_token_does_nothing(tmp_path, monkeypatch):
 
 
 class FakeD1:
-    def __init__(self, crm_ok=True):
+    def __init__(self, crm_ok=True, applies_ok=True):
         self.crm_ok = crm_ok
+        self.applies_ok = applies_ok
 
     def query(self, sql, params=None):
         if "FROM jobs" in sql:
@@ -95,6 +96,10 @@ class FakeD1:
             if not self.crm_ok:
                 raise RuntimeError("no such table: crm")
             return [{"venue": "almaty:greenwich", "status": "contacted", "note": "звонили", "contacted_at": "2026-11-01 13:27:32"}]
+        if "FROM applications" in sql:
+            if not self.applies_ok:
+                raise RuntimeError("D1 timeout")
+            return [{"job_id": 7, "day": "2026-11-06", "n": 3}]
         raise AssertionError(sql)
 
 
@@ -110,6 +115,9 @@ def test_from_bot_keys_jobs_and_payments_like_snapshot():
     assert pay["kind"] == "post" and pay["amount"] == 900 and pay["at"] == "2026-11-06T10:05:00+00:00"
     assert data["marks"]["almaty:greenwich"]["contacted_at"] == "2026-11-01T13:27:32+00:00"
     assert crm_sync.from_bot(FakeD1(crm_ok=False))["marks"] == {}
+    # Отклики в боте едут только числами; не ответила база — поля нет, и сервер оставит прошлые числа
+    assert data["applies"] == [{"job_id": 7, "day": "2026-11-06", "n": 3}]
+    assert "applies" not in crm_sync.from_bot(FakeD1(applies_ok=False))
 
 
 def test_hh_companies_reads_logo_site_and_plain_about():

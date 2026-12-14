@@ -168,6 +168,37 @@ def fill(obj, values: dict[str, str], missing: set[str]):
     return obj
 
 
+# 14.12 TikTok вынес аккаунту предупреждения «мошенничество / введение в заблуждение» по мультикам. Чего не должно быть
+# в ролике и подписи: «ссылка в профиле» (призыв перейти по ссылке), «все вакансии (Казахстана)» (недоказуемое обещание),
+# тревожный значок «!». Старые серии написаны с ними, поэтому при сборке это вырезается: оборот «, ссылка в профиле»
+# убирается из фразы, предложение про ссылку целиком, «все вакансии» становится просто «вакансии».
+LINK_CLAUSE = re.compile(r",\s*(?:ссылка в профиле|сілтеме профильде)", re.I)
+LINK_SENTENCE = re.compile(r"[^.!?\n]*(?:ссылк\w* в профиле|сілтеме профильде|профильдегі сілтеме\w*)[^.!?\n]*[.!?]?", re.I)
+ALL_VACANCIES = re.compile(r"\b(?:(в)се вакансии(?: казахстана)?|(?:қазақстанның )?(б)арлық (вакансия\w*))", re.I)
+RISKY_FIELDS = ("tagline",)  # «Все вакансии Казахстана» под логотипом
+RISKY_ICONS = ("alert",)
+
+
+def tame(text: str) -> str:
+    """Текст без «ссылки в профиле» и «всех вакансий Казахстана» (см. выше)."""
+    def plain_vacancies(m: re.Match) -> str:
+        word = "вакансии" if m.group(1) else m.group(3)
+        first = m.group(1) or m.group(2)
+        return word[0].upper() + word[1:] if first.isupper() else word
+    text = ALL_VACANCIES.sub(plain_vacancies, LINK_SENTENCE.sub(" ", LINK_CLAUSE.sub("", text)))
+    return re.sub(r"[ \t]+\n", "\n", re.sub(r"[ \t]{2,}", " ", text)).strip(" \t")
+
+
+def _tame(obj):
+    if isinstance(obj, str):
+        return tame(obj)
+    if isinstance(obj, list):
+        return [_tame(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: _tame(v) for k, v in obj.items()}
+    return obj
+
+
 def shots(ep: dict, lang: str) -> list[dict]:
     """Сцены на языке lang: общие поля + языковые, реплики списком lines [{who, say}]."""
     res = []
@@ -178,9 +209,18 @@ def shots(ep: dict, lang: str) -> list[dict]:
         if lines is None:
             lines = [{"who": p.pop("who", "hero"), "say": p.pop("say")}] if p.get("say") else []
         p.pop("say", None)
-        p["lines"] = lines
+        for f in RISKY_FIELDS:
+            p.pop(f, None)
+        if p.get("icon") in RISKY_ICONS:
+            p.pop("icon")
+        p = _tame(p)
+        p["lines"] = [ln for ln in _tame(lines) if ln.get("say")]
         res.append(p)
     return res
+
+
+def caption(ep: dict, lang: str, values: dict[str, str]) -> str:
+    return tame(fill(ep["caption"][lang], values, set())).strip() + "\n"
 
 
 def plain(say: str) -> str:
@@ -424,8 +464,7 @@ def build(ep_id: str, lang: str, out: Path, values: dict[str, str], stand_in: Pa
     (out / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False), "utf-8")
     if res[0]["lines"] and res[0]["lines"][-1]["t1"] > HOOK_MAX and not k:
         note("warning", f"{ep_id}-{lang}: хук звучит {res[0]['lines'][-1]['t1']:.1f} с — для охвата нужно до {HOOK_MAX:.0f} с")
-    caption = fill(ep["caption"][lang], values, set())
-    (out / "caption.txt").write_text(caption.strip() + "\n", "utf-8")
+    (out / "caption.txt").write_text(caption(ep, lang, values), "utf-8")
     return timeline
 
 

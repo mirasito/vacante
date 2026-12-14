@@ -46,6 +46,8 @@ export const FORM_SCREENS = [
   "q_place",
   "q_phone",
   "q_roles",
+  "q_experience",
+  "q_start",
 ] as const;
 export type FormScreen = (typeof FORM_SCREENS)[number];
 export const FORM_STEPS = ["form_reach", "form_pass"] as const;

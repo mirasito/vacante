@@ -58,7 +58,9 @@ def to_vacancy(job: dict) -> Vacancy:
         salary_min, salary_max, period = job.get("salary_min"), job.get("salary_max"), job["salary_period"]
     else:
         salary_min, salary_max, period = parse_salary(f"Зарплата: {job['salary']}")
-    lines = [details or f"{title}, {job['company']}."]
+    # Компании может не быть: «Частное лицо» в анкете бота (с 14.12 вопрос необязательный)
+    company = (job.get("company") or "").strip() or None
+    lines = [details or (f"{title}, {company}." if company else f"{title}.")]
     if salary_min is None and salary_max is None:
         lines.append(f"Зарплата: {job['salary']}")  # «договорная» и подобное покажем как есть
     text = "\n\n".join(lines)
@@ -76,7 +78,7 @@ def to_vacancy(job: dict) -> Vacancy:
         salary_period=period,
         schedule=schedule,
         perks=parse_perks(f"{title}\n{job['salary']}\n{schedule or ''}\n{details}"),  # «+ бонусы», «оплата каждый день»
-        employer=job["company"].strip(),
+        employer=company,
         text=text,
         source=SOURCE,
         source_url=take_url(job["id"]) if shift else apply_url(job["id"]),

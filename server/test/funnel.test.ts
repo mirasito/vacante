@@ -340,6 +340,8 @@ test("шаги полной анкеты: дошёл и прошёл по каж
     { screen: "q_place", reached: 1, passed: 1 },
     { screen: "q_phone", reached: 1, passed: 0 },
     { screen: "q_roles", reached: 0, passed: 0 },
+    { screen: "q_experience", reached: 0, passed: 0 },
+    { screen: "q_start", reached: 0, passed: 0 },
   ]);
   // В основную воронку шаги анкеты не попадают
   assert.deepEqual(r.rows, []);
@@ -353,7 +355,7 @@ test("шаг анкеты без экрана или с неизвестным �
   assert.equal((await t.event({ step: "form_reach", screen: "home'; DROP TABLE funnel_form; --" })).status, 400);
   assert.equal(t.s.db.prepare("SELECT COUNT(*) AS n FROM funnel_form").get()!.n, 0);
   const r = (await t.s.call("GET", "/admin/funnel?days=7", { headers: admin })).json;
-  assert.equal(r.form.length, 13);
+  assert.equal(r.form.length, 15);
   assert.ok(r.form.every((x: { reached: number; passed: number }) => x.reached === 0 && x.passed === 0));
   await t.s.close();
 });

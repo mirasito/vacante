@@ -24,6 +24,19 @@ test("анкета идёт по порядку, необязательное п
   assert.deepEqual(job.pressed(done, "jobredo"), { ...done, ...job.newJob() });
 });
 
+test("«Компания» — последний вопрос, необязательный: «Частное лицо» вместо названия", () => {
+  assert.equal(job.STEPS.at(-1).field, "company");
+  let draft = { ...filled, company: null, schedule: "", address: "", details: "", step: "company" };
+  assert.equal(job.nextStep(draft).field, "company");
+  const ask = job.askScreen(job.nextStep(draft));
+  assert.match(ask.text, /^<i>Вопрос 7 из 7<\/i>\nПоследний вопрос/);
+  assert.deepEqual(ask.keyboard[0], [{ text: "👤 Частное лицо", callback_data: "skip:company" }]);
+  draft = job.pressed(draft, "skip:company");
+  assert.equal(draft.company, "");
+  assert.equal(job.nextStep(draft), null);
+  assert.match(job.card(draft), /^<b>Повар &lt;горячий цех&gt;<\/b>\n🏢 Частное лицо\n/);
+});
+
 test("карточка экранирует HTML и не показывает пустые поля", () => {
   const card = job.card({ ...filled, schedule: "", details: "" });
   assert.equal(card, "<b>Повар &lt;горячий цех&gt;</b>\n🏢 Кафе\n📍 Астана\n💰 <b>300 000 ₸</b>");
@@ -187,4 +200,14 @@ test("агент-модератор сокращает длинное описа
   assert.equal(job.reviewFields(long, { details: "д".repeat(1001) }).error, "details: длиннее 1000");
   assert.equal(job.reviewFields(long, { details: "Работа в зале.\nПитание за счёт компании." }).job.details, "Работа в зале.\nПитание за счёт компании.");
   assert.equal(job.reviewFields(long, { title: "Официант" }).job.details, long.details); // описание не трогал — остаётся как есть
+});
+
+test("предпросмотр: подсказки про обрезанное описание и ФИО вместо названия; оплата с «Изменить»", () => {
+  const cut = { ...filled, company: "Ситкалиев А.К", details: "Маникюр и педикюр, работа с длиной..." };
+  const text = job.previewScreen(cut, 1000).text;
+  assert.match(text, /✂️ Описание обрывается на «…»/);
+  assert.match(text, /🏢 В названии компании ФИО/);
+  assert.doesNotMatch(job.previewScreen(filled, 1000).text, /обрывается|ФИО/);
+  const pay = job.postPayScreen({ ...filled, status: "payment" }, { kaspi: "+7 700", price: 4000, days: 14, postPrice: 1000 });
+  assert.ok(pay.keyboard.some((row) => row[0].callback_data === "postedit:5" && row[0].text === job.EDIT_BUTTON));
 });

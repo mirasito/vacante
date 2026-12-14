@@ -7,6 +7,7 @@
 import type { Ctx } from "./app.ts";
 import { addVenue, employerView, getEmployer, logActivity, nameKey, venueView } from "./crm.ts";
 import type { TgCallback, TgMessage } from "./internal.ts";
+import { linksFor } from "./employer-cabinet.ts";
 import { CITY_SLUGS, cityName } from "./labels.ts";
 
 export const COMPANY = /^\/company(@\w+)?$/;
@@ -24,7 +25,7 @@ export interface CrmBot {
   memberDecided(memberId: number, confirmed: boolean): Promise<void>;
 }
 
-type Keyboard = { text: string; callback_data: string }[][];
+type Keyboard = ({ text: string; callback_data: string } | { text: string; url: string })[][];
 
 export function createCrmBot(ctx: Ctx): CrmBot {
   const db = ctx.db;
@@ -47,6 +48,8 @@ export function createCrmBot(ctx: Ctx): CrmBot {
       .all(chat) as { employer_id: number }[];
   const isMember = (chat: number, employerId: number) =>
     !!db.prepare("SELECT 1 FROM members WHERE tg_chat = ? AND employer_id = ? AND confirmed_at IS NOT NULL").get(chat, employerId);
+  // Кабинет p.vacante.kz/e/: нажатия на сайте, отклики (и из бота), «Поднять в топ» — один для всех работодателей
+  const cabinetOf = (employerId: number) => linksFor(ctx.config, employerId).cabinet;
   const nameOf = (employerId: number) => {
     const e = getEmployer(db, employerId);
     return e ? employerView(e).name : "компания";
@@ -84,7 +87,10 @@ export function createCrmBot(ctx: Ctx): CrmBot {
       `Вакансий на vacante.kz сейчас: ${active}.`,
       "Разместить вакансию: /vacancy, найти людей на смену: /smena, ваши вакансии: /myjobs",
     ].join("\n");
-    return [text, [[{ text: "➕ Добавить заведение", callback_data: `c:add:${employerId}` }]]];
+    return [text, [
+      [{ text: "📊 Кабинет: нажатия и отклики", url: cabinetOf(employerId) }],
+      [{ text: "➕ Добавить заведение", callback_data: `c:add:${employerId}` }],
+    ]];
   }
 
   async function show(chat: number) {
@@ -232,7 +238,8 @@ export function createCrmBot(ctx: Ctx): CrmBot {
     async afterImport(greet, jobs) {
       for (const g of greet) {
         await send(g.chat,
-          `🏢 У «${nameOf(g.employerId)}» теперь есть профиль работодателя в vacante.\n\nДобавьте свои заведения: кандидаты увидят, где работать, а вакансии можно будет привязать к нужной точке. Открыть профиль: /company`);
+          `🏢 У «${nameOf(g.employerId)}» теперь есть профиль работодателя в vacante.\n\nДобавьте свои заведения: кандидаты увидят, где работать, а вакансии можно будет привязать к нужной точке. Открыть профиль: /company\n\n📊 Сколько людей нажали «Позвонить», WhatsApp и откликнулись, по каждой вакансии — в кабинете на сайте.`,
+          [[{ text: "📊 Открыть кабинет", url: cabinetOf(g.employerId) }]]);
       }
       const at = nowIso();
       for (const jobId of jobs) {

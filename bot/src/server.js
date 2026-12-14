@@ -63,6 +63,52 @@ export async function extractFile(env, file) {
 }
 
 /**
+ * Сколько раз на сайте и в приложении нажали «Позвонить», WhatsApp, Telegram или «Откликнуться в боте» на вакансии
+ * №jobId с дня since (ГГГГ-ММ-ДД по Казахстану): server/src/internal.ts, /internal/job-clicks. null — сервер недоступен.
+ */
+export async function jobClicks(env, jobId, since) {
+  if (!env.SERVER_URL) return null;
+  try {
+    const res = await fetch(`${env.SERVER_URL}/internal/job-clicks`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${await serverKey(env.TELEGRAM_BOT_TOKEN)}` },
+      body: JSON.stringify({ job_id: jobId, since }),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return null;
+    const data = await res.json().catch(() => ({}));
+    return Number.isInteger(data.contacts) ? data.contacts : null;
+  } catch (err) {
+    console.warn(`server /internal/job-clicks: ${err}`);
+    return null;
+  }
+}
+
+/**
+ * Кабинеты работодателя на сайте p.vacante.kz/e/ для этого чата: компании, где он подтверждённый участник
+ * (server/src/internal.ts, /internal/cabinets) → [{ name, url }]. Сервер недоступен — пустой список.
+ */
+export async function siteCabinets(env, chat) {
+  if (!env.SERVER_URL) return [];
+  try {
+    const res = await fetch(`${env.SERVER_URL}/internal/cabinets`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${await serverKey(env.TELEGRAM_BOT_TOKEN)}` },
+      body: JSON.stringify({ chat }),
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!res.ok) return [];
+    const data = await res.json().catch(() => ({}));
+    return Array.isArray(data.cabinets)
+      ? data.cabinets.filter((c) => c && typeof c.name === "string" && typeof c.url === "string" && c.url.startsWith("https://")).slice(0, 3)
+      : [];
+  } catch (err) {
+    console.warn(`server /internal/cabinets: ${err}`);
+    return [];
+  }
+}
+
+/**
  * Профиль соискателя для отклика одним касанием на вакансию от работодателя (server/src/internal.ts,
  * /internal/apply-card). commit=false — что увидит работодатель; commit=true — сервер записывает отклик в «Мои»
  * отправленным через бота и отдаёт текст со ссылкой на профиль. → { card, phone, video } или null: профиля нет

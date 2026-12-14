@@ -321,15 +321,85 @@ def test_employers_page_linked_from_header_and_feed_has_channels(tmp_path):
     assert '<table class="compare">' in ru and '<table class="compare">' in kk
     assert '<th scope="row">Первой в списке города с пометкой «Срочно»</th><td class="no">' in ru
     assert '<th scope="row">Отклики сразу в Telegram</th><td><svg' in ru and "🔥" not in ru
-    # В шапке каждой страницы кнопка формы размещения на сайте, в подвале ссылка на тарифы
+    # В шапке яркая кнопка соискателя (подписка в боте), «Работодателям» — ссылкой на тарифы; в подвале форма и тарифы
     home = (out / "index.html").read_text("utf-8")
-    assert 'class="post-job" href="/app/?tab=post&amp;from=site_header"' in home and "Разместить вакансию" in home
+    assert '<a class="for-employers" href="/rabotodatelyam/">Работодателям</a>' in home
+    assert 'id="seeker-cta" href="https://t.me/vacantekz_bot?start=podborka"' in home and "Подборка в Telegram" in home
+    assert 'data-mine="/app/?tab=applications"' in home and "Мои отклики" in home
+    assert 'from=site_header' not in home and 'href="/app/?tab=post&amp;from=site_footer"' in home
+    city = (out / "astana" / "index.html").read_text("utf-8")
+    assert '?start=podborka_astana"' in city and 'data-mine="/app/?tab=applications&amp;city=astana"' in city
+    kk_city = (out / "kk" / "astana" / "index.html").read_text("utf-8")
+    assert '<a class="for-employers" href="/kk/rabotodatelyam/">Жұмыс берушілерге</a>' in kk_city
+    assert "Telegram-да іріктеме" in kk_city and "city=astana&amp;lang=kk" in kk_city
     assert 'href="/rabotodatelyam/">Тарифы и как это работает' in home
     assert 'href="/kk/rabotodatelyam/">' in (out / "kk" / "index.html").read_text("utf-8")
     assert 'href="/app/?tab=post&amp;from=land"' in ru
     # Бот по feed.json пишет работодателю, в каком канале выйдет вакансия
     feed = json.loads((out / "feed.json").read_text("utf-8"))
     assert feed["channels"]["astana"] == "@vacanteastana" and feed["channels"]["almaty"] == "@vacantealmaty"
+
+
+def test_employers_page_shows_live_numbers_and_find_your_vacancy(tmp_path):
+    raw = RawPost("telegram", "chan", 12, "https://t.me/chan/12", "Требуется повар, 300 000 тг",
+                  datetime(2026, 12, 14, tzinfo=timezone.utc), "almaty")
+    data = tmp_path / "data"
+    save_vacancies(data, [parse_post(raw)])
+    out = tmp_path / "public"
+    now = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
+    # Цифр сервера нет: блока нет, а поиск своей вакансии есть
+    build(data, out, "https://vacante.kz", now=now)
+    ru = (out / "rabotodatelyam" / "index.html").read_text("utf-8")
+    assert "vacante.kz в цифрах" not in ru
+    assert '<form class="find" data-home="">' in ru and '<option value="almaty">Алматы</option>' in ru
+    # Свежие цифры с сервера (crm_sync) и подписчики из bot.json
+    (data / "numbers.json").write_text(json.dumps({"clicks": 1678, "direct": 826, "reached": 373, "profiles": 291,
+                                                   "updated_at": "2026-12-14T11:00:00+00:00"}), "utf-8")
+    (data / "bot.json").write_text(json.dumps({"subscribers": [{"city": "almaty", "total": 900, "active": 800},
+                                                               {"city": "astana", "total": 300, "active": 250}]}), "utf-8")
+    build(data, out, "https://vacante.kz", now=now)
+    ru = (out / "rabotodatelyam" / "index.html").read_text("utf-8")
+    assert "vacante.kz в цифрах" in ru
+    assert f"<b>{site.money(1678)}</b> переходов соискателей к работодателям за неделю" in ru
+    assert f"<b>826</b> из них напрямую, звонком или сообщением: их получили 373 вакансии" in ru
+    assert f"<b>{site.money(1050)}</b> подписчиков получают подборки" in ru
+    assert "<b>1</b> вакансия на сайте сейчас" in ru
+    assert "vacante.kz сандармен" in (out / "kk" / "rabotodatelyam" / "index.html").read_text("utf-8")
+    # Цифры старше двух суток не показываем
+    (data / "numbers.json").write_text(json.dumps({"clicks": 1678, "direct": 826, "reached": 373, "profiles": 291,
+                                                   "updated_at": "2026-12-11T11:00:00+00:00"}), "utf-8")
+    build(data, out, "https://vacante.kz", now=now)
+    assert "vacante.kz в цифрах" not in (out / "rabotodatelyam" / "index.html").read_text("utf-8")
+    # На странице вакансии из канала — «Это ваша вакансия? Поднять в топ» через менеджера с готовым текстом
+    page = (out / "v" / "chan-12" / "index.html").read_text("utf-8")
+    assert '<p class="own">Это ваша вакансия? <a href="https://t.me/manager_vacante?text=' in page
+    assert "https%3A//vacante.kz/v/chan-12/" in page or "https%3A%2F%2Fvacante.kz%2Fv%2Fchan-12%2F" in page
+
+
+def test_hh_page_offers_similar_vacancies_with_a_number_in_the_post(tmp_path):
+    from dataclasses import replace
+
+    from vacante.sources import hh
+    job = hh.to_vacancy({"id": "7", "name": "Повар", "area": {"name": "Алматы"},
+                         "published_at": "2026-10-27T10:00:00+0500", "alternate_url": "https://hh.kz/vacancy/7",
+                         "employer": {"name": "Кафе"}})
+
+    def post(n, contact):
+        raw = RawPost("telegram", "chan", n, f"https://t.me/chan/{n}", f"Требуется повар {n}, 300 000 тг",
+                      datetime(2026, 10, 27, n % 24, tzinfo=timezone.utc), "almaty")
+        return replace(parse_post(raw), contact=contact)
+    posts = [post(1, ["whatsapp"]), post(2, ["phone"]), post(3, ["telegram"]), post(4, [])]
+    assert all(p.category == job.category for p in posts)
+    save_vacancies(tmp_path / "data", [job, *posts])
+    build(tmp_path / "data", tmp_path / "public", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
+    page = (tmp_path / "public" / "v" / "hh-7" / "index.html").read_text("utf-8")
+    block = page[page.index('<div class="direct-alts">'):page.index("</div>", page.index('<div class="direct-alts">'))]
+    assert "Нет аккаунта hh.kz?" in block
+    assert "/v/chan-1/" in block and "/v/chan-2/" in block
+    assert "/v/chan-3/" not in block and "/v/chan-4/" not in block  # только с номером в посте
+    assert "hh.kz аккаунтыңыз жоқ па?" in (tmp_path / "public" / "kk" / "v" / "hh-7" / "index.html").read_text("utf-8")
+    # У постов из каналов блока нет: там свои кнопки WhatsApp и звонка
+    assert 'class="direct-alts"' not in (tmp_path / "public" / "v" / "chan-1" / "index.html").read_text("utf-8")
 
 
 def test_vacancy_page_has_whatsapp_and_call_buttons_when_post_has_contacts(tmp_path):
@@ -711,3 +781,26 @@ def test_salary_page_with_country_city_and_shift_tables_csv_and_dataset(tmp_path
     assert 'href="/zarplaty/">Зарплаты по профессиям</a>' in (out / "index.html").read_text("utf-8")
     assert 'href="/kk/zarplaty/">Мамандықтар бойынша жалақы</a>' in (out / "kk" / "index.html").read_text("utf-8")
     assert "https://vacante.kz/zarplaty/" in (out / "sitemap.xml").read_text("utf-8")
+
+
+def test_shifts_page_puts_part_time_first_and_says_where_full_week_is(tmp_path):
+    texts = [
+        (1, "Продавец в магазин, 12 000 тг за смену, 5/2"),
+        (2, "Официант, 14 000 тг за смену, 2/2"),
+        (3, "Разнорабочие на завтра, подработка, 10 000 тг за смену"),
+    ]
+    posts = [parse_post(RawPost("telegram", "chan", n, f"https://t.me/chan/{n}", text,
+                                datetime(2026, 10, 27, n, tzinfo=timezone.utc), "almaty")) for n, text in texts]
+    save_vacancies(tmp_path / "data", posts)
+    out = tmp_path / "public"
+    build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
+    page = (out / "almaty" / "smeny" / "index.html").read_text("utf-8")
+    # Подработка первой, полная неделя 5/2 последней, хоть она и свежее
+    assert page.index('href="/v/chan-3/"') < page.index('href="/v/chan-2/"') < page.index('href="/v/chan-1/"')
+    assert ("Сначала подработка и почасовая (1), потом сменный график с оплатой за смену (1). "
+            "В конце списка работа на всю неделю, 5/2 или 6/1, с оплатой за смену (1).") in page
+    # «Выйти сегодня–завтра»: есть одна такая, у неё условие для фильтра
+    assert 'data-perk="Сегодня или завтра"' in page and "Выйти сегодня–завтра <small>1</small>" in page
+    assert "Сегодня или завтра" in page[page.index('href="/v/chan-3/"'):page.index('href="/v/chan-3/"') + 600]
+    kk = (out / "kk" / "almaty" / "smeny" / "index.html").read_text("utf-8")
+    assert "Бүгін–ертең шығу" in kk and "Алдымен қосымша жұмыс" in kk

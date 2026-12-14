@@ -46,3 +46,39 @@ test('второй шанс при запуске: самая свежая по�
   assert.equal(lastTried(list.filter((x) => x.id === 'c' || x.id === 'd' || x.id === 'e'), NOW), undefined);
   assert.equal(lastTried([], NOW), undefined);
 });
+
+// Разбор UX 14.12: подпись «как откликнуться» на карточке и похожие с номером вместо hh.kz
+import { applyWay, directAlternatives } from '../src/applications/model.ts';
+
+const card = (id, extra) => ({
+  id,
+  title: 'Повар',
+  category: 'kitchen',
+  posted_at: '2026-12-14T05:00:00Z',
+  url: `https://vacante.kz/v/${id}/`,
+  ...extra,
+});
+
+test('подпись на карточке: hh.kz, WhatsApp, звонок, бот; только пост — без подписи', () => {
+  assert.equal(applyWay(card('hh-1', { source_url: 'https://hh.kz/vacancy/1' })), 'hh');
+  assert.equal(applyWay(card('a-1', { source_url: 'https://t.me/jobs_almaty/1', contact: ['whatsapp', 'phone'] })), 'whatsapp');
+  assert.equal(applyWay(card('a-2', { source_url: 'https://t.me/jobs_almaty/2', contact: ['phone'] })), 'call');
+  assert.equal(applyWay(card('bot-3', { source_url: 'https://t.me/vacantekz_bot?start=apply_3' })), 'bot');
+  assert.equal(applyWay(card('a-4', { source_url: 'https://t.me/jobs_almaty/4', contact: [] })), null);
+});
+
+test('похожие для hh.kz: та же сфера, номер в посте, сначала Про, потом свежие, не больше трёх', () => {
+  const hh = card('hh-1', { source_url: 'https://hh.kz/vacancy/1' });
+  const pool = [
+    hh,
+    card('a-1', { source_url: 'https://t.me/jobs_almaty/1', contact: ['phone'], posted_at: '2026-12-13T05:00:00Z' }),
+    card('a-2', { source_url: 'https://t.me/jobs_almaty/2', contact: ['whatsapp'], posted_at: '2026-12-14T04:00:00Z' }),
+    card('a-3', { source_url: 'https://t.me/jobs_almaty/3', contact: ['telegram'] }),
+    card('a-4', { source_url: 'https://t.me/jobs_almaty/4', contact: ['phone'], category: 'sales' }),
+    card('hh-5', { source_url: 'https://hh.kz/vacancy/5' }),
+    card('a-6', { source_url: 'https://t.me/jobs_almaty/6', contact: ['phone'], posted_at: '2026-12-01T05:00:00Z', top: true }),
+    card('a-7', { source_url: 'https://t.me/jobs_almaty/7', contact: ['phone'], posted_at: '2026-12-02T05:00:00Z' }),
+  ];
+  assert.deepEqual(directAlternatives(hh, pool).map((v) => v.id), ['a-6', 'a-2', 'a-1']);
+  assert.deepEqual(directAlternatives({ ...hh, category: 'other' }, pool), []);
+});

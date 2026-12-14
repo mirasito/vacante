@@ -357,8 +357,8 @@ test("работодатель открыл номер: бот пишет оди
 test("страница профиля объясняет работодателю, что такое Vacante, и ведёт размещать вакансию", async () => {
   const page = await s.call("GET", `/${code}`, { ...profileHost, headers: { "user-agent": BROWSER, cookie: `v_${code}=1` } });
   assert.match(page.text, /Что такое Vacante/);
-  assert.match(page.text, /разместить вакансию<\/a>/);
-  assert.match(page.text, /размещение от 1 000 ₸/);
+  assert.match(page.text, /Получать отклики в Telegram<\/a>/);
+  assert.match(page.text, /в Telegram-боте за пару минут, от 1 000 ₸/);
   assert.doesNotMatch(page.text, /бесплатно<\/a>/);
   assert.match(page.text, new RegExp(`href="/${code}/post"`));
   const clicks = () =>
@@ -389,7 +389,13 @@ test("работодатель отвечает на странице: приг�
   const withError = await s.call("GET", `/${code}?error=date`, { ...profileHost, headers: { "user-agent": BROWSER } });
   assert.match(withError.text, /Проверьте дату/);
 
-  const invite = await answer("answer=invite&at=2026-11-05T15%3A00");
+  // «Пригласить в одно касание»: кандидат не назвал удобное время — сегодня через пару часов, завтра в 11 и 15
+  assert.match(withError.text, /Пригласить в одно касание/);
+  assert.match(withError.text, /name="slot" value="2026-11-04T08:00:00Z">Пригласить: сегодня, 13:00</);
+  assert.match(withError.text, /name="slot" value="2026-11-05T10:00:00Z">Пригласить: завтра, 15:00</);
+  assert.equal((await answer("slot=2026-10-01T10%3A00%3A00Z")).headers.location, `/${code}?error=date#answer`);
+
+  const invite = await answer("slot=2026-11-05T10%3A00%3A00Z");
   assert.equal(invite.status, 303);
   assert.equal(invite.headers.location, `/${code}#answer`);
   await s.idle();

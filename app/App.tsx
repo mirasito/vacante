@@ -13,9 +13,20 @@ import { Booking } from './src/Booking';
 import { ChatsTab } from './src/Chats';
 import { Empty } from './src/Empty';
 import { InviteSheet, Locked, ReliabilityCard, ReliabilityPage, ReportSheet } from './src/Extras';
-import { applyPatch, copyOf, fromLiked, lastTried, localSummary, methodsFor, withGoal, type GoalHistory } from './src/applications/model';
+import {
+  applyPatch,
+  copyOf,
+  directAlternatives,
+  fromLiked,
+  lastTried,
+  localSummary,
+  methodsFor,
+  sourceOf,
+  withGoal,
+  type GoalHistory,
+} from './src/applications/model';
 import { A } from './src/applications/texts';
-import { filterCount, matches, subscribeLink, why, type Filter, type Want } from './src/feed';
+import { filterCount, matches, shiftTier, subscribeLink, why, type Filter, type Want } from './src/feed';
 import { FeedList, type Dir } from './src/FeedList';
 import { MAP_SUPPORTED, MapView } from './src/MapView';
 import { Filters } from './src/Filters';
@@ -460,6 +471,7 @@ function Main() {
     else if (reliabilityOpen) setReliabilityOpen(false);
     else if (booking) setBooking(null);
     else if (tab === 'chats' && chat) setChat(null);
+    else if (tab === 'chats') setTab('applications');
     else if (filtersOpen) setFiltersOpen(false);
     else if (settingsOpen) setSettingsOpen(false);
     else if (pendingApply) setPendingApply(null);
@@ -829,10 +841,11 @@ function Main() {
   const filter = useMemo(() => prefs.filter ?? {}, [prefs.filter]);
   useEffect(() => loadRoles(filter.roles), [filter.roles, loadRoles]);
   const inCategory = useCallback((v: Vacancy) => (!prefs.cat || v.category === prefs.cat) && matches(v, filter), [prefs.cat, filter]);
-  const cards = useMemo(
-    () => (filter.roles?.length ? withExtra : (feed ?? [])).filter((v) => !seen[v.id] && inCategory(v) && isNear(v)),
-    [feed, withExtra, filter.roles, seen, inCategory, isNear],
-  );
+  const cards = useMemo(() => {
+    const list = (filter.roles?.length ? withExtra : (feed ?? [])).filter((v) => !seen[v.id] && inCategory(v) && isNear(v));
+    // «Смены»: сначала подработка, полная неделя с оплатой за смену в конце (разбор UX 14.12); sort устойчивый
+    return filter.shift ? [...list].sort((a, b) => shiftTier(a) - shiftTier(b)) : list;
+  }, [feed, withExtra, filter.roles, filter.shift, seen, inCategory, isNear]);
   // Кнопка «Смены» стоит отдельно от «Фильтров», но тоже сужает ленту
   const filters = filterCount(filter) + (filter.shift ? 1 : 0);
   const sheetFilters = filterCount(filter);
@@ -1289,6 +1302,16 @@ function Main() {
           extra={
             tracker === 'server' ? (
               <View style={styles.extra}>
+                {/* Переписка с работодателями: только когда она есть */}
+                {unread || (apps ?? []).some((a) => (a.messages ?? 0) > 0) ? (
+                  <Button
+                    c={c}
+                    ghost={!unread}
+                    icon="chat"
+                    label={unread ? `${V[lang].chats} · ${unread}` : V[lang].chats}
+                    onPress={() => setTab('chats')}
+                  />
+                ) : null}
                 <ReliabilityCard c={c} lang={lang} data={reliability} onOpen={() => setReliabilityOpen(true)} />
                 <Button c={c} ghost icon="user" label={V[lang].invite} onPress={() => setInviteOpen(true)} />
               </View>
@@ -1362,20 +1385,34 @@ function Main() {
           onShown={clearShowApp}
           onBooking={tracker === 'server' ? setBooking : undefined}
           onInvite={tracker === 'server' ? () => setInviteOpen(true) : undefined}
+          onSimilar={(a) => {
+            // Лента с профессией отклика (и городом вакансии): то, что знает лента, иначе профессии из стартовых вопросов
+            const known = new Set(index?.roles?.map((r) => r.title) ?? []);
+            const own = a.vacancy.title.split(', ').filter((r) => known.has(r));
+            const roles = own.length ? own : (prefs.want?.roles ?? []);
+            setPref({
+              ...(a.vacancy.city && a.vacancy.city !== city ? { city: a.vacancy.city } : {}),
+              filter: { ...(prefs.filter ?? {}), roles },
+            });
+            track('similar');
+            setTab('feed');
+          }}
         />
       )}
 
       <View ref={tabsRef} style={[styles.tabs, { borderColor: c.line, backgroundColor: c.card }]} role="tablist" {...focusTarget}>
         <Tab c={c} active={tab === 'feed'} icon="pin" label={t('feed')} onPress={() => setTab('feed')} />
+        {/* «Чаты» не отдельной вкладкой, а внутри «Мои» (разбор UX 14.12: с 01.12 работодатели написали 1 сообщение).
+            Новое сообщение видно красным значком на «Мои» */}
         <Tab
           c={c}
-          active={tab === 'applications'}
+          active={tab === 'applications' || tab === 'chats'}
           icon="calendar"
           label={A[lang].tab}
-          badge={trackerItems?.length}
+          badge={unread || trackerItems?.length}
+          alert={!!unread}
           onPress={() => setTab('applications')}
         />
-        <Tab c={c} active={tab === 'chats'} icon="chat" label={V[lang].chats} badge={unread} alert onPress={() => setTab('chats')} />
         <Tab c={c} active={tab === 'profile'} icon="user" label={P[lang].tab} onPress={() => setTab('profile')} />
       </View>
 
@@ -1517,6 +1554,18 @@ function Main() {
               source={prefs.source}
               anonymous={!telegram() && !account}
               index={index}
+              alternatives={
+                applying.full && sourceOf(applying.copy.source_url) === 'hh'
+                  ? directAlternatives(applying.full, filter.roles?.length ? withExtra : (feed ?? []))
+                  : undefined
+              }
+              onAlternative={(v) => {
+                // Нет аккаунта hh.kz: похожая вакансия с номером, окно отклика сразу для неё
+                track('similar');
+                sheetActed.current = false;
+                setApplying(null);
+                void startApply(v);
+              }}
               onSignedIn={() => {
                 // Вошли после отклика с сайта: дальше профиль, отклик с телефона переедет в него
                 setApplying(null);

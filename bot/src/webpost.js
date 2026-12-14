@@ -10,9 +10,9 @@
 import options from "./options.json" with { type: "json" };
 import * as job from "./employer.js";
 import { fetchPasted, parseVacancy, pasteUrl } from "./paste.js";
-import { newDraft, submitDraft } from "./posting.js";
+import { newDraft, submitDraft, unsubmitJob } from "./posting.js";
 import { send, screen } from "./telegram.js";
-import { FIELD_NAMES, tidyJob } from "./tidy.js";
+import { FIELD_NAMES, tidyHints, tidyJob } from "./tidy.js";
 
 const CITIES = new Set(options.cities.map(([slug]) => slug));
 const STEP = Object.fromEntries(job.STEPS.map((s) => [s.field, s]));
@@ -52,7 +52,7 @@ export async function parseForForm(text) {
 
 export function tidyForForm(input) {
   const { job: fields, changed } = tidyJob(formFields(input));
-  return { fields, changed, changed_names: changed.map((f) => FIELD_NAMES[f]) };
+  return { fields, changed, changed_names: changed.map((f) => FIELD_NAMES[f]), hints: tidyHints(fields) };
 }
 
 export function postInfo(env) {
@@ -162,18 +162,21 @@ export async function postApi(request, env, headers, ctx) {
   return Response.json({ error: "Неизвестное действие" }, { status: 400, headers });
 }
 
-// Черновик с сайта: последний черновик вакансии этого работодателя (начатый и в боте тоже)
-export function currentDraft(env, chatId) {
-  return env.DB.prepare("SELECT * FROM jobs WHERE employer_chat = ? AND status = 'draft' AND kind = 'vacancy' ORDER BY id DESC LIMIT 1")
+// Черновик с сайта: последний черновик вакансии этого работодателя (начатый и в боте тоже).
+// id — черновик, который форма вернула с оплаты кнопкой «Изменить» (unsubmit): правим его, даже если есть новее
+export async function currentDraft(env, chatId, id = 0) {
+  const own = id > 0 && (await env.DB.prepare("SELECT * FROM jobs WHERE id = ? AND employer_chat = ? AND status = 'draft' AND kind = 'vacancy'")
+    .bind(id, chatId).first());
+  return own || env.DB.prepare("SELECT * FROM jobs WHERE employer_chat = ? AND status = 'draft' AND kind = 'vacancy' ORDER BY id DESC LIMIT 1")
     .bind(chatId).first();
 }
 
 export const draftView = (d) => (d ? { id: d.id, ...Object.fromEntries(Object.keys(STEP).map((f) => [f, d[f] ?? ""])) } : null);
 
 /** Сохраняет поля формы в черновик (создаёт, если его нет). form — метки запроса (formLabels). → { draft } или { error } */
-export async function saveDraft(env, user, input, form) {
+export async function saveDraft(env, user, input, form, draftId = 0) {
   const fields = formFields(input);
-  let draft = await currentDraft(env, user.id);
+  let draft = await currentDraft(env, user.id, draftId);
   if (!draft) {
     const created = await newDraft(env, user.id, user, "vacancy", form.cameFrom);
     if (created.error) return created;
@@ -193,10 +196,13 @@ export async function saveDraft(env, user, input, form) {
 
 const TARIFFS = ["basic", "pro", "credit", "free"];
 
-/** Отправка формы: сохранить, поправить текст, выбрать тариф. Копию бот пишет в чат, там же потом отклики. */
-export async function submitForm(env, user, input, tariff, form, ctx) {
+/**
+ * Отправка формы: сохранить, поправить текст, выбрать тариф. Копию бот пишет в чат, там же потом отклики.
+ * dup — ответ на «Похоже, это та же вакансия»: "new" (другая) или номер старой (заменить её этой); draftId — как в saveDraft.
+ */
+export async function submitForm(env, user, input, tariff, form, ctx, dup = null, draftId = 0) {
   if (!TARIFFS.includes(tariff)) return { error: "Выберите тариф" };
-  const saved = await saveDraft(env, user, input, form);
+  const saved = await saveDraft(env, user, input, form, draftId);
   if (saved.error) return saved;
   const lack = missing(saved.draft);
   if (lack.length) return { error: `Заполните: ${lack.map((f) => (f === "city" ? "город" : FIELD_NAMES[f])).join(", ")}` };
@@ -205,7 +211,11 @@ export async function submitForm(env, user, input, tariff, form, ctx) {
   await env.DB.prepare(
     "UPDATE jobs SET step = NULL, title = ?, company = ?, salary = ?, schedule = ?, address = ?, details = ? WHERE id = ?",
   ).bind(tidied.title, tidied.company, tidied.salary, tidied.schedule, tidied.address, tidied.details, tidied.id).run();
-  const r = await submitDraft(env, user.id, { ...tidied, step: null }, tariff, ctx);
+  const r = await submitDraft(env, user.id, { ...tidied, step: null }, tariff, ctx, dup === "new" ? "new" : Number(dup) || null);
+  if (r.duplicate) {
+    const { old, paid } = r.duplicate;
+    return { duplicate: { id: old.id, title: old.title, waiting: old.status === "payment", paid, replace: !paid && old.status === "payment" } };
+  }
   if (r.error) return r;
   form.steps.push("submit");  // ушла на оплату или на проверку: шаг воронки
   if (r.outcome === "payment") {
@@ -215,4 +225,12 @@ export async function submitForm(env, user, input, tariff, form, ctx) {
   }
   await send(env, user.id, `${job.card(r.job)}\n\n⏳ Вакансия с сайта на проверке, обычно это до часа. Напишу, когда опубликуем. Отклики придут сюда.`);
   return { message: "Отправили на проверку, обычно это до часа", submitted: r.job.id, outcome: "pending" };
+}
+
+/** «Изменить» после отправки: вакансия на оплате снова черновик под тем же номером, форма открывает её поля. */
+export async function unsubmitForm(env, user, id) {
+  const r = await unsubmitJob(env, user.id, id);
+  if (r.error) return r;
+  await send(env, user.id, job.editedNote(r.draft));
+  return { draft: draftView(r.draft) };
 }

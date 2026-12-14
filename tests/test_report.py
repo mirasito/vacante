@@ -311,3 +311,45 @@ def test_autopost_counts_posts_by_day_and_kind():
     for i in range(COUNT_DAYS + 5):
         count_post(state, "telegram", late + timedelta(days=i + 2))
     assert len(state["counts"]) == COUNT_DAYS and "2026-12-07" not in state["counts"]
+
+
+def test_outreach_funnel_and_kpis():
+    db = server_db()
+    db.execute("INSERT INTO employers (id, key, name, first_seen, last_seen) VALUES (7, 'k7', 'Кафе', '2026-12-01', '2026-12-06')")
+    db.execute("INSERT INTO wa_chats (id, phone, employer_id, created_at, last_at, stopped_at) "
+               "VALUES (1, '77010000001', 7, '2026-12-06T05:00:00Z', '2026-12-06T06:00:00Z', NULL), "
+               "(2, '77010000002', NULL, '2026-12-06T05:00:00Z', '2026-12-06T06:00:00Z', '2026-12-06T07:00:00Z')")
+    db.execute("INSERT INTO wa_outbox (chat_ref, text, created_at, status, sent_at) VALUES "
+               "(1, 'x', '2026-12-06T04:00:00Z', 'sent', '2026-12-06T05:00:00Z'), (2, 'x', '2026-12-06T04:00:00Z', 'sent', '2026-12-06T05:00:00Z')")
+    db.execute("INSERT INTO wa_messages (chat_ref, wa_id, author, kind, text, at) VALUES "
+               "(1, 'a', 'outreach', 'text', 'x', '2026-12-06T05:00:00Z'), (1, 'b', 'client', 'text', 'спасибо', '2026-12-06T06:00:00Z'), "
+               "(2, 'c', 'outreach', 'text', 'x', '2026-12-06T05:00:00Z'), (2, 'd', 'client', 'text', 'нет', '2026-12-06T07:00:00Z')")
+    db.execute("INSERT INTO cabinet_hits (day, employer_id, page, n) VALUES ('2026-12-06', 7, 'cabinet', 3), ('2026-12-06', 7, 'pro', 1)")
+    db.execute("INSERT INTO funnel_form (day, source, screen, reached, passed) VALUES "
+               "('2026-12-06', '', 'q_consent', 10, 8), ('2026-12-06', '', 'consent', 2, 1), ('2026-12-06', '', 'q_roles', 7, 7)")
+    # «Работодатель молчит»: ушли две вакансии, на одну откликнулись после сообщения, на другую — до него
+    db.execute("INSERT INTO seekers (id, first_name, lang, consent_version, consent_at, created_at, seen_at) "
+               "VALUES (6, 'Ержан', 'ru', 'v', '2026-12-05T05:00:00Z', '2026-12-05T05:00:00Z', '2026-12-05T05:00:00Z')")
+    db.execute("INSERT INTO reminders (seeker_id, kind, key, text, due_at, created_at, updated_at, status, sent_at, message_id) "
+               "VALUES (6, 'status_check', 'answer_day1:1', 'similar:v1,v2', '2026-12-06T05:00:00Z', '2026-12-05T05:00:00Z', "
+               "'2026-12-06T05:00:00Z', 'sent', '2026-12-06T05:00:00Z', 9)")
+    for vid, sent in (("v1", "2026-12-06T06:00:00Z"), ("v2", "2026-12-06T04:00:00Z"), ("v3", "2026-12-06T06:00:00Z")):
+        db.execute("INSERT INTO applications (seeker_id, vacancy_id, title, city, created_at, updated_at, sent_at) "
+                   "VALUES (6, ?, 'Повар', 'almaty', ?, ?, ?)", (vid, sent, sent, sent))
+    n = report.parse_kv(run_sql(db, report.report_sql(Period("week", date(2026, 12, 5), date(2026, 12, 6)))))
+    assert (n["kpi_sim_sent"], n["kpi_sim_applied"]) == (1, 1)
+    assert (n["wa_letters"], n["wa_replied"], n["wa_stopped"]) == (2, 2, 1)
+    assert (n["cab_open"], n["cab_pro_open"], n["cab_login"], n["cab_pro_paid"]) == (1, 1, 0, 0)
+    assert (n["kpi_consent_reached"], n["kpi_consent_passed"]) == (12, 9)
+
+    text = report.compose(Period("week", date(2026, 12, 5), date(2026, 12, 6)), {**n, "paid": 6, "applied": 100}, {}, [])
+    assert "Ушло 2, ответили 2, «нет» 1 → открыли кабинет 1, вошли 0, сводку включили 0 → «Поднять в топ» открыли 1" in text
+    assert "<b>Доработки: показатели</b>" in text
+    assert "✅ Оплаты работодателей: 6 (было 2, цель 5)" in text
+    assert "⏳ Отклики с профилем: 100 (было 95, цель 150)" in text
+    assert "⏳ Прошли экран согласия: 75%" not in text and "⏳ Прошли экран согласия: 75" not in text
+    assert "✅ Прошли экран согласия: 75% (было 56%, цель 75%)" in text
+    assert "⏳ Отклики из «похожих вакансий»: 1 (было 0, цель 10)" in text
+    # В дневном отчёте показателей нет, воронка писем есть
+    day = report.compose(Period("day", date(2026, 12, 6), date(2026, 12, 6)), n, {}, [])
+    assert "Доработки" not in day and "Письма работодателям" in day

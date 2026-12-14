@@ -11,17 +11,17 @@ import { freeText, noteUpdate, scope } from "./botlog.js";
 import { cabinetApi, cors } from "./cabinet.js";
 import { cleanTries, crmApi, jobsApi } from "./crm.js";
 import { wakeDaily, wakeReport, wakeUpdate } from "./cron.js";
-import { endDialog, load, myJobs, save } from "./db.js";
+import { endDialog, load, save } from "./db.js";
 import * as job from "./employer.js";
 import * as bot from "./logic.js";
 import { cleanLogins, confirmLogin, loginApi, startLogin } from "./login.js";
 import { countMember } from "./members.js";
 import { becomeAdmin, moderate, moderationApi, reportApi } from "./moderation.js";
 import {
-  askInvoice, boostFromCredit, boostJob, confirmPayment, invoiceAnswer, packPaid, packPay, paid, postLater, postPaid, postPay, proReports, showPacks,
+  askInvoice, boostFromCredit, boostJob, confirmPayment, invoiceAnswer, packPaid, packPay, paid, postLater, postPaid, postPay, proEnding, proReports, showPacks,
 } from "./payments.js";
 import { postApi } from "./webpost.js";
-import { closeJob, employerButton, employerMenu, nudgeButton, nudgeDrafts, postAnswer, postButton, repeatButton, resumeButton, showApplications, startPost } from "./posting.js";
+import { closeJob, employerButton, employerMenu, myJobsView, nudgeButton, nudgeDrafts, postAnswer, postButton, postEdit, repeatButton, resumeButton, showApplications, startPost } from "./posting.js";
 import { relayToServer } from "./server.js";
 import { attendance, shiftCron, shiftDecision, startTake, subscribeShifts, takeAnswer } from "./taking.js";
 import { answerCallback, screen, send, tg } from "./telegram.js";
@@ -30,7 +30,7 @@ import { tiktokCallback } from "./tiktok.js";
 import { xproApi } from "./xpro.js";
 
 // Будильник смен вызывают тесты и scheduled ниже
-export { nudgeDrafts, proReports, shiftCron };
+export { nudgeDrafts, proEnding, proReports, shiftCron };
 
 const GREETING =
   "Привет! Это бот vacante.kz. Я собираю вакансии из десятков Telegram-каналов.\n\n" +
@@ -49,6 +49,7 @@ const SUBSCRIBE_BUTTON = { text: "🔔 Присылать вакансии", cal
 // код для неё менять не нужно), без метки link. У двух меток в базе своё имя: pf — кнопка на странице профиля
 // кандидата (server/src/page.ts), ch — разовый пост для работодателей в наших каналах (vacante/announce.py)
 const ENTRY = /^(post|smena)(?:_([a-z]+))?$/;
+const PODBORKA = /^podborka(?:_([a-z-]{2,30}))?$/;
 const ENTRY_FROM = { pf: "profile", ch: "channel" };
 // Так называются входы не по ссылке: ссылке эти имена не отдаём, иначе её не отличить от команды или кнопки
 const NOT_LINKS = ["cmd", "menu", "web", "again"];
@@ -143,7 +144,8 @@ function wake(env, ctx) {
   ctx.waitUntil(nudgeDrafts(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
   // Напоминание тем, кто начал настраивать подписку и не включил её
   ctx.waitUntil(nudgeSubscribers(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
-  // Итог тарифа Про тем, у кого срок закончился
+  // «Про» кончается завтра: итог и «Продлить»; и итог тем, у кого срок закончился
+  ctx.waitUntil(proEnding(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
   ctx.waitUntil(proReports(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
   // Старые коды входа на сайт: каждый POST /api/login только добавляет строку, чистим здесь
   ctx.waitUntil(cleanLogins(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
@@ -195,8 +197,9 @@ async function handle(update, env, ctx) {
   if (data.startsWith("paid:")) return paid(env, q);
   if (data.startsWith("pay:")) return confirmPayment(env, q, ctx);
   if (data.startsWith("postpay:")) return postPay(env, q);
-  if (data.startsWith("postpaid:")) return postPaid(env, q);
+  if (data.startsWith("postpaid:")) return postPaid(env, q, ctx);
   if (data.startsWith("postlater:")) return postLater(env, q);
+  if (data.startsWith("postedit:")) return postEdit(env, q);
   if (data.startsWith("postinv:") || data.startsWith("packinv:")) return askInvoice(env, q);
   if (data.startsWith("jobresume:") || data.startsWith("jobdrop:")) return resumeButton(env, q);
   if (data.startsWith("nudge:")) return nudgeButton(env, q);
@@ -237,13 +240,24 @@ async function onMessage(m, env) {
   if (entry) return startPost(env, m, entry[1] === "smena" ? "shift" : "vacancy", entryFrom(entry[2]));
   if ((name === "/start" && arg === "employer") || name === "/employer") return employerMenu(env, chatId);
   if ((name === "/start" && arg === "smeny") || name === "/smeny") return subscribeShifts(env, chatId);
+  // Кнопка «Подборка в Telegram» в шапке сайта (разбор UX 14.12): сразу настройка подписки, со страницы города —
+  // этот город уже выбран и первый вопрос «Какая работа интересна?». Без выбора сфер ничего не включаем: подписка
+  // на все вакансии Алматы — это десяток сообщений в день
+  const podborka = name === "/start" && PODBORKA.exec(arg);
+  if (podborka) {
+    const { sub, show } = bot.press(await load(env, chatId), bot.isCity(podborka[1]) ? `city:${podborka[1]}` : "go:city");
+    await save(env, chatId, sub);
+    const { text, keyboard } = bot.screen(show, sub);
+    return send(env, chatId, text, keyboard);
+  }
   if (name === "/start" && bot.fromLink(arg)) {
     // Кнопка «Пришлём, когда появится» из приложения: подписка сразу с городом, сферой и зарплатой
     const sub = bot.fromLink(arg);
     await save(env, chatId, { ...sub, setup: "done" });
     return send(env, chatId, `✅ Подписка включена: ${bot.summary(sub)}.\n\nНовые вакансии пришлю сюда. Изменить: /settings, отписаться: /stop`);
   }
-  if (name === "/myjobs") return send(env, chatId, ...screen(job.myJobsScreen(await myJobs(env, chatId), job.boostOffer(env))));
+  // ?start=myjobs — «Поднять в топ» у вакансии из бота в кабинете на сайте: её Про подключается здесь
+  if (name === "/myjobs" || (name === "/start" && arg === "myjobs")) return send(env, chatId, ...screen(await myJobsView(env, chatId)));
   if (name === "/admin") return becomeAdmin(env, m);
   if (name === "/start" || name === "/settings") {
     const sub = await load(env, chatId);

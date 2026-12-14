@@ -13,7 +13,18 @@ import { Booking } from './src/Booking';
 import { ChatsTab } from './src/Chats';
 import { Empty } from './src/Empty';
 import { InviteSheet, Locked, ReliabilityCard, ReliabilityPage, ReportSheet } from './src/Extras';
-import { applyPatch, copyOf, fromLiked, lastTried, localSummary, methodsFor, withGoal, type GoalHistory } from './src/applications/model';
+import {
+  applyPatch,
+  copyOf,
+  directAlternatives,
+  fromLiked,
+  lastTried,
+  localSummary,
+  methodsFor,
+  sourceOf,
+  withGoal,
+  type GoalHistory,
+} from './src/applications/model';
 import { A } from './src/applications/texts';
 import { filterCount, matches, shiftTier, subscribeLink, why, type Filter, type Want } from './src/feed';
 import { FeedList, type Dir } from './src/FeedList';
@@ -1530,6 +1541,18 @@ function Main() {
               source={prefs.source}
               anonymous={!telegram() && !account}
               index={index}
+              alternatives={
+                applying.full && sourceOf(applying.copy.source_url) === 'hh'
+                  ? directAlternatives(applying.full, filter.roles?.length ? withExtra : (feed ?? []))
+                  : undefined
+              }
+              onAlternative={(v) => {
+                // Нет аккаунта hh.kz: похожая вакансия с номером, окно отклика сразу для неё
+                track('similar');
+                sheetActed.current = false;
+                setApplying(null);
+                void startApply(v);
+              }}
               onSignedIn={() => {
                 // Вошли после отклика с сайта: дальше профиль, отклик с телефона переедет в него
                 setApplying(null);

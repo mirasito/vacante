@@ -23,10 +23,11 @@ import { localDay } from "./time.ts";
  * scroll — пролистал ленту дальше первого экрана (5+ карточек за запуск);
  * swipe — смахнул карточку пальцем (тот самый «тиндер»), save — сохранил сердечком, hide — скрыл кнопкой;
  * details — открыл вакансию целиком; map — открыл карту; map_open — открыл вакансию с карты;
- * filters — открыл фильтры; near — включил «Рядом с домом»; apply — открыл окно «Откликнуться».
+ * filters — открыл фильтры; near — включил «Рядом с домом»; apply — открыл окно «Откликнуться»;
+ * similar — нажал «Похожие вакансии» под откликом без ответа в «Мои».
  */
 export const FEATURES = [
-  "app", "feed", "scroll", "swipe", "save", "hide", "details", "map", "map_open", "filters", "near", "apply",
+  "app", "feed", "scroll", "swipe", "save", "hide", "details", "map", "map_open", "filters", "near", "apply", "similar",
 ] as const;
 export type Feature = (typeof FEATURES)[number];
 export const PLATFORMS = ["tg", "web", "native"] as const;

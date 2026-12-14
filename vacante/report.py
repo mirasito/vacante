@@ -313,6 +313,7 @@ def kpi_lines(cur: Numbers) -> list[str]:
         ("Прошли экран согласия", share("kpi_consent_passed", "kpi_consent_reached"), "56%", 75, True, "%"),
         ("«Когда выйти» в новых анкетах", share("kpi_start_filled", "profiles_new"), "10%", 60, True, "%"),
         ("Приглашений на 100 откликов", share("emp_invited", "applied"), "3,5", 7, True, ""),
+        ("Отклики из «похожих вакансий»", value("kpi_sim_applied"), "0", 10, True, ""),
         ("Переходы на hh.kz из всех", 100 * g("clicks_hh", 0) / contacts if contacts else None, "42%", 35, False, "%"),
         ("Работодатели открыли кабинет", value("cab_open"), "1", 10, True, ""),
     ]

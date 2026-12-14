@@ -28,7 +28,7 @@ import { CLOSED, SEARCH } from './model';
 import { A, dayLabel, whenRelative } from './texts';
 
 const DAY = 86_400_000;
-type Next = 'apply' | 'again' | 'contact' | 'setInterview' | 'how' | 'map' | 'setStart' | 'hired';
+type Next = 'apply' | 'again' | 'similar' | 'contact' | 'setInterview' | 'how' | 'map' | 'setStart' | 'hired';
 export type Focus = 'interview' | 'start' | 'how' | null;
 
 /** Одна кнопка следующего шага (иногда две), как в таблице стадий ТЗ. */
@@ -37,8 +37,10 @@ export function nextSteps(a: Application, now: number): Next[] {
     case 'liked':
       return ['apply'];
     case 'sent':
-      // Через 2 дня тишины — «Написать ещё раз»
-      return a.sent_at && now - Date.parse(a.sent_at) > 2 * DAY ? ['again'] : [];
+      // Через сутки тишины — «Похожие вакансии» (как в боте «Работодатель молчит»), через 2 дня первым — «Написать ещё раз»
+      if (!a.sent_at) return [];
+      if (now - Date.parse(a.sent_at) > 2 * DAY) return ['again', 'similar'];
+      return now - Date.parse(a.sent_at) > DAY ? ['similar'] : [];
     case 'seen':
       return ['contact'];
     case 'invited':
@@ -110,6 +112,8 @@ export function ApplicationsTab(props: {
   onBooking?(a: Application): void;
   /** Ссылка-приглашение для друга: показываем, когда человек уже отправил хотя бы один отклик. */
   onInvite?(): void;
+  /** «Похожие вакансии»: лента с профессией этого отклика. */
+  onSimilar?(a: Application): void;
 }) {
   const { c, lang, items, summary, local, show, onShown } = props;
   const t = A[lang];
@@ -146,6 +150,7 @@ export function ApplicationsTab(props: {
   const act = (a: Application, step: Next) => {
     haptic();
     if (step === 'apply' || step === 'again' || step === 'contact') return props.onApply(a, step === 'again');
+    if (step === 'similar') return props.onSimilar?.(a);
     if (step === 'map' && a.vacancy.map) return openUrl(a.vacancy.map);
     if (step === 'hired') return void props.onPatch(a, { stage: 'hired' }).catch(() => undefined);
     // С профилем время, собеседование и «Как прошло?» живут на экране «Запись»
@@ -243,7 +248,16 @@ export function ApplicationsTab(props: {
                 {t.groups[g.key]} · {g.items.length}
               </Text>
               {g.items.map((a) => (
-                <Row key={a.id} a={a} c={c} lang={lang} now={now} onOpen={() => setOpen({ a, focus: null })} onAct={act} />
+                <Row
+                  key={a.id}
+                  a={a}
+                  c={c}
+                  lang={lang}
+                  now={now}
+                  similar={!!props.onSimilar}
+                  onOpen={() => setOpen({ a, focus: null })}
+                  onAct={act}
+                />
               ))}
             </View>
         ))}
@@ -405,11 +419,20 @@ function StageChip({ stage, c, lang }: { stage: Stage; c: Colors; lang: Lang }) 
   );
 }
 
-function Row(props: { a: Application; c: Colors; lang: Lang; now: number; onOpen(): void; onAct(a: Application, step: Next): void }) {
+function Row(props: {
+  a: Application;
+  c: Colors;
+  lang: Lang;
+  now: number;
+  /** Есть куда вести «Похожие вакансии»: лента приложения. */
+  similar: boolean;
+  onOpen(): void;
+  onAct(a: Application, step: Next): void;
+}) {
   const { a, c, lang, now } = props;
   const t = A[lang];
   const title = (lang === 'kk' && a.vacancy.title_kk) || a.vacancy.title;
-  const steps = nextSteps(a, now);
+  const steps = nextSteps(a, now).filter((x) => x !== 'similar' || props.similar);
   return (
     <Pressable onPress={props.onOpen} style={[s.row, { backgroundColor: c.card, borderColor: c.line }]}>
       <View style={s.rowHead}>

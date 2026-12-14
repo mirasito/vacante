@@ -90,6 +90,11 @@
   {% endif %}
   {% if v.source != "bot" %}
   <p class="source">{{ t("Источник:") }} <a href="{{ v.source_url }}" data-kind="{{ source_kind }}" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ v.source_url }}</a></p>
+  {# Работодатель нашёл свою вакансию (страница «Работодателям», «Ваша вакансия уже у нас?»): «Про» через менеджера.
+     Платят за подъём, доступа к откликам это не даёт, поэтому проверять, чья вакансия, не нужно #}
+  {% if not top(v) and not v.shift_date %}
+  <p class="own">{{ t("Это ваша вакансия?") }} <a href="https://t.me/manager_vacante?text={{ (t("Хочу поднять в топ вакансию") ~ " " ~ base_url ~ "/v/" ~ v.id ~ "/") | urlencode }}" rel="nofollow noopener" target="_blank">{{ t("Поднять в топ") }}</a>: {{ t("первой в списке города с пометкой «Срочно» и закреплённый пост в канале.") }}</p>
+  {% endif %}
   {% endif %}
 </article>
 {% if similar %}

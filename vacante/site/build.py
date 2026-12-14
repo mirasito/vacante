@@ -56,6 +56,29 @@ def employer_prices(wrangler: Path = HERE.parents[1] / "bot" / "wrangler.toml") 
         return None
 
 
+NUMBERS_FRESH = timedelta(days=2)
+
+
+def employer_numbers(data_dir: Path, vacancies: int, now: datetime) -> dict | None:
+    """Живые цифры для «Работодателям» (разбор UX 14.12): вакансий на сайте сейчас и с сервера (data/numbers.json,
+    vacante.crm_sync) переходы к работодателям за 7 дней, прямые контакты, анкеты соискателей. Подписчики подборок
+    в боте — из bot.json. Цифры сервера старше двух суток не показываем: значит, он давно не отвечал."""
+    try:
+        raw = json.loads((data_dir / "numbers.json").read_text("utf-8"))
+        fresh = now - datetime.fromisoformat(raw["updated_at"]) <= NUMBERS_FRESH
+        server = {k: int(raw[k]) for k in ("clicks", "direct", "reached", "profiles")} if fresh else None
+    except (OSError, ValueError, KeyError, TypeError):
+        server = None
+    if not server or not server["clicks"]:
+        return None
+    try:
+        bot = json.loads((data_dir / "bot.json").read_text("utf-8"))
+        subscribers = sum(int(c.get("active") or 0) for c in bot.get("subscribers", []))
+    except (OSError, ValueError, TypeError, AttributeError):
+        subscribers = 0
+    return {"vacancies": vacancies, "subscribers": subscribers, **server}
+
+
 # Реквизиты исполнителя для публичной оферты: пустые поля страница не показывает
 COMPANY_DEFAULTS = {"name": "ТОО «Vacante»", "name_kk": "«Vacante» ЖШС", "email": "vacante.kz@gmail.com",
                     "telegram": "@vacantekz_bot"}
@@ -323,6 +346,7 @@ def _env(lang: str = "ru") -> Environment:
                        CITY_CENTRES=CENTRES)
     env.filters["plural"] = lambda n, *forms: plural(n, *forms, lang=lang)
     env.filters["tenge"] = lambda n: f"{money(n)} ₸"
+    env.filters["num"] = money
     env.filters["iconize"] = iconize
     env.filters["toc"] = toc
     env.globals["icon"] = icon
@@ -950,7 +974,8 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     write("privacy", "privacy.html")
     # Страница для работодателей: где выйдет вакансия, как придут отклики, сколько стоит. На неё ведёт кнопка в шапке
     prices = employer_prices()
-    write("rabotodatelyam", "employers.html", channels=tg_channels, prices=prices)
+    write("rabotodatelyam", "employers.html", channels=tg_channels, prices=prices,
+          numbers=employer_numbers(data_dir, len(vacancies), now), find_cities=[slug for slug, _ in city_counts])
     # Публичная оферта для работодателей: на неё ссылаются подвал, «Работодателям», шаг оплаты в приложении и в боте
     write("oferta", "oferta.html", lastmod=OFERTA_EDITION.isoformat(), prices=prices, post_days=EMPLOYER_DAYS,
           company=company_details(),

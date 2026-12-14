@@ -97,6 +97,7 @@ const T = {
     payNote: 'Без оплаты вакансия не публикуется. Если не пропустим её на проверке, деньги вернём.',
     waiting: 'Спасибо! Сверяем перевод, обычно до пары часов днём. Потом проверка, обычно до часа. Напишем в Telegram.',
     waitingInvoice: 'Спасибо! Счёт пришлём в рабочее время, обычно в тот же день. Когда оплата поступит, вакансия уйдёт на проверку. Напишем в Telegram.',
+    waitingEarly: 'Спасибо! Вакансия уже на проверке, обычно это до часа. Перевод сверим позже. Напишем в Telegram, когда опубликуем.',
     pending: 'Отправили на проверку, обычно это до часа (с 8:00 до 22:00). Напишем в Telegram, когда опубликуем.',
     cabinet: 'Мои вакансии',
     another: 'Разместить ещё одну',
@@ -178,6 +179,7 @@ const T = {
     payNote: 'Төлемсіз вакансия жарияланбайды. Тексеруден өтпесе, ақшаны қайтарамыз.',
     waiting: 'Рақмет! Аударымды тексеріп жатырмыз, күндіз әдетте екі сағатқа дейін. Содан соң тексеру, әдетте бір сағатқа дейін. Telegram-ға жазамыз.',
     waitingInvoice: 'Рақмет! Шотты жұмыс уақытында, әдетте сол күні жібереміз. Төлем түскенде вакансия тексеруге кетеді. Telegram-ға жазамыз.',
+    waitingEarly: 'Рақмет! Вакансия тексеруде, әдетте бір сағатқа дейін. Аударымды кейін тексереміз. Жарияланғанда Telegram-ға жазамыз.',
     pending: 'Тексеруге жібердік, әдетте бір сағатқа дейін (8:00–22:00). Жариялағанда Telegram-ға жазамыз.',
     cabinet: 'Менің вакансияларым',
     another: 'Тағы біреуін орналастыру',
@@ -234,7 +236,7 @@ export function PostForm(props: {
   const [tariff, setTariff] = useState<Tariff>('basic');
   const [askLogin, setAskLogin] = useState(false);
   const [result, setResult] = useState<ActionResult | null>(null);
-  const [paidSent, setPaidSent] = useState<'' | 'kaspi' | 'invoice'>('');
+  const [paidSent, setPaidSent] = useState<'' | 'kaspi' | 'invoice' | 'early'>('');
   // Подсказки к карточке (bot/src/tidy.js tidyHints), «Похоже, это та же вакансия» и черновик, возвращённый с оплаты
   const [hints, setHints] = useState<string[]>([]);
   const [dup, setDup] = useState<Duplicate | null>(null);
@@ -452,7 +454,7 @@ export function PostForm(props: {
       const r = await call({ action: 'paid_post', id: result.submitted });
       props.onState(r);
       if (r.error) setNote({ text: r.error, error: true });
-      else setPaidSent('kaspi');
+      else setPaidSent(r.early ? 'early' : 'kaspi');
     } catch {
       setNote({ text: t.error, error: true });
     } finally {
@@ -760,7 +762,7 @@ export function PostForm(props: {
         {result?.outcome === 'payment' && kaspi ? (
           paidSent || job?.pay?.waiting ? (
             <View style={[s.note, { backgroundColor: c.okBg }]}>
-              <Text style={[s.text, { color: c.okInk }]}>{paidSent === 'invoice' || job?.pay?.invoice ? t.waitingInvoice : t.waiting}</Text>
+              <Text style={[s.text, { color: c.okInk }]}>{paidSent === 'early' ? t.waitingEarly : paidSent === 'invoice' || job?.pay?.invoice ? t.waitingInvoice : t.waiting}</Text>
             </View>
           ) : (
             <>

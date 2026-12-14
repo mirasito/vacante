@@ -1,0 +1,473 @@
+{
+ "sfx": {
+  "scratch": {
+   "file": "scratch.mp3",
+   "source": "https://freesound.org/people/ludvique/sounds/71853/ \"record_scratch.wav\" by ludvique (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "wait",
+    "freeze-frame",
+    "twist"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-vinyl-scratch.wav"
+  },
+  "crickets": {
+   "file": "crickets.mp3",
+   "source": "https://freesound.org/people/_sinny_/sounds/822935/ \"cricket chirping (slow)\" by _sinny_ (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "awkward",
+    "silence"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-cricket-chirp.wav"
+  },
+  "tada": {
+   "file": "tada.mp3",
+   "source": "https://freesound.org/people/plasterbrain/sounds/397355/ \"Tada Fanfare A\" by plasterbrain (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "win",
+    "done",
+    "reveal"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-tada.wav"
+  },
+  "oof": {
+   "file": "oof.mp3",
+   "source": "https://freesound.org/people/unfa/sounds/719053/ \"Oof (original)\" by unfa (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "fail",
+    "pain",
+    "ouch"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-oof-voice.wav"
+  },
+  "huh": {
+   "file": "huh.mp3",
+   "source": "https://freesound.org/people/davdud101/sounds/150505/ \"Huh? - Vocal\" by davdud101 (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "confused",
+    "disbelief"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-huh-voice.wav"
+  },
+  "ooh": {
+   "file": "ooh.mp3",
+   "source": "https://freesound.org/people/CHallSmith/sounds/870650/ \"Group Ooh 1\" by CHallSmith (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "burn",
+    "spicy",
+    "shock"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-group-ooh.wav"
+  },
+  "gong": {
+   "file": "gong.mp3",
+   "source": "https://freesound.org/people/rabban625/sounds/436486/ \"gong-013.wav\" by rabban625 (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "punchline",
+    "stop",
+    "verdict"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-gong-hit.wav"
+  },
+  "swell": {
+   "file": "swell.mp3",
+   "source": "https://freesound.org/people/jordivburgel/sounds/218354/ \"Movie Short Swell\" by jordivburgel (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "swell",
+    "into-step-card",
+    "gap-riser",
+    "back-timed"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-swell-short.wav"
+  },
+  "riser": {
+   "file": "riser.mp3",
+   "source": "https://freesound.org/people/syntheffects/sounds/685256/ \"Riser sound effect short.wav\" by syntheffects (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "build-up",
+    "suspense"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-riser-short.wav"
+  },
+  "paper": {
+   "file": "paper.mp3",
+   "source": "https://freesound.org/people/gynation/sounds/82379/ \"paper flip 3.wav\" by gynation (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "paper",
+    "page",
+    "card-flip",
+    "white-page"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-paper-flip.wav"
+  },
+  "unwhoosh": {
+   "file": "unwhoosh.mp3",
+   "source": "https://freesound.org/people/SlavicMagic/sounds/446010/ \"Backwards Whoosh\" by SlavicMagic (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "reverse",
+    "push-out",
+    "into-cut",
+    "suck"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-whoosh-reverse.wav"
+  },
+  "boom": {
+   "file": "boom.mp3",
+   "source": "https://freesound.org/people/Za-Games/sounds/539968/ \"Deep Boom\" by Za-Games (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "punchline",
+    "claim",
+    "reveal",
+    "sus"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-deep-boom.wav"
+  },
+  "sting": {
+   "file": "sting.mp3",
+   "source": "https://freesound.org/people/ecfike/sounds/183500/ \"Piano Cord.wav\" by ecfike (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "drama",
+    "mystery",
+    "reveal"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-piano-sting.wav"
+  },
+  "sad": {
+   "file": "sad.mp3",
+   "source": "https://freesound.org/people/andyssoundbox/sounds/234311/ \"Hearts and Flowers.wav\" by andyssoundbox (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "sad",
+    "pity"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-violin-sad.wav"
+  },
+  "zip": {
+   "file": "zip.mp3",
+   "source": "https://freesound.org/people/se2001/sounds/541507/ \"Cartoon Quick Zip 02\" by se2001 (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "fast",
+    "exit",
+    "gone"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-cartoon-zip.wav"
+  },
+  "clang": {
+   "file": "clang.mp3",
+   "source": "https://freesound.org/people/jasonLON/sounds/125404/ \"Metallic Clang.aif\" by jasonLON (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "fail",
+    "sudden",
+    "absurd"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-metal-clang.wav"
+  },
+  "honk": {
+   "file": "honk.mp3",
+   "source": "https://freesound.org/people/AntumDeluge/sounds/188039/ \"Bicycle Horn\" by AntumDeluge (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "absurd",
+    "dumb",
+    "bad-joke"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-bike-honk.wav"
+  },
+  "wrong": {
+   "file": "wrong.mp3",
+   "source": "https://freesound.org/people/JonnyRuss01/sounds/478191/ \"Beep_Error_1.wav\" by JonnyRuss01 (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "wrong",
+    "myth",
+    "fail"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-error-beep.wav"
+  },
+  "wow": {
+   "file": "wow.mp3",
+   "source": "https://freesound.org/people/willy_ineedthatapp_com/sounds/167355/ \"wow.mp3\" by willy_ineedthatapp_com (HQ preview, cdn.freesound.org/previews)",
+   "licence": "CC0 1.0",
+   "tags": [
+    "impressive",
+    "flex"
+   ],
+   "via": "github.com/kurbaitaev/ghost-editor library/sfx/cc0-wow-voice.wav"
+  },
+  "whoosh": {
+   "mixkit": 1492,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1492/1492-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/whoosh/ #1492 Cinematic whoosh fast transition",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "zoom",
+    "transition",
+    "card-in"
+   ]
+  },
+  "whoosh2": {
+   "mixkit": 1714,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1714/1714-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/whoosh/ #1714 Fast rocket whoosh",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "zoom",
+    "transition",
+    "card-in"
+   ]
+  },
+  "whoosh3": {
+   "mixkit": 1491,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1491/1491-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/whoosh/ #1491 Arrow whoosh",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "text-slam",
+    "reveal"
+   ]
+  },
+  "pop": {
+   "mixkit": 2364,
+   "url": "https://assets.mixkit.co/active_storage/sfx/2364/2364-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/pop/ #2364 Hard pop click",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "chip",
+    "emoji",
+    "list-item"
+   ]
+  },
+  "pop2": {
+   "mixkit": 2925,
+   "url": "https://assets.mixkit.co/active_storage/sfx/2925/2925-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/pop/ #2925 Soap bubble sound",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "chip",
+    "emoji",
+    "list-item"
+   ]
+  },
+  "boing": {
+   "mixkit": 2894,
+   "url": "https://assets.mixkit.co/active_storage/sfx/2894/2894-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/cartoon/ #2894 Boing hit sound",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "absurd",
+    "bounce",
+    "flex"
+   ]
+  },
+  "badum": {
+   "mixkit": 579,
+   "url": "https://assets.mixkit.co/active_storage/sfx/579/579-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/drum/ #579 Drum joke accent",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "punchline",
+    "bad-joke"
+   ]
+  },
+  "trombone": {
+   "mixkit": 471,
+   "url": "https://assets.mixkit.co/active_storage/sfx/471/471-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/funny/ #471 Sad game over trombone",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "fail",
+    "sad",
+    "pity"
+   ]
+  },
+  "bell": {
+   "mixkit": 588,
+   "url": "https://assets.mixkit.co/active_storage/sfx/588/588-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/bell/ #588 Service bell double ding",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "correct",
+    "idea",
+    "win"
+   ]
+  },
+  "correct": {
+   "mixkit": 2870,
+   "url": "https://assets.mixkit.co/active_storage/sfx/2870/2870-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/notification/ #2870 Correct answer tone",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "win",
+    "check"
+   ]
+  },
+  "buzzer": {
+   "mixkit": 948,
+   "url": "https://assets.mixkit.co/active_storage/sfx/948/948-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/game-show/ #948 Wrong answer bass buzzer",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "wrong",
+    "dismiss",
+    "myth"
+   ]
+  },
+  "typing": {
+   "mixkit": 2531,
+   "url": "https://assets.mixkit.co/active_storage/sfx/2531/2531-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/typing/ #2531 Typing on a laptop keyboard",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "typing"
+   ]
+  },
+  "alarm": {
+   "mixkit": 995,
+   "url": "https://assets.mixkit.co/active_storage/sfx/995/995-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/alarm/ #995 Classic alarm",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "alarm",
+    "clock",
+    "wake-up",
+    "ring"
+   ]
+  },
+  "clap": {
+   "mixkit": 475,
+   "url": "https://assets.mixkit.co/active_storage/sfx/475/475-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/applause/ #475 Small group clapping",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "win",
+    "flex",
+    "sarcastic"
+   ]
+  },
+  "heart": {
+   "mixkit": 490,
+   "url": "https://assets.mixkit.co/active_storage/sfx/490/490-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/boom/ #490 Human single heart beat",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "tension",
+    "pause",
+    "stakes"
+   ]
+  },
+  "msg": {
+   "mixkit": 2354,
+   "url": "https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/pop/ #2354 Message pop alert",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "chip",
+    "emoji",
+    "list-item"
+   ]
+  },
+  "success": {
+   "mixkit": 2865,
+   "url": "https://assets.mixkit.co/active_storage/sfx/2865/2865-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/notification/ #2865 Success software tone",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "check",
+    "win",
+    "done"
+   ]
+  },
+  "camera": {
+   "mixkit": 1430,
+   "url": "https://assets.mixkit.co/active_storage/sfx/1430/1430-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/camera/ #1430 Camera shutter hard click",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "screenshot",
+    "save",
+    "freeze"
+   ]
+  },
+  "fall": {
+   "mixkit": 395,
+   "url": "https://assets.mixkit.co/active_storage/sfx/395/395-preview.mp3",
+   "source": "https://mixkit.co/free-sound-effects/cartoon/ #395 Cartoon falling whistle",
+   "licence": "Mixkit Sound Effects Free License (в ролики можно, в репозиторий нельзя)",
+   "tags": [
+    "fail",
+    "drop",
+    "falling"
+   ]
+  }
+ },
+ "music": {
+  "comical": {
+   "mixkit": 2,
+   "mood": [
+    "quirky",
+    "fun",
+    "playful",
+    "comedic"
+   ],
+   "url": "https://assets.mixkit.co/music/2/2.mp3",
+   "licence": "Mixkit Stock Music Free License (соцсети можно; не регистрировать в Content ID, не класть в репозиторий)"
+  },
+  "keeping-fit": {
+   "mixkit": 82,
+   "mood": [
+    "quirky",
+    "chiptune",
+    "bouncy",
+    "fun"
+   ],
+   "url": "https://assets.mixkit.co/music/82/82.mp3",
+   "licence": "Mixkit Stock Music Free License (соцсети можно; не регистрировать в Content ID, не класть в репозиторий)"
+  },
+  "happy-times": {
+   "mixkit": 158,
+   "mood": [
+    "upbeat",
+    "pop",
+    "bright",
+    "happy"
+   ],
+   "url": "https://assets.mixkit.co/music/158/158.mp3",
+   "licence": "Mixkit Stock Music Free License (соцсети можно; не регистрировать в Content ID, не класть в репозиторий)"
+  },
+  "lo-fi": {
+   "mixkit": 764,
+   "mood": [
+    "chill",
+    "lo-fi",
+    "subtle",
+    "warm"
+   ],
+   "url": "https://assets.mixkit.co/music/764/764.mp3",
+   "licence": "Mixkit Stock Music Free License (соцсети можно; не регистрировать в Content ID, не класть в репозиторий)"
+  },
+  "vocal-percussions": {
+   "mixkit": 527,
+   "mood": [
+    "percussive",
+    "minimal",
+    "rhythmic"
+   ],
+   "url": "https://assets.mixkit.co/music/527/527.mp3",
+   "licence": "Mixkit Stock Music Free License (соцсети можно; не регистрировать в Content ID, не класть в репозиторий)"
+  }
+ }
+}

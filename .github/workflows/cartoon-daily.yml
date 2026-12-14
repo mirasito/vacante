@@ -95,12 +95,25 @@ jobs:
           YANDEX_TTS_API_KEY: ${{ secrets.YANDEX_TTS_API_KEY }}
         run: python content/cartoon/cartoon.py voice "$EP" --data "$RUNNER_TEMP/data"
 
+      - uses: actions/setup-node@v4
+        if: env.EP != ''
+        with:
+          node-version: "22"
+
+      # Записанные звуки и музыка Mixkit: в публичный репозиторий их класть нельзя (лицензия), качаем в сборке.
+      - uses: actions/cache@v4
+        if: env.EP != ''
+        with:
+          path: content/cartoon/sounds/cache
+          key: cartoon-sounds-${{ hashFiles('content/cartoon/sounds/manifest.json') }}
+
       - name: Собрать ролики
         if: env.EP != ''
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q fonts-inter ffmpeg
-          npm i --no-save --prefix content/cartoon playwright@1.49.1
+          npm i --no-save --prefix content/cartoon playwright@1.49.1 hyperframes@0.10.43 gsap@3.15.1
           npx --prefix content/cartoon playwright install --with-deps chromium
+          python content/cartoon/studio.py fetch || echo "::warning title=Мультик дня::часть звуков Mixkit не скачалась"
           content/cartoon/make.sh "$EP" $OUT --data "$RUNNER_TEMP/data"
 
       - name: Отправить в Telegram

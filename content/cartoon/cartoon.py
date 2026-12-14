@@ -34,6 +34,10 @@ import tts
 
 FPS = 30
 LEAD, LINE_GAP, GAP, TAIL, MIN_SHOT = 0.2, 0.22, 0.3, 1.6, 1.4  # секунды
+TRANS_LEAD = {"rewind": 0.85, "whip": 0.2, "flash": 0.15, "cut": 0.08}  # до первой реплики сцены: переход (cartoon.js TRANS)
+MOOD_KEYS = {"heroMood": "hero", "bossMood": "boss", "friendMood": "friend"}  # у реплики: настроение с её начала
+VOICE_KEYS = ("role", "speed")  # у реплики: свой тон/скорость голоса поверх voice.json
+MUSIC, MUSIC_TURN = "comical", "happy-times"  # музыка серии по умолчанию (sounds/manifest.json), после поворота — светлее
 LANGS = ("ru", "kk")
 WHO = ("hero", "boss", "friend")
 ASTANA = timezone(timedelta(hours=5))
@@ -79,6 +83,11 @@ def upcoming(date: str | None = None) -> str:
 
 def cast(lang: str) -> dict:
     return json.loads((HERE / "voice.json").read_text("utf-8"))[lang]
+
+
+def line_cfg(cfgs: dict, ln: dict) -> dict:
+    """Голос реплики: персонаж из voice.json и, если задано у реплики, свой role/speed."""
+    return {**cfgs[ln.get("who", "hero")], **{k: ln[k] for k in VOICE_KEYS if k in ln}}
 
 
 def key(text: str, cfg: dict) -> str:
@@ -187,7 +196,8 @@ def shots(ep: dict, lang: str) -> list[dict]:
         p.update(sh.get(lang) or {})
         lines = p.pop("lines", None)
         if lines is None:
-            lines = [{"who": p.pop("who", "hero"), "say": p.pop("say")}] if p.get("say") else []
+            one = {k: p.pop(k) for k in ("punch", "react", "pause", *VOICE_KEYS, *MOOD_KEYS) if k in p}
+            lines = [{"who": p.pop("who", "hero"), "say": p.pop("say"), **one}] if p.get("say") else []
         p.pop("say", None)
         for f in RISKY_FIELDS:
             p.pop(f, None)
@@ -312,7 +322,7 @@ def voice(ep_id: str, values: dict[str, str]) -> int:
         cfgs = cast(lang)
         for p in fill(shots(ep, lang), values, set()):
             for ln in p["lines"]:
-                cfg = cfgs[ln.get("who", "hero")]
+                cfg = line_cfg(cfgs, ln)
                 path = cache_dir(lang) / f"{key(spoken(ln['say']), cfg)}.wav"
                 if not path.exists():
                     todo.append((lang, cfg, spoken(ln["say"]), path))
@@ -330,6 +340,64 @@ def voice(ep_id: str, values: dict[str, str]) -> int:
     return 0
 
 
+# ---------- время слов (субтитры по словам) ----------
+VOWELS = set("аеёиоуыэюяәіөұүaeiouy")
+
+
+def word_times(text: str, x: np.ndarray, sr: int, at: float) -> list[dict]:
+    """Когда звучит каждое слово реплики: голос делится на куски по паузам ≥ 0,12 с; если кусков столько же, сколько
+    фраз между знаками препинания, — фраза на кусок, внутри фразы (или по всему голосу) время делится по слогам."""
+    words = [w for w in text.split(" ") if w]
+    if not words:
+        return []
+    hop = max(1, sr // 100)
+    n = max(1, len(x) // hop)
+    e = np.sqrt(np.add.reduceat(x[:n * hop] ** 2, np.arange(0, n * hop, hop)) / hop)
+    voiced = e > max(float(e.max()) * 0.08, 1e-4)
+    segs, i = [], 0
+    while i < n:
+        if voiced[i]:
+            j = i
+            while j < n and (voiced[j] or (j + 12 < n and voiced[j:j + 12].any())):
+                j += 1
+            segs.append((i, j))
+            i = j
+        else:
+            i += 1
+    if not segs:
+        segs = [(0, n)]
+    phrases, cur = [], []
+    for w in words:
+        cur.append(w)
+        if re.search(r"[.,!?…:;—]$", w):
+            phrases.append(cur)
+            cur = []
+    if cur:
+        phrases.append(cur)
+    groups = list(zip(phrases, segs)) if len(phrases) == len(segs) else [(words, (segs[0][0], segs[-1][1]))]
+    out = []
+    for ws, (a, b) in groups:
+        wt = [max(1, sum(ch in VOWELS for ch in w.lower())) for w in ws]
+        total, acc = sum(wt), 0
+        for w, k in zip(ws, wt):
+            t0 = a + (b - a) * acc / total
+            acc += k
+            t1 = a + (b - a) * acc / total
+            out.append({"w": w, "t0": round(at + t0 * hop / sr, 3), "t1": round(at + t1 * hop / sr, 3)})
+    return out
+
+
+def gap_after(ln: dict) -> float:
+    """Пауза после реплики: pause, а если камера показывает реакцию (react) — не меньше неё."""
+    return max(float(ln.get("pause", LINE_GAP)), float(ln.get("react", 0)))
+
+
+def _sfx_list(v) -> list[dict]:
+    if not v:
+        return []
+    return [{"name": e, "at": "end"} if isinstance(e, str) else e for e in (v if isinstance(v, list) else [v])]
+
+
 # ---------- таймлайн ----------
 def build(ep_id: str, lang: str, out: Path, values: dict[str, str], stand_in: Path | None = None) -> dict:
     ep, cfgs = load(ep_id), cast(lang)
@@ -341,11 +409,11 @@ def build(ep_id: str, lang: str, out: Path, values: dict[str, str], stand_in: Pa
     parts: list[tuple[float, np.ndarray, str]] = []
     res, t, k = [], 0.0, 0
     for i, p in enumerate(sh_list):
-        t0, tl = t, t + (LEAD if i == 0 else 0.12)
-        lines = []
+        t0, tl = t, t + (LEAD if i == 0 else TRANS_LEAD.get(p.get("trans", "whip"), 0.2))
+        lines, sfx = [], []
         for ln in p["lines"]:
             who = ln.get("who", "hero")
-            path = cache_dir(lang) / f"{key(spoken(ln['say']), cfgs[who])}.wav"
+            path = cache_dir(lang) / f"{key(spoken(ln['say']), line_cfg(cfgs, ln))}.wav"
             if not path.exists():
                 if not spare:
                     raise SystemExit(f"нет озвучки «{ln['say']}» ({lang}) — сначала cartoon.py voice")
@@ -354,13 +422,31 @@ def build(ep_id: str, lang: str, out: Path, values: dict[str, str], stand_in: Pa
             if sr != tts.SR:
                 x = np.interp(np.arange(0, len(x), sr / tts.SR), np.arange(len(x)), x).astype(np.float32)
             d = len(x) / tts.SR
-            lines.append({"who": who, "t0": round(tl, 3), "t1": round(tl + d, 3), "chunks": chunks(plain(ln["say"]), tl, tl + d)})
+            moods = {w: ln[k] for k, w in MOOD_KEYS.items() if k in ln}
+            lines.append({"who": who, "t0": round(tl, 3), "t1": round(tl + d, 3), "chunks": chunks(plain(ln["say"]), tl, tl + d),
+                          "words": word_times(plain(ln["say"]), x, tts.SR, tl), "clip": str(path),
+                          **({"moods": moods} if moods else {}), **{k: ln[k] for k in ("punch", "react") if k in ln}})
+            for e in _sfx_list(ln.get("sfx")):
+                at = e.get("at", "end")
+                sfx.append({"name": e["name"], "gain": e.get("gain", 1),
+                            "t": round(tl + d if at == "end" else tl if at == "start" else tl + float(at), 3)})
             parts.append((tl, x, who))
-            tl += d + LINE_GAP
-        end = max((tl - LINE_GAP if lines else t0) + GAP + float(p.get("hold", 0)), t0 + float(p.get("min", MIN_SHOT)))
+            tl += d + gap_after(ln)
+        last_gap = gap_after(p["lines"][-1]) if p["lines"] else 0
+        end = max((tl - last_gap if lines else t0) + max(GAP, last_gap) + float(p.get("hold", 0)), t0 + float(p.get("min", MIN_SHOT)))
         if i == len(sh_list) - 1:
             end += TAIL
-        res.append({**{k2: v for k2, v in p.items() if k2 != "lines"}, "lines": lines, "t0": round(t0, 3), "t1": round(end, 3)})
+        for e in _sfx_list(p.get("sfx")):  # звуки сцены: at — секунды от начала сцены, start:N / end:N — начало/конец N-й реплики
+            at = str(e.get("at", 0))
+            if ":" in at or at == "end":
+                kind, _, n = at.partition(":")
+                ln = lines[int(n) - 1] if n else lines[-1]
+                when = ln["t0"] if kind == "start" else ln["t1"]
+            else:
+                when = t0 + float(at)
+            sfx.append({"name": e["name"], "gain": e.get("gain", 1), "t": round(when, 3)})
+        res.append({**{k2: v for k2, v in p.items() if k2 not in ("lines", "sfx")}, "lines": lines, "sfx": sfx,
+                    "t0": round(t0, 3), "t1": round(end, 3)})
         t = end
     n = int(t * tts.SR) + 1
     mix, tracks = np.zeros(n, np.float32), {}
@@ -377,6 +463,7 @@ def build(ep_id: str, lang: str, out: Path, values: dict[str, str], stand_in: Pa
     timeline = {"id": ep_id, "lang": lang, "title": ep["title"][lang], "fps": FPS, "dur": round(t, 3), "shots": res,
                 "mouth": {who: tts.mouth(x, tts.SR, FPS) for who, x in tracks.items()},
                 "turn": round(turn, 3), "end": res[-1]["t0"], "cover": round(min(res[0]["t1"] - 0.2, 1.2), 3),
+                "music": ep.get("music", MUSIC), "music_turn": ep.get("music_turn", MUSIC_TURN),
                 "stand_in": bool(k)}
     (out / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False), "utf-8")
     (out / "caption.txt").write_text(caption(ep, lang, values), "utf-8")

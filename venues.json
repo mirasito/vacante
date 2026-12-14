@@ -28139,6 +28139,13 @@
   "v": 3,
   "checked_at": "2026-11-04T08:45:38+00:00"
  },
+ "almaty:samal hostel": {
+  "name": "Samal hostel",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T17:43:29+00:00"
+ },
  "almaty:samgau instruments": {
   "name": "Samgau Instruments",
   "city": "almaty",
@@ -42118,7 +42125,7 @@
   "checked_at": "2026-11-16T15:43:44+00:00",
   "website": "https://mslab.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001089697585",
-  "avatar_checked_at": "2026-12-07T17:43:00+00:00",
+  "avatar_checked_at": "2026-12-14T17:43:30+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -43165,7 +43172,7 @@
   "checked_at": "2026-11-16T15:43:44+00:00",
   "website": "https://mediker.kz/",
   "source": "https://mediker.kz/en/public-private-partnership",
-  "avatar_checked_at": "2026-12-07T17:43:00+00:00",
+  "avatar_checked_at": "2026-12-14T17:43:30+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -52555,6 +52562,15 @@
   "v": 3,
   "checked_at": "2026-11-24T09:44:12+00:00"
  },
+ "astana:abil": {
+  "name": "ABIL",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T17:43:29+00:00",
+  "instagram": "abil.kazakhstan",
+  "source": "https://2gis.kz/astana/firm/70000001082499087"
+ },
  "astana:abris distribution kazakhstan филиал компании в казахстане": {
   "name": "Abris Distribution Kazakhstan, Филиал Компании в Казахстане",
   "city": "astana",
@@ -56621,6 +56637,13 @@
   "v": 3,
   "checked_at": "2026-11-06T05:43:31+00:00"
  },
+ "astana:drs food": {
+  "name": "DRS FOOD",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T17:43:29+00:00"
+ },
  "astana:ds trading company": {
   "name": "DS Trading Company",
   "city": "astana",
@@ -59621,6 +59644,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T08:44:57+00:00"
+ },
+ "astana:joker": {
+  "name": "Joker",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T17:43:29+00:00"
  },
  "astana:joyu": {
   "name": "JOYU",
@@ -70937,7 +70967,7 @@
   "instagram": "shashlikoff_kz",
   "website": "http://www.shashlikoff.com/",
   "source": "https://2gis.kz/astana/firm/70000001046104600",
-  "avatar_checked_at": "2026-12-07T17:43:00+00:00",
+  "avatar_checked_at": "2026-12-14T17:43:30+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -78968,6 +78998,13 @@
   "instagram": "sattyzhuldyz",
   "source": "https://2gis.kz/astana/firm/70000001062672859"
  },
+ "astana:табаков": {
+  "name": "Табаков",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T17:43:29+00:00"
+ },
  "astana:табачный бренд": {
   "name": "Табачный бренд",
   "city": "astana",
@@ -80158,7 +80195,7 @@
   "instagram": "mardenproperty",
   "website": "http://marden.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018313008",
-  "avatar_checked_at": "2026-12-07T17:43:00+00:00",
+  "avatar_checked_at": "2026-12-14T17:43:30+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -84924,7 +84961,7 @@
   "checked_at": "2026-11-16T15:43:44+00:00",
   "website": "https://www.intertek.com/",
   "source": "https://2gis.kz/atyrau/firm/70000001037612741",
-  "avatar_checked_at": "2026-12-07T17:43:00+00:00",
+  "avatar_checked_at": "2026-12-14T17:43:30+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -89356,6 +89393,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-05T11:43:35+00:00"
+ },
+ "karaganda:алия сервис": {
+  "name": "Алия-Сервис",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T17:43:29+00:00"
  },
  "karaganda:алма": {
   "name": "Алма",
@@ -99814,6 +99858,13 @@
   "v": 3,
   "checked_at": "2026-12-07T14:44:46+00:00"
  },
+ "kyzylorda:бекзат сервис kz": {
+  "name": "Бекзат-Сервис KZ",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T17:43:29+00:00"
+ },
  "kyzylorda:береке торг": {
   "name": "Береке Торг",
   "city": "kyzylorda",
@@ -102951,6 +103002,13 @@
   ],
   "avatar": "d1f68463dcf4fe4e.jpg",
   "avatar_source": "telegram"
+ },
+ "pavlodar:образцовая бухгалтерия диалог учет": {
+  "name": "Образцовая бухгалтерия Диалог Учёт",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T17:43:29+00:00"
  },
  "pavlodar:омурзаков": {
   "name": "Омурзаков",
@@ -114701,6 +114759,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T07:43:53+00:00"
+ },
+ "shymkent:нурболат": {
+  "name": "ИП Нурболат",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T17:43:29+00:00"
  },
  "shymkent:нурлан": {
   "name": "Нурлан",

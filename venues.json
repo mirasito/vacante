@@ -4030,6 +4030,13 @@
   "v": 3,
   "checked_at": "2026-11-08T09:44:27+00:00"
  },
+ "aktau:шанбергенова кульжанар": {
+  "name": "Шанбергенова Кульжанар",
+  "city": "aktau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00"
+ },
  "aktau:шафран": {
   "name": "Шафран",
   "city": "aktau",
@@ -4159,6 +4166,13 @@
   ],
   "avatar": "59fbbab06d116a06.jpg",
   "avatar_source": "website"
+ },
+ "aktau:қуанышова н н": {
+  "name": "Қуанышова Н.Н.",
+  "city": "aktau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00"
  },
  "aktau:қымызхана 1": {
   "name": "Қымызхана №1",
@@ -26201,6 +26215,15 @@
   "avatar": "f7d26b3bb4f27765.jpg",
   "avatar_source": "website"
  },
+ "almaty:pravohub": {
+  "name": "Pravohub",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00",
+  "instagram": "pravohub_kz",
+  "source": "https://2gis.kz/almaty/firm/70000001118152233"
+ },
  "almaty:prealuxdss": {
   "name": "PrealuxDSS",
   "city": "almaty",
@@ -28632,6 +28655,13 @@
   "checked_at": "2026-11-09T04:44:32+00:00",
   "instagram": "shepa.kz",
   "source": "https://2gis.kz/almaty/firm/70000001093018771"
+ },
+ "almaty:shergala security": {
+  "name": "Shergala Security",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00"
  },
  "almaty:sherim media": {
   "name": "SHERIM MEDIA",
@@ -37970,6 +38000,13 @@
   "v": 3,
   "checked_at": "2026-11-08T03:44:40+00:00"
  },
+ "almaty:детейлинг рубин": {
+  "name": "детейлинг Рубин",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00"
+ },
  "almaty:детский": {
   "name": "Детский",
   "city": "almaty",
@@ -40957,6 +40994,13 @@
   ],
   "avatar": "da56b14b84cdf615.jpg",
   "avatar_source": "website"
+ },
+ "almaty:киямбиков ардаа": {
+  "name": "Киямбиков Ардаа",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00"
  },
  "almaty:классик коммерц": {
   "name": "КЛАССИК КОММЕРЦ",
@@ -47896,6 +47940,20 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-09T01:43:39+00:00"
+ },
+ "almaty:спк стальком": {
+  "name": "СПК СтальКом",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00",
+  "instagram": "spk_stalkom",
+  "website": "http://seversteel.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001043987524",
+  "avatar_checked_at": "2026-12-14T12:43:54+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:спорт трейд": {
   "name": "Спорт Трейд",
@@ -56234,6 +56292,15 @@
    "website"
   ]
  },
+ "astana:divan_home": {
+  "name": "DIVAN_HOME",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00",
+  "instagram": "divan_home_kz",
+  "source": "https://2gis.kz/astana/firm/70000001045349622"
+ },
  "astana:dives avenue и dives city": {
   "name": "Dives avenue и Dives city",
   "city": "astana",
@@ -59540,6 +59607,15 @@
   "checked_at": "2026-11-09T08:44:48+00:00",
   "instagram": "kakaodak_kz",
   "source": "https://2gis.kz/astana/firm/70000001039308458"
+ },
+ "astana:kalbi": {
+  "name": "Kal'bi",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00",
+  "instagram": "kalbi_meat_house",
+  "source": "https://2gis.kz/astana/firm/70000001111096264"
  },
  "astana:kamalini": {
   "name": "Kamalini",
@@ -70563,6 +70639,13 @@
   "instagram": "hotel_shattyk",
   "source": "https://2gis.kz/astana/firm/70000001047372289"
  },
+ "astana:гостиничный бизнес": {
+  "name": "Гостиничный Бизнес",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00"
+ },
  "astana:готов работать": {
   "name": "Готов работать",
   "city": "astana",
@@ -72731,6 +72814,13 @@
   "v": 3,
   "checked_at": "2026-11-10T12:44:06+00:00"
  },
+ "astana:камаз водовоз евро": {
+  "name": "Камаз Водовоз Евро",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00"
+ },
  "astana:камелов": {
   "name": "Камелов",
   "city": "astana",
@@ -74052,6 +74142,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-28T14:43:07+00:00"
+ },
+ "astana:күнжан дидар": {
+  "name": "Күнжан Дидар",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00"
  },
  "astana:кәусар": {
   "name": "Кәусар",
@@ -79812,6 +79909,15 @@
   "v": 3,
   "checked_at": "2026-10-28T08:43:39+00:00"
  },
+ "astana:умай казахстан": {
+  "name": "Умай Казахстан",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00",
+  "instagram": "umay_balabaqshasy",
+  "source": "https://2gis.kz/astana/firm/70000001056935065"
+ },
  "astana:управляющая компания espresso day": {
   "name": "УПРАВЛЯЮЩАЯ КОМПАНИЯ ESPRESSO DAY",
   "city": "astana",
@@ -85282,6 +85388,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-23T13:43:37+00:00"
+ },
+ "atyrau:силлено": {
+  "name": "Силлено",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00",
+  "instagram": "silleno_llp",
+  "website": "https://www.silleno.kz/",
+  "source": "https://2gis.kz/atyrau/firm/70000001099734102",
+  "avatar_checked_at": "2026-12-14T12:43:54+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "c6773a773a3ac0a3.jpg",
+  "avatar_source": "website"
  },
  "atyrau:сит строй": {
   "name": "СИТ-Строй",
@@ -96246,6 +96368,13 @@
   "v": 3,
   "checked_at": "2026-10-29T20:43:40+00:00"
  },
+ "kostanay:вега": {
+  "name": "ООО Вега",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00"
+ },
  "kostanay:вестех": {
   "name": "Вестех",
   "city": "kostanay",
@@ -106706,6 +106835,15 @@
   "v": 3,
   "checked_at": "2026-12-02T13:43:41+00:00"
  },
+ "semey:k&k gmbh": {
+  "name": "K&K GmbH",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00",
+  "instagram": "kimex_grazie",
+  "source": "https://2gis.kz/semej/firm/70000001051524848"
+ },
  "semey:kari": {
   "name": "KARI",
   "city": "semey",
@@ -107854,6 +107992,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T21:45:28+00:00"
+ },
+ "semey:европейской кухни открыт": {
+  "name": "ЕВРОПЕЙСКОЙ КУХНИ ОТКРЫТ",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00"
  },
  "semey:ермекбаева анар": {
   "name": "ИП ЕРМЕКБАЕВА АНАР",
@@ -112339,6 +112484,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-16T18:44:06+00:00"
+ },
+ "shymkent:urban": {
+  "name": "Urban",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00"
  },
  "shymkent:ventex group": {
   "name": "VenTex Group",
@@ -119180,6 +119332,15 @@
   "instagram": "myata.07",
   "source": "https://2gis.kz/kk/uralsk/firm/70000001063030173"
  },
+ "uralsk:myata lounge bar": {
+  "name": "MYATA LOUNGE BAR",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00",
+  "instagram": "myata.07",
+  "source": "https://2gis.kz/uralsk/firm/70000001063030173"
+ },
  "uralsk:n1": {
   "name": "N1",
   "city": "uralsk",
@@ -121765,6 +121926,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "ust-kamenogorsk:arlan jūmsaq jihaz öndırısı": {
+  "name": "ARLAN jūmsaq jihaz öndırısı",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T12:43:53+00:00",
+  "instagram": "arlan.jihaz",
+  "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001066045022"
  },
  "ust-kamenogorsk:arstrade": {
   "name": "ARSTRADE",

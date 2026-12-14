@@ -82,19 +82,14 @@ export const WINDOW = { from: 9, to: 21, interviewFrom: 7 };
 /** В бот не больше двух напоминаний в день. */
 export const PER_DAY = 2;
 /**
- * Подборка новых вакансий по профессиям из профиля: до четырёх раз в день, в 9, 12, 15 и 18 часов, каждая ждёт
- * до следующей (последняя — до конца окна бота). Пустая не уходит. Первая — не раньше чем через три часа
- * после профиля: в первые часы человек и так листает ленту. До 07.12 подборка была одна, в 11:00, и уступала
- * другим подсказкам: из ~680 подборок в приложение перешли 6 раз, а на свежую вакансию звонят в первые часы.
+ * Подборка новых вакансий по профессиям из профиля. С 14.12 раз в день, в 10 часов (hours), а кто нажал
+ * «🔔 Присылать чаще» — в 9, 12, 15 и 18 (often), каждая ждёт до следующей (последняя — до конца окна бота).
+ * Пустая не уходит. Первая — не раньше чем через три часа после профиля: в первые часы человек и так листает ленту.
+ * Четыре раза в день всем (07–13.12): 5 221 сообщение соискателям за неделю, из них 4 051 подборка, подборку
+ * открывали в 0,6% случаев, 22 человека за неделю заблокировали бота. После pauseAfter неоткрытых подборок
+ * подряд (приложение с тех пор не открывали) бот один раз спрашивает «Присылать дальше?» и до ответа молчит.
  */
-export const DIGEST = { hours: [9, 12, 15, 18], fresh: 3 * HOUR };
-/**
- * «Где вы живёте?»: раз в день в 13:00, со следующего дня после профиля, пока дом не указан, не больше пяти раз.
- * Город в профиле обязателен, а дом с 04.12 быстрая анкета не спрашивает: на 07.12 он указан в 13 профилях из 235.
- * Без дома нет расстояния до работы, фильтра «Рядом с домом», района для работодателя и вакансий рядом первыми
- * в подборке. Пять раз, а не каждый день без конца: кто не указал дом за пять дней, того дальше только раздражаем.
- */
-export const HOME = { hour: 13, times: 5 };
+export const DIGEST = { hours: [10], often: [9, 12, 15, 18], fresh: 3 * HOUR, pauseAfter: 5 };
 
 const ACTIVE: readonly Stage[] = ["liked", "sent", "seen", "invited", "interview", "offer"];
 
@@ -125,6 +120,23 @@ export function parseSettings(body: unknown): Settings {
 export function saveSettings(db: Db, seekerId: number, s: Settings, now: number) {
   db.prepare("UPDATE seekers SET reminders_off = ?, reminders_bot = ? WHERE id = ?").run(JSON.stringify(s.off), s.bot ? 1 : 0, seekerId);
   planReminders(db, seekerId, now);
+}
+
+/** «🔔 Присылать чаще» и «Раз в день» под подборкой: сколько раз в день она приходит (DIGEST). */
+export function setDigestOften(db: Db, seekerId: number, often: boolean, now: number) {
+  db.prepare("UPDATE seekers SET digest_often = ? WHERE id = ?").run(often ? 1 : 0, seekerId);
+  planReminders(db, seekerId, now);
+  // Час, который уже наступил, покрыт подборкой, под которой нажали: следующая — в свой час, а не сразу.
+  // Закрыто «человеком», чтобы planReminders не вернул её как отменённую системой
+  db.prepare(
+    `UPDATE reminders SET status = 'dismissed', closed_by = 'seeker', updated_at = ?
+     WHERE seeker_id = ? AND kind = 'digest' AND status = 'waiting' AND due_at <= ?`,
+  ).run(iso(now), seekerId, iso(now));
+}
+
+/** «Да, присылать» на вопросе после неоткрытых подборок: счёт неоткрытых начинается заново. */
+export function ackDigest(db: Db, seekerId: number, now: number) {
+  db.prepare("UPDATE seekers SET digest_ack_at = ? WHERE id = ?").run(iso(now), seekerId);
 }
 
 /** Одну группу выключить: кнопка «Не присылать такие» в боте. */
@@ -234,12 +246,11 @@ function wanted(db: Db, seekerId: number, now: number): Wanted[] {
     .prepare(
       `SELECT s.created_at,
          EXISTS (SELECT 1 FROM profiles p WHERE p.seeker_id = s.id) AS profile,
-         EXISTS (SELECT 1 FROM profiles p WHERE p.seeker_id = s.id AND p.home_lat IS NOT NULL) AS home,
          EXISTS (SELECT 1 FROM videos v WHERE v.seeker_id = s.id AND v.file IS NOT NULL) AS video,
-         (SELECT COUNT(*) FROM reminders r WHERE r.seeker_id = s.id AND r.kind = 'home' AND r.sent_at IS NOT NULL) AS home_sent
+         s.digest_often
        FROM seekers s WHERE s.id = ?`,
     )
-    .get(seekerId) as { created_at: string; profile: number; home: number; video: number; home_sent: number } | undefined;
+    .get(seekerId) as { created_at: string; profile: number; video: number; digest_often: number } | undefined;
   if (seeker) {
     const created = Date.parse(seeker.created_at);
     // Кружок: на следующий день после первого отправленного отклика, если его так и не записали. До 2026-12-02 —
@@ -253,21 +264,16 @@ function wanted(db: Db, seekerId: number, now: number): Wanted[] {
     // в «Мои» ничего не ждёт отклика) не уходит: reminder-bot.ts её отменяет
     if (seeker.profile && !apps.some((a) => a.stage === "hired")) {
       const day = localDayStart(now);
-      DIGEST.hours.forEach((hour, i) => {
+      const hours = seeker.digest_often ? DIGEST.often : DIGEST.hours;
+      hours.forEach((hour, i) => {
         const due = day + hour * HOUR;
-        const expires = day + (DIGEST.hours[i + 1] ?? WINDOW.to) * HOUR;
+        const expires = day + (hours[i + 1] ?? WINDOW.to) * HOUR;
         if (created > due - DIGEST.fresh) return;
         out.push({ key: `digest:${localDay(due)}:${String(hour).padStart(2, "0")}`, kind: "digest", application_id: null, due, expires, late: expires - due });
       });
     }
-    // «Где вы живёте?» (HOME): ждёт до конца окна бота, завтра — новый ключ. Указал дом — ждущее отменяется
-    if (seeker.profile && !seeker.home && seeker.home_sent < HOME.times && !apps.some((a) => a.stage === "hired")) {
-      const day = localDayStart(now);
-      const due = day + HOME.hour * HOUR;
-      if (localDayStart(created) < day) {
-        out.push({ key: `home:${localDay(due)}`, kind: "home", application_id: null, due, expires: day + WINDOW.to * HOUR, late: (WINDOW.to - HOME.hour) * HOUR });
-      }
-    }
+    // «Где вы живёте?» (kind home) с 14.12 бот не спрашивает: с 07.12 вопрос уходил раз в день до пяти раз,
+    // 1 062 сообщения дали 13 новых адресов, а после него 8 человек заблокировали бота. Дом указывают в профиле
     // Опрос (survey.ts): один вопрос за волну, не раньше чем через FRESH_DAYS после профиля. В первый день волны — с 10:00
     const waveStart = Date.parse(`${WAVE.from}T10:00:00+05:00`);
     const waveEnd = Date.parse(`${WAVE.until}T00:00:00+05:00`);

@@ -293,6 +293,38 @@ def delta(now: float, before: float | None) -> str:
     return f" ({'+' if change > 0 else ''}{change}%)" if change else " (=)"
 
 
+# Показатели доработок из отчёта UX 14.12 (https://claude.ai/artifact/SRKQVsavb7jiCSsePySGtc): было — неделя 07–13.12,
+# цель — к 28.12. Мирас 14.12: «что будет доказательством того, что все правильно сделали … замерим». Только в недельном
+# отчёте: за день чисел мало. Строка: название, значение (None — данных нет), было, цель, больше — лучше, единица
+def kpi_lines(cur: Numbers) -> list[str]:
+    g = cur.get
+
+    def share(part: str, whole: str) -> float | None:
+        return 100 * g(part, 0) / g(whole) if g(whole) else None
+
+    def value(key: str) -> float | None:
+        return g(key) if key in cur else None
+
+    contacts = g("clicks_direct", 0) + g("clicks_hh", 0) + g("clicks_other", 0)
+    rows = [
+        ("Оплаты работодателей", value("paid"), "2", 5, True, ""),
+        ("Отклики с профилем", value("applied"), "95", 150, True, ""),
+        ("Заблокировали бота", value("bot_blocked_people"), "22", 10, False, ""),
+        ("Прошли экран согласия", share("kpi_consent_passed", "kpi_consent_reached"), "56%", 75, True, "%"),
+        ("«Когда выйти» в новых анкетах", share("kpi_start_filled", "profiles_new"), "10%", 60, True, "%"),
+        ("Приглашений на 100 откликов", share("emp_invited", "applied"), "3,5", 7, True, ""),
+        ("Переходы на hh.kz из всех", 100 * g("clicks_hh", 0) / contacts if contacts else None, "42%", 35, False, "%"),
+        ("Работодатели открыли кабинет", value("cab_open"), "1", 10, True, ""),
+    ]
+    out = []
+    for name, v, base, target, up, unit in rows:
+        if v is None:
+            continue
+        ok = v >= target if up else v <= target
+        out.append(f"{'✅' if ok else '⏳'} {name}: {num(v)}{unit} (было {base}, цель {'' if up else 'не больше '}{num(target)}{unit})")
+    return out
+
+
 def app_people(n: Numbers, period: Period) -> tuple[float, str]:
     """Люди в приложении за период: с 07.12 — все виды запуска (usage), раньше — только Telegram (воронка)."""
     since = n.get("usage_since") or 0
@@ -419,6 +451,23 @@ def compose(period: Period, cur: Numbers, prev: Numbers, missing: list[str]) -> 
                      f"опубликовано {num(g('jobs_approved', 0))}, форма на сайте открыта {num(g('form_open', 0))}")
         lines.append(f"Оплат: {num(g('paid', 0))} на {num(g('paid_sum', 0))} ₸")
         lines.append("")
+
+    # Письма работодателям в WhatsApp: куда дошли после письма (воронка, отчёт UX 14.12, пункт 5)
+    if "wa_letters" in cur:
+        lines.append("<b>Письма работодателям</b>")
+        lines.append(f"Ушло {num(g('wa_letters', 0))}, ответили {num(g('wa_replied', 0))}, «нет» {num(g('wa_stopped', 0))} → "
+                     f"открыли кабинет {num(g('cab_open', 0))}, вошли {num(g('cab_login', 0))}, "
+                     f"сводку включили {num(g('cab_digest', 0))} → «Поднять в топ» открыли {num(g('cab_pro_open', 0))}, "
+                     f"«Я оплатил» {num(g('cab_pro_claimed', 0))}, оплачено {num(g('cab_pro_paid', 0))}")
+        lines.append("")
+
+    # Показатели доработок: раз в неделю
+    if period.kind == "week":
+        kpis = kpi_lines(cur)
+        if kpis:
+            lines.append("<b>Доработки: показатели</b> <i>(цель к 28.12)</i>")
+            lines += kpis
+            lines.append("")
 
     # Поиск
     search = []

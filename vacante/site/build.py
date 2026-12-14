@@ -310,7 +310,7 @@ def _env(lang: str = "ru") -> Environment:
                        monthly_pay=monthly_pay, sort_pay=sort_pay, monthly_label=lambda v: monthly_label(v, lang),
                        search_text=lambda v: search_text(v, lang), money=money, perks_of=shifts.perks,
                        shift_day=lambda v: shifts.day_label(v.shift_date, lang),
-                       SHIFTS=shifts.SLUG, shift_post_url=f"https://t.me/{BOT_USERNAME}?start=smena_site",
+                       SHIFTS=shifts.SLUG, SOON=shifts.SOON, shift_post_url=f"https://t.me/{BOT_USERNAME}?start=smena_site",
                        FILTER_PERKS=FILTER_PERKS, PAGE_SIZE=PAGE_SIZE, employer_url=POST_URL, instagram_url=instagram_url,
                        # С казахских страниц форма открывается на казахском (?lang=kk), раньше всегда была русской
                        form_url=FORM_URL.replace("?tab=post&", "?tab=post&lang=kk&") if lang == "kk" else FORM_URL,
@@ -774,9 +774,15 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
     # root: путь сайта без домена, чтобы ссылки работали и на vacante.kz, и на <user>.github.io/vacante;
     # home: начало ссылок на страницы этого языка (/kk для казахской версии)
     root = urlparse(base_url).path.rstrip("/")
+    # Условия для фильтров сайта: с «Сегодня или завтра» по сегодняшнему дню в Казахстане (vacante.shifts.soon)
+    local_today = now.astimezone(LOCAL).date()
+
+    def perks_now(v: Vacancy) -> list[str]:
+        return shifts.perks(v, local_today)
+
     for lang, lang_env in envs.items():
         lang_env.globals.update(age=lambda v, lang=lang: age_label(v.posted_at, now, lang), base_url=base_url,
-                                channel_sphere=channels.sphere,
+                                channel_sphere=channels.sphere, perks_of=perks_now,
                                 top=lambda v: v.is_top(now), root=root,
                                 home=root + (f"/{i18n.PREFIX[lang]}" if i18n.PREFIX[lang] else ""),
                                 venue=lambda v: venue_store.lookup(venues, v), **SITE_TAGS)
@@ -816,7 +822,7 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         key = (lang, v.id)
         if key not in card_cache:
             card = _DATA_ATTRS.sub("", envs[lang].get_template("_card.html").render(v=v))
-            card_cache[key] = [v.id, card, v.posted_at, monthly_pay(v) or 0, v.category, "|".join(shifts.perks(v)),
+            card_cache[key] = [v.id, card, v.posted_at, monthly_pay(v) or 0, v.category, "|".join(perks_now(v)),
                                search_text(v, lang), *map_point(v)]
         return card_cache[key]
 
@@ -840,6 +846,12 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         day, three = fresh_counts(items, now)
         # Главная, города и все смены открыты всегда; списки внутри города — когда в них хватает вакансий
         google = "/" not in path or len(items) >= GOOGLE_LIST_MIN
+        if ctx.get("shifts_page"):
+            # Сколько в разделе подработки, сменного графика и полной недели (порядок списка, shifts.tier) и
+            # сколько можно выйти сегодня–завтра: кнопка фильтра только если такие есть
+            tiers = [shifts.tier(v) for v in items]
+            ctx.update(shift_tiers=(tiers.count(0) + tiers.count(1), tiers.count(2), tiers.count(3)),
+                       soon_count=sum(1 for v in items if shifts.soon(v, local_today)))
         write(path, "list.html", google=google, vacancies=items, total=len(items), cards=src, ids=ids,
               stats=pay_stats(items), shift_stats=pay_stats(items, "day") if ctx.get("shifts_page") else None,
               fresh=lambda lang: fresh_line(day, three, now, lang), **ctx)

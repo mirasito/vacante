@@ -31,6 +31,19 @@ export function shiftLabel(k: ShiftKind, lang: Lang, v?: Vacancy) {
   return kk ? '⚡ Ауысымға төлем' : '⚡ Оплата за смену';
 }
 
+/**
+ * Порядок ленты с кнопкой «Смены» (как vacante.shifts.tier на сайте): смена на день, подработка и почасовая,
+ * сменный график с оплатой за смену, в конце работа на всю неделю (5/2, 6/1) с оплатой за смену.
+ */
+export function shiftTier(v: Vacancy): number {
+  if (v.shift === 'slot') return 0;
+  if (v.shift === 'part' || v.shift === 'hour') return 1;
+  const s = (v.schedule ?? '').toLowerCase();
+  if (s.includes('полный день')) return 3;
+  const pairs = [...s.matchAll(/(\d)\s*\/\s*(\d)/g)].map((m) => [Number(m[1]), Number(m[2])] as const);
+  return pairs.length && pairs.every(([w, r]) => w >= 5 && w + r === 7) ? 3 : 2;
+}
+
 export const SCHEDS = ['2/2', '5/2', '6/1', 'night'] as const;
 export type Sched = (typeof SCHEDS)[number];
 export const PAY_FROM = [150000, 200000, 250000, 300000] as const;

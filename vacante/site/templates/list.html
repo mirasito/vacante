@@ -7,6 +7,9 @@
 <section class="hero">
   <h1>{{ heading }}</h1>
   {% if fresh %}<p class="pay-stats">{{ fresh }}</p>{% endif %}
+  {# Раздел «Смены»: сначала подработка, в конце полная неделя с оплатой за смену (vacante.shifts.tier) — сказать прямо #}
+  {% if shifts_page and shift_tiers and shift_tiers[2] %}<p class="pay-stats">{{ t("Сначала подработка и почасовая ({part}), потом сменный график с оплатой за смену ({shift}). В конце списка работа на всю неделю, 5/2 или 6/1, с оплатой за смену ({full}).", part=shift_tiers[0], shift=shift_tiers[1], full=shift_tiers[2]) }}</p>
+  {% elif shifts_page and shift_tiers %}<p class="pay-stats">{{ t("Сначала подработка и почасовая ({part}), потом сменный график с оплатой за смену ({shift}).", part=shift_tiers[0], shift=shift_tiers[1]) }}</p>{% endif %}
   <div class="search" role="search">
     <input id="q" type="search" placeholder="{{ t("Должность, например «официант»") }}" aria-label="{{ t("Поиск по должности") }}" autocomplete="off">
   </div>
@@ -71,6 +74,8 @@
 </div>
 <div class="filters perks">
   <button type="button" class="toggle" data-perk="salary" aria-pressed="false">{{ t("С зарплатой") }}</button>
+  {# «Сегодня–завтра» — только в разделе «Смены» и только если такие есть: пустая кнопка была бы обещанием без вакансий #}
+  {% if shifts_page and soon_count %}<button type="button" class="toggle" data-perk="{{ SOON }}" aria-pressed="false">{{ icon("zap") }} {{ t("Выйти сегодня–завтра") }} <small>{{ soon_count }}</small></button>{% endif %}
   {% for name in FILTER_PERKS %}
   <button type="button" class="toggle" data-perk="{{ name }}" aria-pressed="false">{{ perk(name) }}</button>
   {% endfor %}

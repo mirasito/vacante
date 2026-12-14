@@ -127,3 +127,19 @@ def test_build_timeline_with_dialog(tmp_path, data):
     x, rate = tts.read_wav(tmp_path / "out" / "voice.wav")
     assert rate == sr and abs(len(x) / sr - tl["dur"]) < 0.01
     assert (tmp_path / "out" / "caption.txt").read_text("utf-8").startswith("Минус тридцать")
+
+
+def test_built_episodes_have_nothing_tiktok_flagged():
+    """14.12 TikTok: предупреждения «мошенничество» — без «ссылки в профиле», «всех вакансий Казахстана» и значка «!»."""
+    risky = re.compile(r"ссылк\w* в профил|сілтеме профил|профильдегі сілтеме|все вакансии|барлық вакансия", re.I)
+    assert cartoon.tame("Найди смену на вака́нтэ, ссылка в профиле.") == "Найди смену на вака́нтэ."
+    assert cartoon.tame("Побей рекорд! Ссылка в профиле.\n\n#работа") == "Побей рекорд!\n\n#работа"
+    assert cartoon.tame("На вака́нтэ все вакансии в одной ленте.") == "На вака́нтэ вакансии в одной ленте."
+    for ep in cartoon.all_episodes():
+        e = cartoon.load(ep)
+        for lang in cartoon.LANGS:
+            sh = cartoon.shots(e, lang)
+            blob = json.dumps(sh, ensure_ascii=False) + cartoon.caption(e, lang, {})
+            assert not risky.search(blob), (ep, lang, risky.search(blob).group(0))
+            assert all(s.get("icon") != "alert" and "tagline" not in s for s in sh), ep
+            assert all(ln["say"] for s in sh for ln in s["lines"]), ep

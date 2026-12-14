@@ -16,7 +16,7 @@ import { verifySession } from "./login.js";
 import { boostWithCredit, requestBoost, requestInvoice, requestPack, requestPost } from "./payments.js";
 import { closeOwnJob, pasteFromApp, repeatJob, resendApplications } from "./posting.js";
 import { send } from "./telegram.js";
-import { countForm, currentDraft, draftView, formLabels, saveDraft, submitForm } from "./webpost.js";
+import { countForm, currentDraft, draftView, formLabels, saveDraft, submitForm, unsubmitForm } from "./webpost.js";
 
 const CITY = Object.fromEntries(options.cities);
 export const INIT_DATA_MAX_AGE = 24 * 60 * 60;
@@ -159,16 +159,18 @@ async function act(env, user, body, ctx) {
     // Форма размещения: шаги воронки draft и submit (webpost.js) пишутся одной записью, когда действие закончилось
     case "save": {
       const form = formLabels(body.from, body.via);
-      const r = await saveDraft(env, user, body.fields || {}, form);
+      const r = await saveDraft(env, user, body.fields || {}, form, Number(body.draft_id) || 0);
       countForm(env, ctx, form);
       return r.error ? r : { message: "" };
     }
     case "submit": {
       const form = formLabels(body.from, body.via);
-      const r = await submitForm(env, user, body.fields || {}, body.tariff, form, ctx);
+      const r = await submitForm(env, user, body.fields || {}, body.tariff, form, ctx, body.dup ?? null, Number(body.draft_id) || 0);
       countForm(env, ctx, form);
       return r;
     }
+    case "unsubmit":
+      return unsubmitForm(env, user, id);
     case "again": {
       const r = await repeatJob(env, chatId, user, id, "web_again");
       return r.error ? r : { message: "", again: r.draft.id };

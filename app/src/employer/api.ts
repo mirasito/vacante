@@ -61,8 +61,28 @@ export type PostInfo = {
 
 export const POST_URL = `${WORKER}/api/post`;
 
-export type Action = { action: string; id?: number; count?: number; text?: string; fields?: Partial<PostFields>; tariff?: string } & Came;
-export type ActionResult = CabinetState & { message?: string; error?: string; submitted?: number; outcome?: 'payment' | 'pending' };
+export type Action = {
+  action: string;
+  id?: number;
+  count?: number;
+  text?: string;
+  fields?: Partial<PostFields>;
+  tariff?: string;
+  /** Ответ на «Похоже, это та же вакансия»: new — другая, номер — заменить ту этой. */
+  dup?: 'new' | number;
+  /** Черновик, который вернули с оплаты кнопкой «Изменить» (unsubmit). */
+  draft_id?: number;
+} & Came;
+/** Похожая вакансия того же работодателя ещё ждёт оплаты (bot/src/posting.js similarJob): форма спрашивает, та же ли. */
+export type Duplicate = { id: number; title: string; waiting: boolean; paid: boolean; replace: boolean };
+export type ActionResult = CabinetState & {
+  message?: string;
+  error?: string;
+  submitted?: number;
+  outcome?: 'payment' | 'pending';
+  duplicate?: Duplicate;
+  draft?: PostFields & { id: number };
+};
 
 export const money = (n: number) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')} ₸`;
 
@@ -81,7 +101,15 @@ export async function call(init?: Action): Promise<ActionResult> {
   }
   if (init) {
     if (!data.state) throw new Error(data.error || `HTTP ${res.status}`);
-    return { ...data.state, message: data.message, error: data.error, submitted: data.submitted, outcome: data.outcome };
+    return {
+      ...data.state,
+      message: data.message,
+      error: data.error,
+      submitted: data.submitted,
+      outcome: data.outcome,
+      duplicate: data.duplicate,
+      draft: data.draft,
+    };
   }
   if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
   return data;

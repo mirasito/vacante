@@ -3,9 +3,14 @@
 // Серия — цепочка сцен (S ниже): hook, street, bus, phone, place, dialog, money, bars, calendar, versus, list, think,
 // win, end. Говорят герой vacante и другие персонажи (CAST), рот каждого открывается по громкости его голоса.
 // window.load(tl) готовит, window.seek(t) рисует кадр, window.sfx() отдаёт звуки сцен для sound.py.
-// Зоны TikTok/Reels: верх ~150 px и низ ~380 px закрыты интерфейсом — субтитры на y 360, важное — между 450 и 1540.
+// Зоны TikTok/Reels/Shorts (HyperFrames vertical.md): всё важное между y 288 и 1248, x 120–888 (ниже 840 — до 780).
+// Мультик 2.0 (14.12): камера (общий план → крупный план говорящего, наезд на панчлайн, тряска), переходы
+// (рывок камеры, перемотка в прошлое, вспышка), субтитры по словам, плёночное зерно и виньетка поверх кадра.
+// Рисует в #stage (проект HyperFrames, studio.py) или в #root (render.mjs).
 
-const W = 1080, H = 1920, SUB_Y = 360, TR = 0.3;
+const W = 1080, H = 1920, CAP_Y = 400, CAP_Y_DIALOG = 570, LABEL_Y = 400, STOPWATCH_Y = 296; // субтитры: верх безопасной зоны; в диалоге — под надписью
+const TRANS = { whip: 0.26, flash: 0.2, rewind: 0.8, cut: 0 };
+const stage = () => document.getElementById('stage') || document.getElementById('root');
 const LOGO_L = '../../app/assets/logo-light.png', LOGO_D = '../../app/assets/logo-dark.png';
 let TL = null, cid = 0;
 
@@ -34,18 +39,28 @@ function face(mood, t, who, sh) {
     case 'happy': Object.assign(o, { brow: -0.1, cheeks: 0.7, mouth: 'grin', eye: 1.06 }); break;
     case 'worry': Object.assign(o, { brow: -0.55, mouth: 'sad', eye: 1.1, cheeks: 0 }); break;
     case 'shock': Object.assign(o, { brow: -0.7, browY: -16, mouth: 'o', mo: 1, eye: 1.3, cheeks: 0 }); break;
-    case 'sad': Object.assign(o, { brow: -0.6, mouth: 'sad', open: Math.min(blink, 0.88), ly: 0.45, eye: 1.0, cheeks: 0 }); break;
+    case 'sad': Object.assign(o, { brow: -0.95, browY: -6, mouth: 'sad', open: Math.min(blink, 0.88), ly: 0.45, eye: 1.0, cheeks: 0 }); break;
     case 'cold': Object.assign(o, { brow: -0.4, mouth: 'teeth', chatter: 1, frost: 1, shake: 1, cheeks: 0 }); break;
-    case 'angry': Object.assign(o, { brow: 0.6, mouth: 'flat', cheeks: 0 }); break;
+    case 'angry': Object.assign(o, { brow: 1.15, browY: 14, open: Math.min(blink, 0.74), eye: 0.96, mouth: 'flat', cheeks: 0 }); break;
     case 'think': Object.assign(o, { brow: -0.2, mouth: 'flat', lx: -0.5, ly: -0.8 }); break;
   }
-  if (sh && talking(sh, who, t)) { o.mouth = 'talk'; o.mo = 0.12 + mouthAt(who, t) * 0.88; }
+  if (sh && talking(sh, who, t)) { // грустный и злой говорят круглым ртом: улыбчивый «talk» читается как радость
+    const m = mouthAt(who, t);
+    if (mood === 'sad' || mood === 'worry' || mood === 'angry') { o.mouth = 'o'; o.mo = 0.35 + m * 0.6; }
+    else { o.mouth = 'talk'; o.mo = 0.12 + m * 0.88; }
+  }
   return o;
 }
 /** Персонаж who ('hero' | 'boss' | 'friend') в сцене sh: лицо по настроению, рот по голосу, o — поза и место. */
+/** Настроение персонажа по репликам: у реплики может быть moods {hero, boss, friend} — с её начала. */
+function moodOf(sh, who, t) {
+  let m = null;
+  for (const l of sh.lines) if (l.moods && l.moods[who] && t >= l.t0 - 0.05) m = l.moods[who];
+  return m;
+}
 function actor(who, sh, t, o) {
   const look = who === 'boss' ? (sh.boss || 'boss') : who;
-  const mood = o.mood || (who === 'hero' ? sh.mood : who === 'boss' ? sh.bossMood : sh.friendMood) || 'neutral';
+  const mood = moodOf(sh, who, t) || o.mood || (who === 'hero' ? sh.mood : who === 'boss' ? sh.bossMood : sh.friendMood) || 'neutral';
   const m = talking(sh, who, t) ? mouthAt(who, t) : 0;
   const base = Object.assign({}, CAST[look] || {}, face(mood, t, who, sh), { rot: m * 1.5 + wob(t, 0.35, 1.4), sq: -m * 0.012 });
   return hero(Object.assign(base, o, { mood: undefined }));
@@ -520,9 +535,9 @@ const S = {
       const other = sh.lines.some(l => l.who === 'friend') ? 'friend' : 'boss';
       const bump = w => (who === w ? wob(t, 2.2, 4) : 0);
       s += actor('hero', sh, t, { x: 280, y: 1720 + bump('hero'), s: 1.12, arms: sh.arms || 'phone', lx: 0.8, ly: 0 });
-      s += actor(other, sh, t, { x: 810, y: 1720 + bump(other), s: 1.12, arms: talking(sh, other, t) ? 'wave' : 'shrug', flip: true, lx: 0.8, wave: u * 5 });
+      const oArms = sh.otherArms ? (talking(sh, other, t) ? sh.otherArms[0] : sh.otherArms[1] || sh.otherArms[0]) : (talking(sh, other, t) ? 'wave' : 'shrug');
+      s += actor(other, sh, t, { x: 810, y: 1720 + bump(other), s: 1.12, arms: oArms, flip: true, lx: 0.8, wave: u * 5 });
       s += ink(-20, 1620, W + 40, 400, 0, '#8D6E63', 10) + `<rect x="-20" y="1620" width="${W + 40}" height="40" fill="#A1887F" stroke="${C.ink}" stroke-width="8"/>`;
-      if (sh.label) s += pill(540, 530, sh.label, fit(sh.label, 50, 800, 'VD', 860, 30), sh.labelColor || C.yellow, pop(u, 0.25, 0.35));
       return s;
     },
     sfx: sh => [{ t: 0.05, name: 'bubble' }].concat(sh.label ? [{ t: 0.25, name: sh.labelColor === C.red || sh.bad ? 'nope' : 'plus' }] : []),
@@ -626,7 +641,8 @@ const S = {
         if (val) s += text(990, y + 92, val, 56, { w: 900, fam: 'VD', fill: C.yellow, anchor: 'end' });
         s += '</g>';
       });
-      return s + actor('hero', sh, t, { x: 540, y: 1905 + 180, s: 1.0, arms: 'up', mood: sh.mood || 'happy' });
+      const who = sh.who || (sh.lines[0] && sh.lines[0].who) || 'hero'; // говорит подруга — на экране она
+      return s + actor(who, sh, t, { x: 540, y: 1905 + 180, s: 1.0, arms: 'up', mood: sh.mood || 'happy' });
     },
     sfx: sh => (sh.items || []).slice(0, 5).map((_, i, a) => ({ t: 0.3 + i * Math.max(0.4, D(sh) - 1.0) / a.length, name: 'plus' })),
   },
@@ -668,15 +684,111 @@ const S = {
   },
 };
 
-// ---------- субтитры ----------
-function subtitle(sh, t) {
-  const l = sh.lines.find(l => t >= l.t0 - 0.05 && t < l.t1 + 0.25);
-  if (!l) return '';
-  const c = l.chunks.find(c => t >= c.t0 && t < c.t1) || l.chunks[l.chunks.length - 1];
-  const z = fit(c.text, 84, 900, 'VD', 940, 50), u = pop(t, c.t0, 0.18), sc = 0.85 + 0.15 * u;
-  const stroke = `stroke="${C.ink}" stroke-width="${f2(z * 0.24)}" stroke-linejoin="round" paint-order="stroke"`;
-  return `<g transform="translate(540 ${SUB_Y}) scale(${f2(sc)}) translate(-540 ${-SUB_Y})">` +
-    text(W / 2, SUB_Y + z * 0.35, c.text, z, { w: 900, fam: 'VD', fill: SUB_COLOR[l.who] || '#fff', anchor: 'middle', extra: stroke }) + '</g>';
+// ---------- субтитры по словам ----------
+// У реплики words [{w, t0, t1}] (cartoon.py: время слов по голосу). Группы по 1–3 слова, до 18 знаков, конец фразы —
+// новая группа, короткий предлог не висит в конце. Слово, которое звучит, — жёлтое и чуть крупнее.
+function capGroups(l) {
+  if (l._groups) return l._groups;
+  const out = []; let cur = [];
+  const len = g => g.map(x => x.w).join(' ').length;
+  for (const w of l.words || []) {
+    if (cur.length && (cur.length >= 3 || len(cur) + 1 + w.w.length > 18)) {
+      const last = cur[cur.length - 1];
+      if (cur.length > 1 && last.w.length <= 2 && !/[.,!?…:;—]$/.test(last.w)) { cur.pop(); out.push(cur); cur = [last]; }
+      else { out.push(cur); cur = []; }
+    }
+    cur.push(w);
+    if (/[.!?…]$/.test(w.w) || (/[,:;—]$/.test(w.w) && cur.length >= 2)) { out.push(cur); cur = []; }
+  }
+  if (cur.length) out.push(cur);
+  return (l._groups = out);
+}
+const CAP_COLOR = { hero: '#FFFFFF', boss: '#FFFFFF', friend: '#FFFFFF' };
+function captions(sh, t) {
+  const l = sh.lines.find(l => t >= l.t0 - 0.06 && t < l.t1 + 0.3);
+  if (!l || !l.words || !l.words.length) return '';
+  const gs = capGroups(l);
+  let k = 0;
+  gs.forEach((g, i) => { if (t >= g[0].t0 - 0.06) k = i; });
+  const g = gs[k], words = g.map(x => x.w), line = words.join(' '), Y = sh.scene === 'dialog' ? CAP_Y_DIALOG : CAP_Y;
+  const z = fit(line, 92, 900, 'VD', 860, 52);
+  const ws = words.map(w => tw_(w, z, 900, 'VD')), gap = z * 0.32 + Math.max(...ws) * 0.05;
+  const total = ws.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+  const sc = 0.88 + 0.12 * E.outBack(prog(t, g[0].t0 - 0.06, g[0].t0 + 0.1));
+  const stroke = `stroke="${C.ink}" stroke-width="${f2(z * 0.26)}" stroke-linejoin="round" paint-order="stroke"`;
+  let x = 540 - total / 2, s = `<g transform="translate(540 ${Y}) scale(${f2(sc)}) translate(-540 ${-Y})">`;
+  g.forEach((w, i) => {
+    const on = t >= w.t0 - 0.03 && t < w.t1 + 0.04, cx = x + ws[i] / 2, ws_ = on ? 1.08 : 1;
+    s += `<g transform="translate(${f2(cx)} ${Y}) scale(${ws_}) translate(${f2(-cx)} ${-Y})">` +
+      text(x, Y + z * 0.35, w.w, z, { w: 900, fam: 'VD', fill: on ? C.yellow : (CAP_COLOR[l.who] || '#fff'), extra: stroke }) + '</g>';
+    x += ws[i] + gap;
+  });
+  return s + '</g>';
+}
+
+// ---------- камера ----------
+// Общий план с медленным наездом; в диалоге — крупный план того, кто говорит (жёсткая склейка на смене голоса),
+// после реплики с react — реакция слушателя; punch у реплики — резкий наезд и тряска на панчлайне.
+function dialogTarget(sh, t) {
+  // До первой реплики камера уже на том, кто заговорит: крючок в первом кадре — лицо, а не общий план.
+  const first = sh.lines[0];
+  let tgt = first ? { side: first.who === 'hero' ? 'hero' : 'other', since: sh.t0 } : null;
+  for (const l of sh.lines) {
+    if (t < l.t0 - 0.06) break;
+    const speaker = l.who === 'hero' ? 'hero' : 'other', listener = speaker === 'hero' ? 'other' : 'hero';
+    tgt = l.react && t >= l.t1 + 0.04 ? { side: listener, since: l.t1 } : { side: speaker, since: l.t0 };
+  }
+  return tgt;
+}
+function camAt(sh, t) {
+  const u = t - sh.t0, d = Math.max(0.5, D(sh));
+  let s = sh.cam === 'still' ? 1.02 : 1.02 + 0.05 * clamp(u / d), cx = 540, cy = 960, kick = 0;
+  if (sh.scene === 'dialog' && sh.cam !== 'wide') {
+    const tg = dialogTarget(sh, t);
+    if (tg) { s = 1.42 + 0.04 * clamp((t - tg.since) / 3); cx = tg.side === 'hero' ? 280 : 810; cy = 1250; }
+  }
+  const l = sh.lines.find(l => l.punch && t >= l.t0 - 0.02 && t < l.t1 + 0.6);
+  if (l) { s *= 1 + 0.15 * E.outCubic(prog(t, l.t0 - 0.02, l.t0 + 0.12)); kick = clamp(1 - (t - l.t0) / 0.4); }
+  for (const at of sh.shake || []) { const k = clamp(1 - (u - at) / 0.45); if (u >= at && k > 0) kick = Math.max(kick, k); }
+  if (kick > 0) s = Math.max(s, 1.06);
+  const hw = W / (2 * s), hh = H / (2 * s);
+  cx = clamp(cx, hw, W - hw); cy = clamp(cy, hh, H - hh);
+  return { s, cx, cy, sx: kick ? wob(t, 21, 16 * kick) : 0, sy: kick ? wob(t, 17, 11 * kick, 1.3) : 0 };
+}
+function framed(i, t, bare) {
+  const sh = TL.shots[i], c = camAt(sh, t);
+  return `<g transform="translate(${f2(540 + c.sx)} ${f2(960 + c.sy)}) scale(${f2(c.s)}) translate(${f2(-c.cx)} ${f2(-c.cy)})">${scene(i, t)}</g>` +
+    (bare ? '' : labelOverlay(sh, t));
+}
+/** Надпись сцены (Ошибка 1: …) поверх камеры, в безопасной зоне. После перемотки — когда она кончилась. */
+function labelOverlay(sh, t) {
+  if (!sh.label) return '';
+  const delay = sh.trans === 'rewind' ? TRANS.rewind : 0.2, u = t - sh.t0 - delay;
+  if (u < 0) return '';
+  return pill(540, LABEL_Y, sh.label, fit(sh.label, 52, 800, 'VD', 860, 30), sh.labelColor || C.yellow, pop(u, 0, 0.35));
+}
+/** Переход в начале сцены i: рывок камеры вбок, перемотка (предыдущая сцена бежит назад, ч/б и строки), вспышка. */
+function transition(i, t) {
+  const sh = TL.shots[i], kind = sh.trans || 'whip', td = TRANS[kind] || 0, u = t - sh.t0;
+  if (!(i > 0 && u < td)) return null;
+  const p = u / td;
+  if (kind === 'whip') {
+    const e = E.inOutCubic(p), dx = W * 1.08;
+    return `<g filter="url(#mblur)"><g transform="translate(${f2(-dx * e)} 0)">${framed(i - 1, t)}</g>` +
+      `<g transform="translate(${f2(dx * (1 - e))} 0)">${framed(i, t)}</g></g>`;
+  }
+  if (kind === 'flash') return framed(i, t) + `<rect width="${W}" height="${H}" fill="#fff" opacity="${f2(1 - E.outCubic(p))}"/>`;
+  if (kind === 'rewind') {
+    const back = TL.shots[i - 1], span = Math.min(D(back), 3.5), tb = back.t1 - 0.01 - E.inCubic(p) * span;
+    let s = `<g filter="url(#vhs)">${framed(i - 1, tb, true)}</g>`;
+    for (let y = (Math.floor(t * 30) * 7) % 12; y < H; y += 12) s += `<rect x="0" y="${y}" width="${W}" height="4" fill="#000" opacity=".16"/>`;
+    const jy = (Math.floor(t * 30) * 37) % H;
+    s += `<rect x="0" y="${jy}" width="${W}" height="26" fill="#fff" opacity=".22"/>`;
+    s += `<g transform="translate(540 ${LABEL_Y})">` + `<path d="M-150,-46 L-230,0 L-150,46 Z M-60,-46 L-140,0 L-60,46 Z" fill="#fff" stroke="${C.ink}" stroke-width="6"/>` +
+      text(-30, 22, sh.flash || '', 64, { w: 900, fam: 'VD', fill: '#fff', extra: `stroke="${C.ink}" stroke-width="16" stroke-linejoin="round" paint-order="stroke"` }) + '</g>';
+    return s;
+  }
+  return null;
 }
 
 // ---------- секундомер (спидраны): у сцен подряд поле timer — до скольких секунд дойдёт к концу последней ----------
@@ -687,7 +799,7 @@ function stopwatch(t) {
   if (t < t0 - 0.1 || t > t1 + 0.6) return '';
   const v = clamp((t - t0) / (t1 - t0)) * max, lab = v.toFixed(1).replace('.', ',') + ' с', done = t >= t1;
   const sc = pop(t, t0 - 0.1, 0.3) * (done ? 1 + 0.1 * Math.sin(Math.PI * clamp((t - t1) / 0.3)) : 1);
-  return `<g transform="translate(540 470) scale(${f2(sc)})">` + pill(0, 0, '⏱ ' + lab, 46, done ? C.green : C.yellow).replace(/^<g transform="translate\(0 0\) scale\(1\)">/, '<g>') + '</g>';
+  return `<g transform="translate(540 ${STOPWATCH_Y}) scale(${f2(sc)})">` + pill(0, 0, '⏱ ' + lab, 46, done ? C.green : C.yellow).replace(/^<g transform="translate\(0 0\) scale\(1\)">/, '<g>') + '</g>';
 }
 
 // ---------- кадр ----------
@@ -695,25 +807,42 @@ function defs() {
   return `<defs><linearGradient id="sky-cold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB8D8"/><stop offset="1" stop-color="#E4EEF5"/></linearGradient>` +
     `<linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#74C0FC"/><stop offset="1" stop-color="#E7F5FF"/></linearGradient>` +
     `<linearGradient id="sky-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC078"/><stop offset="1" stop-color="#FFF4E6"/></linearGradient>` +
-    `<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${C.teal}" stop-opacity=".55"/><stop offset="1" stop-color="${C.teal}" stop-opacity="0"/></radialGradient></defs>`;
+    `<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${C.teal}" stop-opacity=".55"/><stop offset="1" stop-color="${C.teal}" stop-opacity="0"/></radialGradient>` +
+    `<filter id="mblur" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur stdDeviation="34 0"/></filter>` +
+    `<filter id="vhs"><feColorMatrix type="saturate" values="0.12"/><feComponentTransfer><feFuncR type="linear" slope="1.05" intercept="0.03"/><feFuncB type="linear" slope="0.9" intercept="0.06"/></feComponentTransfer></filter></defs>`;
 }
 const shotAt = t => { let i = 0; TL.shots.forEach((s, k) => { if (s.t0 <= t) i = k; }); return i; };
 function scene(i, t) { const sh = TL.shots[i]; return S[sh.scene].draw(sh, Math.max(0, t - sh.t0), t); }
 
 window.load = tl => { TL = tl; window.DURATION = tl.dur; };
+const COVER_FRAMES = 3; // первые кадры — обложка: по ним TikTok делает превью черновика
 window.seek = t => {
+  if (Math.round(t * TL.fps) < COVER_FRAMES) { window.cover(); grain(t); return; }
   uid = 0; cid = 0;
-  const i = shotAt(t), sh = TL.shots[i], u = t - sh.t0;
-  let g = defs();
-  if (i > 0 && u < TR) { // переход: новая сцена раскрывается кругом с голубым кольцом
-    const r = E.inOutCubic(u / TR) * 1250, id = 'wipe' + (cid++);
-    g += scene(i - 1, t) + `<clipPath id="${id}"><circle cx="540" cy="1000" r="${f2(r)}"/></clipPath><g clip-path="url(#${id})">${scene(i, t)}</g>`;
-    g += `<circle cx="540" cy="1000" r="${f2(r)}" fill="none" stroke="${C.cyan}" stroke-width="${f2(40 * (1 - u / TR) + 6)}"/>`;
-  } else g += scene(i, t);
-  g += stopwatch(t) + subtitle(sh, t);
-  if (i > 0 && u < TR) g += subtitle(TL.shots[i - 1], t);
-  document.getElementById('root').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  const i = shotAt(t), sh = TL.shots[i];
+  let g = defs() + (transition(i, t) || framed(i, t));
+  g += stopwatch(t) + captions(sh, t);
+  if (i > 0 && t - sh.t0 < 0.3) g += captions(TL.shots[i - 1], t);
+  stage().innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  grain(t);
 };
+// Плёночное зерно: 4 заготовки шума, каждый кадр своя со сдвигом (от номера кадра — сборка повторяема).
+let GRAIN = null;
+function grain(t) {
+  const cv = document.getElementById('grain');
+  if (!cv) return;
+  const x = cv.getContext('2d');
+  if (!GRAIN) {
+    GRAIN = [];
+    for (let k = 0; k < 4; k++) {
+      const im = x.createImageData(cv.width, cv.height), r = rng(1234 + k);
+      for (let j = 0; j < im.data.length; j += 4) { const v = 128 + (r() - 0.5) * 200; im.data[j] = im.data[j + 1] = im.data[j + 2] = v; im.data[j + 3] = 255; }
+      GRAIN.push(im);
+    }
+  }
+  const f = Math.round(t * (TL ? TL.fps : 30));
+  x.putImageData(GRAIN[f % 4], 0, 0);
+}
 /**
  * Обложка: первые кадры ролика (её TikTok по умолчанию берёт превью черновика) и превью в Telegram.
  * У KZ другая раскладка и цвет: 09.12 TikTok снял KZ-версию, когда рядом вышли две одинаковые на вид серии.
@@ -736,16 +865,36 @@ window.cover = () => {
     g += actor('hero', sh, t, { x: 540, y: 1905, s: 1.3, arms: sh.arms || ARMS[sh.mood] || 'phone', ly: -0.2 });
     g += titleCard(title, 740, 2);
   }
-  document.getElementById('root').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  stage().innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg>`;
 };
-/** Звуки всех сцен по времени ролика: [{t, name, …}] для sound.py. */
+/**
+ * Звуки по времени ролика [{t, name, gain}] — записанные звуки из sounds/ (studio.py), не синтез.
+ * HyperFrames sound.md: у каждого звука причина на экране, их немного, повторы чередуются. Старые имена сцен
+ * переводятся в библиотеку (SFX_MAP), остальное выбрасывается. Звуки из серии (sfx у сцены) — cartoon.py.
+ */
+const SFX_MAP = { plus: 'pop', pop_small: 'pop2', pin: 'pop', tap: 'pop2', swish: 'whoosh', whoosh: 'whoosh', success: 'correct',
+  reveal: 'swell', thud: 'boom', slide_up: 'unwhoosh', sadtrombone: 'trombone', riser: 'riser', notify: 'msg', nope: 'buzzer',
+  boing: 'boing', bell: 'bell' };
+const TRANS_SFX = { whip: [{ dt: -0.1, name: 'whoosh', gain: 0.55 }], rewind: [{ dt: 0, name: 'scratch', gain: 0.9 }, { dt: 0.05, name: 'unwhoosh', gain: 0.6 }],
+  flash: [{ dt: 0, name: 'swell', gain: 0.7 }] };
 window.sfx = () => {
   const ev = [];
   TL.shots.forEach((sh, i) => {
-    if (i > 0) ev.push({ t: Math.max(0, sh.t0 - 0.12), name: 'whoosh', gain: 0.45 });
-    for (const e of S[sh.scene].sfx ? S[sh.scene].sfx(sh) : []) if (e.t >= 0 && e.t < D(sh)) ev.push(Object.assign({}, e, { t: +(sh.t0 + e.t).toFixed(3) }));
+    if (i > 0) for (const e of TRANS_SFX[sh.trans || 'whip'] || []) ev.push({ t: +Math.max(0, sh.t0 + e.dt).toFixed(3), name: e.name, gain: e.gain });
+    if (!sh.quiet) for (const e of S[sh.scene].sfx ? S[sh.scene].sfx(sh) : []) {
+      const name = SFX_MAP[e.name];
+      if (name && e.t >= 0 && e.t < D(sh)) ev.push({ t: +(sh.t0 + e.t).toFixed(3), name, gain: (e.gain || 1) * 0.8 });
+    }
+    for (const e of sh.sfx || []) ev.push({ t: e.t, name: e.name, gain: e.gain || 1 });
   });
-  return ev;
+  const seen = {}; // одинаковые звуки подряд — разные дубли: whoosh → whoosh2 → whoosh3
+  const takes = { whoosh: ['whoosh', 'whoosh2', 'whoosh3'], pop: ['pop', 'pop2'] };
+  return ev.sort((a, b) => a.t - b.t).map(e => {
+    const tk = takes[e.name];
+    if (!tk) return e;
+    seen[e.name] = (seen[e.name] || 0) + 1;
+    return Object.assign({}, e, { name: tk[(seen[e.name] - 1) % tk.length] });
+  });
 };
 window.ready = Promise.all([
   ...['800 40px VD', '900 40px VD', '500 40px VU', '600 40px VU', '700 40px VU', '800 40px VU'].map(f => document.fonts.load(f, 'Жалақы ₸ әғқңөұүһі')),

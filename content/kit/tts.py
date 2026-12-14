@@ -24,15 +24,19 @@ def speechkit_text(text: str) -> str:
     return re.sub(r"([аеёиоуыэюяАЕЁИОУЫЭЮЯ])́", r"+\1", text)
 
 
-def synth(text: str, voice: str, role: str | None = None, speed: float | None = None) -> bytes:
-    """Один запрос (до 250 знаков = 1 единица тарификации, ~1 ₸). Возвращает PCM 16 бит 48 кГц моно."""
+def synth(text: str, voice: str, role: str | None = None, speed: float | None = None,
+          model: str | None = None) -> bytes:
+    """Один запрос (до 250 знаков = 1 единица тарификации, ~1 ₸). Возвращает PCM 16 бит 48 кГц моно.
+    model="livetts" — «живые» голоса (denis, sofia, irina…; скорость не меняется)."""
     hints: list[dict] = [{"voice": voice}]
     if role:
         hints.append({"role": role})
-    if speed:
+    if speed and model != "livetts":
         hints.append({"speed": speed})
     body = {"text": speechkit_text(text), "hints": hints, "loudnessNormalizationType": "LUFS",
             "outputAudioSpec": {"rawAudio": {"audioEncoding": "LINEAR16_PCM", "sampleRateHertz": SR}}}
+    if model:
+        body["model"] = model
     req = urllib.request.Request(URL, data=json.dumps(body, ensure_ascii=False).encode(), headers={
         "Authorization": f"Api-Key {os.environ['YANDEX_TTS_API_KEY']}", "Content-Type": "application/json"})
     try:

@@ -1,5 +1,46 @@
 [
  {
+  "id": "vakansiya_ukg-21999",
+  "title": "Продавец-консультант",
+  "category": "retail",
+  "city": "ust-kamenogorsk",
+  "salary_min": 250000,
+  "salary_max": null,
+  "salary_period": "month",
+  "schedule": "6/1",
+  "perks": [
+   "Без опыта"
+  ],
+  "employer": null,
+  "text": "Требуется продавец-консультант (девушка, женщина) в отдел сотовых аксессуаров и оптики. График работы 6/1, зарплата от 250 000\nВозможно без опыта работы",
+  "source": "telegram",
+  "source_url": "https://t.me/vakansiya_ukg/21999",
+  "posted_at": "2026-12-14T06:30:27+00:00",
+  "fingerprint": "89f5b020768cf568",
+  "also_seen_in": [
+   "https://t.me/vakansiya_ukg/22032",
+   "https://t.me/vakansiya_ukg/22047",
+   "https://t.me/vakansiya_ukg/22072"
+  ],
+  "address": null,
+  "top_until": null,
+  "title_kk": null,
+  "contact": [
+   "phone"
+  ],
+  "lat": null,
+  "lon": null,
+  "geo": null,
+  "approx": false,
+  "shift_date": null,
+  "shift_time": null,
+  "need": null,
+  "employer_hh": null,
+  "checked_at": null,
+  "merged_ids": [],
+  "phone_key": "ec83ff708c4c"
+ },
+ {
   "id": "rabota_sko-17264",
   "title": "Слесарь",
   "category": "construction",
@@ -58350,46 +58391,6 @@
   "checked_at": "2026-12-02T08:50:23.379665+00:00",
   "merged_ids": [],
   "phone_key": null
- },
- {
-  "id": "vakansiya_ukg-21999",
-  "title": "Продавец-консультант",
-  "category": "retail",
-  "city": "ust-kamenogorsk",
-  "salary_min": 250000,
-  "salary_max": null,
-  "salary_period": "month",
-  "schedule": "6/1",
-  "perks": [
-   "Без опыта"
-  ],
-  "employer": null,
-  "text": "Требуется продавец-консультант (девушка, женщина) в отдел сотовых аксессуаров и оптики. График работы 6/1, зарплата от 250 000\nВозможно без опыта работы",
-  "source": "telegram",
-  "source_url": "https://t.me/vakansiya_ukg/21999",
-  "posted_at": "2026-12-12T11:17:42+00:00",
-  "fingerprint": "89f5b020768cf568",
-  "also_seen_in": [
-   "https://t.me/vakansiya_ukg/22032",
-   "https://t.me/vakansiya_ukg/22047"
-  ],
-  "address": null,
-  "top_until": null,
-  "title_kk": null,
-  "contact": [
-   "phone"
-  ],
-  "lat": null,
-  "lon": null,
-  "geo": null,
-  "approx": false,
-  "shift_date": null,
-  "shift_time": null,
-  "need": null,
-  "employer_hh": null,
-  "checked_at": null,
-  "merged_ids": [],
-  "phone_key": "ec83ff708c4c"
  },
  {
   "id": "hh-139712289",
@@ -371746,42 +371747,6 @@
   "need": null,
   "employer_hh": "4050342",
   "checked_at": "2026-12-13T07:25:52.496952+00:00",
-  "merged_ids": [],
-  "phone_key": null
- },
- {
-  "id": "rabotaaktau-143471",
-  "title": "Повар",
-  "category": "horeca",
-  "city": "aktau",
-  "salary_min": 15000,
-  "salary_max": null,
-  "salary_period": "day",
-  "schedule": null,
-  "perks": [],
-  "employer": null,
-  "text": "📢 Кафеге универсал повар керек\n👱🏼‍♀️Өзбекстан азамматары болу керек\nЖұмыс уақыты: 08:30-22:30\n💰 Жалақы: 15 000 ₸енге күніне беріледі\n📞 (уатсап жазыңыз)\nАдресс: 40-2 ЖК ЦЕНТРАЛ ПАРК",
-  "source": "telegram",
-  "source_url": "https://t.me/rabotaaktau/143471",
-  "posted_at": "2026-11-30T06:30:13+00:00",
-  "fingerprint": "bec25857a0a7dd28",
-  "also_seen_in": [],
-  "address": "40-2 ЖК ЦЕНТРАЛ ПАРК",
-  "top_until": null,
-  "title_kk": null,
-  "contact": [
-   "whatsapp",
-   "phone"
-  ],
-  "lat": null,
-  "lon": null,
-  "geo": null,
-  "approx": false,
-  "shift_date": null,
-  "shift_time": null,
-  "need": null,
-  "employer_hh": null,
-  "checked_at": null,
   "merged_ids": [],
   "phone_key": null
  },

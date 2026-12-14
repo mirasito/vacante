@@ -166,8 +166,11 @@ test("страница профиля по общей ссылке: просмо
   assert.match(page.text, /Айгерим/);
   assert.match(page.text, /Бариста/);
   assert.match(page.text, /от 200 000 ₸ в месяц/);
-  assert.match(page.text, /Показать телефон/);
+  // Большие «Позвонить» и «WhatsApp» сразу под именем, номер в самой странице не виден
+  assert.match(page.text, new RegExp(`href="/${code}/call" rel="nofollow">📞 Позвонить</a><a class="btn big wa" href="/${code}/wa"`));
+  assert.ok(page.text.indexOf(`/${code}/call`) < page.text.indexOf(`<dl class="facts">`));
   assert.doesNotMatch(page.text, /701 234 56 78/);
+  assert.match(page.text, /Получать отклики в Telegram/);
   assert.match(String(page.headers["x-robots-tag"]), /noindex/);
   assert.match(String(page.headers["content-security-policy"]), /default-src 'none'/);
   assert.equal(count(s, "SELECT COUNT(*) AS n FROM views"), 1);
@@ -177,16 +180,35 @@ test("страница профиля по общей ссылке: просмо
   await s.call("GET", `/${code}`, { host: "p.vacante.kz", headers: { "user-agent": BROWSER, cookie } });
   assert.equal(count(s, "SELECT COUNT(*) AS n FROM views"), 1);
 
-  const phone = await s.call("GET", `/${code}?phone=1`, { host: "p.vacante.kz", headers: { "user-agent": BROWSER, cookie } });
-  assert.match(phone.text, /\+7 701 234 56 78/);
-  assert.match(phone.text, /wa\.me\/77012345678/);
+  // «Позвонить»: страница с номером сама открывает набор; тот же просмотр отмечается «с телефоном»
+  const call = await s.call("GET", `/${code}/call`, { host: "p.vacante.kz", headers: { "user-agent": BROWSER, cookie } });
+  assert.equal(call.status, 200);
+  assert.match(call.text, /\+7 701 234 56 78/);
+  assert.match(call.text, /<meta http-equiv="refresh" content="0;url=tel:\+77012345678">/);
+  assert.equal(count(s, "SELECT COUNT(*) AS n FROM views"), 1);
   assert.equal(count(s, "SELECT COUNT(*) AS n FROM views WHERE phone_shown = 1"), 1);
+  const both = `${cookie}; ${(call.headers["set-cookie"] as string[]).map((c) => c.split(";")[0]).join("; ")}`;
+  // WhatsApp: сразу в чат с приветствием; номер уже брали — второй отметки нет, нажатие считается
+  const wa = await s.call("GET", `/${code}/wa`, { host: "p.vacante.kz", headers: { "user-agent": BROWSER, cookie: both } });
+  assert.equal(wa.status, 302);
+  assert.match(String(wa.headers.location), /^https:\/\/wa\.me\/77012345678\?text=/);
+  assert.equal(count(s, "SELECT COUNT(*) AS n FROM views WHERE phone_shown = 1"), 1);
+  assert.deepEqual(
+    s.db.prepare("SELECT kind, n FROM profile_clicks ORDER BY kind").all().map((r) => ({ ...r })),
+    [{ kind: "call", n: 1 }, { kind: "wa", n: 1 }],
+  );
+  // Превью ссылки на звонок номера не видит и не считается
+  const bot = await s.call("GET", `/${code}/call`, { host: "p.vacante.kz", headers: { "user-agent": "WhatsApp/2.24.1 A" } });
+  assert.equal(bot.status, 302);
+  // Старые ссылки «Показать телефон» (?phone=1) по-прежнему показывают номер
+  const old = await s.call("GET", `/${code}?phone=1`, { host: "p.vacante.kz", headers: { "user-agent": BROWSER, cookie: both } });
+  assert.match(old.text, /\+7 701 234 56 78/);
 
   const kk = await s.call("GET", `/${code}?lang=kk`, { host: "p.vacante.kz", headers: { "user-agent": BROWSER, cookie } });
   assert.match(kk.text, /Үміткер профилі/);
 
   const views = await s.call("GET", "/me/views", { headers: auth() });
-  assert.equal(views.json.views.length, 2);
+  assert.equal(views.json.views.length, 1);
   assert.equal(views.json.views[0].phone_shown, true);
 
   // Новая ссылка выключает прежнюю, «Выключить» выключает и её

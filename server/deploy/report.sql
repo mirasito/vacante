@@ -118,6 +118,9 @@ SELECT 'kpi_start_filled', (SELECT COUNT(*) FROM prof JOIN profiles pr ON pr.see
   WHERE prof.created_at >= p.t1 AND prof.created_at < p.t2 AND coalesce(pr.start, '') != '');
 -- «Работодатель молчит» (server/src/reminder-bot.ts silentMessage): в reminders.text «similar:<id>,<id>,<id>» —
 -- какие вакансии ушли. Отклик из него — отправленный после сообщения отклик на одну из них
+-- «Позвонить» и «WhatsApp» на странице профиля (server/src/page.ts, profile_clicks): с приглашениями это действия
+-- работодателя после просмотра профиля, база 7 из 116 (6%) за 07–13.12
+SELECT 'kpi_pf_clicks', (SELECT coalesce(SUM(n), 0) FROM profile_clicks, p WHERE day BETWEEN d1 AND d2);
 SELECT 'kpi_sim_sent', (SELECT COUNT(*) FROM reminders r, p
   WHERE r.kind = 'status_check' AND r.text LIKE 'similar:%' AND r.message_id IS NOT NULL AND r.sent_at >= p.t1 AND r.sent_at < p.t2);
 SELECT 'kpi_sim_applied', (SELECT COUNT(DISTINCT a.id) FROM applications a

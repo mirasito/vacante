@@ -341,12 +341,12 @@ export function createBotChats(ctx: Ctx) {
     } catch (err) {
       return { conv, status: "skipped", reason: `Telegram не принял сообщение: ${(err as Error).message.slice(0, 120)}` };
     }
-    const done = at(ctx.now());
-    record(chat, "assistant", "text", text, null, done);
-    // Пока ответ уходил, работодатель мог написать ещё: тогда разговор по-прежнему ждёт
+    record(chat, "assistant", "text", text, null, at(ctx.now()));
+    // Пока ответ уходил, работодатель мог написать ещё: тогда разговор по-прежнему ждёт. Отметка ассистента — время
+    // сообщения, на которое он ответил, а не время отправки: иначе новое сообщение выпало бы из ящика
     const fresh = chatById.get(chat.id) as unknown as ChatRow;
     db.prepare("UPDATE bot_chats SET agent_at = ?, waiting = CASE WHEN ? THEN 0 ELSE waiting END WHERE id = ?")
-      .run(done, fresh.forwarded_at === chat.forwarded_at ? 1 : 0, chat.id);
+      .run(chat.forwarded_at, fresh.forwarded_at === chat.forwarded_at ? 1 : 0, chat.id);
     await copyToManager(chat, text);
     return { conv, status: "sent" };
   }

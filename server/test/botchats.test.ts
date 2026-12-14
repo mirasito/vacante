@@ -262,3 +262,27 @@ test("ассистент отвечает работодателю в боте, 
   t.tick(BOT_REPLY_WINDOW_MS + 60_000);
   assert.equal((await inbox()).json.count, 0);
 });
+
+test("работодатель написал ещё, пока уходил ответ ассистента: новое сообщение остаётся в ящике", async () => {
+  const t = await setup();
+  const agent = newKeyPair();
+  const inbox = () => t.s.call("POST", "/internal/business/inbox", { headers: internal, body: { key: agent.publicKey } });
+  await t.forward({ kind: "text", text: "Как оплатить?" });
+  const r = await inbox();
+  const conv = open<{ chats: { conv: string }[] }>(r.json.box, agent.privateKey).chats[0]!.conv;
+  // Пока Telegram принимает ответ, бот пересылает новое сообщение работодателя
+  const bot = t.s.ctx().bot;
+  const call = bot.call.bind(bot);
+  bot.call = (async (method: string, body: Record<string, unknown>) => {
+    if (method === "sendMessage" && body.chat_id === EMPLOYER) {
+      bot.call = call;
+      t.tick(60_000);
+      await t.forward({ kind: "text", text: "И ещё вопрос" });
+    }
+    return call(method, body);
+  }) as typeof bot.call;
+  const out = await t.s.call("POST", "/internal/business/replies", { headers: internal, body: { box: seal({ replies: [{ conv, text: "По реквизитам на экране оплаты." }] }, r.json.server_key) } });
+  assert.equal(out.json.results[0].status, "sent");
+  assert.equal((await t.list()).chats[0].waiting, true);
+  assert.equal((await inbox()).json.count, 1);
+});

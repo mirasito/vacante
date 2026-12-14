@@ -57,7 +57,7 @@ jobs:
 
       - name: Python и вакансии из ветки data
         run: |
-          pip install . numpy scipy
+          pip install . numpy
           git fetch --depth=1 origin data
           mkdir -p "$RUNNER_TEMP/data"
           git show FETCH_HEAD:vacancies.json > "$RUNNER_TEMP/data/vacancies.json"

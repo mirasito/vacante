@@ -1,5 +1,5 @@
 // node content/cartoon/render.mjs DIR [stills 1,5.5,9 | cover]  → DIR/video.mp4 (без звука), DIR/cover.jpg и DIR/sfx.json
-// по DIR/timeline.json (cartoon.py build); stills — кадры DIR/t<сек>.png для просмотра. Звук собирает sound.py, склейку — make.sh.
+// по DIR/timeline.json (cartoon.py build); stills — кадры DIR/t<сек>.png для просмотра. Ролик со звуком собирает HyperFrames (studio.py, make.sh).
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';

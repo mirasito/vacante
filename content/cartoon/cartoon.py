@@ -1,4 +1,4 @@
-"""Мультик дня: серия episodes/<ГГГГ-ММ-ДД>-<имя>.json → голос SpeechKit → таймлайн → кадры (render.mjs) → звук (sound.py).
+"""Мультик дня: серия episodes/<ГГГГ-ММ-ДД>-<имя>.json → голос SpeechKit → таймлайн → ролик (studio.py, HyperFrames).
 
 python content/cartoon/cartoon.py today [--date ГГГГ-ММ-ДД]     имя серии на сегодня по Астане (пусто — серии нет)
 python content/cartoon/cartoon.py next [--date ГГГГ-ММ-ДД]      ближайшая серия с сегодняшней (предпросмотр на ветке)

@@ -79,19 +79,24 @@ h3 { font-size: var(--fs-h3); font-weight: 700; }
 .logo { display: inline-flex; align-self: center; text-decoration: none; }
 .logo img { height: 30px; width: auto; display: block; }
 .tagline { color: var(--quiet); font-size: var(--fs-small); }
-/* «＋ Разместить вакансию»: заметная кнопка в шапке на каждой странице, 44 px в высоту */
-.post-job { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap);
+/* Кнопка соискателя в шапке («Подборка в Telegram» или «Мои отклики»): заметная, 44 px в высоту */
+.seeker-cta { display: inline-flex; align-items: center; gap: 6px; min-height: var(--tap);
   font-size: 15px; font-weight: 700; white-space: nowrap; text-decoration: none;
   background: var(--brand); color: var(--on-brand); border-radius: var(--r-pill); padding: 0 18px; transition: filter var(--ease); }
+.seeker-cta > span { display: inline-flex; align-items: center; gap: 6px; }
+.seeker-cta [hidden] { display: none; }
 /* Тёмнее, а не светлее: белый текст на бирюзовом должен держать контраст 4.5:1 (#08758C = 5.3:1) */
-.post-job:hover { filter: brightness(0.9); }
-.post-job .short { display: none; }
+.seeker-cta:hover { filter: brightness(0.9); }
+.seeker-cta .short { display: none; }
+/* «Работодателям» — обычная ссылка рядом, не кнопка */
+.for-employers { margin-left: auto; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 6px;
+  color: var(--ink); font-size: 15px; font-weight: 600; text-underline-offset: 3px; white-space: nowrap; }
 /* Переключатель языка: Рус · Қаз — по 44 px в высоту, чтобы попадать пальцем */
 .langs { margin-left: auto; display: flex; gap: 2px; font-size: 15px; }
 .langs a, .langs b { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 10px; border-radius: var(--r-pill); }
 .langs a { color: var(--quiet); text-decoration: none; }
 .langs a:hover { background: var(--soft); color: var(--ink); }
-.langs + .post-job { margin-left: 0; }
+.langs + .for-employers { margin-left: 0; }
 .hero { background: var(--hero); color: var(--on-hero); border-radius: var(--r-lg); padding: 28px 20px; margin: var(--s-2) 0 20px; }
 .hero h1 { margin: 0 0 var(--s-4); font-size: clamp(26px, 5vw, 40px); line-height: 1.15; }
 /* Прозрачная рамка видна в режиме высокой контрастности (forced-colors), где фон поля пропадает */
@@ -195,9 +200,10 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var
 @media (max-width: 600px) {
   .tagline { display: none; }
   .topbar { gap: var(--s-2); padding: var(--s-2) var(--s-4); }
-  .post-job { padding: 0 14px; font-size: 14px; }
-  .post-job .long { display: none; }
-  .post-job .short { display: inline; }
+  .seeker-cta { padding: 0 14px; font-size: 14px; }
+  .seeker-cta .long { display: none; }
+  .seeker-cta .short { display: inline; }
+  .for-employers { font-size: 13px; padding: 0 4px; }
   /* На телефоне в шапке только ссылка на другой язык: иначе «Работодателям» уходит на вторую строку */
   .langs { font-size: 15px; }
   .langs b { display: none; }
@@ -219,6 +225,10 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var
   .filters.perks::-webkit-scrollbar { display: none; }
   .filters.perks .toggle { flex: none; white-space: nowrap; }
   .facts { padding: 14px; gap: 8px 12px; }
+}
+/* На узком телефоне шапке не хватает места на три ссылки: «Работодателям» остаётся в подвале и под списком */
+@media (max-width: 459px) {
+  .for-employers { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 

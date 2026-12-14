@@ -321,9 +321,17 @@ def test_employers_page_linked_from_header_and_feed_has_channels(tmp_path):
     assert '<table class="compare">' in ru and '<table class="compare">' in kk
     assert '<th scope="row">Первой в списке города с пометкой «Срочно»</th><td class="no">' in ru
     assert '<th scope="row">Отклики сразу в Telegram</th><td><svg' in ru and "🔥" not in ru
-    # В шапке каждой страницы кнопка формы размещения на сайте, в подвале ссылка на тарифы
+    # В шапке яркая кнопка соискателя (подписка в боте), «Работодателям» — ссылкой на тарифы; в подвале форма и тарифы
     home = (out / "index.html").read_text("utf-8")
-    assert 'class="post-job" href="/app/?tab=post&amp;from=site_header"' in home and "Разместить вакансию" in home
+    assert '<a class="for-employers" href="/rabotodatelyam/">Работодателям</a>' in home
+    assert 'id="seeker-cta" href="https://t.me/vacantekz_bot?start=podborka"' in home and "Подборка в Telegram" in home
+    assert 'data-mine="/app/?tab=applications"' in home and "Мои отклики" in home
+    assert 'from=site_header' not in home and 'href="/app/?tab=post&amp;from=site_footer"' in home
+    city = (out / "astana" / "index.html").read_text("utf-8")
+    assert '?start=podborka_astana"' in city and 'data-mine="/app/?tab=applications&amp;city=astana"' in city
+    kk_city = (out / "kk" / "astana" / "index.html").read_text("utf-8")
+    assert '<a class="for-employers" href="/kk/rabotodatelyam/">Жұмыс берушілерге</a>' in kk_city
+    assert "Telegram-да іріктеме" in kk_city and "city=astana&amp;lang=kk" in kk_city
     assert 'href="/rabotodatelyam/">Тарифы и как это работает' in home
     assert 'href="/kk/rabotodatelyam/">' in (out / "kk" / "index.html").read_text("utf-8")
     assert 'href="/app/?tab=post&amp;from=land"' in ru

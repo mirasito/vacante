@@ -49,6 +49,7 @@ const SUBSCRIBE_BUTTON = { text: "🔔 Присылать вакансии", cal
 // код для неё менять не нужно), без метки link. У двух меток в базе своё имя: pf — кнопка на странице профиля
 // кандидата (server/src/page.ts), ch — разовый пост для работодателей в наших каналах (vacante/announce.py)
 const ENTRY = /^(post|smena)(?:_([a-z]+))?$/;
+const PODBORKA = /^podborka(?:_([a-z-]{2,30}))?$/;
 const ENTRY_FROM = { pf: "profile", ch: "channel" };
 // Так называются входы не по ссылке: ссылке эти имена не отдаём, иначе её не отличить от команды или кнопки
 const NOT_LINKS = ["cmd", "menu", "web", "again"];
@@ -238,6 +239,16 @@ async function onMessage(m, env) {
   if (entry) return startPost(env, m, entry[1] === "smena" ? "shift" : "vacancy", entryFrom(entry[2]));
   if ((name === "/start" && arg === "employer") || name === "/employer") return employerMenu(env, chatId);
   if ((name === "/start" && arg === "smeny") || name === "/smeny") return subscribeShifts(env, chatId);
+  // Кнопка «Подборка в Telegram» в шапке сайта (разбор UX 14.12): сразу настройка подписки, со страницы города —
+  // этот город уже выбран и первый вопрос «Какая работа интересна?». Без выбора сфер ничего не включаем: подписка
+  // на все вакансии Алматы — это десяток сообщений в день
+  const podborka = name === "/start" && PODBORKA.exec(arg);
+  if (podborka) {
+    const { sub, show } = bot.press(await load(env, chatId), bot.isCity(podborka[1]) ? `city:${podborka[1]}` : "go:city");
+    await save(env, chatId, sub);
+    const { text, keyboard } = bot.screen(show, sub);
+    return send(env, chatId, text, keyboard);
+  }
   if (name === "/start" && bot.fromLink(arg)) {
     // Кнопка «Пришлём, когда появится» из приложения: подписка сразу с городом, сферой и зарплатой
     const sub = bot.fromLink(arg);

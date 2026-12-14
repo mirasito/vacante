@@ -96,3 +96,23 @@ SELECT 'bot_blocked_people', (SELECT COUNT(*) FROM (
     ON d.seeker_id = r.seeker_id AND r.sent_at > d.ok
   WHERE r.message_id IS NULL AND r.sent_at IS NOT NULL GROUP BY r.seeker_id) b, p
   WHERE b.fail >= t1 AND b.fail < t2);
+
+-- Письма работодателям в WhatsApp (server/src/whatsapp.ts, vacante/wa_outreach.py) и что было дальше: ответили,
+-- «нет», открыли кабинет из письма, вошли, включили сводку в Telegram, открыли «Поднять в топ», «Я оплатил»,
+-- оплата подтверждена. Числа работодателей за период, не накопительно
+SELECT 'wa_letters', (SELECT COUNT(*) FROM wa_outbox, p WHERE status = 'sent' AND sent_at >= t1 AND sent_at < t2);
+SELECT 'wa_replied', (SELECT COUNT(DISTINCT m.chat_ref) FROM wa_messages m, p WHERE m.author = 'client' AND m.at >= t1 AND m.at < t2
+  AND EXISTS (SELECT 1 FROM wa_messages o WHERE o.chat_ref = m.chat_ref AND o.author IN ('outreach', 'note')));
+SELECT 'wa_stopped', (SELECT COUNT(*) FROM wa_chats, p WHERE stopped_at >= t1 AND stopped_at < t2);
+SELECT 'cab_open', (SELECT COUNT(DISTINCT employer_id) FROM cabinet_hits, p WHERE page = 'cabinet' AND day BETWEEN d1 AND d2);
+SELECT 'cab_login', (SELECT COUNT(DISTINCT employer_id) FROM cabinet_access, p WHERE created_at >= t1 AND created_at < t2);
+SELECT 'cab_digest', (SELECT COUNT(DISTINCT employer_id) FROM employer_digests, p WHERE created_at >= t1 AND created_at < t2);
+SELECT 'cab_pro_open', (SELECT COUNT(DISTINCT employer_id) FROM cabinet_hits, p WHERE page = 'pro' AND day BETWEEN d1 AND d2);
+SELECT 'cab_pro_claimed', (SELECT COUNT(*) FROM cabinet_pro, p WHERE created_at >= t1 AND created_at < t2);
+SELECT 'cab_pro_paid', (SELECT COUNT(*) FROM cabinet_pro, p WHERE status = 'confirmed' AND decided_at >= t1 AND decided_at < t2);
+
+-- Показатели доработок 14.12 (отчёт UX): экран согласия (полная и короткая анкета) и «когда выйти» в новых анкетах
+SELECT 'kpi_consent_reached', (SELECT coalesce(SUM(reached), 0) FROM funnel_form, p WHERE screen IN ('consent', 'q_consent') AND day BETWEEN d1 AND d2);
+SELECT 'kpi_consent_passed', (SELECT coalesce(SUM(passed), 0) FROM funnel_form, p WHERE screen IN ('consent', 'q_consent') AND day BETWEEN d1 AND d2);
+SELECT 'kpi_start_filled', (SELECT COUNT(*) FROM prof JOIN profiles pr ON pr.seeker_id = prof.id, p
+  WHERE prof.created_at >= p.t1 AND prof.created_at < p.t2 AND coalesce(pr.start, '') != '');

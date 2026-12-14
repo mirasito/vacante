@@ -119,6 +119,17 @@ test("кабинет по ссылке без входа: вакансии и н
   assert.equal(api.status, 404);
 });
 
+test("открытия кабинета по дням для воронки писем: люди считаются, превью ссылок в WhatsApp — нет", async () => {
+  const { s } = await setup();
+  const open = (ua: string) => s.call("GET", `/e/${cabinetKey(TOKEN, 5)}`, { ...PROFILE, headers: { "user-agent": ua } });
+  assert.equal((await open("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)")).status, 200);
+  await open("Mozilla/5.0 (Linux; Android 14)");
+  await open("WhatsApp/2.24.1 A");
+  assert.deepEqual(s.db.prepare("SELECT employer_id, page, n FROM cabinet_hits").all().map((r) => ({ ...r })), [
+    { employer_id: 5, page: "cabinet", n: 2 },
+  ]);
+});
+
 test("подписка по ссылке из письма, ежедневная сводка за вчера, только при нажатиях, и кнопка «Не присылать»", async () => {
   const { s, tg, setClock } = await setup();
   const r = await tg(start(`/start otk_${cabinetKey(TOKEN, 5)}`));

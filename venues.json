@@ -3420,6 +3420,13 @@
   "instagram": "plombir_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001029172848"
  },
+ "aktau:по организации питания": {
+  "name": "ПО ОРГАНИЗАЦИИ ПИТАНИЯ",
+  "city": "aktau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
+ },
  "aktau:порт актау": {
   "name": "Порт Актау",
   "city": "aktau",
@@ -11547,6 +11554,13 @@
   ],
   "avatar": "a0e1feffd97231a2.jpg",
   "avatar_source": "website"
+ },
+ "almaty:axioma construction": {
+  "name": "AXIOMA Construction",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
  },
  "almaty:axios logistic company": {
   "name": "«Axios Logistic Company».",
@@ -48128,6 +48142,13 @@
   "v": 3,
   "checked_at": "2026-10-28T07:59:01+00:00"
  },
+ "almaty:студия leto": {
+  "name": "Студия LETO",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
+ },
  "almaty:сулейманов тимур канатович": {
   "name": "Сулейманов Тимур Канатович",
   "city": "almaty",
@@ -48516,6 +48537,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-17T08:44:12+00:00"
+ },
+ "almaty:татарка": {
+  "name": "Татарка",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00",
+  "instagram": "tatarka_cafe",
+  "source": "https://2gis.kz/almaty/firm/70000001090837124"
  },
  "almaty:тау жетысу": {
   "name": "ТАУ ЖЕТЫСУ",
@@ -51019,6 +51049,13 @@
   "v": 3,
   "checked_at": "2026-11-07T17:43:35+00:00"
  },
+ "almaty:чк smart gas global ltd": {
+  "name": "ЧК SMART GAS GLOBAL LTD.",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
+ },
  "almaty:чл": {
   "name": "ЧЛ",
   "city": "almaty",
@@ -51422,6 +51459,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:элба фильтр мануфактуринг": {
+  "name": "ЭЛБА ФИЛЬТР МАНУФАКТУРИНГ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
  },
  "almaty:элигита азия": {
   "name": "Элигита - Азия",
@@ -52355,6 +52399,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T20:44:52+00:00"
+ },
+ "astana:ahh beauty": {
+  "name": "Ahh Beauty",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00",
+  "instagram": "ahh_beauty_by_ga",
+  "source": "https://2gis.kz/astana/firm/70000001044161194"
  },
  "astana:ai aru group": {
   "name": "Ai-Aru Group",
@@ -66391,6 +66444,13 @@
   "v": 3,
   "checked_at": "2026-12-06T17:42:10+00:00"
  },
+ "astana:vio imperial": {
+  "name": "VIO Imperial",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
+ },
  "astana:vion si": {
   "name": "VION SI",
   "city": "astana",
@@ -67737,6 +67797,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-10T16:45:28+00:00"
+ },
+ "astana:ак жайык": {
+  "name": "Ак жайык",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
  },
  "astana:ак цент микросистемс норд": {
   "name": "АК ЦЕНТ Микросистемс Норд",
@@ -70920,6 +70987,13 @@
   "instagram": "dodopizza_astana",
   "source": "https://2gis.kz/astana/firm/70000001029416429"
  },
+ "astana:дожкенова": {
+  "name": "Дожкенова",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
+ },
  "astana:дом приемов астана": {
   "name": "Дом приемов Астана",
   "city": "astana",
@@ -73427,6 +73501,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-27T09:47:00+00:00"
+ },
+ "astana:кофе бумм": {
+  "name": "Кофе бумм",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00",
+  "instagram": "coffeeboom2010",
+  "website": "https://coffeeboom.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001045124596",
+  "avatar_checked_at": "2026-12-14T09:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "3e4d47d243fc9b5c.jpg",
+  "avatar_source": "website"
  },
  "astana:кофе бумм мангилик ел 47": {
   "name": "Кофе бумм. Мангилик ел 47",
@@ -93588,6 +93678,13 @@
   "avatar": "a0f1a0fbee4e5627.jpg",
   "avatar_source": "website"
  },
+ "kokshetau:лучшие 11": {
+  "name": "Лучшие 11",
+  "city": "kokshetau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
+ },
  "kokshetau:максим максим": {
   "name": "Максим Максим",
   "city": "kokshetau",
@@ -94885,6 +94982,22 @@
   "v": 3,
   "checked_at": "2026-10-31T15:43:32+00:00"
  },
+ "kostanay:lc waikiki": {
+  "name": "LC Waikiki",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00",
+  "instagram": "lcwaikiki.cis",
+  "website": "https://www.lcwaikiki.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001055070507",
+  "avatar_checked_at": "2026-12-14T09:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "2b2b35d75cd65a76.jpg",
+  "avatar_source": "website"
+ },
  "kostanay:lifefood company": {
   "name": "LifeFOOD Company",
   "city": "kostanay",
@@ -95597,6 +95710,13 @@
   ],
   "avatar": "7e09f76822d53f90.jpg",
   "avatar_source": "website"
+ },
+ "kostanay:акимкулова улбасын беркутовна": {
+  "name": "АКИМКУЛОВА УЛБАСЫН БЕРКУТОВНА",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
  },
  "kostanay:акпан кост": {
   "name": "Акпан-Кост",
@@ -108758,6 +108878,15 @@
   "instagram": "kymyzkhana_semey1",
   "source": "https://2gis.kz/semej/firm/70000001105596412"
  },
+ "shymkent:10 bes fit": {
+  "name": "10 BES FIT",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00",
+  "instagram": "10bes_fit",
+  "source": "https://2gis.kz/shymkent/firm/70000001113486080"
+ },
  "shymkent:1991": {
   "name": "1991",
   "city": "shymkent",
@@ -108780,6 +108909,13 @@
   ],
   "avatar": "c0dc4dd7ba6c6060.jpg",
   "avatar_source": "telegram"
+ },
+ "shymkent:7 emotions": {
+  "name": "7 EMOTIONS",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
  },
  "shymkent:a & e lamgroup": {
   "name": "A & E LAMGROUP",
@@ -115044,6 +115180,13 @@
   "v": 3,
   "checked_at": "2026-11-16T12:44:10+00:00"
  },
+ "taldykorgan:medicron": {
+  "name": "MEDICRON",
+  "city": "taldykorgan",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
+ },
  "taldykorgan:nazautotrans": {
   "name": "NazAutoTrans",
   "city": "taldykorgan",
@@ -116615,6 +116758,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T20:45:35+00:00"
+ },
+ "taraz:интерфуд тараз": {
+  "name": "ИнтерФуд-Тараз",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T09:44:15+00:00"
  },
  "taraz:казахстанская топливная компания": {
   "name": "Казахстанская топливная компания",

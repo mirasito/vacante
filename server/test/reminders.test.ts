@@ -767,6 +767,22 @@ test("отклик профилем в боте: что увидит работ�
   assert.equal((await api("GET", "/me/applications")).applications.length, 1);
 });
 
+test("итог «Про» для бота: нажатия на вакансию bot-<id> с даты, только по ключу", async () => {
+  await setup();
+  const clicks = (body: unknown, headers: Record<string, string> = { authorization: `Bearer ${internalKey(TOKEN)}` }) =>
+    s.call("POST", "/internal/job-clicks", { headers, body });
+  const add = s.db.prepare("INSERT INTO vacancy_clicks (day, vacancy_id, kind, via, source, n) VALUES (?, ?, ?, '', 'web', ?)");
+  add.run("2026-12-01", "bot-57", "wa", 5); // до начала «Про»
+  add.run("2026-12-02", "bot-57", "wa", 3);
+  add.run("2026-12-03", "bot-57", "call", 2);
+  add.run("2026-12-03", "bot-57", "bot", 4);
+  add.run("2026-12-03", "bot-57", "hh", 9); // не контакт с работодателем
+  add.run("2026-12-03", "bot-58", "wa", 7); // чужая вакансия
+  assert.equal((await clicks({ job_id: 57, since: "2026-12-02" }, {})).status, 403);
+  assert.equal((await clicks({ job_id: 57 })).status, 400);
+  assert.deepEqual((await clicks({ job_id: 57, since: "2026-12-02" })).json, { contacts: 9 });
+});
+
 test("«Где вы живёте?» бот больше не спрашивает: ни в день профиля, ни потом", async () => {
   const feed = feedFetch({ top: false });
   await setup(undefined, feed.fetcher);

@@ -821,6 +821,29 @@ test("тарифы: Про сразу при размещении, пакет П
   assert.equal(await proReports(env), 0);
 });
 
+test("«Про» кончается завтра: итог с откликами и нажатиями и кнопка «Продлить» один раз, только днём", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "Kaspi Gold 4400 0000 0000 0000" };
+  const calls = [];
+  const telegram = fakeFetch(calls);
+  globalThis.fetch = async (url, init) =>
+    String(url).endsWith("/internal/job-clicks") ? Response.json({ contacts: 55 }) : telegram(url, init);
+  env.DB.prepare(`INSERT INTO jobs (employer_chat, employer_name, status, city, title, company, salary, approved_at, boost_until)
+     VALUES (100, 'Дана', 'approved', 'astana', 'Официант', 'Кафе', '250 000 ₸', datetime('now'), datetime('now', '+20 hours'))`).run();
+  env.DB.prepare("INSERT INTO applications (job_id, chat_id) VALUES (1, 300), (1, 301), (1, 302)").run();
+  const { proEnding } = await import("../src/index.js");
+  // Ночью по Казахстану (23:00) не пишем
+  assert.equal(await proEnding(env, new Date("2026-12-14T18:00:00Z")), 0);
+  assert.equal(await proEnding(env, new Date("2026-12-14T07:00:00Z")), 1);
+  const m = sentTo(calls, 100).at(-1).body;
+  assert.match(m.text, /^⏳ Тариф Про по «Официант» заканчивается \d\d\.\d\d\./);
+  assert.match(m.text, /За это время: откликов в боте 3, нажали «Позвонить», WhatsApp или «Откликнуться» на сайте и в приложении 55 раз\./);
+  assert.deepEqual(m.reply_markup.inline_keyboard[0][0], { text: "🔥 Продлить на 14 дней — 4 000 ₸", callback_data: "boost:1" });
+  assert.equal(await proEnding(env, new Date("2026-12-14T08:00:00Z")), 0);
+  // Продлили: новый срок — новое напоминание в свой день
+  env.DB.prepare("UPDATE jobs SET boost_until = datetime('now', '+25 hours') WHERE id = 1").run();
+  assert.equal(await proEnding(env, new Date("2026-12-14T08:00:00Z")), 1);
+});
+
 test("без реквизитов Kaspi кнопок «Поднять» нет", async () => {
   const env = fakeEnv();
   const calls = [];

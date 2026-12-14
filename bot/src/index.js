@@ -18,7 +18,7 @@ import { cleanLogins, confirmLogin, loginApi, startLogin } from "./login.js";
 import { countMember } from "./members.js";
 import { becomeAdmin, moderate, moderationApi, reportApi } from "./moderation.js";
 import {
-  askInvoice, boostFromCredit, boostJob, confirmPayment, invoiceAnswer, packPaid, packPay, paid, postLater, postPaid, postPay, proReports, showPacks,
+  askInvoice, boostFromCredit, boostJob, confirmPayment, invoiceAnswer, packPaid, packPay, paid, postLater, postPaid, postPay, proEnding, proReports, showPacks,
 } from "./payments.js";
 import { postApi } from "./webpost.js";
 import { closeJob, employerButton, employerMenu, nudgeButton, nudgeDrafts, postAnswer, postButton, repeatButton, resumeButton, showApplications, startPost } from "./posting.js";
@@ -30,7 +30,7 @@ import { tiktokCallback } from "./tiktok.js";
 import { xproApi } from "./xpro.js";
 
 // Будильник смен вызывают тесты и scheduled ниже
-export { nudgeDrafts, proReports, shiftCron };
+export { nudgeDrafts, proEnding, proReports, shiftCron };
 
 const GREETING =
   "Привет! Это бот vacante.kz. Я собираю вакансии из десятков Telegram-каналов.\n\n" +
@@ -143,7 +143,8 @@ function wake(env, ctx) {
   ctx.waitUntil(nudgeDrafts(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
   // Напоминание тем, кто начал настраивать подписку и не включил её
   ctx.waitUntil(nudgeSubscribers(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
-  // Итог тарифа Про тем, у кого срок закончился
+  // «Про» кончается завтра: итог и «Продлить»; и итог тем, у кого срок закончился
+  ctx.waitUntil(proEnding(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
   ctx.waitUntil(proReports(env).catch((err) => console.error(err && err.stack ? err.stack : err)));
   // Старые коды входа на сайт: каждый POST /api/login только добавляет строку, чистим здесь
   ctx.waitUntil(cleanLogins(env).catch((err) => console.error(err && err.stack ? err.stack : err)));

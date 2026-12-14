@@ -386,5 +386,23 @@ export function internalRoutes(ctx: Ctx): Route[] {
       const message = applicationText(profile, vacancy.title, `${ctx.config.profileOrigin}/${code}`, video, lang, { ask: false });
       return { json: { card: `${message.text}\n${message.link_text}`, phone: profile.phone, video, application_id: id } };
     }),
+
+    // Итог «Про» работодателю из бота (bot/src/payments.js, proEnding): сколько раз на сайте и в приложении нажали
+    // «Позвонить», WhatsApp, Telegram, «Откликнуться в боте» или «Беру смену» на его вакансии bot-<id> с даты since
+    // (день по Казахстану). Только одно число: кто нажимал, сервер и так не знает
+    route("POST", "api", "/internal/job-clicks", async (req) => {
+      check(req);
+      const body = (await req.json<{ job_id?: unknown; since?: unknown }>()) ?? {};
+      const jobId = Number(body.job_id);
+      const since = typeof body.since === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.since) ? body.since : null;
+      if (!Number.isSafeInteger(jobId) || jobId <= 0 || !since) throw new HttpError(400, "Нужны job_id и since (ГГГГ-ММ-ДД)");
+      const row = ctx.db
+        .prepare(
+          `SELECT coalesce(SUM(n), 0) AS n FROM vacancy_clicks
+           WHERE vacancy_id = ? AND day >= ? AND kind IN ('wa', 'call', 'tg', 'bot', 'take')`,
+        )
+        .get(`bot-${jobId}`, since) as { n: number };
+      return { json: { contacts: Number(row.n) } };
+    }),
   ];
 }

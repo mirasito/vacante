@@ -1,7 +1,7 @@
 // Оплаты на Kaspi: «🔥 Срочно» и платное размещение, подтверждение модератором.
 import { creditsLeft, endDialog, getJob, getPayment, setDialog, useCredit } from "./db.js";
 import * as job from "./employer.js";
-import { sendNotice, wakeSite } from "./notices.js";
+import { refreshNotices, sendNotice, wakeSite } from "./notices.js";
 import { jobClicks, serverKey } from "./server.js";
 import { siteChannels } from "./site.js";
 import { answerCallback, edit, screen, send } from "./telegram.js";
@@ -58,10 +58,33 @@ export async function requestBoost(env, chatId, jobId) {
 }
 
 /**
- * «Я оплатил» за размещение (Базовый или Про) вакансии, которая ждёт оплаты. invoice — реквизиты компании
- * (job.invoiceText): вместо перевода просят счёт, модератор его выставит. → { job, amount } или { error }
+ * Базовый без ожидания сверки (14.12.2026): днём по Астане вакансия уходит на проверку сразу после «Я оплатил»,
+ * перевод модератор сверяет позже. Не нашёл — вакансия возвращается в «ждёт оплаты» и уходит с сайта.
+ * EARLY_POST — часы по Астане «9-21» (с 9:00 до 21:00), пусто — выключено: тогда ждём сверки, как раньше.
  */
-export async function requestPost(env, chatId, jobId, invoice = null) {
+export function earlyHours(env, now = new Date()) {
+  const m = /^(\d{1,2})-(\d{1,2})$/.exec(env.EARLY_POST || "");
+  if (!m) return false;
+  const hour = (now.getUTCHours() + 5) % 24;
+  return hour >= Number(m[1]) && hour < Number(m[2]);
+}
+
+// Только Базовый (Про — первое место и закреп в канале — ждёт сверки), только перевод (не счёт), и только если у
+// работодателя ни разу не было «Не пришли» и нет другой такой же ещё не сверенной оплаты
+async function canPostEarly(env, found, invoice, now) {
+  if (invoice != null || found.pro || !earlyHours(env, now)) return false;
+  const doubt = await env.DB.prepare(
+    "SELECT 1 FROM payments WHERE employer_chat = ? AND (status = 'rejected' OR (early = 1 AND status = 'pending')) LIMIT 1",
+  ).bind(found.employer_chat).first();
+  return !doubt;
+}
+
+/**
+ * «Я оплатил» за размещение (Базовый или Про) вакансии, которая ждёт оплаты. invoice — реквизиты компании
+ * (job.invoiceText): вместо перевода просят счёт, модератор его выставит. → { job, amount, early } или { error }.
+ * early: вакансия уже ушла на проверку, не дожидаясь сверки перевода (canPostEarly).
+ */
+export async function requestPost(env, chatId, jobId, invoice = null, ctx = null, now = new Date()) {
   const boost = job.boostOffer(env);
   const found = job.postPrice(boost) && (await getJob(env, jobId));
   if (!found || found.employer_chat !== chatId || found.status !== "payment") return { error: "Эта вакансия уже не ждёт оплаты: /myjobs" };
@@ -70,11 +93,23 @@ export async function requestPost(env, chatId, jobId, invoice = null) {
   if (waiting) return { error: waiting.invoice == null ? "Уже сверяем ваш перевод, напишу, как только придёт" : "Счёт уже готовим, напишу, как только оплата придёт" };
   const days = found.pro ? job.offerFor(boost, found).days : 0;
   const amount = job.postPriceFor(found, boost);
+  const early = await canPostEarly(env, found, invoice, now);
   const { meta } = await env.DB.prepare(
-    "INSERT INTO payments (job_id, employer_chat, amount, days, kind, invoice) VALUES (?, ?, ?, ?, 'post', ?)",
-  ).bind(found.id, found.employer_chat, amount, days, invoice).run();
+    "INSERT INTO payments (job_id, employer_chat, amount, days, kind, invoice, early) VALUES (?, ?, ?, ?, 'post', ?, ?)",
+  ).bind(found.id, found.employer_chat, amount, days, invoice, early ? 1 : 0).run();
+  if (early) {
+    // reviewed_at сбрасываем, как после оплаты: пока ждали, агент мог только оформить текст, теперь он решает
+    await env.DB.prepare(
+      "UPDATE jobs SET status = 'pending', reviewed_at = NULL, updated_at = datetime('now') WHERE id = ? AND status = 'payment'",
+    ).bind(found.id).run();
+  }
   await notifyPayment(env, await getPayment(env, meta.last_row_id), found);
-  return { job: found, amount };
+  if (!early) return { job: found, amount, early };
+  const sent = await getJob(env, found.id);
+  const { results: admins } = await env.DB.prepare("SELECT chat_id FROM admins").all();
+  for (const a of admins) await sendNotice(env, a.chat_id, { ...sent, early: true });
+  wakeSite(env, ctx);  // очередь на проверку (moderation.json) для агента
+  return { job: sent, amount, early };
 }
 
 /** «Я оплатил» за пакет Про, или счёт на компанию за него (invoice, как в requestPost). */
@@ -135,11 +170,11 @@ export async function paid(env, q) {
   return edit(env, q.message.chat.id, q.message.message_id, job.paymentWaitText(r.job));
 }
 
-export async function postPaid(env, q) {
-  const r = await requestPost(env, q.message.chat.id, idOf(q));
+export async function postPaid(env, q, ctx) {
+  const r = await requestPost(env, q.message.chat.id, idOf(q), null, ctx);
   if (r.error) return answerCallback(env, q, r.error);
   await answerCallback(env, q);
-  return edit(env, q.message.chat.id, q.message.message_id, job.postWaitText(r.job));
+  return edit(env, q.message.chat.id, q.message.message_id, r.early ? job.postEarlyText(r.job) : job.postWaitText(r.job));
 }
 
 // «🧾 Нужен счёт на ТОО или ИП» под реквизитами: бот ждёт реквизиты следующим сообщением (dialogs.mode = invoice,
@@ -232,7 +267,15 @@ export async function confirmPayment(env, q, ctx) {
   )
     .bind(ok ? "confirmed" : "rejected", job.employerName(q.from), payment.id)
     .run();
-  if (meta.changes && ok && payment.kind === "post") {
+  let pulled = false;  // «Не пришли» у вакансии, ушедшей на проверку до сверки: сняли с проверки или с сайта
+  if (meta.changes && payment.kind === "post" && payment.early) {
+    const { meta: back } = ok
+      ? await env.DB.prepare("UPDATE jobs SET post_paid = ?, updated_at = datetime('now') WHERE id = ?").bind(payment.amount, payment.job_id).run()
+      : await env.DB.prepare(
+        "UPDATE jobs SET status = 'payment', updated_at = datetime('now') WHERE id = ? AND status IN ('pending', 'approved')",
+      ).bind(payment.job_id).run();
+    pulled = !ok && back.changes > 0;
+  } else if (meta.changes && ok && payment.kind === "post") {
     // Размещение оплачено: вакансия уходит на проверку (даже если её успели закрыть, за неё заплатили).
     // Тариф Про (payment.days > 0): срок Про считаем с этой минуты, проверка обычно до часа.
     // reviewed_at сбрасываем: пока ждали оплату, агент мог только оформить текст, теперь он решает, публиковать ли.
@@ -271,6 +314,7 @@ export async function confirmPayment(env, q, ctx) {
   const card = job.paymentScreen(now, found);
   for (const n of results) await edit(env, n.chat_id, n.message_id, card.text, card.keyboard);
   if (!meta.changes) return;
+  if (payment.kind === "post" && payment.early) return earlyDecided(env, found, ok, pulled, ctx);
   if (payment.kind === "post") {
     await send(env, found.employer_chat, ok ? job.postPaidText(found) : job.paymentRejectedText(found, "post", payment.invoice != null));
     if (!ok || found.status !== "pending") return;
@@ -280,6 +324,20 @@ export async function confirmPayment(env, q, ctx) {
   }
   await send(env, found.employer_chat, ok ? job.boostedText(found, await siteChannels(env)) : job.paymentRejectedText(found));
   if (ok) wakeSite(env, ctx);
+}
+
+// Решение по переводу за вакансию, которая ушла на проверку до сверки (requestPost early)
+async function earlyDecided(env, found, ok, pulled, ctx) {
+  if (ok) {
+    await send(env, found.employer_chat, job.earlyPaidText(found));
+    // Модератор успел отклонить вакансию: в его карточке появится «верните перевод» (decisionLine, post_paid)
+    if (found.status === "rejected") await refreshNotices(env, found);
+    return;
+  }
+  await send(env, found.employer_chat, job.paymentRejectedText(found, "post") + (pulled ? job.EARLY_PULLED : ""));
+  if (!pulled) return;
+  await refreshNotices(env, found);
+  wakeSite(env, ctx);
 }
 
 // Платное размещение: вакансия в статусе «ждёт оплаты», работодатель переводит на Kaspi и жмёт «Я оплатил»

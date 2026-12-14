@@ -80,6 +80,8 @@ export type ActionResult = CabinetState & {
   error?: string;
   submitted?: number;
   outcome?: 'payment' | 'pending';
+  /** «Я оплатил» днём за Базовый: вакансия уже на проверке, перевод сверят позже (bot/src/payments.js requestPost). */
+  early?: boolean;
   duplicate?: Duplicate;
   draft?: PostFields & { id: number };
 };

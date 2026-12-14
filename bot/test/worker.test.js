@@ -7,6 +7,7 @@ import { test } from "node:test";
 import { FORWARDED, batches, flushLog } from "../src/botlog.js";
 import { moderationKey } from "../src/employer.js";
 import worker, { nudgeDrafts, nudgeSubscribers } from "../src/index.js";
+import { earlyHours } from "../src/payments.js";
 import { webhookSecret } from "../src/logic.js";
 import { OPEN_STEPS_PER_MINUTE } from "../src/webpost.js";
 
@@ -754,6 +755,81 @@ test("платное размещение: оплата на Kaspi, потом �
   await press(env, admin, "jobfree", 61);
   assert.equal(env.DB.get("SELECT status FROM jobs WHERE employer_chat = 900").status, "pending");
   assert.match(calls.at(-1).body.text, /Без оплаты, как модератор/);
+});
+
+test("Базовый днём: на проверку сразу после «Я оплатил», «Не пришли» снимает, «Деньги пришли» только записывает", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "+7 700 000 00 00, Мирас Б.", POST_PRICE: "1000", EARLY_POST: "0-24" };
+  const calls = [];
+  globalThis.fetch = fakeFetch(calls);
+  const admin = user(900, "Мирас");
+  await say(env, admin, "/admin");
+  const vacancy = async (boss, title, msg) => {
+    await say(env, boss, "/vacancy");
+    await press(env, boss, "jobcity:astana", msg);
+    await say(env, boss, title);
+    await say(env, boss, "300 000 ₸");
+    for (const f of ["schedule", "address", "details", "company"]) await press(env, boss, `skip:${f}`, msg + 1);
+    await press(env, boss, "jobsend", msg + 1);
+    return env.DB.get("SELECT id FROM jobs WHERE employer_chat = ? ORDER BY id DESC", boss.id).id;
+  };
+  const edits = () => calls.filter((c) => c.method === "editMessageText");
+
+  // «Я оплатил»: вакансия сразу на проверке, модератору карточка вакансии и карточка оплаты с пометкой
+  const dana = user(100, "Дана", "dana_cafe");
+  const first = await vacancy(dana, "Повар", 10);
+  await press(env, dana, `postpaid:${first}`, 12);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", first).status, "pending");
+  assert.deepEqual(env.DB.get("SELECT kind, status, early FROM payments"), { kind: "post", status: "pending", early: 1 });
+  assert.match(edits().at(-1).body.text, /уже на проверке[\s\S]*Перевод сверим позже/);
+  const toAdmin = sentTo(calls, 900).slice(-2).map((c) => c.body);
+  assert.match(toAdmin[0].text, /Оплата размещения №1[\s\S]*Вакансия уже на проверке, не дожидаясь сверки/);
+  assert.match(toAdmin[1].text, /Перевод ещё сверяют/);
+  assert.deepEqual(toAdmin[1].reply_markup.inline_keyboard[0].map((b) => b.callback_data), [`mod:ok:${first}`, `mod:no:${first}`]);
+
+  // Модератор опубликовал, потом перевод не нашёлся: вакансия снова ждёт оплаты и уходит с сайта
+  await press(env, admin, `mod:ok:${first}`, 50);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", first).status, "approved");
+  await press(env, admin, "pay:no:1", 51);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", first).status, "payment");
+  assert.match(sentTo(calls, 100).at(-1).body.text, /не нашли перевод за размещение[\s\S]*снова ждёт оплаты/);
+
+  // После «Не пришли» второй раз ждём сверки, как раньше; деньги пришли — обычный путь на проверку
+  await press(env, dana, `postpaid:${first}`, 13);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", first).status, "payment");
+  assert.equal(env.DB.get("SELECT early FROM payments WHERE id = 2").early, 0);
+  assert.match(edits().at(-1).body.text, /Сверяем перевод/);
+  await press(env, admin, "pay:ok:2", 52);
+  assert.deepEqual(env.DB.get("SELECT status, post_paid FROM jobs WHERE id = ?", first), { status: "pending", post_paid: 1000 });
+
+  // Перевод нашёлся: только записываем оплату и благодарим, статус не трогаем
+  const aset = user(200, "Асет");
+  const second = await vacancy(aset, "Официант", 20);
+  await press(env, aset, `postpaid:${second}`, 22);
+  await press(env, admin, `mod:ok:${second}`, 53);
+  await press(env, admin, "pay:ok:3", 54);
+  assert.deepEqual(env.DB.get("SELECT status, post_paid FROM jobs WHERE id = ?", second), { status: "approved", post_paid: 1000 });
+  assert.match(sentTo(calls, 200).at(-1).body.text, /Перевод за размещение №\d+ «Официант» получили, спасибо/);
+
+  // Вторую несверенную оплату тот же работодатель сразу на проверку не отправит
+  const third = await vacancy(aset, "Бармен", 30);
+  await press(env, aset, `postpaid:${third}`, 32);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", third).status, "pending");
+  const fourth = await vacancy(aset, "Повар", 40);
+  await press(env, aset, `postpaid:${fourth}`, 42);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", fourth).status, "payment");
+
+  // Отклонили, а деньги потом пришли: работодателю обещаем вернуть, в карточке модератора «верните перевод»
+  await press(env, admin, `mod:no:${third}`, 55);
+  await press(env, admin, "pay:ok:4", 56);
+  assert.match(sentTo(calls, 200).at(-1).body.text, /Её не опубликовали, поэтому деньги вернём/);
+  assert.ok(edits().some((c) => /Бармен[\s\S]*заплатил 1 000 ₸ за размещение: верните перевод/.test(c.body.text)));
+
+  // Ночью и без EARLY_POST — ждём сверки, как раньше
+  const night = new Date("2026-12-14T16:30:00Z");  // 21:30 по Астане
+  assert.equal(earlyHours({ EARLY_POST: "9-21" }, new Date("2026-12-14T03:59:00Z")), false);
+  assert.equal(earlyHours({ EARLY_POST: "9-21" }, new Date("2026-12-14T04:00:00Z")), true);
+  assert.equal(earlyHours({ EARLY_POST: "9-21" }, night), false);
+  assert.equal(earlyHours({}, new Date("2026-12-14T06:00:00Z")), false);
 });
 
 test("тарифы: Про сразу при размещении, пакет Про, Про из пакета и итог по откликам", async () => {

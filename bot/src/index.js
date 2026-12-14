@@ -197,7 +197,7 @@ async function handle(update, env, ctx) {
   if (data.startsWith("paid:")) return paid(env, q);
   if (data.startsWith("pay:")) return confirmPayment(env, q, ctx);
   if (data.startsWith("postpay:")) return postPay(env, q);
-  if (data.startsWith("postpaid:")) return postPaid(env, q);
+  if (data.startsWith("postpaid:")) return postPaid(env, q, ctx);
   if (data.startsWith("postlater:")) return postLater(env, q);
   if (data.startsWith("postedit:")) return postEdit(env, q);
   if (data.startsWith("postinv:") || data.startsWith("packinv:")) return askInvoice(env, q);

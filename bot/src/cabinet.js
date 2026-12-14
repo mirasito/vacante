@@ -141,10 +141,12 @@ async function act(env, user, body, ctx) {
       return { message: "Сверяем перевод, обычно это до пары часов днём. Напишем в чат с ботом" };
     }
     case "paid_post": {
-      const r = await requestPost(env, chatId, id);
+      const r = await requestPost(env, chatId, id, null, ctx);
       if (r.error) return r;
-      await send(env, chatId, job.postWaitText(r.job));
-      return { message: "Сверяем перевод, потом вакансия уйдёт на проверку. Напишем в чат с ботом" };
+      await send(env, chatId, r.early ? job.postEarlyText(r.job) : job.postWaitText(r.job));
+      return { early: r.early, message: r.early
+        ? "Спасибо! Вакансия уже на проверке, обычно это до часа. Перевод сверим позже. Напишем в чат с ботом"
+        : "Сверяем перевод, потом вакансия уйдёт на проверку. Напишем в чат с ботом" };
     }
     case "invoice_post":
       return requestInvoice(env, user, "post", id, body.text);

@@ -476,6 +476,20 @@ export function packReadyText(count, until) {
   );
 }
 
+// «Про» заканчивается (за сутки): что дал тариф и кнопка продлить на тот же срок. clicks — нажатия «Позвонить»,
+// WhatsApp и «Откликнуться» на сайте и в приложении (null — сервер не ответил, тогда без этой строки)
+export function proEndingScreen(j, applications, clicks, boost) {
+  const got = [`откликов в боте ${applications}`, ...(clicks ? [`нажали «Позвонить», WhatsApp или «Откликнуться» на сайте и в приложении ${clicks} раз`] : [])];
+  return {
+    text:
+      `⏳ Тариф Про по «${esc(j.title)}» заканчивается ${localDate(j.boost_until)}.\n\n` +
+      `📊 За это время: ${got.join(", ")}.\n\n` +
+      `Продлите Про ещё на ${boost.days} дней: вакансия останется первой в городе на vacante.kz и закреплённой в канале. ` +
+      "Без продления она останется на сайте по тарифу Базовый, среди остальных вакансий.",
+    keyboard: [[{ text: `🔥 Продлить на ${boost.days} дней — ${money(boost.price)}`, callback_data: `boost:${j.id}` }]],
+  };
+}
+
 // Итог «Про», когда срок закончился: сколько откликов, и предложение продлить
 export function proReportScreen(j, applications, boost) {
   const text =

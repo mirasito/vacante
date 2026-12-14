@@ -2,7 +2,7 @@
 import { creditsLeft, endDialog, getJob, getPayment, setDialog, useCredit } from "./db.js";
 import * as job from "./employer.js";
 import { sendNotice, wakeSite } from "./notices.js";
-import { serverKey } from "./server.js";
+import { jobClicks, serverKey } from "./server.js";
 import { siteChannels } from "./site.js";
 import { answerCallback, edit, screen, send } from "./telegram.js";
 
@@ -328,6 +328,29 @@ async function tellServer(env, decision) {
   } catch (err) {
     console.warn(`server /internal/xpro: ${err}`);
   }
+}
+
+// «Про» заканчивается: за сутки (от 30 до 6 часов до конца срока) работодатель получает итог — отклики в боте и
+// нажатия на сайте и в приложении — и кнопку «Продлить». Днём, с 10 до 20 по Казахстану; по каждому сроку один раз.
+// Смены не в счёт: у них «Про» до начала смены. Раз в час из scheduled (index.js)
+export async function proEnding(env, now = new Date()) {
+  const hour = (now.getUTCHours() + 5) % 24;
+  if (hour < 10 || hour >= 20) return 0;
+  const boost = job.boostOffer(env);
+  if (!boost) return 0;
+  const { results } = await env.DB.prepare(
+    `SELECT j.*, (SELECT COUNT(*) FROM applications a WHERE a.job_id = j.id) AS applications FROM jobs j
+     WHERE j.status = 'approved' AND j.kind != 'shift' AND j.boost_until > datetime('now', '+6 hours')
+       AND j.boost_until <= datetime('now', '+30 hours') AND (j.pro_warned IS NULL OR j.pro_warned != j.boost_until)`,
+  ).all();
+  for (const j of results) {
+    await env.DB.prepare("UPDATE jobs SET pro_warned = boost_until WHERE id = ?").bind(j.id).run();
+    // Начало срока: конец минус дни тарифа, день по Казахстану
+    const start = new Date(Date.parse(`${j.boost_until.replace(" ", "T")}Z`) - boost.days * 86400e3 + 5 * 3600e3);
+    const clicks = await jobClicks(env, j.id, start.toISOString().slice(0, 10));
+    await send(env, j.employer_chat, ...screen(job.proEndingScreen(j, j.applications, clicks, boost)));
+  }
+  return results.length;
 }
 
 // Итог Про: когда срок кончился, работодатель получает число откликов и кнопку продлить.

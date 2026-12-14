@@ -730,6 +730,19 @@ def closed_parts(archive: dict[str, dict], live: set[str], written: set[str]) ->
     return parts
 
 
+DIRECT_ALTS = 3
+
+
+def direct_alternatives(v: Vacancy, items: list) -> list:
+    """На hh.kz откликаются только своим аккаунтом hh. Под его кнопкой — похожие вакансии той же сферы города
+    с номером прямо в посте (WhatsApp или телефон), чтобы без аккаунта откликнуться сразу (разбор UX 14.12).
+    items — сфера города, как для «Похожих»: Про первыми, дальше новые. «Другое» не сфера: по нему не подбираем."""
+    if v.source != "hh" or v.category == "other":
+        return []
+    direct = [o for o in items if o.id != v.id and o.source == "telegram" and {"whatsapp", "phone"} & set(o.contact)]
+    return direct[:DIRECT_ALTS]
+
+
 def similar_of(items: list, i: int, k: int = SIMILAR) -> list:
     """«Похожие» для items[i] из той же сферы города (список от новых к старым): соседи по времени, по два с каждой
     стороны, и два прыжка на треть и две трети списка. Раньше все вакансии ссылались на одни и те же шесть новейших,
@@ -970,7 +983,7 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         job = job_posting_ld(v, base_url, venue_store.lookup(venues, v))
         similar = similar_of(by_city_cat[(v.city, v.category)], place_in[v.id])
         write(f"v/{v.id}", "vacancy.html", lastmod=v.posted_at[:10], ru_only=True, google=google_vacancy(v, job),
-              v=v, similar=similar, channels=tg_channels,
+              v=v, similar=similar, channels=tg_channels, direct_alts=direct_alternatives(v, by_city_cat[(v.city, v.category)]),
               pay_note=pay_note(v), job=lambda lang: job if lang == "ru" else None, nearby=nearby.get(v.id, 0),
               crumbs=lambda lang, v=v: vacancy_crumbs(v, base_url, lang, prof_of(v)))
 

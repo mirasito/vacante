@@ -340,6 +340,32 @@ def test_employers_page_linked_from_header_and_feed_has_channels(tmp_path):
     assert feed["channels"]["astana"] == "@vacanteastana" and feed["channels"]["almaty"] == "@vacantealmaty"
 
 
+def test_hh_page_offers_similar_vacancies_with_a_number_in_the_post(tmp_path):
+    from dataclasses import replace
+
+    from vacante.sources import hh
+    job = hh.to_vacancy({"id": "7", "name": "Повар", "area": {"name": "Алматы"},
+                         "published_at": "2026-10-27T10:00:00+0500", "alternate_url": "https://hh.kz/vacancy/7",
+                         "employer": {"name": "Кафе"}})
+
+    def post(n, contact):
+        raw = RawPost("telegram", "chan", n, f"https://t.me/chan/{n}", f"Требуется повар {n}, 300 000 тг",
+                      datetime(2026, 10, 27, n % 24, tzinfo=timezone.utc), "almaty")
+        return replace(parse_post(raw), contact=contact)
+    posts = [post(1, ["whatsapp"]), post(2, ["phone"]), post(3, ["telegram"]), post(4, [])]
+    assert all(p.category == job.category for p in posts)
+    save_vacancies(tmp_path / "data", [job, *posts])
+    build(tmp_path / "data", tmp_path / "public", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
+    page = (tmp_path / "public" / "v" / "hh-7" / "index.html").read_text("utf-8")
+    block = page[page.index('<div class="direct-alts">'):page.index("</div>", page.index('<div class="direct-alts">'))]
+    assert "Нет аккаунта hh.kz?" in block
+    assert "/v/chan-1/" in block and "/v/chan-2/" in block
+    assert "/v/chan-3/" not in block and "/v/chan-4/" not in block  # только с номером в посте
+    assert "hh.kz аккаунтыңыз жоқ па?" in (tmp_path / "public" / "kk" / "v" / "hh-7" / "index.html").read_text("utf-8")
+    # У постов из каналов блока нет: там свои кнопки WhatsApp и звонка
+    assert 'class="direct-alts"' not in (tmp_path / "public" / "v" / "chan-1" / "index.html").read_text("utf-8")
+
+
 def test_vacancy_page_has_whatsapp_and_call_buttons_when_post_has_contacts(tmp_path):
     raw = RawPost("telegram", "chan", 31, "https://t.me/chan/31", "Требуется повар, 300 000 тг",
                   datetime(2026, 10, 27, tzinfo=timezone.utc), "almaty")

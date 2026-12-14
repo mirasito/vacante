@@ -50,6 +50,31 @@ export function methodsFor(v: VacancyCopy): Method[] {
   return out;
 }
 
+/** Как откликнуться: подпись на карточке ленты, первый способ из окна отклика. Только пост — без подписи. */
+export function applyWay(v: Vacancy): Method | null {
+  const first = methodsFor(copyOf(v, null))[0];
+  return first === 'post' ? null : first;
+}
+
+/**
+ * На hh.kz откликаются только своим аккаунтом hh. Тем, у кого его нет, окно отклика предлагает похожие вакансии
+ * с номером прямо в объявлении (разбор UX 14.12): та же сфера, пост из канала с WhatsApp или телефоном,
+ * сначала Про, потом свежие. Сфера «Другое» слишком широкая, по ней не подбираем.
+ */
+export function directAlternatives(target: { id: string; category?: string }, pool: Vacancy[], n = 3): Vacancy[] {
+  if (!target.category || target.category === 'other') return [];
+  return pool
+    .filter(
+      (v) =>
+        v.id !== target.id &&
+        v.category === target.category &&
+        sourceOf(v.source_url) === 'channel' &&
+        (v.contact ?? []).some((k) => k === 'whatsapp' || k === 'phone'),
+    )
+    .sort((a, b) => Number(!!b.top) - Number(!!a.top) || Date.parse(b.posted_at) - Date.parse(a.posted_at))
+    .slice(0, n);
+}
+
 /** Сколько дней после попытки отклика приложение ещё спрашивает при запуске, ушло ли сообщение. */
 export const TRIED_DAYS = 3;
 

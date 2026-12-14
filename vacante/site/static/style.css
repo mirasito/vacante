@@ -250,6 +250,11 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var
 .by-category a[aria-current="page"]{font-weight:600}
 .similar-list{list-style:none;padding:0;margin:8px 0}
 .similar-list li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.4}
+/* Под кнопкой hh.kz: похожие с номером в посте для тех, у кого нет аккаунта hh */
+.direct-alts{margin:4px 0 8px;padding:12px 14px;border-radius:14px;background:var(--pill)}
+.direct-alts p{margin:0;font-size:var(--fs-small)}
+.direct-alts .similar-list{margin:4px 0 0}
+.direct-alts .similar-list li:last-child{border-bottom:0;padding-bottom:0}
 /* Страница «Работодателям» */
 .employers { max-width: 680px; padding-bottom: 24px; }
 .employers .lead { font-size: 18px; color: var(--quiet); }

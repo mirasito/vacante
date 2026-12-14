@@ -22053,6 +22053,13 @@
   "v": 3,
   "checked_at": "2026-12-12T12:43:39+00:00"
  },
+ "almaty:lezzetli": {
+  "name": "lezzetli",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T04:42:48+00:00"
+ },
  "almaty:li auto new energy vehicles kazakhstan": {
   "name": "Li Auto New Energy Vehicles Kazakhstan",
   "city": "almaty",
@@ -30443,6 +30450,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-17T16:44:13+00:00"
+ },
+ "almaty:the soul studio 1": {
+  "name": "THE SOUL STUDIO 1",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T04:42:48+00:00"
  },
  "almaty:the ultimate visionary group": {
   "name": "THE ULTIMATE VISIONARY GROUP",
@@ -45478,6 +45492,13 @@
   "v": 3,
   "checked_at": "2026-12-10T06:44:05+00:00"
  },
+ "almaty:повар универсал": {
+  "name": "Повар-универсал",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T04:42:48+00:00"
+ },
  "almaty:поваров 1200": {
   "name": "Поваров 1200",
   "city": "almaty",
@@ -57050,6 +57071,20 @@
   "checked_at": "2026-12-09T05:43:52+00:00",
   "instagram": "gastro_music_bar1",
   "source": "https://2gis.kz/astana/firm/70000001047238220"
+ },
+ "astana:gastro music bar": {
+  "name": "Gastro music bar",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T04:42:48+00:00",
+  "instagram": "gastro_music_bar1",
+  "telegram": "gastromusicbar",
+  "source": "https://2gis.kz/astana/firm/70000001047238220",
+  "avatar_checked_at": "2026-12-14T04:42:50+00:00",
+  "avatar_tried": [
+   "telegram"
+  ]
  },
  "astana:gayaz brand": {
   "name": "GAYAZ BRAND",
@@ -96194,6 +96229,15 @@
   "v": 3,
   "checked_at": "2026-12-02T21:45:28+00:00"
  },
+ "kostanay:кгу костанайский центр оказания специальных социальных услуг управления координации занятости и социальных программ акимата костанайской области": {
+  "name": "КГУ Костанайский центр оказания специальных социальных услуг Управления координации занятости и социальных программ акимата Костанайской области",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T04:42:48+00:00",
+  "instagram": "kostanay_centr",
+  "source": "https://2gis.kz/kostanaj/firm/70000001036673157"
+ },
  "kostanay:кдм": {
   "name": "КДМ",
   "city": "kostanay",
@@ -110054,6 +110098,20 @@
   "instagram": "kulanoil.kz",
   "source": "https://2gis.kz/shymkent/firm/70000001046241372"
  },
+ "shymkent:kursi": {
+  "name": "KURSI",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T04:42:48+00:00",
+  "instagram": "aqua.kursiy",
+  "website": "https://kursiy.kz/",
+  "source": "https://2gis.kz/shymkent/firm/70000001089988886",
+  "avatar_checked_at": "2026-12-14T04:42:50+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "shymkent:kz export": {
   "name": "KZ Export",
   "city": "shymkent",
@@ -123700,6 +123758,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-28T22:44:50+00:00"
+ },
+ "ust-kamenogorsk:райдер": {
+  "name": "Райдер",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T04:42:48+00:00",
+  "website": "http://raiderspec.kz/",
+  "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721363191",
+  "avatar_checked_at": "2026-12-14T04:42:50+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "ust-kamenogorsk:райдер ук": {
   "name": "Райдер-УК",

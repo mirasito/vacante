@@ -216,4 +216,24 @@ def run(data_dir: Path, vacancies: list[Vacancy], now: datetime | None = None) -
                 stats["hh"] = r.json().get("updated", 0)
         stats["bot_jobs"] = len(extra.get("jobs", []))
         stats["payments"] = len(extra.get("payments", []))
+        save_numbers(client, data_dir)
         return stats
+
+
+NUMBERS = "numbers.json"
+
+
+def save_numbers(client: httpx.Client, data_dir: Path) -> None:
+    """Живые цифры для страницы «Работодателям» (server/src/internal.ts publicNumbers): переходы к работодателям за
+    7 дней и анкеты соискателей. Сервер не ответил — остаются прошлые, страница соберётся и с ними, и без них."""
+    try:
+        r = client.get("/internal/numbers")
+        r.raise_for_status()
+        numbers = r.json()
+    except (httpx.HTTPError, ValueError) as exc:
+        log.warning("CRM: цифры для «Работодателям» не пришли (%s)", type(exc).__name__)
+        return
+    if not isinstance(numbers, dict):
+        return
+    numbers["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    (data_dir / NUMBERS).write_text(json.dumps(numbers, ensure_ascii=False) + "\n", "utf-8")

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 
+import { publicNumbers } from "../src/internal.ts";
 import { roleKey } from "../src/digest.ts";
 import { runReminders, type BotDeps } from "../src/reminder-bot.ts";
 import { putVideo } from "../src/seekers.ts";
@@ -839,6 +840,24 @@ test("итог «Про» для бота: нажатия на вакансию 
   assert.equal((await clicks({ job_id: 57, since: "2026-12-02" }, {})).status, 403);
   assert.equal((await clicks({ job_id: 57 })).status, 400);
   assert.deepEqual((await clicks({ job_id: 57, since: "2026-12-02" })).json, { contacts: 9 });
+});
+
+test("цифры для «Работодателям»: переходы и прямые контакты за 7 полных дней, только по ключу", async () => {
+  await setup();
+  const add = s.db.prepare("INSERT INTO vacancy_clicks (day, vacancy_id, kind, via, source, n) VALUES (?, ?, ?, '', 'web', ?)");
+  add.run("2026-11-26", "a-1", "wa", 50); // раньше недели
+  add.run("2026-11-27", "a-1", "wa", 3);
+  add.run("2026-12-02", "a-2", "call", 2);
+  add.run("2026-12-03", "a-2", "hh", 4);
+  add.run("2026-12-03", "a-3", "app", 9); // открыли в приложении — не переход к работодателю
+  add.run("2026-12-04", "a-4", "wa", 8); // сегодня, день не закончился
+  assert.deepEqual(publicNumbers(s.db, Date.parse("2026-12-04T06:00:00Z")), {
+    from: "2026-11-27", to: "2026-12-03", clicks: 9, direct: 5, reached: 2, profiles: 0,
+  });
+  assert.equal((await s.call("GET", "/internal/numbers", {})).status, 403);
+  const ok = await s.call("GET", "/internal/numbers", { headers: { authorization: `Bearer ${internalKey(TOKEN)}` } });
+  assert.equal(ok.status, 200);
+  assert.equal(typeof ok.json.clicks, "number");
 });
 
 test("«Где вы живёте?» бот больше не спрашивает: ни в день профиля, ни потом", async () => {

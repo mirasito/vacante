@@ -340,6 +340,42 @@ def test_employers_page_linked_from_header_and_feed_has_channels(tmp_path):
     assert feed["channels"]["astana"] == "@vacanteastana" and feed["channels"]["almaty"] == "@vacantealmaty"
 
 
+def test_employers_page_shows_live_numbers_and_find_your_vacancy(tmp_path):
+    raw = RawPost("telegram", "chan", 12, "https://t.me/chan/12", "Требуется повар, 300 000 тг",
+                  datetime(2026, 12, 14, tzinfo=timezone.utc), "almaty")
+    data = tmp_path / "data"
+    save_vacancies(data, [parse_post(raw)])
+    out = tmp_path / "public"
+    now = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
+    # Цифр сервера нет: блока нет, а поиск своей вакансии есть
+    build(data, out, "https://vacante.kz", now=now)
+    ru = (out / "rabotodatelyam" / "index.html").read_text("utf-8")
+    assert "vacante.kz в цифрах" not in ru
+    assert '<form class="find" data-home="">' in ru and '<option value="almaty">Алматы</option>' in ru
+    # Свежие цифры с сервера (crm_sync) и подписчики из bot.json
+    (data / "numbers.json").write_text(json.dumps({"clicks": 1678, "direct": 826, "reached": 373, "profiles": 291,
+                                                   "updated_at": "2026-12-14T11:00:00+00:00"}), "utf-8")
+    (data / "bot.json").write_text(json.dumps({"subscribers": [{"city": "almaty", "total": 900, "active": 800},
+                                                               {"city": "astana", "total": 300, "active": 250}]}), "utf-8")
+    build(data, out, "https://vacante.kz", now=now)
+    ru = (out / "rabotodatelyam" / "index.html").read_text("utf-8")
+    assert "vacante.kz в цифрах" in ru
+    assert f"<b>{site.money(1678)}</b> переходов соискателей к работодателям за неделю" in ru
+    assert f"<b>826</b> из них напрямую, звонком или сообщением: их получили 373 вакансии" in ru
+    assert f"<b>{site.money(1050)}</b> подписчиков получают подборки" in ru
+    assert "<b>1</b> вакансия на сайте сейчас" in ru
+    assert "vacante.kz сандармен" in (out / "kk" / "rabotodatelyam" / "index.html").read_text("utf-8")
+    # Цифры старше двух суток не показываем
+    (data / "numbers.json").write_text(json.dumps({"clicks": 1678, "direct": 826, "reached": 373, "profiles": 291,
+                                                   "updated_at": "2026-12-11T11:00:00+00:00"}), "utf-8")
+    build(data, out, "https://vacante.kz", now=now)
+    assert "vacante.kz в цифрах" not in (out / "rabotodatelyam" / "index.html").read_text("utf-8")
+    # На странице вакансии из канала — «Это ваша вакансия? Поднять в топ» через менеджера с готовым текстом
+    page = (out / "v" / "chan-12" / "index.html").read_text("utf-8")
+    assert '<p class="own">Это ваша вакансия? <a href="https://t.me/manager_vacante?text=' in page
+    assert "https%3A//vacante.kz/v/chan-12/" in page or "https%3A%2F%2Fvacante.kz%2Fv%2Fchan-12%2F" in page
+
+
 def test_hh_page_offers_similar_vacancies_with_a_number_in_the_post(tmp_path):
     from dataclasses import replace
 

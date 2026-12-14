@@ -186,6 +186,7 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var
 .text { white-space: pre-line; max-width: 68ch; }
 .also, .source, .direct { color: var(--quiet); font-size: var(--fs-small); word-break: break-all; }
 .direct { word-break: normal; margin-top: calc(-1 * var(--s-1)); }
+.own { color: var(--quiet); font-size: var(--fs-small); }
 .pill.direct-pill { background: var(--accent); color: var(--on-accent); }
 /* Строка о безопасности под кнопками отклика: спокойная плашка, зелёный щит, ссылка «Напишите нам» */
 .safety { display: flex; gap: var(--s-2); align-items: flex-start; margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4);
@@ -263,6 +264,15 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var
 .employers .btn:hover { filter: brightness(1.15); }
 .employers .btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--control); font-weight: 600; }
 .employers .btn.ghost:hover { background: var(--soft); filter: none; }
+/* Живые цифры и «Ваша вакансия уже у нас?» (разбор UX 14.12) */
+.employers .numbers { list-style: none; padding: 0; margin: var(--s-2) 0; display: grid; gap: var(--s-2); }
+.employers .numbers li { padding: var(--s-3) var(--s-4); border-radius: var(--r-lg); background: var(--pill); }
+.employers .numbers b { font-size: var(--fs-h3); margin-right: 4px; }
+.employers .example { border-left: 3px solid var(--brand); padding-left: var(--s-3); }
+.employers .find { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--s-2) 0; }
+.employers .find select, .employers .find input { min-height: var(--tap-lg); padding: 0 14px; border: 1.5px solid var(--control); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: inherit; }
+.employers .find input { flex: 1 1 220px; }
+.employers .find .btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
 /* Шаги карточками: значок в мягком круге, заголовок и пара строк. На компьютере по два в ряд */
 .employers .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s-3); }
 .employers .steps li { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-4); border: 1.5px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }

@@ -23,11 +23,33 @@
 <p class="cta"><a class="btn" href="{{ root }}{{ form_url }}land" rel="nofollow">{{ icon("plus") }} Вакансия орналастыру</a> <a class="btn ghost" href="{{ bot }}?start=smena_land" rel="nofollow">{{ icon("zap") }} Бір күнге ауысым</a> <a class="btn ghost" href="{{ root }}/app/?tab=employer" rel="nofollow">{{ icon("key") }} Жұмыс беруші кабинеті</a></p>
 <p class="note">Кабинетте: барлық вакансияларыңыз, жауаптар, төлем және пакеттер. Кіру Telegram арқылы, құпиясөзсіз. Ботта ыңғайлы ма? <a href="{{ bot }}?start=post_land" rel="nofollow">@vacantekz_bot арқылы орналастыру</a>.</p>
 
+{% if numbers %}
+<h2>vacante.kz сандармен</h2>
+<ul class="numbers">
+  <li><b>{{ numbers.clicks | num }}</b> рет соңғы аптада үміткерлер жұмыс берушілерге өтті: қоңырау, WhatsApp, Telegram, hh.kz-тегі өтінімдер</li>
+  <li><b>{{ numbers.direct | num }}</b> рет тікелей, қоңыраумен немесе хабарламамен: оларды {{ numbers.reached | num }} вакансия алды</li>
+  <li><b>{{ numbers.vacancies | num }}</b> вакансия қазір сайтта</li>
+  <li><b>{{ numbers.profiles | num }}</b> үміткердің профилі бар: тәжірибе, кесте, қашан шыға алады</li>
+  {% if numbers.subscribers %}<li><b>{{ numbers.subscribers | num }}</b> жазылушы жаңа вакансиялар іріктемесін Telegram-да алады</li>{% endif %}
+</ul>
+<p class="example"><b>Мысал:</b> Алматыдағы кафе Про тарифімен 2026 жылғы желтоқсанның алғашқы екі аптасында 32 өтінім және вакансияға 55 өту алды.</p>
+<p class="note">Өтулер — соңғы 7 күнде. Сандар әр сағат сайын жаңарады.</p>
+{% endif %}
+
+<h2 id="find">Вакансияңыз бізде бар ма?</h2>
+<p>Біз ашық Telegram-арналардан, hh.kz және OLX-тен вакансияларды жинаймыз, сондықтан сіздікі сайтта болуы мүмкін. Оны тауып, топқа көтеріңіз{% if prices %} ({{ prices.pro | tenge }}){% endif %}: қала тізімінде «Шұғыл» белгісімен бірінші және арнада бекітілген пост.</p>
+<form class="find" data-home="{{ home }}">
+  <select name="city" aria-label="Қала">{% for slug in find_cities %}<option value="{{ slug }}">{{ city_name(slug) }}</option>{% endfor %}</select>
+  <input name="q" type="search" placeholder="Мекеме атауы немесе лауазым" aria-label="Мекеме атауы немесе лауазым" required>
+  <button class="btn" type="submit">Табу</button>
+</form>
+<p class="note">Вакансияңызды ашып, төменде «Бұл сіздің вакансияңыз ба? Топқа көтеру» басыңыз.</p>
+
 <h2>Қалай жұмыс істейді</h2>
 {{ steps([
   ("pencil", "Толтырыңыз", "Дайын мәтінді немесе сілтемені қойыңыз, немесе қала, лауазым, мекеме, жалақы, кесте, мекенжайды жазыңыз. Жоба өзі сақталады."),
   ("eye", "Тексеріңіз", "Мәтінді бірден ретке келтіреміз, вакансияны кандидаттар қалай көретінін көресіз. Тарифті таңдаңыз."),
-  ("card", "Kaspi арқылы төлеңіз", "«Төледім» басыңыз. Аударым келгенде тексереміз, әдетте бір сағатқа дейін (8:00–22:00), және жариялаймыз. Төлемсіз вакансия жарияланбайды."),
+  ("card", "Kaspi арқылы төлеңіз", "«Төледім» басыңыз: күндіз (9:00–21:00) вакансия бірден тексеруге кетеді, әдетте бір сағатқа дейін, ал аударымды кейін тексереміз. Төлемсіз вакансия жарияланбайды."),
   ("send", "Жауаптар Telegram-ға келеді", "Үміткердің аты, нөмірі және өзі туралы бірер сөз. /employer ішінде «Вакансияларым» барлық жауаптарды қайта көрсетеді."),
 ]) }}
 
@@ -67,11 +89,34 @@
 <p class="cta"><a class="btn" href="{{ root }}{{ form_url }}land" rel="nofollow">{{ icon("plus") }} Разместить вакансию</a> <a class="btn ghost" href="{{ bot }}?start=smena_land" rel="nofollow">{{ icon("zap") }} Люди на смену</a> <a class="btn ghost" href="{{ root }}/app/?tab=employer" rel="nofollow">{{ icon("key") }} Кабинет работодателя</a></p>
 <p class="note">В кабинете все ваши вакансии, отклики, оплата и пакеты. Вход через Telegram, без пароля. Удобнее в чате? <a href="{{ bot }}?start=post_land" rel="nofollow">Разместить через бота @vacantekz_bot</a>.</p>
 
+{# Живые цифры (build.employer_numbers): переходы к работодателям за неделю с сервера, вакансии на сайте сейчас #}
+{% if numbers %}
+<h2>vacante.kz в цифрах</h2>
+<ul class="numbers">
+  <li><b>{{ numbers.clicks | num }}</b> {{ numbers.clicks | plural("переход", "перехода", "переходов") }} соискателей к работодателям за неделю: звонки, WhatsApp, Telegram, отклики на hh.kz</li>
+  <li><b>{{ numbers.direct | num }}</b> из них напрямую, звонком или сообщением: их получили {{ numbers.reached | num }} {{ numbers.reached | plural("вакансия", "вакансии", "вакансий") }}</li>
+  <li><b>{{ numbers.vacancies | num }}</b> {{ numbers.vacancies | plural("вакансия", "вакансии", "вакансий") }} на сайте сейчас</li>
+  <li><b>{{ numbers.profiles | num }}</b> {{ numbers.profiles | plural("соискатель", "соискателя", "соискателей") }} с профилем: опыт, график, когда может выйти</li>
+  {% if numbers.subscribers %}<li><b>{{ numbers.subscribers | num }}</b> {{ numbers.subscribers | plural("подписчик", "подписчика", "подписчиков") }} получают подборки новых вакансий в Telegram</li>{% endif %}
+</ul>
+<p class="example"><b>Пример:</b> кафе в Алматы на тарифе Про за первые две недели декабря 2026 года получило 32 отклика кандидатов и 55 переходов к вакансии.</p>
+<p class="note">Переходы — за последние 7 дней. Цифры обновляются каждый час.</p>
+{% endif %}
+
+<h2 id="find">Ваша вакансия уже у нас?</h2>
+<p>Мы собираем вакансии из открытых Telegram-каналов, hh.kz и OLX, поэтому ваша, скорее всего, уже на сайте. Найдите её и поднимите в топ{% if prices %} за {{ prices.pro | tenge }}{% endif %}: первой в списке города с пометкой «Срочно» и закреплённый пост в канале.</p>
+<form class="find" data-home="{{ home }}">
+  <select name="city" aria-label="Город">{% for slug in find_cities %}<option value="{{ slug }}">{{ city_name(slug) }}</option>{% endfor %}</select>
+  <input name="q" type="search" placeholder="Название заведения или должность" aria-label="Название заведения или должность" required>
+  <button class="btn" type="submit">Найти</button>
+</form>
+<p class="note">Откройте свою вакансию и нажмите внизу «Это ваша вакансия? Поднять в топ».</p>
+
 <h2>Как это работает</h2>
 {{ steps([
   ("pencil", "Заполните", "Вставьте готовый текст или ссылку, или впишите город, должность, заведение, зарплату, график и адрес. Черновик сохраняется сам."),
   ("eye", "Проверьте", "Текст сразу приводим в порядок, вы видите, как вакансию увидят кандидаты. Выберите тариф."),
-  ("card", "Оплатите через Kaspi", "Нажмите «Я оплатил». Когда перевод придёт, проверим вакансию, обычно до часа (с 8:00 до 22:00), и опубликуем. Без оплаты вакансия не публикуется."),
+  ("card", "Оплатите через Kaspi", "Нажмите «Я оплатил»: днём (с 9:00 до 21:00) вакансия сразу уходит на проверку, обычно до часа, а перевод сверим позже. Без оплаты вакансия не публикуется."),
   ("send", "Отклики придут в Telegram", "Имя кандидата, номер и пара слов о себе. В /employer → «Мои вакансии» бот покажет все отклики ещё раз."),
 ]) }}
 
@@ -107,4 +152,13 @@
 <p class="cta"><a class="btn" href="{{ root }}{{ form_url }}land" rel="nofollow">{{ icon("plus") }} Разместить вакансию</a></p>
 {% endif %}
 </article>
+{# «Найти свою вакансию»: список города с поиском по названию (?q= понимает страница списка) #}
+<script>
+document.querySelectorAll('form.find').forEach(function (f) {
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    location.href = f.dataset.home + '/' + f.city.value + '/?q=' + encodeURIComponent(f.q.value.trim());
+  });
+});
+</script>
 {% endblock %}

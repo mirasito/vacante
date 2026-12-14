@@ -26330,7 +26330,7 @@
   "instagram": "prosnab_service",
   "website": "https://prosnabservice.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001034446055",
-  "avatar_checked_at": "2026-12-06T22:41:48+00:00",
+  "avatar_checked_at": "2026-12-14T03:41:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -28496,7 +28496,7 @@
   "instagram": "sigmacenter.kz",
   "website": "https://sigmacenter.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001067321620",
-  "avatar_checked_at": "2026-12-06T22:41:48+00:00",
+  "avatar_checked_at": "2026-12-14T03:41:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -34344,7 +34344,7 @@
   "checked_at": "2026-11-08T19:44:34+00:00",
   "website": "https://almatynan.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000792381",
-  "avatar_checked_at": "2026-12-06T22:41:48+00:00",
+  "avatar_checked_at": "2026-12-14T03:41:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -111274,6 +111274,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-03T20:46:04+00:00"
+ },
+ "shymkent:team tex": {
+  "name": "Team Tex",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T03:41:48+00:00",
+  "instagram": "team.tex",
+  "website": "https://teamtex.kz/",
+  "source": "https://2gis.kz/shymkent/firm/70000001061245081",
+  "avatar_checked_at": "2026-12-14T03:41:49+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "1cb69faba8851f9e.jpg",
+  "avatar_source": "website"
  },
  "shymkent:tech point": {
   "name": "TECH POINT",

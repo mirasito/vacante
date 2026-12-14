@@ -1,8 +1,8 @@
 {
   "ru": {
-    "hero": {"voice": "ermil", "role": "good", "speed": 1.1},
-    "boss": {"voice": "jane", "role": "good", "speed": 1.05},
-    "friend": {"voice": "masha", "role": "friendly", "speed": 1.1}
+    "hero": {"voice": "ermil", "role": "good", "speed": 1.1, "tones": {"sad": "neutral", "flat": "neutral"}},
+    "boss": {"voice": "jane", "role": "good", "speed": 1.05, "tones": {"stern": "evil", "flat": "neutral"}},
+    "friend": {"voice": "masha", "role": "friendly", "speed": 1.1, "tones": {"stern": "strict"}}
   },
   "kk": {
     "hero": {"voice": "madi", "role": null, "speed": 1.1},

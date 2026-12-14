@@ -36,7 +36,7 @@ FPS = 30
 LEAD, LINE_GAP, GAP, TAIL, MIN_SHOT = 0.2, 0.22, 0.3, 1.6, 1.4  # секунды
 TRANS_LEAD = {"rewind": 0.85, "whip": 0.2, "flash": 0.15, "cut": 0.08}  # до первой реплики сцены: переход (cartoon.js TRANS)
 MOOD_KEYS = {"heroMood": "hero", "bossMood": "boss", "friendMood": "friend"}  # у реплики: настроение с её начала
-VOICE_KEYS = ("role", "speed")  # у реплики: свой тон/скорость голоса поверх voice.json
+VOICE_KEYS = ("role", "speed", "tone")  # у реплики: свой тон/скорость голоса поверх voice.json
 MUSIC, MUSIC_TURN = "comical", "happy-times"  # музыка серии по умолчанию (sounds/manifest.json), после поворота — светлее
 LANGS = ("ru", "kk")
 WHO = ("hero", "boss", "friend")
@@ -86,8 +86,14 @@ def cast(lang: str) -> dict:
 
 
 def line_cfg(cfgs: dict, ln: dict) -> dict:
-    """Голос реплики: персонаж из voice.json и, если задано у реплики, свой role/speed."""
-    return {**cfgs[ln.get("who", "hero")], **{k: ln[k] for k in VOICE_KEYS if k in ln}}
+    """Голос реплики: персонаж из voice.json и, если задано у реплики, свой role/speed. tone (sad, stern, flat…) —
+    тон по смыслу: роль голоса для него берётся из tones персонажа в voice.json (у разных голосов разные роли);
+    нет такого тона у голоса — обычная роль персонажа."""
+    cfg = {**cfgs[ln.get("who", "hero")], **{k: ln[k] for k in VOICE_KEYS if k in ln and k != "tone"}}
+    tones = cfg.pop("tones", {})
+    if ln.get("tone") in tones and "role" not in ln:
+        cfg["role"] = tones[ln["tone"]]
+    return cfg
 
 
 def key(text: str, cfg: dict) -> str:
@@ -333,7 +339,7 @@ def voice(ep_id: str, values: dict[str, str]) -> int:
         note("warning", f"{len(todo)} реплик ждут озвучки, а секрета YANDEX_TTS_API_KEY нет")
         return 1
     for lang, cfg, say, path in todo:
-        x = np.frombuffer(tts.synth(say, cfg["voice"], cfg.get("role"), cfg.get("speed")), dtype="<i2").astype(np.float32) / 32768
+        x = np.frombuffer(tts.synth(say, cfg["voice"], cfg.get("role"), cfg.get("speed"), cfg.get("model")), dtype="<i2").astype(np.float32) / 32768
         x = tts.trim(x, tts.SR)
         tts.write_wav(path, x)
         print(f"{lang} {path.stem}: {len(x) / tts.SR:.2f} с — {say}")

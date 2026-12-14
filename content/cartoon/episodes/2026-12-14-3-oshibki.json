@@ -22,12 +22,14 @@
     "lines": [
      {
       "who": "boss",
-      "say": "Мы вам перезвоним."
+      "say": "Мы вам перезвоним.",
+      "tone": "flat"
      },
      {
       "who": "hero",
       "say": "Не перезвонят. Третий раз уже.",
-      "heroMood": "sad"
+      "heroMood": "sad",
+      "tone": "sad"
      }
     ]
    },
@@ -36,12 +38,14 @@
     "lines": [
      {
       "who": "boss",
-      "say": "Біз сізге хабарласамыз."
+      "say": "Біз сізге хабарласамыз.",
+      "tone": "flat"
      },
      {
       "who": "hero",
       "say": "Хабарласпайды. Бұл үшінші рет.",
-      "heroMood": "sad"
+      "heroMood": "sad",
+      "tone": "sad"
      }
     ]
    }
@@ -63,7 +67,8 @@
     "lines": [
      {
       "who": "boss",
-      "say": "Собеседование было в десять."
+      "say": "Собеседование было в десять.",
+      "tone": "stern"
      },
      {
       "who": "hero",
@@ -74,7 +79,8 @@
       "say": "Одиннадцать.",
       "punch": true,
       "react": 0.9,
-      "sfx": "trombone"
+      "sfx": "trombone",
+      "tone": "stern"
      }
     ]
    },
@@ -84,7 +90,8 @@
     "lines": [
      {
       "who": "boss",
-      "say": "Сұхбат сағат онда еді."
+      "say": "Сұхбат сағат онда еді.",
+      "tone": "stern"
      },
      {
       "who": "hero",
@@ -95,7 +102,8 @@
       "say": "Он бір.",
       "punch": true,
       "react": 0.9,
-      "sfx": "trombone"
+      "sfx": "trombone",
+      "tone": "stern"
      }
     ]
    }
@@ -115,7 +123,8 @@
     "lines": [
      {
       "who": "boss",
-      "say": "Почему вы хотите работать у нас?"
+      "say": "Почему вы хотите работать у нас?",
+      "tone": "flat"
      },
      {
       "who": "hero",
@@ -132,7 +141,8 @@
     "lines": [
      {
       "who": "boss",
-      "say": "Неге бізде жұмыс істегіңіз келеді?"
+      "say": "Неге бізде жұмыс істегіңіз келеді?",
+      "tone": "flat"
      },
      {
       "who": "hero",
@@ -160,7 +170,8 @@
     "lines": [
      {
       "who": "boss",
-      "say": "Вопросы есть?"
+      "say": "Вопросы есть?",
+      "tone": "flat"
      },
      {
       "who": "hero",
@@ -174,14 +185,16 @@
         "at": "end",
         "gain": 0.9
        }
-      ]
+      ],
+      "tone": "sad"
      },
      {
       "who": "boss",
       "say": "Мы вам перезвоним.",
       "punch": true,
       "heroMood": "sad",
-      "sfx": "gong"
+      "sfx": "gong",
+      "tone": "flat"
      }
     ]
    },
@@ -190,7 +203,8 @@
     "lines": [
      {
       "who": "boss",
-      "say": "Сұрақтарыңыз бар ма?"
+      "say": "Сұрақтарыңыз бар ма?",
+      "tone": "flat"
      },
      {
       "who": "hero",
@@ -204,14 +218,16 @@
         "at": "end",
         "gain": 0.9
        }
-      ]
+      ],
+      "tone": "sad"
      },
      {
       "who": "boss",
       "say": "Біз сізге хабарласамыз.",
       "punch": true,
       "heroMood": "sad",
-      "sfx": "gong"
+      "sfx": "gong",
+      "tone": "flat"
      }
     ]
    }

@@ -88,9 +88,13 @@ jobs:
           python content/cartoon/cartoon.py voice "$EP" --data "$RUNNER_TEMP/data"
           content/cartoon/make.sh "$EP" "$RUNNER_TEMP/out-after" --data "$RUNNER_TEMP/data"
 
+      - name: Кастинг голосов
+        run: python content/cartoon/casting.py "$RUNNER_TEMP/out-cast" || echo "::warning title=Превью::кастинг голосов не собрался"
+
       - name: Ролики в ветку
         run: |
           mkdir -p content/cartoon/preview
+          [ -f "$RUNNER_TEMP/out-cast/casting.mp4" ] && cp "$RUNNER_TEMP/out-cast/casting.mp4" "$RUNNER_TEMP/out-cast/casting.json" content/cartoon/preview/
           for L in $LANGS; do
             cp "$RUNNER_TEMP/out-before/$L/cartoon.mp4" "content/cartoon/preview/before-$L.mp4"
             cp "$RUNNER_TEMP/out-after/$L/cartoon.mp4" "content/cartoon/preview/after-$L.mp4"
@@ -124,7 +128,8 @@ jobs:
               tg.check(c.post(tg.url(token, "sendMessage"), data={"chat_id": chat, "text":
                   "Превью «Мультик 2.0», НЕ публиковать: сначала как было, потом новый мультик на ту же тему. "
                   "Ответьте Claude в проекте, что нравится и что нет."}))
-              for name, label in (("before-ru", "Было · RU"), ("after-ru", "Стало · RU"), ("after-kk", "Стало · KZ")):
+              for name, label in (("before-ru", "Было · RU"), ("after-ru", "Стало · RU"), ("after-kk", "Стало · KZ"),
+                                  ("casting", "Голоса: те же реплики разными голосами. Напишите номера, какие нравятся")):
                   f = Path("content/cartoon/preview") / f"{name}.mp4"
                   if not f.exists():
                       continue

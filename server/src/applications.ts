@@ -683,11 +683,16 @@ export function applicationText(
       : telegram
         ? `Здравствуйте! Пишу по вашему объявлению «${title}» в Telegram. Меня зовут ${p.name}.`
         : `Здравствуйте! Пишу по вакансии «${title}». Меня зовут ${p.name}.`;
-  // Короткая анкета: про опыт и выход человек ещё не сказал, значит и в тексте их нет
+  // Мини-резюме прямо в сообщении (14.12): работодатель открывает ссылку на профиль в 1 случае из 3, поэтому опыт,
+  // последнее место, когда выйти и район он должен увидеть без неё. Чего человек не указал, того в тексте нет
+  const job = p.jobs[0];
+  const area = p.district?.replace(/^район\s+|\s+район$/i, "");
   const text = [
     greeting,
     p.experience && EXPERIENCE_TEXT[lang][p.experience],
+    job && (lang === "kk" ? `Соңғы жұмыс орным: ${job.role}, ${job.place}.` : `Последнее место: ${job.role}, ${job.place}.`),
     p.start && START_TEXT[lang][p.start],
+    area && (lang === "kk" ? `Тұратын ауданым: ${area}.` : `Мой район: ${area}.`),
     ask && STILL_OPEN[lang],
   ]
     .filter(Boolean)

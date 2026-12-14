@@ -158,7 +158,8 @@ export function redact(text: string): string {
     .replace(/(?:\+?[78])[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}\b/g, "[телефон]");
 }
 
-const AGENT_NOTE: Record<Lang, string> = {
+/** Подпись под ответом ассистента: в чатах @manager_vacante и в боте (botchats.ts). */
+export const AGENT_NOTE: Record<Lang, string> = {
   ru: "🤖 Ответ ассистента vacante.kz",
   kk: "🤖 vacante.kz ассистентінің жауабы",
 };
@@ -175,7 +176,7 @@ export interface Business {
 }
 
 export function createBusiness(ctx: Ctx): Business & {
-  inbox(agentKey: string): { connected: boolean; count: number; whatsapp: number; box: Sealed | null; server_key: string };
+  inbox(agentKey: string): { connected: boolean; count: number; whatsapp: number; bot: number; box: Sealed | null; server_key: string };
   replies(box: Sealed): Promise<{ conv: number | string; status: string; reason?: string }[]>;
   conversations(): unknown;
   conversation(id: number): unknown;
@@ -380,12 +381,16 @@ export function createBusiness(ctx: Ctx): Business & {
           text: redact(m.text).slice(0, TEXT_LIMIT),
         })),
     }));
-    // Ответы работодателей в WhatsApp Мираса (whatsapp.ts): разговоры вида «wa-<номер>», в том же письме
-    const all = [...chats, ...(ctx.whatsapp?.inboxChats(INBOX_CHATS) ?? [])];
+    // Ответы работодателей в WhatsApp Мираса (whatsapp.ts): разговоры вида «wa-<номер>», в том же письме.
+    // Работодатели, которые написали своими словами боту @vacantekz_bot (botchats.ts): «bot-<номер>»
+    const wa = ctx.whatsapp?.inboxChats(INBOX_CHATS) ?? [];
+    const bot = ctx.botChats?.inboxChats(INBOX_CHATS) ?? [];
+    const all = [...chats, ...wa, ...bot];
     return {
       connected: !!db.prepare("SELECT 1 FROM biz_connections WHERE enabled = 1 LIMIT 1").get(),
       count: all.length,
-      whatsapp: all.length - chats.length,
+      whatsapp: wa.length,
+      bot: bot.length,
       box: all.length ? seal({ generated_at: iso(now), chats: all }, agentKey) : null,
       server_key: publicText(own),
     };
@@ -403,6 +408,10 @@ export function createBusiness(ctx: Ctx): Business & {
     for (const r of (data.replies ?? []).slice(0, INBOX_CHATS * 4)) {
       if (typeof r.conv === "string" && r.conv.startsWith("wa-")) {
         out.push(ctx.whatsapp ? await ctx.whatsapp.reply(r.conv, r) : { conv: r.conv, status: "skipped", reason: "WhatsApp не подключён" });
+        continue;
+      }
+      if (typeof r.conv === "string" && r.conv.startsWith("bot-")) {
+        out.push(ctx.botChats ? await ctx.botChats.agentReply(r.conv, r) : { conv: r.conv, status: "skipped", reason: "переписки бота нет" });
         continue;
       }
       const conv = Number(r.conv);

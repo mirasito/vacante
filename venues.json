@@ -6740,6 +6740,13 @@
   "v": 3,
   "checked_at": "2026-11-11T08:47:07+00:00"
  },
+ "aktobe:жуковский с с": {
+  "name": "Жуковский С.С",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-14T05:43:18+00:00"
+ },
  "aktobe:записочная ирина владимировна": {
   "name": "Записочная Ирина Владимировна",
   "city": "aktobe",
@@ -8237,7 +8244,7 @@
   "checked_at": "2026-12-07T04:43:32+00:00",
   "website": "https://a-trade.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940001165867",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -10955,7 +10962,7 @@
   "instagram": "astana_motors_finance",
   "website": "https://finance.astana-motors.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001051371263",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -11790,7 +11797,7 @@
   "checked_at": "2026-11-08T20:44:20+00:00",
   "website": "https://bakertilly-ca.com/",
   "source": "https://2gis.kz/almaty/firm/70000001067985765",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -21490,7 +21497,7 @@
   "instagram": "kulikov_kz",
   "website": "https://kulikov.com/",
   "source": "https://2gis.kz/almaty/firm/9429940001671404",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -34969,6 +34976,20 @@
   "v": 3,
   "checked_at": "2026-11-20T13:44:42+00:00"
  },
+ "almaty:артроlife clinic": {
+  "name": "АртроLife Clinic",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T05:43:18+00:00",
+  "instagram": "artrolife_clinic",
+  "website": "https://artrolife.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001109832897",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:арука групп": {
   "name": "Арука Групп",
   "city": "almaty",
@@ -38667,6 +38688,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-16T15:43:44+00:00"
+ },
+ "almaty:женская одежда impulse ип макеев д д": {
+  "name": "Женская одежда IMPULSE (ИП Макеев Д.Д.)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T05:43:18+00:00",
+  "instagram": "impulse_moda",
+  "source": "https://2gis.kz/almaty/firm/70000001047454466"
  },
  "almaty:жибек": {
   "name": "ИП Жибек",
@@ -50637,7 +50667,7 @@
   "instagram": "connectedhome.kz",
   "website": "https://connectedhome.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001066750669",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -66649,7 +66679,7 @@
   "instagram": "yes_exchange",
   "website": "https://astana.yes-exchange.com/",
   "source": "https://2gis.kz/astana/firm/70000001050751632",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70809,7 +70839,7 @@
   "instagram": "eurasia_cinema7",
   "website": "http://eurasia-cinema.kz/",
   "source": "https://2gis.kz/astana/firm/70000001028256423",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -71369,7 +71399,7 @@
   "telegram": "galmartsupermarket",
   "website": "https://galmart.kz/",
   "source": "https://2gis.kz/astana/firm/70000001100238120",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -90034,7 +90064,7 @@
   "checked_at": "2026-11-01T20:43:30+00:00",
   "website": "https://www.medservice.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001066009845",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -104333,7 +104363,7 @@
   "checked_at": "2026-11-08T22:43:57+00:00",
   "website": "https://koderline.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001099667603",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113618,7 +113648,7 @@
   "instagram": "sequoiaservice_kz",
   "website": "https://sequoia-service.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110980544",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113832,6 +113862,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-17T11:45:08+00:00"
+ },
+ "shymkent:тд vector": {
+  "name": "ТД Vector",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T05:43:18+00:00",
+  "instagram": "vectortd13",
+  "source": "https://2gis.kz/shymkent/firm/70000001026016923"
  },
  "shymkent:темирбеков с м": {
   "name": "ТЕМИРБЕКОВ С. М",
@@ -114937,6 +114976,15 @@
   "v": 3,
   "checked_at": "2026-11-16T07:44:05+00:00"
  },
+ "taldykorgan:стройтех": {
+  "name": "СтройТех",
+  "city": "taldykorgan",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T05:43:18+00:00",
+  "instagram": "stroytekh_tdk",
+  "source": "https://www.instagram.com/stroytekh_tdk/"
+ },
  "taldykorgan:темір сауда": {
   "name": "Темір сауда",
   "city": "taldykorgan",
@@ -115393,6 +115441,13 @@
   "avatar": "18afaa5566adb770.jpg",
   "avatar_source": "telegram"
  },
+ "taraz:human capital group": {
+  "name": "HUMAN CAPITAL GROUP",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T05:43:18+00:00"
+ },
  "taraz:i m partner": {
   "name": "I.M.-Partner",
   "city": "taraz",
@@ -115756,7 +115811,7 @@
   "instagram": "tezber_resmi",
   "website": "https://tezber.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001093104134",
-  "avatar_checked_at": "2026-12-07T04:43:34+00:00",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -120371,6 +120426,19 @@
   "website": "http://ugtes.kz/",
   "source": "https://2gis.kz/uralsk/firm/70000001025276666",
   "avatar_checked_at": "2026-12-08T06:43:45+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "uralsk:ф а логистик казахстан": {
+  "name": "Ф.А. ЛОГИСТИК КАЗАХСТАН",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-14T05:43:18+00:00",
+  "website": "https://www.forum-auto.kz/",
+  "source": "https://hh.kz/employer/9355182",
+  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
   "avatar_tried": [
    "website"
   ]

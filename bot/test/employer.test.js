@@ -24,6 +24,19 @@ test("анкета идёт по порядку, необязательное п
   assert.deepEqual(job.pressed(done, "jobredo"), { ...done, ...job.newJob() });
 });
 
+test("«Компания» — последний вопрос, необязательный: «Частное лицо» вместо названия", () => {
+  assert.equal(job.STEPS.at(-1).field, "company");
+  let draft = { ...filled, company: null, schedule: "", address: "", details: "", step: "company" };
+  assert.equal(job.nextStep(draft).field, "company");
+  const ask = job.askScreen(job.nextStep(draft));
+  assert.match(ask.text, /^<i>Вопрос 7 из 7<\/i>\nПоследний вопрос/);
+  assert.deepEqual(ask.keyboard[0], [{ text: "👤 Частное лицо", callback_data: "skip:company" }]);
+  draft = job.pressed(draft, "skip:company");
+  assert.equal(draft.company, "");
+  assert.equal(job.nextStep(draft), null);
+  assert.match(job.card(draft), /^<b>Повар &lt;горячий цех&gt;<\/b>\n🏢 Частное лицо\n/);
+});
+
 test("карточка экранирует HTML и не показывает пустые поля", () => {
   const card = job.card({ ...filled, schedule: "", details: "" });
   assert.equal(card, "<b>Повар &lt;горячий цех&gt;</b>\n🏢 Кафе\n📍 Астана\n💰 <b>300 000 ₸</b>");

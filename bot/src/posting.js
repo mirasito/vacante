@@ -67,8 +67,9 @@ export async function pasteInto(env, draft, text, fromFile = false) {
   for (const field of PASTE_FIELDS[draft.kind === "shift" ? "shift" : "vacancy"]) {
     if (next[field] == null && found[field]) next[field] = found[field];
   }
-  // Необязательное, чего в тексте не нашлось, не спрашиваем: всё видно в предпросмотре
-  for (const step of job.stepsFor(draft)) if (step.optional && next[step.field] == null) next[step.field] = "";
+  // Необязательное, чего в тексте не нашлось, не спрашиваем: всё видно в предпросмотре. Кроме компании: её
+  // спросим последней, с кнопкой «Частное лицо»
+  for (const step of job.stepsFor(draft)) if (step.optional && step.field !== "company" && next[step.field] == null) next[step.field] = "";
   return { draft: next, found: Object.keys(found).length };
 }
 

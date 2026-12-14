@@ -5,6 +5,9 @@ import { utm } from "./logic.js";
 import { cardDetails, DETAILS_MAX, DETAILS_SHORT, longNote } from "./details.js";
 import { NEED, parseTime, SHIFT_STEPS, shiftButtons, shiftCard, validDate } from "./shift.js";
 import { tidyHints } from "./tidy.js";
+import { COMPANY, PRIVATE_PERSON } from "./company.js";
+
+export { COMPANY, PRIVATE_PERSON };
 
 const CITY = Object.fromEntries(options.cities);
 export const BOT_USERNAME = "vacantekz_bot";
@@ -16,7 +19,6 @@ export const esc = (s) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp
 export const STEPS = [
   { field: "city", ask: "В каком городе работа?" },
   { field: "title", ask: "Кого ищете? Напишите должность, например «Официант» или «Повар, помощник повара».", max: 80 },
-  { field: "company", ask: "Как называется заведение или компания?", max: 80 },
   { field: "salary", ask: "Какая зарплата? Например «12 000 ₸ за смену» или «от 250 000 ₸ в месяц».", max: 80 },
   { field: "schedule", ask: "Какой график? Например «2/2 с 10:00 до 22:00».", max: 80, optional: true },
   { field: "address", ask: "Где работать? Улица и дом или ТЦ, чтобы кандидат понял, удобно ли добираться.", max: 120, optional: true },
@@ -28,6 +30,7 @@ export const STEPS = [
     max: DETAILS_MAX, // длинный текст берём целиком, сокращает агент-модератор (details.js)
     optional: true,
   },
+  COMPANY,
 ];
 const FIELDS = STEPS.map((s) => s.field);
 
@@ -80,6 +83,7 @@ export function askScreen(step, now = new Date()) {
     text += "\n\nНажмите кнопку или напишите свою должность.";
     return { text, keyboard: [...rows(titles, 3), [CANCEL]] };
   }
+  if (step.field === "company") return { text, keyboard: [[{ text: `👤 ${PRIVATE_PERSON}`, callback_data: "skip:company" }], [CANCEL]] };
   const keyboard = step.optional ? [[{ text: "Пропустить", callback_data: `skip:${step.field}` }, CANCEL]] : [[CANCEL]];
   return { text, keyboard };
 }
@@ -125,7 +129,7 @@ export function pressed(job, data, now = new Date()) {
 export function card(job) {
   if (job.kind === "shift") return shiftCard(job);
   const place = [CITY[job.city] || "Казахстан", job.address].filter(Boolean).join(", ");
-  const lines = [`<b>${esc(job.title)}</b>`, `🏢 ${esc(job.company)}`, `📍 ${esc(place)}`, `💰 <b>${esc(job.salary)}</b>`];
+  const lines = [`<b>${esc(job.title)}</b>`, `🏢 ${esc(job.company || PRIVATE_PERSON)}`, `📍 ${esc(place)}`, `💰 <b>${esc(job.salary)}</b>`];
   if (job.schedule) lines.push(`🕒 ${esc(job.schedule)}`);
   if (job.details) lines.push("", esc(cardDetails(job.details)));
   return lines.join("\n");
@@ -688,7 +692,7 @@ export function paymentScreen(p, j, others = []) {
   const what = pack ? `Оплата пакета «${p.pack} Про»` : p.kind === "post" ? (j.pro ? "Оплата размещения Про" : "Оплата размещения") : "Оплата Про";
   const head =
     `💳 ${what} №${p.id}: <b>${money(p.amount)}</b>${p.kind === "post" && !j.pro ? "" : ` на ${p.days} дней`}\n` +
-    (pack ? `От: ${esc(j.employer_name)}\n\n` : `Вакансия №${j.id} «${esc(j.title)}», ${esc(j.company)}\nОт: ${esc(j.employer_name)}\n\n`);
+    (pack ? `От: ${esc(j.employer_name)}\n\n` : `Вакансия №${j.id} «${esc(j.title)}», ${esc(j.company || PRIVATE_PERSON)}\nОт: ${esc(j.employer_name)}\n\n`);
   const comment = pack ? `Пакет ${p.pack}` : `№${j.id}`;
   // Счёт на компанию: реквизиты видны, пока решения нет (после бот их стирает, в карточке они остаются)
   const invoice = p.invoice == null ? "" : p.invoice ? `🧾 Просят счёт на компанию:\n${esc(p.invoice)}\n\n` : "🧾 Оплата по счёту\n\n";

@@ -374,20 +374,43 @@ function Consent(props: {
   const { c, lang } = props;
   const t = P[lang];
   const consent = CONSENT[lang];
+  // Коротко — три строки, полный текст согласия (тот же, что раньше, CONSENT) — под «Подробнее».
+  // 18 лет и согласие — одна галочка: до 14.12 экран с длинным текстом и двумя галочками проходили 103 из 185
+  const [more, setMore] = useState(false);
+  const both = props.adult && props.agree;
   return (
     <>
       <Text style={[s.title, { color: c.ink }]}>{consent.title}</Text>
       <View style={[s.card, { backgroundColor: c.card, borderColor: c.line }]}>
-        {consent.points.map(([head, text]) => (
-          <View key={head} style={s.point}>
-            <Text style={[s.pointHead, { color: c.ink }]}>{head}</Text>
-            <Text style={[s.pointText, { color: c.quiet }]}>{text}</Text>
-          </View>
+        {t.consentShort.map((line) => (
+          <Text key={line} style={[s.pointText, { color: c.ink }]}>
+            • {line}
+          </Text>
         ))}
+        <Pressable onPress={() => setMore(!more)} hitSlop={8} accessibilityRole="button" accessibilityState={{ expanded: more }}>
+          <Text style={[s.pointHead, { color: c.accent }]}>
+            {more ? t.consentLess : t.consentMore} {more ? '▴' : '▾'}
+          </Text>
+        </Pressable>
+        {more
+          ? consent.points.map(([head, text]) => (
+              <View key={head} style={s.point}>
+                <Text style={[s.pointHead, { color: c.ink }]}>{head}</Text>
+                <Text style={[s.pointText, { color: c.quiet }]}>{text}</Text>
+              </View>
+            ))
+          : null}
       </View>
       <View style={s.checks} onLayout={(e) => props.onChecksAt(e.nativeEvent.layout.y)}>
-        <Check c={c} checked={props.adult} label={t.adult} onPress={() => props.onAdult(!props.adult)} />
-        <Check c={c} checked={props.agree} label={t.agree} onPress={() => props.onAgree(!props.agree)} />
+        <Check
+          c={c}
+          checked={both}
+          label={t.agreeOne}
+          onPress={() => {
+            props.onAdult(!both);
+            props.onAgree(!both);
+          }}
+        />
         <Check c={c} checked={props.base} label={t.base} hint={t.baseHint} onPress={() => props.onBase(!props.base)} />
       </View>
     </>

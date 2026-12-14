@@ -15,7 +15,7 @@ import { Empty } from './src/Empty';
 import { InviteSheet, Locked, ReliabilityCard, ReliabilityPage, ReportSheet } from './src/Extras';
 import { applyPatch, copyOf, fromLiked, lastTried, localSummary, methodsFor, withGoal, type GoalHistory } from './src/applications/model';
 import { A } from './src/applications/texts';
-import { filterCount, matches, subscribeLink, why, type Filter, type Want } from './src/feed';
+import { filterCount, matches, shiftTier, subscribeLink, why, type Filter, type Want } from './src/feed';
 import { FeedList, type Dir } from './src/FeedList';
 import { MAP_SUPPORTED, MapView } from './src/MapView';
 import { Filters } from './src/Filters';
@@ -829,10 +829,11 @@ function Main() {
   const filter = useMemo(() => prefs.filter ?? {}, [prefs.filter]);
   useEffect(() => loadRoles(filter.roles), [filter.roles, loadRoles]);
   const inCategory = useCallback((v: Vacancy) => (!prefs.cat || v.category === prefs.cat) && matches(v, filter), [prefs.cat, filter]);
-  const cards = useMemo(
-    () => (filter.roles?.length ? withExtra : (feed ?? [])).filter((v) => !seen[v.id] && inCategory(v) && isNear(v)),
-    [feed, withExtra, filter.roles, seen, inCategory, isNear],
-  );
+  const cards = useMemo(() => {
+    const list = (filter.roles?.length ? withExtra : (feed ?? [])).filter((v) => !seen[v.id] && inCategory(v) && isNear(v));
+    // «Смены»: сначала подработка, полная неделя с оплатой за смену в конце (разбор UX 14.12); sort устойчивый
+    return filter.shift ? [...list].sort((a, b) => shiftTier(a) - shiftTier(b)) : list;
+  }, [feed, withExtra, filter.roles, filter.shift, seen, inCategory, isNear]);
   // Кнопка «Смены» стоит отдельно от «Фильтров», но тоже сужает ленту
   const filters = filterCount(filter) + (filter.shift ? 1 : 0);
   const sheetFilters = filterCount(filter);

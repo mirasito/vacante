@@ -711,3 +711,26 @@ def test_salary_page_with_country_city_and_shift_tables_csv_and_dataset(tmp_path
     assert 'href="/zarplaty/">Зарплаты по профессиям</a>' in (out / "index.html").read_text("utf-8")
     assert 'href="/kk/zarplaty/">Мамандықтар бойынша жалақы</a>' in (out / "kk" / "index.html").read_text("utf-8")
     assert "https://vacante.kz/zarplaty/" in (out / "sitemap.xml").read_text("utf-8")
+
+
+def test_shifts_page_puts_part_time_first_and_says_where_full_week_is(tmp_path):
+    texts = [
+        (1, "Продавец в магазин, 12 000 тг за смену, 5/2"),
+        (2, "Официант, 14 000 тг за смену, 2/2"),
+        (3, "Разнорабочие на завтра, подработка, 10 000 тг за смену"),
+    ]
+    posts = [parse_post(RawPost("telegram", "chan", n, f"https://t.me/chan/{n}", text,
+                                datetime(2026, 10, 27, n, tzinfo=timezone.utc), "almaty")) for n, text in texts]
+    save_vacancies(tmp_path / "data", posts)
+    out = tmp_path / "public"
+    build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
+    page = (out / "almaty" / "smeny" / "index.html").read_text("utf-8")
+    # Подработка первой, полная неделя 5/2 последней, хоть она и свежее
+    assert page.index('href="/v/chan-3/"') < page.index('href="/v/chan-2/"') < page.index('href="/v/chan-1/"')
+    assert ("Сначала подработка и почасовая (1), потом сменный график с оплатой за смену (1). "
+            "В конце списка работа на всю неделю, 5/2 или 6/1, с оплатой за смену (1).") in page
+    # «Выйти сегодня–завтра»: есть одна такая, у неё условие для фильтра
+    assert 'data-perk="Сегодня или завтра"' in page and "Выйти сегодня–завтра <small>1</small>" in page
+    assert "Сегодня или завтра" in page[page.index('href="/v/chan-3/"'):page.index('href="/v/chan-3/"') + 600]
+    kk = (out / "kk" / "almaty" / "smeny" / "index.html").read_text("utf-8")
+    assert "Бүгін–ертең шығу" in kk and "Алдымен қосымша жұмыс" in kk

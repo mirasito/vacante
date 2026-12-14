@@ -11,7 +11,7 @@ import { freeText, noteUpdate, scope } from "./botlog.js";
 import { cabinetApi, cors } from "./cabinet.js";
 import { cleanTries, crmApi, jobsApi } from "./crm.js";
 import { wakeDaily, wakeReport, wakeUpdate } from "./cron.js";
-import { endDialog, load, myJobs, save } from "./db.js";
+import { endDialog, load, save } from "./db.js";
 import * as job from "./employer.js";
 import * as bot from "./logic.js";
 import { cleanLogins, confirmLogin, loginApi, startLogin } from "./login.js";
@@ -21,7 +21,7 @@ import {
   askInvoice, boostFromCredit, boostJob, confirmPayment, invoiceAnswer, packPaid, packPay, paid, postLater, postPaid, postPay, proEnding, proReports, showPacks,
 } from "./payments.js";
 import { postApi } from "./webpost.js";
-import { closeJob, employerButton, employerMenu, nudgeButton, nudgeDrafts, postAnswer, postButton, postEdit, repeatButton, resumeButton, showApplications, startPost } from "./posting.js";
+import { closeJob, employerButton, employerMenu, myJobsView, nudgeButton, nudgeDrafts, postAnswer, postButton, postEdit, repeatButton, resumeButton, showApplications, startPost } from "./posting.js";
 import { relayToServer } from "./server.js";
 import { attendance, shiftCron, shiftDecision, startTake, subscribeShifts, takeAnswer } from "./taking.js";
 import { answerCallback, screen, send, tg } from "./telegram.js";
@@ -256,7 +256,8 @@ async function onMessage(m, env) {
     await save(env, chatId, { ...sub, setup: "done" });
     return send(env, chatId, `✅ Подписка включена: ${bot.summary(sub)}.\n\nНовые вакансии пришлю сюда. Изменить: /settings, отписаться: /stop`);
   }
-  if (name === "/myjobs") return send(env, chatId, ...screen(job.myJobsScreen(await myJobs(env, chatId), job.boostOffer(env))));
+  // ?start=myjobs — «Поднять в топ» у вакансии из бота в кабинете на сайте: её Про подключается здесь
+  if (name === "/myjobs" || (name === "/start" && arg === "myjobs")) return send(env, chatId, ...screen(await myJobsView(env, chatId)));
   if (name === "/admin") return becomeAdmin(env, m);
   if (name === "/start" || name === "/settings") {
     const sub = await load(env, chatId);

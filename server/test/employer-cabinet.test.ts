@@ -76,8 +76,8 @@ test("сводка: нажатия по вакансии и только те, �
   assert.equal(sum.name, "ПалетКз");
   const v = sum.vacancies[0]!;
   // Звонки: 9 + 3 нажатия и отклик звонком; WhatsApp: нажатие и отклик с профилем; «не нашли контакт» не считаем
-  assert.deepEqual(v.total, { wa: 2, call: 13, tg: 0, post: 0, profile: 1 });
-  assert.deepEqual(v.day, { wa: 2, call: 3, tg: 0, post: 0, profile: 1 });
+  assert.deepEqual(v.total, { wa: 2, call: 13, tg: 0, post: 0, profile: 1, bot: 0 });
+  assert.deepEqual(v.day, { wa: 2, call: 3, tg: 0, post: 0, profile: 1, bot: 0 });
   assert.equal(v.since, "2026-11-26");
   assert.deepEqual(sum.applicants.map((a) => [a.name, a.code]), [["Айгуль", "aigul123"]]);
   const text = digestText(sum, "2026-12-06", { cabinet: "https://p.vacante.kz/e/k", profile: (c) => `https://p.vacante.kz/${c}` }, true);

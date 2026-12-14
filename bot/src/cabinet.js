@@ -16,6 +16,7 @@ import { verifySession } from "./login.js";
 import { boostWithCredit, requestBoost, requestInvoice, requestPack, requestPost } from "./payments.js";
 import { closeOwnJob, pasteFromApp, repeatJob, resendApplications } from "./posting.js";
 import { send } from "./telegram.js";
+import { siteCabinets } from "./server.js";
 import { countForm, currentDraft, draftView, formLabels, saveDraft, submitForm, unsubmitForm } from "./webpost.js";
 
 const CITY = Object.fromEntries(options.cities);
@@ -112,6 +113,8 @@ export async function cabinetState(env, user, now = new Date()) {
     pack_waiting: waiting.some((p) => p.kind === "pack"),
     draft: draftView(await currentDraft(env, chatId)),
     bot: job.BOT_USERNAME,
+    // Кабинет на сайте p.vacante.kz/e/: нажатия по каждой вакансии, отклики и «Поднять в топ» (server.js siteCabinets)
+    site: await siteCabinets(env, chatId),
   };
 }
 

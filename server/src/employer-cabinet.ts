@@ -61,10 +61,12 @@ export interface Counts {
   post: number;
   /** Отклики с профилем. */
   profile: number;
+  /** Отклики в боте на вакансию, размещённую через @vacantekz_bot (таблица bot_applies). */
+  bot: number;
 }
 
-const zero = (): Counts => ({ wa: 0, call: 0, tg: 0, post: 0, profile: 0 });
-const sum = (c: Counts) => c.wa + c.call + c.tg + c.post + c.profile;
+const zero = (): Counts => ({ wa: 0, call: 0, tg: 0, post: 0, profile: 0, bot: 0 });
+const sum = (c: Counts) => c.wa + c.call + c.tg + c.post + c.profile + c.bot;
 
 export interface VacancyStat {
   id: string;
@@ -99,7 +101,8 @@ export interface Summary {
   applicants: Applicant[];
 }
 
-const CLICK_KIND: Record<string, keyof Counts> = { wa: "wa", call: "call", tg: "tg", orig: "post", hh: "post", olx: "post" };
+// bot и take — «Откликнуться в боте» и «Беру смену» у вакансий и смен из бота: это тоже переход в Telegram
+const CLICK_KIND: Record<string, keyof Counts> = { wa: "wa", call: "call", tg: "tg", bot: "tg", take: "tg", orig: "post", hh: "post", olx: "post" };
 const APP_METHOD: Record<string, keyof Counts> = { whatsapp: "wa", call: "call", telegram: "tg", post: "post", hh: "post" };
 const SMOKE = 9007199254740991;
 
@@ -158,6 +161,14 @@ export function employerSummary(db: Db, employerId: number, day: string, nowMs: 
       add(a.vacancy_id, APP_METHOD[a.method ?? ""], 1, a.day);
       if (a.with_link) add(a.vacancy_id, "profile", 1, a.day);
     }
+    const jobs = ids.filter(isBotVacancy).map((id) => Number(id.slice(4)));
+    if (jobs.length) {
+      for (const b of db
+        .prepare(`SELECT job_id, day, n FROM bot_applies WHERE job_id IN (${jobs.map(() => "?").join(",")})`)
+        .all(...jobs) as { job_id: number; day: string; n: number }[]) {
+        add(`bot-${b.job_id}`, "bot", Number(b.n), b.day);
+      }
+    }
   }
   return {
     employerId,
@@ -199,6 +210,7 @@ export function countsLine(c: Counts): string {
     c.tg ? `✈️ Telegram ${c.tg}` : "",
     c.post ? `📄 открыли пост ${c.post}` : "",
     c.profile ? `👤 с профилем ${c.profile}` : "",
+    c.bot ? `🤖 откликнулись в боте ${c.bot}` : "",
   ].filter(Boolean);
   return parts.length ? parts.join(" · ") : "нажатий не было";
 }
@@ -318,6 +330,7 @@ function pills(c: Counts): Html {
     ["send", "Telegram", c.tg],
     ["file", "Открыли пост", c.post],
     ["user", "С профилем", c.profile],
+    ["send", "Отклики в боте", c.bot],
   ];
   const shown = items.filter(([, , n]) => n > 0);
   return shown.length
@@ -412,13 +425,14 @@ const hiddenCard = (a: Applicant) =>
 <span class="quiet">Отклик на «${a.title}»</span><br><span class="hid">+7 7•• ••• •• ••</span></div></div>`;
 
 export function cabinetPage(s: Summary, day: string, links: Links & { digest: string; post: string }, view: CabinetView): string {
+  const proHref = (id: string) => (isBotVacancy(id) && links.pro ? links.pro(id) : `/e/${view.key}/pro/${id}`);
   const proLine = (v: VacancyStat): Html | "" => {
     const st = view.pro.get(v.id);
     if (st?.until) {
       return html`<div class="row"><span class="pill hot">${icon("flame")}Про до ${dayName(localDay(Date.parse(st.until)))}</span><a href="/e/${view.key}/pro/${v.id}">Продлить</a></div>`;
     }
     if (st?.pending) return html`<div class="row"><span class="pill">⏳ Сверяем перевод за Про</span></div>`;
-    return v.active ? html`<div class="btns"><a class="btn hot" href="/e/${view.key}/pro/${v.id}">${icon("flame")}Поднять в топ</a></div>` : "";
+    return v.active ? html`<div class="btns"><a class="btn hot" href="${proHref(v.id)}">${icon("flame")}Поднять в топ</a></div>` : "";
   };
   const vacancies = s.vacancies.map(
     (v) => html`<div class="card${v.active ? "" : " off"}"><b>${v.title}</b>
@@ -456,7 +470,7 @@ export function cabinetPage(s: Summary, day: string, links: Links & { digest: st
       : "";
   // Одна вакансия на сайте — сразу к оплате Про, несколько — к списку, где под каждой своя кнопка
   const live = s.vacancies.filter((v) => v.active);
-  const topHref = live.length === 1 ? `/e/${view.key}/pro/${live[0]!.id}` : "#vacancies";
+  const topHref = live.length === 1 ? proHref(live[0]!.id) : "#vacancies";
   return html`<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive"><title>Кабинет работодателя · vacante.kz</title>
@@ -505,6 +519,9 @@ interface DigestDeps {
   now: () => number;
 }
 
+export const isBotVacancy = (id: string) => /^bot-\d+$/.test(id);
+export const botProLink = (botUsername: string) => `https://t.me/${botUsername}?start=myjobs`;
+
 export function linksFor(d: Pick<DigestDeps, "botToken" | "profileOrigin" | "botUsername">, employerId: number) {
   const key = cabinetKey(d.botToken, employerId);
   return {
@@ -513,8 +530,25 @@ export function linksFor(d: Pick<DigestDeps, "botToken" | "profileOrigin" | "bot
     digest: `https://t.me/${d.botUsername}?start=otk_${key}`,
     post: `https://t.me/${d.botUsername}?start=post_otk`,
     profile: (code: string) => `${d.profileOrigin}/${code}`,
-    pro: (vacancy: string) => `${d.profileOrigin}/e/${key}/pro/${vacancy}`,
+    // У вакансии из бота свой «Про» (срок в базе бота, кнопка в «Мои вакансии»): Про из кабинета ей не поможет
+    pro: (vacancy: string) => (isBotVacancy(vacancy) ? botProLink(d.botUsername) : `${d.profileOrigin}/e/${key}/pro/${vacancy}`),
   };
+}
+
+/**
+ * Кабинеты, которые человек из Telegram открывает без вопросов: компании, где он подтверждённый участник
+ * (members, профиль из бота или подтверждённый в админке). Ключ кабинета — пропуск, поэтому только им.
+ */
+export function cabinetsOfChat(d: Pick<DigestDeps, "db" | "botToken" | "profileOrigin" | "botUsername">, chat: number, max = 3) {
+  const rows = d.db
+    .prepare(
+      "SELECT employer_id FROM members WHERE tg_chat = ? AND confirmed_at IS NOT NULL ORDER BY confirmed_at LIMIT ?",
+    )
+    .all(chat, max) as { employer_id: number }[];
+  return rows.flatMap((r) => {
+    const e = getEmployer(d.db, r.employer_id);
+    return e ? [{ name: employerView(e).name, url: linksFor(d, r.employer_id).cabinet }] : [];
+  });
 }
 
 export const digestKeyboard = (cabinet: string, employerId: number, on: boolean) => [

@@ -1,6 +1,10 @@
 {
  "about": "ВРЕМЕННЫЙ (удалить перед слиянием): какую серию собрать в превью до/после (.github/workflows/cartoon-preview.yml).",
- "episode": "2026-12-14-3-oshibki",
- "langs": ["ru", "kk"],
- "telegram": true
+ "episode": "2026-12-15-speedrun",
+ "langs": [
+  "ru",
+  "kk"
+ ],
+ "telegram": false,
+ "casting": false
 }

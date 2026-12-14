@@ -8,7 +8,7 @@
 // (рывок камеры, перемотка в прошлое, вспышка), субтитры по словам, плёночное зерно и виньетка поверх кадра.
 // Рисует в #stage (проект HyperFrames, studio.py) или в #root (render.mjs).
 
-const W = 1080, H = 1920, CAP_Y = 400, CAP_Y_DIALOG = 570, LABEL_Y = 400; // субтитры: верх безопасной зоны; в диалоге — под надписью
+const W = 1080, H = 1920, CAP_Y = 400, CAP_Y_DIALOG = 570, LABEL_Y = 400, STOPWATCH_Y = 296; // субтитры: верх безопасной зоны; в диалоге — под надписью
 const TRANS = { whip: 0.26, flash: 0.2, rewind: 0.8, cut: 0 };
 const stage = () => document.getElementById('stage') || document.getElementById('root');
 const LOGO_L = '../../app/assets/logo-light.png', LOGO_D = '../../app/assets/logo-dark.png';
@@ -799,7 +799,7 @@ function stopwatch(t) {
   if (t < t0 - 0.1 || t > t1 + 0.6) return '';
   const v = clamp((t - t0) / (t1 - t0)) * max, lab = v.toFixed(1).replace('.', ',') + ' с', done = t >= t1;
   const sc = pop(t, t0 - 0.1, 0.3) * (done ? 1 + 0.1 * Math.sin(Math.PI * clamp((t - t1) / 0.3)) : 1);
-  return `<g transform="translate(540 470) scale(${f2(sc)})">` + pill(0, 0, '⏱ ' + lab, 46, done ? C.green : C.yellow).replace(/^<g transform="translate\(0 0\) scale\(1\)">/, '<g>') + '</g>';
+  return `<g transform="translate(540 ${STOPWATCH_Y}) scale(${f2(sc)})">` + pill(0, 0, '⏱ ' + lab, 46, done ? C.green : C.yellow).replace(/^<g transform="translate\(0 0\) scale\(1\)">/, '<g>') + '</g>';
 }
 
 // ---------- кадр ----------

@@ -48,6 +48,7 @@ jobs:
           print(f"BEFORE_EP={p.get('before', p['episode'])}")
           print(f"LANGS={' '.join(p.get('langs', ['ru', 'kk']))}")
           print(f"SEND={'true' if p.get('telegram') else 'false'}")
+          print(f"CASTING={'true' if p.get('casting', True) else 'false'}")
           EOF
 
       - name: Python, вакансии, Node-пакеты
@@ -89,11 +90,12 @@ jobs:
           content/cartoon/make.sh "$EP" "$RUNNER_TEMP/out-after" --data "$RUNNER_TEMP/data"
 
       - name: Кастинг голосов
+        if: env.CASTING == 'true'
         run: python content/cartoon/casting.py "$RUNNER_TEMP/out-cast" || echo "::warning title=Превью::кастинг голосов не собрался"
 
       - name: Ролики в ветку
         run: |
-          mkdir -p content/cartoon/preview
+          rm -rf content/cartoon/preview && mkdir -p content/cartoon/preview
           [ -f "$RUNNER_TEMP/out-cast/casting.mp4" ] && cp "$RUNNER_TEMP/out-cast/casting.mp4" "$RUNNER_TEMP/out-cast/casting.json" content/cartoon/preview/
           for L in $LANGS; do
             cp "$RUNNER_TEMP/out-before/$L/cartoon.mp4" "content/cartoon/preview/before-$L.mp4"

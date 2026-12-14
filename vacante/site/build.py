@@ -310,7 +310,7 @@ def _env(lang: str = "ru") -> Environment:
                        monthly_pay=monthly_pay, sort_pay=sort_pay, monthly_label=lambda v: monthly_label(v, lang),
                        search_text=lambda v: search_text(v, lang), money=money, perks_of=shifts.perks,
                        shift_day=lambda v: shifts.day_label(v.shift_date, lang),
-                       SHIFTS=shifts.SLUG, SOON=shifts.SOON, shift_post_url=f"https://t.me/{BOT_USERNAME}?start=smena_site",
+                       SHIFTS=shifts.SLUG, SOON=shifts.SOON, BOT_USERNAME=BOT_USERNAME, shift_post_url=f"https://t.me/{BOT_USERNAME}?start=smena_site",
                        FILTER_PERKS=FILTER_PERKS, PAGE_SIZE=PAGE_SIZE, employer_url=POST_URL, instagram_url=instagram_url,
                        # С казахских страниц форма открывается на казахском (?lang=kk), раньше всегда была русской
                        form_url=FORM_URL.replace("?tab=post&", "?tab=post&lang=kk&") if lang == "kk" else FORM_URL,

@@ -175,6 +175,16 @@ test("шаги настройки подписки: вопрос о городе
   assert.deepEqual(row(224), { active: 0, setup: "cats" });
   await say(env, shifts, "/smeny");
   assert.deepEqual(row(224), { active: 1, setup: "done" });
+  // «Подборка в Telegram» в шапке сайта: сразу настройка; со страницы города город уже выбран, подписку не включаем
+  await say(env, user(227, "Айгуль"), "/start podborka_almaty");
+  assert.match(calls.at(-1).body.text, /^Какая работа интересна/);
+  assert.deepEqual(row(227), { active: 0, setup: "cats" });
+  assert.equal(env.DB.get("SELECT city FROM subscribers WHERE chat_id = 227").city, "almaty");
+  await say(env, user(228, "Бауыржан"), "/start podborka");
+  assert.equal(calls.at(-1).body.text, "Где ищете работу?");
+  await say(env, user(229, "Гульмира"), "/start podborka_moskva");
+  assert.equal(calls.at(-1).body.text, "Где ищете работу?");
+  assert.deepEqual([row(228), row(229)], [{ active: 0, setup: "city" }, { active: 0, setup: "city" }]);
   // Строки до миграции: в активной «Готово» уже нажимали, неактивная начинает с вопроса
   await env.DB.prepare("INSERT INTO subscribers (chat_id, city, active) VALUES (225, 'astana', 1), (226, 'astana', 0)").run();
   await press(env, user(225, "Жанар"), "settings");

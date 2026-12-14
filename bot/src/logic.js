@@ -55,6 +55,9 @@ export function fromLink(arg) {
   return { city: m[1], categories: m[2] === "all" ? [] : [m[2]], perks: m[4] ? [SHIFT] : [], min_pay: Number(m[3]), active: 1 };
 }
 
+/** Город из списка подписки (options.json): ссылки на сайте его подставляют, но верим только списку. */
+export const isCity = (slug) => Object.hasOwn(CITY, slug || "");
+
 export function money(n) {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }

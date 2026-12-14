@@ -50177,6 +50177,13 @@
    "website"
   ]
  },
+ "almaty:феникс": {
+  "name": "Феникс",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-14T20:42:12+00:00"
+ },
  "almaty:ферреро казахстан": {
   "name": "Ферреро Казахстан",
   "city": "almaty",

@@ -1,35 +1,4 @@
 {
- "updated_at": "2026-12-14T08:52:19+00:00",
- "jobs": [
-  {
-   "id": 89,
-   "status": "payment",
-   "reviewed_at": null,
-   "created_at": "2026-12-14 08:09:09",
-   "city": "kostanay",
-   "title": "Уборщица",
-   "company": "ТОО ВАН",
-   "salary": "60 000 ₸",
-   "schedule": "1/1, с 9-13часов",
-   "address": "Орджоникидзе, 54",
-   "kind": null,
-   "city_name": "Костанай",
-   "details": "Уборка и вынос мусора"
-  },
-  {
-   "id": 91,
-   "status": "payment",
-   "reviewed_at": null,
-   "created_at": "2026-12-14 08:49:33",
-   "city": "almaty",
-   "title": "Бармен",
-   "company": "Зоведение",
-   "salary": "10 000 ₸",
-   "schedule": "Смена 14.12, 15:30–03:30",
-   "address": "1",
-   "kind": null,
-   "city_name": "Алматы",
-   "details": ""
-  }
- ]
+ "updated_at": "2026-12-14T09:01:30+00:00",
+ "jobs": []
 }

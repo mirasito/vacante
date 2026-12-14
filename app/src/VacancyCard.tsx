@@ -1,6 +1,8 @@
 // Вакансия в виде vacante 2.0: карточка в ленте «Рядом» и полная страница вакансии.
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { applyWay } from './applications/model';
+import { A } from './applications/texts';
 import { shiftLabel } from './feed';
 import { distanceLabel, kmFromHome, type Point } from './geo';
 import * as i18n from './i18n';
@@ -26,6 +28,9 @@ export function VacancyCard(props: Props & { reason?: string | null; onOpen(): v
   const away = distanceLabel(kmFromHome(home, v), lang, v.approx);
   const perks = i18n.perks(v, lang);
   const where = [v.employer, v.address].filter(Boolean).join(' · ');
+  // Как откликнуться видно сразу: hh.kz требует аккаунт, WhatsApp и звонок — нет (разбор UX 14.12)
+  const way = applyWay(v);
+  const wayLabel = way ? A[lang].way[way] : undefined;
   return (
     <Pressable
       onPress={props.onOpen}
@@ -79,7 +84,9 @@ export function VacancyCard(props: Props & { reason?: string | null; onOpen(): v
       ) : null}
       {props.reason ? <Text style={[styles.sub, styles.why, { color: c.quiet }]}>{props.reason}</Text> : null}
       <View style={styles.foot}>
-        <Text style={[styles.sub, { color: c.quiet }]}>{i18n.age(v.posted_at, lang)}</Text>
+        <Text style={[styles.sub, styles.flex, { color: c.quiet }]} numberOfLines={1}>
+          {[i18n.age(v.posted_at, lang), wayLabel].filter(Boolean).join(' · ')}
+        </Text>
         <Button
           c={c}
           small

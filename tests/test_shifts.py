@@ -27,6 +27,33 @@ def test_shift_perk_added_only_to_shifts():
     assert shifts.SHIFT not in shifts.perks(post("Повар, 300 000 тг в месяц"))
 
 
+def test_section_order_part_time_first_full_week_last():
+    full = post("Продавец, 12 000 тг за смену, график 5/2")
+    six = post("Кассир, 10 000 тг за смену, 6/1")
+    shift = post("Официант, 12 000 тг за смену, 2/2")
+    part = post("Требуется бариста на подработку по выходным, 8 000 тг за смену")
+    hour = post("Грузчик, 2 000 тг в час")
+    mixed = post("Повар, 15 000 тг за смену")
+    mixed.schedule = "6/1, 5/2, 4/4 и др."  # как у hh.kz: есть и сменный график
+    assert [shifts.tier(v) for v in (full, six, shift, part, hour, mixed)] == [3, 3, 2, 1, 1, 2]
+    assert shifts.full_week(full) and not shifts.full_week(mixed) and not shifts.full_week(part)
+    assert shifts.ordered([full, shift, six, part, hour]) == [part, hour, shift, full, six]
+
+
+def test_soon_by_shift_date_or_words_only_for_shifts():
+    from datetime import date
+
+    today = date(2026, 11, 6)
+    assert shifts.soon(post("Разнорабочие на завтра, 10 000 тг за смену"), today)
+    assert shifts.soon(post("Подработка: сегодня нужны 3 грузчика, 2 000 тг в час"), today)
+    assert not shifts.soon(post("Официант, 12 000 тг за смену, 2/2. Звоните сегодня до 18:00"), today)
+    assert not shifts.soon(post("Повар на завтра, 300 000 тг в месяц, 5/2"), today)  # не смена
+    slot = post("Официант, 12 000 тг за смену")
+    slot.shift_date = "2026-11-07"
+    assert shifts.soon(slot, today) and not shifts.soon(slot, date(2026, 11, 8))
+    assert shifts.perks(slot, today)[-1] == shifts.SOON and shifts.SOON not in shifts.perks(slot)
+
+
 def test_part_time_words_and_negations():
     assert parse_schedule("Уборщица, разовая работа (сегодня и завтра)") == "подработка"
     assert parse_schedule("Требуются на временную работу на 2 месяца") == "подработка"

@@ -7,6 +7,7 @@ import { test } from "node:test";
 import { FORWARDED, batches, flushLog } from "../src/botlog.js";
 import { moderationKey } from "../src/employer.js";
 import worker, { nudgeDrafts, nudgeSubscribers } from "../src/index.js";
+import { earlyHours } from "../src/payments.js";
 import { webhookSecret } from "../src/logic.js";
 import { OPEN_STEPS_PER_MINUTE } from "../src/webpost.js";
 
@@ -50,7 +51,12 @@ function fakeFetch(calls) {
     }
     // Сервер в Казахстане: номер в профиль он берёт, только если приложение его попросило
     if (String(url).startsWith("https://api.vacante.kz/")) {
-      calls.push({ method: "server", url: String(url), auth: init.headers.authorization, body: JSON.parse(init.body) });
+      const body = JSON.parse(init.body);
+      calls.push({ method: "server", url: String(url), auth: init.headers.authorization, body });
+      // Кабинет на сайте есть у работодателя 100 (подтверждённый участник компании на сервере)
+      if (String(url).endsWith("/internal/cabinets")) {
+        return Response.json({ cabinets: body.chat === 100 ? [{ name: "Кофейня", url: "https://p.vacante.kz/e/7-0123456789abcdef0123" }] : [] });
+      }
       return Response.json({ ok: true, handled: false });
     }
     if (String(url).startsWith("https://api.github.com/")) {
@@ -175,6 +181,16 @@ test("шаги настройки подписки: вопрос о городе
   assert.deepEqual(row(224), { active: 0, setup: "cats" });
   await say(env, shifts, "/smeny");
   assert.deepEqual(row(224), { active: 1, setup: "done" });
+  // «Подборка в Telegram» в шапке сайта: сразу настройка; со страницы города город уже выбран, подписку не включаем
+  await say(env, user(227, "Айгуль"), "/start podborka_almaty");
+  assert.match(calls.at(-1).body.text, /^Какая работа интересна/);
+  assert.deepEqual(row(227), { active: 0, setup: "cats" });
+  assert.equal(env.DB.get("SELECT city FROM subscribers WHERE chat_id = 227").city, "almaty");
+  await say(env, user(228, "Бауыржан"), "/start podborka");
+  assert.equal(calls.at(-1).body.text, "Где ищете работу?");
+  await say(env, user(229, "Гульмира"), "/start podborka_moskva");
+  assert.equal(calls.at(-1).body.text, "Где ищете работу?");
+  assert.deepEqual([row(228), row(229)], [{ active: 0, setup: "city" }, { active: 0, setup: "city" }]);
   // Строки до миграции: в активной «Готово» уже нажимали, неактивная начинает с вопроса
   await env.DB.prepare("INSERT INTO subscribers (chat_id, city, active) VALUES (225, 'astana', 1), (226, 'astana', 0)").run();
   await press(env, user(225, "Жанар"), "settings");
@@ -399,7 +415,6 @@ test("работодатель размещает вакансию, модера
   assert.equal(calls.at(-1).method, "editMessageText");
   assert.match(calls.at(-1).body.text, /Кого ищете/);
   await say(env, boss, "Официант");
-  await say(env, boss, "Кафе «Зерно»");
   await say(env, boss, "x".repeat(81));
   assert.match(sentTo(calls, 100).at(-1).body.text, /Слишком длинно/);
   await say(env, boss, "12 000 ₸ за смену");
@@ -407,6 +422,11 @@ test("работодатель размещает вакансию, модера
   await press(env, boss, "skip:schedule", 12); // устаревшая кнопка: график уже ответили, ничего не меняет
   await press(env, boss, "skip:address", 13);
   await say(env, boss, "Питание и развозка");
+  // «Компания» — последний вопрос, с кнопкой «Частное лицо»
+  const last = sentTo(calls, 100).at(-1).body;
+  assert.match(last.text, /^<i>Вопрос 7 из 7<\/i>\nПоследний вопрос: как называется заведение или компания\?/);
+  assert.equal(last.reply_markup.inline_keyboard[0][0].callback_data, "skip:company");
+  await say(env, boss, "Кафе «Зерно»");
   const preview = sentTo(calls, 100).at(-1).body;
   assert.match(preview.text, /Проверьте вакансию/);
   assert.match(preview.text, /<b>Официант<\/b>\n🏢 Кафе «Зерно»\n📍 Алматы\n💰 <b>12 000 ₸ за смену<\/b>\n🕒 2\/2/);
@@ -441,7 +461,7 @@ test("работодатель размещает вакансию, модера
   assert.equal(intro.reply_markup.keyboard[0][0].request_contact, true);
   await post(env, { message: { chat: { id: 300, type: "private" }, from: candidate, contact: { phone_number: "+77010000000" } } });
   // Сервер спросили про профиль (его нет) и про номер (не ждал): номер для отклика
-  assert.deepEqual(calls.filter((c) => c.method === "server").map((c) => c.url.split("/").pop()), ["apply-card", "telegram"]);
+  assert.deepEqual(calls.filter((c) => c.method === "server" && !c.url.endsWith("/cabinets")).map((c) => c.url.split("/").pop()), ["apply-card", "telegram"]);
   const application = sentTo(calls, 100).at(-1).body.text;
   assert.match(application, /Отклик на «Официант»/);
   assert.match(application, /Ерлан, 📱 \+77010000000/);
@@ -455,6 +475,12 @@ test("работодатель размещает вакансию, модера
   const jobs = sentTo(calls, 100).at(-1).body;
   assert.match(jobs.text, /опубликована, откликов: 1/);
   assert.equal(jobs.reply_markup.inline_keyboard[0][0].callback_data, `apps:${job.id}`);
+  // Тот же кабинет на сайте, что у работодателей из каналов: кнопка-ссылка внизу и строка о нём
+  assert.deepEqual(jobs.reply_markup.inline_keyboard.at(-1), [{ text: "📊 Кабинет на сайте: нажатия и отклики", url: "https://p.vacante.kz/e/7-0123456789abcdef0123" }]);
+  assert.match(jobs.text, /В кабинете на сайте/);
+  // «Поднять в топ» у вакансии из бота в кабинете на сайте ведёт сюда же: ?start=myjobs
+  await say(env, boss, "/start myjobs");
+  assert.equal(sentTo(calls, 100).at(-1).body.text, jobs.text);
   // «📩 Отклики»: бот присылает то же сообщение с откликом ещё раз, сам текст отклика не хранит
   const noticeId = env.DB.get("SELECT notice_id FROM applications").notice_id;
   assert.ok(noticeId);
@@ -462,7 +488,7 @@ test("работодатель размещает вакансию, модера
   assert.equal(calls.filter((c) => c.method === "copyMessage").length, 0);
   await press(env, boss, `apps:${job.id}`);
   assert.match(sentTo(calls, 100).at(-1).body.text, /Отклики на «Официант»: 1\. Ниже они ещё раз/);
-  assert.deepEqual(calls.at(-1), { method: "copyMessage", body: { chat_id: 100, from_chat_id: 100, message_id: noticeId } });
+  assert.deepEqual(calls.filter((c) => c.method !== "server").at(-1), { method: "copyMessage", body: { chat_id: 100, from_chat_id: 100, message_id: noticeId } });
   await press(env, boss, `close:${job.id}`, 31);
   assert.equal(env.DB.get("SELECT status FROM jobs").status, "closed");
   await say(env, user(301, "Асель"), `/start apply_${job.id}`);
@@ -488,8 +514,9 @@ test("вакансии до /admin ждут модератора, лимит н�
   const fill = async () => {
     await say(env, boss, "/vacancy");
     await press(env, boss, "jobcity:astana");
-    for (const answer of ["Повар", "Кафе", "300 000 ₸"]) await say(env, boss, answer);
+    for (const answer of ["Повар", "300 000 ₸"]) await say(env, boss, answer);
     for (const field of ["schedule", "address", "details"]) await press(env, boss, `skip:${field}`);
+    await say(env, boss, "Кафе");
     await press(env, boss, "jobsend");
   };
   for (let i = 0; i < 3; i++) await fill();
@@ -523,9 +550,10 @@ test("агент оформляет и публикует вакансию, от
   const fill = async (title, salary) => {
     await say(env, boss, "/vacancy");
     await press(env, boss, "jobcity:almaty");
-    for (const answer of [title, "Алматысу", salary]) await say(env, boss, answer);
+    for (const answer of [title, salary]) await say(env, boss, answer);
     await say(env, boss, "Обычный с девяти до шести");
     for (const field of ["address", "details"]) await press(env, boss, `skip:${field}`);
+    await say(env, boss, "Алматысу");
     await press(env, boss, "jobsend");
     await Promise.all(ctx.tasks.splice(0));
   };
@@ -670,11 +698,11 @@ test("платное размещение: оплата на Kaspi, потом �
   assert.match(sentTo(calls, 100).at(-1).body.text, /Вакансия выйдет за 900 ₸/);
   await press(env, boss, "jobcity:astana", 11);
   await say(env, boss, "Повар");
-  await say(env, boss, "Кафе");
   await say(env, boss, "300 000 ₸");
   await press(env, boss, "skip:schedule", 12);
   await press(env, boss, "skip:address", 12);
   await press(env, boss, "skip:details", 12);
+  await press(env, boss, "skip:company", 12); // «Частное лицо»
   const preview = calls.at(-1).body;
   assert.match(preview.text, /Выберите тариф[\s\S]*Базовый, 900 ₸[\s\S]*Про, 4 000 ₸/);
   assert.deepEqual(preview.reply_markup.inline_keyboard.slice(0, 2).map((r) => r[0].text), ["✅ Базовый: 900 ₸", "🔥 Про: 4 000 ₸"]);
@@ -718,8 +746,9 @@ test("платное размещение: оплата на Kaspi, потом �
   // Работодатель не может нажать «Без оплаты»: кнопки у него нет, а старая кнопка вакансию не отправит
   await say(env, boss, "/vacancy");
   await press(env, boss, "jobcity:astana", 15);
-  for (const text of ["Официант", "Кафе", "250 000 ₸"]) await say(env, boss, text);
+  for (const text of ["Официант", "250 000 ₸"]) await say(env, boss, text);
   for (const f of ["schedule", "address", "details"]) await press(env, boss, `skip:${f}`, 16);
+  await say(env, boss, "Кафе");
   assert.ok(!calls.at(-1).body.reply_markup.inline_keyboard.flat().some((b) => b.callback_data === "jobfree"));
   await press(env, boss, "jobfree", 16);
   assert.equal(env.DB.get("SELECT status FROM jobs WHERE employer_chat = 100 ORDER BY id DESC").status, "draft");
@@ -728,14 +757,90 @@ test("платное размещение: оплата на Kaspi, потом �
   await say(env, admin, "/vacancy");
   assert.match(sentTo(calls, 900).at(-1).body.text, /Вакансия выйдет за 900 ₸/);
   await press(env, admin, "jobcity:almaty", 60);
-  for (const text of ["Бариста", "Кофейня", "200 000 ₸"]) await say(env, admin, text);
+  for (const text of ["Бариста", "200 000 ₸"]) await say(env, admin, text);
   for (const f of ["schedule", "address", "details"]) await press(env, admin, `skip:${f}`, 61);
+  await say(env, admin, "Кофейня");
   const adminPreview = calls.at(-1).body.reply_markup.inline_keyboard.map((r) => r[0].callback_data);
   assert.deepEqual(adminPreview.slice(0, 2), ["jobsend", "jobpro"]);
   assert.ok(adminPreview.includes("jobfree"));
   await press(env, admin, "jobfree", 61);
   assert.equal(env.DB.get("SELECT status FROM jobs WHERE employer_chat = 900").status, "pending");
   assert.match(calls.at(-1).body.text, /Без оплаты, как модератор/);
+});
+
+test("Базовый днём: на проверку сразу после «Я оплатил», «Не пришли» снимает, «Деньги пришли» только записывает", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "+7 700 000 00 00, Мирас Б.", POST_PRICE: "1000", EARLY_POST: "0-24" };
+  const calls = [];
+  globalThis.fetch = fakeFetch(calls);
+  const admin = user(900, "Мирас");
+  await say(env, admin, "/admin");
+  const vacancy = async (boss, title, msg) => {
+    await say(env, boss, "/vacancy");
+    await press(env, boss, "jobcity:astana", msg);
+    await say(env, boss, title);
+    await say(env, boss, "300 000 ₸");
+    for (const f of ["schedule", "address", "details", "company"]) await press(env, boss, `skip:${f}`, msg + 1);
+    await press(env, boss, "jobsend", msg + 1);
+    return env.DB.get("SELECT id FROM jobs WHERE employer_chat = ? ORDER BY id DESC", boss.id).id;
+  };
+  const edits = () => calls.filter((c) => c.method === "editMessageText");
+
+  // «Я оплатил»: вакансия сразу на проверке, модератору карточка вакансии и карточка оплаты с пометкой
+  const dana = user(100, "Дана", "dana_cafe");
+  const first = await vacancy(dana, "Повар", 10);
+  await press(env, dana, `postpaid:${first}`, 12);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", first).status, "pending");
+  assert.deepEqual(env.DB.get("SELECT kind, status, early FROM payments"), { kind: "post", status: "pending", early: 1 });
+  assert.match(edits().at(-1).body.text, /уже на проверке[\s\S]*Перевод сверим позже/);
+  const toAdmin = sentTo(calls, 900).slice(-2).map((c) => c.body);
+  assert.match(toAdmin[0].text, /Оплата размещения №1[\s\S]*Вакансия уже на проверке, не дожидаясь сверки/);
+  assert.match(toAdmin[1].text, /Перевод ещё сверяют/);
+  assert.deepEqual(toAdmin[1].reply_markup.inline_keyboard[0].map((b) => b.callback_data), [`mod:ok:${first}`, `mod:no:${first}`]);
+
+  // Модератор опубликовал, потом перевод не нашёлся: вакансия снова ждёт оплаты и уходит с сайта
+  await press(env, admin, `mod:ok:${first}`, 50);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", first).status, "approved");
+  await press(env, admin, "pay:no:1", 51);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", first).status, "payment");
+  assert.match(sentTo(calls, 100).at(-1).body.text, /не нашли перевод за размещение[\s\S]*снова ждёт оплаты/);
+
+  // После «Не пришли» второй раз ждём сверки, как раньше; деньги пришли — обычный путь на проверку
+  await press(env, dana, `postpaid:${first}`, 13);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", first).status, "payment");
+  assert.equal(env.DB.get("SELECT early FROM payments WHERE id = 2").early, 0);
+  assert.match(edits().at(-1).body.text, /Сверяем перевод/);
+  await press(env, admin, "pay:ok:2", 52);
+  assert.deepEqual(env.DB.get("SELECT status, post_paid FROM jobs WHERE id = ?", first), { status: "pending", post_paid: 1000 });
+
+  // Перевод нашёлся: только записываем оплату и благодарим, статус не трогаем
+  const aset = user(200, "Асет");
+  const second = await vacancy(aset, "Официант", 20);
+  await press(env, aset, `postpaid:${second}`, 22);
+  await press(env, admin, `mod:ok:${second}`, 53);
+  await press(env, admin, "pay:ok:3", 54);
+  assert.deepEqual(env.DB.get("SELECT status, post_paid FROM jobs WHERE id = ?", second), { status: "approved", post_paid: 1000 });
+  assert.match(sentTo(calls, 200).at(-1).body.text, /Перевод за размещение №\d+ «Официант» получили, спасибо/);
+
+  // Вторую несверенную оплату тот же работодатель сразу на проверку не отправит
+  const third = await vacancy(aset, "Бармен", 30);
+  await press(env, aset, `postpaid:${third}`, 32);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", third).status, "pending");
+  const fourth = await vacancy(aset, "Повар", 40);
+  await press(env, aset, `postpaid:${fourth}`, 42);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = ?", fourth).status, "payment");
+
+  // Отклонили, а деньги потом пришли: работодателю обещаем вернуть, в карточке модератора «верните перевод»
+  await press(env, admin, `mod:no:${third}`, 55);
+  await press(env, admin, "pay:ok:4", 56);
+  assert.match(sentTo(calls, 200).at(-1).body.text, /Её не опубликовали, поэтому деньги вернём/);
+  assert.ok(edits().some((c) => /Бармен[\s\S]*заплатил 1 000 ₸ за размещение: верните перевод/.test(c.body.text)));
+
+  // Ночью и без EARLY_POST — ждём сверки, как раньше
+  const night = new Date("2026-12-14T16:30:00Z");  // 21:30 по Астане
+  assert.equal(earlyHours({ EARLY_POST: "9-21" }, new Date("2026-12-14T03:59:00Z")), false);
+  assert.equal(earlyHours({ EARLY_POST: "9-21" }, new Date("2026-12-14T04:00:00Z")), true);
+  assert.equal(earlyHours({ EARLY_POST: "9-21" }, night), false);
+  assert.equal(earlyHours({}, new Date("2026-12-14T06:00:00Z")), false);
 });
 
 test("тарифы: Про сразу при размещении, пакет Про, Про из пакета и итог по откликам", async () => {
@@ -749,8 +854,9 @@ test("тарифы: Про сразу при размещении, пакет П
   const fill = async () => {
     await say(env, boss, "/vacancy");
     await press(env, boss, "jobcity:astana", 11);
-    for (const text of ["Повар", "Кафе", "300 000 ₸"]) await say(env, boss, text);
+    for (const text of ["Повар", "300 000 ₸"]) await say(env, boss, text);
     for (const f of ["schedule", "address", "details"]) await press(env, boss, `skip:${f}`, 12);
+    await say(env, boss, "Кафе");
     return calls.at(-1).body;
   };
 
@@ -821,6 +927,29 @@ test("тарифы: Про сразу при размещении, пакет П
   assert.equal(await proReports(env), 0);
 });
 
+test("«Про» кончается завтра: итог с откликами и нажатиями и кнопка «Продлить» один раз, только днём", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "Kaspi Gold 4400 0000 0000 0000" };
+  const calls = [];
+  const telegram = fakeFetch(calls);
+  globalThis.fetch = async (url, init) =>
+    String(url).endsWith("/internal/job-clicks") ? Response.json({ contacts: 55 }) : telegram(url, init);
+  env.DB.prepare(`INSERT INTO jobs (employer_chat, employer_name, status, city, title, company, salary, approved_at, boost_until)
+     VALUES (100, 'Дана', 'approved', 'astana', 'Официант', 'Кафе', '250 000 ₸', datetime('now'), datetime('now', '+20 hours'))`).run();
+  env.DB.prepare("INSERT INTO applications (job_id, chat_id) VALUES (1, 300), (1, 301), (1, 302)").run();
+  const { proEnding } = await import("../src/index.js");
+  // Ночью по Казахстану (23:00) не пишем
+  assert.equal(await proEnding(env, new Date("2026-12-14T18:00:00Z")), 0);
+  assert.equal(await proEnding(env, new Date("2026-12-14T07:00:00Z")), 1);
+  const m = sentTo(calls, 100).at(-1).body;
+  assert.match(m.text, /^⏳ Тариф Про по «Официант» заканчивается \d\d\.\d\d\./);
+  assert.match(m.text, /За это время: откликов в боте 3, нажали «Позвонить», WhatsApp или «Откликнуться» на сайте и в приложении 55 раз\./);
+  assert.deepEqual(m.reply_markup.inline_keyboard[0][0], { text: "🔥 Продлить на 14 дней — 4 000 ₸", callback_data: "boost:1" });
+  assert.equal(await proEnding(env, new Date("2026-12-14T08:00:00Z")), 0);
+  // Продлили: новый срок — новое напоминание в свой день
+  env.DB.prepare("UPDATE jobs SET boost_until = datetime('now', '+25 hours') WHERE id = 1").run();
+  assert.equal(await proEnding(env, new Date("2026-12-14T08:00:00Z")), 1);
+});
+
 test("без реквизитов Kaspi кнопок «Поднять» нет", async () => {
   const env = fakeEnv();
   const calls = [];
@@ -831,7 +960,7 @@ test("без реквизитов Kaspi кнопок «Поднять» нет",
      VALUES (100, 'Дана', 'approved', 'astana', 'Повар', 'Кафе', '300 000 ₸', datetime('now'))`,
   ).run();
   await say(env, boss, "/myjobs");
-  assert.deepEqual(sentTo(calls, 100).at(-1).body.reply_markup.inline_keyboard.map((r) => r[0].callback_data), ["close:1"]);
+  assert.deepEqual(sentTo(calls, 100).at(-1).body.reply_markup.inline_keyboard.map((r) => r[0].callback_data ?? "url"), ["close:1", "url"]);
   await press(env, boss, "paid:1");
   assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM payments").n, 0);
 });
@@ -1098,7 +1227,6 @@ test("смена: /smena, «Беру смену», подтверждение, �
   assert.match(sentTo(calls, 100).at(-1).body.text, /людей на смену/);
   await press(env, boss, "jobcity:almaty");
   await say(env, boss, "Официант");
-  await say(env, boss, "Кафе «Зерно»");
   const tomorrow = shift.localDay(new Date(), 1);
   const dates = sentTo(calls, 100).at(-1).body.reply_markup.inline_keyboard.flat().map((b) => b.callback_data);
   assert.ok(dates.includes(`jobdate:${tomorrow}`));
@@ -1111,7 +1239,8 @@ test("смена: /smena, «Беру смену», подтверждение, �
   await press(env, boss, "jobneed:1");
   await say(env, boss, "Абая, 10");
   await press(env, boss, "skip:details");
-  const preview = calls.filter((c) => c.method === "editMessageText").at(-1).body.text;
+  await say(env, boss, "Кафе «Зерно»");
+  const preview = sentTo(calls, 100).at(-1).body.text;
   assert.match(preview, /Проверьте смену/);
   assert.match(preview, /⚡ <b>Смена: Официант<\/b>/);
   assert.match(preview, /10:00–22:00/);
@@ -1244,6 +1373,8 @@ test("кабинет работодателя: вход по initData, вака�
   assert.deepEqual(state.jobs.map((j) => [j.id, j.status, j.applications]), [[2, "payment", 0], [1, "approved", 1]]);
   assert.deepEqual(state.jobs[0].pay, { amount: 1000, tariff: "basic", waiting: false, invoice: false });
   assert.equal(state.jobs[1].url, "https://vacante.kz/v/bot-1/");
+  // Один кабинет: в Mini App ссылка на кабинет на сайте, где нажатия по каждой вакансии
+  assert.deepEqual(state.site, [{ name: "Кофейня", url: "https://p.vacante.kz/e/7-0123456789abcdef0123" }]);
   assert.deepEqual(state.jobs[1].boost, { price: 4000, days: 14, shift: false, active: false, waiting: false });
   assert.deepEqual(state.tariffs, { post: 1000, pro: 4000, days: 14, shift_pro: 1000, packs: [{ count: 3, price: 10000, days: 60 }] });
   assert.equal(state.kaspi, "+7 700 000 00 00, Мирас Б.");
@@ -1257,7 +1388,7 @@ test("кабинет работодателя: вход по initData, вака�
   let r = await (await call(dana, "POST", { action: "apps", id: 1 })).json();
   assert.equal(r.message, "Отклики отправили вам в чат с ботом");
   assert.deepEqual(await visits(), [{ chat_id: 100, opens: 1, apps: 1 }]);
-  assert.deepEqual(calls.at(-1), { method: "copyMessage", body: { chat_id: 100, from_chat_id: 100, message_id: 77 } });
+  assert.deepEqual(calls.filter((c) => c.method !== "server").at(-1), { method: "copyMessage", body: { chat_id: 100, from_chat_id: 100, message_id: 77 } });
   // Чужую вакансию не трогаем
   r = await call(dana, "POST", { action: "close", id: 3 });
   assert.equal(r.status, 400);
@@ -1335,7 +1466,7 @@ test("счёт на ТОО или ИП вместо перевода: в каб�
   const erlan = user(200, "Ерлан");
   await press(env, erlan, "postpay:2");
   const pay = sentTo(calls, 200).at(-1).body;
-  assert.deepEqual(pay.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["postpaid:2", "postinv:2", "postlater:2"]);
+  assert.deepEqual(pay.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["postpaid:2", "postinv:2", "postedit:2", "postlater:2"]);
   await press(env, erlan, "postinv:2");
   assert.match(sentTo(calls, 200).at(-1).body.text, /Счёт на вакансию №2/);
   await say(env, erlan, "ТОО Склад, почта sklad@mail.kz");
@@ -1422,7 +1553,7 @@ test("анкета работодателя: метка ссылки, должн
   assert.match(ask.text, /Нажмите кнопку или напишите свою должность/);
   assert.deepEqual(ask.reply_markup.inline_keyboard[0][0], { text: "Официант", callback_data: "jobtitle:0" });
   await press(env, boss, "jobtitle:1", 5);
-  assert.deepEqual(env.DB.get("SELECT title, step FROM jobs WHERE employer_chat = 120"), { title: "Повар", step: "company" });
+  assert.deepEqual(env.DB.get("SELECT title, step FROM jobs WHERE employer_chat = 120"), { title: "Повар", step: "salary" });
   await press(env, boss, "jobtitle:2", 5); // старая кнопка: должность уже выбрана
   assert.equal(env.DB.get("SELECT title FROM jobs WHERE employer_chat = 120").title, "Повар");
 
@@ -1573,7 +1704,7 @@ test("незаконченная вакансия: ответил после н�
   assert.equal(await nudgeDrafts(env, utc("2026-11-25T08:25:00")), 0);
   assert.equal(await nudgeDrafts(env, utc("2026-11-26T05:25:00")), 0);
   assert.equal(await nudgeDrafts(env, utc("2026-11-26T06:25:00")), 1);
-  assert.match(sentTo(calls, 140).at(-1).body.text, /«Повар», но не закончили. Осталось 4 из 7 вопросов.*Вакансия выйдет/s);
+  assert.match(sentTo(calls, 140).at(-1).body.text, /«Повар», но не закончили. Осталось 5 из 7 вопросов.*Вакансия выйдет/s);
   assert.equal(env.DB.get("SELECT nudged FROM jobs WHERE id = ?", busy).nudged, 3);
   assert.equal(empty > 0, true);
 });
@@ -1643,7 +1774,7 @@ test("нажал «Отменить» в начатой анкете: черно
   assert.equal(calls.at(-1).body.text, "Отменили. Разместить вакансию заново: /vacancy");
   const row = () => env.DB.get("SELECT id, status, step, title, cancelled_at, nudged FROM jobs WHERE employer_chat = 160");
   const { id } = row();
-  assert.deepEqual([row().status, row().step, row().title, !!row().cancelled_at], ["draft", "company", "Кассир", true]);
+  assert.deepEqual([row().status, row().step, row().title, !!row().cancelled_at], ["draft", "shift_date", "Кассир", true]);
   // Диалог закрыт: текст больше не ответ на вопрос анкеты
   assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM dialogs WHERE chat_id = 160").n, 0);
 
@@ -1660,10 +1791,11 @@ test("нажал «Отменить» в начатой анкете: черно
 
   // «Продолжить»: тот же вопрос, отметка снята, дальше обычный черновик
   await press(env, boss, `nudge:go:${id}:0`, 9);
-  assert.match(calls.at(-1).body.text, /Вопрос 3 из \d+<\/i>/);
+  assert.match(calls.at(-1).body.text, /Вопрос 3 из \d+<\/i>\nКогда смена\?/);
   assert.equal(row().cancelled_at, null);
-  await say(env, boss, "Better bread");
-  assert.equal(env.DB.get("SELECT company FROM jobs WHERE id = ?", id).company, "Better bread");
+  const tomorrow = (await import("../src/shift.js")).localDay(new Date(), 1);
+  await press(env, boss, `jobdate:${tomorrow}`, 9);
+  assert.deepEqual(env.DB.get("SELECT shift_date, step FROM jobs WHERE id = ?", id), { shift_date: tomorrow, step: "shift_start" });
   assert.equal(await nudgeStats(env), "cancelled:0:sent=1 cancelled:0:go=1");
 
   // Пустую анкету «Отменить» по-прежнему удаляет; новая анкета убирает и отменённую
@@ -1716,7 +1848,7 @@ test("быстрое размещение: текст в чат, ссылка н
   // Длинная должность на вопросе «Кого ищете?» — обычный ответ
   await say(env, hr, "Продавец-консультант в магазин строительных материалов и инструментов");
   assert.deepEqual(env.DB.get("SELECT title, step FROM jobs WHERE employer_chat = 141"),
-    { title: "Продавец-консультант в магазин строительных материалов и инструментов", step: "company" });
+    { title: "Продавец-консультант в магазин строительных материалов и инструментов", step: "salary" });
 
   // Кабинет в приложении: вставка уходит в бот, недостающее спросит чат
   const call = (body) => worker.fetch(new Request("https://bot.example/api/cabinet", {
@@ -1735,7 +1867,7 @@ test("быстрое размещение: текст в чат, ссылка н
   assert.match(ok.message, /проверьте её в чате с ботом/);
   assert.deepEqual(env.DB.get("SELECT city, title, salary, came_from, step FROM jobs WHERE employer_chat = 142"),
     { city: "karaganda", title: "Грузчик на склад", salary: "10 000 тг в день", came_from: "app", step: "company" });
-  assert.match(sentTo(calls, 142).at(-1).body.text, /Заполнил анкету[\s\S]*Как называется заведение/);
+  assert.match(sentTo(calls, 142).at(-1).body.text, /Заполнил анкету[\s\S]*как называется заведение/);
   await say(env, user(142, "Алия"), "Склад «Восток»");
   assert.match(sentTo(calls, 142).at(-1).body.text, /Проверьте вакансию/);
 });
@@ -1782,7 +1914,7 @@ test("объявление файлом или фото: сервер доста
   await send(hr, { document: { file_id: "pdf-1", file_name: "vakansiya.pdf", mime_type: "application/pdf", file_size: 50_000 } });
   assert.deepEqual(env.DB.get("SELECT city, title, salary, step FROM jobs WHERE employer_chat = 151"),
     { city: "astana", title: "Бариста", salary: "12 000 тг за смену", step: "company" });
-  assert.match(sentTo(calls, 151).at(-1).body.text, /Заполнил анкету из вашего файла[\s\S]*Как называется заведение/);
+  assert.match(sentTo(calls, 151).at(-1).body.text, /Заполнил анкету из вашего файла[\s\S]*как называется заведение/);
 
   // Старый .doc, слишком большой файл, ошибка распознавания и недоступный сервер: подсказка, анкета на месте
   const extracts = () => calls.filter((c) => c.method === "extract").length;
@@ -1837,11 +1969,11 @@ test("форма на сайте: разбор текста, черновик, �
   let r = await api("/api/cabinet", dana, { action: "save", fields: { city: "almaty", title: "Повар" }, from: "site_header" });
   assert.equal(r.state.draft.title, "Повар");
   assert.deepEqual(env.DB.get("SELECT status, step, came_from, employer_name FROM jobs"),
-    { status: "draft", step: "company", came_from: "web_site_header", employer_name: "Дана (@dana_cafe)" });
-  // Не всё заполнено: не отправляем
+    { status: "draft", step: "salary", came_from: "web_site_header", employer_name: "Дана (@dana_cafe)" });
+  // Не всё заполнено: не отправляем. Компания необязательна (с 14.12, «Частное лицо»)
   r = await api("/api/cabinet", dana, { action: "submit", fields: { city: "almaty", title: "Повар" }, tariff: "basic" });
   assert.equal(r.status, 400);
-  assert.match(r.error, /Заполните: название, зарплата/);
+  assert.match(r.error, /Заполните: зарплата$/);
   // «Без оплаты» работодателю нельзя
   const full = { city: "almaty", title: "повар", company: "кафе \"Арман\"", salary: "300000 тг", schedule: "с 9 до 21", address: "", details: "" };
   r = await api("/api/cabinet", dana, { action: "submit", fields: full, tariff: "free" });
@@ -1875,6 +2007,128 @@ test("форма на сайте: разбор текста, черновик, �
   assert.ok(r.admin && r.tariffs.post === 1000);
   r = await api("/api/cabinet", miras, { action: "submit", fields: { ...full, title: "Бариста" }, tariff: "free" });
   assert.equal(r.outcome, "pending");
+});
+
+test("та же вакансия дважды (№84 и №85, 11.12.2026): «Изменить» на оплате, вопрос о дубле, вторая оплата в карточке", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "+7 700 000 00 00, Мирас Б.", POST_PRICE: "1000", BOOST_PRICE: "4000", BOOST_DAYS: "14" };
+  const calls = [];
+  globalThis.fetch = fakeFetch(calls);
+  const admin = user(900, "Мирас");
+  await say(env, admin, "/admin");
+  const api = (auth, body) => worker.fetch(new Request("https://bot.example/api/cabinet", {
+    method: "POST",
+    headers: { Origin: "https://vacante.kz", Authorization: `tma ${auth}`, "Content-Type": "application/json" },
+    body: JSON.stringify(body) }), env, ctx).then(async (r) => ({ status: r.status, ...(await r.json()) }));
+  const aliya = initData(env.TELEGRAM_BOT_TOKEN, { id: 160, first_name: "Алия" });
+
+  // Подсказки к карточке: описание обрывается на «...», в «Компании» ФИО
+  const tidy = await worker.fetch(new Request("https://bot.example/api/post", { method: "POST", headers: { Origin: "https://vacante.kz" },
+    body: JSON.stringify({ action: "tidy", fields: { title: "Мастер ногтевого сервиса", company: "Ситкалиев А.К", details: "Маникюр и педикюр, работа с длиной..." } }) }), env, ctx)
+    .then((r) => r.json());
+  assert.deepEqual(tidy.hints, ["details_cut", "company_person"]);
+
+  // Первая вакансия ушла на оплату
+  const first = { city: "astana", title: "Мастер ногтевого сервиса", company: "Ситкалиев А.К", salary: "300000-500000", schedule: "2/2",
+    address: "ул. Сыганак, 32", details: "" };
+  let r = await api(aliya, { action: "submit", fields: first, tariff: "basic", from: "miniapp" });
+  assert.equal(r.outcome, "payment");
+  assert.equal(r.submitted, 1);
+  // Вторая с того же адреса: бот не ставит её на оплату, а спрашивает, та же ли это
+  const second = { ...first, title: "Нейл-мастер, лэшмейкер", company: "La Mama Beauty Spa", salary: "400000", schedule: "10:00–19:00" };
+  r = await api(aliya, { action: "submit", fields: second, tariff: "basic", from: "miniapp" });
+  assert.deepEqual(r.duplicate, { id: 1, title: "Мастер ногтевого сервиса", waiting: true, paid: false, replace: true });
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 2").status, "draft");
+  // «Заменить №1 этой»: первая закрыта, платить только за вторую
+  r = await api(aliya, { action: "submit", fields: second, tariff: "basic", dup: 1, from: "miniapp" });
+  assert.equal(r.outcome, "payment");
+  assert.deepEqual((await env.DB.prepare("SELECT id, status FROM jobs ORDER BY id").all()).results,
+    [{ id: 1, status: "closed" }, { id: 2, status: "payment" }]);
+
+  // «Изменить вакансию» после отправки: снова черновик под тем же номером, правка и отправка без вопроса о дубле
+  r = await api(aliya, { action: "unsubmit", id: 2 });
+  assert.equal(r.draft.id, 2);
+  assert.equal(r.draft.company, "La Mama Beauty Spa");
+  assert.deepEqual(env.DB.get("SELECT status, step, pro FROM jobs WHERE id = 2"), { status: "draft", step: null, pro: 0 });
+  assert.match(sentTo(calls, 160).at(-1).body.text, /№2 снова в черновике, номер тот же/);
+  r = await api(aliya, { action: "save", fields: { ...second, details: "Обучение за счёт салона." }, draft_id: 2, from: "miniapp" });
+  assert.equal(env.DB.get("SELECT details FROM jobs WHERE id = 2").details, "Обучение за счёт салона.");
+  r = await api(aliya, { action: "submit", fields: { ...second, details: "Обучение за счёт салона." }, tariff: "basic", draft_id: 2, from: "miniapp" });
+  assert.equal(r.outcome, "payment");
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM jobs").n, 2);
+
+  // Правда другая вакансия: «Это другая вакансия» — обе ждут оплаты
+  r = await api(aliya, { action: "submit", fields: { ...first, title: "Лэшмейкер", company: "La Mama Beauty Spa" }, tariff: "basic", from: "miniapp" });
+  assert.equal(r.duplicate.id, 2);
+  r = await api(aliya, { action: "submit", fields: { ...first, title: "Лэшмейкер", company: "La Mama Beauty Spa" }, tariff: "basic", dup: "new", from: "miniapp" });
+  assert.equal(r.outcome, "payment");
+  assert.equal(r.submitted, 3);
+
+  // «Я оплатил» на обеих: в каждой карточке модератора видна вторая оплата этого работодателя
+  await api(aliya, { action: "paid_post", id: 3 });
+  const one = sentTo(calls, 900).at(-1).body.text;
+  assert.doesNotMatch(one, /оплачивает ещё/);
+  await api(aliya, { action: "paid_post", id: 2 });
+  assert.match(sentTo(calls, 900).at(-1).body.text, /⚠️ Этот работодатель за сутки оплачивает ещё: №3 — 1 000 ₸, ждёт[\s\S]*или один на 2 000 ₸/);
+  const refreshed = calls.filter((c) => c.method === "editMessageText" && c.body.chat_id === 900).at(-1).body.text;
+  assert.match(refreshed, /Вакансия №3[\s\S]*оплачивает ещё: №2 — 1 000 ₸, ждёт/);
+  // Изменить после «Я оплатил» нельзя: перевод уже сверяют
+  r = await api(aliya, { action: "unsubmit", id: 2 });
+  assert.match(r.error, /Уже сверяем ваш перевод/);
+  // Одну подтвердили: в карточке второй это видно
+  const notice = env.DB.get("SELECT message_id FROM payment_notices WHERE payment_id = 1");
+  await press(env, admin, "pay:ok:1", notice.message_id);
+  const after = calls.filter((c) => c.method === "editMessageText" && c.body.chat_id === 900 && /Вакансия №2/.test(c.body.text)).at(-1).body.text;
+  assert.match(after, /№3 — 1 000 ₸, ✅ пришла/);
+});
+
+test("бот: «Изменить» под реквизитами и вопрос о той же вакансии в анкете", async () => {
+  const env = { ...fakeEnv(), KASPI_DETAILS: "+7 700 000 00 00, Мирас Б.", POST_PRICE: "1000" };
+  const calls = [];
+  globalThis.fetch = fakeFetch(calls);
+  const boss = user(170, "Дана");
+  const fill = async (title, messageId) => {
+    await say(env, boss, "/vacancy");
+    await press(env, boss, "jobcity:astana", messageId);
+    for (const text of [title, "300 000 ₸"]) await say(env, boss, text);
+    for (const f of ["schedule", "address", "details"]) await press(env, boss, `skip:${f}`, messageId);
+    await say(env, boss, "Кафе «Арман»");
+  };
+  await fill("Повар", 11);
+  await press(env, boss, "jobsend", 11);
+  const pay = calls.at(-1).body;
+  assert.deepEqual(pay.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["postpaid:1", "postinv:1", "postedit:1", "postlater:1"]);
+
+  // «Изменить или отменить»: та же №1 снова в предпросмотре с тарифами
+  await press(env, boss, "postedit:1", 11);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 1").status, "draft");
+  const back = sentTo(calls, 170).at(-1).body;
+  assert.match(back.text, /№1 снова в черновике[\s\S]*Проверьте вакансию/);
+  assert.equal(back.reply_markup.inline_keyboard[0][0].callback_data, "jobsend");
+  await press(env, boss, "postedit:1", 11); // второй раз: уже черновик
+  assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM jobs").n, 1);
+  await press(env, boss, "jobsend", 12);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 1").status, "payment");
+
+  // Ещё одна с тем же названием заведения: вопрос, «Заменить №1 этой»
+  await fill("Повар горячего цеха", 13);
+  await press(env, boss, "jobsend", 13);
+  const ask = calls.at(-1).body;
+  assert.match(ask.text, /Похоже, это та же вакансия, что №1 «Повар»: она ещё ждёт оплаты/);
+  assert.deepEqual(ask.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["jobrep:jobsend:1", "jobnew:jobsend", "jobcancel"]);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 2").status, "draft");
+  await press(env, boss, "jobrep:jobsend:1", 13);
+  assert.deepEqual((await env.DB.prepare("SELECT id, status FROM jobs ORDER BY id").all()).results,
+    [{ id: 1, status: "closed" }, { id: 2, status: "payment" }]);
+  assert.match(calls.at(-1).body.text, /переведите <b>1 000 ₸<\/b>[\s\S]*«№2»/);
+
+  // По №2 уже нажали «Я оплатил»: заменить нельзя, только «другая» или написать, что поправить
+  await press(env, boss, "postpaid:2", 13);
+  await fill("Повар", 14);
+  await press(env, boss, "jobsend", 14);
+  assert.match(calls.at(-1).body.text, /По №2 вы уже нажали «Я оплатил»/);
+  assert.deepEqual(calls.at(-1).body.reply_markup.inline_keyboard.map((row) => row[0].callback_data), ["jobnew:jobsend", "jobcancel"]);
+  await press(env, boss, "jobnew:jobsend", 14);
+  assert.equal(env.DB.get("SELECT status FROM jobs WHERE id = 3").status, "payment");
 });
 
 test("воронка формы размещения: шаги числами по меткам from и via, без меток открытая часть не считается", async () => {
@@ -2044,7 +2298,7 @@ test("«Разместить ещё раз»: закрытая или ушедш
 
   // В /myjobs кнопки только у закрытой и у ушедшей с сайта по сроку; одинаковые — одной, смены — нет
   await say(env, user(100, "Дана"), "/myjobs");
-  const buttons = sentTo(calls, 100).at(-1).body.reply_markup.inline_keyboard.flat().map((b) => b.callback_data);
+  const buttons = sentTo(calls, 100).at(-1).body.reply_markup.inline_keyboard.flat().map((b) => b.callback_data ?? b.url);
   assert.deepEqual(buttons.filter((d) => d.startsWith("again:")), [`again:${old}`, `again:${cookAgain}`]);
   assert.ok(buttons.includes(`close:${fresh}`));
 

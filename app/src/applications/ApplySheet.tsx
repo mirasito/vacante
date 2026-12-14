@@ -25,7 +25,7 @@ import {
   type VacancyCopy,
 } from '../server';
 import type { Colors } from '../theme';
-import type { Index, Lang } from '../types';
+import type { Index, Lang, Vacancy } from '../types';
 import { Button, Check, styles as ui } from '../ui';
 import { AskJobs } from './AskJobs';
 import { offerOnReturn } from './gate';
@@ -89,6 +89,9 @@ export function ApplySheet(props: {
   onSignedIn?(): void;
   /** Казахские названия профессий для вопроса «Где вы работали раньше?». */
   index?: Index | null;
+  /** Вакансия с hh.kz: похожие с номером прямо в объявлении для тех, у кого нет аккаунта hh (model.directAlternatives). */
+  alternatives?: Vacancy[];
+  onAlternative?(v: Vacancy): void;
 }) {
   const { c, lang, vacancy, server, preset, resume } = props;
   const t = A[lang];
@@ -155,6 +158,9 @@ export function ApplySheet(props: {
   const postUrl = vacancy.source_url ?? vacancy.url ?? '';
   const methods = methodsFor(vacancy).filter((m) => !preset?.textOnly || m === 'whatsapp' || m === 'telegram');
   const other = sourceOf(vacancy.source_url) === 'other';
+  // hh.kz: текст работодателю из окна туда не уходит, поле не показываем, честно пишем про аккаунт hh
+  const hhOnly = !preset && methods.length === 1 && methods[0] === 'hh';
+  const alternatives = hhOnly ? (props.alternatives ?? []) : [];
 
   const opened = (m: Method) => {
     if (preset) {
@@ -330,28 +336,37 @@ export function ApplySheet(props: {
 
           {step === 'choose' ? (
             <>
-              <Text style={[s.label, { color: c.ink }]}>{t.message}</Text>
-              {loading ? (
-                <View style={[s.input, s.loading, { borderColor: c.line }]}>
-                  <ActivityIndicator color={c.accent} />
-                  <Text style={{ color: c.quiet }}>{t.preparing}</Text>
+              {hhOnly ? (
+                <View style={[s.card, { backgroundColor: c.pill }]}>
+                  <Text style={[s.cardTitle, { color: c.ink }]}>{t.hhTitle}</Text>
+                  <Text style={[s.small, { color: c.ink }]}>{t.hhText}</Text>
                 </View>
               ) : (
-                <TextInput
-                  value={text}
-                  onChangeText={setText}
-                  multiline
-                  maxLength={MESSAGE_MAX}
-                  style={[s.input, { color: c.ink, borderColor: c.line, backgroundColor: c.bg }]}
-                  accessibilityLabel={t.message}
-                />
+                <>
+                  <Text style={[s.label, { color: c.ink }]}>{t.message}</Text>
+                  {loading ? (
+                    <View style={[s.input, s.loading, { borderColor: c.line }]}>
+                      <ActivityIndicator color={c.accent} />
+                      <Text style={{ color: c.quiet }}>{t.preparing}</Text>
+                    </View>
+                  ) : (
+                    <TextInput
+                      value={text}
+                      onChangeText={setText}
+                      multiline
+                      maxLength={MESSAGE_MAX}
+                      style={[s.input, { color: c.ink, borderColor: c.line, backgroundColor: c.bg }]}
+                      accessibilityLabel={t.message}
+                    />
+                  )}
+                  <Text style={[s.hint, { color: c.quiet }]}>{t.messageHint}</Text>
+                </>
               )}
-              <Text style={[s.hint, { color: c.quiet }]}>{t.messageHint}</Text>
               {message && app?.link ? (
                 <Check
                   c={c}
                   checked={withLink}
-                  label={t.withLink}
+                  label={hhOnly ? t.hhLink : t.withLink}
                   hint={`${t.withLinkHint}\n${app.link.url}`}
                   onPress={() => setWithLink((v) => !v)}
                 />
@@ -369,6 +384,29 @@ export function ApplySheet(props: {
                 ))}
                 <Button c={c} ghost small label={t.later} onPress={props.onClose} />
               </View>
+              {alternatives.length && props.onAlternative ? (
+                <View style={s.alts}>
+                  <Text style={[s.small, { color: c.ink }]}>{t.hhSimilar}</Text>
+                  {alternatives.map((v) => {
+                    const pay = i18n.pay(v, lang);
+                    return (
+                      <Pressable
+                        key={v.id}
+                        onPress={() => props.onAlternative?.(v)}
+                        accessibilityRole="button"
+                        style={[s.alt, { borderColor: c.line, backgroundColor: c.bg }]}
+                      >
+                        <Text style={[s.altTitle, { color: c.ink }]} numberOfLines={1}>
+                          {i18n.title(v, lang)}
+                        </Text>
+                        <Text style={[s.hint, { color: c.quiet }]} numberOfLines={1}>
+                          {[v.employer, pay].filter(Boolean).join(' · ')}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ) : null}
             </>
           ) : step === 'contact' ? (
             <>
@@ -522,4 +560,7 @@ const s = StyleSheet.create({
   done: { alignItems: 'center', gap: 10, paddingVertical: 12 },
   wide: { alignSelf: 'stretch' },
   notice: { borderRadius: 12, padding: 12, fontSize: 14, lineHeight: 20, overflow: 'hidden' },
+  alts: { gap: 8, marginTop: 10 },
+  alt: { borderWidth: 1, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 12, gap: 2, minHeight: 44 },
+  altTitle: { fontSize: 16, fontWeight: '700' },
 });

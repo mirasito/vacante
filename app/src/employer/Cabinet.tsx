@@ -79,6 +79,9 @@ const T = {
     credits: (n: number) => `Осталось Про в пакетах: ${n}`,
     packWaiting: 'Сверяем перевод за пакет. Напишем в чат с ботом, как только включим.',
     tariffs: 'Тарифы',
+    siteTitle: 'Кабинет на сайте',
+    siteLead: 'Сколько людей нажали «Позвонить», WhatsApp и откликнулись, по каждой вакансии за всё время, неделю и вчера. Там же «Поднять в топ».',
+    siteOpen: (name: string, many: boolean) => (many ? `Открыть: ${name}` : 'Открыть кабинет на сайте'),
     tariffBasic: (price: string) => `Базовый ${price}: сайт, приложение, подборки и канал города на 30 дней.`,
     tariffPro: (price: string, days: number) => `Про ${price} на ${days} дней: первой в городе, закреп и повтор в канале.`,
     free: 'Вы модератор каналов vacante: видите оплату, как работодатели, а без оплаты можно разместить отдельной кнопкой «🛡 Без оплаты».',
@@ -133,6 +136,9 @@ const T = {
     credits: (n: number) => `Пакеттерде қалған Про: ${n}`,
     packWaiting: 'Пакет аударымын тексеріп жатырмыз. Қосқан бойда бот чатына жазамыз.',
     tariffs: 'Тарифтер',
+    siteTitle: 'Сайттағы кабинет',
+    siteLead: 'Әр вакансия бойынша қанша адам «Қоңырау шалу», WhatsApp басты және жауап берді: барлық уақытта, аптада және кеше. Сонда «Топқа көтеру» де бар.',
+    siteOpen: (name: string, many: boolean) => (many ? `Ашу: ${name}` : 'Сайттағы кабинетті ашу'),
     tariffBasic: (price: string) => `Базалық ${price}: сайт, қосымша, іріктемелер және қала арнасы 30 күнге.`,
     tariffPro: (price: string, days: number) => `Про ${price}, ${days} күнге: қалада бірінші, арнада бекіту және қайта пост.`,
     free: 'Сіз vacante арналарының модераторысыз: төлемді жұмыс берушілер сияқты көресіз, төлемсіз «🛡 Төлемсіз» батырмасымен орналастыруға болады.',
@@ -350,6 +356,17 @@ export function Cabinet(props: { c: Colors; lang: Lang; onClose(): void; startPo
             </View>
           );
         })}
+
+        {state.site?.length ? (
+          // Один кабинет для всех работодателей: нажатия по вакансиям, отклики и «Поднять в топ» на p.vacante.kz/e/
+          <View style={[styles.card, { borderColor: c.line, backgroundColor: c.card }]}>
+            <Text style={[styles.h3, { color: c.ink }]}>📊 {t.siteTitle}</Text>
+            <Text style={[styles.small, { color: c.quiet }]}>{t.siteLead}</Text>
+            {state.site.map((s) => (
+              <Button key={s.url} c={c} small ghost label={t.siteOpen(s.name, state.site!.length > 1)} onPress={() => openUrl(s.url)} />
+            ))}
+          </View>
+        ) : null}
 
         {state.tariffs ? (
           <View style={styles.gap}>

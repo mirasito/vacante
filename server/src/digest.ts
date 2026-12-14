@@ -20,6 +20,8 @@ export interface FeedItem {
   approx?: boolean;
   posted_at: string;
   top?: boolean;
+  /** Виды контактов в исходном посте (whatsapp, phone, telegram); у вакансий с hh.kz их нет. */
+  contact?: string[];
 }
 
 export interface Picked {
@@ -96,4 +98,41 @@ export function pickNew(
   return picked.sort(
     (a, b) => Number(!!b.item.top) - Number(!!a.item.top) || near(b) - near(a) || Date.parse(b.item.posted_at) - Date.parse(a.item.posted_at),
   );
+}
+
+/** Похожие вакансии — не старше этого: работодатель с недельной вакансией тоже может молчать. */
+export const SIMILAR_DAYS = 7;
+/** Сколько похожих вакансий присылает «Работодатель молчит». */
+export const SIMILAR = 3;
+
+/** Номер прямо в посте: позвонить или написать в WhatsApp можно сразу, без hh.kz и регистрации. */
+export const hasDirectNumber = (v: FeedItem) => Array.isArray(v.contact) && v.contact.some((k) => k === "whatsapp" || k === "phone");
+
+/**
+ * Похожие на вакансию из отклика, пока работодатель молчит: те же профессии, номер прямо в посте, не старше
+ * SIMILAR_DAYS, не тот же работодатель и не те, что уже в откликах. Ближние к дому первыми, дальше с Про, дальше свежие.
+ */
+export function pickSimilar(
+  items: FeedItem[],
+  o: { roles: string[]; home: Point | null; skip: Set<string>; employer: string | null; now: number },
+): Picked[] {
+  const roles = new Set(o.roles);
+  const silent = o.employer?.trim().toLowerCase() || null;
+  const picked = items
+    .filter(
+      (v) =>
+        !o.skip.has(v.id) &&
+        hasDirectNumber(v) &&
+        o.now - Date.parse(v.posted_at) <= SIMILAR_DAYS * 86_400_000 &&
+        (!silent || v.employer?.trim().toLowerCase() !== silent) &&
+        rolesOf(v.title).some((r) => roles.has(r)),
+    )
+    .map((item) => ({ item, km: distanceTo(o.home, item) }));
+  const near = (p: Picked) => (p.km !== null && p.km <= NEAR_KM ? 1 : 0);
+  return picked
+    .sort(
+      (a, b) =>
+        near(b) - near(a) || Number(!!b.item.top) - Number(!!a.item.top) || Date.parse(b.item.posted_at) - Date.parse(a.item.posted_at),
+    )
+    .slice(0, SIMILAR);
 }

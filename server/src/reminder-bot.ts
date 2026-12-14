@@ -8,11 +8,13 @@
 import type { Ctx } from "./app.ts";
 import { ensureLink, getApplication, patchApplication, weekNumbers, type ApplicationRow, type Method, type Stage } from "./applications.ts";
 import { fetchPostContacts, POST_URL, type PostContacts } from "./contacts.ts";
-import { cityFeed, distanceTo, NEAR_KM, pickNew, SHOW, type FeedItem, type Picked } from "./digest.ts";
+import { cityFeed, distanceTo, NEAR_KM, pickNew, pickSimilar, rolesOf, SHOW, SIMILAR, type FeedItem, type Picked } from "./digest.ts";
 import type { TgCallback } from "./internal.ts";
 import type { Lang } from "./labels.ts";
 import {
+  ackDigest,
   actOn,
+  DIGEST,
   expire,
   getReminder,
   getSettings,
@@ -23,6 +25,7 @@ import {
   PER_DAY,
   planAll,
   planReminders,
+  setDigestOften,
   snoozeTime,
   turnOff,
   WINDOW,
@@ -70,6 +73,11 @@ const T = {
     answerCheck: (title: string, who: string) =>
       `❓ Работодатель ответил на отклик «${title}»${who}? Пригласили — отметьте, и Vacante напомнит о собеседовании.`,
     notYetAnswer: "Пока нет",
+    silent: (n: number, title: string, who: string) =>
+      `⏳ По отклику «${title}»${who} пока тишина? Многие отвечают через день-два. Чтобы не ждать впустую, вот ` +
+      `${n} ${plural(n, "похожая вакансия", "похожие вакансии", "похожих вакансий")} с номером прямо в объявлении: ` +
+      "нажмите, и окно отклика откроется сразу.",
+    silentInvited: "🎉 Меня уже пригласили",
     contactCheck: (how: string, title: string, who: string) =>
       `📨 Вы ${how} по вакансии «${title}»${who}. Удалось связаться с работодателем?`,
     tried: {
@@ -135,6 +143,12 @@ const T = {
     digestAll: "🃏 Все новые вакансии",
     digestMine: "📋 Откликнуться из «Мои»",
     digestOff: "🔕 Не присылать подборку",
+    digestOften: "🔔 Присылать чаще",
+    digestRare: "Присылать раз в день",
+    pause: (n: number) =>
+      `⏸ Вы не открывали последние ${n} ${plural(n, "подборку", "подборки", "подборок")} вакансий. Присылать их дальше?\n\n` +
+      "Если не ответите, подборка не придёт, пока вы сами не откроете приложение.",
+    pauseKeep: "✅ Да, присылать",
     hot: "🔥 Новая вакансия по вашей профессии:",
     hotOpen: "Посмотреть и откликнуться",
     custom: (text: string) => `🔔 ${text}`,
@@ -188,6 +202,9 @@ const T = {
     },
     pressedNo: "Хорошо, не будем.",
     pressedOff: "🔕 Такие напоминания больше не придут. Включить их снова можно в профиле.",
+    pressedOften: "🔔 Подборка будет приходить 4 раза в день: в 9, 12, 15 и 18 часов.",
+    pressedRare: "Подборка будет приходить раз в день, в 10 часов.",
+    pressedKeep: "✅ Хорошо, подборка будет приходить дальше.",
     pressedStage: (label: string) => `✓ Отмечено: ${label}.`,
     pressedWait: "✓ Хорошо, ждём ответа.",
     pressedDone: "✅ Готово.",
@@ -258,6 +275,10 @@ const T = {
     answerCheck: (title: string, who: string) =>
       `❓ «${title}»${who} өтінімі бойынша жұмыс беруші жауап берді ме? Шақырса, белгілеңіз: Vacante сұхбат туралы еске салады.`,
     notYetAnswer: "Әзірге жоқ",
+    silent: (n: number, title: string, who: string) =>
+      `⏳ «${title}»${who} өтінімі бойынша әзірге үнсіз бе? Көбі бір-екі күннен кейін жауап береді. Бекер күтпеу үшін ` +
+      `хабарландыруда нөмірі бар ${n} ұқсас бос орын: басыңыз, өтінім терезесі бірден ашылады.`,
+    silentInvited: "🎉 Мені шақырып қойды",
     contactCheck: (how: string, title: string, who: string) =>
       `📨 «${title}»${who} бос орны бойынша ${how}. Жұмыс берушімен байланыса алдыңыз ба?`,
     tried: {
@@ -319,6 +340,12 @@ const T = {
     digestAll: "🃏 Барлық жаңа бос орындар",
     digestMine: "📋 «Менікі» бөлімінен өтінім беру",
     digestOff: "🔕 Іріктемені жібермеу",
+    digestOften: "🔔 Жиірек жіберу",
+    digestRare: "Күніне бір рет жіберу",
+    pause: (n: number) =>
+      `⏸ Соңғы ${n} бос орын іріктемесін ашпадыңыз. Оларды әрі қарай жібере берейік пе?\n\n` +
+      "Жауап бермесеңіз, қосымшаны өзіңіз ашқанша іріктеме келмейді.",
+    pauseKeep: "✅ Иә, жібере беріңіз",
     hot: "🔥 Мамандығыңыз бойынша жаңа бос орын:",
     hotOpen: "Қарау және өтінім беру",
     custom: (text: string) => `🔔 ${text}`,
@@ -369,6 +396,9 @@ const T = {
     },
     pressedNo: "Жарайды, керек емес.",
     pressedOff: "🔕 Мұндай еске салғыштар енді келмейді. Оларды профильде қайта қосуға болады.",
+    pressedOften: "🔔 Іріктеме күніне 4 рет келеді: сағат 9, 12, 15 және 18-де.",
+    pressedRare: "Іріктеме күніне бір рет, сағат 10-да келеді.",
+    pressedKeep: "✅ Жарайды, іріктеме келе береді.",
     pressedStage: (label: string) => `✓ Белгіленді: ${label}.`,
     pressedWait: "✓ Жарайды, жауап күтеміз.",
     pressedDone: "✅ Дайын.",
@@ -482,6 +512,33 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
   const profile = getProfile(deps.db, r.seeker_id);
   if (!profile?.roles.length) return null;
   const db = deps.db;
+  const seeker = db.prepare("SELECT created_at, seen_at, digest_often, digest_ack_at FROM seekers WHERE id = ?").get(r.seeker_id) as
+    | { created_at: string; seen_at: string; digest_often: number; digest_ack_at: string | null }
+    | undefined;
+  if (!seeker) return null;
+  // Неоткрытые подборки: дошли после последнего входа в приложение (seen_at пишет GET /me, кнопки подборки открывают
+  // приложение) и после «Да, присылать». После DIGEST.pauseAfter таких — один вопрос вместо подборки (text = 'pause'),
+  // и до ответа или входа в приложение подборки не уходят
+  const quiet = iso(Math.max(Date.parse(seeker.seen_at) || 0, Date.parse(seeker.digest_ack_at ?? "") || 0));
+  const unopened = (
+    db
+      .prepare(
+        `SELECT COUNT(*) AS n FROM reminders WHERE seeker_id = ? AND kind = 'digest' AND id != ? AND message_id IS NOT NULL
+           AND sent_at > ? AND coalesce(text, '') != 'pause'`,
+      )
+      .get(r.seeker_id, r.id, quiet) as { n: number }
+  ).n;
+  if (unopened >= DIGEST.pauseAfter) {
+    const asked = db
+      .prepare("SELECT 1 FROM reminders WHERE seeker_id = ? AND kind = 'digest' AND text = 'pause' AND sent_at > ? AND id != ?")
+      .get(r.seeker_id, quiet, r.id);
+    if (asked) return null;
+    db.prepare("UPDATE reminders SET text = 'pause' WHERE id = ?").run(r.id);
+    return {
+      text: t.pause(DIGEST.pauseAfter),
+      keyboard: [[{ text: t.pauseKeep, callback_data: cb(r, "keep") }], [{ text: t.digestOff, callback_data: cb(r, "off") }]],
+    };
+  }
   // Новые — свежее, чем лента на момент прошлой подборки (migrations/0029_digest_feed.sql), а не время её отправки:
   // вакансия, вышедшая за полчаса до подборки, попадает в ленту позже и иначе пропала бы
   const last = (db
@@ -492,7 +549,7 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
     .get(r.seeker_id, r.id) ?? { at: null, feed_until: null }) as { at: string | null; feed_until: string | null };
   const lastSeen = last.feed_until ?? last.at;
   // Первая подборка — о том, что вышло после профиля (но не дальше суток): до него человек листал ленту сам
-  const created = Date.parse(getSeeker(db, r.seeker_id)?.created_at ?? "") || now - DAY_MS;
+  const created = Date.parse(seeker.created_at) || now - DAY_MS;
   const since = Math.max(lastSeen ? Date.parse(lastSeen) : Math.max(now - DAY_MS, created), now - 3 * DAY_MS);
   const apps = db.prepare("SELECT vacancy_id, stage, tried_at FROM applications WHERE seeker_id = ?").all(r.seeker_id) as {
     vacancy_id: string;
@@ -508,10 +565,16 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
       key: string;
     }[]
   ).map((h) => h.key.slice(HOT_KEY.length));
+  // Ушедшие в «Работодатель молчит» тоже не повторяем: в одном проходе оно идёт раньше подборки
+  const similar = (
+    db
+      .prepare("SELECT text FROM reminders WHERE seeker_id = ? AND kind = 'status_check' AND sent_at IS NOT NULL AND text LIKE ?")
+      .all(r.seeker_id, `${SIMILAR_MARK}%`) as { text: string }[]
+  ).flatMap((x) => x.text.slice(SIMILAR_MARK.length).split(","));
   let picked: Picked[] = [];
   try {
     const feed = await cityFeed(deps.fetch, deps.config.siteUrl, profile.city, profile.roles, now);
-    picked = pickNew(feed, { roles: profile.roles, since, home: profile.home, skip: new Set([...apps.map((a) => a.vacancy_id), ...hot]) });
+    picked = pickNew(feed, { roles: profile.roles, since, home: profile.home, skip: new Set([...apps.map((a) => a.vacancy_id), ...hot, ...similar]) });
     // Самая свежая вакансия ленты — граница для следующей подборки. Пишется и до отправки: берётся только у отправленных
     const newest = Math.min(now, feed.reduce((m, v) => Math.max(m, Date.parse(v.posted_at) || 0), since));
     db.prepare("UPDATE reminders SET feed_until = ? WHERE id = ?").run(new Date(newest).toISOString(), r.id);
@@ -544,8 +607,66 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
   ]);
   if (picked.length > SHOW) keyboard.push([{ text: t.digestAll, web_app: { url: start(`sdg_c_${profile.city}`) } }]);
   if (liked) keyboard.push([{ text: t.digestMine, web_app: { url: appUrl(deps, { tab: "applications", city: profile.city }) } }]);
+  // «🔔 Присылать чаще» — тем, кто открывал приложение после прошлой подборки: им подборка нужна. Кто уже получает
+  // чаще, видит «Присылать раз в день»
+  const opened = last.at !== null && Date.parse(seeker.seen_at) > Date.parse(last.at);
+  if (seeker.digest_often) keyboard.push([{ text: t.digestRare, callback_data: cb(r, "rare") }]);
+  else if (opened) keyboard.push([{ text: t.digestOften, callback_data: cb(r, "often") }]);
   keyboard.push([{ text: t.digestOff, callback_data: cb(r, "off") }]);
   return { text: lines.join("\n"), keyboard };
+}
+
+/** Отметка в reminders.text у «Работодатель молчит»: какие вакансии ушли, по ним статистика считает отклики. */
+export const SIMILAR_MARK = "similar:";
+
+/**
+ * «Работодатель молчит» через сутки после отклика: вместо вопроса «Работодатель ответил?» (на него за две недели
+ * ответили 7 из 68) три похожие вакансии с номером прямо в объявлении и кнопки сразу на окно отклика.
+ * Похожих нет или лента не открылась — null, и уходит прежний вопрос.
+ */
+async function silentMessage(deps: BotDeps, r: ReminderRow, a: ApplicationRow, t: Texts, lang: Lang, now: number): Promise<Message | null> {
+  const profile = getProfile(deps.db, r.seeker_id);
+  const city = a.city || profile?.city;
+  if (!city) return null;
+  // Сначала та же профессия, что в отклике, остальное — по профессиям из профиля: у вакансии из бота название
+  // своими словами («Продавец-консультант в бутик») и с профессиями ленты может не совпасть
+  const own = rolesOf(a.title);
+  const mine = profile?.roles ?? [];
+  const skip = new Set(
+    (deps.db.prepare("SELECT vacancy_id FROM applications WHERE seeker_id = ?").all(r.seeker_id) as { vacancy_id: string }[]).map((x) => x.vacancy_id),
+  );
+  let picked: Picked[];
+  try {
+    const feed = await cityFeed(deps.fetch, deps.config.siteUrl, city, [...new Set([...own, ...mine])], now);
+    const o = { home: city === profile?.city ? profile.home : null, employer: a.employer, now };
+    picked = pickSimilar(feed, { ...o, roles: own, skip });
+    if (picked.length < SIMILAR && mine.length) {
+      const more = pickSimilar(feed, { ...o, roles: mine, skip: new Set([...skip, ...picked.map((p) => p.item.id)]) });
+      picked = [...picked, ...more].slice(0, SIMILAR);
+    }
+  } catch (err) {
+    console.warn(`похожие ${r.id}: лента ${city}: ${err instanceof Error ? err.message : err}`);
+    return null;
+  }
+  if (!picked.length) return null;
+  deps.db.prepare("UPDATE reminders SET text = ? WHERE id = ?").run(`${SIMILAR_MARK}${picked.map((p) => p.item.id).join(",")}`, r.id);
+  const lines = picked.map(({ item, km }) =>
+    t.digestLine((lang === "kk" && item.title_kk) || item.title, item.employer, (lang === "kk" && item.pay_kk) || item.pay, km),
+  );
+  return {
+    text: `${t.silent(picked.length, titleOf(a, lang), whoOf(a))}\n\n${lines.join("\n")}`,
+    // a_ — сразу окно отклика, метка «sim» — переходы из этого сообщения в статистике приложения
+    keyboard: [
+      ...picked.map(({ item }) => [
+        {
+          text: short([(lang === "kk" && item.title_kk) || item.title, item.employer].filter(Boolean).join(" · "), 48),
+          web_app: { url: launchUrl(deps, `ssim_a_${city}_${item.id}`) },
+        },
+      ]),
+      [{ text: t.silentInvited, callback_data: cb(r, "invited") }],
+      [{ text: t.off, callback_data: cb(r, "off") }],
+    ],
+  };
 }
 
 /** Ключ «🔥 Новой вакансии»: hot:<id вакансии>, одна вакансия приходит человеку один раз. */
@@ -674,8 +795,11 @@ export async function render(deps: BotDeps, r: ReminderRow, now: number): Promis
         ],
       };
     case "status_check":
-      // Через сутки рано говорить «Тишина»: третья кнопка — «Пока нет», стадия не меняется
+      // Через сутки рано говорить «Тишина»: сначала похожие вакансии, а если их нет — вопрос, где третья кнопка
+      // «Пока нет» стадию не меняет
       if (isDay1(r)) {
+        const similar = await silentMessage(deps, r, a!, t, lang, now);
+        if (similar) return similar;
         return {
           text: t.answerCheck(titleOf(a!, lang), whoOf(a!)),
           keyboard: [
@@ -988,8 +1112,10 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
   // «Не присылать подборку» и «Не присылать такие» под «Где вы живёте?» работают и вечером, когда само напоминание закрылось.
   // На вопрос опроса можно ответить и после срока, а «Рассказать подробнее» — после ответа кнопкой
   const lateOff = (r?.kind === "digest" || r?.kind === "hot" || r?.kind === "home") && action === "off";
+  // «Чаще», «Раз в день» и «Да, присылать» под подборкой — тоже в любое время
+  const lateDigest = r?.kind === "digest" && (action === "often" || action === "rare" || action === "keep");
   const lateSurvey = r?.kind === "survey" && surveyOpen(r, now);
-  if (!r || (!isActive(r, now) && !lateOff && !lateSurvey)) {
+  if (!r || (!isActive(r, now) && !lateOff && !lateSurvey && !lateDigest)) {
     await answer(t.stale);
     if (q.message) await call("editMessageReplyMarkup", { chat_id: q.message.chat.id, message_id: q.message.message_id });
     return;
@@ -1036,6 +1162,15 @@ export async function pressReminder(deps: BotDeps, q: TgCallback, hooks: PressHo
     close("dismiss");
     await answer();
     await mark(t.pressedNotYet);
+  } else if (r.kind === "digest" && (action === "often" || action === "rare")) {
+    // Подборка остаётся как была, с кнопками вакансий: ответ — всплывающей строкой
+    setDigestOften(db, r.seeker_id, action === "often", now);
+    await answer(action === "often" ? t.pressedOften : t.pressedRare);
+  } else if (r.kind === "digest" && action === "keep") {
+    ackDigest(db, r.seeker_id, now);
+    if (isActive(r, now)) close("done");
+    await answer();
+    await mark(t.pressedKeep);
   } else if (action === "off") {
     if (isActive(r, now)) close("dismiss");
     const group = groupOf(r.kind);

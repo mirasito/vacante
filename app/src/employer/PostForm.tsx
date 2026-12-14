@@ -20,7 +20,7 @@ import { read, write } from '../storage';
 import type { Colors } from '../theme';
 import type { Lang } from '../types';
 import { Button, Chip, focusTarget, Live, Loading, ScreenTitle, spaceKey, styles as ui } from '../ui';
-import { AuthError, call, money, postApi, type ActionResult, type CabinetState, type PostFields, type PostInfo } from './api';
+import { AuthError, call, money, postApi, type ActionResult, type CabinetState, type Duplicate, type PostFields, type PostInfo } from './api';
 import { cameOf } from './came';
 import DEFAULTS from './postDefaults.json';
 import { PayBox } from './PayBox';
@@ -54,7 +54,8 @@ const T = {
     jobTitle: 'Кого ищете',
     jobTitleHint: 'Например, «Официант» или «Повар, помощник повара»',
     company: 'Заведение или компания',
-    companyHint: 'Например, кафе «Арман»',
+    companyHint: 'Например, кафе «Арман». Нанимаете для себя — оставьте пустым',
+    privatePerson: 'Частное лицо',
     salary: 'Зарплата',
     salaryHint: 'Например, 250 000 ₸ в месяц или 12 000 ₸ за смену',
     schedule: 'График',
@@ -96,9 +97,20 @@ const T = {
     payNote: 'Без оплаты вакансия не публикуется. Если не пропустим её на проверке, деньги вернём.',
     waiting: 'Спасибо! Сверяем перевод, обычно до пары часов днём. Потом проверка, обычно до часа. Напишем в Telegram.',
     waitingInvoice: 'Спасибо! Счёт пришлём в рабочее время, обычно в тот же день. Когда оплата поступит, вакансия уйдёт на проверку. Напишем в Telegram.',
+    waitingEarly: 'Спасибо! Вакансия уже на проверке, обычно это до часа. Перевод сверим позже. Напишем в Telegram, когда опубликуем.',
     pending: 'Отправили на проверку, обычно это до часа (с 8:00 до 22:00). Напишем в Telegram, когда опубликуем.',
     cabinet: 'Мои вакансии',
     another: 'Разместить ещё одну',
+    fix: 'Изменить вакансию',
+    hints: {
+      details_cut: '✂️ Описание обрывается на «…». Если скопировали только начало объявления, вставьте его целиком.',
+      company_person: '🏢 В названии компании ФИО. Кандидаты ищут заведение по названию: лучше написать его, например «Салон Арай».',
+    } as Record<string, string>,
+    dupTitle: (n: number, title: string) => `Похоже, это та же вакансия, что №${n} «${title}»`,
+    dupWaiting: (n: number) => `Она ещё ждёт оплаты. Если хотели исправить №${n}, замените её этой: платить нужно только за одну.`,
+    dupPaid: (n: number) => `По №${n} уже есть оплата. Если хотели её исправить, напишите в чат с ботом, что поменять: поправим без второй оплаты.`,
+    dupReplace: (n: number) => `Заменить №${n} этой`,
+    dupNew: 'Это другая вакансия',
     error: 'Не получилось связаться с сервером. Проверьте интернет и попробуйте ещё раз.',
     free_title: 'Бесплатно',
   },
@@ -124,7 +136,8 @@ const T = {
     jobTitle: 'Кім керек',
     jobTitleHint: 'Мысалы, «Даяшы» немесе «Аспаз, аспаз көмекшісі»',
     company: 'Мекеме немесе компания',
-    companyHint: 'Мысалы, «Арман» кафесі',
+    companyHint: 'Мысалы, «Арман» кафесі. Өзіңізге іздесеңіз — бос қалдырыңыз',
+    privatePerson: 'Жеке тұлға',
     salary: 'Жалақы',
     salaryHint: 'Мысалы, айына 250 000 ₸ немесе ауысымына 12 000 ₸',
     schedule: 'Кесте',
@@ -166,9 +179,20 @@ const T = {
     payNote: 'Төлемсіз вакансия жарияланбайды. Тексеруден өтпесе, ақшаны қайтарамыз.',
     waiting: 'Рақмет! Аударымды тексеріп жатырмыз, күндіз әдетте екі сағатқа дейін. Содан соң тексеру, әдетте бір сағатқа дейін. Telegram-ға жазамыз.',
     waitingInvoice: 'Рақмет! Шотты жұмыс уақытында, әдетте сол күні жібереміз. Төлем түскенде вакансия тексеруге кетеді. Telegram-ға жазамыз.',
+    waitingEarly: 'Рақмет! Вакансия тексеруде, әдетте бір сағатқа дейін. Аударымды кейін тексереміз. Жарияланғанда Telegram-ға жазамыз.',
     pending: 'Тексеруге жібердік, әдетте бір сағатқа дейін (8:00–22:00). Жариялағанда Telegram-ға жазамыз.',
     cabinet: 'Менің вакансияларым',
     another: 'Тағы біреуін орналастыру',
+    fix: 'Вакансияны өзгерту',
+    hints: {
+      details_cut: '✂️ Сипаттама «…» деп үзіліп тұр. Хабарландырудың басын ғана көшірсеңіз, оны толық қойыңыз.',
+      company_person: '🏢 Компания атауында аты-жөні тұр. Кандидаттар мекемені атауы бойынша іздейді: атауын жазған дұрыс, мысалы «Арай салоны».',
+    } as Record<string, string>,
+    dupTitle: (n: number, title: string) => `Бұл №${n} «${title}» вакансиясымен бірдей сияқты`,
+    dupWaiting: (n: number) => `Ол әлі төлемді күтіп тұр. №${n} түзеткіңіз келсе, оны осымен ауыстырыңыз: тек біреуіне төлейсіз.`,
+    dupPaid: (n: number) => `№${n} бойынша төлем бар. Оны түзеткіңіз келсе, ботпен чатқа не өзгерту керегін жазыңыз: қайта төлемсіз түзетеміз.`,
+    dupReplace: (n: number) => `№${n} осымен ауыстыру`,
+    dupNew: 'Бұл басқа вакансия',
     error: 'Серверге қосылу мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.',
     free_title: 'Тегін',
   },
@@ -181,8 +205,9 @@ const DETAILS_MAX = 4096;
 const DETAILS_SHORT = 1000;
 const FILE_ACCEPT = 'image/*,.pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain';
 
-const FIELD_ORDER: (keyof PostFields)[] = ['title', 'company', 'salary', 'schedule', 'address', 'details'];
-const REQUIRED: (keyof PostFields)[] = ['city', 'title', 'company', 'salary'];
+// «Компания» последней и необязательной, как в боте (разбор UX 14.12: на ней бросали анкету); пусто — «Частное лицо»
+const FIELD_ORDER: (keyof PostFields)[] = ['title', 'salary', 'schedule', 'address', 'details', 'company'];
+const REQUIRED: (keyof PostFields)[] = ['city', 'title', 'salary'];
 
 export function PostForm(props: {
   c: Colors;
@@ -211,7 +236,11 @@ export function PostForm(props: {
   const [tariff, setTariff] = useState<Tariff>('basic');
   const [askLogin, setAskLogin] = useState(false);
   const [result, setResult] = useState<ActionResult | null>(null);
-  const [paidSent, setPaidSent] = useState<'' | 'kaspi' | 'invoice'>('');
+  const [paidSent, setPaidSent] = useState<'' | 'kaspi' | 'invoice' | 'early'>('');
+  // Подсказки к карточке (bot/src/tidy.js tidyHints), «Похоже, это та же вакансия» и черновик, возвращённый с оплаты
+  const [hints, setHints] = useState<string[]>([]);
+  const [dup, setDup] = useState<Duplicate | null>(null);
+  const [draftId, setDraftId] = useState(0);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const title = useRef<ComponentRef<typeof Text>>(null);
   const cityGroup = useRef<ComponentRef<typeof View>>(null);
@@ -253,12 +282,12 @@ export function PostForm(props: {
     setSaved(t.savedHere);
     if (!authed || !Object.values(fields).some(Boolean)) return;
     const timer = setTimeout(() => {
-      call({ action: 'save', fields, ...came })
+      call({ action: 'save', fields, ...(draftId ? { draft_id: draftId } : {}), ...came })
         .then(() => setSaved(t.saved))
         .catch(() => undefined);
     }, 2000);
     return () => clearTimeout(timer);
-  }, [fields, loaded, authed, step, t, came]);
+  }, [fields, loaded, authed, step, t, came, draftId]);
 
   const set = (field: keyof PostFields, value: string) => setFields((f) => ({ ...f, [field]: value }));
   const labels: Record<keyof PostFields, string> = {
@@ -344,9 +373,11 @@ export function PostForm(props: {
     setBusy('check');
     setNote(null);
     try {
-      const r = await postApi<{ fields: Partial<PostFields>; changed_names: string[] }>(came, { action: 'tidy', fields });
+      const r = await postApi<{ fields: Partial<PostFields>; changed_names: string[]; hints?: string[] }>(came, { action: 'tidy', fields });
       if (r.fields) setFields((f) => ({ ...f, ...r.fields }));
       setTidied(r.changed_names?.length ? t.tidied(r.changed_names.join(', ')) : '');
+      setHints(r.hints ?? []);
+      setDup(null);
       setStep('check');
       top();
     } catch {
@@ -356,7 +387,8 @@ export function PostForm(props: {
     }
   };
 
-  const submit = useCallback(async () => {
+  // choice — ответ на «Похоже, это та же вакансия»: new (другая) или номер старой (заменить её этой)
+  const submit = useCallback(async (choice?: 'new' | number) => {
     if (!authHeader()) {
       setAskLogin(true);
       return;
@@ -364,12 +396,19 @@ export function PostForm(props: {
     setBusy('submit');
     setNote(null);
     try {
-      const r = await call({ action: 'submit', fields, tariff, ...came });
+      const answer = choice === 'new' || typeof choice === 'number' ? { dup: choice } : {};
+      const r = await call({ action: 'submit', fields, tariff, ...answer, ...(draftId ? { draft_id: draftId } : {}), ...came });
       props.onState(r);
+      if (r.duplicate) {
+        setDup(r.duplicate);
+        return;
+      }
       if (r.error) {
         setNote({ text: r.error, error: true });
         return;
       }
+      setDup(null);
+      setDraftId(0);
       setResult(r);
       setStep('done');
       write(LOCAL, null);
@@ -380,7 +419,33 @@ export function PostForm(props: {
     } finally {
       setBusy('');
     }
-  }, [fields, tariff, props, t, came]);
+  }, [fields, tariff, props, t, came, draftId]);
+
+  // «Изменить вакансию» после отправки: пока не нажали «Я оплатил», она снова черновик под тем же номером
+  const fix = async () => {
+    if (!result?.submitted) return;
+    setBusy('fix');
+    setNote(null);
+    try {
+      const r = await call({ action: 'unsubmit', id: result.submitted });
+      props.onState(r);
+      if (r.error || !r.draft) {
+        setNote({ text: r.error || t.error, error: true });
+        return;
+      }
+      const { id, ...back } = r.draft;
+      setFields({ ...EMPTY, ...back });
+      setDraftId(id);
+      setResult(null);
+      setPaidSent('');
+      setStep('form');
+      top();
+    } catch {
+      setNote({ text: t.error, error: true });
+    } finally {
+      setBusy('');
+    }
+  };
 
   const paid = async () => {
     if (!result?.submitted) return;
@@ -389,7 +454,7 @@ export function PostForm(props: {
       const r = await call({ action: 'paid_post', id: result.submitted });
       props.onState(r);
       if (r.error) setNote({ text: r.error, error: true });
-      else setPaidSent('kaspi');
+      else setPaidSent(r.early ? 'early' : 'kaspi');
     } catch {
       setNote({ text: t.error, error: true });
     } finally {
@@ -604,7 +669,7 @@ export function PostForm(props: {
         <Text style={[s.sec, { color: c.quiet }]}>{t.checkTitle}</Text>
         <View style={[s.card, { borderColor: c.line, backgroundColor: c.card }]}>
           <Text style={[s.cardTitle, { color: c.ink }]}>{fields.title}</Text>
-          <Text style={[s.cardCompany, { color: c.accent }]}>{fields.company}</Text>
+          <Text style={[s.cardCompany, { color: c.accent }]}>{fields.company.trim() || t.privatePerson}</Text>
           <Text style={[s.small, { color: c.quiet }]}>📍 {[cityName, fields.address].filter(Boolean).join(', ')}</Text>
           <Text style={[s.strong, { color: c.ink }]}>💰 {fields.salary}</Text>
           {fields.schedule ? <Text style={[s.small, { color: c.ink }]}>🕒 {fields.schedule}</Text> : null}
@@ -615,6 +680,13 @@ export function PostForm(props: {
         </View>
         {(fields.details || '').length > DETAILS_SHORT ? <Text style={[s.small, { color: c.quiet }]}>✂️ {t.detailsLong}</Text> : null}
         {tidied ? <Text style={[s.small, { color: c.quiet }]}>{tidied}</Text> : null}
+        {hints.map((h) =>
+          t.hints[h] ? (
+            <View key={h} style={[s.note, { backgroundColor: c.soft }]}>
+              <Text style={[s.small, { color: c.ink }]}>{t.hints[h]}</Text>
+            </View>
+          ) : null,
+        )}
 
         {options.length ? (
           <>
@@ -648,7 +720,16 @@ export function PostForm(props: {
           </>
         ) : null}
         {noteBox}
-        {askLogin && !authHeader() ? (
+        {dup ? (
+          <View style={[s.paste, { borderColor: c.accent, backgroundColor: c.soft }]} role="alert">
+            <Text style={[s.h3, { color: c.ink }]}>⚠️ {t.dupTitle(dup.id, dup.title)}</Text>
+            <Text style={[s.text, { color: c.ink }]}>{dup.replace ? t.dupWaiting(dup.id) : t.dupPaid(dup.id)}</Text>
+            {dup.replace ? (
+              <Button c={c} label={`🔄 ${t.dupReplace(dup.id)}`} busy={busy === 'submit'} onPress={() => submit(dup.id)} />
+            ) : null}
+            <Button c={c} ghost label={t.dupNew} busy={busy === 'submit'} onPress={() => submit('new')} />
+          </View>
+        ) : askLogin && !authHeader() ? (
           <View style={[s.paste, { borderColor: c.brand, backgroundColor: c.soft }]}>
             {/* Блок входа встаёт на место кнопки «Отправить»: фокус на его заголовок, а не в body */}
             <ScreenTitle level={2} style={[s.h3, { color: c.ink }]}>
@@ -667,7 +748,7 @@ export function PostForm(props: {
             />
           </View>
         ) : (
-          <Button c={c} label={price ? t.send(money(price)) : t.sendFree} busy={busy === 'submit'} onPress={submit} />
+          <Button c={c} label={price ? t.send(money(price)) : t.sendFree} busy={busy === 'submit'} onPress={() => submit()} />
         )}
         {price ? <Text style={[s.small, s.center, { color: c.quiet }]}>{t.payNote}</Text> : null}
       </View>
@@ -681,7 +762,7 @@ export function PostForm(props: {
         {result?.outcome === 'payment' && kaspi ? (
           paidSent || job?.pay?.waiting ? (
             <View style={[s.note, { backgroundColor: c.okBg }]}>
-              <Text style={[s.text, { color: c.okInk }]}>{paidSent === 'invoice' || job?.pay?.invoice ? t.waitingInvoice : t.waiting}</Text>
+              <Text style={[s.text, { color: c.okInk }]}>{paidSent === 'early' ? t.waitingEarly : paidSent === 'invoice' || job?.pay?.invoice ? t.waitingInvoice : t.waiting}</Text>
             </View>
           ) : (
             <>
@@ -698,6 +779,7 @@ export function PostForm(props: {
                 onInvoice={invoice}
               />
               <Text style={[s.small, { color: c.quiet }]}>{t.payNote}</Text>
+              <Button c={c} ghost label={`✏️ ${t.fix}`} busy={busy === 'fix'} onPress={fix} />
             </>
           )
         ) : (

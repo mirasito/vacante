@@ -50,6 +50,17 @@
   <a class="apply second" href="{{ url }}"{% if kind %} data-kind="{{ kind }}" data-id="{{ v.id }}"{% endif %} rel="nofollow">{{ t("📋 Следить за откликом в приложении") | iconize }}</a>
   {% endfor %}
   <p class="direct">{% if v.source == "olx" %}{{ t("Откликаются на OLX: там чат с работодателем. В приложении Vacante отклик можно отметить, а оно напомнит о следующем шаге.") }}{% else %}{{ t("Откликаются на hh.kz, с резюме на hh.kz. В приложении Vacante отклик можно отметить, а оно напомнит о следующем шаге.") }}{% endif %}</p>
+  {# Нет аккаунта hh.kz: похожие с номером прямо в посте (build.direct_alternatives) #}
+  {% if direct_alts %}
+  <div class="direct-alts">
+    <p>{{ t("Нет аккаунта hh.kz? Похожие вакансии с номером прямо в объявлении: откликнуться можно сразу в WhatsApp или звонком.") }}</p>
+    <ul class="similar-list">
+    {% for o in direct_alts %}
+    <li><a href="{{ home }}/v/{{ o.id }}/">{{ title(o) }}</a>{% if o.employer %} · {{ o.employer }}{% endif %}{% set s = salary_label(o) %}{% if s %} · <b>{{ s }}</b>{% endif %}</li>
+    {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
   {% else %}
   {# Главные кнопки сразу ведут к работодателю: WhatsApp с готовым текстом, звонок или Telegram (через сервер,
      где хранятся номера). Если контактов в посте нет — отклик в приложении. Оригинал остаётся второй ссылкой #}
@@ -79,6 +90,11 @@
   {% endif %}
   {% if v.source != "bot" %}
   <p class="source">{{ t("Источник:") }} <a href="{{ v.source_url }}" data-kind="{{ source_kind }}" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ v.source_url }}</a></p>
+  {# Работодатель нашёл свою вакансию (страница «Работодателям», «Ваша вакансия уже у нас?»): «Про» через менеджера.
+     Платят за подъём, доступа к откликам это не даёт, поэтому проверять, чья вакансия, не нужно #}
+  {% if not top(v) and not v.shift_date %}
+  <p class="own">{{ t("Это ваша вакансия?") }} <a href="https://t.me/manager_vacante?text={{ (t("Хочу поднять в топ вакансию") ~ " " ~ base_url ~ "/v/" ~ v.id ~ "/") | urlencode }}" rel="nofollow noopener" target="_blank">{{ t("Поднять в топ") }}</a>: {{ t("первой в списке города с пометкой «Срочно» и закреплённый пост в канале.") }}</p>
+  {% endif %}
   {% endif %}
 </article>
 {% if similar %}

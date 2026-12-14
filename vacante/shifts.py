@@ -7,6 +7,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime, timedelta
 
 from vacante.localtime import LOCAL
@@ -54,14 +55,62 @@ def is_shift(v: Vacancy) -> bool:
     return kind(v) is not None
 
 
+# График «5/2», «6/1», «7/0»: дни работы / дни отдыха
+_PATTERN = re.compile(r"(\d)\s*/\s*(\d)")
+
+
+def full_week(v: Vacancy) -> bool:
+    """Обычная работа на всю неделю, хоть и с оплатой за смену: в графике только 5/2, 6/1, 7/0 и похожие (или
+    «полный день»). «6/1, 5/2, 4/4 и др.» с hh.kz — нет: там есть и сменный график. Подработка — никогда."""
+    if kind(v) in ("slot", "part"):
+        return False
+    schedule = (v.schedule or "").lower()
+    if "полный день" in schedule:
+        return True
+    pairs = [(int(w), int(r)) for w, r in _PATTERN.findall(schedule)]
+    return bool(pairs) and all(w >= 5 and w + r == 7 for w, r in pairs)
+
+
+def tier(v: Vacancy) -> int:
+    """Порядок в разделе «Смены» (разбор UX 14.12: из ChatGPT приходят за подработкой, а первыми стояли 5/2 и 6/1
+    с пересчётом «₸/день»): 0 — смена на день, 1 — подработка и почасовая, 2 — оплата за смену или каждый день
+    при сменном графике, 3 — полная неделя с оплатой за смену."""
+    k = kind(v)
+    if k == "slot":
+        return 0
+    if k in ("part", "hour"):
+        return 1
+    return 3 if full_week(v) else 2
+
+
 def ordered(items: list[Vacancy]) -> list[Vacancy]:
-    """Список раздела: смены на конкретный день первыми, ближайшие раньше, дальше как было («🔥 Срочно», новизна)."""
-    return sorted(items, key=lambda v: (v.shift_date is None, v.shift_date or ""))
+    """Список раздела: смены на конкретный день первыми (ближайшие раньше), дальше подработка, сменный график,
+    полная неделя в конце (tier); внутри — как было («🔥 Срочно», новизна)."""
+    return sorted(items, key=lambda v: (tier(v), v.shift_date or ""))
 
 
-def perks(v: Vacancy) -> list[str]:
-    """Условия вакансии вместе с «Смены и подработка»: по ним фильтр сайта и подписки бота."""
-    return [*v.perks, SHIFT] if is_shift(v) else v.perks
+# Фильтр «Сегодня–завтра» на страницах раздела: смена на эти дни или в объявлении прямо «на сегодня», «на завтра»
+SOON = "Сегодня или завтра"
+_SOON_TEXT = re.compile(
+    r"(?i)(?:\bна|\bв)\s+(?:сегодня|завтра)\b|(?:выход|выйти|приступ\w*|начать)\s+(?:с\s+)?(?:сегодня|завтра)\b"
+    r"|\b(?:сегодня|завтра)\s+(?:нужн|требу|выход)|в\s+день\s+обращения"
+)
+
+
+def soon(v: Vacancy, today: date) -> bool:
+    """Можно выйти сегодня или завтра: смена от работодателя на эти дни или так сказано в объявлении о подработке."""
+    if v.shift_date:
+        return v.shift_date in (today.isoformat(), (today + timedelta(days=1)).isoformat())
+    return is_shift(v) and bool(_SOON_TEXT.search(v.text or ""))
+
+
+def perks(v: Vacancy, today: date | None = None) -> list[str]:
+    """Условия вакансии вместе с «Смены и подработка»: по ним фильтр сайта и подписки бота. С today — ещё
+    «Сегодня или завтра» для фильтра раздела на сайте (в подписку бота не идёт)."""
+    out = [*v.perks, SHIFT] if is_shift(v) else list(v.perks)
+    if today is not None and soon(v, today):
+        out.append(SOON)
+    return out
 
 
 def upcoming(vacancies: list[Vacancy], now: datetime, hours: int = 36, days: int = 1) -> list[Vacancy]:

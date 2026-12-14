@@ -280,7 +280,8 @@ WHERE r.seeker_id NOT IN (SELECT id FROM testers) AND r.due_at >= (SELECT cut FR
 GROUP BY 1, 2, 3 ORDER BY 1, 4 DESC;
 
 -- Не доставлено: Telegram ответил 403/400 (бот заблокирован или не запущен), reminder-bot.ts отмечает отправленным без message_id.
--- С 07.12 подборка до четырёх раз в день и «Где вы живёте?» раз в день: по этой таблице видно, не стали ли чаще блокировать бота
+-- 07–13.12 подборка шла до четырёх раз в день и «Где вы живёте?» раз в день, с 14.12 подборка раз в день, а дом бот не спрашивает:
+-- по этой таблице видно, стали ли реже блокировать бота
 SELECT '--- напоминания соискателям по дням (время Казахстана, 14 дней): ушло в бот / не доставлено / людей, кому не доставлено ---' AS '';
 SELECT date(r.sent_at, '+5 hours') AS day, r.kind, COUNT(*) AS sent, SUM(r.message_id IS NULL) AS undelivered,
   COUNT(DISTINCT CASE WHEN r.message_id IS NULL THEN r.seeker_id END) AS people_undelivered
@@ -288,6 +289,15 @@ FROM reminders r
 WHERE r.seeker_id NOT IN (SELECT id FROM testers) AND r.sent_at >= (SELECT cut FROM t)
   AND r.sent_at >= strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-14 days')
 GROUP BY 1, 2 ORDER BY 1, 2;
+
+-- С 14.12 подборка раз в день, «🔔 Присылать чаще» — 4 раза, после пяти неоткрытых — вопрос «Присылать дальше?»
+-- (reminders.text = 'pause'). Сколько людей выбрали «чаще», сколько вопросов ушло и сколько ответили «Да»
+SELECT '--- подборка: «чаще», вопрос после 5 неоткрытых, «Да, присылать» ---' AS '';
+SELECT 'получают 4 раза в день' AS what, COUNT(*) AS n FROM seekers WHERE digest_often = 1 AND id NOT IN (SELECT id FROM testers)
+UNION ALL SELECT 'вопрос «Присылать дальше?» ушёл', COUNT(*) FROM reminders
+  WHERE kind = 'digest' AND text = 'pause' AND message_id IS NOT NULL AND sent_at >= (SELECT cut FROM t) AND seeker_id NOT IN (SELECT id FROM testers)
+UNION ALL SELECT 'ответили «Да, присылать»', COUNT(*) FROM seekers
+  WHERE digest_ack_at >= (SELECT cut FROM t) AND id NOT IN (SELECT id FROM testers);
 
 -- Блокировки бота людьми с профилем, за всё время (разбор 07.12). По каждому человеку: доставлялось ли ему
 -- хоть что-то и когда бот впервые не смог написать после последней доставки. Только числа, без id.

@@ -23,7 +23,8 @@ export type Feature =
   | 'map_open'
   | 'filters'
   | 'near'
-  | 'apply';
+  | 'apply'
+  | 'similar';
 
 type Stored = Partial<Record<Feature, Opens>>;
 type Pending = { n: number; first?: boolean; gap?: number; next?: Opens };

@@ -45,7 +45,7 @@ import {
   type Link,
   type Video,
 } from "./seekers.ts";
-import { dateTimeLabel, DAY_MS, fromLocal, localDay, toLocalInput } from "./time.ts";
+import { dateTimeLabel, DAY_MS, dayWord, fromLocal, localDay, localDayStart, localHour, timeLabel, toLocalInput } from "./time.ts";
 import { duration, fileReply } from "./video.ts";
 import {
   addMessage,
@@ -92,8 +92,9 @@ const T = {
     jobs: "Опыт работы",
     skills: "Умеет",
     contact: "Связаться",
-    showPhone: "Показать телефон",
     call: "Позвонить",
+    callTitle: "Звонок кандидату",
+    back: "Вернуться к профилю",
     noPhone: "Кандидат не оставил телефон. Ответьте ему в том чате, откуда пришла ссылка.",
     hello: (name: string) => `Здравствуйте, ${name}! Увидели ваш профиль в Vacante.`,
     gone: "Ссылка больше не работает",
@@ -102,8 +103,8 @@ const T = {
     aboutText:
       "Vacante — бесплатный сервис поиска работы в Казахстане. Кандидаты откликаются на вакансии со своим профилем: опыт, график, зарплата и короткое видео. Вам не нужно ничего устанавливать: профиль открывается по ссылке.",
     // С 27.11 бесплатного размещения нет (тарифы от 1 000 ₸, vacante-monetization)
-    post: "Получать таких кандидатов — разместить вакансию",
-    postNote: "Вакансию заполняете в Telegram-боте за пару минут, размещение от 1 000 ₸. Отклики приходят вам в Telegram.",
+    post: "Получать отклики в Telegram",
+    postNote: "Разместите вакансию в Telegram-боте за пару минут, от 1 000 ₸: отклики с профилями, как этот, будут приходить вам в Telegram.",
     updated: "Профиль обновлён",
     other: "Қазақша",
     watch: "▶ Смотреть кружок",
@@ -119,6 +120,7 @@ const T = {
     badDate: "Проверьте дату: она уже прошла или слишком далеко.",
     slots: "Кандидату удобно",
     slot: (when: string) => `Пригласить: ${when}`,
+    quick: "Пригласить в одно касание",
     orOther: "Или своё время",
     cancelled: "Кандидат предупредил, что не сможет прийти. Предложите другое время.",
     attendTitle: "Кандидат пришёл на собеседование?",
@@ -154,8 +156,9 @@ const T = {
     jobs: "Жұмыс тәжірибесі",
     skills: "Қолынан келеді",
     contact: "Байланысу",
-    showPhone: "Телефонды көрсету",
     call: "Қоңырау шалу",
+    callTitle: "Үміткерге қоңырау",
+    back: "Профильге оралу",
     noPhone: "Үміткер телефон қалдырмаған. Сілтеме келген чатта жауап беріңіз.",
     hello: (name: string) => `Сәлеметсіз бе, ${name}! Vacante-де профиліңізді көрдік.`,
     gone: "Сілтеме енді жұмыс істемейді",
@@ -163,8 +166,8 @@ const T = {
     aboutTitle: "Vacante деген не",
     aboutText:
       "Vacante — Қазақстандағы тегін жұмыс іздеу сервисі. Үміткерлер бос орындарға өз профилімен өтінім береді: тәжірибе, кесте, жалақы және қысқа бейне. Ештеңе орнатудың қажеті жоқ: профиль сілтеме арқылы ашылады.",
-    post: "Осындай үміткерлерді алу — бос орынды орналастыру",
-    postNote: "Бос орынды Telegram-ботта бірнеше минутта толтырасыз, орналастыру 1 000 ₸-ден. Өтінімдер сізге Telegram-ға келеді.",
+    post: "Өтінімдерді Telegram-да алу",
+    postNote: "Бос орынды Telegram-ботта бірнеше минутта орналастырыңыз, 1 000 ₸-ден: осындай профильді өтінімдер сізге Telegram-ға келеді.",
     updated: "Профиль жаңартылды",
     other: "Русский",
     watch: "▶ Бейнехабарды көру",
@@ -180,6 +183,7 @@ const T = {
     badDate: "Күнін тексеріңіз: ол өтіп кеткен немесе тым алыс.",
     slots: "Үміткерге ыңғайлы",
     slot: (when: string) => `Шақыру: ${when}`,
+    quick: "Бір басумен шақыру",
     orOther: "Немесе басқа уақыт",
     cancelled: "Үміткер келе алмайтынын ескертті. Басқа уақыт ұсыныңыз.",
     attendTitle: "Үміткер сұхбатқа келді ме?",
@@ -231,6 +235,8 @@ h2{font-size:13px;font-weight:400;color:var(--quiet);margin:16px 0 6px}
 .contact{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
 .btn{flex:1 1 auto;display:block;text-align:center;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;padding:14px 16px;border-radius:14px;border:0;font-size:16px}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.big{font-size:18px;padding:16px;flex:1 1 40%}.btn.wa{background:#1f9d57;color:#fff}
+.contact.top{margin:0 0 16px}
 .phone{font-size:22px;font-weight:800;width:100%;margin:4px 0}
 .note{color:var(--quiet);font-size:14px}
 .us{margin-top:12px}.us h2{font-size:18px;font-weight:700;color:var(--ink);margin:0 0 6px}.us p{margin:0 0 12px}.us .note{margin:10px 0 0}
@@ -294,7 +300,7 @@ ${image.width && image.height ? html`<meta property="og:image:width" content="${
 `;
 }
 
-function page(lang: Lang, body: Html, other?: string, preview: Preview = {}): string {
+function page(lang: Lang, body: Html, other?: string, preview: Preview = {}, head: Html | "" = ""): string {
   const t = T[lang];
   return html`<!doctype html>
 <html lang="${lang}">
@@ -306,7 +312,7 @@ function page(lang: Lang, body: Html, other?: string, preview: Preview = {}): st
 <meta property="og:title" content="${preview.title ?? t.title}">
 <meta property="og:description" content="${preview.text ?? t.previewText}">
 <meta property="og:site_name" content="Vacante">
-${mediaMeta(preview)}<style>${STYLE}</style>
+${mediaMeta(preview)}${head}<style>${STYLE}</style>
 </head>
 <body><main>
 <header><a class="logo" href="https://vacante.kz" aria-label="vacante.kz">${LOGO.dark && LOGO.light ? html`<img class="on-light" src="${LOGO.dark}" alt="вакантэ"><img class="on-dark" src="${LOGO.light}" alt="">` : "vacante"}</a>${other ? html`<a class="lang" href="${other}">${t.other}</a>` : ""}</header>
@@ -362,14 +368,13 @@ function profileBody(
     [t.languages, p.languages.length ? languagesLabel(p, lang) : null],
     [t.documents, driver],
   ];
-  const phoneUrl = `/${link.code}?phone=1${lang === "kk" ? "&lang=kk" : ""}#contact`;
-  const wa = p.phone ? `https://wa.me/${p.phone.slice(1)}?text=${encodeURIComponent(t.hello(p.name))}` : "";
+  // Большие «Позвонить» и «WhatsApp» сразу под именем (разбор UX 14.12: раньше сначала «Показать телефон» внизу).
+  // Ведут через сервер: он отмечает, что работодатель взял номер, и считает нажатия (/:code/call, /:code/wa).
+  // ?phone=1 из старых ссылок по-прежнему показывает номер
+  const q = lang === "kk" ? "?lang=kk" : "";
   const contact = !p.phone
     ? html`<p class="note">${t.noPhone}</p>`
-    : showPhone
-      ? html`<p class="phone">${phoneLabel(p.phone)}</p>
-<a class="btn" href="tel:${p.phone}">${t.call}</a><a class="btn ghost" href="${wa}">WhatsApp</a>`
-      : html`<a class="btn" href="${phoneUrl}" rel="nofollow">${t.showPhone}</a>`;
+    : html`${showPhone ? html`<p class="phone">${phoneLabel(p.phone)}</p>` : ""}<a class="btn big" href="/${link.code}/call${q}" rel="nofollow">📞 ${t.call}</a><a class="btn big wa" href="/${link.code}/wa${q}" rel="nofollow">💬 WhatsApp</a>`;
   return html`<section class="card">
 <p class="kicker">${application ? t.forVacancy(application.title) : t.candidate}</p>
 ${video?.file ? circle(link.code, video, t.watch) : ""}
@@ -380,6 +385,7 @@ ${video?.file ? circle(link.code, video, t.watch) : ""}
   }
 <div><h1>${p.name}</h1><p class="lead">${p.roles.join(" · ")}</p><p class="place">${place}</p></div></div>
 ${tags.some(Boolean) ? html`<div class="tags">${tags}</div>` : ""}
+<div class="contact top" id="contact">${contact}</div>
 ${p.jobs.length ? html`<h2>${t.jobs}</h2>
 <ul class="jobs">${p.jobs.map((j) => html`<li><b>${j.role}</b><span>${j.place} · ${jobTermLabel(j.term, lang)}</span></li>`)}</ul>` : ""}
 ${p.skills.length ? html`<h2>${t.skills}</h2>
@@ -388,7 +394,6 @@ ${facts.some(([, value]) => value) ? html`<dl class="facts">
 ${facts.map(([label, value]) => (value ? html`<div><dt>${label}</dt><dd>${value}</dd></div>` : ""))}
 </dl>` : ""}
 ${p.about ? html`<h2>${t.about}</h2><p class="about">${p.about}</p>` : ""}
-<div class="contact" id="contact">${contact}</div>
 ${application?.answer ?? ""}
 <p class="note">${t.updated}: ${updatedAt.slice(0, 10).split("-").reverse().join(".")}</p>
 </section>
@@ -407,6 +412,23 @@ ${application?.answer ?? ""}
 function circle(code: string, video: Video, watch: string): Html {
   return html`<a class="circle" href="/${code}/video.mp4">${video.poster ? html`<img src="/${code}/poster.jpg" alt="">` : ""}<span class="play">${watch} · ${duration(video.duration)}</span></a>`;
 }
+
+const HOUR_MS = 3_600_000;
+
+/**
+ * «Пригласить в одно касание», когда кандидат не назвал удобное время: сегодня через пару часов (если это между
+ * 10:00 и 18:00 по Казахстану), завтра в 11:00 и в 15:00. Не больше трёх.
+ */
+export function quickTimes(now: number): string[] {
+  const today = localDayStart(now);
+  const soon = localHour(now) + 2;
+  const out = soon >= 10 && soon <= 18 ? [today + soon * HOUR_MS] : [];
+  out.push(today + DAY_MS + 11 * HOUR_MS, today + DAY_MS + 15 * HOUR_MS);
+  return out.slice(0, 3).map(iso);
+}
+
+/** Время приглашения кнопкой: удобное кандидату или быстрое — не в прошлом (час запаса) и не дальше трёх месяцев. */
+const inviteTime = (ms: number, now: number) => Number.isFinite(ms) && ms >= now - HOUR_MS && ms <= now + 90 * DAY_MS;
 
 /**
  * Ответ работодателя без скриптов: обычная форма с полем даты и двумя кнопками.
@@ -428,8 +450,10 @@ function answerBlock(code: string, app: ApplicationRow, last: { stage: string } 
 <p class="kicker">${done ? t.answerAgain : t.answerTitle}</p>
 ${app.cancelled_at && !app.interview_at ? html`<p class="done">${t.cancelled}</p>` : ""}
 ${error ? html`<p class="error">${t.badDate}</p>` : ""}
-${slots.length ? html`<p class="note">${t.slots}</p><div class="slots">${slots.map((s) => html`<button class="btn ghost" name="slot" value="${s}">${t.slot(dateTimeLabel(Date.parse(s), lang))}</button>`)}</div>` : ""}
-<label class="field"><span>${slots.length ? t.orOther : t.when}</span><input type="datetime-local" name="at" value="${value}" min="${toLocalInput(now)}" max="${toLocalInput(now + 90 * DAY_MS)}"></label>
+${slots.length
+    ? html`<p class="note">${t.slots}</p><div class="slots">${slots.map((s) => html`<button class="btn ghost" name="slot" value="${s}">${t.slot(dateTimeLabel(Date.parse(s), lang))}</button>`)}</div>`
+    : html`<p class="note">${t.quick}</p><div class="slots">${quickTimes(now).map((s) => html`<button class="btn ghost" name="slot" value="${s}">${t.slot(`${dayWord(Date.parse(s), now, lang)}, ${timeLabel(Date.parse(s))}`)}</button>`)}</div>`}
+<label class="field"><span>${t.orOther}</span><input type="datetime-local" name="at" value="${value}" min="${toLocalInput(now)}" max="${toLocalInput(now + 90 * DAY_MS)}"></label>
 <div class="contact"><button class="btn" name="answer" value="invite">${t.invite}</button><button class="btn ghost" name="answer" value="reject">${t.reject}</button></div>
 <p class="note">${t.answerNote}</p>
 </form>`;
@@ -529,6 +553,69 @@ export function pageRoutes(ctx: Ctx): Route[] {
     return fileReply(req, join(ctx.config.videosDir, name), type);
   };
 
+  // Работодатель взял номер кандидата: просмотр с телефоном и сообщение кандидату один раз на отклик. Если этот
+  // браузер уже открыл страницу (кука v_), отмечаем тот же просмотр, а не заводим второй. Кука p_ — номер уже брали
+  const phoneTaken = (req: Request, link: Link, now: number): string[] => {
+    const code = link.code;
+    const cookies = req.header("cookie") ?? "";
+    if (cookies.includes(`p_${code}=1`)) return [];
+    const app = link.application_id ? getApplication(ctx.db, link.seeker_id, link.application_id) : undefined;
+    const news = !!app && !ctx.db.prepare("SELECT 1 FROM views WHERE application_id = ? AND phone_shown = 1 LIMIT 1").get(app.id);
+    const same = cookies.includes(`v_${code}=1`)
+      ? (ctx.db
+          .prepare("SELECT id FROM views WHERE link_code = ? AND phone_shown = 0 AND at >= ? ORDER BY id DESC LIMIT 1")
+          .get(code, iso(now - 12 * HOUR_MS)) as { id: number } | undefined)
+      : undefined;
+    if (same) ctx.db.prepare("UPDATE views SET phone_shown = 1 WHERE id = ?").run(same.id);
+    else recordView(ctx.db, { seeker_id: link.seeker_id, link_code: code, application_id: link.application_id, viewer: app?.employer ?? null, phone: true, now });
+    if (news && app) ctx.background(sendNews(ctx, "phone", app));
+    return [`p_${code}=1; Max-Age=43200; Path=/${code}; Secure; HttpOnly; SameSite=Lax`];
+  };
+
+  const reach = (req: Request, kind: "call" | "wa"): Reply => {
+    const lang = langOf(req);
+    const client = clientOf(req);
+    const now = ctx.now();
+    if (!limit.take(client, now)) throw new HttpError(429, "Слишком много запросов, попробуйте через минуту");
+    const code = req.params.code ?? "";
+    const link = CODE_RE.test(code) ? findLink(ctx.db, code, now) : undefined;
+    const profile = link && getProfile(ctx.db, link.seeker_id);
+    if (!link || !profile) {
+      limit.take(client, now, 4);
+      return gone(lang);
+    }
+    const back = `/${code}${lang === "kk" ? "?lang=kk" : ""}`;
+    // Превью ссылок и проверки не считаются и номера не видят
+    if (!profile.phone || req.method === "HEAD" || isPreviewBot(req.header("user-agent"))) return { status: 302, headers: { Location: back } };
+    const cookies = phoneTaken(req, link, now);
+    ctx.db
+      .prepare("INSERT INTO profile_clicks (day, kind, n) VALUES (?, ?, 1) ON CONFLICT (day, kind) DO UPDATE SET n = n + 1")
+      .run(localDay(now), kind);
+    const headers: Record<string, string | string[]> = cookies.length ? { "Set-Cookie": cookies } : {};
+    const t = T[lang];
+    if (kind === "wa") {
+      const wa = `https://wa.me/${profile.phone.slice(1)}?text=${encodeURIComponent(t.hello(profile.name))}`;
+      return { status: 302, headers: { ...headers, Location: wa } };
+    }
+    return {
+      html: page(
+        lang,
+        html`<section class="card"><p class="kicker">${t.callTitle}</p><h1>${profile.name}</h1>
+<p class="phone">${phoneLabel(profile.phone)}</p>
+<div class="contact"><a class="btn big" href="tel:${profile.phone}">📞 ${t.call}</a></div>
+<p class="note"><a href="${back}">${t.back}</a></p></section>`,
+        undefined,
+        {},
+        html`<meta http-equiv="refresh" content="0;url=tel:${profile.phone}">
+`,
+      ),
+      headers: {
+        ...headers,
+        "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'",
+      },
+    };
+  };
+
   return [
     route("GET", "profile", "/", () => ({ status: 302, headers: { Location: ctx.config.siteUrl } })),
     route("GET", "profile", "/robots.txt", () => ({
@@ -584,6 +671,10 @@ export function pageRoutes(ctx: Ctx): Route[] {
       const app = getApplication(ctx.db, link.seeker_id, link.application_id);
       if (kind === "invite" && app && futureSlots(app, now).includes(slot)) {
         at = slot;
+      } else if (kind === "invite" && slot) {
+        // «Пригласить в одно касание» (quickTimes): проверяем, как своё время
+        if (!inviteTime(Date.parse(slot), now)) return back({ error: "date" });
+        at = iso(Date.parse(slot));
       } else if (kind === "invite" && raw) {
         const ms = fromLocal(raw);
         // Собеседование не в прошлом (час на то, что форму заполняли не спеша) и не дальше трёх месяцев
@@ -642,6 +733,12 @@ export function pageRoutes(ctx: Ctx): Route[] {
       ctx.background(sendNews(ctx, "message", app, text));
       return back();
     }),
+
+    // «Позвонить» и «WhatsApp» на странице профиля: отмечаем, что работодатель взял номер (как «Показать телефон»
+    // раньше), считаем нажатие и ведём дальше. Звонок — страница с номером, которая сама открывает набор
+    // (meta refresh на tel:, как /go/ у вакансий); WhatsApp — сразу wa.me с приветствием
+    route("GET", "profile", "/:code/call", (req) => reach(req, "call")),
+    route("GET", "profile", "/:code/wa", (req) => reach(req, "wa")),
 
     route("GET", "profile", "/:code", (req) => {
       const lang = langOf(req);

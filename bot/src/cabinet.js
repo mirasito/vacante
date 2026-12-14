@@ -16,7 +16,8 @@ import { verifySession } from "./login.js";
 import { boostWithCredit, requestBoost, requestInvoice, requestPack, requestPost } from "./payments.js";
 import { closeOwnJob, pasteFromApp, repeatJob, resendApplications } from "./posting.js";
 import { send } from "./telegram.js";
-import { countForm, currentDraft, draftView, formLabels, saveDraft, submitForm } from "./webpost.js";
+import { siteCabinets } from "./server.js";
+import { countForm, currentDraft, draftView, formLabels, saveDraft, submitForm, unsubmitForm } from "./webpost.js";
 
 const CITY = Object.fromEntries(options.cities);
 export const INIT_DATA_MAX_AGE = 24 * 60 * 60;
@@ -112,6 +113,8 @@ export async function cabinetState(env, user, now = new Date()) {
     pack_waiting: waiting.some((p) => p.kind === "pack"),
     draft: draftView(await currentDraft(env, chatId)),
     bot: job.BOT_USERNAME,
+    // Кабинет на сайте p.vacante.kz/e/: нажатия по каждой вакансии, отклики и «Поднять в топ» (server.js siteCabinets)
+    site: await siteCabinets(env, chatId),
   };
 }
 
@@ -141,10 +144,12 @@ async function act(env, user, body, ctx) {
       return { message: "Сверяем перевод, обычно это до пары часов днём. Напишем в чат с ботом" };
     }
     case "paid_post": {
-      const r = await requestPost(env, chatId, id);
+      const r = await requestPost(env, chatId, id, null, ctx);
       if (r.error) return r;
-      await send(env, chatId, job.postWaitText(r.job));
-      return { message: "Сверяем перевод, потом вакансия уйдёт на проверку. Напишем в чат с ботом" };
+      await send(env, chatId, r.early ? job.postEarlyText(r.job) : job.postWaitText(r.job));
+      return { early: r.early, message: r.early
+        ? "Спасибо! Вакансия уже на проверке, обычно это до часа. Перевод сверим позже. Напишем в чат с ботом"
+        : "Сверяем перевод, потом вакансия уйдёт на проверку. Напишем в чат с ботом" };
     }
     case "invoice_post":
       return requestInvoice(env, user, "post", id, body.text);
@@ -159,16 +164,18 @@ async function act(env, user, body, ctx) {
     // Форма размещения: шаги воронки draft и submit (webpost.js) пишутся одной записью, когда действие закончилось
     case "save": {
       const form = formLabels(body.from, body.via);
-      const r = await saveDraft(env, user, body.fields || {}, form);
+      const r = await saveDraft(env, user, body.fields || {}, form, Number(body.draft_id) || 0);
       countForm(env, ctx, form);
       return r.error ? r : { message: "" };
     }
     case "submit": {
       const form = formLabels(body.from, body.via);
-      const r = await submitForm(env, user, body.fields || {}, body.tariff, form, ctx);
+      const r = await submitForm(env, user, body.fields || {}, body.tariff, form, ctx, body.dup ?? null, Number(body.draft_id) || 0);
       countForm(env, ctx, form);
       return r;
     }
+    case "unsubmit":
+      return unsubmitForm(env, user, id);
     case "again": {
       const r = await repeatJob(env, chatId, user, id, "web_again");
       return r.error ? r : { message: "", again: r.draft.id };

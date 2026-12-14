@@ -111,7 +111,16 @@ def from_bot(d1) -> dict:
                  for r in d1.query("SELECT venue, status, note, contacted_at FROM crm")}
     except (httpx.HTTPError, RuntimeError):
         marks = {}
-    return {"jobs": jobs, "payments": payments, "marks": marks}
+    out = {"jobs": jobs, "payments": payments, "marks": marks}
+    # Отклики в боте по вакансии и дню по Казахстану, только числа: кабинет p.vacante.kz/e/ показывает их
+    # работодателю из бота рядом с нажатиями на сайте. Не ответила база — поля нет, сервер оставит прошлые
+    try:
+        out["applies"] = [{"job_id": r["job_id"], "day": r["day"], "n": r["n"]}
+                          for r in d1.query("SELECT job_id, date(created_at, '+5 hours') AS day, COUNT(*) AS n "
+                                            "FROM applications GROUP BY job_id, day")]
+    except (httpx.HTTPError, RuntimeError):
+        pass
+    return out
 
 
 def _ext(row: dict) -> dict:
@@ -216,4 +225,24 @@ def run(data_dir: Path, vacancies: list[Vacancy], now: datetime | None = None) -
                 stats["hh"] = r.json().get("updated", 0)
         stats["bot_jobs"] = len(extra.get("jobs", []))
         stats["payments"] = len(extra.get("payments", []))
+        save_numbers(client, data_dir)
         return stats
+
+
+NUMBERS = "numbers.json"
+
+
+def save_numbers(client: httpx.Client, data_dir: Path) -> None:
+    """Живые цифры для страницы «Работодателям» (server/src/internal.ts publicNumbers): переходы к работодателям за
+    7 дней и анкеты соискателей. Сервер не ответил — остаются прошлые, страница соберётся и с ними, и без них."""
+    try:
+        r = client.get("/internal/numbers")
+        r.raise_for_status()
+        numbers = r.json()
+    except (httpx.HTTPError, ValueError) as exc:
+        log.warning("CRM: цифры для «Работодателям» не пришли (%s)", type(exc).__name__)
+        return
+    if not isinstance(numbers, dict):
+        return
+    numbers["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    (data_dir / NUMBERS).write_text(json.dumps(numbers, ensure_ascii=False) + "\n", "utf-8")

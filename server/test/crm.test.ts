@@ -268,6 +268,43 @@ test("CRM: вакансии и оплаты из бота, статусы ста
   }
 });
 
+test("Один кабинет: работодатель из бота получает p.vacante.kz/e/, там его отклики из бота", async () => {
+  const s = await startServer({}, { CRM_KEY: KEY });
+  try {
+    await seed(s, 10, {
+      jobs: [{ job_id: 8, chat: 222, name: "Ерлан", venue_key: "almaty:cafe nova", employer_key: "cafe nova" }],
+      applies: [{ job_id: 8, day: "2026-11-02", n: 3 }, { job_id: 8, day: "2026-11-03", n: 2 }, { job_id: 8, day: "вчера", n: 9 }, { job_id: 9, day: "2026-11-03", n: -1 }],
+    });
+    await s.idle();
+    const n = idOf(s, "cafe nova");
+    // В приветствии нового профиля — кнопка кабинета
+    const hello = s.sent.find((m) => m.body.chat_id === 222 && String(m.body.text).includes("профиль работодателя"))!;
+    const button = (hello.body.reply_markup as { inline_keyboard: { url?: string }[][] }).inline_keyboard[0]![0]!;
+    assert.match(String(button.url), new RegExp(`/e/${n}-[0-9a-f]{20}$`));
+    // Бот спрашивает кабинеты человека: только подтверждённые компании
+    const mine = (chat: number) => s.call("POST", "/internal/cabinets", { headers: internal, body: { chat } });
+    assert.deepEqual((await mine(222)).json, { cabinets: [{ name: "Cafe Nova", url: button.url }] });
+    assert.deepEqual((await mine(999)).json, { cabinets: [] });
+    assert.equal((await s.call("POST", "/internal/cabinets", { body: { chat: 222 } })).status, 403);
+    // Кабинет показывает отклики в боте рядом с нажатиями; мусор из снимка не попал
+    const url = new URL(String(button.url));
+    const page = await s.call("GET", url.pathname, { host: "p.vacante.kz" });
+    assert.equal(page.status, 200);
+    assert.match(page.text, /Отклики в боте: <b>5<\/b>/);
+    // У вакансии из бота свой «Про» в боте: кнопка и страница оплаты ведут туда, а не к Про из кабинета
+    assert.ok(page.text.includes(`href="https://t.me/vacantekz_bot?start=myjobs"`));
+    const pro = await s.call("GET", `${url.pathname}/pro/bot-8`, { host: "p.vacante.kz" });
+    assert.equal(pro.status, 303);
+    assert.equal(pro.headers.location, "https://t.me/vacantekz_bot?start=myjobs");
+    assert.equal((s.db.prepare("SELECT count(*) AS n FROM bot_applies").get() as { n: number }).n, 2);
+    // Снимок без откликов (база бота не ответила) старые числа не трогает
+    await seed(s, 11);
+    assert.equal((s.db.prepare("SELECT SUM(n) AS n FROM bot_applies").get() as { n: number }).n, 5);
+  } finally {
+    await s.close();
+  }
+});
+
 const update = (chat: number, text: string, replyTo?: string) => ({
   update_id: 1,
   message: { message_id: 5, chat: { id: chat, type: "private" }, from: { id: chat, first_name: "Айгерим", username: "hr" }, text, ...(replyTo ? { reply_to_message: { text: replyTo } } : {}) },

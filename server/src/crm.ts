@@ -582,6 +582,18 @@ export function crmRoutes(ctx: Ctx): Route[] {
           logActivity(db, employerId, "status", `Статус из «CRM заведений»: ${STATUS_LABEL[status]}${note ? `. ${note}` : ""}`,
             str(m.contacted_at, 40) ?? at, "system");
         }
+        // Отклики в боте по вакансии и дню (только числа): снимок целиком заменяет прошлый. Нет поля — база бота
+        // в этот раз не ответила, старые числа остаются
+        if (Array.isArray(data.applies)) {
+          db.prepare("DELETE FROM bot_applies").run();
+          const put = db.prepare("INSERT OR REPLACE INTO bot_applies (job_id, day, n) VALUES (?, ?, ?)");
+          for (const raw of data.applies) {
+            const a = (raw ?? {}) as Record<string, unknown>;
+            const jobId = int(a.job_id), n = int(a.n);
+            const day = typeof a.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(a.day) ? a.day : null;
+            if (jobId && day && n && n > 0) put.run(jobId, day, n);
+          }
+        }
       });
       if (greet.length || ask.length) ctx.background(ctx.crmBot?.afterImport(greet, ask) ?? Promise.resolve());
       const count = (sql: string) => (db.prepare(sql).get() as { n: number }).n;

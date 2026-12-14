@@ -32,6 +32,12 @@ def test_unparsed_salary_and_empty_details_still_shown():
     assert v.text == "Помощник, Кафе «Зерно».\n\nЗарплата: договорная"
 
 
+def test_private_person_has_no_employer():
+    # «Частное лицо» в анкете бота: компании нет, на сайте работодатель пустой
+    v = direct.to_vacancy({**JOB, "company": "", "details": None})
+    assert v.employer is None and v.text.startswith(f"{v.title}.")
+
+
 def run_collect(tmp_path, posts, direct_jobs):
     config = tmp_path / "channels.yaml"
     config.write_text("channels:\n  - username: chan_a\n    city: almaty\n", "utf-8")

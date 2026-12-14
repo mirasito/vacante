@@ -404,11 +404,18 @@ export function applicationsIntro(j, shown, total) {
   return lines.join(" ");
 }
 
+// Кнопки кабинетов на сайте p.vacante.kz/e/ (server.js siteCabinets): один — «Кабинет на сайте», несколько — по названию
+const cabinetButtons = (cabinets) =>
+  cabinets.map((c) => [{ text: (cabinets.length > 1 ? `📊 Кабинет: ${c.name}` : "📊 Кабинет на сайте: нажатия и отклики").slice(0, 60), url: c.url }]);
+export const CABINET_LINE = "📊 В кабинете на сайте — сколько людей нажали «Позвонить», WhatsApp и откликнулись по каждой вакансии, и «Поднять в топ».";
+
 // Список вакансий работодателя: jobs с полем applications (число откликов).
 // boost: условия «🔥 Срочно» (boostOffer) или null, если платная услуга выключена.
-export function myJobsScreen(jobs, boost = null, now = new Date()) {
+// cabinets: кабинеты на сайте этого чата [{ name, url }] — тот же кабинет, что у работодателей из каналов
+export function myJobsScreen(jobs, boost = null, now = new Date(), cabinets = []) {
   if (!jobs.length) {
-    return { text: "У вас пока нет вакансий. Разместить: /vacancy", keyboard: [[{ text: "📝 Разместить вакансию", callback_data: "emp:vacancy" }]] };
+    return { text: `У вас пока нет вакансий. Разместить: /vacancy${cabinets.length ? `\n\n${CABINET_LINE}` : ""}`,
+      keyboard: [[{ text: "📝 Разместить вакансию", callback_data: "emp:vacancy" }], ...cabinetButtons(cabinets)] };
   }
   const lines = jobs.map((j) => `№${j.id} ${j.kind === "shift" ? "⚡ " : ""}<b>${esc(j.title)}</b>, ${esc(CITY[j.city] || "")}` +
     (j.kind === "shift" && j.shift_date ? ` ${j.shift_date.slice(8, 10)}.${j.shift_date.slice(5, 7)}` : "") + `: ${STATUS[j.status]}` +
@@ -432,7 +439,9 @@ export function myJobsScreen(jobs, boost = null, now = new Date()) {
     keyboard.push([{ text: `Закрыть №${j.id} ${j.title}`.slice(0, 60), callback_data: `close:${j.id}` }]);
   }
   for (const j of repeat.values()) keyboard.push([{ text: `🔁 Ещё раз: ${j.title}`.slice(0, 60), callback_data: `again:${j.id}` }]);
-  return { text: `Ваши вакансии:\n\n${lines.join("\n")}\n\nОтклики приходят сюда в чат, кнопка «📩 Отклики» покажет их ещё раз. Новая вакансия: /vacancy`, keyboard };
+  keyboard.push(...cabinetButtons(cabinets));
+  return { text: `Ваши вакансии:\n\n${lines.join("\n")}\n\nОтклики приходят сюда в чат, кнопка «📩 Отклики» покажет их ещё раз. Новая вакансия: /vacancy` +
+    (cabinets.length ? `\n\n${CABINET_LINE}` : ""), keyboard };
 }
 
 // Платная услуга «🔥 Срочно»: вакансия первой в списке своего города на сайте с пометкой и повторный пост

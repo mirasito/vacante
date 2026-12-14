@@ -85,6 +85,30 @@ export async function jobClicks(env, jobId, since) {
 }
 
 /**
+ * Кабинеты работодателя на сайте p.vacante.kz/e/ для этого чата: компании, где он подтверждённый участник
+ * (server/src/internal.ts, /internal/cabinets) → [{ name, url }]. Сервер недоступен — пустой список.
+ */
+export async function siteCabinets(env, chat) {
+  if (!env.SERVER_URL) return [];
+  try {
+    const res = await fetch(`${env.SERVER_URL}/internal/cabinets`, {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${await serverKey(env.TELEGRAM_BOT_TOKEN)}` },
+      body: JSON.stringify({ chat }),
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!res.ok) return [];
+    const data = await res.json().catch(() => ({}));
+    return Array.isArray(data.cabinets)
+      ? data.cabinets.filter((c) => c && typeof c.name === "string" && typeof c.url === "string" && c.url.startsWith("https://")).slice(0, 3)
+      : [];
+  } catch (err) {
+    console.warn(`server /internal/cabinets: ${err}`);
+    return [];
+  }
+}
+
+/**
  * Профиль соискателя для отклика одним касанием на вакансию от работодателя (server/src/internal.ts,
  * /internal/apply-card). commit=false — что увидит работодатель; commit=true — сервер записывает отклик в «Мои»
  * отправленным через бота и отдаёт текст со ссылкой на профиль. → { card, phone, video } или null: профиля нет

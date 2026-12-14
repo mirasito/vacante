@@ -51,7 +51,12 @@ function fakeFetch(calls) {
     }
     // Сервер в Казахстане: номер в профиль он берёт, только если приложение его попросило
     if (String(url).startsWith("https://api.vacante.kz/")) {
-      calls.push({ method: "server", url: String(url), auth: init.headers.authorization, body: JSON.parse(init.body) });
+      const body = JSON.parse(init.body);
+      calls.push({ method: "server", url: String(url), auth: init.headers.authorization, body });
+      // Кабинет на сайте есть у работодателя 100 (подтверждённый участник компании на сервере)
+      if (String(url).endsWith("/internal/cabinets")) {
+        return Response.json({ cabinets: body.chat === 100 ? [{ name: "Кофейня", url: "https://p.vacante.kz/e/7-0123456789abcdef0123" }] : [] });
+      }
       return Response.json({ ok: true, handled: false });
     }
     if (String(url).startsWith("https://api.github.com/")) {
@@ -456,7 +461,7 @@ test("работодатель размещает вакансию, модера
   assert.equal(intro.reply_markup.keyboard[0][0].request_contact, true);
   await post(env, { message: { chat: { id: 300, type: "private" }, from: candidate, contact: { phone_number: "+77010000000" } } });
   // Сервер спросили про профиль (его нет) и про номер (не ждал): номер для отклика
-  assert.deepEqual(calls.filter((c) => c.method === "server").map((c) => c.url.split("/").pop()), ["apply-card", "telegram"]);
+  assert.deepEqual(calls.filter((c) => c.method === "server" && !c.url.endsWith("/cabinets")).map((c) => c.url.split("/").pop()), ["apply-card", "telegram"]);
   const application = sentTo(calls, 100).at(-1).body.text;
   assert.match(application, /Отклик на «Официант»/);
   assert.match(application, /Ерлан, 📱 \+77010000000/);
@@ -470,6 +475,12 @@ test("работодатель размещает вакансию, модера
   const jobs = sentTo(calls, 100).at(-1).body;
   assert.match(jobs.text, /опубликована, откликов: 1/);
   assert.equal(jobs.reply_markup.inline_keyboard[0][0].callback_data, `apps:${job.id}`);
+  // Тот же кабинет на сайте, что у работодателей из каналов: кнопка-ссылка внизу и строка о нём
+  assert.deepEqual(jobs.reply_markup.inline_keyboard.at(-1), [{ text: "📊 Кабинет на сайте: нажатия и отклики", url: "https://p.vacante.kz/e/7-0123456789abcdef0123" }]);
+  assert.match(jobs.text, /В кабинете на сайте/);
+  // «Поднять в топ» у вакансии из бота в кабинете на сайте ведёт сюда же: ?start=myjobs
+  await say(env, boss, "/start myjobs");
+  assert.equal(sentTo(calls, 100).at(-1).body.text, jobs.text);
   // «📩 Отклики»: бот присылает то же сообщение с откликом ещё раз, сам текст отклика не хранит
   const noticeId = env.DB.get("SELECT notice_id FROM applications").notice_id;
   assert.ok(noticeId);
@@ -477,7 +488,7 @@ test("работодатель размещает вакансию, модера
   assert.equal(calls.filter((c) => c.method === "copyMessage").length, 0);
   await press(env, boss, `apps:${job.id}`);
   assert.match(sentTo(calls, 100).at(-1).body.text, /Отклики на «Официант»: 1\. Ниже они ещё раз/);
-  assert.deepEqual(calls.at(-1), { method: "copyMessage", body: { chat_id: 100, from_chat_id: 100, message_id: noticeId } });
+  assert.deepEqual(calls.filter((c) => c.method !== "server").at(-1), { method: "copyMessage", body: { chat_id: 100, from_chat_id: 100, message_id: noticeId } });
   await press(env, boss, `close:${job.id}`, 31);
   assert.equal(env.DB.get("SELECT status FROM jobs").status, "closed");
   await say(env, user(301, "Асель"), `/start apply_${job.id}`);
@@ -949,7 +960,7 @@ test("без реквизитов Kaspi кнопок «Поднять» нет",
      VALUES (100, 'Дана', 'approved', 'astana', 'Повар', 'Кафе', '300 000 ₸', datetime('now'))`,
   ).run();
   await say(env, boss, "/myjobs");
-  assert.deepEqual(sentTo(calls, 100).at(-1).body.reply_markup.inline_keyboard.map((r) => r[0].callback_data), ["close:1"]);
+  assert.deepEqual(sentTo(calls, 100).at(-1).body.reply_markup.inline_keyboard.map((r) => r[0].callback_data ?? "url"), ["close:1", "url"]);
   await press(env, boss, "paid:1");
   assert.equal(env.DB.get("SELECT COUNT(*) AS n FROM payments").n, 0);
 });
@@ -1362,6 +1373,8 @@ test("кабинет работодателя: вход по initData, вака�
   assert.deepEqual(state.jobs.map((j) => [j.id, j.status, j.applications]), [[2, "payment", 0], [1, "approved", 1]]);
   assert.deepEqual(state.jobs[0].pay, { amount: 1000, tariff: "basic", waiting: false, invoice: false });
   assert.equal(state.jobs[1].url, "https://vacante.kz/v/bot-1/");
+  // Один кабинет: в Mini App ссылка на кабинет на сайте, где нажатия по каждой вакансии
+  assert.deepEqual(state.site, [{ name: "Кофейня", url: "https://p.vacante.kz/e/7-0123456789abcdef0123" }]);
   assert.deepEqual(state.jobs[1].boost, { price: 4000, days: 14, shift: false, active: false, waiting: false });
   assert.deepEqual(state.tariffs, { post: 1000, pro: 4000, days: 14, shift_pro: 1000, packs: [{ count: 3, price: 10000, days: 60 }] });
   assert.equal(state.kaspi, "+7 700 000 00 00, Мирас Б.");
@@ -1375,7 +1388,7 @@ test("кабинет работодателя: вход по initData, вака�
   let r = await (await call(dana, "POST", { action: "apps", id: 1 })).json();
   assert.equal(r.message, "Отклики отправили вам в чат с ботом");
   assert.deepEqual(await visits(), [{ chat_id: 100, opens: 1, apps: 1 }]);
-  assert.deepEqual(calls.at(-1), { method: "copyMessage", body: { chat_id: 100, from_chat_id: 100, message_id: 77 } });
+  assert.deepEqual(calls.filter((c) => c.method !== "server").at(-1), { method: "copyMessage", body: { chat_id: 100, from_chat_id: 100, message_id: 77 } });
   // Чужую вакансию не трогаем
   r = await call(dana, "POST", { action: "close", id: 3 });
   assert.equal(r.status, 400);
@@ -2285,7 +2298,7 @@ test("«Разместить ещё раз»: закрытая или ушедш
 
   // В /myjobs кнопки только у закрытой и у ушедшей с сайта по сроку; одинаковые — одной, смены — нет
   await say(env, user(100, "Дана"), "/myjobs");
-  const buttons = sentTo(calls, 100).at(-1).body.reply_markup.inline_keyboard.flat().map((b) => b.callback_data);
+  const buttons = sentTo(calls, 100).at(-1).body.reply_markup.inline_keyboard.flat().map((b) => b.callback_data ?? b.url);
   assert.deepEqual(buttons.filter((d) => d.startsWith("again:")), [`again:${old}`, `again:${cookAgain}`]);
   assert.ok(buttons.includes(`close:${fresh}`));
 

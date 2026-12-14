@@ -38,6 +38,8 @@ export type CabinetState = {
   bot: string;
   /** Начатая вакансия: в форме на сайте или в анкете бота (bot/src/webpost.js draftView). */
   draft?: (PostFields & { id: number }) | null;
+  /** Кабинеты на сайте p.vacante.kz/e/ (bot/src/server.js siteCabinets): нажатия по вакансиям и «Поднять в топ». */
+  site?: { name: string; url: string }[];
 };
 
 export type PostFields = {

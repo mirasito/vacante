@@ -1,7 +1,7 @@
 // Работодатель размещает вакансию или смену: анкета, предпросмотр, отправка на проверку, закрытие.
 import { creditsLeft, endDialog, getJob, myJobs, setDialog, useCredit } from "./db.js";
 import { fetchPasted, fileOf, findCity, looksPasted, parseVacancy, pasteUrl } from "./paste.js";
-import { extractFile } from "./server.js";
+import { extractFile, siteCabinets } from "./server.js";
 import * as job from "./employer.js";
 import { sendNotice, wakeSite } from "./notices.js";
 import * as shift from "./shift.js";
@@ -116,7 +116,7 @@ export async function employerButton(env, q, relay) {
   if (!action) return employerMenu(env, chatId);
   if (action === "vacancy") return startPost(env, m, "vacancy", "menu");
   if (action === "shift") return startPost(env, m, "shift", "menu");
-  if (action === "jobs") return send(env, chatId, ...screen(job.myJobsScreen(await myJobs(env, chatId), job.boostOffer(env))));
+  if (action === "jobs") return send(env, chatId, ...screen(await myJobsView(env, chatId)));
   if (action === "company") {
     await endDialog(env, chatId);
     if (await relay({ message: { ...m, text: "/company" } })) return;
@@ -395,11 +395,17 @@ async function notifyModerators(env, found, ctx) {
   wakeSite(env, ctx);
 }
 
+/** «Мои вакансии» со ссылкой на кабинет на сайте, если работодатель там есть. */
+export async function myJobsView(env, chatId) {
+  const [jobs, cabinets] = await Promise.all([myJobs(env, chatId), siteCabinets(env, chatId)]);
+  return job.myJobsScreen(jobs, job.boostOffer(env), new Date(), cabinets);
+}
+
 export async function closeJob(env, q) {
   const chatId = q.message.chat.id;
   const closed = await closeOwnJob(env, chatId, Number(q.data.split(":")[1]));
   await answerCallback(env, q, closed ? "Вакансия закрыта, с сайта она уйдёт в течение часа" : undefined);
-  const { text, keyboard } = job.myJobsScreen(await myJobs(env, chatId), job.boostOffer(env));
+  const { text, keyboard } = await myJobsView(env, chatId);
   return edit(env, chatId, q.message.message_id, text, keyboard);
 }
 

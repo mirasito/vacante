@@ -11,7 +11,7 @@ import { internalGuard } from "./auth.ts";
 import { applicationText, ensureLink, parseVacancy, patchApplication, upsertApplication } from "./applications.ts";
 import { isBusinessUpdate, type BizUpdate } from "./business.ts";
 import { CABINET_BUTTON, CABINET_START, confirmTelegramLogin, startTelegramLogin } from "./cabinet-auth.ts";
-import { DIGEST_BUTTON, digestButton, OTK_START, subscribe } from "./employer-cabinet.ts";
+import { cabinetsOfChat, DIGEST_BUTTON, digestButton, OTK_START, subscribe } from "./employer-cabinet.ts";
 import { HttpError, route, type Route } from "./http.ts";
 import { DAY_MS, localDay } from "./time.ts";
 import { videoScript } from "./labels.ts";
@@ -411,6 +411,16 @@ export function internalRoutes(ctx: Ctx): Route[] {
         )
         .get(`bot-${jobId}`, since) as { n: number };
       return { json: { contacts: Number(row.n) } };
+    }),
+
+    // Кабинеты p.vacante.kz/e/ человека из бота: компании, где он подтверждённый участник (members). Бот показывает
+    // ссылку в «Мои вакансии» и в кабинете Mini App — один кабинет для работодателей из каналов и из бота
+    route("POST", "api", "/internal/cabinets", async (req) => {
+      check(req);
+      const body = (await req.json<{ chat?: unknown }>()) ?? {};
+      const chat = Number(body.chat);
+      if (!Number.isSafeInteger(chat) || chat <= 0) throw new HttpError(400, "Нужен chat");
+      return { json: { cabinets: cabinetsOfChat(digestDeps(), chat) } };
     }),
   ];
 }

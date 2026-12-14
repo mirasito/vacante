@@ -111,7 +111,16 @@ def from_bot(d1) -> dict:
                  for r in d1.query("SELECT venue, status, note, contacted_at FROM crm")}
     except (httpx.HTTPError, RuntimeError):
         marks = {}
-    return {"jobs": jobs, "payments": payments, "marks": marks}
+    out = {"jobs": jobs, "payments": payments, "marks": marks}
+    # Отклики в боте по вакансии и дню по Казахстану, только числа: кабинет p.vacante.kz/e/ показывает их
+    # работодателю из бота рядом с нажатиями на сайте. Не ответила база — поля нет, сервер оставит прошлые
+    try:
+        out["applies"] = [{"job_id": r["job_id"], "day": r["day"], "n": r["n"]}
+                          for r in d1.query("SELECT job_id, date(created_at, '+5 hours') AS day, COUNT(*) AS n "
+                                            "FROM applications GROUP BY job_id, day")]
+    except (httpx.HTTPError, RuntimeError):
+        pass
+    return out
 
 
 def _ext(row: dict) -> dict:

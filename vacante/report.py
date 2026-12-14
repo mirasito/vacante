@@ -317,7 +317,7 @@ def kpi_lines(cur: Numbers) -> list[str]:
         ("Действия после просмотра профиля", 100 * (g("kpi_pf_clicks", 0) + g("emp_invited", 0)) / g("emp_views")
          if g("emp_views") and "kpi_pf_clicks" in cur else None, "6%", 15, True, "%"),
         ("Переходы на hh.kz из всех", 100 * g("clicks_hh", 0) / contacts if contacts else None, "42%", 35, False, "%"),
-        ("Работодатели открыли кабинет", value("cab_open"), "1", 10, True, ""),
+        ("Работодатели открыли кабинет p.vacante.kz/e/", value("cab_open"), "1", 15, True, ""),
     ]
     out = []
     for name, v, base, target, up, unit in rows:

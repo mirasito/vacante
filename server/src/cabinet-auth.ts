@@ -26,6 +26,7 @@ import { getEmployer, employerView } from "./crm.ts";
 import type { Db } from "./db.ts";
 import {
   applicantDetails,
+  botProLink,
   loginBox,
   cabinetKey,
   cabinetPage,
@@ -34,6 +35,7 @@ import {
   employerSummary,
   ensureDigest,
   icon,
+  isBotVacancy,
   linksFor,
   MANAGER,
   plural,
@@ -792,6 +794,7 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
     // Про для вакансии: ссылка из нашего письма p.vacante.kz/e/<ключ>/pro/<вакансия> и кнопка «Поднять в топ»
     route("GET", "profile", "/e/:key/pro/:vacancy", async (req) => {
       const { id, key } = employerFrom(req);
+      if (isBotVacancy(req.params.vacancy ?? "")) return redirect(botProLink(ctx.config.botUsername));
       hit(req, id, "pro");
       const v = vacancyOf(ctx.db, id, req.params.vacancy ?? "");
       if (!v) return redirect(`/e/${key}?m=gone`);
@@ -802,6 +805,7 @@ export function cabinetRoutes(ctx: Ctx): Route[] {
     // «Я оплатил»
     route("POST", "profile", "/e/:key/pro/:vacancy", async (req) => {
       const { id, key } = employerFrom(req);
+      if (isBotVacancy(req.params.vacancy ?? "")) return redirect(botProLink(ctx.config.botUsername));
       const v = vacancyOf(ctx.db, id, req.params.vacancy ?? "");
       if (!v || !v.active) return redirect(`/e/${key}?m=gone`);
       const { account, state } = accessFor(req, id);

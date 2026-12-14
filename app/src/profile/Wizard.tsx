@@ -37,8 +37,10 @@ type Step = FormScreen;
 // бросить анкету на нём уже жалко, а пропустить можно одной кнопкой
 // Телефон сразу после имени и города: с 2026-11-17 он обязателен, без него работодатель не позвонит
 const STEPS: Step[] = ['place', 'phone', 'roles', 'experience', 'employment', 'pay', 'home', 'start'];
-// Короткая анкета перед первым откликом: имя, телефон и профессии, остальное человек дополнит потом
-const QUICK_STEPS: Step[] = ['place', 'phone', 'roles'];
+// Короткая анкета перед первым откликом: имя, телефон, профессии и два вопроса в одно касание — опыт и когда
+// выйти. Они идут в текст отклика: работодатель открывает ссылку на профиль в 1 случае из 3, а «когда выйти»
+// до 14.12 было пусто у 109 из 121 новых анкет. Остальное человек дополнит потом
+const QUICK_STEPS: Step[] = ['place', 'phone', 'roles', 'experience', 'start'];
 const MAX_ROLES = 3;
 
 interface Draft {
@@ -197,7 +199,6 @@ export function Wizard(props: {
   }
 
   const stepNumber = steps.indexOf(step) + 1;
-  const last = quick && step === 'roles';
   return (
     <View style={ui.flex}>
       <View style={s.head}>
@@ -293,7 +294,7 @@ export function Wizard(props: {
             }}
           />
         )}
-        {error && !last ? <Text style={[s.error, { color: c.skip }]}>{error}</Text> : null}
+        {error ? <Text style={[s.error, { color: c.skip }]}>{error}</Text> : null}
       </ScrollView>
       {step === 'experience' || step === 'start' ? (
         busy ? (
@@ -305,12 +306,6 @@ export function Wizard(props: {
             <Button c={c} label={t.save} onPress={() => submit(draft)} />
           </View>
         ) : null
-      ) : last ? (
-        <View style={s.foot}>
-          {/* Список профессий длинный: ошибку сохранения показываем у кнопки, а не под списком */}
-          {error ? <Text style={[s.error, { color: c.skip }]}>{error}</Text> : null}
-          <Button c={c} label={t.quickDone} busy={busy} disabled={!ready(step, draft, adult && agree)} onPress={() => submit(draft)} />
-        </View>
       ) : (
         <View style={s.foot}>
           {step === 'consent' && !(adult && agree) ? (

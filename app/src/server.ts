@@ -303,7 +303,7 @@ export const sendSurvey = (segment: 'sheet_close', answer: SheetCloseAnswer): Pr
 /** Экраны полной анкеты по порядку; сервер знает тот же список (FORM_SCREENS в server/src/funnel.ts). */
 export type FormScreen = 'consent' | 'place' | 'phone' | 'roles' | 'experience' | 'employment' | 'pay' | 'home' | 'start';
 /** Экраны короткой анкеты (после отклика или по кнопке «С профилем») считаются отдельно от полной. */
-export type QuickScreen = 'q_consent' | 'q_place' | 'q_phone' | 'q_roles';
+export type QuickScreen = 'q_consent' | 'q_place' | 'q_phone' | 'q_roles' | 'q_experience' | 'q_start';
 
 /**
  * Шаг полной анкеты для воронки: человек дошёл до экрана (form_reach) или прошёл его (form_pass).

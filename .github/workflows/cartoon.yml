@@ -3,7 +3,8 @@
 # Push в ветку claude/** с изменениями в cartoons/ — синтезирует новые реплики озвучки и коммитит WAV обратно в ветку,
 # а новые образцы голосов SpeechKit (voice.json → samples) отправляет модераторам голосовыми сообщениями.
 # Если в сообщении коммита есть [tg] (или запуск вручную с галочкой) — собирает ролики и отправляет их модераторам
-# в Telegram и черновиком во «Входящие» TikTok; [tiktok] — только в TikTok. Готовые ролики лежат в артефактах.
+# в Telegram; [tiktok] — черновиком во «Входящие» TikTok. Готовые ролики лежат в артефактах.
+# TikTok на паузе с 15.12.2026 (аккаунт заблокирован): [tg] и ручной запуск в TikTok больше не шлют, только явный [tiktok].
 # TikTok: send_tiktok.py, токены в D1 (их кладёт бот после «Разрешить», bot/src/tiktok.js); пока аккаунт не
 # подключён, вместо роликов модераторам уходит ссылка для подключения.
 # [buffer] — собирает ролики и ставит их в Buffer (Instagram Reels, TikTok, YouTube Shorts) на вт и чт 19:00 по Астане,
@@ -44,7 +45,7 @@ jobs:
     timeout-minutes: 25
     env:
       TG: ${{ contains(github.event.head_commit.message, '[tg]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
-      TIKTOK: ${{ contains(github.event.head_commit.message, '[tg]') || contains(github.event.head_commit.message, '[tiktok]') || (github.event_name == 'workflow_dispatch' && inputs.send) }}
+      TIKTOK: ${{ contains(github.event.head_commit.message, '[tiktok]') }}
       BUFFER: ${{ (contains(github.event.head_commit.message, '[buffer-now]') || inputs.buffer == 'сейчас') && 'now' || ((contains(github.event.head_commit.message, '[buffer]') || inputs.buffer == 'по расписанию') && 'schedule' || '') }}
     steps:
       - uses: actions/checkout@v4

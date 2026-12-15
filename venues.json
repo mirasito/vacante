@@ -13484,6 +13484,13 @@
   "instagram": "caelum.flowers",
   "source": "https://2gis.kz/almaty/firm/70000001115058053"
  },
+ "almaty:caesar security": {
+  "name": "Caesar Security",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-15T15:42:25+00:00"
+ },
  "almaty:caffe del teatro": {
   "name": "CAFFE DEL TEATRO",
   "city": "almaty",
@@ -50995,6 +51002,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-12T18:43:14+00:00"
+ },
+ "almaty:фомлайн": {
+  "name": "ФомЛайн",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-15T15:42:25+00:00"
  },
  "almaty:фонд 2": {
   "name": "Фонд-2",
@@ -99278,6 +99292,13 @@
   "v": 3,
   "checked_at": "2026-11-24T08:44:32+00:00"
  },
+ "kostanay:пашаев": {
+  "name": "ИП ПАШАЕВ",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-15T15:42:25+00:00"
+ },
  "kostanay:пашкевич р п": {
   "name": "Пашкевич Р. П.",
   "city": "kostanay",
@@ -100853,6 +100874,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kyzylorda:slt consulting": {
+  "name": "SLT-consulting",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-15T15:42:25+00:00"
  },
  "kyzylorda:solid craft": {
   "name": "SOLID CRAFT",

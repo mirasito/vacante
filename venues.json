@@ -7911,6 +7911,13 @@
    "website"
   ]
  },
+ "aktobe:тулегенова": {
+  "name": "Тулегенова",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-15T03:42:01+00:00"
+ },
  "aktobe:убирать": {
   "name": "Убирать",
   "city": "aktobe",
@@ -51335,6 +51342,13 @@
   "v": 3,
   "checked_at": "2026-11-14T15:41:27+00:00"
  },
+ "almaty:чернова екатерина александровна": {
+  "name": "Чернова Екатерина Александровна",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-15T03:42:01+00:00"
+ },
  "almaty:чернухин магазин my brand": {
   "name": "Чернухин (магазин My Brand)",
   "city": "almaty",
@@ -92864,6 +92878,19 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-10T05:43:22+00:00"
+ },
+ "karaganda:шубарколь премиум": {
+  "name": "Шубарколь Премиум",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-15T03:42:01+00:00",
+  "website": "https://shubarkolpremium.kz/",
+  "source": "https://kase.kz/ru/issuers/SHUP/",
+  "avatar_checked_at": "2026-12-15T03:42:01+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "karaganda:эверест auto": {
   "name": "ЭВЕРЕСТ-AUTO",

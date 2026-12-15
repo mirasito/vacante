@@ -6178,6 +6178,15 @@
   "v": 3,
   "checked_at": "2026-11-16T13:44:52+00:00"
  },
+ "aktobe:акватория актобе": {
+  "name": "Акватория-Актобе",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-15T05:43:29+00:00",
+  "instagram": "akvatoria.kz",
+  "source": "https://2gis.kz/aktobe/firm/70000001034188732"
+ },
  "aktobe:актобе климат комфорт": {
   "name": "Актобе Климат Комфорт",
   "city": "aktobe",
@@ -30062,6 +30071,19 @@
   "v": 3,
   "checked_at": "2026-11-20T10:43:56+00:00"
  },
+ "almaty:sutochno 24": {
+  "name": "ИП Sutochno 24",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-15T05:43:29+00:00",
+  "website": "https://sutochno24.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001110213654",
+  "avatar_checked_at": "2026-12-15T05:43:30+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:svydis astana": {
   "name": "Svydis Astana",
   "city": "almaty",
@@ -53143,6 +53165,20 @@
   "v": 3,
   "checked_at": "2026-11-11T15:45:20+00:00"
  },
+ "astana:alina group": {
+  "name": "Alina Group",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-15T05:43:29+00:00",
+  "instagram": "alinagroup.careers",
+  "website": "https://alina.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001033620890",
+  "avatar_checked_at": "2026-12-15T05:43:30+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:all rent group": {
   "name": "All Rent Group",
   "city": "astana",
@@ -67412,6 +67448,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-06T17:42:10+00:00"
+ },
+ "astana:wyn": {
+  "name": "Wyn",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-15T05:43:29+00:00",
+  "instagram": "wyn_social_bar",
+  "source": "https://2gis.kz/astana/firm/70000001115114309"
  },
  "astana:yakuza sushi": {
   "name": "Yakuza Sushi",
@@ -94178,6 +94223,24 @@
    "website"
   ]
  },
+ "kokshetau:группа компаний small": {
+  "name": "Группа компаний Small",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-15T05:43:29+00:00",
+  "instagram": "smallkz_official",
+  "telegram": "smallkz",
+  "website": "https://small.kz/",
+  "source": "https://2gis.kz/kokshetau/firm/70000001033340221",
+  "avatar_checked_at": "2026-12-15T05:43:30+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "6d65820c1eec06f4.jpg",
+  "avatar_source": "telegram"
+ },
  "kokshetau:далаков м р": {
   "name": "Далаков М.Р.",
   "city": "kokshetau",
@@ -98349,6 +98412,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-11T10:45:18+00:00"
+ },
+ "kostanay:поликлиника 5 города костанай": {
+  "name": "Поликлиника №5 города Костанай",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-15T05:43:29+00:00",
+  "instagram": "polyclinic_5_kostanay",
+  "source": "https://2gis.kz/kostanaj/firm/70000001087826033"
  },
  "kostanay:полистерол xxi век": {
   "name": "Полистерол XXI век",
@@ -106916,6 +106988,13 @@
   "instagram": "alsi_collection",
   "source": "https://2gis.kz/semej/firm/70000001092783112"
  },
+ "semey:alsu": {
+  "name": "ALSU",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-15T05:43:29+00:00"
+ },
  "semey:amira bln": {
   "name": "Amira BLN",
   "city": "semey",
@@ -107457,6 +107536,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T21:44:54+00:00"
+ },
+ "semey:kkb group solution": {
+  "name": "KKB Group Solution",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-15T05:43:29+00:00"
  },
  "semey:kos holding": {
   "name": "KOS HOLDING",
@@ -112730,6 +112816,13 @@
   "avatar": "494a09b024c23fb3.jpg",
   "avatar_source": "website"
  },
+ "shymkent:smlab": {
+  "name": "SMLAB",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-15T05:43:29+00:00"
+ },
  "shymkent:so yoqimli xaridlar": {
   "name": "SO YOQIMLI XARIDLAR",
   "city": "shymkent",
@@ -115519,6 +115612,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T03:43:44+00:00"
+ },
+ "shymkent:трансвелл": {
+  "name": "ТРАНСВЕЛЛ",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-15T05:43:29+00:00"
  },
  "shymkent:транспортная компания bars": {
   "name": "Транспортная компания BARS",
@@ -121701,6 +121801,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-26T13:53:34+00:00"
+ },
+ "uralsk:оралагро": {
+  "name": "ОралАгро",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-15T05:43:29+00:00",
+  "instagram": "oralagro_rsm",
+  "source": "https://2gis.kz/uralsk/firm/70000001037472613"
  },
  "uralsk:организация": {
   "name": "Организация",

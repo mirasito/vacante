@@ -1,35 +1,4 @@
 {
- "updated_at": "2026-12-15T12:38:30+00:00",
- "jobs": [
-  {
-   "id": 95,
-   "status": "approved",
-   "reviewed_at": null,
-   "created_at": "2026-12-15 12:26:11",
-   "city": "almaty",
-   "title": "Грузчик",
-   "company": "",
-   "salary": "17 000 ₸–22 000 за смену",
-   "schedule": "2.2 с 14:00",
-   "address": "Алмалинский район",
-   "kind": null,
-   "city_name": "Алматы",
-   "details": "Оплата ежедневная, горячий обед"
-  },
-  {
-   "id": 96,
-   "status": "approved",
-   "reviewed_at": null,
-   "created_at": "2026-12-15 12:29:49",
-   "city": "astana",
-   "title": "Грузчик",
-   "company": "",
-   "salary": "20 000 ₸ смена",
-   "schedule": "График 8ч 5\\2",
-   "address": "Работа в центре города , ест развозка",
-   "kind": null,
-   "city_name": "Астана",
-   "details": "Разгрузка фур, с 18 лет"
-  }
- ]
+ "updated_at": "2026-12-15T12:58:48+00:00",
+ "jobs": []
 }

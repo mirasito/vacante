@@ -2891,3 +2891,15 @@ def test_employer_is_not_a_title_description_or_next_sentence(text, expected):
 ])
 def test_employer_tidy_keeps_real_names(text, expected):
     assert detect_employer(text) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    # Codex P2 к PR #333: должность — только начало слова или после неё название с большой буквы
+    ("В кафе «Поварёшка» требуется официант", "Поварёшка"),
+    ("В ресторан «Сушистория» требуется повар", "Сушистория"),
+    ("✅ Название компании: Курьерская служба Express\nТребуются курьеры", "Курьерская служба Express"),
+    ("✅ Компания: Охрана Барс\nТребуются охранники", "Охрана Барс"),
+    ("✅ Компания: Клинер Про\nТребуется уборщица", "Клинер Про"),
+])
+def test_employer_starting_with_a_title_stem_is_kept(text, expected):
+    assert detect_employer(text) == expected

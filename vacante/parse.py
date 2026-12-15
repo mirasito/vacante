@@ -938,10 +938,22 @@ def _tidy_employer(name: str) -> str | None:
     name = _GENITIVE_DESCRIPTION.sub("", _KAZAKH_CASE.sub("", name.strip(" .,"))).strip(" .,-")
     if len(name) < 2:
         return None
+    return None if _is_title_name(name) else name
+
+
+def _is_title_name(name: str) -> bool:
+    """Название — это должность: «КҮЗЕТШІ», «Сатушы», «САТУШЫ ЕР БАЛА», «Повар-универсал», «Няня на субботу».
+    Должность — целое первое слово, дальше нет названия с большой буквы. «Поварёшка», «Сушистория», «Курьерская
+    служба» (должность — только начало слова), «Охрана Барс», «Клинер Про» — названия."""
     low = _lower(name)
-    if any(rx.match(low) for rx, title, _ in _PROFESSIONS if title != GENERIC_TITLE):
-        return None
-    return name
+    for rx, title, _ in _PROFESSIONS:
+        m = rx.match(low) if title != GENERIC_TITLE else None
+        if m and not low[m.end():m.end() + 1].isalpha():
+            return name.isupper() or not _CAPITALIZED.search(name[m.end():])
+    return False
+
+
+_CAPITALIZED = re.compile(r"(?<![^\W\d_])[A-ZА-ЯЁӘҒҚҢӨҰҮҺІ]")
 
 
 def _employer_candidates(text: str):

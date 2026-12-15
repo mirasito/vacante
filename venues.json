@@ -25598,6 +25598,22 @@
   "instagram": "omir_collection",
   "source": "https://2gis.kz/almaty/firm/70000001093980963"
  },
+ "almaty:onay tap": {
+  "name": "Onay Tap",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-15T17:42:53+00:00",
+  "instagram": "onaytap_kz",
+  "website": "http://onaytap.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001074528333",
+  "avatar_checked_at": "2026-12-15T17:42:53+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "35984d2913daf28d.jpg",
+  "avatar_source": "website"
+ },
  "almaty:one fitness": {
   "name": "ONE Fitness",
   "city": "almaty",
@@ -26492,6 +26508,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T05:14:06+00:00"
+ },
+ "almaty:polymer service": {
+  "name": "TOO Polymer Service",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-15T17:42:53+00:00"
  },
  "almaty:pontea": {
   "name": "Pontea",
@@ -39353,6 +39376,13 @@
   "v": 3,
   "checked_at": "2026-11-19T09:42:46+00:00"
  },
+ "almaty:жакупбаева а д": {
+  "name": "ЖАКУПБАЕВА А.Д.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-15T17:42:53+00:00"
+ },
  "almaty:жалмуханов ринат": {
   "name": "Жалмуханов ринат",
   "city": "almaty",
@@ -50356,6 +50386,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-28T09:43:44+00:00"
+ },
+ "almaty:тыштыкбаева": {
+  "name": "Тыштыкбаева",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-15T17:42:53+00:00"
  },
  "almaty:тэрра компани": {
   "name": "ТЭРРА Компани",
@@ -75827,7 +75864,7 @@
   "instagram": "zamena_masla_astana",
   "website": "https://master-oil.kz/",
   "source": "https://2gis.kz/astana/firm/70000001019675822",
-  "avatar_checked_at": "2026-12-08T17:42:06+00:00",
+  "avatar_checked_at": "2026-12-15T17:42:53+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -101042,6 +101079,13 @@
   "v": 3,
   "checked_at": "2026-12-13T10:42:12+00:00"
  },
+ "kyzylorda:ас ка": {
+  "name": "Ас-кА",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-15T17:42:53+00:00"
+ },
  "kyzylorda:аском": {
   "name": "АСКОМ",
   "city": "kyzylorda",
@@ -114082,6 +114126,22 @@
   "v": 3,
   "checked_at": "2026-11-22T18:41:32+00:00"
  },
+ "shymkent:south print corporation": {
+  "name": "South Print Corporation",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-15T17:42:53+00:00",
+  "instagram": "southprint.kz",
+  "website": "https://s-pc.kz/",
+  "source": "https://2gis.kz/shymkent/firm/70000001029267048",
+  "avatar_checked_at": "2026-12-15T17:42:53+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "89c84f0026b671c9.jpg",
+  "avatar_source": "website"
+ },
  "shymkent:spa embusu": {
   "name": "SPA EMBUSU",
   "city": "shymkent",
@@ -119741,6 +119801,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T16:44:49+00:00"
+ },
+ "taraz:средняя школа 42": {
+  "name": "Средняя школа № 42",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-15T17:42:53+00:00"
  },
  "taraz:стейк хаус матадор": {
   "name": "Стейк хаус Матадор",

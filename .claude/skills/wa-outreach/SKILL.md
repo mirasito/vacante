@@ -43,12 +43,16 @@ curl -s "$api/check-runs/$job/annotations" | jq -r '.[] | "\(.title): \(.message
 mkdir -p /tmp/wa && chmod 700 /tmp/wa && cd <репозиторий> && pip install -q .
 python -c "import vacante.write_employers as w; k, p = w.keypair(); open('/tmp/wa/priv','w').write(k); print(p)" > /tmp/wa/pub
 from=$(date -u -d '14 days ago' +%F)
-gh workflow run applicants.yml --repo mirasito/vacante --ref main -f key="$(cat /tmp/wa/pub)" -f since="$from" -f min=1
+gh workflow run applicants.yml --repo mirasito/vacante --ref main -f key="$(cat /tmp/wa/pub)" -f since="$from" -f min=1 -f mass=true
 # дождаться запуска, затем из лога задачи — строка SEALED:
 gh api repos/mirasito/vacante/actions/jobs/$job/logs | grep 'SEALED:' | grep -v echo | sed 's/.*SEALED://' | tail -1 > /tmp/wa/sealed
 python -c "import json, vacante.write_employers as w; json.dump(w.unseal(open('/tmp/wa/sealed').read().strip(), open('/tmp/wa/priv').read()), open('/tmp/wa/export.json','w'), ensure_ascii=False)"
 chmod 600 /tmp/wa/*
 ```
+
+`mass=true` добавляет в выгрузку работодателей с активной вакансией грузчика, разнорабочего, сборщика, упаковщика,
+склада, даже если по ней ещё не нажимали. Мирас 15.12, после двух оплат «Про» за грузчиков в Алматы и Астане:
+«таких же ищи других».
 
 ## 3. Письма
 
@@ -56,12 +60,15 @@ chmod 600 /tmp/wa/*
 python -m vacante.wa_outreach /tmp/wa/export.json /tmp/wa/queue.json --count $N --seed $(date +%Y%m%d)
 ```
 
-Скрипт печатает «кандидатов K, в очереди N» и список: название работодателя, id вакансий, нажатий. Он уже пропускает:
+Скрипт печатает «кандидатов K, в очереди N» и список: название работодателя, id вакансий, нажатий, пометку «массовый
+набор». Массовый набор (грузчики, разнорабочие, склад) идёт первым, внутри — по нажатиям; в их письме строка про «Про»
+для массового набора. Во всех письмах есть пример: «Про»-вакансия в Алматы собрала 33 отклика за 2 недели. Скрипт уже пропускает:
 тех, с кем у сервера есть чат WhatsApp (`wa_chats`, `wa_chat` в выгрузке), opt_out, общие названия CRM, работодателей
 с разными номерами в разных вакансиях, hh и городские номера. Каждый блок текста — случайный из нескольких вариантов.
 
 Просмотри список глазами и убери тех, кому холодное письмо про «Про» не к месту: госорганы и центры занятости (КГУ,
-акимат, «Еңбек»), школы и больницы, мусорные названия вместо работодателя, вторая точка сети, которой уже писали.
+акимат, «Еңбек»), школы и больницы, мусорные названия вместо работодателя (название должности, «каспи»), вторая точка
+сети, которой уже писали.
 Чтобы убрать, допиши название в `/tmp/wa/skip.txt` (по строке) и запусти скрипт снова с `--skip /tmp/wa/skip.txt`.
 
 ## 4. В очередь

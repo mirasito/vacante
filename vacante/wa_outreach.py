@@ -40,6 +40,12 @@ MAX_VACANCIES = 3
 # В CRM под одним общим названием склеены разные фирмы: кабинет показал бы им чужие отклики (12-07)
 GENERIC = {"шаверма", "мико", "coffee boom", "саяхат", "аура", "jana post", "барс", "тойып ал", "сотрудники",
            "работа", "вакансия", "ип", "тоо", "кафе", "ресторан", "магазин", "записаться в офис"}
+# Массовый набор: грузчики, разнорабочие, склад. Мирас 15.12, после двух оплат «Про» за грузчиков в Алматы и
+# Астане (№95, №96): «таких же ищи других» — им пишем первыми. То же в server/deploy/applicants.sql (mass).
+MASS = re.compile(r"грузчик|разнорабоч|подсобн|сборщи|комплектовщи|упаковщи|фасовщи|сортировщи|склад|кладовщ", re.I)
+# Пример для письма: «Повар в цех» (Cubanos, Алматы) на «Про» 01–15.12 — 33 отклика в боте
+PROOF = ["Для примера: вакансия на «Про» в Алматы собрала 33 отклика за 2 недели.",
+         "Например, вакансия на «Про» в Алматы получила 33 отклика за 14 дней."]
 # Кому писали не с этого WhatsApp (Telegram @manager_vacante) или кто уже платит: на сервере их чата нет.
 # Остальных, кому писали в декабре из WhatsApp Web, сервер знает (импорт 12-09) и сам не даст написать снова.
 OUTSIDE = {"cubanos", "ilp group", "bravos", "seventy", "lamaro", "la maro", "dodo pizza", "додо пицца"}
@@ -96,7 +102,8 @@ def load_skip(path: Path | None) -> tuple[set[str], set[str]]:
 
 def candidates(export: dict, skip_ids: set[str] = frozenset(), skip_names: set[str] = frozenset(),
                opt_out: list[dict] | None = None) -> list[dict]:
-    """Работодатели, которым можно написать первое письмо, лучшие первыми (больше нажатий — выше).
+    """Работодатели, которым можно написать первое письмо, лучшие первыми: сначала массовый набор (MASS), внутри —
+    больше нажатий выше.
 
     Берём активные вакансии из Telegram-каналов с мобильным номером в посте. У работодателя — один номер:
     номер его вакансии с наибольшим числом нажатий; в письмо идут до трёх вакансий с ЭТИМ же номером и
@@ -147,9 +154,11 @@ def candidates(export: dict, skip_ids: set[str] = frozenset(), skip_names: set[s
             "employer_id": e["id"], "label": name, "cabinet": key, "phone": phone, "vacancies": picked,
             "applicants": len(set().union(*(applicants.get(v["id"], set()) for v in vacancies if mobile(v) == phone))),
             "score": sum(clicks(v) for v in picked),
+            "mass": any(MASS.search(v.get("title") or "") for v in picked),
         })
     out.sort(key=lambda c: max(v.get("posted_at") or "" for v in c["vacancies"]), reverse=True)
     out.sort(key=lambda c: c["score"], reverse=True)
+    out.sort(key=lambda c: c["mass"], reverse=True)
     return out
 
 
@@ -247,6 +256,11 @@ def compose(c: dict, rng: random.Random, channels: dict[str, str | None] | None 
     own = channels.get(city or "")
     where_post = f"в нашем канале @{own}" if own else "в нашем Telegram-канале города"
     lines.append(pick([
+        f"Когда людей нужно много и сразу, берут «Про»: {DAYS} дней первой в списке по городу {city_name(city)} с 🔥, "
+        f"закреплённый пост {where_post} и повтор через неделю — {PRICE}.",
+        f"Для массового набора есть «Про» — {PRICE} за {DAYS} дней: вакансия первая в списке по городу "
+        f"{city_name(city)} с 🔥, закреп {where_post}, повтор через неделю.",
+    ] if c.get("mass") else [
         f"Если нужны люди быстрее: «Про» на {DAYS} дней — {PRICE}. Вакансия первая в списке по городу "
         f"{city_name(city)} с 🔥, закреплённый пост {where_post} и повтор через неделю.",
         f"Можно поднять вакансию в топ: {DAYS} дней первой в списке по городу {city_name(city)} с 🔥, "
@@ -254,6 +268,7 @@ def compose(c: dict, rng: random.Random, channels: dict[str, str | None] | None 
         f"Чтобы откликались чаще, есть «Про»: {DAYS} дней первой в списке по городу {city_name(city)}, пометка 🔥, "
         f"закреплённый пост {where_post}, повтор через неделю. Стоит {PRICE}.",
     ]))
+    lines.append(pick(PROOF))
     lines.append(pick(["🔥 Поднять в топ: {u}", "🔥 Поднять вакансию в топ: {u}", "Подключить «Про»: {u}"])
                  .format(u=f"{CABINET}/{key}/pro/{first['id']}"))
     lines.append(pick([
@@ -286,7 +301,8 @@ def main(argv: list[str] | None = None) -> int:
     a.queue.chmod(0o600)
     print(f"кандидатов {len(found)}, в очереди {len(messages)}")
     for c in chosen:  # без номеров: название и вакансии
-        print(f"- {c['label']}: {', '.join(v['id'] for v in c['vacancies'])} (нажатий {c['score']})")
+        mark = ", массовый набор" if c["mass"] else ""
+        print(f"- {c['label']}: {', '.join(v['id'] for v in c['vacancies'])} (нажатий {c['score']}{mark})")
     return 0
 
 

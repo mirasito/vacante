@@ -140,6 +140,9 @@ def candidates(export: dict, skip_ids: set[str] = frozenset(), skip_names: set[s
             continue  # разные номера — возможно, разные фирмы под одним названием
         live.sort(key=lambda v: v.get("posted_at") or "", reverse=True)  # при равных нажатиях — свежие
         live.sort(key=clicks, reverse=True)
+        # Вакансия массового набора — первой, даже если нажатий меньше: иначе у работодателя с четырьмя должностями
+        # грузчик выпал бы за предел трёх и письмо ушло бы без пометки «массовый набор» (замечание Codex к #334)
+        live.sort(key=lambda v: bool(MASS.search(v.get("title") or "")), reverse=True)
         phone = mobile(live[0])
         picked, titles = [], set()
         for v in live:

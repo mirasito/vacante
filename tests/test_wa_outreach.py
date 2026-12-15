@@ -82,6 +82,15 @@ def test_mass_hiring_first_even_with_fewer_clicks():
     assert [c["mass"] for c in found] == [True, False, False]  # «уборщица» — не «сборщица»
 
 
+def test_mass_vacancy_kept_and_first_among_many_titles():
+    data = export(vacancy("rabota4astana-1", by_kind={"call": 9}), vacancy("rabota4astana-2", title="Бармен", by_kind={"call": 8}),
+                  vacancy("rabota4astana-3", title="Официант", by_kind={"call": 7}),
+                  vacancy("rabota4astana-4", title="Грузчик", by_kind={}))
+    [c] = candidates(data)
+    assert c["mass"] and len(c["vacancies"]) == 3
+    assert c["vacancies"][0]["id"] == "rabota4astana-4"  # и ссылка «Поднять в топ» — на неё
+
+
 def test_mass_letter_speaks_of_mass_hiring_and_example():
     [c] = candidates(export(vacancy("rabota4astana-1", title="Разнорабочий")))
     for seed in range(6):

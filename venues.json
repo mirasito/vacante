@@ -31815,6 +31815,19 @@
    "website"
   ]
  },
+ "almaty:trucks": {
+  "name": "Trucks",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T18:42:22+00:00",
+  "website": "https://www.isuzuparts.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001027241322",
+  "avatar_checked_at": "2026-12-16T18:42:23+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:true trade": {
   "name": "True Trade",
   "city": "almaty",
@@ -58125,7 +58138,7 @@
   "instagram": "europafurs_astana",
   "website": "https://europafurs.kz/",
   "source": "https://2gis.kz/astana/firm/70000001044513989",
-  "avatar_checked_at": "2026-12-09T17:43:43+00:00",
+  "avatar_checked_at": "2026-12-16T18:42:23+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -59392,6 +59405,13 @@
   "checked_at": "2026-11-03T06:44:20+00:00",
   "instagram": "guess.kazakhstan",
   "source": "https://2gis.kz/astana/firm/70000001027095682"
+ },
+ "astana:gulzhan": {
+  "name": "gulzhan",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-16T18:42:22+00:00"
  },
  "astana:gungir": {
   "name": "GUNGIR",
@@ -88919,6 +88939,13 @@
    "website"
   ]
  },
+ "karaganda:fenixgroup": {
+  "name": "FenixGroup",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T18:42:22+00:00"
+ },
  "karaganda:fleetbook": {
   "name": "Fleetbook",
   "city": "karaganda",
@@ -91191,6 +91218,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T21:45:28+00:00"
+ },
+ "karaganda:аринова лияна": {
+  "name": "Аринова Лияна",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-16T18:42:22+00:00"
  },
  "karaganda:асбк казахстан тм ispace": {
   "name": "АСБК КАЗАХСТАН (ТМ iSpace).",
@@ -96350,7 +96384,7 @@
   "checked_at": "2026-12-09T17:43:42+00:00",
   "website": "https://cdek.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001075899080",
-  "avatar_checked_at": "2026-12-09T17:43:43+00:00",
+  "avatar_checked_at": "2026-12-16T18:42:23+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -99676,6 +99710,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T07:45:36+00:00"
+ },
+ "kostanay:литвинов м п": {
+  "name": "Литвинов М.П.",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-16T18:42:22+00:00"
  },
  "kostanay:лопатина о в": {
   "name": "Лопатина О.В.",
@@ -105907,7 +105948,7 @@
   "instagram": "toraighyrov.university",
   "website": "https://tou.edu.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018654542",
-  "avatar_checked_at": "2026-12-09T17:43:43+00:00",
+  "avatar_checked_at": "2026-12-16T18:42:23+00:00",
   "avatar_tried": [
    "website"
   ]

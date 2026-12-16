@@ -3580,7 +3580,7 @@
   "instagram": "funddamu",
   "website": "https://www.damu.kz/",
   "source": "https://2gis.kz/aktau/firm/70000001028911633",
-  "avatar_checked_at": "2026-12-09T06:43:11+00:00",
+  "avatar_checked_at": "2026-12-16T07:43:14+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -20180,7 +20180,7 @@
   "instagram": "istokpharm.kz",
   "website": "https://istokpharm.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000893731",
-  "avatar_checked_at": "2026-12-09T06:43:11+00:00",
+  "avatar_checked_at": "2026-12-16T07:43:14+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -31188,6 +31188,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-28T08:43:47+00:00"
+ },
+ "almaty:the panther": {
+  "name": "The Panther",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T07:43:12+00:00"
  },
  "almaty:the rdb group": {
   "name": "THE RDB-GROUP",
@@ -42577,6 +42584,13 @@
   "checked_at": "2026-11-15T11:42:44+00:00",
   "instagram": "kunjut_cafe",
   "source": "https://2gis.kz/almaty/firm/70000001040637576"
+ },
+ "almaty:куприй егор": {
+  "name": "Куприй Егор",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-16T07:43:12+00:00"
  },
  "almaty:кураметова айнур": {
   "name": "Кураметова Айнур",
@@ -58311,7 +58325,7 @@
   "instagram": "forumgroup.kz",
   "website": "http://forum-group.kz/",
   "source": "https://2gis.kz/astana/firm/70000001094311576",
-  "avatar_checked_at": "2026-12-09T06:43:11+00:00",
+  "avatar_checked_at": "2026-12-16T07:43:14+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -65033,6 +65047,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-08T13:43:36+00:00"
+ },
+ "astana:respect job": {
+  "name": "RESPECT JOB",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T07:43:12+00:00"
  },
  "astana:respect retail group": {
   "name": "Respect Retail Group",
@@ -74837,6 +74858,15 @@
   "avatar": "604f73b1d2218c01.jpg",
   "avatar_source": "website"
  },
+ "astana:компьютерный клуб hero": {
+  "name": "Компьютерный клуб HERO",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T07:43:12+00:00",
+  "instagram": "hero.cyberclub",
+  "source": "https://2gis.kz/astana/firm/70000001097874498"
+ },
  "astana:компьютерный клуб top game": {
   "name": "Компьютерный клуб Top Game",
   "city": "astana",
@@ -79383,6 +79413,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-08T06:43:43+00:00"
+ },
+ "astana:ск керемет": {
+  "name": "ТОО СК Керемет",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T07:43:12+00:00"
  },
  "astana:ск рахат": {
   "name": "СК Рахат",
@@ -87557,6 +87594,19 @@
   "instagram": "aime.est2020",
   "source": "https://2gis.kz/karaganda/firm/70000001047495538"
  },
+ "karaganda:airbest": {
+  "name": "AirBest",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T07:43:12+00:00",
+  "website": "http://airbest.kz/",
+  "source": "https://2gis.kz/karaganda/firm/11822477302831020",
+  "avatar_checked_at": "2026-12-16T07:43:14+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "karaganda:aitas kz": {
   "name": "Aitas KZ",
   "city": "karaganda",
@@ -91639,6 +91689,21 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-02T23:45:54+00:00"
+ },
+ "karaganda:иностранное предприятие эфес казахстан": {
+  "name": "Иностранное Предприятие Эфес Казахстан",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T07:43:12+00:00",
+  "website": "https://www.efeskazakhstan.kz/",
+  "source": "https://2gis.kz/karaganda/firm/11822477302838177",
+  "avatar_checked_at": "2026-12-16T07:43:14+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "d06a7a02e00d4277.jpg",
+  "avatar_source": "website"
  },
  "karaganda:интервзрыв": {
   "name": "ИнтерВзрыв",
@@ -114156,7 +114221,7 @@
   "instagram": "santo_kazakhstan",
   "website": "https://www.polpharma-santo.com/",
   "source": "https://2gis.kz/shymkent/firm/70000001026027167",
-  "avatar_checked_at": "2026-12-09T06:43:11+00:00",
+  "avatar_checked_at": "2026-12-16T07:43:14+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -114680,6 +114745,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-14T12:43:53+00:00"
+ },
+ "shymkent:vefit": {
+  "name": "VeFit",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T07:43:12+00:00"
  },
  "shymkent:ventex group": {
   "name": "VenTex Group",
@@ -118363,6 +118435,13 @@
    "website"
   ]
  },
+ "taraz:allservices": {
+  "name": "AllServices",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T07:43:12+00:00"
+ },
  "taraz:alvin market": {
   "name": "Alvin Market",
   "city": "taraz",
@@ -120946,6 +121025,15 @@
   "checked_at": "2026-11-12T16:43:11+00:00",
   "instagram": "323cafe",
   "source": "https://2gis.kz/uralsk/firm/70000001076466650"
+ },
+ "uralsk:323 bistro & bakery": {
+  "name": "323 BISTRO & BAKERY",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T07:43:12+00:00",
+  "instagram": "323bistrobakery",
+  "source": "https://2gis.kz/uralsk/firm/70000001116591864"
  },
  "uralsk:5 realov": {
   "name": "5 REALOV",

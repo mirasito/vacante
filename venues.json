@@ -647,6 +647,15 @@
   "v": 3,
   "checked_at": "2026-11-28T14:43:07+00:00"
  },
+ "aktau:flamingo": {
+  "name": "Flamingo",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00",
+  "instagram": "flamingo_coffee_aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001066891054"
+ },
  "aktau:fume lounge": {
   "name": "Fume Lounge",
   "city": "aktau",
@@ -922,6 +931,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-18T10:44:18+00:00"
+ },
+ "aktau:kdv казахстан": {
+  "name": "KDV Казахстан",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00"
  },
  "aktau:keruen inn qazaq": {
   "name": "Keruen Inn Qazaq",
@@ -2084,7 +2100,7 @@
   "instagram": "alma__plus",
   "website": "https://www.alma.plus/",
   "source": "https://2gis.kz/aktau/firm/70000001028605371",
-  "avatar_checked_at": "2026-12-09T11:44:21+00:00",
+  "avatar_checked_at": "2026-12-16T12:44:21+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -4685,6 +4701,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-12T04:42:39+00:00"
+ },
+ "aktobe:bauma": {
+  "name": "BAUMA",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00",
+  "instagram": "bauma_store_aktobe",
+  "source": "https://2gis.kz/aktobe/firm/70000001092450960"
  },
  "aktobe:bereke bank": {
   "name": "Bereke Bank",
@@ -9464,6 +9489,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:alem translation center": {
+  "name": "Alem Translation Center",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00"
  },
  "almaty:aletagecompany": {
   "name": "Aletagecompany",
@@ -15960,6 +15992,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-30T03:42:12+00:00"
+ },
+ "almaty:ekanta": {
+  "name": "EKANTA",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00"
  },
  "almaty:eko del": {
   "name": "Eko Del",
@@ -33243,6 +33282,15 @@
   "v": 3,
   "checked_at": "2026-10-29T00:43:40+00:00"
  },
+ "almaty:ysm real estate": {
+  "name": "YSM Real Estate",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00",
+  "instagram": "ysm_reale_estate",
+  "source": "https://2gis.kz/almaty/firm/70000001117519938"
+ },
  "almaty:yto express": {
   "name": "YTO Express",
   "city": "almaty",
@@ -47926,6 +47974,20 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-17T15:43:17+00:00"
+ },
+ "almaty:салют": {
+  "name": "Салют",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00",
+  "instagram": "salut_de_luxe",
+  "website": "http://saluthotel.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001027991312",
+  "avatar_checked_at": "2026-12-16T12:44:21+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:самарканд": {
   "name": "Самарканд",
@@ -83800,6 +83862,13 @@
   "v": 3,
   "checked_at": "2026-11-06T03:43:44+00:00"
  },
+ "atyrau:amigo go": {
+  "name": "Amigo GO",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00"
+ },
  "atyrau:apple city corps": {
   "name": "Apple City Corps",
   "city": "atyrau",
@@ -93984,6 +94053,13 @@
   "v": 3,
   "checked_at": "2026-11-12T02:45:03+00:00"
  },
+ "karaganda:учебное объединение перспектива": {
+  "name": "Учебное объединение Перспектива",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00"
+ },
  "karaganda:федоров к ю": {
   "name": "ФЕДОРОВ К Ю",
   "city": "karaganda",
@@ -95419,6 +95495,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-24T06:44:17+00:00"
+ },
+ "kokshetau:ангел": {
+  "name": "Ангел",
+  "city": "kokshetau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00"
  },
  "kokshetau:армада": {
   "name": "АРМАДА",
@@ -98656,6 +98739,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-06T12:45:11+00:00"
+ },
+ "kostanay:жакын": {
+  "name": "Жакын",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00"
  },
  "kostanay:жаншурин бекзат": {
   "name": "Жаншурин Бекзат",
@@ -103241,6 +103331,15 @@
   "avatar": "d280849cd74f366e.jpg",
   "avatar_source": "website"
  },
+ "pavlodar:qazoner group": {
+  "name": "Qazoner Group",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00",
+  "instagram": "qazoner.group",
+  "source": "https://2gis.kz/pavlodar/firm/70000001086784097"
+ },
  "pavlodar:rarcom": {
   "name": "Rarcom",
   "city": "pavlodar",
@@ -106327,6 +106426,22 @@
   "v": 3,
   "checked_at": "2026-11-02T06:43:30+00:00"
  },
+ "petropavlovsk:fix price": {
+  "name": "Fix Price",
+  "city": "petropavlovsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00",
+  "instagram": "fixprice.kazakhstan",
+  "telegram": "fixprice_kazakhstan",
+  "website": "http://fix-price.kz/",
+  "source": "https://2gis.kz/petropavlovsk/firm/70000001115218984",
+  "avatar_checked_at": "2026-12-16T12:44:21+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ]
+ },
  "petropavlovsk:food market 1": {
   "name": "FOOD MARKET 1",
   "city": "petropavlovsk",
@@ -108127,6 +108242,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "petropavlovsk:семейное кафе na pervom": {
+  "name": "семейное кафе NA PERVOM",
+  "city": "petropavlovsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00",
+  "instagram": "cafenapervom",
+  "source": "https://2gis.kz/petropavlovsk/firm/70000001041136550"
  },
  "petropavlovsk:семенов юрий александрович": {
   "name": "Семенов Юрий Александрович",
@@ -115952,6 +116076,19 @@
   ],
   "avatar": "ad0225073c1cacdb.jpg",
   "avatar_source": "website"
+ },
+ "shymkent:дәмді ет": {
+  "name": "Дәмді ет",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-16T12:44:20+00:00",
+  "website": "http://indeika.kz/",
+  "source": "https://2gis.kz/shymkent/firm/70000001105384791",
+  "avatar_checked_at": "2026-12-16T12:44:21+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "shymkent:еламан строи сервис": {
   "name": "ЕЛАМАН СТРОИ СЕРВИС",

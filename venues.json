@@ -21295,6 +21295,13 @@
   "v": 3,
   "checked_at": "2026-11-08T21:43:43+00:00"
  },
+ "almaty:kb group ltd": {
+  "name": "KB Group LTD",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T10:42:59+00:00"
+ },
  "almaty:kc интернейшнл": {
   "name": "KC Интернейшнл",
   "city": "almaty",
@@ -30961,7 +30968,7 @@
   "instagram": "tekled.kz",
   "website": "http://www.tekled.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000912772",
-  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
+  "avatar_checked_at": "2026-12-16T10:43:00+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -33159,7 +33166,7 @@
   "checked_at": "2026-12-02T08:44:57+00:00",
   "website": "http://yes-logistics.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001103447219",
-  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
+  "avatar_checked_at": "2026-12-16T10:43:00+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -39117,6 +39124,13 @@
   "v": 3,
   "checked_at": "2026-12-07T09:45:07+00:00"
  },
+ "almaty:дуисенов": {
+  "name": "ИП Дуисенов",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-16T10:42:59+00:00"
+ },
  "almaty:дунфэн трак кз": {
   "name": "ДУНФЭН ТРАК КЗ",
   "city": "almaty",
@@ -43268,6 +43282,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-09T18:42:58+00:00"
+ },
+ "almaty:люкс визаж": {
+  "name": "Люкс-Визаж",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T10:42:59+00:00"
  },
  "almaty:люстр": {
   "name": "Люстр",
@@ -66965,7 +66986,7 @@
   "instagram": "tekled.kz",
   "website": "http://www.tekled.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000912772",
-  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
+  "avatar_checked_at": "2026-12-16T10:43:00+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -69555,6 +69576,13 @@
   ],
   "avatar": "82c3eadf1c468d03.jpg",
   "avatar_source": "telegram"
+ },
+ "astana:акхатова": {
+  "name": "ИП Акхатова",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-16T10:42:59+00:00"
  },
  "astana:акшалова": {
   "name": "ИП Акшалова",
@@ -87081,6 +87109,13 @@
   "v": 3,
   "checked_at": "2026-11-04T09:46:47+00:00"
  },
+ "atyrau:супалиев": {
+  "name": "СУПАЛИЕВ",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-16T10:42:59+00:00"
+ },
  "atyrau:суши центр": {
   "name": "СУШИ-ЦЕНТР",
   "city": "atyrau",
@@ -97740,6 +97775,13 @@
   "v": 3,
   "checked_at": "2026-10-30T14:43:59+00:00"
  },
+ "kostanay:zolotoa": {
+  "name": "ZolotoA",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T10:42:59+00:00"
+ },
  "kostanay:zoomlion central asia": {
   "name": "ZOOMLION CENTRAL ASIA",
   "city": "kostanay",
@@ -100953,7 +100995,7 @@
   "instagram": "applecity_careers",
   "website": "http://applecity.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000785505",
-  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
+  "avatar_checked_at": "2026-12-16T10:43:00+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -102612,7 +102654,7 @@
   "instagram": "ggdd.kz",
   "website": "http://ggdd.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001099990143",
-  "avatar_checked_at": "2026-12-09T09:44:59+00:00",
+  "avatar_checked_at": "2026-12-16T10:43:00+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -119454,6 +119496,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-23T16:43:18+00:00"
+ },
+ "taraz:анниатун": {
+  "name": "Анниатун",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-16T10:42:59+00:00"
  },
  "taraz:арай логистик": {
   "name": "Арай-логистик",

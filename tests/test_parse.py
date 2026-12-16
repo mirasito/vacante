@@ -2960,6 +2960,9 @@ def test_workers_near_management_words_stay(text, title):
     ("✅Кассир-250 000 тнг\n\n✅Контролер - 240 000 тнг", (250000, None, "month")),
     ("💰 от 200 000 до 210 000 Т за месяц, на руки", (200000, 210000, "month")),
     ("тәжірибесі бар сатушы қажет\nКүніне 4000т +бонусы\n⏰09:30-18:30", (4000, None, "day")),
+    # Codex P2 к PR #336: сокращение валюты и между числами диапазона
+    ("Зарплата от 200 000 тнг до 300 000 тнг", (200000, 300000, "month")),
+    ("Оплата от 10 000 т до 15 000 т за смену", (10000, 15000, "day")),
 ])
 def test_salary_without_currency_but_with_period(text, expected):
     assert parse_salary(text) == expected

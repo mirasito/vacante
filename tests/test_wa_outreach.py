@@ -70,6 +70,37 @@ def test_more_clicks_first():
     assert [c["label"] for c in candidates(data)] == ["Б", "А"]
 
 
+def test_mass_hiring_first_even_with_fewer_clicks():
+    # 15.12 «Про» купили за грузчиков: работодателям массового набора пишем первыми
+    data = export(vacancy("rabota4astana-1", employer_id=7, by_kind={"call": 9}),
+                  vacancy("rabota4astana-2", employer_id=8, phone="+77015554433", title="Грузчик", by_kind={}),
+                  vacancy("rabota4astana-3", employer_id=9, phone="+77015554400", title="Уборщица"),
+                  employers=[{"id": 7, "name": "А", "cabinet": KEY}, {"id": 8, "name": "Склад Б", "cabinet": "8-ab"},
+                             {"id": 9, "name": "В", "cabinet": "9-ab"}])
+    found = candidates(data)
+    assert [c["label"] for c in found] == ["Склад Б", "А", "В"]
+    assert [c["mass"] for c in found] == [True, False, False]  # «уборщица» — не «сборщица»
+
+
+def test_mass_vacancy_kept_and_first_among_many_titles():
+    data = export(vacancy("rabota4astana-1", by_kind={"call": 9}), vacancy("rabota4astana-2", title="Бармен", by_kind={"call": 8}),
+                  vacancy("rabota4astana-3", title="Официант", by_kind={"call": 7}),
+                  vacancy("rabota4astana-4", title="Грузчик", by_kind={}))
+    [c] = candidates(data)
+    assert c["mass"] and len(c["vacancies"]) == 3
+    assert c["vacancies"][0]["id"] == "rabota4astana-4"  # и ссылка «Поднять в топ» — на неё
+
+
+def test_mass_letter_speaks_of_mass_hiring_and_example():
+    [c] = candidates(export(vacancy("rabota4astana-1", title="Разнорабочий")))
+    for seed in range(6):
+        t = compose(c, random.Random(seed), {"astana": "vacanteastana"})
+        assert re.search(r"много и сразу|массового набора", t) and "33 отклика" in t and "4 000 ₸" in t
+    [c] = candidates(export(vacancy("rabota4astana-1")))
+    t = compose(c, random.Random(1), {"astana": "vacanteastana"})
+    assert "33 отклика" in t and not re.search(r"много и сразу|массового набора", t)
+
+
 def test_compose_has_links_and_stop_word_and_varies():
     data = export(vacancy("rabota4astana-1"), applicants=[{"vacancy_id": "rabota4astana-1"}])
     [c] = candidates(data)

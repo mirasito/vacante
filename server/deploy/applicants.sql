@@ -5,7 +5,7 @@
 -- профиль на вакансию ЭТОГО работодателя (или работодатель уже открыл ссылку из отклика): этим соискатель
 -- согласился показать ему профиль с телефоном. Кто только нажал «Позвонить» без профиля — не перечисляется.
 -- Работодатели — из CRM, у кого с :since не меньше :min контактов через vacante (как emp_touch в stats.sql).
--- :since, :min и :employers (список id через запятую или пусто) workflow подставляет после проверки.
+-- :since, :min, :employers (список id через запятую или пусто) и :mass (1 или 0) workflow подставляет после проверки.
 -- Ключи кабинетов (p.vacante.kz/e/<ключ>, server/src/employer-cabinet.ts) workflow досчитывает сам из токена бота.
 .mode list
 .headers off
@@ -25,7 +25,7 @@ WITH testers AS (
     CASE a.method WHEN 'whatsapp' THEN 'wa' WHEN 'telegram' THEN 'tg' WHEN 'call' THEN 'call' WHEN 'hh' THEN 'hh' WHEN 'bot' THEN 'bot' ELSE 'orig' END,
     1, 1
   FROM applications a WHERE a.sent_at IS NOT NULL AND a.seeker_id NOT IN (SELECT id FROM testers)
-), emp AS (
+), touched AS (
   SELECT k.employer_id, MAX(k.employer) AS employer, SUM(x.n) AS total,
     SUM(CASE WHEN x.kind IN ('wa', 'call', 'tg') THEN x.n ELSE 0 END) AS direct,
     SUM(CASE WHEN x.kind = 'wa' THEN x.n ELSE 0 END) AS wa,
@@ -36,6 +36,21 @@ WITH testers AS (
   FROM touches x JOIN known k ON k.vacancy_id = x.vacancy_id
   WHERE x.day >= :since GROUP BY k.employer_id
   HAVING SUM(x.n) >= :min OR ',' || :employers || ',' LIKE '%,' || k.employer_id || ',%'
+), mass AS (
+  -- :mass = 1 — ещё работодатели с активной вакансией массового набора (грузчики, разнорабочие, склад), даже если
+  -- по ней ещё не нажимали: Мирас 15.12 после двух оплат «Про» за грузчиков — «таких же ищи других».
+  -- LIKE в SQLite не различает регистр только у латиницы, поэтому основы слов без первой буквы или в двух видах
+  -- (vacante/wa_outreach.py MASS — то же самое для писем)
+  SELECT employer_id, MAX(employer) AS employer FROM known
+  WHERE :mass = 1 AND active = 1 AND (title LIKE '%рузчик%' OR title LIKE '%азнорабоч%' OR title LIKE '%одсобн%'
+    OR title LIKE '%Сборщи%' OR title LIKE '%сборщи%' OR title LIKE '%омплектовщи%' OR title LIKE '%паковщи%'
+    OR title LIKE '%асовщи%' OR title LIKE '%ортировщи%' OR title LIKE '%Склад%' OR title LIKE '%склад%'
+    OR title LIKE '%ладовщ%')
+  GROUP BY employer_id
+), emp AS (
+  SELECT * FROM touched
+  UNION ALL
+  SELECT employer_id, employer, 0, 0, 0, 0, 0, 0, 0 FROM mass WHERE employer_id NOT IN (SELECT employer_id FROM touched)
 ), apps AS (
   SELECT a.id, a.vacancy_id, k.employer_id, a.title, a.city, a.method, a.with_link, a.stage, a.sent_at, a.source_url,
     pr.name, pr.phone,

@@ -1,11 +1,6 @@
 {
  "sent": [
   {
-   "date": "2026-11-16",
-   "theme": "venue",
-   "key": "almaty:ресторан plateau 1966"
-  },
-  {
    "date": "2026-11-17",
    "theme": "tip",
    "key": "whatsapp"
@@ -149,6 +144,11 @@
    "date": "2026-12-15",
    "theme": "pay",
    "key": "Бармен"
+  },
+  {
+   "date": "2026-12-16",
+   "theme": "venue",
+   "key": "almaty:fort vernyi family"
   }
  ]
 }

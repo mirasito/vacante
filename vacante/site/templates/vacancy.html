@@ -77,6 +77,16 @@
   {# С кнопками связи оригинал — третья по важности: тихая ссылка-кнопка, не рамка как у отклика с профилем #}
   <a class="apply{% if replies %} tertiary{% endif %}" href="{{ v.source_url }}" data-kind="{{ source_kind }}" data-id="{{ v.id }}" rel="nofollow noopener" target="_blank">{{ t("Откликнуться в оригинальном объявлении") }}</a>
   {% endif %}
+  {# Подписка после контакта (разбор «где люди и подписки» 17.12): кнопка «Подборка в Telegram» в шапке за 4 дня дала
+     боту 69 подписчиков, а больше всего хотят работу те, кто только что позвонил или написал. Блок скрыт: его
+     открывает static/via.js после нажатия на кнопку отклика, в той же вкладке — и при возврате «Назад» #}
+  {% if v.city %}
+  <div class="after-contact" id="after-contact" hidden>
+    <p>{{ t("Пока ждёте ответа, подпишитесь на новые вакансии в {where}: бот пришлёт их в Telegram.", where=city_in(v.city)) }}</p>
+    <a class="apply second" href="https://t.me/{{ BOT_USERNAME }}?start=podborka_{{ v.city }}" data-offer="sub" rel="nofollow">{{ icon("send") }} {{ t("Получать в Telegram") }}</a>
+    <button type="button" class="offer-close" data-offer="close">{{ t("Не нужно") }}</button>
+  </div>
+  {% endif %}
   {# Строка о безопасности под кнопками отклика (дизайн-отчёт 07.12, trust-signals): соискатели рабочих профессий —
      частая цель мошенников с «оплатой за форму» и «платным обучением» #}
   <p class="safety">{{ icon("shield") }} <span>{{ t("Не платите за трудоустройство, обучение или форму до выхода на работу.") }} <a href="https://t.me/manager_vacante" rel="nofollow noopener" target="_blank">{{ t("Просят деньги? Напишите нам") }}</a></span></p>

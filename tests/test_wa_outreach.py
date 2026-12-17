@@ -91,30 +91,27 @@ def test_mass_vacancy_kept_and_first_among_many_titles():
     assert c["vacancies"][0]["id"] == "rabota4astana-4"  # и ссылка «Поднять в топ» — на неё
 
 
-def test_mass_letter_speaks_of_mass_hiring_and_example():
-    [c] = candidates(export(vacancy("rabota4astana-1", title="Разнорабочий")))
-    for seed in range(6):
-        t = compose(c, random.Random(seed), {"astana": "vacanteastana"})
-        assert re.search(r"много и сразу|массового набора", t) and "33 отклика" in t and "4 000 ₸" in t
-    [c] = candidates(export(vacancy("rabota4astana-1")))
-    t = compose(c, random.Random(1), {"astana": "vacanteastana"})
-    assert "33 отклика" in t and not re.search(r"много и сразу|массового набора", t)
-
-
-def test_compose_has_links_and_stop_word_and_varies():
-    data = export(vacancy("rabota4astana-1"), applicants=[{"vacancy_id": "rabota4astana-1"}])
+def test_letter_is_short_question_without_links():
+    data = export(vacancy("rabota4astana-1", title="Грузчик"), applicants=[{"vacancy_id": "rabota4astana-1"}])
     [c] = candidates(data)
-    texts = {compose(c, random.Random(seed), {"astana": "vacanteastana"}) for seed in range(12)}
+    texts = {compose(c, random.Random(seed)) for seed in range(16)}
     assert len(texts) > 6
     for t in texts:
-        assert "https://vacante.kz/v/rabota4astana-1/" in t
-        assert f"https://p.vacante.kz/e/{KEY}" in t
-        assert f"start=otk_{KEY}" in t
-        assert f"/e/{KEY}/pro/rabota4astana-1" in t
-        assert "«нет»" in t and "4 000 ₸" in t and "@vacanteastana" in t and "@rabota4astana" in t
-        assert "77011112233" not in t
-        assert "1 чел." in t
-        assert re.search(r"«Позвонить» — 2 раза", t)
+        # Карточка 17.12: вопрос про вакансию, нажатия, пример «Про», «Поднять вашу так же?», «нет» — и ни одной ссылки
+        assert "«Грузчик» в Астане" in t and "vacante.kz" in t and "«нет»" in t
+        assert re.search(r"«Позвонить» (и|или) «WhatsApp»", t) and "3 раза" in t
+        assert "20 откликов за 2 дня" in t and "Поднять вашу" in t
+        assert "http" not in t and "t.me" not in t and KEY not in t and "77011112233" not in t
+        assert t.endswith("\n— ассистент vacante.kz") and len(t) < 450
+
+
+def test_letter_without_clicks_skips_click_line_and_counts_all_vacancies():
+    [c] = candidates(export(vacancy("rabota4astana-1", by_kind={})))
+    t = compose(c, random.Random(1))
+    assert "нажали" not in t and "20 откликов" in t
+    [c] = candidates(export(vacancy("rabota4astana-1", title="Грузчик"), vacancy("rabota4astana-2", title="Кладовщик")))
+    t = compose(c, random.Random(2))
+    assert "вашим вакансиям" in t and "6 раз" in t
 
 
 def test_clicks_line_pronoun_agrees_with_number_of_vacancies():

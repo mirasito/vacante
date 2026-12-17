@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { after, test } from "node:test";
 
+import { cabinetKey } from "../src/employer-cabinet.ts";
 import { newKeyPair, open, publicText, seal, serverKey } from "../src/seal.ts";
 import { Bot } from "../src/telegram.ts";
 import { DAILY, outreachForAgent, waKey, WaSendError, type WaService, type WaStatus } from "../src/whatsapp.ts";
@@ -263,6 +264,31 @@ test("ответы работодателя: ждут ассистента; «н
   // Второй раз этому номеру не пишем
   const again = await t.queue({ messages: [{ vacancy: "rabota4almaty-7141", phone: PHONE, text: "Ещё раз" }] });
   assert.match(again.json.results[0].reason, /просил не писать/);
+});
+
+test("ответ на наше короткое письмо: ассистент получает ссылки на кабинет и «Про» этого работодателя", async () => {
+  const t = await setup();
+  t.s.db.exec(`
+    INSERT INTO employers (id, key, name, first_seen, last_seen) VALUES (5, 'палеткз', 'ПалетКз', 'a', 'b');
+    INSERT INTO venues (id, key, employer_id, name, city, first_seen, last_seen) VALUES (1, 'almaty:палеткз', 5, 'ПалетКз', 'almaty', 'a', 'b');
+    INSERT INTO employer_vacancies (id, venue_id, title, source, posted_at, first_seen, last_seen, active) VALUES
+      ('rabota4almaty-7141', 1, 'Грузчик', 'telegram', '2026-12-08T05:00:00Z', '2026-12-08T05:00:00Z', '2026-12-08T05:00:00Z', 1);
+  `);
+  await t.queue({ messages: [{ vacancy: "rabota4almaty-7141", phone: PHONE, text: "Здравствуйте! Вы ещё ищете людей на вакансию «Грузчик» в Алматы?" }] });
+  await t.tick();
+  t.move(30 * MIN);
+  await t.event({ type: "message", phone: PHONE, id: "L1", text: "Да, ищем. Как поднять?" });
+  // Человек, который написал сам, ссылок на чужой кабинет не получает
+  await t.event({ type: "message", phone: OTHER, id: "L2", text: "Здравствуйте" });
+  const agent = newKeyPair();
+  const r = await t.s.call("POST", "/internal/business/inbox", { headers: internal, body: { key: agent.publicKey } });
+  type Conv = { we_wrote_first: boolean; links?: { cabinet: string; pro: { vacancy: string; title: string | null; url: string }[] } };
+  const chats = open<{ chats: Conv[] }>(r.json.box, agent.privateKey).chats;
+  const ours = chats.find((c) => c.we_wrote_first)!;
+  const key = cabinetKey(TOKEN, 5);
+  assert.equal(ours.links!.cabinet, `https://p.vacante.kz/e/${key}`);
+  assert.deepEqual(ours.links!.pro, [{ vacancy: "rabota4almaty-7141", title: "Грузчик", url: `https://p.vacante.kz/e/${key}/pro/rabota4almaty-7141` }]);
+  assert.equal(chats.find((c) => !c.we_wrote_first)!.links, undefined);
 });
 
 test("чаты, начатые раньше из WhatsApp Web: номер по вакансии, без номеров во входящем письме", async () => {

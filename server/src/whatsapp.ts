@@ -16,6 +16,7 @@ import type { Ctx } from "./app.ts";
 import { adminGuard, bearer, internalGuard, sameKey } from "./auth.ts";
 import { langOf } from "./business-faq.ts";
 import { tx } from "./db.ts";
+import { cabinetKey } from "./employer-cabinet.ts";
 import { HttpError, route, type Route } from "./http.ts";
 import { open, serverKey, type Sealed } from "./seal.ts";
 import { iso } from "./seekers.ts";
@@ -179,6 +180,8 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
   // Чат начали мы (письмо из очереди или вручную из WhatsApp Web): «нет» в нём — отказ от наших писем
   const weWroteFirst = db.prepare("SELECT 1 FROM wa_messages WHERE chat_ref = ? AND author IN ('outreach', 'note') LIMIT 1");
   const chatById = db.prepare("SELECT * FROM wa_chats WHERE id = ?");
+  const vacancyTitle = db.prepare("SELECT title FROM employer_vacancies WHERE id = ?");
+  const titleOf = (id: string) => (vacancyTitle.get(id) as { title: string } | undefined)?.title ?? null;
 
   // ——— Мирасу в Telegram: чат @manager_vacante с ботом (как пересылка писем работодателей, botchats.ts)
   function ownerChat(): number | null {
@@ -504,21 +507,43 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
          AND ${hold.sql}
        ORDER BY c.last_in_at LIMIT ?`,
     ).all(iso(now - REPLY_WINDOW_MS), ...hold.args, limit) as unknown as ChatRow[];
-    return rows.map((c) => ({
-      conv: `wa-${c.id}`,
-      source: "whatsapp",
-      employer: c.label || null,
+    return rows.map((c) => {
       // true — работодатель, которому vacante написал первым; false — человек написал на номер сам (кто угодно)
-      we_wrote_first: !!weWroteFirst.get(c.id),
-      lang: c.lang === "kk" ? "kk" : "ru",
-      messages: (recent.all(c.id, 12) as { author: string; kind: string; text: string; transcript: string | null; at: string }[]).reverse().map((m) => ({
-        from: m.author === "client" ? "client" : m.author === "owner" ? "manager" : m.author === "agent" ? "assistant" : "vacante",
-        minutes_ago: Math.max(0, Math.round((now - Date.parse(m.at)) / 60_000)),
-        ...(m.kind === "text" ? {} : { kind: m.kind }),
-        text: redactWa(m.author === "outreach" ? outreachForAgent(m.text) : m.text).slice(0, TEXT_LIMIT),
-        ...transcriptField(m.kind, m.transcript, redactWa, TEXT_LIMIT),
-      })),
-    }));
+      const first = !!weWroteFirst.get(c.id);
+      return {
+        conv: `wa-${c.id}`,
+        source: "whatsapp",
+        employer: c.label || null,
+        we_wrote_first: first,
+        ...(first ? linksFor(c) : {}),
+        lang: c.lang === "kk" ? "kk" : "ru",
+        messages: (recent.all(c.id, 12) as { author: string; kind: string; text: string; transcript: string | null; at: string }[]).reverse().map((m) => ({
+          from: m.author === "client" ? "client" : m.author === "owner" ? "manager" : m.author === "agent" ? "assistant" : "vacante",
+          minutes_ago: Math.max(0, Math.round((now - Date.parse(m.at)) / 60_000)),
+          ...(m.kind === "text" ? {} : { kind: m.kind }),
+          text: redactWa(m.author === "outreach" ? outreachForAgent(m.text) : m.text).slice(0, TEXT_LIMIT),
+          ...transcriptField(m.kind, m.transcript, redactWa, TEXT_LIMIT),
+        })),
+      };
+    });
+  }
+
+  /**
+   * Ссылки для ответа работодателю, которому мы написали первыми: в первом письме ссылок нет
+   * (короткий вопрос), их присылает ассистент, когда работодатель ответил с интересом.
+   * links.cabinet — его кабинет (отклики, вакансии), links.pro — оплата «Про» по каждой вакансии из наших писем.
+   */
+  function linksFor(c: ChatRow) {
+    if (c.employer_id == null) return {};
+    const key = cabinetKey(ctx.config.botToken, c.employer_id);
+    const base = `${ctx.config.profileOrigin}/e/${key}`;
+    const ids = (JSON.parse(c.vacancies || "[]") as unknown[]).filter((v): v is string => typeof v === "string").slice(-3);
+    return {
+      links: {
+        cabinet: base,
+        pro: ids.map((id) => ({ vacancy: id, title: titleOf(id), url: `${base}/pro/${id}` })),
+      },
+    };
   }
 
   async function reply(conv: string, r: { text?: unknown; skip?: unknown; stop?: unknown }) {

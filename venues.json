@@ -10288,6 +10288,15 @@
   "v": 3,
   "checked_at": "2026-10-29T02:44:24+00:00"
  },
+ "almaty:altor group": {
+  "name": "ALTOR GROUP",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00",
+  "instagram": "altyn_orda_stroy",
+  "source": "https://2gis.kz/almaty/firm/70000001119286375"
+ },
  "almaty:altra tyres": {
   "name": "ALTRA TYRES",
   "city": "almaty",
@@ -12963,6 +12972,13 @@
   ],
   "avatar": "2a2a4509a714a82a.jpg",
   "avatar_source": "website"
+ },
+ "almaty:best service team": {
+  "name": "Best Service Team",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
  },
  "almaty:best trucks motors": {
   "name": "BEST TRUCKS MOTORS",
@@ -31507,6 +31523,13 @@
   "avatar": "4ed80c863e2dc4ad.jpg",
   "avatar_source": "website"
  },
+ "almaty:terra nova": {
+  "name": "Terra Nova",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
+ },
  "almaty:terranova": {
   "name": "TERRANOVA",
   "city": "almaty",
@@ -42764,6 +42787,13 @@
   "v": 3,
   "checked_at": "2026-11-27T09:47:00+00:00"
  },
+ "almaty:кондитерская": {
+  "name": "Кондитерская",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
+ },
  "almaty:конесса лабс": {
   "name": "КОНЕССА ЛАБС",
   "city": "almaty",
@@ -46648,6 +46678,13 @@
   "checked_at": "2026-12-15T14:44:13+00:00",
   "instagram": "orient.almaty",
   "source": "https://2gis.kz/almaty/firm/9429940000902305"
+ },
+ "almaty:орлов": {
+  "name": "Орлов",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
  },
  "almaty:орматек": {
   "name": "Орматек",
@@ -54355,6 +54392,13 @@
   "v": 3,
   "checked_at": "2026-11-09T07:44:13+00:00"
  },
+ "astana:aisap айсап": {
+  "name": "AISAP (АЙСАП)",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
+ },
  "astana:aisara group": {
   "name": "Aisara group",
   "city": "astana",
@@ -54918,6 +54962,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-18T15:44:17+00:00"
+ },
+ "astana:annecy fleurs": {
+  "name": "Annecy Fleurs",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
  },
  "astana:annisa beauty": {
   "name": "Annisa beauty",
@@ -73854,6 +73905,21 @@
   "instagram": "eurometall.kz",
   "source": "https://2gis.kz/astana/firm/70000001064549622"
  },
+ "astana:единый консолидирующий центр": {
+  "name": "Единый Консолидирующий Центр",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00",
+  "website": "http://plomba.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001040677564",
+  "avatar_checked_at": "2026-12-17T13:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "bbb3c746fc700225.jpg",
+  "avatar_source": "website"
+ },
  "astana:единый центр списания долгов": {
   "name": "Единый центр списания долгов",
   "city": "astana",
@@ -80042,6 +80108,13 @@
   "avatar": "a7f7931a7684eeed.jpg",
   "avatar_source": "telegram"
  },
+ "astana:сапарбай с н": {
+  "name": "САПАРБАЙ С.Н",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
+ },
  "astana:сапаров": {
   "name": "Сапаров",
   "city": "astana",
@@ -80724,6 +80797,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-18T12:44:12+00:00"
+ },
+ "astana:союз экспертиза": {
+  "name": "Союз Экспертиза",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00",
+  "instagram": "union_expert",
+  "website": "http://www.unionexpert.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001047708275",
+  "avatar_checked_at": "2026-12-17T13:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:союз14": {
   "name": "СОЮЗ14",
@@ -85595,6 +85682,13 @@
   "v": 3,
   "checked_at": "2026-11-22T13:42:05+00:00"
  },
+ "atyrau:health care atyrau": {
+  "name": "Health Care Atyrau",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
+ },
  "atyrau:hydroserv central asia": {
   "name": "Hydroserv Central Asia",
   "city": "atyrau",
@@ -87527,6 +87621,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-09T00:43:54+00:00"
+ },
+ "atyrau:компьютерный центр": {
+  "name": "Компьютерный центр",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
  },
  "atyrau:котофей казахстан": {
   "name": "Котофей Казахстан",
@@ -97870,6 +97971,13 @@
   "v": 3,
   "checked_at": "2026-11-11T03:49:35+00:00"
  },
+ "kostanay:autocity karaganda": {
+  "name": "AutoCity Karaganda",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
+ },
  "kostanay:bacchus trade": {
   "name": "Bacchus Trade",
   "city": "kostanay",
@@ -102713,6 +102821,13 @@
    "website"
   ]
  },
+ "kyzylorda:tumar": {
+  "name": "Tumar",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
+ },
  "kyzylorda:turan auto kz": {
   "name": "TURAN AUTO KZ",
   "city": "kyzylorda",
@@ -104085,6 +104200,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "pavlodar:h&m": {
+  "name": "H&M",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00",
+  "instagram": "hm",
+  "source": "https://2gis.kz/pavlodar/firm/70000001061895905"
  },
  "pavlodar:haridus харидус": {
   "name": "Haridus (Харидус)",
@@ -111763,6 +111887,22 @@
   "v": 3,
   "checked_at": "2026-12-02T21:45:28+00:00"
  },
+ "semey:дәмді": {
+  "name": "ДӘМДІ",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00",
+  "instagram": "damdi_semey",
+  "website": "http://damdi.cafe/",
+  "source": "https://2gis.kz/semej/firm/70000001093380010",
+  "avatar_checked_at": "2026-12-17T13:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "fdf49fec605d5dd5.jpg",
+  "avatar_source": "website"
+ },
  "semey:европейской кухни открыт": {
   "name": "ЕВРОПЕЙСКОЙ КУХНИ ОТКРЫТ",
   "city": "semey",
@@ -112173,6 +112313,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T16:21:33+00:00"
+ },
+ "semey:кх ақтайлақ": {
+  "name": "КХ АҚТАЙЛАҚ",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
  },
  "semey:лентелефонстрой ум": {
   "name": "Лентелефонстрой-УМ",
@@ -117799,6 +117946,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-04T12:46:20+00:00"
+ },
+ "shymkent:камалова": {
+  "name": "Камалова",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
  },
  "shymkent:камилов": {
   "name": "КАМИЛОВ",
@@ -127283,6 +127437,13 @@
   "v": 3,
   "checked_at": "2026-11-05T10:44:37+00:00"
  },
+ "ust-kamenogorsk:nephrolife": {
+  "name": "Nephrolife",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
+ },
  "ust-kamenogorsk:nordgold": {
   "name": "Nordgold",
   "city": "ust-kamenogorsk",
@@ -129065,6 +129226,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-08T10:44:26+00:00"
+ },
+ "ust-kamenogorsk:муканов т о": {
+  "name": "Муканов Т.О.",
+  "city": "ust-kamenogorsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T13:44:15+00:00"
  },
  "ust-kamenogorsk:мхо казинтерэтнос": {
   "name": "МХО Казинтерэтнос",

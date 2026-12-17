@@ -13958,6 +13958,13 @@
   "instagram": "chasha.lounge",
   "source": "https://2gis.kz/almaty/firm/70000001090562300"
  },
+ "almaty:cheesecake": {
+  "name": "cheesecake",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T07:43:35+00:00"
+ },
  "almaty:chery luxcar almaty": {
   "name": "Chery LuxCar Almaty",
   "city": "almaty",
@@ -40674,6 +40681,20 @@
    "website"
   ]
  },
+ "almaty:институт молекулярной медицины": {
+  "name": "Институт молекулярной медицины",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T07:43:35+00:00",
+  "instagram": "cmm.kz",
+  "website": "http://www.cmm.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940001664385",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:институт хирургии": {
   "name": "Институт хирургии",
   "city": "almaty",
@@ -50810,6 +50831,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-07T06:43:49+00:00"
+ },
+ "almaty:трейд профи": {
+  "name": "Трейд профи",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T07:43:35+00:00"
  },
  "almaty:трилис": {
   "name": "ТРИЛИС",
@@ -62283,7 +62311,7 @@
   "checked_at": "2026-12-03T05:44:55+00:00",
   "website": "http://lynkspm.com/",
   "source": "https://2gis.kz/astana/firm/70000001030461712",
-  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -64268,6 +64296,20 @@
   "checked_at": "2026-10-30T09:43:32+00:00",
   "instagram": "pampushka_v_astane",
   "source": "https://2gis.kz/astana/firm/70000001039744641"
+ },
+ "astana:pandbox kz": {
+  "name": "PANDBOX.KZ",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T07:43:35+00:00",
+  "instagram": "pandbox.kz",
+  "website": "https://pandbox.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001114996320",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:pantheon": {
   "name": "Pantheon",
@@ -69722,6 +69764,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-12T11:43:45+00:00"
+ },
+ "astana:азия стиль 12 месяцев": {
+  "name": "Азия Стиль «12 МЕСЯЦЕВ»",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T07:43:35+00:00",
+  "instagram": "12_mesyacev_kz",
+  "website": "http://12.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018060889",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "7098917453a490fb.jpg",
+  "avatar_source": "website"
  },
  "astana:азиябьютико": {
   "name": "АзияБьютиКо",
@@ -76148,6 +76206,13 @@
   "v": 3,
   "checked_at": "2026-11-03T18:45:16+00:00"
  },
+ "astana:лко": {
+  "name": "ЛКО",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T07:43:35+00:00"
+ },
  "astana:ломбард белый tm": {
   "name": "Ломбард Белый TM",
   "city": "astana",
@@ -82538,6 +82603,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-29T17:43:26+00:00"
+ },
+ "astana:хачапури": {
+  "name": "Хачапури",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T07:43:35+00:00",
+  "instagram": "hachapuri_astana",
+  "source": "https://maps.yango.com/org/hachapuri/129513857744"
  },
  "astana:хвалев владислав геннадьевич": {
   "name": "Хвалев Владислав Геннадьевич",
@@ -92914,6 +92988,13 @@
   "avatar": "ea569b5278301d98.jpg",
   "avatar_source": "website"
  },
+ "karaganda:кгу государственный архив карагандинской области управления культуры архивов и документации карагандинской области": {
+  "name": "КГУ Государственный архив Карагандинской области управления культуры, архивов и документации Карагандинской области",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T07:43:35+00:00"
+ },
  "karaganda:кгу единый координационный центр государственного учреждения управление цифровых технологий карагандинской области": {
   "name": "КГУ Единый координационный центр государственного учреждения Управление цифровых технологий Карагандинской области",
   "city": "karaganda",
@@ -94111,6 +94192,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-06T17:44:18+00:00"
+ },
+ "karaganda:сп стройинвест": {
+  "name": "СП СтройИнвест",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T07:43:35+00:00"
  },
  "karaganda:специализированный учебный центр по гражданской защите щит": {
   "name": "Специализированный учебный центр по гражданской защите ЩИТ",
@@ -111226,7 +111314,7 @@
   "checked_at": "2026-12-03T01:42:42+00:00",
   "website": "http://kazhim.kz/",
   "source": "https://2gis.kz/semej/firm/70000001052434698",
-  "avatar_checked_at": "2026-12-10T05:44:17+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -111351,7 +111439,7 @@
   "instagram": "bsu_semey",
   "website": "http://bsu-semey.kz/",
   "source": "https://2gis.kz/semej/firm/70000001103286859",
-  "avatar_checked_at": "2026-12-10T05:44:17+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113083,7 +113171,7 @@
   "instagram": "belostan.kz",
   "website": "https://belostan.kz/",
   "source": "https://2gis.kz/astana/firm/70000001117989053",
-  "avatar_checked_at": "2026-12-10T05:44:17+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -114646,7 +114734,7 @@
   "instagram": "nlskazakhstan",
   "website": "http://nls.kz/",
   "source": "https://2gis.kz/astana/firm/70000001033718369",
-  "avatar_checked_at": "2026-12-10T05:44:17+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -116538,7 +116626,7 @@
   "instagram": "goskontakt.kz",
   "website": "http://goskontakt.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001078843436",
-  "avatar_checked_at": "2026-12-10T05:44:17+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -116748,6 +116836,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-17T07:44:49+00:00"
+ },
+ "shymkent:жамаладин г с": {
+  "name": "Жамаладин Г.С",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T07:43:35+00:00"
  },
  "shymkent:жана айгерим": {
   "name": "Жана Айгерим",
@@ -118263,7 +118358,11 @@
   "checked_at": "2026-12-17T06:43:52+00:00",
   "instagram": "transpolymerkz",
   "website": "http://www.transpolymer.kz/",
-  "source": "https://2gis.kz/shymkent/firm/70000001025826599"
+  "source": "https://2gis.kz/shymkent/firm/70000001025826599",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "shymkent:трансвелл": {
   "name": "ТРАНСВЕЛЛ",
@@ -121134,7 +121233,7 @@
   "checked_at": "2026-12-03T00:44:35+00:00",
   "website": "http://13-taraz.mektebi.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001051296096",
-  "avatar_checked_at": "2026-12-10T05:44:17+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -121570,7 +121669,7 @@
   "instagram": "mechta.kz",
   "website": "https://mechta.kz/",
   "source": "https://2gis.kz/turkestan/firm/70000001067529714",
-  "avatar_checked_at": "2026-12-10T05:44:17+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -122216,7 +122315,7 @@
   "instagram": "acbgkz",
   "website": "https://www.acbgroup.kz/",
   "source": "https://2gis.kz/uralsk/firm/70000001112473953",
-  "avatar_checked_at": "2026-12-10T05:44:17+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -122490,7 +122589,13 @@
   "checked_at": "2026-12-17T05:44:30+00:00",
   "instagram": "dombyra.restaurant",
   "website": "https://dombyra-oral.kz/",
-  "source": "https://2gis.kz/uralsk/firm/70000001068813332"
+  "source": "https://2gis.kz/uralsk/firm/70000001068813332",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "7301d07d8eeb8c58.jpg",
+  "avatar_source": "website"
  },
  "uralsk:doscar group": {
   "name": "DOSCAR GROUP",
@@ -126215,7 +126320,7 @@
   "instagram": "kulanoil.kz",
   "website": "https://kulanoil.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001020107550",
-  "avatar_checked_at": "2026-12-10T05:44:17+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -127178,7 +127283,7 @@
   "instagram": "bratina.kz",
   "website": "http://toobratina.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001018868847",
-  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -127526,7 +127631,7 @@
   "instagram": "euromed.kz",
   "website": "https://euromed.kz/",
   "source": "https://yandex.com/maps/org/euromed/1341958255/",
-  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -127992,7 +128097,7 @@
   "instagram": "5ballov.ukg",
   "website": "https://5-ballov.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721378852",
-  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -128370,7 +128475,7 @@
   "instagram": "ostfarm_kz",
   "website": "http://ostfarm.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721317136",
-  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -128384,7 +128489,7 @@
   "instagram": "ostin.kz",
   "website": "http://ostin.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001052084852",
-  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -129016,7 +129121,7 @@
   "instagram": "tssp.kz",
   "website": "http://tssp.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001027118891",
-  "avatar_checked_at": "2026-12-10T06:44:06+00:00",
+  "avatar_checked_at": "2026-12-17T07:43:36+00:00",
   "avatar_tried": [
    "website"
   ]

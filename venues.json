@@ -7289,6 +7289,13 @@
   "v": 3,
   "checked_at": "2026-11-02T09:43:43+00:00"
  },
+ "aktobe:карьер": {
+  "name": "ИП Карьер",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T10:42:17+00:00"
+ },
  "aktobe:келет": {
   "name": "КЕЛЕТ",
   "city": "aktobe",
@@ -61658,6 +61665,20 @@
    "website"
   ]
  },
+ "astana:kidlavie": {
+  "name": "Kidlavie",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T10:42:17+00:00",
+  "instagram": "kidlavie.kz",
+  "website": "http://kidlavie.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001112358088",
+  "avatar_checked_at": "2026-12-17T10:42:17+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:kids park": {
   "name": "Kids Park",
   "city": "astana",
@@ -78562,6 +78583,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-13T07:43:56+00:00"
+ },
+ "astana:петрова а а": {
+  "name": "Петрова А.А.",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T10:42:17+00:00"
  },
  "astana:пивная бухта": {
   "name": "Пивная бухта",
@@ -100230,6 +100258,13 @@
   "v": 3,
   "checked_at": "2026-11-09T10:43:43+00:00"
  },
+ "kostanay:курочкоина с в": {
+  "name": "ИП Курочкоина С. В",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T10:42:17+00:00"
+ },
  "kostanay:кх жанибек": {
   "name": "Кх Жанибек",
   "city": "kostanay",
@@ -106828,6 +106863,19 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-13T00:44:06+00:00"
+ },
+ "pavlodar:царская каша ks": {
+  "name": "Царская каша KS",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T10:42:17+00:00",
+  "website": "http://carskayakasha.kz/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001025966967",
+  "avatar_checked_at": "2026-12-17T10:42:17+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "pavlodar:центр 101": {
   "name": "Центр-101",
@@ -121794,6 +121842,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T14:44:24+00:00"
+ },
+ "taraz:ясли сад 49 болашак": {
+  "name": "Ясли-сад №49 Болашак",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T10:42:17+00:00"
  },
  "taraz:ясли сад дарига апа": {
   "name": "Ясли-сад Дарига апа",

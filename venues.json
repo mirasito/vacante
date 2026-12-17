@@ -13034,6 +13034,13 @@
   "instagram": "bizdin__auyl",
   "source": "https://2gis.kz/almaty/firm/70000001110637674"
  },
+ "almaty:bizwood trade": {
+  "name": "Bizwood trade",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T03:41:57+00:00"
+ },
  "almaty:bjb distribution би джей би дистрибушн": {
   "name": "BJB DISTRIBUTION БИ ДЖЕЙ БИ ДИСТРИБУШН",
   "city": "almaty",
@@ -40263,6 +40270,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-01T11:43:30+00:00"
+ },
+ "almaty:зурначиди о м": {
+  "name": "Зурначиди О.М.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T03:41:57+00:00"
  },
  "almaty:и владлена": {
   "name": "И Владлена",

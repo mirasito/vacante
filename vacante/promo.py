@@ -8,6 +8,9 @@
 В каналах включено автоудаление постов через 30 дней, поэтому закреплённый пост раз в PIN_REFRESH
 публикуем заново, закрепляем новый и открепляем старый. Что опубликовано, хранится в posted.json
 (город → "app_on" и "app_pin").
+
+Раз в неделю в те же каналы выходит пост для работодателей «Ищете сотрудников?» (Мирас 17.12): первый —
+в первый час ≥ EMPLOYER_HOUR начиная с EMPLOYER_FROM, дальше по понедельникам. Ключ "emp_on" в posted.json[город].
 """
 
 from __future__ import annotations
@@ -30,6 +33,14 @@ HOUR = 13  # ежедневный пост в 13:00 по Казахстану: �
 PIN_REFRESH = timedelta(days=21)  # раньше 30-дневного автоудаления
 PIN_RETRY = timedelta(hours=6)  # не смогли закрепить (у бота нет права): пробуем снова не чаще
 FRESH = timedelta(hours=48)
+
+EMPLOYER_HOUR = 12  # пост для работодателей: полдень, когда в каналах читают обеденные вакансии
+EMPLOYER_FROM = date(2026, 12, 18)  # первый пост; дальше по понедельникам
+EMPLOYER_LINK = "https://t.me/vacantekz_bot?start=post_chweek"  # анкета работодателя, jobs.came_from = 'chweek'
+EMPLOYER_TEXT = ("<b>Ищете сотрудников?</b> Разместите вакансию в vacante.kz — её увидят в нашем канале и на сайте. "
+                 "На «Про» вакансия грузчика в Алматы собрала 20 откликов за 2 дня. "
+                 "Базовый — 1 000 ₸, «Про» — 4 000 ₸ на 14 дней. 👉 @vacantekz_bot")
+EMPLOYER_BUTTONS = [("⚡ Разместить вакансию · Орналастыру", EMPLOYER_LINK)]
 
 # (канал, текст в HTML-разметке, кнопки (текст, ссылка)) → message_id
 ButtonSender = Callable[[str, str, list[tuple[str, str]]], "int | None"]
@@ -120,8 +131,24 @@ def run_channel(chat: str, city: str, state: dict, now: datetime, local_now: dat
             stats["app"] = stats.get("app", 0) + 1
         except (httpx.HTTPError, RuntimeError) as exc:
             log.warning("пост о приложении в %s: %s", chat, tg.error_text(exc))
+    if employer_due(state, local_now):
+        state["emp_on"] = today  # и при ошибке: второй раз за день не пробуем
+        try:
+            send(chat, EMPLOYER_TEXT, EMPLOYER_BUTTONS)
+            stats["employer_post"] = stats.get("employer_post", 0) + 1
+        except (httpx.HTTPError, RuntimeError) as exc:
+            log.warning("пост для работодателей в %s: %s", chat, tg.error_text(exc))
     if pin is not None:
         _keep_pinned(chat, city, state, now, send, pin, stats)
+
+
+def employer_due(state: dict, local_now: datetime) -> bool:
+    """Пора ли посту «Ищете сотрудников?»: первый — как только наступил EMPLOYER_FROM, потом по понедельникам."""
+    day = local_now.date()
+    if local_now.hour < EMPLOYER_HOUR or day < EMPLOYER_FROM:
+        return False
+    last = state.get("emp_on")
+    return last is None or (day.weekday() == 0 and last != day.isoformat())
 
 
 def _keep_pinned(chat: str, city: str, state: dict, now: datetime, send: ButtonSender, pin: Pinner,

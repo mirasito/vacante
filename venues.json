@@ -37907,6 +37907,13 @@
    "website"
   ]
  },
+ "almaty:галерея центр": {
+  "name": "Галерея Центр",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T04:42:18+00:00"
+ },
  "almaty:гап 1": {
   "name": "ГАП-1",
   "city": "almaty",
@@ -84544,6 +84551,13 @@
   "instagram": "dental.angels.atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001036016892"
  },
+ "atyrau:dev ba айбек": {
+  "name": "DEV/ BA Айбек",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T04:42:18+00:00"
+ },
  "atyrau:dizzy": {
   "name": "Dizzy",
   "city": "atyrau",
@@ -114290,6 +114304,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "shymkent:my kids_city mall": {
+  "name": "MY KIDS_City Mall",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T04:42:18+00:00",
+  "instagram": "mykids_citymall",
+  "source": "https://2gis.kz/shymkent/firm/70000001110569607"
  },
  "shymkent:neuromed clinic +": {
   "name": "Neuromed clinic +",

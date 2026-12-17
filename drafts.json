@@ -1,11 +1,6 @@
 {
  "sent": [
   {
-   "date": "2026-11-17",
-   "theme": "tip",
-   "key": "whatsapp"
-  },
-  {
    "date": "2026-11-18",
    "theme": "pay",
    "key": "Повар"
@@ -149,6 +144,11 @@
    "date": "2026-12-16",
    "theme": "venue",
    "key": "almaty:fort vernyi family"
+  },
+  {
+   "date": "2026-12-17",
+   "theme": "tip",
+   "key": "hours"
   }
  ]
 }

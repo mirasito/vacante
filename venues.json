@@ -29018,7 +29018,7 @@
   "instagram": "salut_de_luxe",
   "website": "http://saluthotel.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001027991312",
-  "avatar_checked_at": "2026-12-10T16:45:44+00:00",
+  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -29669,6 +29669,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-11T09:44:47+00:00"
+ },
+ "almaty:shipudim": {
+  "name": "Shipudim",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T17:42:48+00:00",
+  "instagram": "shipudim",
+  "website": "http://shipudim.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000924784",
+  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "60c0c1971e43d92c.jpg",
+  "avatar_source": "website"
  },
  "almaty:shirofood": {
   "name": "ShiroFood",
@@ -59176,6 +59192,24 @@
   "avatar": "7d1638e4c66a7946.jpg",
   "avatar_source": "website"
  },
+ "astana:fix price": {
+  "name": "Fix Price",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T17:42:48+00:00",
+  "instagram": "fixprice.kazakhstan",
+  "telegram": "fixprice_kazakhstan",
+  "website": "https://fix-price.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001047830255",
+  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "8c94990c3609519e.jpg",
+  "avatar_source": "telegram"
+ },
  "astana:fixprice": {
   "name": "FixPrice",
   "city": "astana",
@@ -66151,7 +66185,7 @@
   "instagram": "rentabox.kz",
   "website": "http://www.rentabox.kz/",
   "source": "https://yandex.kz/maps/ru/org/rentabox/169852581688/",
-  "avatar_checked_at": "2026-12-10T16:45:44+00:00",
+  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -85651,6 +85685,19 @@
   "v": 3,
   "checked_at": "2026-11-07T11:45:05+00:00"
  },
+ "atyrau:erreesse caspian valves": {
+  "name": "Erreesse Caspian Valves",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T17:42:48+00:00",
+  "website": "https://www.erreesse-valves.com/",
+  "source": "https://2gis.kz/atyrau/firm/70000001099742884",
+  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "atyrau:eurasia support services": {
   "name": "Eurasia Support Services",
   "city": "atyrau",
@@ -86645,7 +86692,7 @@
   "checked_at": "2026-11-19T15:42:44+00:00",
   "website": "https://bayansulu.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001033678476",
-  "avatar_checked_at": "2026-12-10T16:45:44+00:00",
+  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -89176,6 +89223,13 @@
    "website"
   ]
  },
+ "karaganda:aiym star llp": {
+  "name": "Aiym Star LLP",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T17:42:48+00:00"
+ },
  "karaganda:akpoc company": {
   "name": "AKPOC company",
   "city": "karaganda",
@@ -89212,6 +89266,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-03T00:44:35+00:00"
+ },
+ "karaganda:alex s s": {
+  "name": "ALEX.S.S",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T17:42:48+00:00"
  },
  "karaganda:allan group kazakhstan": {
   "name": "ALLAN GROUP KAZAKHSTAN",
@@ -90820,7 +90881,7 @@
   "checked_at": "2026-12-10T16:45:43+00:00",
   "website": "http://marden.kz/",
   "source": "https://hh.kz/employer/793800",
-  "avatar_checked_at": "2026-12-10T16:45:44+00:00",
+  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -94050,7 +94111,7 @@
   "instagram": "ldsp_karaganda",
   "website": "http://ldsp-krg.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001026694520",
-  "avatar_checked_at": "2026-12-10T16:45:44+00:00",
+  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -98108,6 +98169,15 @@
   "v": 3,
   "checked_at": "2026-10-31T03:43:12+00:00"
  },
+ "kostanay:amelia clinic": {
+  "name": "AMELIA CLINIC",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T17:42:48+00:00",
+  "instagram": "ameliaclinic",
+  "source": "https://2gis.kz/kostanaj/firm/70000001115593077"
+ },
  "kostanay:ams kazakhstan av group": {
   "name": "AMS-Kazakhstan ( AV GROUP)",
   "city": "kostanay",
@@ -99218,7 +99288,7 @@
   "checked_at": "2026-11-19T15:42:44+00:00",
   "website": "https://bayansulu.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001033678476",
-  "avatar_checked_at": "2026-12-10T16:45:44+00:00",
+  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -103351,6 +103421,13 @@
   "v": 3,
   "checked_at": "2026-12-17T12:45:42+00:00"
  },
+ "kyzylorda:замира": {
+  "name": "ИП Замира",
+  "city": "kyzylorda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T17:42:48+00:00"
+ },
  "kyzylorda:инновационная школа лицей ziyatker": {
   "name": "Инновационная школа-лицей Ziyatker",
   "city": "kyzylorda",
@@ -104917,7 +104994,7 @@
   "instagram": "qazaq.republic",
   "website": "https://qazaqrepublic.com/",
   "source": "https://yandex.kz/maps/ru/org/qazaq_republic/68426402931/",
-  "avatar_checked_at": "2026-12-10T16:45:44+00:00",
+  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -112305,7 +112382,7 @@
   "checked_at": "2026-12-10T16:45:43+00:00",
   "website": "http://www.efeskazakhstancareers.kz/",
   "source": "https://hh.kz/employer/37463",
-  "avatar_checked_at": "2026-12-10T16:45:44+00:00",
+  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
   "avatar_tried": [
    "website"
   ]

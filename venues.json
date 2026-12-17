@@ -6876,6 +6876,13 @@
   "v": 3,
   "checked_at": "2026-12-02T21:45:28+00:00"
  },
+ "aktobe:взрывтехнологии": {
+  "name": "Взрывтехнологии",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T15:43:02+00:00"
+ },
  "aktobe:вибро мастер казахстан": {
   "name": "Вибро Мастер Казахстан",
   "city": "aktobe",
@@ -54148,6 +54155,13 @@
   "v": 3,
   "checked_at": "2026-11-19T07:44:19+00:00"
  },
+ "astana:a & e lamgroup": {
+  "name": "A & E LAMGROUP",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T15:43:02+00:00"
+ },
  "astana:a 2 energo": {
   "name": "A-2 Energo",
   "city": "astana",
@@ -83816,6 +83830,20 @@
   "v": 3,
   "checked_at": "2026-11-06T12:45:11+00:00"
  },
+ "astana:чк agc ltd": {
+  "name": "ЧК AGC LTD.",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T15:43:02+00:00",
+  "instagram": "astanageneticcenter",
+  "website": "https://www.agc-lab.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001094441599",
+  "avatar_checked_at": "2026-12-17T15:43:03+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:чк alkor kazakhstan ltd": {
   "name": "ЧК ALKOR KAZAKHSTAN LTD.",
   "city": "astana",
@@ -88089,6 +88117,13 @@
    "website"
   ]
  },
+ "atyrau:премиум": {
+  "name": "Премиум",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T15:43:02+00:00"
+ },
  "atyrau:продавец консультант": {
   "name": "ПРОДАВЕЦ-консультант",
   "city": "atyrau",
@@ -89046,6 +89081,13 @@
   "v": 3,
   "checked_at": "2026-12-07T14:44:46+00:00"
  },
+ "karaganda:ai sana": {
+  "name": "Ai-Sana",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T15:43:02+00:00"
+ },
  "karaganda:aime": {
   "name": "Aime",
   "city": "karaganda",
@@ -89711,6 +89753,19 @@
   ],
   "avatar": "751fcd21f0198e68.jpg",
   "avatar_source": "website"
+ },
+ "karaganda:conbelt конбелт": {
+  "name": "ConBelt (КонБелт)",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T15:43:02+00:00",
+  "website": "http://conbelt.ru/",
+  "source": "https://2gis.kz/karaganda/firm/11822477302827182",
+  "avatar_checked_at": "2026-12-17T15:43:03+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "karaganda:consumer trade company": {
   "name": "Consumer Trade Company",
@@ -112568,6 +112623,13 @@
   "instagram": "alligator.official_kz",
   "source": "https://2gis.kz/semej/firm/70000001075302881"
  },
+ "semey:мукушев а а": {
+  "name": "МУКУШЕВ А. А",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-17T15:43:02+00:00"
+ },
  "semey:на левом берегу": {
   "name": "НА ЛЕВОМ БЕРЕГУ",
   "city": "semey",
@@ -130382,7 +130444,7 @@
   "instagram": "ukmk.kz",
   "website": "http://ukmk.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721318159",
-  "avatar_checked_at": "2026-12-10T14:43:15+00:00",
+  "avatar_checked_at": "2026-12-17T15:43:03+00:00",
   "avatar_tried": [
    "website"
   ]

@@ -192,7 +192,7 @@
   "telegram": "arabicacoffee",
   "website": "https://www.arabicacoffee.kz/",
   "source": "https://2gis.kz/aktau/firm/70000001062335875",
-  "avatar_checked_at": "2026-12-10T17:44:18+00:00",
+  "avatar_checked_at": "2026-12-17T18:42:58+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -6072,6 +6072,15 @@
   "v": 3,
   "checked_at": "2026-10-30T23:43:10+00:00"
  },
+ "aktobe:sport aktobe": {
+  "name": "SPORT AKTOBE",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T18:42:56+00:00",
+  "instagram": "sport_aktobe_4",
+  "source": "https://2gis.kz/aktobe/firm/70000001099931342"
+ },
  "aktobe:stellar lp": {
   "name": "Stellar LP",
   "city": "aktobe",
@@ -8247,6 +8256,15 @@
   "v": 3,
   "checked_at": "2026-12-04T13:44:57+00:00"
  },
+ "aktobe:уч кудук": {
+  "name": "Уч Кудук",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T18:42:56+00:00",
+  "instagram": "uchkuduk_fish_aktobe",
+  "source": "https://2gis.kz/aktobe/firm/70000001117809595"
+ },
  "aktobe:учреждение баишев университет": {
   "name": "Учреждение Баишев Университет",
   "city": "aktobe",
@@ -9355,7 +9373,7 @@
   "instagram": "akai.rest",
   "website": "https://akai-rest.kz/",
   "source": "https://yandex.kz/maps/ru/org/akai/51352962411/",
-  "avatar_checked_at": "2026-12-10T17:44:18+00:00",
+  "avatar_checked_at": "2026-12-17T18:42:58+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -11200,6 +11218,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T08:44:18+00:00"
+ },
+ "almaty:art мебель 01": {
+  "name": "ART-МЕБЕЛЬ 01",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T18:42:56+00:00",
+  "instagram": "artmebel01",
+  "website": "http://artmebel.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000785642",
+  "avatar_checked_at": "2026-12-17T18:42:58+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:arunatt": {
   "name": "ARUNATT",
@@ -24735,6 +24767,15 @@
   "checked_at": "2026-11-02T09:43:43+00:00",
   "instagram": "miso_koreanmarket",
   "source": "https://2gis.kz/almaty/firm/70000001044450563"
+ },
+ "almaty:miss americano": {
+  "name": "miss americano",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T18:42:56+00:00",
+  "instagram": "miss_americano_",
+  "source": "https://2gis.kz/almaty/firm/70000001077523988"
  },
  "almaty:mix": {
   "name": "Mix",
@@ -58033,6 +58074,13 @@
   "instagram": "dear_dent_ast",
   "source": "https://2gis.kz/astana/firm/70000001100215643"
  },
+ "astana:decortrend": {
+  "name": "DecorTrend",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T18:42:56+00:00"
+ },
  "astana:defacto retail store kz": {
   "name": "Defacto Retail Store Kz",
   "city": "astana",
@@ -68436,6 +68484,20 @@
   "v": 3,
   "checked_at": "2026-11-01T23:43:36+00:00"
  },
+ "astana:tolar mebel": {
+  "name": "TOLAR.MEBEL",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T18:42:56+00:00",
+  "instagram": "tolar.mebel",
+  "website": "https://taplink.cc/tolar_mebel",
+  "source": "https://2gis.kz/astana/firm/70000001059244554",
+  "avatar_checked_at": "2026-12-17T18:42:58+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:tomiris ип валиев": {
   "name": "Tomiris (ИП Валиев)",
   "city": "astana",
@@ -74957,6 +75019,22 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-20T13:44:42+00:00"
+ },
+ "astana:искандер": {
+  "name": "Искандер",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T18:42:56+00:00",
+  "instagram": "iskandertoo",
+  "website": "https://www.iskander-temir.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001102231142",
+  "avatar_checked_at": "2026-12-17T18:42:58+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "be900853e476d590.jpg",
+  "avatar_source": "website"
  },
  "astana:исмагулова а т": {
   "name": "Исмагулова А.Т.",
@@ -92527,6 +92605,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "karaganda:ақбөпе": {
+  "name": "Ақбөпе",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-17T18:42:56+00:00",
+  "instagram": "sadik.akbope.krg",
+  "source": "https://2gis.kz/karaganda/firm/11822477302824993"
  },
  "karaganda:бабаев паша шамильоглы": {
   "name": "БАБАЕВ ПАША ШАМИЛЬОГЛЫ",
@@ -119630,6 +119717,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-14T07:44:28+00:00"
+ },
+ "shymkent:туран ритейл": {
+  "name": "ТУРАН РИТЕЙЛ",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-17T18:42:56+00:00"
  },
  "shymkent:турдиева севара": {
   "name": "Турдиева Севара",

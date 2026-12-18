@@ -5944,6 +5944,20 @@
    "website"
   ]
  },
+ "aktobe:qmobile": {
+  "name": "QMobile",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T04:43:08+00:00",
+  "instagram": "qmobilekz",
+  "website": "https://qmobile.kz/",
+  "source": "https://2gis.kz/aktobe/firm/70000001033149586",
+  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "aktobe:qosestek süt zauyty": {
   "name": "QOSESTEK SÜT ZAUYTY",
   "city": "aktobe",
@@ -6119,6 +6133,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-05T23:44:29+00:00"
+ },
+ "aktobe:taga": {
+  "name": "TAGA",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T04:43:08+00:00",
+  "instagram": "taga_restaurant_aqtobe",
+  "source": "https://2gis.kz/aktobe/firm/70000001090132450"
  },
  "aktobe:taza group": {
   "name": "Taza group",
@@ -42820,7 +42843,7 @@
   "checked_at": "2026-12-04T03:42:20+00:00",
   "website": "http://kamerton.com.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001036215090",
-  "avatar_checked_at": "2026-12-11T04:42:08+00:00",
+  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -44501,6 +44524,20 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-16T17:42:34+00:00"
+ },
+ "almaty:мастер кип": {
+  "name": "Мастер КИП",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T04:43:08+00:00",
+  "instagram": "toomasterkip",
+  "website": "https://toomasterkip.com/",
+  "source": "https://2gis.kz/almaty/firm/70000001030123635",
+  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:мастерок": {
   "name": "Мастерок",
@@ -55072,6 +55109,13 @@
   "checked_at": "2026-11-06T04:43:35+00:00",
   "instagram": "amanat.estate.kz",
   "source": "https://2gis.kz/astana/firm/70000001061889866"
+ },
+ "astana:amanat plus kz": {
+  "name": "ТОО Amanat plus kz",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T04:43:08+00:00"
  },
  "astana:american school kazakhstan американ скул казахстан": {
   "name": "American School Kazakhstan (Американ Скул Казахстан)",
@@ -71964,6 +72008,13 @@
   "v": 3,
   "checked_at": "2026-11-11T08:47:07+00:00"
  },
+ "astana:баймуратов": {
+  "name": "БАЙМУРАТОВ",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-18T04:43:08+00:00"
+ },
  "astana:байтерек": {
   "name": "БАЙТЕРЕК",
   "city": "astana",
@@ -82529,7 +82580,7 @@
   "instagram": "asia.park",
   "website": "https://nursultan.asiapark.kz/",
   "source": "https://sxodim.com/astana/place/asia-park",
-  "avatar_checked_at": "2026-12-11T04:42:08+00:00",
+  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -88746,6 +88797,19 @@
   "v": 3,
   "checked_at": "2026-11-02T17:18:29+00:00"
  },
+ "atyrau:тенгизшевройл": {
+  "name": "Тенгизшевройл",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T04:43:08+00:00",
+  "website": "https://www.tengizchevroil.com/",
+  "source": "https://2gis.kz/atyrau/firm/70000001035021329",
+  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "atyrau:техноgrad": {
   "name": "техноgrad",
   "city": "atyrau",
@@ -92996,7 +93060,7 @@
   "instagram": "gidroservis.kz",
   "website": "http://www.hydroservis.kz/",
   "source": "https://yandex.kz/maps/ru/org/gidro_servis_kz/1567740159/",
-  "avatar_checked_at": "2026-12-11T04:42:08+00:00",
+  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -117724,6 +117788,20 @@
   ],
   "avatar": "61b5a76c4074e6a2.jpg",
   "avatar_source": "website"
+ },
+ "shymkent:банк центркредит": {
+  "name": "Банк ЦентрКредит",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T04:43:08+00:00",
+  "instagram": "centercreditkz",
+  "website": "https://www.bcc.kz/",
+  "source": "https://2gis.kz/shymkent/firm/70000001116530644",
+  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "shymkent:барыс металл групп": {
   "name": "Барыс Металл Групп",

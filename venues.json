@@ -7059,6 +7059,13 @@
   "v": 3,
   "checked_at": "2026-11-27T09:47:00+00:00"
  },
+ "aktobe:дана маркет": {
+  "name": "Дана Маркет",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00"
+ },
  "aktobe:демиденко к а": {
   "name": "Демиденко К.А",
   "city": "aktobe",
@@ -32942,6 +32949,19 @@
    "website"
   ]
  },
+ "almaty:universal business systems establishment": {
+  "name": "Universal Business Systems Establishment",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00",
+  "website": "https://www.ubsystem.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000790872",
+  "avatar_checked_at": "2026-12-18T12:43:37+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:universervice": {
   "name": "UniverService",
   "city": "almaty",
@@ -34983,6 +35003,13 @@
   "v": 3,
   "checked_at": "2026-11-10T16:45:28+00:00"
  },
+ "almaty:агентство рыжих": {
+  "name": "Агентство рыжих",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00"
+ },
  "almaty:агентство цифрового развития": {
   "name": "АГЕНТСТВО ЦИФРОВОГО РАЗВИТИЯ",
   "city": "almaty",
@@ -36687,6 +36714,13 @@
    "website"
   ]
  },
+ "almaty:ар консалт": {
+  "name": "АР Консалт",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00"
+ },
  "almaty:арайлым": {
   "name": "Арайлым",
   "city": "almaty",
@@ -37220,6 +37254,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-26T12:52:44+00:00"
+ },
+ "almaty:ахмадуллаев н с": {
+  "name": "АХМАДУЛЛАЕВ Н.С.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00"
  },
  "almaty:ахмед": {
   "name": "Ахмед",
@@ -75407,6 +75448,22 @@
   "v": 3,
   "checked_at": "2026-10-30T21:43:07+00:00"
  },
+ "astana:знак почета": {
+  "name": "Знак Почета",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00",
+  "instagram": "eyeinst_astana",
+  "website": "https://eyeinst.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001019126916",
+  "avatar_checked_at": "2026-12-18T12:43:37+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "c19517602842aee1.jpg",
+  "avatar_source": "website"
+ },
  "astana:золотой актив": {
   "name": "Золотой Актив",
   "city": "astana",
@@ -99105,6 +99162,13 @@
    "website"
   ]
  },
+ "kostanay:alexandr": {
+  "name": "Alexandr",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00"
+ },
  "kostanay:alina group": {
   "name": "Alina Group",
   "city": "kostanay",
@@ -103913,6 +103977,19 @@
   "instagram": "chevrolet.doscar.kzo",
   "source": "https://2gis.kz/kyzylorda/firm/70000001081854787"
  },
+ "kyzylorda:euroelectric kazakhstan": {
+  "name": "EUROELECTRIC Kazakhstan",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00",
+  "website": "https://site.euroelectric.kz/ru",
+  "source": "https://2gis.kz/astana/firm/70000001018066283",
+  "avatar_checked_at": "2026-12-18T12:43:37+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kyzylorda:fortebank": {
   "name": "ForteBank",
   "city": "kyzylorda",
@@ -104029,6 +104106,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kyzylorda:mp group ltd": {
+  "name": "MP Group LTD",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00"
  },
  "kyzylorda:orda cola": {
   "name": "ORDA-COLA",
@@ -104972,6 +105056,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T19:44:04+00:00"
+ },
+ "kyzylorda:ясли сад сыр жұлдызы": {
+  "name": "Ясли - сад Сыр жұлдызы",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00",
+  "instagram": "syrzhuldyzy",
+  "source": "https://2gis.kz/kyzylorda/firm/70000001063442498"
  },
  "kyzylorda:қызылорда мұнай өнімдері": {
   "name": "Қызылорда Мұнай Өнімдері",
@@ -107496,6 +107589,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T13:55:32+00:00"
+ },
+ "pavlodar:миллениум ломбард": {
+  "name": "МИЛЛЕНИУМ ЛОМБАРД",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00",
+  "instagram": "millennium_lombard",
+  "source": "https://2gis.kz/pavlodar/firm/70000001083529347"
  },
  "pavlodar:мир золота": {
   "name": "«Мир золота»",
@@ -110493,6 +110595,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "petropavlovsk:кокетка люкс": {
+  "name": "Кокетка Люкс",
+  "city": "petropavlovsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00",
+  "instagram": "sko_koketka",
+  "source": "https://2gis.kz/petropavlovsk/firm/70000001117376968"
  },
  "petropavlovsk:коллекторское агентство агентство судебного взыскания кз": {
   "name": "Коллекторское Агентство Агентство Судебного Взыскания КЗ",
@@ -118406,6 +118517,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-07T12:44:23+00:00"
+ },
+ "shymkent:авиакомпания южное небо": {
+  "name": "Авиакомпания Южное небо",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00",
+  "instagram": "southern_sky_airlines",
+  "source": "https://2gis.kz/shymkent/firm/70000001041569225"
  },
  "shymkent:автокомбинат 2030": {
   "name": "ИП Автокомбинат 2030",
@@ -132107,6 +132227,13 @@
   ],
   "avatar": "f7165706bd938f56.jpg",
   "avatar_source": "website"
+ },
+ "ust-kamenogorsk:электромонтаж": {
+  "name": "Электромонтаж",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T12:43:36+00:00"
  },
  "ust-kamenogorsk:электроснабжение": {
   "name": "Электроснабжение",

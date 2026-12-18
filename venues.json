@@ -17457,6 +17457,13 @@
   "v": 3,
   "checked_at": "2026-11-13T05:44:11+00:00"
  },
+ "almaty:fc llc asbc entity": {
+  "name": "FC LLC ASBC ENTITY",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00"
+ },
  "almaty:feeriy decor": {
   "name": "FEERIY DECOR",
   "city": "almaty",
@@ -42118,6 +42125,13 @@
   "avatar": "1758e769f1877ae9.jpg",
   "avatar_source": "website"
  },
+ "almaty:капитолия": {
+  "name": "Капитолия",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00"
+ },
  "almaty:карагандинский фармацевтический комплекс": {
   "name": "Карагандинский фармацевтический комплекс",
   "city": "almaty",
@@ -58105,6 +58119,13 @@
   "instagram": "creatura_kazakhstan",
   "source": "https://2gis.kz/astana/firm/70000001078732348"
  },
+ "astana:crew to kazakhstan networking partners": {
+  "name": "CREW-TO (Kazakhstan Networking Partners)",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00"
+ },
  "astana:crn group": {
   "name": "CRN GROUP",
   "city": "astana",
@@ -63455,6 +63476,20 @@
   "v": 3,
   "checked_at": "2026-10-28T09:43:33+00:00"
  },
+ "astana:mantello": {
+  "name": "MANTELLO",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00",
+  "instagram": "mantello.kz",
+  "website": "https://mantello.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001037749261",
+  "avatar_checked_at": "2026-12-18T09:43:30+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:marmarill_decor": {
   "name": "MARMARILL_DECOR",
   "city": "astana",
@@ -64761,6 +64796,22 @@
   "checked_at": "2026-11-10T16:45:28+00:00",
   "instagram": "nv_clinic",
   "source": "https://2gis.kz/astana/firm/70000001038174740"
+ },
+ "astana:oceanbaby": {
+  "name": "OceanBaby",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00",
+  "instagram": "oceanbaby.ast",
+  "website": "https://oceanbaby.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001041264911",
+  "avatar_checked_at": "2026-12-18T09:43:30+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "ec35d19c04c75aad.jpg",
+  "avatar_source": "website"
  },
  "astana:ocular": {
   "name": "Ocular",
@@ -68683,6 +68734,15 @@
   "v": 3,
   "checked_at": "2026-11-08T07:43:16+00:00"
  },
+ "astana:the pocha": {
+  "name": "THE POCHA",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00",
+  "instagram": "thepocha.tse",
+  "source": "https://2gis.kz/astana/firm/70000001075251120"
+ },
  "astana:the relics": {
   "name": "The Relics",
   "city": "astana",
@@ -71861,6 +71921,22 @@
   "v": 3,
   "checked_at": "2026-11-26T10:51:53+00:00"
  },
+ "astana:асбк казахстан тм ispace": {
+  "name": "АСБК КАЗАХСТАН (ТМ iSpace).",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00",
+  "instagram": "ispace.kazakhstan",
+  "website": "https://ispace.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001028285190",
+  "avatar_checked_at": "2026-12-18T09:43:30+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "46370038883371eb.jpg",
+  "avatar_source": "website"
+ },
  "astana:асилбекова": {
   "name": "ИП Асилбекова",
   "city": "astana",
@@ -72687,6 +72763,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-30T16:43:58+00:00"
+ },
+ "astana:биржанова": {
+  "name": "Биржанова",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00"
  },
  "astana:бисенгалиев ит": {
   "name": "Бисенгалиев ИТ",
@@ -75840,6 +75923,13 @@
   "checked_at": "2026-12-02T19:44:48+00:00",
   "instagram": "kaleke_autoservice",
   "source": "https://2gis.kz/astana/firm/70000001027956410"
+ },
+ "astana:калыбеков": {
+  "name": "Калыбеков",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00"
  },
  "astana:кальянный магазин fox": {
   "name": "Кальянный магазин FOX",
@@ -86804,6 +86894,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T15:44:46+00:00"
+ },
+ "atyrau:mon amie": {
+  "name": "Mon Amie",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00",
+  "instagram": "monamie.kz",
+  "website": "https://www.monamie.kz/",
+  "source": "https://2gis.kz/atyrau/firm/70000001034797637",
+  "avatar_checked_at": "2026-12-18T09:43:30+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "atyrau:monamie сеть парфюмерно косметических магазинов": {
   "name": "MonAmie, Сеть парфюмерно-косметических магазинов",
@@ -99440,6 +99544,13 @@
   "avatar": "ce1fe1f2784acd5b.jpg",
   "avatar_source": "website"
  },
+ "kostanay:kazakhstan kontainers": {
+  "name": "Kazakhstan Kontainers",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00"
+ },
  "kostanay:kazguu school": {
   "name": "KAZGUU SCHOOL",
   "city": "kostanay",
@@ -101583,6 +101694,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-01T05:44:20+00:00"
+ },
+ "kostanay:краенкова ольга": {
+  "name": "КРАЕНКОВА ОЛЬГА",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00"
  },
  "kostanay:крановые компоненты": {
   "name": "Крановые компоненты",
@@ -107850,6 +107968,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "pavlodar:секрет красоты": {
+  "name": "Секрет красоты",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00",
+  "instagram": "beautysecret.pvl",
+  "source": "https://2gis.kz/pavlodar/firm/70000001089458583"
  },
  "pavlodar:семьянова а д": {
   "name": "СЕМЬЯНОВА А.Д.",
@@ -123385,6 +123512,13 @@
   "instagram": "taraz_sdoba",
   "source": "https://2gis.kz/taraz/firm/70000001053458399"
  },
+ "taraz:тараз халвасы": {
+  "name": "ТОО Тараз Халвасы",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00"
+ },
  "taraz:таразспецтехбаза": {
   "name": "Таразспецтехбаза",
   "city": "taraz",
@@ -129841,6 +129975,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-16T08:44:36+00:00"
+ },
+ "ust-kamenogorsk:защитинский элеватор": {
+  "name": "Защитинский элеватор",
+  "city": "ust-kamenogorsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T09:43:28+00:00"
  },
  "ust-kamenogorsk:зодиак плюс": {
   "name": "Зодиак плюс",

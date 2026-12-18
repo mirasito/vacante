@@ -12310,7 +12310,7 @@
   "instagram": "avtovozy_axios",
   "website": "http://axioslogistic.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001080550080",
-  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
+  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -58840,7 +58840,7 @@
   "instagram": "diaverum.kz",
   "website": "https://www.diaverum.com/",
   "source": "https://2gis.kz/astana/firm/70000001091213892",
-  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
+  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70809,7 +70809,7 @@
   "instagram": "avangardstone",
   "website": "http://avangardstone.kz/",
   "source": "https://2gis.kz/astana/firm/70000001069618266",
-  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
+  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -77619,7 +77619,7 @@
   "instagram": "nelly_dental",
   "website": "http://www.nellydental.kz/",
   "source": "https://2gis.kz/astana/firm/70000001062508343",
-  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
+  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -82211,7 +82211,7 @@
   "instagram": "polyplastic.kz",
   "website": "https://www.polyplastic.kz/",
   "source": "https://2gis.kz/astana/firm/70000001033559684",
-  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
+  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -86805,6 +86805,13 @@
   "v": 3,
   "checked_at": "2026-12-18T11:45:20+00:00"
  },
+ "atyrau:falcon security services": {
+  "name": "Falcon Security Services",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T16:42:58+00:00"
+ },
  "atyrau:ferrum": {
   "name": "Ferrum",
   "city": "atyrau",
@@ -88375,6 +88382,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "atyrau:атырауская теплоэлектроцентраль": {
+  "name": "Атырауская теплоэлектроцентраль",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T16:42:58+00:00",
+  "instagram": "atyrauskaya_tec",
+  "source": "https://2gis.kz/atyrau/firm/70000001087878782"
  },
  "atyrau:атырауские тепловые сети": {
   "name": "Атырауские тепловые сети",
@@ -93700,7 +93716,7 @@
   "instagram": "ayan_supermarket",
   "website": "https://ayan.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001023573470",
-  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
+  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -104412,6 +104428,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kyzylorda:sea wing company": {
+  "name": "Sea Wing company",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-18T16:42:58+00:00"
  },
  "kyzylorda:slt consulting": {
   "name": "SLT-consulting",
@@ -117243,7 +117266,7 @@
   "instagram": "medcomfort.kz",
   "website": "http://www.medcomfort.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001056584033",
-  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
+  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -124487,6 +124510,15 @@
   "v": 3,
   "checked_at": "2026-11-06T08:44:35+00:00"
  },
+ "turkestan:k&k gmbh": {
+  "name": "K&K GmbH",
+  "city": "turkestan",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T16:42:58+00:00",
+  "instagram": "kimex_grazie",
+  "source": "https://2gis.kz/turkestan/firm/70000001066725675"
+ },
  "turkestan:kaspi kz": {
   "name": "Kaspi.kz",
   "city": "turkestan",
@@ -124511,6 +124543,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T06:44:52+00:00"
+ },
+ "turkestan:kaztor ltd": {
+  "name": "Kaztor LTD",
+  "city": "turkestan",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-18T16:42:58+00:00",
+  "instagram": "kaztorltd.kz",
+  "website": "https://www.kaztorltd.kz/",
+  "source": "https://2gis.kz/turkestan/firm/70000001075594914",
+  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "turkestan:khanshaiym otel": {
   "name": "Khanshaiym Otel",
@@ -131569,7 +131615,7 @@
   "instagram": "produktoff.kz",
   "website": "http://produktoff.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721392351",
-  "avatar_checked_at": "2026-12-11T16:42:19+00:00",
+  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
   "avatar_tried": [
    "website"
   ]

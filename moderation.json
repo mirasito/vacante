@@ -1,20 +1,4 @@
 {
- "updated_at": "2026-12-18T12:38:55+00:00",
- "jobs": [
-  {
-   "id": 107,
-   "status": "pending",
-   "reviewed_at": null,
-   "created_at": "2026-12-18 12:28:43",
-   "city": "astana",
-   "title": "Грузчик",
-   "company": "",
-   "salary": "Да",
-   "schedule": "",
-   "address": "",
-   "kind": null,
-   "city_name": "Астана",
-   "details": ""
-  }
- ]
+ "updated_at": "2026-12-18T12:58:56+00:00",
+ "jobs": []
 }

@@ -7555,6 +7555,13 @@
   "v": 3,
   "checked_at": "2026-10-31T14:43:47+00:00"
  },
+ "aktobe:кеңесова": {
+  "name": "Кеңесова",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T13:42:14+00:00"
+ },
  "aktobe:киат лтд": {
   "name": "Киат ЛТД",
   "city": "aktobe",
@@ -70581,6 +70588,13 @@
   ],
   "avatar": "33e53a3b07aaeb4d.jpg",
   "avatar_source": "website"
+ },
+ "astana:yamada avto": {
+  "name": "YAMADA AVTO",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T13:42:14+00:00"
  },
  "astana:yans янс": {
   "name": "YANS (ЯНС)",

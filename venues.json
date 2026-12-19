@@ -2293,6 +2293,13 @@
   "v": 3,
   "checked_at": "2026-11-06T14:45:44+00:00"
  },
+ "aktau:ассалам": {
+  "name": "Ассалам",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T14:42:39+00:00"
+ },
  "aktau:астана": {
   "name": "Астана",
   "city": "aktau",
@@ -6642,6 +6649,13 @@
   "instagram": "altyn_bu_monsha",
   "source": "https://2gis.kz/aktobe/firm/70000001032692231"
  },
+ "aktobe:алтын булак": {
+  "name": "Алтын булак",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T14:42:39+00:00"
+ },
  "aktobe:алтын раушан": {
   "name": "Алтын Раушан",
   "city": "aktobe",
@@ -10090,7 +10104,7 @@
   "instagram": "alidarservice",
   "telegram": "alidarservice",
   "source": "https://2gis.kz/almaty/firm/70000001118459437",
-  "avatar_checked_at": "2026-12-12T13:42:52+00:00",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
   "avatar_tried": [
    "telegram"
   ]
@@ -27094,7 +27108,7 @@
   "instagram": "pcagroup.kz",
   "website": "http://www.pcagroup.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940001010624",
-  "avatar_checked_at": "2026-12-12T13:42:52+00:00",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -27382,7 +27396,7 @@
   "instagram": "spaplatinum_corona",
   "website": "http://new.platinum-corona.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110581207",
-  "avatar_checked_at": "2026-12-12T13:42:52+00:00",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -28342,7 +28356,7 @@
   "instagram": "rai_company",
   "website": "http://rai-company.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001035551354",
-  "avatar_checked_at": "2026-12-12T13:42:52+00:00",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -32463,7 +32477,7 @@
   "instagram": "top.kz",
   "website": "https://top.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001021055352",
-  "avatar_checked_at": "2026-12-12T13:42:52+00:00",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -35021,6 +35035,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-29T06:44:07+00:00"
+ },
+ "almaty:авторазбор triada parts": {
+  "name": "Авторазбор Triada Parts",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T14:42:39+00:00",
+  "instagram": "triadapart.s",
+  "source": "https://2gis.kz/almaty/firm/70000001112610504"
  },
  "almaty:авторобот": {
   "name": "Авторобот",
@@ -46093,7 +46116,7 @@
   "checked_at": "2026-11-07T11:45:05+00:00",
   "website": "http://www.montazhproekt.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000798229",
-  "avatar_checked_at": "2026-12-12T13:42:52+00:00",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -47184,6 +47207,19 @@
   "checked_at": "2026-11-04T18:44:42+00:00",
   "instagram": "aikune.astana.kz",
   "source": "https://2gis.kz/almaty/firm/70000001118522270"
+ },
+ "almaty:озон": {
+  "name": "Озон",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T14:42:39+00:00",
+  "website": "https://ozon.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001081652990",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:ойсана эдюкейшн": {
   "name": "Ойсана Эдюкейшн",
@@ -54466,6 +54502,13 @@
   "v": 3,
   "checked_at": "2026-11-12T17:43:50+00:00"
  },
+ "almaty:южный край": {
+  "name": "Южный край",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T14:42:39+00:00"
+ },
  "almaty:юк азия арт": {
   "name": "ЮК Азия Арт",
   "city": "almaty",
@@ -58042,7 +58085,7 @@
   "instagram": "caviarhouse.kz",
   "website": "http://caviarhouse.kz/",
   "source": "https://2gis.kz/astana/firm/70000001025428203",
-  "avatar_checked_at": "2026-12-12T13:42:52+00:00",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -92087,6 +92130,15 @@
   "v": 3,
   "checked_at": "2026-11-20T03:42:43+00:00"
  },
+ "karaganda:kagan security group": {
+  "name": "TOO Kagan Security Group",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T14:42:39+00:00",
+  "instagram": "kagansecurity",
+  "source": "https://2gis.kz/karaganda/firm/70000001117401741"
+ },
  "karaganda:karadel mechanics": {
   "name": "Karadel Mechanics",
   "city": "karaganda",
@@ -94842,6 +94894,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "karaganda:жасик": {
+  "name": "жасик",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T14:42:39+00:00"
  },
  "karaganda:жемчужина": {
   "name": "Жемчужина",
@@ -98153,7 +98212,7 @@
   "instagram": "mechta.kz",
   "website": "https://mechta.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001034028148",
-  "avatar_checked_at": "2026-12-12T13:42:52+00:00",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -108662,7 +108721,7 @@
   "checked_at": "2026-10-31T11:43:29+00:00",
   "website": "https://pavlodarenergo.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018658154",
-  "avatar_checked_at": "2026-12-12T13:42:52+00:00",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113990,7 +114049,7 @@
   "telegram": "blin_coffee",
   "website": "https://blin-coffee.kz/",
   "source": "https://2gis.kz/semej/firm/70000001054630421",
-  "avatar_checked_at": "2026-12-12T13:42:52+00:00",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -130049,7 +130108,7 @@
   "instagram": "mechta.kz",
   "website": "https://www.mechta.kz/",
   "source": "https://www.instagram.com/mechta.kz/",
-  "avatar_checked_at": "2026-12-12T13:42:52+00:00",
+  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -133203,6 +133262,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-17T13:45:06+00:00"
+ },
+ "ust-kamenogorsk:эльмира о": {
+  "name": "Эльмира О.",
+  "city": "ust-kamenogorsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T14:42:39+00:00"
  },
  "ust-kamenogorsk:эмиль": {
   "name": "Эмиль",

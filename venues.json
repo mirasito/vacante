@@ -45928,6 +45928,13 @@
   "v": 3,
   "checked_at": "2026-12-07T11:44:59+00:00"
  },
+ "almaty:молдашев до": {
+  "name": "Молдашев ДО",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T05:43:14+00:00"
+ },
  "almaty:молдашева д г": {
   "name": "Молдашева Д.Г",
   "city": "almaty",
@@ -71863,6 +71870,13 @@
   "v": 3,
   "checked_at": "2026-11-06T02:44:46+00:00"
  },
+ "astana:алтынкул": {
+  "name": "АЛТЫНКУЛ",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T05:43:14+00:00"
+ },
  "astana:алые паруса": {
   "name": "Алые Паруса",
   "city": "astana",
@@ -73375,6 +73389,15 @@
   ],
   "avatar": "e1b9377707bba64b.jpg",
   "avatar_source": "website"
+ },
+ "astana:бургерная plan b": {
+  "name": "Бургерная Plan B",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T05:43:14+00:00",
+  "instagram": "planb_burgerkz",
+  "source": "https://2gis.kz/astana/firm/70000001100884319"
  },
  "astana:бьюти ретейлер золотое яблоко": {
   "name": "Бьюти-ретейлер Золотое Яблоко",
@@ -95998,6 +96021,13 @@
    "website"
   ]
  },
+ "karaganda:полежаев андрей валерьевич": {
+  "name": "Полежаев Андрей Валерьевич",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T05:43:14+00:00"
+ },
  "karaganda:прессбук": {
   "name": "ПрессБук",
   "city": "karaganda",
@@ -106115,6 +106145,13 @@
   "v": 3,
   "checked_at": "2026-10-30T00:43:00+00:00"
  },
+ "pavlodar:koruda": {
+  "name": "KoRuDa",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T05:43:14+00:00"
+ },
  "pavlodar:ksp steel": {
   "name": "KSP Steel",
   "city": "pavlodar",
@@ -112996,6 +113033,13 @@
   "v": 3,
   "checked_at": "2026-11-02T04:43:55+00:00"
  },
+ "semey:semey metals": {
+  "name": "Semey Metals",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T05:43:14+00:00"
+ },
  "semey:semey motors toyota center semey": {
   "name": "Semey Motors (Toyota Center Semey)",
   "city": "semey",
@@ -114625,7 +114669,7 @@
   "checked_at": "2026-12-05T04:41:50+00:00",
   "website": "https://rika.kz/",
   "source": "https://2gis.kz/semej/firm/70000001063328179",
-  "avatar_checked_at": "2026-12-12T04:42:40+00:00",
+  "avatar_checked_at": "2026-12-19T05:43:16+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -131022,6 +131066,19 @@
   "website": "https://www.komek.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018099939",
   "avatar_checked_at": "2026-12-16T19:42:22+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "ust-kamenogorsk:компания акко": {
+  "name": "Компания АККО",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T05:43:14+00:00",
+  "website": "https://akko.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000791907",
+  "avatar_checked_at": "2026-12-19T05:43:16+00:00",
   "avatar_tried": [
    "website"
   ]

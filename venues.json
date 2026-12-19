@@ -42610,6 +42610,13 @@
   "v": 3,
   "checked_at": "2026-11-12T00:43:53+00:00"
  },
+ "almaty:картбаев ж е": {
+  "name": "КАРТБАЕВ Ж.Е.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T11:42:28+00:00"
+ },
  "almaty:карусевич": {
   "name": "Карусевич",
   "city": "almaty",
@@ -89260,6 +89267,13 @@
   "v": 3,
   "checked_at": "2026-11-09T00:43:54+00:00"
  },
+ "atyrau:кодик": {
+  "name": "ИП Кодик",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T11:42:28+00:00"
+ },
  "atyrau:компьютерный центр": {
   "name": "Компьютерный центр",
   "city": "atyrau",
@@ -106597,6 +106611,13 @@
   "v": 3,
   "checked_at": "2026-11-07T12:44:23+00:00"
  },
+ "pavlodar:mir_ipoteki batys": {
+  "name": "Mir_ipoteki.Batys",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T11:42:28+00:00"
+ },
  "pavlodar:mowork": {
   "name": "MOWORK",
   "city": "pavlodar",
@@ -123531,6 +123552,13 @@
   "v": 3,
   "checked_at": "2026-11-08T21:43:43+00:00"
  },
+ "taraz:qazaq soda казах сода": {
+  "name": "«Qazaq Soda (Казах Сода)»",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T11:42:28+00:00"
+ },
  "taraz:qqq qazaqstan qamqor qyzmet": {
   "name": "QQQ - Qazaqstan Qamqor Qyzmet",
   "city": "taraz",
@@ -126459,6 +126487,15 @@
   "checked_at": "2026-10-28T08:43:39+00:00",
   "instagram": "oshaq_oral",
   "source": "https://2gis.kz/uralsk/firm/70000001117369794"
+ },
+ "uralsk:pac man playstation club": {
+  "name": "PAC-MAN PLAYSTATION CLUB",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T11:42:28+00:00",
+  "instagram": "pacman_playstation",
+  "source": "https://2gis.kz/uralsk/firm/70000001113155178"
  },
  "uralsk:panda": {
   "name": "PANDA",

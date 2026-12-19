@@ -19631,7 +19631,7 @@
   "instagram": "hellagood_taxi",
   "website": "https://hellagood.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001043707108",
-  "avatar_checked_at": "2026-12-12T14:43:12+00:00",
+  "avatar_checked_at": "2026-12-19T15:42:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -37496,6 +37496,13 @@
   "v": 3,
   "checked_at": "2026-12-11T07:43:51+00:00"
  },
+ "almaty:ахметов алихан": {
+  "name": "Ахметов Алихан",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T15:42:32+00:00"
+ },
  "almaty:ахметова а м": {
   "name": "АХМЕТОВА А.М.",
   "city": "almaty",
@@ -37943,7 +37950,7 @@
   "instagram": "spaplatinum_corona",
   "website": "http://new.platinum-corona.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110581207",
-  "avatar_checked_at": "2026-12-12T14:43:12+00:00",
+  "avatar_checked_at": "2026-12-19T15:42:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -69183,7 +69190,7 @@
   "instagram": "teploheat_too",
   "website": "http://teploheat.kz/",
   "source": "https://2gis.kz/astana/firm/70000001054305561",
-  "avatar_checked_at": "2026-12-12T14:43:12+00:00",
+  "avatar_checked_at": "2026-12-19T15:42:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -94930,6 +94937,13 @@
   "v": 3,
   "checked_at": "2026-12-07T10:43:58+00:00"
  },
+ "karaganda:жолстрой 2030": {
+  "name": "ТОО ЖолСтрой 2030",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T15:42:32+00:00"
+ },
  "karaganda:завод металл профиль": {
   "name": "Завод Металл Профиль",
   "city": "karaganda",
@@ -109710,7 +109724,7 @@
   "instagram": "lyceum.8",
   "website": "http://www.lizey8.edu.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018651556",
-  "avatar_checked_at": "2026-12-12T14:43:12+00:00",
+  "avatar_checked_at": "2026-12-19T15:42:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -128245,6 +128259,13 @@
   "v": 3,
   "checked_at": "2026-10-29T17:43:26+00:00"
  },
+ "uralsk:м5": {
+  "name": "М5",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T15:42:32+00:00"
+ },
  "uralsk:марк формэль": {
   "name": "Марк Формэль",
   "city": "uralsk",
@@ -131789,6 +131810,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-17T09:44:03+00:00"
+ },
+ "ust-kamenogorsk:кумарканов": {
+  "name": "Кумарканов",
+  "city": "ust-kamenogorsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T15:42:32+00:00"
  },
  "ust-kamenogorsk:курмыш лтд": {
   "name": "курмыш лтд",

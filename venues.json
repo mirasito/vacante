@@ -5553,6 +5553,19 @@
   "v": 3,
   "checked_at": "2026-11-11T04:44:03+00:00"
  },
+ "aktobe:kari": {
+  "name": "KARI",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T09:43:25+00:00",
+  "website": "https://kz.kari.com/",
+  "source": "https://2gis.kz/aktobe/firm/70000001031914813",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "aktobe:kaspi kz": {
   "name": "Kaspi.kz",
   "city": "aktobe",
@@ -32076,6 +32089,13 @@
   "v": 3,
   "checked_at": "2026-11-27T06:03:24+00:00"
  },
+ "almaty:tgr kz": {
+  "name": "TGR.KZ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T09:43:25+00:00"
+ },
  "almaty:th consulting kazakhstan тиэйч консалтинг казахстан": {
   "name": "TH CONSULTING KAZAKHSTAN (ТИЭЙЧ КОНСАЛТИНГ КАЗАХСТАН)",
   "city": "almaty",
@@ -33526,7 +33546,7 @@
   "instagram": "vistaline.kz",
   "website": "http://www.vistaline.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001037933871",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -33932,7 +33952,7 @@
   "checked_at": "2026-10-31T05:43:11+00:00",
   "website": "https://wildberries.ru/",
   "source": "https://2gis.kz/almaty/firm/70000001033122288",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -36603,6 +36623,13 @@
   "v": 3,
   "checked_at": "2026-10-30T00:43:00+00:00"
  },
+ "almaty:амонов": {
+  "name": "АМОНОВ",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T09:43:25+00:00"
+ },
  "almaty:амраев р р": {
   "name": "Амраев Р.Р",
   "city": "almaty",
@@ -38084,6 +38111,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-18T07:45:53+00:00"
+ },
+ "almaty:бисквит": {
+  "name": "Бисквит",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T09:43:25+00:00"
  },
  "almaty:биссбай": {
   "name": "БИССБАЙ",
@@ -42791,7 +42825,7 @@
   "instagram": "kelet.kz",
   "website": "https://kelet.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000796758",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -56478,7 +56512,7 @@
   "checked_at": "2026-11-07T07:43:53+00:00",
   "website": "https://astana.atkglobal.kz/",
   "source": "https://2gis.kz/astana/firm/70000001093323985",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -67124,7 +67158,7 @@
   "instagram": "negroni_astana",
   "website": "https://negroni.taptable.kz/",
   "source": "https://2gis.kz/astana/firm/70000001088744333",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -71484,7 +71518,7 @@
   "instagram": "da_istina_official",
   "website": "https://istina.kz/",
   "source": "https://2gis.kz/astana/firm/70000001083260205",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -75645,6 +75679,13 @@
   "v": 3,
   "checked_at": "2026-11-27T16:43:24+00:00"
  },
+ "astana:жумагул": {
+  "name": "Жумагул",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T09:43:25+00:00"
+ },
  "astana:жуматаева а к": {
   "name": "Жуматаева А.К.",
   "city": "astana",
@@ -78251,6 +78292,13 @@
   "v": 3,
   "checked_at": "2026-11-07T05:43:00+00:00"
  },
+ "astana:мама суши chicken bro": {
+  "name": "Мама Суши / Chicken Bro",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T09:43:25+00:00"
+ },
  "astana:мамико": {
   "name": "МАМИКО",
   "city": "astana",
@@ -80016,6 +80064,13 @@
   "v": 3,
   "checked_at": "2026-12-14T19:42:36+00:00"
  },
+ "astana:охотники за пылью": {
+  "name": "Охотники за пылью",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T09:43:25+00:00"
+ },
  "astana:охранная компания": {
   "name": "Тоо охранная компания",
   "city": "astana",
@@ -81127,7 +81182,7 @@
   "instagram": "mandarin.astana",
   "website": "https://mandarinastana.taplink.ws/",
   "source": "https://2gis.kz/astana/firm/70000001068978315",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -84706,7 +84761,7 @@
   "instagram": "ananasflowers.kz",
   "website": "http://ananasflowers.kz/",
   "source": "https://2gis.kz/astana/firm/70000001075910091",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -87411,7 +87466,7 @@
   "instagram": "lift_capital",
   "website": "https://liftcapital.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001095550821",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -95815,6 +95870,13 @@
   "v": 3,
   "checked_at": "2026-11-19T11:44:02+00:00"
  },
+ "karaganda:нави6": {
+  "name": "ТОО нави6",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T09:43:25+00:00"
+ },
  "karaganda:навин": {
   "name": "ТОО Навин",
   "city": "karaganda",
@@ -98512,7 +98574,7 @@
   "telegram": "astralombard_kz",
   "website": "https://astra-lombard.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001033357709",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -99506,7 +99568,7 @@
   "checked_at": "2026-10-31T07:43:27+00:00",
   "website": "https://agro-s.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001042928156",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -101555,6 +101617,13 @@
   ],
   "avatar": "2160e0bd36b5c429.jpg",
   "avatar_source": "website"
+ },
+ "kostanay:григорян": {
+  "name": "ИП Григорян",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T09:43:25+00:00"
  },
  "kostanay:гришкова жаннета": {
   "name": "ГРИШКОВА ЖАННЕТА",
@@ -107346,7 +107415,7 @@
   "instagram": "greenwich.kz",
   "website": "https://www.greenwich-pvl.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001110405600",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113325,6 +113394,19 @@
   "website": "https://technodom.kz/",
   "source": "https://2gis.kz/semej/firm/70000001051546946",
   "avatar_checked_at": "2026-12-18T06:44:58+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "semey:tele2 altel": {
+  "name": "Tele2/Altel",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T09:43:25+00:00",
+  "website": "https://tele2.kz/",
+  "source": "https://2gis.kz/semej/firm/70000001088144549",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -119566,6 +119648,15 @@
   "v": 3,
   "checked_at": "2026-11-09T22:43:40+00:00"
  },
+ "shymkent:бруно": {
+  "name": "Бруно",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T09:43:25+00:00",
+  "instagram": "bruno_shymkent",
+  "source": "https://2gis.kz/shymkent/firm/70000001063247223"
+ },
  "shymkent:булатов": {
   "name": "Булатов",
   "city": "shymkent",
@@ -122415,7 +122506,7 @@
   "checked_at": "2026-10-31T06:44:38+00:00",
   "website": "https://www.bcc.kz/",
   "source": "https://www.bcc.kz/llms.txt",
-  "avatar_checked_at": "2026-12-12T09:42:56+00:00",
+  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
   "avatar_tried": [
    "website"
   ]

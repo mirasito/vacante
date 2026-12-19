@@ -5862,6 +5862,15 @@
   "v": 3,
   "checked_at": "2026-12-10T19:44:34+00:00"
  },
+ "aktobe:natstroy": {
+  "name": "NatStroy",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T07:42:55+00:00",
+  "instagram": "natstroy",
+  "source": "https://2gis.kz/aktobe/firm/70000001064812863"
+ },
  "aktobe:nkb group kazakhstan": {
   "name": "NKB Group Kazakhstan",
   "city": "aktobe",
@@ -19090,6 +19099,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-23T07:43:42+00:00"
+ },
+ "almaty:green": {
+  "name": "ИП Green",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T07:42:55+00:00"
  },
  "almaty:green de luxe": {
   "name": "Green De Luxe",
@@ -62863,6 +62879,15 @@
   "v": 3,
   "checked_at": "2026-10-29T05:44:59+00:00"
  },
+ "astana:king kong fight academy": {
+  "name": "KING-KONG FIGHT ACADEMY",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T07:42:55+00:00",
+  "instagram": "kingkong_premium",
+  "source": "https://2gis.kz/astana/firm/70000001081659152"
+ },
  "astana:kingdom horeca": {
   "name": "KingDom Horeca",
   "city": "astana",
@@ -63213,7 +63238,7 @@
   "instagram": "lanzhou_astana",
   "website": "http://lanzhou.kz/",
   "source": "https://2gis.kz/astana/firm/70000001087702459",
-  "avatar_checked_at": "2026-12-12T07:42:53+00:00",
+  "avatar_checked_at": "2026-12-19T07:42:56+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -104440,6 +104465,13 @@
   "v": 3,
   "checked_at": "2026-12-09T06:43:10+00:00"
  },
+ "kyzylorda:maxtransstroy": {
+  "name": "MaxTransStroy",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T07:42:55+00:00"
+ },
  "kyzylorda:monamie сеть парфюмерно косметических магазинов": {
   "name": "MonAmie, Сеть парфюмерно-косметических магазинов",
   "city": "kyzylorda",
@@ -114992,6 +115024,15 @@
   "instagram": "tagam_semey",
   "source": "https://2gis.kz/semej/firm/70000001116440545"
  },
+ "semey:театр имени абая": {
+  "name": "Театр имени Абая",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T07:42:55+00:00",
+  "instagram": "abai_teatry",
+  "source": "https://2gis.kz/semej/firm/70000001052123003"
+ },
  "semey:техноавиа казахстан": {
   "name": "Техноавиа-Казахстан",
   "city": "semey",
@@ -119157,6 +119198,13 @@
   "v": 3,
   "checked_at": "2026-12-18T14:44:09+00:00"
  },
+ "shymkent:алиева": {
+  "name": "ИП Алиева",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T07:42:55+00:00"
+ },
  "shymkent:алма телекоммуникейшнс казахстан almaplus": {
   "name": "Алма Телекоммуникейшнс Казахстан (almaPLUS)",
   "city": "shymkent",
@@ -120122,6 +120170,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-04T12:46:20+00:00"
+ },
+ "shymkent:калходжаев м н": {
+  "name": "КАЛХОДЖАЕВ М. Н",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T07:42:55+00:00"
  },
  "shymkent:камалова": {
   "name": "Камалова",

@@ -1,11 +1,6 @@
 {
  "sent": [
   {
-   "date": "2026-11-19",
-   "theme": "venue",
-   "key": "almaty:ресторан рыба пила"
-  },
-  {
    "date": "2026-11-20",
    "theme": "tip",
    "key": "hours"
@@ -149,6 +144,11 @@
    "date": "2026-12-18",
    "theme": "pay",
    "key": "Пекарь"
+  },
+  {
+   "date": "2026-12-19",
+   "theme": "venue",
+   "key": "almaty:magnetic"
   }
  ]
 }

@@ -31,13 +31,17 @@ const done = JSON.parse(fs.readFileSync(0, 'utf8')).map((page) => {
   const seen = { beacons: [], fetches: [], ym: [], hrefs: [], errors: [] };
   const listeners = {};
   const stored = new Map(page.stored === undefined ? [] : [['via', page.stored]]);
+  if (page.offer !== undefined) stored.set('sub_offer', page.offer);
+  // Блок подписки после контакта (#after-contact в vacancy.html): есть только на страницах, где его задали
+  const box = page.box ? { hidden: true } : null;
   const dataset = { api: page.api === undefined ? 'https://api.vacante.kz' : page.api,
     metrika: page.metrika === undefined ? '77' : page.metrika };
   const window = {
     URL, URLSearchParams,
     location: new URL(page.url),
-    document: { referrer: page.referrer || '', currentScript: { dataset },
+    document: Object.assign({ referrer: page.referrer || '', currentScript: { dataset },
       addEventListener: (type, fn) => { listeners[type] = fn; } },
+      box ? { getElementById: (id) => (id === 'after-contact' ? box : null) } : {}),
     navigator: {},
     fetch: (url, init) => { seen.fetches.push([url, init]); return Promise.resolve(); },
   };
@@ -62,7 +66,8 @@ const done = JSON.parse(fs.readFileSync(0, 'utf8')).map((page) => {
     } catch (e) { seen.errors.push(String(e)); }
     seen.hrefs.push(el && el.href);
   }
-  return Object.assign(seen, { via: window.vacanteVia, stored: stored.get('via') });
+  return Object.assign(seen, { via: window.vacanteVia, stored: stored.get('via'), offer: stored.get('sub_offer') || '',
+    box: box ? !box.hidden : null });
 });
 console.log(JSON.stringify(done));
 """
@@ -163,6 +168,35 @@ def test_direct_button_gets_source_label_and_is_not_counted_twice():
     assert page["ym"] == [[77, "reachGoal", "contact", {"kind": "wa", "via": "google"}],
                           [77, "params", {"contact": "wa"}]] * 2
 
+
+
+def test_subscription_offer_after_contact():
+    url = "https://vacante.kz/v/chan-31/"
+    show = [77, "params", {"sub_offer": "show"}]
+    fresh, after_wa, next_page, subscribed, closed, done, to_app = open_pages(
+        # Пока человек не связывался с работодателем, блок «Получать в Telegram» скрыт
+        {"url": url, "box": True},
+        # Нажал «WhatsApp»: блок открывается сразу и остаётся открытым во вкладке
+        {"url": url, "box": True, "clicks": [{"href": GO}]},
+        # Следующая страница вакансии той же вкладки (или возврат «Назад»): блок открыт с загрузки
+        {"url": url, "box": True, "offer": "on"},
+        {"url": url, "box": True, "offer": "on",
+         "clicks": [{"href": "https://t.me/vacantekz_bot?start=podborka_almaty", "data": {"offer": "sub"}}]},
+        {"url": url, "box": True, "offer": "on", "clicks": [{"href": "", "data": {"offer": "close"}}]},
+        # Подписался или нажал «Не нужно»: больше не показываем, даже после нового контакта
+        {"url": url, "box": True, "offer": "done", "clicks": [HH]},
+        # Переход в приложение — не контакт с работодателем
+        {"url": url, "box": True, "clicks": [APP]})
+    assert (fresh["box"], fresh["offer"], fresh["ym"]) == (False, "", [])
+    assert (after_wa["box"], after_wa["offer"]) == (True, "on") and after_wa["ym"].count(show) == 1
+    assert (next_page["box"], next_page["ym"]) == (True, [show])
+    assert (subscribed["offer"], subscribed["ym"]) == ("done", [show, [77, "params", {"sub_offer": "sub"}]])
+    assert (closed["box"], closed["offer"]) == (False, "done") and closed["ym"][-1] == [77, "params", {"sub_offer": "close"}]
+    assert (done["box"], done["offer"]) == (False, "done") and show not in done["ym"]
+    assert (to_app["box"], to_app["offer"]) == (False, "")
+    # На страницах без блока (списки, главная) контакт только запоминается
+    page, = open_pages({"url": "https://vacante.kz/almaty/", "clicks": [HH]})
+    assert (page["box"], page["offer"], page["errors"]) == (None, "on", [])
 
 def test_reply_button_press_goes_to_server_counter_and_metrika():
     url = "https://vacante.kz/v/hh-5/?utm_source=chatgpt.com"

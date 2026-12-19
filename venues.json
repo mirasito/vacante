@@ -8489,6 +8489,13 @@
   "v": 3,
   "checked_at": "2026-12-08T08:44:49+00:00"
  },
+ "aktobe:хусаинова у м": {
+  "name": "Хусаинова У.М",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T10:42:12+00:00"
+ },
  "aktobe:центр красоты и здоровья айгерим тоо цкиз айгерим": {
   "name": "Центр красоты и здоровья Айгерим ТОО ЦКиЗ «Айгерим»",
   "city": "aktobe",
@@ -28391,6 +28398,13 @@
   "avatar": "6089b2693a2e328c.jpg",
   "avatar_source": "website"
  },
+ "almaty:rb market": {
+  "name": "RB Market",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T10:42:12+00:00"
+ },
  "almaty:real progress": {
   "name": "Real Progress",
   "city": "almaty",
@@ -44761,6 +44775,13 @@
   "v": 3,
   "checked_at": "2026-11-01T19:44:04+00:00"
  },
+ "almaty:мазурок ю н": {
+  "name": "Мазурок Ю.Н.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T10:42:12+00:00"
+ },
  "almaty:май": {
   "name": "Май",
   "city": "almaty",
@@ -50522,6 +50543,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-31T05:43:11+00:00"
+ },
+ "almaty:столовая baffet": {
+  "name": "Столовая baffet",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T10:42:12+00:00",
+  "instagram": "buffetalmaty",
+  "source": "https://2gis.kz/almaty/firm/70000001060617551"
  },
  "almaty:стоматологическая клиника adodent": {
   "name": "Стоматологическая клиника «ADOdent»",
@@ -80410,6 +80440,13 @@
   "v": 3,
   "checked_at": "2026-11-13T06:43:11+00:00"
  },
+ "astana:полежаев андрей валерьевич": {
+  "name": "Полежаев Андрей Валерьевич",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T10:42:12+00:00"
+ },
  "astana:полезный продукт": {
   "name": "Полезный Продукт",
   "city": "astana",
@@ -81458,6 +81495,13 @@
   "checked_at": "2026-11-12T19:44:10+00:00",
   "instagram": "level_ladies_center",
   "source": "https://2gis.kz/astana/firm/70000001043603429"
+ },
+ "astana:салтанат": {
+  "name": "САЛТАНАТ",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T10:42:12+00:00"
  },
  "astana:салтанат а": {
   "name": "Салтанат А",
@@ -96401,6 +96445,13 @@
   "instagram": "bereznyaki_karaganda",
   "source": "https://www.instagram.com/bereznyaki_karaganda/"
  },
+ "karaganda:сапар": {
+  "name": "ТОО Сапар",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T10:42:12+00:00"
+ },
  "karaganda:сапаров": {
   "name": "Сапаров",
   "city": "karaganda",
@@ -102659,6 +102710,13 @@
   "v": 3,
   "checked_at": "2026-12-02T22:45:05+00:00"
  },
+ "kostanay:максат": {
+  "name": "ИП Максат",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T10:42:12+00:00"
+ },
  "kostanay:максат трейд": {
   "name": "Максат-Трейд",
   "city": "kostanay",
@@ -103115,6 +103173,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T12:45:04+00:00"
+ },
+ "kostanay:поиск 11": {
+  "name": "Поиск-11",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T10:42:12+00:00",
+  "instagram": "poisk1150",
+  "source": "https://2gis.kz/kostanaj/firm/70000001036975692"
  },
  "kostanay:полати": {
   "name": "ПОЛАТИ",
@@ -106742,6 +106809,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T16:43:38+00:00"
+ },
+ "pavlodar:rs print": {
+  "name": "RS Print",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T10:42:12+00:00"
  },
  "pavlodar:rt energy": {
   "name": "RT-Energy",

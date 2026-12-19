@@ -22835,10 +22835,12 @@
   "checked_at": "2026-12-05T18:42:53+00:00",
   "website": "https://maslozamena.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001115201955",
-  "avatar_checked_at": "2026-12-12T19:41:41+00:00",
+  "avatar_checked_at": "2026-12-19T20:41:46+00:00",
   "avatar_tried": [
    "website"
-  ]
+  ],
+  "avatar": "85580445093c157b.jpg",
+  "avatar_source": "website"
  },
  "almaty:kuzanov store": {
   "name": "Kuzanov store",
@@ -77866,6 +77868,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-10T10:44:08+00:00"
+ },
+ "astana:куандык а с": {
+  "name": "Куандык А.С.",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-19T20:41:45+00:00"
  },
  "astana:куаныш ат": {
   "name": "КУАНЫШ АТ",

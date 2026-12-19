@@ -101812,6 +101812,15 @@
   "instagram": "_gloriajeans_",
   "source": "https://2gis.kz/kostanaj/firm/70000001038617126"
  },
+ "kostanay:городская баня": {
+  "name": "Городская Баня",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-19T16:42:11+00:00",
+  "instagram": "gorodskaya_banya_kst",
+  "source": "https://2gis.kz/kostanaj/firm/70000001037053786"
+ },
  "kostanay:гостиница медео": {
   "name": "Гостиница Медео",
   "city": "kostanay",
@@ -104362,6 +104371,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-11T22:43:45+00:00"
+ },
+ "kostanay:хлеб снаб": {
+  "name": "ТОО Хлеб Снаб",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-19T16:42:11+00:00"
  },
  "kostanay:центр диагностики и ремонта техэнерго": {
   "name": "Центр диагностики и ремонта Техэнерго",

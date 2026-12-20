@@ -9502,6 +9502,13 @@
   "instagram": "ais__team",
   "source": "https://2gis.kz/almaty/firm/70000001083691267"
  },
+ "almaty:aidyn": {
+  "name": "Aidyn",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-20T18:41:39+00:00"
+ },
  "almaty:aig partners": {
   "name": "AIG Partners",
   "city": "almaty",
@@ -38972,6 +38979,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-02T09:45:17+00:00"
+ },
+ "almaty:велиева": {
+  "name": "Велиева",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-20T18:41:39+00:00"
  },
  "almaty:велмимед": {
   "name": "ВелмиМед",

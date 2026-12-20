@@ -19061,6 +19061,13 @@
   "avatar": "1ee8cc0303ab6650.jpg",
   "avatar_source": "website"
  },
+ "almaty:grainprojects llc": {
+  "name": "GRAINPROJECTS LLC",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T05:42:29+00:00"
+ },
  "almaty:grand": {
   "name": "Grand",
   "city": "almaty",
@@ -36566,7 +36573,7 @@
   "instagram": "lyubimaya.stom",
   "website": "https://lyubimaya.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000792594",
-  "avatar_checked_at": "2026-12-13T04:42:36+00:00",
+  "avatar_checked_at": "2026-12-20T05:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -96386,6 +96393,13 @@
   "avatar": "ef6635e475140578.jpg",
   "avatar_source": "website"
  },
+ "karaganda:пенопласт караганды": {
+  "name": "Пенопласт Караганды",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T05:42:29+00:00"
+ },
  "karaganda:пет маркет": {
   "name": "ПЕТ МАРКЕТ",
   "city": "karaganda",
@@ -101613,6 +101627,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-30T14:43:59+00:00"
+ },
+ "kostanay:ахметов нурали": {
+  "name": "ИП АХМЕТОВ НУРАЛИ",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-20T05:42:29+00:00"
  },
  "kostanay:балкан курылыс": {
   "name": "Балкан Курылыс",

@@ -17702,6 +17702,22 @@
   "avatar": "4ef3b0b894d75b4c.jpg",
   "avatar_source": "website"
  },
+ "almaty:filterpro kz": {
+  "name": "Filterpro.kz",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-20T04:42:18+00:00",
+  "instagram": "filterpro.kz",
+  "website": "http://filterpro.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001110714370",
+  "avatar_checked_at": "2026-12-20T04:42:19+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "ab8c3c80cf9354f4.jpg",
+  "avatar_source": "website"
+ },
  "almaty:fin сonsulting group": {
   "name": "Fin Сonsulting Group",
   "city": "almaty",
@@ -71880,6 +71896,13 @@
   "v": 3,
   "checked_at": "2026-11-10T16:45:28+00:00"
  },
+ "astana:алем кз курылыс": {
+  "name": "Алем КЗ Курылыс",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T04:42:18+00:00"
+ },
  "astana:алибаева": {
   "name": "АЛИБАЕВА",
   "city": "astana",
@@ -72985,6 +73008,13 @@
   ],
   "avatar": "1a42cc7e970d3867.jpg",
   "avatar_source": "website"
+ },
+ "astana:байбала": {
+  "name": "ИП Байбала",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T04:42:18+00:00"
  },
  "astana:байгабулова а м": {
   "name": "Байгабулова А. М",
@@ -100523,6 +100553,20 @@
   "checked_at": "2026-11-21T07:42:59+00:00",
   "instagram": "jetiru_motors",
   "source": "https://2gis.kz/kostanaj/firm/70000001110870002"
+ },
+ "kostanay:kamlitkz": {
+  "name": "KamLitKZ",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-20T04:42:18+00:00",
+  "instagram": "kamlit.kz",
+  "website": "https://kamlit.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001082867577",
+  "avatar_checked_at": "2026-12-20T04:42:19+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "kostanay:kaspi kz": {
   "name": "Kaspi.kz",

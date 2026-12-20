@@ -5718,6 +5718,24 @@
   "avatar": "cee0d51c40b8c4b6.jpg",
   "avatar_source": "website"
  },
+ "aktobe:kyoto spa киото спа": {
+  "name": "KYOTO SPA (КИОТО СПА)",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-20T11:42:08+00:00",
+  "instagram": "kyoto_spa_aktobe",
+  "telegram": "kyotospa_aktobe",
+  "website": "https://kyoto-spa.kz/aktobe/",
+  "source": "https://2gis.kz/aktobe/firm/70000001084261607",
+  "avatar_checked_at": "2026-12-20T11:42:10+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "607a6f7eb35bd73e.jpg",
+  "avatar_source": "telegram"
+ },
  "aktobe:kztechnology": {
   "name": "KZTechnology",
   "city": "aktobe",
@@ -44996,6 +45014,13 @@
   "v": 3,
   "checked_at": "2026-11-21T04:42:49+00:00"
  },
+ "almaty:магнат мунай": {
+  "name": "магнат мунай",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T11:42:08+00:00"
+ },
  "almaty:мад мастер": {
   "name": "Мад Мастер",
   "city": "almaty",
@@ -67951,6 +67976,13 @@
   "checked_at": "2026-11-12T10:43:50+00:00",
   "instagram": "rushinn.hotel",
   "source": "https://2gis.kz/astana/firm/70000001021720619"
+ },
+ "astana:rusikb": {
+  "name": "RusikB",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T11:42:08+00:00"
  },
  "astana:rusoft company": {
   "name": "RuSoft company",
@@ -101479,6 +101511,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T18:42:42+00:00"
+ },
+ "kostanay:sales brain": {
+  "name": "Sales Brain",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T11:42:08+00:00"
  },
  "kostanay:salon shukyurova anzhela": {
   "name": "Salon Shukyurova Anzhela",

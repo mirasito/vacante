@@ -89708,6 +89708,13 @@
   "instagram": "donerstan1",
   "source": "https://2gis.kz/atyrau/firm/70000001035156960"
  },
+ "atyrau:дос": {
+  "name": "ИП Дос",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-20T13:42:02+00:00"
+ },
  "atyrau:дудар": {
   "name": "Дудар",
   "city": "atyrau",
@@ -105860,6 +105867,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T21:43:07+00:00"
+ },
+ "kyzylorda:борец казахстан": {
+  "name": "Борец Казахстан",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T13:42:02+00:00"
  },
  "kyzylorda:городской парк культуры и отдыха": {
   "name": "Городской парк культуры и отдыха",

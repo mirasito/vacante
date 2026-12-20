@@ -7474,6 +7474,13 @@
   "v": 3,
   "checked_at": "2026-11-30T11:45:20+00:00"
  },
+ "aktobe:казгеоруд": {
+  "name": "КазГеоруд",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T08:42:58+00:00"
+ },
  "aktobe:казпроектгрупп new media": {
   "name": "КазПроектГрупп (New Media)",
   "city": "aktobe",
@@ -29207,6 +29214,13 @@
   "v": 3,
   "checked_at": "2026-10-31T11:43:29+00:00"
  },
+ "almaty:rr master shop": {
+  "name": "RR Master Shop",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T08:42:58+00:00"
+ },
  "almaty:rs center": {
   "name": "RS Center",
   "city": "almaty",
@@ -36945,6 +36959,19 @@
   "v": 3,
   "checked_at": "2026-11-05T14:43:38+00:00"
  },
+ "almaty:антикафе лофт парк": {
+  "name": "Антикафе ЛОФТ ПАРК",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-20T08:42:58+00:00",
+  "website": "http://loftpark.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001119072622",
+  "avatar_checked_at": "2026-12-20T08:42:59+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:антонина": {
   "name": "Антонина",
   "city": "almaty",
@@ -41066,6 +41093,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-16T15:43:44+00:00"
+ },
+ "almaty:жаңа пост": {
+  "name": "Жаңа Пост",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T08:42:58+00:00"
  },
  "almaty:женская одежда impulse ип макеев д д": {
   "name": "Женская одежда IMPULSE (ИП Макеев Д.Д.)",
@@ -56296,6 +56330,13 @@
   "instagram": "arzanmix.kz",
   "source": "https://2gis.kz/astana/firm/70000001030814289"
  },
+ "astana:arzanmart": {
+  "name": "Arzanmart",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T08:42:58+00:00"
+ },
  "astana:as er company": {
   "name": "AS-ER Company",
   "city": "astana",
@@ -58077,6 +58118,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-19T07:44:19+00:00"
+ },
+ "astana:butchers street": {
+  "name": "BUTCHERS STREET",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-20T08:42:58+00:00",
+  "instagram": "butchers.street",
+  "source": "https://2gis.kz/astana/firm/70000001027458033"
  },
  "astana:bw&grafen": {
   "name": "BW&Grafen",
@@ -63494,6 +63544,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-24T08:44:32+00:00"
+ },
+ "astana:l zoloto": {
+  "name": "l zoloto",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-20T08:42:58+00:00",
+  "instagram": "l_zoloto_astana",
+  "source": "https://2gis.kz/astana/firm/70000001054155899"
  },
  "astana:la crème boutique": {
   "name": "La Crème Boutique",
@@ -80641,6 +80700,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-31T09:42:43+00:00"
+ },
+ "astana:пампушка": {
+  "name": "Пампушка",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-20T08:42:58+00:00",
+  "instagram": "pampushka_v_astane",
+  "source": "https://2gis.kz/astana/firm/70000001019801043"
  },
  "astana:панаехали": {
   "name": "Панаехали",
@@ -106980,6 +107048,19 @@
   "instagram": "impulse_kazakhstan",
   "source": "https://2gis.kz/pavlodar/firm/70000001092516590"
  },
+ "pavlodar:ined kz": {
+  "name": "ined.kz",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-20T08:42:58+00:00",
+  "website": "https://ined.kz/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001118798508",
+  "avatar_checked_at": "2026-12-20T08:42:59+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "pavlodar:joseph джозеф": {
   "name": "Joseph (Джозеф)",
   "city": "pavlodar",
@@ -126898,6 +126979,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-11T10:45:18+00:00"
+ },
+ "uralsk:gstore": {
+  "name": "GSTORE",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-20T08:42:58+00:00",
+  "instagram": "gstore_case",
+  "source": "https://2gis.kz/uralsk/firm/70000001065420608"
  },
  "uralsk:hazar ls": {
   "name": "HAZAR LS",

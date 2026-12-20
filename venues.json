@@ -31594,6 +31594,15 @@
   "v": 3,
   "checked_at": "2026-11-04T08:45:38+00:00"
  },
+ "almaty:sunkar": {
+  "name": "ТОО Sunkar",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-20T15:43:26+00:00",
+  "instagram": "sunkar.almaarasan",
+  "source": "https://2gis.kz/almaty/firm/9429940001186628"
+ },
  "almaty:sunrise capital": {
   "name": "Sunrise Capital",
   "city": "almaty",
@@ -75681,6 +75690,13 @@
   "v": 3,
   "checked_at": "2026-10-28T09:43:33+00:00"
  },
+ "astana:дощанова гм": {
+  "name": "Дощанова ГМ",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-20T15:43:26+00:00"
+ },
  "astana:дск glb": {
   "name": "ДСК GLB",
   "city": "astana",
@@ -108616,6 +108632,15 @@
   "v": 3,
   "checked_at": "2026-12-14T15:42:27+00:00"
  },
+ "pavlodar:ешь мясо": {
+  "name": "Ешь Мясо",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-20T15:43:26+00:00",
+  "instagram": "esh_myaso_24na7",
+  "source": "https://2gis.kz/pavlodar/firm/70000001096766684"
+ },
  "pavlodar:жана алтай құрылыс": {
   "name": "Жана-Алтай құрылыс",
   "city": "pavlodar",
@@ -127549,6 +127574,13 @@
   "checked_at": "2026-12-05T11:43:35+00:00",
   "instagram": "oqi_uralsk",
   "source": "https://2gis.kz/uralsk/firm/70000001062785788"
+ },
+ "uralsk:orda marketi": {
+  "name": "ORDA MARKETI",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-20T15:43:26+00:00"
  },
  "uralsk:oshaq": {
   "name": "OSHAQ",

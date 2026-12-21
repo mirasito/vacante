@@ -9046,7 +9046,7 @@
   "checked_at": "2026-12-07T04:43:32+00:00",
   "website": "https://a-trade.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940001165867",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -11908,7 +11908,7 @@
   "instagram": "astana_motors_finance",
   "website": "https://finance.astana-motors.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001051371263",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -12757,7 +12757,7 @@
   "checked_at": "2026-11-08T20:44:20+00:00",
   "website": "https://bakertilly-ca.com/",
   "source": "https://2gis.kz/almaty/firm/70000001067985765",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -22948,7 +22948,7 @@
   "instagram": "kulikov_kz",
   "website": "https://kulikov.com/",
   "source": "https://2gis.kz/almaty/firm/9429940001671404",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -27854,6 +27854,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-20T05:43:48+00:00"
+ },
+ "almaty:prime study": {
+  "name": "PRIME STUDY",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00"
  },
  "almaty:primetrans kz": {
   "name": "PrimeTrans KZ",
@@ -37371,7 +37378,7 @@
   "instagram": "artrolife_clinic",
   "website": "https://artrolife.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001109832897",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -46694,6 +46701,20 @@
   "avatar": "f6f87ba43249112f.jpg",
   "avatar_source": "website"
  },
+ "almaty:мфо credit365 kazakhstan кредит 365 казахстан": {
+  "name": "МФО Credit365 Kazakhstan (Кредит 365 Казахстан)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00",
+  "instagram": "credit365.online",
+  "website": "https://credit365.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001052997063",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:мфо деньги говорят": {
   "name": "МФО Деньги говорят",
   "city": "almaty",
@@ -53992,7 +54013,7 @@
   "instagram": "connectedhome.kz",
   "website": "https://connectedhome.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001066750669",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -69006,6 +69027,20 @@
   "v": 3,
   "checked_at": "2026-11-05T21:44:29+00:00"
  },
+ "astana:smart school": {
+  "name": "Smart School",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00",
+  "instagram": "smart_technological_school",
+  "website": "http://smart-technological-school.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001052781412",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:smart strategies and development": {
   "name": "Smart strategies and development",
   "city": "astana",
@@ -69293,6 +69328,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T14:44:24+00:00"
+ },
+ "astana:staypoint": {
+  "name": "StayPoint",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00"
  },
  "astana:steklove kz": {
   "name": "StekLove Kz",
@@ -71384,7 +71426,7 @@
   "instagram": "yes_exchange",
   "website": "https://astana.yes-exchange.com/",
   "source": "https://2gis.kz/astana/firm/70000001050751632",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -75817,7 +75859,7 @@
   "instagram": "eurasia_cinema7",
   "website": "http://eurasia-cinema.kz/",
   "source": "https://2gis.kz/astana/firm/70000001028256423",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -76434,7 +76476,7 @@
   "telegram": "galmartsupermarket",
   "website": "https://galmart.kz/",
   "source": "https://2gis.kz/astana/firm/70000001100238120",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -95144,6 +95186,20 @@
   "avatar": "3dd43ff8d89130e7.jpg",
   "avatar_source": "telegram"
  },
+ "karaganda:бергман": {
+  "name": "БЕРГМАН",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00",
+  "instagram": "berg_compressors_official",
+  "website": "https://www.berg-air.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001063178988",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "karaganda:береке": {
   "name": "ИП Береке",
   "city": "karaganda",
@@ -96575,7 +96631,7 @@
   "checked_at": "2026-11-01T20:43:30+00:00",
   "website": "https://www.medservice.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001066009845",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -102153,6 +102209,13 @@
   "v": 3,
   "checked_at": "2026-11-01T14:43:23+00:00"
  },
+ "kostanay:абдикаримов абай саринтаевич": {
+  "name": "ИП АБДИКАРИМОВ АБАЙ САРИНТАЕВИЧ",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00"
+ },
  "kostanay:августа": {
   "name": "Августа",
   "city": "kostanay",
@@ -105224,6 +105287,20 @@
   "instagram": "010_ctc",
   "source": "https://2gis.kz/kostanaj/firm/70000001044558401"
  },
+ "kostanay:фирменный установочный центр starline": {
+  "name": "ФИРМЕННЫЙ УСТАНОВОЧНЫЙ ЦЕНТР STARLINE",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00",
+  "instagram": "starline_kostanay",
+  "website": "https://www.caralarmkst.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001060423267",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kostanay:фмрус": {
   "name": "ФМРУС",
   "city": "kostanay",
@@ -105557,6 +105634,21 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-24T09:44:12+00:00"
+ },
+ "kyzylorda:bbs trade": {
+  "name": "BBS TRADE",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00",
+  "website": "https://barbados.kz/",
+  "source": "https://2gis.kz/kyzylorda/firm/70000001117039049",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "e23baec9eb06a4fa.jpg",
+  "avatar_source": "website"
  },
  "kyzylorda:belostan kz": {
   "name": "BELOSTAN.KZ",
@@ -108033,6 +108125,23 @@
   "v": 3,
   "checked_at": "2026-11-27T11:46:33+00:00"
  },
+ "pavlodar:siberian wellness": {
+  "name": "Siberian Wellness",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00",
+  "telegram": "swpavlodar",
+  "website": "https://kz.siberianwellness.com/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001018639292",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "225bebc553f6ce75.jpg",
+  "avatar_source": "telegram"
+ },
  "pavlodar:silkwaytransit": {
   "name": "SilkwayTransit",
   "city": "pavlodar",
@@ -108843,6 +108952,24 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-03T16:43:56+00:00"
+ },
+ "pavlodar:завод промышленных сит пмк": {
+  "name": "Завод промышленных сит ПМК",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00",
+  "instagram": "1pmk.kz",
+  "telegram": "pmk_kz",
+  "website": "http://www.1pmk.kz/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001077403127",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "e5909d80d464e920.jpg",
+  "avatar_source": "telegram"
  },
  "pavlodar:заря": {
   "name": "Заря",
@@ -111385,6 +111512,13 @@
    "website"
   ]
  },
+ "petropavlovsk:matras kz": {
+  "name": "MATRAS.KZ",
+  "city": "petropavlovsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00"
+ },
  "petropavlovsk:mechta kz tm тоо мечта маркет": {
   "name": "Mechta.kz TM ( ТОО Мечта Маркет )",
   "city": "petropavlovsk",
@@ -112429,7 +112563,7 @@
   "checked_at": "2026-11-08T22:43:57+00:00",
   "website": "https://koderline.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001099667603",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -119509,6 +119643,13 @@
   "v": 3,
   "checked_at": "2026-12-15T08:44:20+00:00"
  },
+ "shymkent:recruit expert": {
+  "name": "Recruit expert",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00"
+ },
  "shymkent:renaissance shik": {
   "name": "Renaissance SHIK",
   "city": "shymkent",
@@ -121277,6 +121418,13 @@
   "v": 3,
   "checked_at": "2026-12-02T18:44:28+00:00"
  },
+ "shymkent:досымбек": {
+  "name": "ИП Досымбек",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-21T05:44:10+00:00"
+ },
  "shymkent:дск 17": {
   "name": "ДСК 17",
   "city": "shymkent",
@@ -122623,7 +122771,7 @@
   "instagram": "sequoiaservice_kz",
   "website": "https://sequoia-service.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110980544",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -124928,7 +125076,7 @@
   "instagram": "tezber_resmi",
   "website": "https://tezber.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001093104134",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -130033,7 +130181,7 @@
   "checked_at": "2026-12-14T05:43:18+00:00",
   "website": "https://www.forum-auto.kz/",
   "source": "https://hh.kz/employer/9355182",
-  "avatar_checked_at": "2026-12-14T05:43:21+00:00",
+  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
   "avatar_tried": [
    "website"
   ]

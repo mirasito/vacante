@@ -16211,6 +16211,15 @@
   "v": 3,
   "checked_at": "2026-10-30T18:42:57+00:00"
  },
+ "almaty:doctor stom": {
+  "name": "Doctor-Stom",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T13:42:48+00:00",
+  "instagram": "doctorstom_comfort",
+  "source": "https://2gis.kz/almaty/firm/70000001117338576"
+ },
  "almaty:doctors hunter": {
   "name": "Doctors Hunter",
   "city": "almaty",
@@ -28186,6 +28195,13 @@
    "website"
   ]
  },
+ "almaty:pro100r": {
+  "name": "Pro100R",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T13:42:48+00:00"
+ },
  "almaty:procoffee": {
   "name": "ProCoffee",
   "city": "almaty",
@@ -32120,6 +32136,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T09:44:49+00:00"
+ },
+ "almaty:tansol": {
+  "name": "TanSol",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T13:42:48+00:00",
+  "instagram": "tansol.kz",
+  "source": "https://2gis.kz/almaty/firm/70000001114226310"
  },
  "almaty:tapioca": {
   "name": "Tapioca",
@@ -37702,6 +37727,20 @@
   ],
   "avatar": "6debd153bc4cd66a.jpg",
   "avatar_source": "website"
+ },
+ "almaty:архитектура_счастья": {
+  "name": "АРХИТЕКТУРА_СЧАСТЬЯ",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T13:42:48+00:00",
+  "instagram": "architecture_of_happiness.kz",
+  "website": "https://arhitekturaschastya.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001104536798",
+  "avatar_checked_at": "2026-12-21T13:42:50+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:арыстанова ж б": {
   "name": "Арыстанова Ж.Б.",
@@ -51113,7 +51152,7 @@
   "instagram": "spk_stalkom",
   "website": "http://seversteel.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001043987524",
-  "avatar_checked_at": "2026-12-14T12:43:54+00:00",
+  "avatar_checked_at": "2026-12-21T13:42:50+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -75567,6 +75606,13 @@
   ],
   "avatar": "b0969e0f6fcf0132.jpg",
   "avatar_source": "website"
+ },
+ "astana:гизатулина": {
+  "name": "ИП Гизатулина",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-21T13:42:48+00:00"
  },
  "astana:гиперстоун": {
   "name": "ГИПЕРСТОУН",
@@ -120471,6 +120517,15 @@
   "v": 3,
   "checked_at": "2026-10-31T18:42:42+00:00"
  },
+ "shymkent:otau med": {
+  "name": "Otau Med",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T13:42:48+00:00",
+  "instagram": "otau.med",
+  "source": "https://2gis.kz/shymkent/firm/70000001065025426"
+ },
  "shymkent:otbasi group": {
   "name": "OTBASI GROUP",
   "city": "shymkent",
@@ -123637,6 +123692,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T02:44:07+00:00"
+ },
+ "shymkent:пак": {
+  "name": "ПАК",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T13:42:48+00:00"
  },
  "shymkent:позитив трэнд z": {
   "name": "Позитив Трэнд Z",
@@ -128487,6 +128549,13 @@
   "checked_at": "2026-11-05T13:44:20+00:00",
   "instagram": "brew.uralsk",
   "source": "https://2gis.kz/uralsk/firm/70000001100733016"
+ },
+ "uralsk:burger hub": {
+  "name": "BURGER HUB",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T13:42:48+00:00"
  },
  "uralsk:burku coffee": {
   "name": "BURKU COFFEE",

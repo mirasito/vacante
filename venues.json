@@ -1652,6 +1652,13 @@
   "v": 3,
   "checked_at": "2026-10-29T09:45:02+00:00"
  },
+ "aktau:synergyllp": {
+  "name": "SynergyLLP",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00"
+ },
  "aktau:tamyr": {
   "name": "TAMYR",
   "city": "aktau",
@@ -8030,6 +8037,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-09T11:44:19+00:00"
+ },
+ "aktobe:нурстройсистем": {
+  "name": "НурСтройСистем",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00"
  },
  "aktobe:нұртуған": {
   "name": "Нұртуған",
@@ -15141,6 +15155,13 @@
    "website"
   ]
  },
+ "almaty:cookit": {
+  "name": "Cookit",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00"
+ },
  "almaty:cordis medical assistance": {
   "name": "CORDIS Medical Assistance",
   "city": "almaty",
@@ -17892,6 +17913,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-12T10:43:50+00:00"
+ },
+ "almaty:fbd": {
+  "name": "FBD",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00",
+  "instagram": "fitness.body_kz",
+  "source": "https://2gis.kz/almaty/firm/70000001057516870"
  },
  "almaty:fbd logistics": {
   "name": "FBD Logistics",
@@ -27484,6 +27514,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T00:43:46+00:00"
+ },
+ "almaty:paulaner": {
+  "name": "Paulaner",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00",
+  "instagram": "paulaner_restaurant_almaty",
+  "source": "https://www.instagram.com/paulaner_restaurant_almaty/"
  },
  "almaty:pca group": {
   "name": "PCA Group",
@@ -42561,6 +42600,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-04T03:44:25+00:00"
+ },
+ "almaty:кабылбеков к м": {
+  "name": "Кабылбеков К.М.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00"
  },
  "almaty:каганат": {
   "name": "Каганат",
@@ -63762,6 +63808,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-25T09:43:03+00:00"
+ },
+ "astana:kazvent astana plus": {
+  "name": "KazVent Astana Plus",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00",
+  "website": "https://kazvent.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001041577443",
+  "avatar_checked_at": "2026-12-21T11:44:27+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:kc интернейшнл": {
   "name": "KC Интернейшнл",
@@ -88906,6 +88965,20 @@
   "avatar": "2a4f565096dd28af.jpg",
   "avatar_source": "website"
  },
+ "atyrau:international safety standard": {
+  "name": "International Safety Standard",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00",
+  "instagram": "internationalsafetystandard",
+  "website": "http://i-ss.kz/",
+  "source": "https://2gis.kz/atyrau/firm/70000001117292387",
+  "avatar_checked_at": "2026-12-21T11:44:27+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "atyrau:it infrastructure services": {
   "name": "IT infrastructure services",
   "city": "atyrau",
@@ -95987,6 +96060,13 @@
   "v": 3,
   "checked_at": "2026-11-13T06:43:11+00:00"
  },
+ "karaganda:газель": {
+  "name": "Газель",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00"
+ },
  "karaganda:галымжан": {
   "name": "Галымжан",
   "city": "karaganda",
@@ -102558,6 +102638,19 @@
   "v": 3,
   "checked_at": "2026-12-21T07:45:04+00:00"
  },
+ "kostanay:rwb wildberries & russ": {
+  "name": "RWB (Wildberries & Russ)",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00",
+  "website": "https://wildberries.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001089445387",
+  "avatar_checked_at": "2026-12-21T11:44:27+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kostanay:rzv trans": {
   "name": "RZV TRANS",
   "city": "kostanay",
@@ -106585,6 +106678,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-19T07:42:55+00:00"
+ },
+ "kyzylorda:mechta kz tm тоо мечта маркет": {
+  "name": "Mechta.kz TM ( ТОО Мечта Маркет )",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00",
+  "instagram": "mechta.kz",
+  "website": "https://mechta.kz/",
+  "source": "https://2gis.kz/kyzylorda/firm/70000001062566415",
+  "avatar_checked_at": "2026-12-21T11:44:27+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "kyzylorda:monamie сеть парфюмерно косметических магазинов": {
   "name": "MonAmie, Сеть парфюмерно-косметических магазинов",
@@ -125425,6 +125532,13 @@
   "v": 3,
   "checked_at": "2026-11-02T18:01:00+00:00"
  },
+ "taraz:digital orda": {
+  "name": "DIGITAL ORDA",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00"
+ },
  "taraz:dizzy": {
   "name": "Dizzy",
   "city": "taraz",
@@ -126242,6 +126356,20 @@
   "checked_at": "2026-12-03T04:44:07+00:00",
   "instagram": "daniyaldamu_taraz",
   "source": "https://2gis.kz/taraz/firm/70000001119053440"
+ },
+ "taraz:дантист": {
+  "name": "ДАНТИСТ",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00",
+  "instagram": "dantist_taraz",
+  "website": "https://dantist-taraz.com/",
+  "source": "https://2gis.kz/taraz/firm/70000001051256112",
+  "avatar_checked_at": "2026-12-21T11:44:27+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "taraz:дворец школьников": {
   "name": "Дворец школьников",
@@ -128989,6 +129117,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-13T15:43:30+00:00"
+ },
+ "uralsk:rilak floral": {
+  "name": "RILAK FLORAL",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00",
+  "instagram": "rilak_uralsk",
+  "website": "https://www.rilak.kz/",
+  "source": "https://2gis.kz/uralsk/firm/70000001045036143",
+  "avatar_checked_at": "2026-12-21T11:44:27+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "uralsk:sara logistics and moving": {
   "name": "Sara Logistics and Moving",
@@ -132766,6 +132908,15 @@
   "instagram": "banka_bar_ukg",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001102312464"
  },
+ "ust-kamenogorsk:the forest": {
+  "name": "The Forest",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00",
+  "instagram": "theforest.kz",
+  "source": "https://2gis.kz/ustkam/firm/70000001081682846"
+ },
  "ust-kamenogorsk:the wolf corp": {
   "name": "THE WOLF CORP",
   "city": "ust-kamenogorsk",
@@ -132921,6 +133072,20 @@
   ],
   "avatar": "bc5e83ab3f62ce39.jpg",
   "avatar_source": "website"
+ },
+ "ust-kamenogorsk:азия вязьма": {
+  "name": "Азия-Вязьма",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T11:44:25+00:00",
+  "instagram": "aziavyazma",
+  "website": "http://vyazma.kz/",
+  "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721314329",
+  "avatar_checked_at": "2026-12-21T11:44:27+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "ust-kamenogorsk:азия см": {
   "name": "АЗИЯ-СМ",
@@ -135367,7 +135532,7 @@
   "instagram": "gematolog_online",
   "website": "http://hemcenter.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001022022406",
-  "avatar_checked_at": "2026-12-14T10:43:53+00:00",
+  "avatar_checked_at": "2026-12-21T11:44:27+00:00",
   "avatar_tried": [
    "website"
   ]

@@ -19,7 +19,7 @@ WHISPER_REPO=https://github.com/ggml-org/whisper.cpp
 MODELS_URL=https://huggingface.co/ggerganov/whisper.cpp/resolve/main
 # Silero VAD: находит в записи речь; без него whisper на тишине и шуме «слышит» титры из видео
 VAD_URL=https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v6.2.0.bin
-VAD_SHA256=0000000000000000000000000000000000000000000000000000000000000000
+VAD_SHA256=2aa269b785eeb53a82983a20501ddf7c1d9c48e33ab63a41391ac6c9f7fb6987
 
 mem_mb=$(awk '/^MemTotal:/ { print int($2 / 1024) }' /proc/meminfo)
 if [ -n "${WHISPER_MODEL:-}" ]; then

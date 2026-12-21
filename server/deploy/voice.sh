@@ -52,7 +52,9 @@ while :; do
     # Без речи (тишина, шум) файла с текстом может не быть: это пустой итог, а не ошибка
     { printf '%s\n' "$lang"; cat "$work/a.txt" 2>/dev/null; } | result "$id" txt
     # В журнал — только номер, язык и время, без текста: это личная переписка
-    echo "$id: расшифровано за $(($(date +%s) - started)) с, язык ${lang:-?}"
+    timing=$(sed -n 's/^whisper_print_timings: *\(load\|encode\|decode\|total\) time = *\([0-9.]*\) ms.*/\1 \2/p' "$work/whisper.log" \
+      | awk '{ printf "%s%s %.1f с", (NR > 1 ? ", " : ""), $1, $2 / 1000 }')
+    echo "$id: расшифровано за $(($(date +%s) - started)) с, язык ${lang:-?}${timing:+ ($timing)}"
   else
     echo "whisper не справился (код $code)" | result "$id" err
     echo "$id: whisper не справился (код $code): $(grep -iE 'error|failed' "$work/whisper.log" | head -n 3 | cut -c1-200)"

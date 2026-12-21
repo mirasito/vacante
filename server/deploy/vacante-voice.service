@@ -1,0 +1,35 @@
+[Unit]
+Description=Vacante: расшифровка голосовых (whisper.cpp, без интернета)
+# Запускает vacante-voice.path, когда сервер кладёт запись в /var/lib/vacante/voice/in (server/src/voice.ts)
+
+[Service]
+Type=oneshot
+User=vacante
+Group=vacante
+Environment=VOICE_DIR=/var/lib/vacante/voice WHISPER_DIR=/opt/whisper
+ExecStart=/usr/local/sbin/vacante-voice
+# Работает, пока очередь не опустеет; одна запись — до 15 минут
+TimeoutStartSec=3h
+# Сервер API и сайт важнее: расшифровка берёт процессор и диск, только когда они свободны
+Nice=19
+CPUWeight=20
+IOSchedulingClass=idle
+# Модели large-v3-turbo-q5_0 нужно около 1 ГБ
+MemoryMax=1800M
+
+# Запись — личная переписка: службе не нужен интернет, и она видит только папку очереди
+PrivateNetwork=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/vacante/voice
+InaccessiblePaths=-/var/lib/vacante/vacante.db -/var/lib/vacante/vacante.db-wal -/var/lib/vacante/vacante.db-shm -/var/lib/vacante/videos -/var/backups/vacante -/etc/vacante
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictNamespaces=true
+CapabilityBoundingSet=

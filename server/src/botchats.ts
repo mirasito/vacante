@@ -15,6 +15,7 @@ import { AGENT_NOTE, redact } from "./business.ts";
 import { langOf, type Lang } from "./business-faq.ts";
 import { tx } from "./db.ts";
 import { HttpError, route, type Route } from "./http.ts";
+import { transcriptField } from "./voice.ts";
 
 /** Начало пересланного сообщения: по нему бот понимает, что ответ менеджера нужно передать серверу. */
 export const FORWARD_MARK = "✉️ Работодатель написал боту";
@@ -144,22 +145,27 @@ export function createBotChats(ctx: Ctx) {
   }
 
   /** Записать сообщение и сдвинуть отметки чата. */
-  function record(chat: ChatRow, author: "employer" | "bot" | "manager" | "assistant", kind: string, text: string, buttons: string | null, when: string) {
-    putMessage.run(chat.id, author, kind, text, buttons, when);
+  function record(chat: ChatRow, author: "employer" | "bot" | "manager" | "assistant", kind: string, text: string, buttons: string | null, when: string): number {
+    const id = Number(putMessage.run(chat.id, author, kind, text, buttons, when).lastInsertRowid);
     if (author === "employer") {
       db.prepare("UPDATE bot_chats SET last_at = max(last_at, ?), last_in_at = max(coalesce(last_in_at, ''), ?) WHERE id = ?")
         .run(when, when, chat.id);
     } else {
       db.prepare("UPDATE bot_chats SET last_at = max(last_at, ?) WHERE id = ?").run(when, chat.id);
     }
+    return id;
   }
 
-  /** Сообщения от бота: { chats: [{ chat_id, name, username, jobs, messages: [{ author, kind, text, buttons, at }] }] }. */
+  /**
+   * Сообщения от бота: { chats: [{ chat_id, name, username, jobs, messages: [{ author, kind, text, buttons, at, file }] }] }.
+   * file { id, seconds } — у голосового или аудио работодателя: сервер скачает его и расшифрует (voice.ts).
+   */
   function log(body: { chats?: unknown }): { chats: number; messages: number } {
     const chats = Array.isArray(body.chats) ? body.chats.slice(0, MAX_CHATS) : [];
     const now = ctx.now();
     let saved = 0;
     let count = 0;
+    const voiceJobs: Parameters<NonNullable<Ctx["voice"]>["fromTelegram"]>[0][] = [];
     tx(db, () => {
       for (const c of chats as Record<string, unknown>[]) {
         const chat = upsert(c ?? {}, at(now));
@@ -173,11 +179,16 @@ export function createBotChats(ctx: Ctx) {
           const t = Date.parse(str(m.at, 40));
           // Время бота, но не из будущего и не старше суток: иначе берём время сервера
           const when = Number.isFinite(t) && t <= now + 60_000 && t > now - 86_400_000 ? at(t) : at(now);
-          record(chat, author, kind, str(m.text, TEXT_LIMIT), str(m.buttons, 1000) || null, when);
+          const id = record(chat, author, kind, str(m.text, TEXT_LIMIT), str(m.buttons, 1000) || null, when);
+          const file = (m.file ?? {}) as { id?: unknown; seconds?: unknown };
+          if (author === "employer" && typeof file.id === "string" && file.id) {
+            voiceJobs.push({ source: "bot", messageRef: id, chatRef: chat.id, kind, seconds: Number(file.seconds), fileId: file.id.slice(0, 300) });
+          }
           saved++;
         }
       }
     });
+    for (const job of voiceJobs) ctx.voice?.fromTelegram(job);
     return { chats: count, messages: saved };
   }
 
@@ -278,13 +289,15 @@ export function createBotChats(ctx: Ctx) {
     return true;
   }
 
-  const recent = db.prepare("SELECT author, kind, text, buttons, at FROM bot_messages WHERE chat_ref = ? ORDER BY at DESC, id DESC LIMIT ?");
+  const recent = db.prepare("SELECT author, kind, text, transcript, buttons, at FROM bot_messages WHERE chat_ref = ? ORDER BY at DESC, id DESC LIMIT ?");
   const lastCard = db.prepare("SELECT owner_chat, message_id FROM bot_forwards WHERE chat_ref = ? ORDER BY at DESC, message_id DESC LIMIT 1");
 
   /** Язык разговора по тому, что работодатель писал сам (не кнопки). */
   function langOfChat(chatRef: number): Lang {
-    const rows = recent.all(chatRef, INBOX_MESSAGES) as { author: string; kind: string; text: string }[];
-    const own = rows.filter((m) => m.author === "employer" && m.kind === "text").map((m) => m.text).join("\n");
+    const rows = recent.all(chatRef, INBOX_MESSAGES) as { author: string; kind: string; text: string; transcript: string | null }[];
+    // Свои слова работодателя: текст и расшифровки голосовых
+    const own = rows.filter((m) => m.author === "employer" && (m.kind === "text" || m.transcript))
+      .map((m) => (m.kind === "text" ? m.text : m.transcript)).join("\n");
     return own ? langOf(own) : "ru";
   }
 
@@ -294,17 +307,20 @@ export function createBotChats(ctx: Ctx) {
    */
   function inboxChats(limit: number) {
     const now = ctx.now();
+    // Голосовое ещё расшифровывается (voice.ts): разговор подождёт, чтобы ассистент ответил на текст
+    const hold = ctx.voice?.notPending("bot", "c.id") ?? { sql: "1", args: [] };
     const rows = db.prepare(
-      `SELECT * FROM bot_chats WHERE waiting = 1 AND forwarded_at >= ? AND (agent_at IS NULL OR agent_at < forwarded_at)
-       ORDER BY forwarded_at LIMIT ?`,
-    ).all(at(now - BOT_REPLY_WINDOW_MS), limit) as unknown as ChatRow[];
+      `SELECT c.* FROM bot_chats c WHERE c.waiting = 1 AND c.forwarded_at >= ? AND (c.agent_at IS NULL OR c.agent_at < c.forwarded_at)
+         AND ${hold.sql}
+       ORDER BY c.forwarded_at LIMIT ?`,
+    ).all(at(now - BOT_REPLY_WINDOW_MS), ...hold.args, limit) as unknown as ChatRow[];
     return rows.map((c) => ({
       conv: `bot-${c.id}`,
       source: "bot",
       lang: langOfChat(c.id),
       // Вакансии работодателя в боте, последние первыми: «№58 «Воспитатель», ждёт оплаты»
       jobs: (JSON.parse(c.jobs || "[]") as BotJob[]).slice(0, 5).map(jobLine),
-      messages: (recent.all(c.id, INBOX_MESSAGES) as { author: string; kind: string; text: string; buttons: string | null; at: string }[])
+      messages: (recent.all(c.id, INBOX_MESSAGES) as { author: string; kind: string; text: string; transcript: string | null; buttons: string | null; at: string }[])
         .reverse()
         .map((m) => ({
           from: m.author === "employer" ? "client" : m.author,
@@ -312,6 +328,7 @@ export function createBotChats(ctx: Ctx) {
           ...(m.kind === "text" ? {} : { kind: m.kind }),
           text: redact(m.text).slice(0, m.author === "bot" ? BOT_TEXT_LIMIT : CLIENT_TEXT_LIMIT),
           ...(m.author === "bot" && m.buttons ? { buttons: redact(m.buttons).slice(0, 300) } : {}),
+          ...transcriptField(m.kind, m.transcript, redact, CLIENT_TEXT_LIMIT),
         })),
     }));
   }
@@ -393,7 +410,7 @@ export function createBotChats(ctx: Ctx) {
     const c = chatById.get(id) as ChatRow | undefined;
     if (!c) throw new HttpError(404, "Нет такого чата");
     const messages = db.prepare(
-      "SELECT author, kind, text, buttons, at FROM bot_messages WHERE chat_ref = ? ORDER BY at, id LIMIT 3000",
+      "SELECT author, kind, text, transcript, buttons, at FROM bot_messages WHERE chat_ref = ? ORDER BY at, id LIMIT 3000",
     ).all(id);
     return { chat: chatPublic(c), messages };
   }

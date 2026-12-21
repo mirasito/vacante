@@ -1,0 +1,10 @@
+[Unit]
+Description=Vacante: новые голосовые для расшифровки
+
+[Path]
+# Сервер кладёт запись в in/ одним переименованием (server/src/voice.ts), служба стирает её, когда прочитала
+DirectoryNotEmpty=/var/lib/vacante/voice/in
+Unit=vacante-voice.service
+
+[Install]
+WantedBy=paths.target

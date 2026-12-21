@@ -7631,6 +7631,13 @@
   "v": 3,
   "checked_at": "2026-11-30T11:45:20+00:00"
  },
+ "aktobe:кадровое агентство prohr ип байбалин": {
+  "name": "Кадровое агентство ProHR (ИП БАЙБАЛИН)",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T16:42:36+00:00"
+ },
  "aktobe:казгеоруд": {
   "name": "КазГеоруд",
   "city": "aktobe",
@@ -16258,6 +16265,15 @@
    "telegram",
    "website"
   ]
+ },
+ "almaty:dofg cyber club": {
+  "name": "DofG Cyber Club",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T16:42:36+00:00",
+  "instagram": "dofg.kz",
+  "source": "https://2gis.kz/almaty/firm/70000001059364460"
  },
  "almaty:dokz logistics": {
   "name": "DOKZ Logistics",
@@ -45513,6 +45529,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-04T00:43:58+00:00"
+ },
+ "almaty:магазин": {
+  "name": "Магазин",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-21T16:42:36+00:00"
  },
  "almaty:магазин matta": {
   "name": "Магазин matta",
@@ -86743,6 +86766,15 @@
   "v": 3,
   "checked_at": "2026-12-02T14:44:24+00:00"
  },
+ "astana:центр развития творчества artist": {
+  "name": "Центр развития творчества ARTIST",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T16:42:36+00:00",
+  "instagram": "vartistekz",
+  "source": "https://2gis.kz/astana/firm/70000001030164727"
+ },
  "astana:центр реабилитации и спортивной кинезиологии кинетик": {
   "name": "Центр реабилитации и спортивной кинезиологии Кинетик",
   "city": "astana",
@@ -95874,6 +95906,13 @@
   ],
   "avatar": "20abfc9dbb181106.jpg",
   "avatar_source": "website"
+ },
+ "karaganda:аманжукенов владислав рустамович": {
+  "name": "ИП Аманжукенов Владислав Рустамович",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-21T16:42:36+00:00"
  },
  "karaganda:амир": {
   "name": "АМИР",
@@ -110181,6 +110220,15 @@
   "v": 3,
   "checked_at": "2026-12-20T10:42:35+00:00"
  },
+ "pavlodar:ирвема": {
+  "name": "ИП Ирвема",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T16:42:36+00:00",
+  "instagram": "irvema_pavlodar",
+  "source": "https://2gis.kz/pavlodar/firm/70000001088083667"
+ },
  "pavlodar:иритыш": {
   "name": "Иритыш",
   "city": "pavlodar",
@@ -117705,6 +117753,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-12T13:43:44+00:00"
+ },
+ "semey:средняя общеобразовательная школа 35": {
+  "name": "Средняя общеобразовательная школа № 35",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T16:42:36+00:00"
  },
  "semey:средняя общеобразовательная школа 46": {
   "name": "Средняя общеобразовательная школа № 46",

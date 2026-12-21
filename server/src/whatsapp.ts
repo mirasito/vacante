@@ -148,7 +148,7 @@ export type WaEvent =
   | { type: "state"; state: WaState; reason?: string; me?: string }
   | { type: "qr"; png: string; n: number }
   | { type: "limits"; restricted?: WaStatus["restricted"]; quota?: WaStatus["quota"] }
-  | { type: "message"; phone: string; id: string; from_me?: boolean; kind?: string; text?: string; at?: string; name?: string }
+  | { type: "message"; phone: string; id: string; from_me?: boolean; kind?: string; text?: string; at?: string; name?: string; seconds?: number }
   | { type: "edit"; phone: string; id: string; kind?: string; text?: string; at?: string }
   | { type: "delete"; phone: string; id: string; at?: string }
   // Запись голосового, аудио или кружка к уже присланному сообщению id: служба скачала её сама, data — base64
@@ -249,12 +249,13 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
   }
 
   // ——— События службы
-  function upsertMessage(chat: ChatRow, id: string, author: string, kind: string, text: string, at: string): boolean {
-    const { changes } = db.prepare(
+  /** Новое сообщение → его id; null, если такое уже записано. */
+  function upsertMessage(chat: ChatRow, id: string, author: string, kind: string, text: string, at: string): number | null {
+    const row = db.prepare(
       `INSERT INTO wa_messages (chat_ref, wa_id, author, kind, text, at) VALUES (?, ?, ?, ?, ?, ?)
-       ON CONFLICT (chat_ref, wa_id) DO NOTHING`,
-    ).run(chat.id, id, author, kind, text.slice(0, 4000), at);
-    return Number(changes) > 0;
+       ON CONFLICT (chat_ref, wa_id) DO NOTHING RETURNING id`,
+    ).get(chat.id, id, author, kind, text.slice(0, 4000), at) as { id: number } | undefined;
+    return row ? row.id : null;
   }
 
   async function event(ev: WaEvent): Promise<void> {
@@ -338,11 +339,14 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
     }
     const when = at(ev.at);
     // Наше письмо или ответ ассистента приходят обратно от службы с тем же номером: запись уже есть
-    if (!upsertMessage(chat, ev.id, ev.from_me ? "owner" : "client", kind, text, when)) return;
+    const messageRef = upsertMessage(chat, ev.id, ev.from_me ? "owner" : "client", kind, text, when);
+    if (messageRef === null) return;
     if (ev.from_me) {
       db.prepare("UPDATE wa_chats SET last_at = max(last_at, ?), last_owner_at = ?, waiting = 0 WHERE id = ?").run(when, when, chat.id);
       return;
     }
+    // Голосовое собеседника: запись служба пришлёт следом событием «audio», а разговор подождёт её уже сейчас
+    if (VOICE_KINDS.has(kind)) ctx.voice?.expect({ source: "wa", messageRef, chatRef: chat.id, kind, seconds: ev.seconds });
     const lang = text ? langOf(text) : chat.lang;
     if (kind === "text" && STOP.test(text) && weWroteFirst.get(chat.id)) {
       // «Нет» на наше письмо: как обещали, больше не пишем, и отвечать на него не нужно

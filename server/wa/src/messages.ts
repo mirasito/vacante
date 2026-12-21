@@ -111,10 +111,15 @@ export const VOICE_MAX_SECONDS = 300;
  * null — не они или слишком длинные.
  */
 export function voiceMedia(m: WaContent | null | undefined): { seconds: number | null } | null {
-  const media = m?.audioMessage ?? m?.ptvMessage;
-  if (!media) return null;
-  const seconds = typeof media.seconds === "number" && media.seconds >= 0 ? media.seconds : null;
+  if (!m?.audioMessage && !m?.ptvMessage) return null;
+  const seconds = voiceSeconds(m);
   return seconds !== null && seconds > VOICE_MAX_SECONDS ? null : { seconds };
+}
+
+/** Длина голосового, аудио или кружка в секундах (сервер по ней сразу видит слишком длинные), иначе null. */
+export function voiceSeconds(m: WaContent | null | undefined): number | null {
+  const media = m?.audioMessage ?? m?.ptvMessage;
+  return typeof media?.seconds === "number" && media.seconds >= 0 ? media.seconds : null;
 }
 
 /** Сколько «печатает…» перед отправкой: как человек, который вставил готовый текст, от 3 до 8 секунд. */

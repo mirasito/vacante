@@ -67,8 +67,8 @@ export function noteUpdate(env, update) {
   const m = update.message;
   if (m && m.chat?.type === "private" && m.from && !m.from.is_bot) {
     const { kind, text } = contentOf(m);
-    // Голосовое или аудио: сервер скачает запись по file_id и расшифрует (server/src/voice.ts)
-    const media = m.voice || m.audio;
+    // Голосовое, аудио или кружок: сервер скачает запись по file_id и расшифрует (server/src/voice.ts)
+    const media = m.voice || m.audio || m.video_note;
     const file = media?.file_id ? { id: media.file_id, seconds: media.duration ?? null } : null;
     env.botlog.push({ chat: m.chat.id, author: "employer", kind, text, from: m.from, at: Date.now(), ...(file ? { file } : {}) });
     return;

@@ -27,7 +27,7 @@ import {
 } from "baileys";
 import QRCode from "qrcode";
 
-import { parse, phoneOfJid, quotaSpent, typingMs, voiceMedia, type WaContent } from "./messages.ts";
+import { parse, phoneOfJid, quotaSpent, typingMs, voiceMedia, voiceSeconds, type WaContent } from "./messages.ts";
 
 export type WaState = "idle" | "pairing" | "connecting" | "open" | "stopped";
 
@@ -52,7 +52,7 @@ export type WaEvent =
   | { type: "state"; state: WaState; reason?: string; me?: string }
   | { type: "qr"; png: string; n: number }
   | { type: "limits"; restricted: Restriction; quota: Quota | null }
-  | { type: "message"; phone: string; id: string; from_me: boolean; kind: string; text: string; at: string; name?: string }
+  | { type: "message"; phone: string; id: string; from_me: boolean; kind: string; text: string; at: string; name?: string; seconds?: number }
   | { type: "edit"; phone: string; id: string; kind: string; text: string; at: string }
   | { type: "delete"; phone: string; id: string; at: string }
   // Запись голосового, аудио или кружка к сообщению id (base64): сервер её расшифрует и сотрёт
@@ -296,7 +296,9 @@ export class WaClient {
     else if (parsed.type === "edit") this.opts.emit({ type: "edit", phone, id: parsed.target, kind: parsed.kind, text: parsed.text, at });
     else {
       const name = !m.key.fromMe && typeof m.pushName === "string" ? m.pushName.trim().slice(0, 60) : "";
-      this.opts.emit({ type: "message", phone, id: m.key.id ?? "", from_me: !!m.key.fromMe, kind: parsed.kind, text: parsed.text, at, ...(name ? { name } : {}) });
+      const secs = !m.key.fromMe ? voiceSeconds(content) : null;
+      this.opts.emit({ type: "message", phone, id: m.key.id ?? "", from_me: !!m.key.fromMe, kind: parsed.kind, text: parsed.text, at,
+        ...(name ? { name } : {}), ...(secs !== null ? { seconds: secs } : {}) });
       // Голосовое собеседника: скачиваем запись и отдаём серверу на расшифровку (после самого сообщения)
       const media = !m.key.fromMe && m.key.id ? voiceMedia(content) : null;
       if (media) await this.sendAudio(sock, m, phone, media.seconds);

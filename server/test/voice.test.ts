@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { after, test } from "node:test";
 
 import { newKeyPair, open } from "../src/seal.ts";
-import { cleanTranscript, EXPIRE_MS, HOLD_MS, parseResult } from "../src/voice.ts";
+import { AUDIO_WAIT_MS, cleanTranscript, EXPIRE_MS, HOLD_MS, parseResult } from "../src/voice.ts";
 import { waKey } from "../src/whatsapp.ts";
 import { NOW, startServer, TOKEN, type TestServer } from "./helpers.ts";
 
@@ -195,7 +195,9 @@ test("WhatsApp: служба присылает запись после сооб
   const t = await setup();
   const event = (ev: unknown) => t.s.call("POST", "/internal/wa/event", { headers: service, body: ev });
   const PHONE = "77011234567";
-  await event({ type: "message", phone: PHONE, id: "A1", name: "Кафе Достар", kind: "voice", text: "" });
+  await event({ type: "message", phone: PHONE, id: "A1", name: "Кафе Достар", kind: "voice", text: "", seconds: 14 });
+  // Запись ещё качается: разговор ассистенту не отдаём уже сейчас, до события «audio»
+  assert.equal((await t.inbox()).count, 0);
   // Запись в base64 больше обычного предела запроса в 64 КБ
   const big = Buffer.alloc(200 * 1024, 7);
   assert.equal((await event({ type: "audio", phone: PHONE, id: "A1", seconds: 14, data: big.toString("base64") })).status, 200);
@@ -218,6 +220,29 @@ test("WhatsApp: служба присылает запись после сооб
   const chat = t.s.db.prepare("SELECT id FROM wa_chats").get()!.id as number;
   const r = await t.s.call("GET", `/admin/whatsapp/${chat}`, { headers: admin });
   assert.match(r.json.messages[0].transcript, /аспаз керек/);
+});
+
+test("WhatsApp: запись не пришла — разговор отпускаем через 10 минут, длинное помечаем сразу", async () => {
+  const t = await setup();
+  const event = (ev: unknown) => t.s.call("POST", "/internal/wa/event", { headers: service, body: ev });
+  await event({ type: "message", phone: "77015550001", id: "B1", name: "Салон", kind: "voice", text: "", seconds: 20 });
+  assert.equal((await t.inbox()).count, 0);
+  t.move(AUDIO_WAIT_MS + 1000);
+  await t.tick();
+  const lost = t.s.db.prepare("SELECT status, error FROM voice_jobs").get()!;
+  assert.deepEqual({ ...lost }, { status: "failed", error: "запись не пришла" });
+  const inbox = await t.inbox();
+  assert.equal(inbox.count, 1);
+  assert.equal(inbox.chats[0]!.messages[0]!.transcript, undefined);
+  // Запись опоздала: задание уже закрыто, новое не заводим
+  await event({ type: "audio", phone: "77015550001", id: "B1", seconds: 20, data: OGG.toString("base64") });
+  assert.deepEqual(t.queued(), []);
+
+  // Длиннее пяти минут: служба запись не качает, сервер помечает сразу и разговор не держит
+  await event({ type: "message", phone: "77015550002", id: "B2", name: "Кафе", kind: "audio", text: "", seconds: 900 });
+  const long = t.s.db.prepare("SELECT status FROM voice_jobs WHERE seconds = 900").get()!;
+  assert.equal(long.status, "skipped");
+  assert.equal((await t.inbox()).chats.filter((c) => String(c.conv).startsWith("wa-")).length, 2);
 });
 
 test("бот: голосовое работодателя скачивается по file_id из переписки, ассистент получает текст", async () => {

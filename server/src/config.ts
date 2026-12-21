@@ -8,6 +8,8 @@ export interface Config {
   dataDir: string;
   /** Папка с файлами кружков (внутри dataDir). */
   videosDir: string;
+  /** Очередь расшифровки голосовых (внутри dataDir): in/ — записи для службы vacante-voice, out/ — её итоги. */
+  voiceDir: string;
   host: string;
   port: number;
   /** Адрес API, например https://api.vacante.kz. */
@@ -72,6 +74,7 @@ export function loadConfig(env: Env = process.env): Config {
     botToken,
     dataDir,
     videosDir: `${dataDir}/videos`,
+    voiceDir: `${dataDir}/voice`,
     host: env.HOST ?? "127.0.0.1",
     port: Number(env.PORT ?? 8080),
     apiOrigin: env.API_ORIGIN ?? "https://api.vacante.kz",

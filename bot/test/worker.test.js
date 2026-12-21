@@ -2554,6 +2554,23 @@ test("сообщение своими словами: работодателя �
   assert.equal(sentTo(calls, 5812).length, 1);
 });
 
+test("голосовое работодателя: менеджеру пересылаем, а серверу отдаём file_id на расшифровку", async () => {
+  const env = { ...fakeEnv(), EMPLOYER_CHATS: "on" };
+  const calls = [];
+  globalThis.fetch = chatsFetch(calls);
+  const employer = user(5813, "Айгуль");
+  await say(env, employer, "/vacancy");
+  env.DB.prepare("UPDATE jobs SET status = 'payment', step = NULL, title = 'Повар' WHERE employer_chat = 5813").run();
+  await post(env, { message: { message_id: 40, chat: { id: 5813, type: "private" }, from: employer, date: 1, voice: { file_id: "voice-1", duration: 12 } } });
+  await settle();
+  const [f] = forwards(calls);
+  assert.equal(f.body.kind, "voice");
+  const voice = logged(calls).flatMap((c) => c.messages).find((m) => m.kind === "voice");
+  assert.deepEqual(voice.file, { id: "voice-1", seconds: 12 });
+  // У текста file нет
+  assert.ok(logged(calls).flatMap((c) => c.messages).filter((m) => m.kind === "text").every((m) => !("file" in m)));
+});
+
 test("ответ @manager_vacante на пересланное сообщение бот передаёт серверу", async () => {
   const env = { ...fakeEnv(), EMPLOYER_CHATS: "on" };
   const calls = [];

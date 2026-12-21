@@ -67,7 +67,10 @@ export function noteUpdate(env, update) {
   const m = update.message;
   if (m && m.chat?.type === "private" && m.from && !m.from.is_bot) {
     const { kind, text } = contentOf(m);
-    env.botlog.push({ chat: m.chat.id, author: "employer", kind, text, from: m.from, at: Date.now() });
+    // Голосовое или аудио: сервер скачает запись по file_id и расшифрует (server/src/voice.ts)
+    const media = m.voice || m.audio;
+    const file = media?.file_id ? { id: media.file_id, seconds: media.duration ?? null } : null;
+    env.botlog.push({ chat: m.chat.id, author: "employer", kind, text, from: m.from, at: Date.now(), ...(file ? { file } : {}) });
     return;
   }
   const q = update.callback_query;
@@ -226,6 +229,7 @@ export async function flushLog(env) {
         kind: e.kind,
         text: String(e.text || "").slice(0, 4000),
         ...(e.buttons ? { buttons: e.buttons } : {}),
+        ...(e.file ? { file: e.file } : {}),
         at: new Date(e.at).toISOString(),
       })),
     });

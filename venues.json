@@ -33021,6 +33021,13 @@
   "v": 3,
   "checked_at": "2026-11-10T17:48:14+00:00"
  },
+ "almaty:tulpar security": {
+  "name": "Tulpar Security",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T04:43:29+00:00"
+ },
  "almaty:tumodo travel technologies": {
   "name": "TUMODO TRAVEL TECHNOLOGIES",
   "city": "almaty",
@@ -34897,6 +34904,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T02:43:42+00:00"
+ },
+ "almaty:zumdex": {
+  "name": "Zumdex",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T04:43:29+00:00"
  },
  "almaty:zztuning": {
   "name": "ZZTuning",
@@ -50071,6 +50085,13 @@
   "v": 3,
   "checked_at": "2026-11-23T06:43:05+00:00"
  },
+ "almaty:сварочная мастерская алматы": {
+  "name": "ИП Сварочная Мастерская Алматы",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-21T04:43:29+00:00"
+ },
  "almaty:светлана ивановна": {
   "name": "Светлана Ивановна",
   "city": "almaty",
@@ -60907,7 +60928,7 @@
   "instagram": "gastro_music_bar1",
   "telegram": "gastromusicbar",
   "source": "https://2gis.kz/astana/firm/70000001047238220",
-  "avatar_checked_at": "2026-12-14T04:42:50+00:00",
+  "avatar_checked_at": "2026-12-21T04:43:31+00:00",
   "avatar_tried": [
    "telegram"
   ]
@@ -71201,6 +71222,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:women and wellness": {
+  "name": "Women and Wellness",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T04:43:29+00:00",
+  "instagram": "women_and_wellness_fit",
+  "source": "https://2gis.kz/astana/firm/70000001064708109"
  },
  "astana:women spa": {
   "name": "Women Spa",
@@ -93352,6 +93382,22 @@
    "website"
   ]
  },
+ "karaganda:miniso kazakhstan": {
+  "name": "MINISO Kazakhstan",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T04:43:29+00:00",
+  "instagram": "minisokz",
+  "website": "http://miniso.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001033581558",
+  "avatar_checked_at": "2026-12-21T04:43:31+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "88d3cf8fb5f7957f.jpg",
+  "avatar_source": "website"
+ },
  "karaganda:miras center": {
   "name": "Miras Center",
   "city": "karaganda",
@@ -106342,6 +106388,15 @@
   "v": 3,
   "checked_at": "2026-10-29T08:44:59+00:00"
  },
+ "kyzylorda:менімен сөйле": {
+  "name": "Менімен Сөйле",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T04:43:29+00:00",
+  "instagram": "menimen.soile",
+  "source": "https://2gis.kz/kyzylorda/firm/70000001076577198"
+ },
  "kyzylorda:многопрофильная городская больница": {
   "name": "Многопрофильная городская больница",
   "city": "kyzylorda",
@@ -113716,6 +113771,13 @@
   "avatar": "94febbd8ce712cb8.jpg",
   "avatar_source": "telegram"
  },
+ "semey:bauyrsaq": {
+  "name": "Bauyrsaq",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T04:43:29+00:00"
+ },
  "semey:beeline тм": {
   "name": "Beeline, ТМ",
   "city": "semey",
@@ -116191,6 +116253,22 @@
   "v": 3,
   "checked_at": "2026-11-19T05:44:05+00:00"
  },
+ "semey:сейф ломбард": {
+  "name": "Сейф-ломбард",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T04:43:29+00:00",
+  "instagram": "seiflombard.kz",
+  "website": "http://seiflombard.kz/",
+  "source": "https://2gis.kz/semej/firm/70000001052346769",
+  "avatar_checked_at": "2026-12-21T04:43:31+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "f3ad579b77f8f14f.jpg",
+  "avatar_source": "website"
+ },
  "semey:семаз": {
   "name": "СемАз",
   "city": "semey",
@@ -118656,7 +118734,7 @@
   "instagram": "aqua.kursiy",
   "website": "https://kursiy.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001089988886",
-  "avatar_checked_at": "2026-12-14T04:42:50+00:00",
+  "avatar_checked_at": "2026-12-21T04:43:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -124276,6 +124354,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-12T12:43:39+00:00"
+ },
+ "taraz:danone тм": {
+  "name": "Danone, ТМ",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T04:43:29+00:00"
  },
  "taraz:daryn online": {
   "name": "Daryn.online",
@@ -133485,7 +133570,7 @@
   "checked_at": "2026-12-14T04:42:48+00:00",
   "website": "http://raiderspec.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721363191",
-  "avatar_checked_at": "2026-12-14T04:42:50+00:00",
+  "avatar_checked_at": "2026-12-21T04:43:31+00:00",
   "avatar_tried": [
    "website"
   ]

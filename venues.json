@@ -41960,6 +41960,13 @@
   "v": 3,
   "checked_at": "2026-12-03T12:45:43+00:00"
  },
+ "almaty:зал бойынша көмекші": {
+  "name": "ЗАЛ БОЙЫНША КӨМЕКШІ",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-21T19:41:52+00:00"
+ },
  "almaty:замена масла kz": {
   "name": "Замена масла.kz",
   "city": "almaty",
@@ -106639,7 +106646,7 @@
   "instagram": "kst_18_mektep_gimnaziya",
   "website": "http://ksg18.edu.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001035160117",
-  "avatar_checked_at": "2026-12-14T18:43:13+00:00",
+  "avatar_checked_at": "2026-12-21T19:41:53+00:00",
   "avatar_tried": [
    "website"
   ]

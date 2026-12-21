@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import { after, test } from "node:test";
 
-import { ACK_EVERY_MS, FORWARD_MARK, jobLine } from "../src/botchats.ts";
+import { ACK_EVERY_MS, AGENT_MARK, BOT_REPLY_WINDOW_MS, FORWARD_MARK, jobLine } from "../src/botchats.ts";
+import { newKeyPair, open, seal } from "../src/seal.ts";
 import { NOW, startServer, TOKEN, type TestServer } from "./helpers.ts";
 
 const KEY = "cd".repeat(32);
@@ -168,4 +169,120 @@ test("ответ работодателю из админки", async () => {
 test("строка вакансии в пересланном сообщении", () => {
   assert.equal(jobLine({ id: 3, title: "Повар", status: "approved", step: null, pro: 1, kind: "vacancy" }), "№3 «Повар», опубликована, Про");
   assert.equal(jobLine({ id: 4, title: null, status: "draft", step: "date", pro: 0, kind: "shift" }), "№4 (смена), черновик, остановился на вопросе «дата»");
+});
+
+test("ассистент отвечает работодателю в боте, если менеджер не ответил; Мирасу — копия под карточкой", async () => {
+  const t = await setup();
+  const agent = newKeyPair();
+  const inbox = () => t.s.call("POST", "/internal/business/inbox", { headers: internal, body: { key: agent.publicKey } });
+  const replies = (body: unknown, serverKey: string) =>
+    t.s.call("POST", "/internal/business/replies", { headers: internal, body: { box: seal(body, serverKey) } });
+  type Inbox = { chats: { conv: string; source: string; lang: string; jobs: string[]; messages: { from: string; kind?: string; text: string; buttons?: string }[] }[] };
+
+  // Анкета ушла на оплату, потом вопрос своими словами
+  const at = (sec: number) => new Date(NOW - 60_000 + sec * 1000).toISOString();
+  await t.log({
+    chats: [{
+      chat_id: EMPLOYER, name: "Айгуль", username: "aigul_sad", jobs: JOBS,
+      messages: [
+        { author: "employer", kind: "button", text: "💳 Оплатить 1 000 ₸", at: at(1) },
+        { author: "bot", kind: "text", text: "Переведите 1 000 ₸ на Kaspi +7 701 111 22 33", buttons: "✅ Я оплатил · 🧾 Нужен счёт на ТОО или ИП", at: at(2) },
+        { author: "employer", kind: "text", text: "А можно оплатить завтра? Мой номер 87015556677", at: at(3) },
+      ],
+    }],
+  });
+  await t.forward({ kind: "text", text: "А можно оплатить завтра? Мой номер 87015556677", message_id: 41 });
+  const card = t.sentTo(OWNER.id).at(-1)!;
+  assert.match(String(card.body.text), /ответит ассистент/);
+  const cardId = t.s.sent.indexOf(card) + 1;
+
+  const r = await inbox();
+  assert.equal(r.status, 200, r.text);
+  assert.equal(r.json.count, 1);
+  assert.equal(r.json.bot, 1);
+  assert.equal(r.json.whatsapp, 0);
+  assert.doesNotMatch(r.text, /Айгуль|aigul|7058|5556677/);
+  const letter = open<Inbox>(r.json.box, agent.privateKey);
+  const [conv] = letter.chats;
+  assert.match(conv!.conv, /^bot-\d+$/);
+  assert.equal(conv!.source, "bot");
+  assert.equal(conv!.lang, "ru");
+  assert.deepEqual(conv!.jobs, ["№59 «Воспитатель», черновик, остановился на вопросе «адрес»", "№58 «Воспитатель», ждёт оплаты"]);
+  assert.deepEqual(conv!.messages.map((m) => `${m.from}:${m.kind ?? "text"}`), ["client:button", "bot:text", "client:text"]);
+  assert.match(conv!.messages[1]!.text, /\[телефон\]/);
+  assert.equal(conv!.messages[1]!.buttons, "✅ Я оплатил · 🧾 Нужен счёт на ТОО или ИП");
+  assert.match(conv!.messages[2]!.text, /\[телефон\]/);
+  assert.doesNotMatch(JSON.stringify(letter), /Айгуль|aigul|5556677|701 111/);
+
+  const out = await replies({ replies: [{ conv: conv!.conv, text: "Да, вакансия подождёт: оплатите, когда удобно, и нажмите «Я оплатил»." }, { conv: "bot-999", text: "?" }] }, r.json.server_key);
+  assert.equal(out.status, 200, out.text);
+  assert.deepEqual(out.json.results.map((x: { status: string }) => x.status), ["sent", "skipped"]);
+  const delivered = t.sentTo(EMPLOYER).at(-1)!;
+  assert.equal(delivered.body.text, "Да, вакансия подождёт: оплатите, когда удобно, и нажмите «Я оплатил».\n\n🤖 Ответ ассистента vacante.kz");
+  // Мирасу копия ответом на карточку, и на копию тоже можно ответить
+  const copy = t.sentTo(OWNER.id).at(-1)!;
+  assert.ok(String(copy.body.text).startsWith(AGENT_MARK));
+  assert.match(String(copy.body.text), /Айгуль @aigul_sad[\s\S]*Да, вакансия подождёт/);
+  assert.equal((copy.body.reply_parameters as { message_id: number }).message_id, cardId);
+  const row = (await t.list()).chats[0];
+  assert.equal(row.waiting, false);
+  assert.equal(row.last.author, "assistant");
+  assert.equal((await inbox()).json.count, 0, "отвеченный разговор больше не приходит");
+  const dup = await replies({ replies: [{ conv: conv!.conv, text: "ещё" }] }, r.json.server_key);
+  assert.equal(dup.json.results[0].reason, "уже ответили");
+
+  const copyId = t.s.sent.indexOf(copy) + 1;
+  await t.tg({
+    message: { message_id: 950, from: { id: OWNER.id, first_name: "Vacante" }, chat: { id: OWNER.id, type: "private" }, text: "И ещё: счёт на ТОО тоже можно.", reply_to_message: { message_id: copyId, text: String(copy.body.text) } },
+  });
+  assert.equal(t.sentTo(EMPLOYER).at(-1)!.body.text, "💬 Менеджер vacante.kz:\n\nИ ещё: счёт на ТОО тоже можно.");
+
+  // Новое сообщение — снова в ящике; на казахском и ответ подписан по-казахски
+  t.tick(60_000);
+  await t.log({ chats: [{ chat_id: EMPLOYER, messages: [{ author: "employer", kind: "text", text: "Рахмет, ертең төлеймін", at: new Date(NOW + 60_000).toISOString() }] }] });
+  await t.forward({ kind: "text", text: "Рахмет, ертең төлеймін" });
+  const next = await inbox();
+  const conv2 = open<Inbox>(next.json.box, agent.privateKey).chats[0]!;
+  assert.equal(conv2.lang, "kk");
+  // Оставить Мирасу: до следующего сообщения не возвращается
+  assert.equal((await replies({ replies: [{ conv: conv2.conv, skip: true }] }, next.json.server_key)).json.results[0].status, "seen");
+  assert.equal((await inbox()).json.count, 0);
+  t.tick(60_000);
+  await t.forward({ kind: "text", text: "Сәлеметсіз бе?" });
+  const third = await inbox();
+  assert.equal(third.json.count, 1);
+  const conv3 = open<Inbox>(third.json.box, agent.privateKey).chats[0]!;
+  // Менеджер успел ответить раньше ассистента — ассистент не дублирует
+  await t.s.call("POST", `/admin/botchats/${row.id}/reply`, { headers: admin, body: { text: "Жауап" } });
+  assert.equal((await replies({ replies: [{ conv: conv3.conv, text: "Жауап 2" }] }, third.json.server_key)).json.results[0].reason, "уже ответили");
+
+  // Через трое суток без ответа разговор из ящика пропадает
+  await t.forward({ kind: "text", text: "Ау" });
+  assert.equal((await inbox()).json.count, 1);
+  t.tick(BOT_REPLY_WINDOW_MS + 60_000);
+  assert.equal((await inbox()).json.count, 0);
+});
+
+test("работодатель написал ещё, пока уходил ответ ассистента: новое сообщение остаётся в ящике", async () => {
+  const t = await setup();
+  const agent = newKeyPair();
+  const inbox = () => t.s.call("POST", "/internal/business/inbox", { headers: internal, body: { key: agent.publicKey } });
+  await t.forward({ kind: "text", text: "Как оплатить?" });
+  const r = await inbox();
+  const conv = open<{ chats: { conv: string }[] }>(r.json.box, agent.privateKey).chats[0]!.conv;
+  // Пока Telegram принимает ответ, бот пересылает новое сообщение работодателя
+  const bot = t.s.ctx().bot;
+  const call = bot.call.bind(bot);
+  bot.call = (async (method: string, body: Record<string, unknown>) => {
+    if (method === "sendMessage" && body.chat_id === EMPLOYER) {
+      bot.call = call;
+      t.tick(60_000);
+      await t.forward({ kind: "text", text: "И ещё вопрос" });
+    }
+    return call(method, body);
+  }) as typeof bot.call;
+  const out = await t.s.call("POST", "/internal/business/replies", { headers: internal, body: { box: seal({ replies: [{ conv, text: "По реквизитам на экране оплаты." }] }, r.json.server_key) } });
+  assert.equal(out.json.results[0].status, "sent");
+  assert.equal((await t.list()).chats[0].waiting, true);
+  assert.equal((await inbox()).json.count, 1);
 });

@@ -2564,6 +2564,13 @@ test("ответ @manager_vacante на пересланное сообщение
   const relayed = calls.filter((c) => c.method === "server" && c.url.endsWith("/internal/telegram"));
   assert.equal(relayed.length, 1);
   assert.equal(relayed[0].body.message.reply_to_message.message_id, 7);
+
+  // Ответ на копию ответа ассистента под карточкой — тоже серверу (AGENT_MARK в server/src/botchats.ts)
+  await post(env, { message: { message_id: 10, chat: { id: 500, type: "private" }, from: manager, text: "И ещё: счёт тоже можно",
+    reply_to_message: { message_id: 8, text: "🤖 Ассистент ответил работодателю\nАйгуль\n\nОплатите, когда удобно" } } });
+  const again = calls.filter((c) => c.method === "server" && c.url.endsWith("/internal/telegram"));
+  assert.equal(again.length, 2);
+  assert.equal(again[1].body.message.reply_to_message.message_id, 8);
 });
 
 test("что бот отправил сам (будильник), уходит с именем из вакансии и без разметки", async () => {

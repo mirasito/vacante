@@ -22983,6 +22983,13 @@
   "instagram": "koreansklad_kz",
   "source": "https://2gis.kz/almaty/firm/70000001105024046"
  },
+ "almaty:korpe kids": {
+  "name": "Korpe kids",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T18:43:02+00:00"
+ },
  "almaty:koton textile котон текстиль": {
   "name": "KOTON TEXTILE (КОТОН Текстиль)",
   "city": "almaty",
@@ -44969,7 +44976,7 @@
   "checked_at": "2026-11-16T15:43:44+00:00",
   "website": "https://mslab.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001089697585",
-  "avatar_checked_at": "2026-12-14T17:43:30+00:00",
+  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -46100,7 +46107,7 @@
   "checked_at": "2026-11-16T15:43:44+00:00",
   "website": "https://mediker.kz/",
   "source": "https://mediker.kz/en/public-private-partnership",
-  "avatar_checked_at": "2026-12-14T17:43:30+00:00",
+  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -58509,6 +58516,20 @@
   "avatar": "1f1086c717912a75.jpg",
   "avatar_source": "website"
  },
+ "astana:big dream lab": {
+  "name": "Big Dream Lab",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T18:43:02+00:00",
+  "instagram": "bigdreamlab",
+  "website": "https://bigdreamlab.kz/",
+  "source": "https://bigdreamlab.kz/",
+  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:big infinity group": {
   "name": "BIG INFINITY GROUP",
   "city": "astana",
@@ -59903,6 +59924,19 @@
   ],
   "avatar": "edb49a610aa41af1.jpg",
   "avatar_source": "website"
+ },
+ "astana:damuplus group": {
+  "name": "DamuPlus Group",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T18:43:02+00:00",
+  "website": "https://damuplus.kz/",
+  "source": "https://astanahub.com/account/v2/company/13415/profile/data/",
+  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:danial company": {
   "name": "Danial Company",
@@ -61630,6 +61664,13 @@
   "checked_at": "2026-12-20T06:44:12+00:00",
   "instagram": "geonline.kz",
   "source": "https://www.instagram.com/geonline.kz/"
+ },
+ "astana:germes consult": {
+  "name": "Germes Consult",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T18:43:02+00:00"
  },
  "astana:get education": {
   "name": "GET Education",
@@ -76064,7 +76105,7 @@
   "instagram": "shashlikoff_kz",
   "website": "http://www.shashlikoff.com/",
   "source": "https://2gis.kz/astana/firm/70000001046104600",
-  "avatar_checked_at": "2026-12-14T17:43:30+00:00",
+  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -85816,7 +85857,7 @@
   "instagram": "mardenproperty",
   "website": "http://marden.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018313008",
-  "avatar_checked_at": "2026-12-14T17:43:30+00:00",
+  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -91044,7 +91085,7 @@
   "checked_at": "2026-11-16T15:43:44+00:00",
   "website": "https://www.intertek.com/",
   "source": "https://2gis.kz/atyrau/firm/70000001037612741",
-  "avatar_checked_at": "2026-12-14T17:43:30+00:00",
+  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
   "avatar_tried": [
    "website"
   ]

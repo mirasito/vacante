@@ -6654,6 +6654,19 @@
   "instagram": "akvatoria.kz",
   "source": "https://2gis.kz/aktobe/firm/70000001034188732"
  },
+ "aktobe:акнм": {
+  "name": "ТОО АКНМ",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "website": "http://aknm.kz/",
+  "source": "https://2gis.kz/aktobe/firm/70000001032774963",
+  "avatar_checked_at": "2026-12-21T09:44:46+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "aktobe:актобе климат комфорт": {
   "name": "Актобе Климат Комфорт",
   "city": "aktobe",
@@ -8956,6 +8969,22 @@
   "checked_at": "2026-11-24T13:44:42+00:00",
   "instagram": "303_detailing_",
   "source": "https://2gis.kz/almaty/firm/70000001044147154"
+ },
+ "almaty:35 health clubs": {
+  "name": "35 Health Clubs",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "35minut.kz",
+  "website": "http://35minut.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001094246882",
+  "avatar_checked_at": "2026-12-21T09:44:46+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "4fb343a04ce9bd63.jpg",
+  "avatar_source": "website"
  },
  "almaty:35 health clubs kazakhstan": {
   "name": "35 HEALTH CLUBS KAZAKHSTAN",
@@ -21623,6 +21652,15 @@
   "avatar": "1254b43fb1b59fad.jpg",
   "avatar_source": "website"
  },
+ "almaty:joya diamonds": {
+  "name": "JOYA Diamonds",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "joya_diamonds",
+  "source": "https://2gis.kz/almaty/firm/70000001119838841"
+ },
  "almaty:joyzz company": {
   "name": "Joyzz company",
   "city": "almaty",
@@ -27292,6 +27330,13 @@
   "avatar_tried": [
    "telegram"
   ]
+ },
+ "almaty:pakim": {
+  "name": "PAKIM",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00"
  },
  "almaty:palme school inc": {
   "name": "Palme School inc",
@@ -33309,6 +33354,13 @@
   "checked_at": "2026-10-30T22:43:08+00:00",
   "instagram": "uchina.kz",
   "source": "https://2gis.kz/almaty/firm/70000001097172803"
+ },
+ "almaty:udoma mart": {
+  "name": "Udoma mart",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00"
  },
  "almaty:uiren": {
   "name": "Uiren",
@@ -57615,6 +57667,15 @@
   "v": 3,
   "checked_at": "2026-11-12T00:43:53+00:00"
  },
+ "astana:baby school": {
+  "name": "Baby School",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "baby_school_astana",
+  "source": "https://2gis.kz/astana/firm/70000001080665280"
+ },
  "astana:bacademy": {
   "name": "BAcademy",
   "city": "astana",
@@ -58895,6 +58956,22 @@
   "checked_at": "2026-12-18T07:44:21+00:00",
   "instagram": "chicken_fish_astana",
   "source": "https://2gis.kz/astana/firm/70000001046968785"
+ },
+ "astana:chickenem": {
+  "name": "ChickenEm",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "chickenem.kz",
+  "website": "http://chickenem.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001045633495",
+  "avatar_checked_at": "2026-12-21T09:44:46+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "0f1c30806f7b62d7.jpg",
+  "avatar_source": "website"
  },
  "astana:chinar": {
   "name": "CHINAR",
@@ -61660,6 +61737,21 @@
   "v": 3,
   "checked_at": "2026-11-10T18:43:51+00:00"
  },
+ "astana:greenleaf": {
+  "name": "Greenleaf",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "telegram": "greenleaf_astana",
+  "source": "https://2gis.kz/astana/firm/70000001082553168",
+  "avatar_checked_at": "2026-12-21T09:44:46+00:00",
+  "avatar_tried": [
+   "telegram"
+  ],
+  "avatar": "a80740dc96f12fd5.jpg",
+  "avatar_source": "telegram"
+ },
  "astana:greenstan": {
   "name": "GREENSTAN",
   "city": "astana",
@@ -62622,6 +62714,15 @@
   "instagram": "instaxmini.qz",
   "source": "https://www.instagram.com/instaxmini.qz/"
  },
+ "astana:instyle zh2": {
+  "name": "Instyle ZH2",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "instyle.zh2",
+  "source": "https://2gis.kz/astana/firm/70000001032452316"
+ },
  "astana:intechsol": {
   "name": "InTechSol",
   "city": "astana",
@@ -63134,6 +63235,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-03T16:43:56+00:00"
+ },
+ "astana:jenil ipoteka": {
+  "name": "JENIL IPOTEKA",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "jenil_ipoteka_astana",
+  "website": "http://jenilipoteka.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001095669658",
+  "avatar_checked_at": "2026-12-21T09:44:46+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:jfood kazakhstan": {
   "name": "JFOOD KAZAKHSTAN",
@@ -65396,6 +65511,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-05T08:43:28+00:00"
+ },
+ "astana:mizon": {
+  "name": "MIZON",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "mizon_official_nur",
+  "source": "https://2gis.kz/astana/firm/70000001045158624"
  },
  "astana:mk alba": {
   "name": "MK ALBA",
@@ -68051,6 +68175,15 @@
   "instagram": "re_start.astana",
   "source": "https://2gis.kz/astana/firm/70000001053408741"
  },
+ "astana:real8": {
+  "name": "REAL8",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "real8boutique_astana",
+  "source": "https://2gis.kz/astana/firm/70000001100165366"
+ },
  "astana:rec a": {
   "name": "REC-A",
   "city": "astana",
@@ -68677,6 +68810,15 @@
   "v": 3,
   "checked_at": "2026-12-04T21:41:55+00:00"
  },
+ "astana:sarmat": {
+  "name": "SARMAT",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "sarmat_cyberspace",
+  "source": "https://2gis.kz/astana/firm/70000001115593929"
+ },
  "astana:sarmat cyberspace": {
   "name": "SARMAT CYBERSPACE",
   "city": "astana",
@@ -69016,6 +69158,15 @@
   "checked_at": "2026-10-31T05:43:11+00:00",
   "instagram": "shejire_astana",
   "source": "https://2gis.kz/astana/firm/70000001118760535"
+ },
+ "astana:shelby pub": {
+  "name": "Shelby pub",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "shelby_pub_ast",
+  "source": "https://2gis.kz/astana/firm/70000001094080999"
  },
  "astana:shelter 33": {
   "name": "Shelter 33",
@@ -69944,6 +70095,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-15T11:56:07+00:00"
+ },
+ "astana:tap taza": {
+  "name": "Tap-taza",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "tap_taza_ast1na",
+  "source": "https://2gis.kz/astana/firm/70000001115621911"
  },
  "astana:taptatti retail": {
   "name": "TapTatti Retail",
@@ -71181,6 +71341,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T00:43:30+00:00"
+ },
+ "astana:vitara food": {
+  "name": "VITARA FOOD",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00"
  },
  "astana:vivid auto kazakhstan": {
   "name": "Vivid Auto Kazakhstan",
@@ -91341,6 +91508,15 @@
    "website"
   ]
  },
+ "atyrau:тенгри": {
+  "name": "Тенгри",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00",
+  "instagram": "hotel_tengri",
+  "source": "https://2gis.kz/atyrau/firm/70000001035101138"
+ },
  "atyrau:техноgrad": {
   "name": "техноgrad",
   "city": "atyrau",
@@ -109389,6 +109565,13 @@
   "instagram": "ideal_servis.pv",
   "source": "https://2gis.kz/pavlodar/firm/70000001043560012"
  },
+ "pavlodar:иженерно строительная компания": {
+  "name": "Иженерно строительная компания",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00"
+ },
  "pavlodar:имикор сибирь": {
   "name": "ИМИКОР - Сибирь",
   "city": "pavlodar",
@@ -116980,6 +117163,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-12T15:44:25+00:00"
+ },
+ "semey:стоматология": {
+  "name": "стоматология",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-21T09:44:44+00:00"
  },
  "semey:стройгруппрк": {
   "name": "СтройГруппРК",

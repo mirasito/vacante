@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       model:
-        description: "Модель whisper.cpp (пусто — как на сервере по памяти, например small-q5_1)"
+        description: "Модель whisper.cpp (пусто — как на сервере по памяти; например base или large-v3-turbo-q5_0)"
         default: ""
 
 permissions:
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Последние версии whisper.cpp
-        run: git ls-remote --tags https://github.com/ggml-org/whisper.cpp 'v1.*' | tail -n 8
+        run: git ls-remote --tags https://github.com/ggml-org/whisper.cpp | grep -v '\^{}' | sort -V -k 2 | tail -n 3
 
       - name: Сборка и модель (server/deploy/whisper.sh)
         run: |

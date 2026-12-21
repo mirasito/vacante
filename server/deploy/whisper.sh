@@ -5,19 +5,20 @@
 # Тот же скрипт запускает workflow «Голосовые» на проверке PR (WHISPER_DIR — своя папка).
 #
 # Модель выбирается по памяти сервера: large-v3-turbo-q5_0 (понимает русский и казахский заметно лучше,
-# ей нужно около 1 ГБ памяти) или small-q5_1 на сервере меньше 2 ГБ. Задать вручную: WHISPER_MODEL=…
+# ей нужно около 1 ГБ памяти) или base на сервере меньше 2 ГБ. Задать вручную: WHISPER_MODEL=… (любая модель
+# из таблицы models/README.md whisper.cpp)
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
 
 PREFIX=${WHISPER_DIR:-/opt/whisper}
 # whisper.cpp: тег и его коммит. git сверяет всё содержимое по коммиту, поэтому подменить код нельзя
-WHISPER_TAG=v1.8.2
-WHISPER_COMMIT=0000000000000000000000000000000000000000
+WHISPER_TAG=v1.9.6
+WHISPER_COMMIT=96ec4d9823e9d0211944172da35f9f29134af990
 WHISPER_REPO=https://github.com/ggml-org/whisper.cpp
 # Модели whisper.cpp: SHA-1 каждой сверяем с таблицей в models/README.md того же коммита
 MODELS_URL=https://huggingface.co/ggerganov/whisper.cpp/resolve/main
 # Silero VAD: находит в записи речь; без него whisper на тишине и шуме «слышит» титры из видео
-VAD_URL=https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v5.1.2.bin
+VAD_URL=https://huggingface.co/ggml-org/whisper-vad/resolve/main/ggml-silero-v6.2.0.bin
 VAD_SHA256=0000000000000000000000000000000000000000000000000000000000000000
 
 mem_mb=$(awk '/^MemTotal:/ { print int($2 / 1024) }' /proc/meminfo)
@@ -26,7 +27,7 @@ if [ -n "${WHISPER_MODEL:-}" ]; then
 elif [ "$mem_mb" -ge 1800 ]; then
   model=large-v3-turbo-q5_0
 else
-  model=small-q5_1
+  model=base
 fi
 echo "Сервер: память $mem_mb МБ, ядер $(nproc), свободно на диске $(df -BM --output=avail / | tail -n 1 | tr -d ' '). Модель: $model"
 

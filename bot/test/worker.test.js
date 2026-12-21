@@ -2567,6 +2567,11 @@ test("голосовое работодателя: менеджеру перес
   assert.equal(f.body.kind, "voice");
   const voice = logged(calls).flatMap((c) => c.messages).find((m) => m.kind === "voice");
   assert.deepEqual(voice.file, { id: "voice-1", seconds: 12 });
+  // Кружок тоже расшифровываем: в нём говорят
+  await post(env, { message: { message_id: 41, chat: { id: 5813, type: "private" }, from: employer, date: 2, video_note: { file_id: "note-1", duration: 7, length: 240 } } });
+  await settle();
+  const note = logged(calls).flatMap((c) => c.messages).find((m) => m.kind === "video_note");
+  assert.deepEqual(note.file, { id: "note-1", seconds: 7 });
   // У текста file нет
   assert.ok(logged(calls).flatMap((c) => c.messages).filter((m) => m.kind === "text").every((m) => !("file" in m)));
 });

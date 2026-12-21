@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { contentOf, MESSAGE_EDIT, normalizePhone, parse, phoneOfJid, quotaSpent, REVOKE, typingMs, voiceMedia } from "../src/messages.ts";
+import { contentOf, MESSAGE_EDIT, normalizePhone, parse, phoneOfJid, quotaSpent, REVOKE, typingMs, voiceMedia, voiceSeconds } from "../src/messages.ts";
 
 test("номер берём только из JID личного чата с номером", () => {
   assert.equal(phoneOfJid("77011234567@s.whatsapp.net"), "77011234567");
@@ -60,5 +60,9 @@ test("голосовое, аудио и кружок до пяти минут у
   assert.equal(voiceMedia({ audioMessage: { ptt: true, seconds: 301 } }), null);
   assert.equal(voiceMedia({ conversation: "Алло" }), null);
   assert.equal(voiceMedia({ imageMessage: { caption: "чек" } }), null);
+  // Длину сервер получает и у слишком длинных: такие он сразу помечает «длиннее пяти минут»
+  assert.equal(voiceSeconds({ audioMessage: { ptt: true, seconds: 301 } }), 301);
+  assert.equal(voiceSeconds({ audioMessage: { ptt: true } }), null);
+  assert.equal(voiceSeconds({ conversation: "Алло" }), null);
   assert.equal(voiceMedia(null), null);
 });

@@ -26,6 +26,8 @@ export const MAX_BYTES = 16 * 1024 * 1024;
 export const HOLD_MS = 30 * 60_000;
 /** Сколько ждём итог от службы, прежде чем считать задание неудачным. */
 export const EXPIRE_MS = 2 * 3_600_000;
+/** Сколько ждём запись голосового от службы WhatsApp после самого сообщения (обычно приходит за секунды). */
+export const AUDIO_WAIT_MS = 10 * 60_000;
 /** Повторы скачивания из Telegram и пауза между ними. */
 const DOWNLOAD_TRIES = 3;
 const RETRY_MS = 60_000;
@@ -166,9 +168,30 @@ export function createVoice(ctx: Ctx) {
       if (job) ctx.background(download(job));
     },
 
-    /** Голосовое, которое уже скачала служба WhatsApp. */
+    /**
+     * Голосовое WhatsApp пришло, запись служба пришлёт следом (fromBytes). Задание заводим сразу, чтобы разговор
+     * не ушёл ассистенту в промежутке, пока запись качается; не пришла за AUDIO_WAIT_MS — отпускаем без неё.
+     */
+    expect(input: VoiceInput) {
+      add(input, null);
+    },
+
+    /** Голосовое, которое уже скачала служба WhatsApp (задание могло быть заведено раньше через expect). */
     fromBytes(input: VoiceInput & { bytes: Buffer }) {
       if (!input.bytes.length || input.bytes.length > MAX_BYTES) return;
+      const waiting = db.prepare("SELECT * FROM voice_jobs WHERE source = ? AND message_ref = ? AND status = 'new' AND file_id IS NULL")
+        .get(input.source, input.messageRef) as JobRow | undefined;
+      if (waiting) {
+        const secs = seconds(input.seconds);
+        if (secs !== null && secs > MAX_SECONDS) {
+          db.prepare("UPDATE voice_jobs SET seconds = ?, status = 'skipped', error = 'длиннее пяти минут', updated_at = ? WHERE id = ?")
+            .run(secs, iso(ctx.now()), waiting.id);
+          return;
+        }
+        if (secs !== null) db.prepare("UPDATE voice_jobs SET seconds = ? WHERE id = ?").run(secs, waiting.id);
+        spool(waiting, input.bytes);
+        return;
+      }
       const job = add(input, null);
       if (job) spool(job, input.bytes);
     },
@@ -200,6 +223,9 @@ export function createVoice(ctx: Ctx) {
         "SELECT * FROM voice_jobs WHERE status = 'new' AND file_id IS NOT NULL AND updated_at < ? ORDER BY id LIMIT 5",
       ).all(iso(now - RETRY_MS)) as unknown as JobRow[];
       for (const job of retry) await download(job);
+      // Запись из WhatsApp так и не пришла (служба не скачала): разговор больше не держим
+      db.prepare("UPDATE voice_jobs SET status = 'failed', error = 'запись не пришла', updated_at = ? WHERE source = 'wa' AND status = 'new' AND file_id IS NULL AND created_at < ?")
+        .run(iso(now), iso(now - AUDIO_WAIT_MS));
       const stale = db.prepare("SELECT id FROM voice_jobs WHERE status IN ('new', 'queued') AND created_at < ?")
         .all(iso(now - EXPIRE_MS)) as { id: number }[];
       for (const { id } of stale) {

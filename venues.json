@@ -6028,6 +6028,13 @@
   "avatar": "8a2651f9ee5f567e.jpg",
   "avatar_source": "website"
  },
+ "aktobe:nomad": {
+  "name": "NOMAD",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T17:42:23+00:00"
+ },
  "aktobe:nomad autotechnologies": {
   "name": "Nomad Autotechnologies",
   "city": "aktobe",
@@ -6192,7 +6199,7 @@
   "checked_at": "2026-12-14T16:43:36+00:00",
   "website": "https://ramazan.kz/",
   "source": "https://2gis.kz/aktobe/firm/70000001032896287",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -6655,7 +6662,7 @@
   "checked_at": "2026-11-16T14:45:00+00:00",
   "website": "http://adjip.kz/",
   "source": "https://2gis.kz/aktobe/firm/70000001054385428",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -9433,7 +9440,7 @@
   "checked_at": "2026-12-14T16:43:36+00:00",
   "website": "https://adal.kz/",
   "source": "https://hh.kz/employer/2353709",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -30396,7 +30403,7 @@
   "instagram": "sensata.kz",
   "website": "https://sensata.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001052958565",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -31499,7 +31506,7 @@
   "instagram": "sport_trade.kz",
   "website": "http://www.sporttrade.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001104877522",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -32588,7 +32595,7 @@
   "checked_at": "2026-11-09T14:44:20+00:00",
   "website": "https://teltonika-iot-group.com/",
   "source": "https://2gis.kz/almaty/firm/70000001060131866",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -34738,7 +34745,7 @@
   "telegram": "itoskz",
   "website": "http://www.itos.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000972666",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -45307,7 +45314,7 @@
   "instagram": "alidi.kazakhstan",
   "website": "http://alidi.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001030531973",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -54089,7 +54096,7 @@
   "instagram": "chiisto_himchistka",
   "website": "http://chiisto.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001081821195",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -65283,7 +65290,7 @@
   "instagram": "mansurcafe",
   "website": "http://mansurcafe.kz/",
   "source": "https://2gis.kz/astana/firm/70000001117785978",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -67962,7 +67969,7 @@
   "instagram": "psmaster.astana",
   "website": "https://taplink.cc/psmaster",
   "source": "https://2gis.kz/astana/firm/70000001092445970",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -68735,7 +68742,7 @@
   "instagram": "rg_gold",
   "website": "https://rggold.kz/",
   "source": "https://2gis.kz/astana/firm/70000001059955085",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -85078,7 +85085,7 @@
   "instagram": "hiltonastana",
   "website": "https://www3.hilton.com/en/hotels/kazakhstan/hilton-astana-TSEKAHI/",
   "source": "https://2gis.kz/astana/firm/70000001028852337",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -90189,7 +90196,7 @@
   "instagram": "wdc.kz",
   "website": "https://wdc.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001045694124",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -92261,7 +92268,7 @@
   "instagram": "tsunamiatyrau",
   "website": "http://www.tsunami-atyrau.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001035006617",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -96626,7 +96633,7 @@
   "checked_at": "2026-12-07T16:43:15+00:00",
   "website": "http://diakit.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001025700260",
-  "avatar_checked_at": "2026-12-14T16:43:37+00:00",
+  "avatar_checked_at": "2026-12-21T17:42:25+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -109105,6 +109112,15 @@
    "website"
   ]
  },
+ "pavlodar:poliklinika 1": {
+  "name": "Poliklinika №1",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-21T17:42:23+00:00",
+  "instagram": "pol1_pvl",
+  "source": "https://2gis.kz/pavlodar/firm/70000001018654385"
+ },
  "pavlodar:prima distribution": {
   "name": "Prima Distribution",
   "city": "pavlodar",
@@ -109952,6 +109968,13 @@
   "checked_at": "2026-12-02T20:44:31+00:00",
   "instagram": "dk_estay_pvl",
   "source": "https://2gis.kz/pavlodar/firm/70000001018647924"
+ },
+ "pavlodar:демьян пв": {
+  "name": "Демьян ПВ",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-21T17:42:23+00:00"
  },
  "pavlodar:деп": {
   "name": "ДЕП",

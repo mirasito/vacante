@@ -17181,6 +17181,13 @@
   "v": 3,
   "checked_at": "2026-11-16T08:44:36+00:00"
  },
+ "almaty:empire": {
+  "name": "Empire",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T05:44:25+00:00"
+ },
  "almaty:empire manufacturing kazakhstan": {
   "name": "Empire Manufacturing Kazakhstan",
   "city": "almaty",
@@ -22909,6 +22916,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-13T11:44:09+00:00"
+ },
+ "almaty:kmg water industry": {
+  "name": "KMG Water Industry",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T05:44:25+00:00",
+  "instagram": "kmgwi.kz",
+  "website": "http://kmgwi.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001088061063",
+  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:kms invest": {
   "name": "KMS invest",
@@ -32051,7 +32072,7 @@
   "checked_at": "2026-12-15T05:43:29+00:00",
   "website": "https://sutochno24.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110213654",
-  "avatar_checked_at": "2026-12-15T05:43:30+00:00",
+  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -34964,6 +34985,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T11:44:26+00:00"
+ },
+ "almaty:yourhome": {
+  "name": "Yourhome",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T05:44:25+00:00",
+  "instagram": "yourhome.almaty",
+  "website": "http://yhome.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001080425051",
+  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:ys global holding": {
   "name": "YS GLOBAL HOLDING",
@@ -47226,6 +47261,20 @@
    "website"
   ]
  },
+ "almaty:мфо swiss capital свисс капитал": {
+  "name": "МФО Swiss Capital (Свисс Капитал)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T05:44:25+00:00",
+  "instagram": "swisscapital.kz",
+  "website": "http://swisscapital.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001086801314",
+  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:мфо деньги говорят": {
   "name": "МФО Деньги говорят",
   "city": "almaty",
@@ -56647,7 +56696,7 @@
   "instagram": "alinagroup.careers",
   "website": "https://alina.kz/",
   "source": "https://2gis.kz/astana/firm/70000001033620890",
-  "avatar_checked_at": "2026-12-15T05:43:30+00:00",
+  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -67455,6 +67504,13 @@
   "v": 3,
   "checked_at": "2026-11-19T04:42:45+00:00"
  },
+ "astana:patents talgo": {
+  "name": "patents talgo",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T05:44:25+00:00"
+ },
  "astana:peak ast": {
   "name": "PEAK AST",
   "city": "astana",
@@ -67530,6 +67586,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T00:43:30+00:00"
+ },
+ "astana:petroretail": {
+  "name": "PetroRetail",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T05:44:25+00:00",
+  "instagram": "azs_qazaq_oil",
+  "website": "https://qazaqoil.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001019546485",
+  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "2fb364a0ac67a718.jpg",
+  "avatar_source": "website"
  },
  "astana:phaeton kz": {
   "name": "Phaeton.KZ",
@@ -94099,6 +94171,22 @@
   "v": 3,
   "checked_at": "2026-10-31T00:43:30+00:00"
  },
+ "karaganda:jana post": {
+  "name": "Jana Post",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T05:44:25+00:00",
+  "instagram": "janapost.kazakhstan",
+  "website": "https://www.janapost.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001087848493",
+  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "cc6a14010bfce274.jpg",
+  "avatar_source": "website"
+ },
  "karaganda:jet logistic": {
   "name": "Jet Logistic",
   "city": "karaganda",
@@ -103328,6 +103416,13 @@
   "instagram": "vizavicompany",
   "source": "https://2gis.kz/kostanaj/firm/70000001045321587"
  },
+ "kostanay:vizit": {
+  "name": "Vizit",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T05:44:25+00:00"
+ },
  "kostanay:vzboilers": {
   "name": "VZboilers",
   "city": "kostanay",
@@ -104832,6 +104927,22 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kostanay:костанайский завод сельскохозяйственного оборудования агний": {
+  "name": "Костанайский завод сельскохозяйственного оборудования «Агний»",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T05:44:25+00:00",
+  "instagram": "agniykost",
+  "website": "http://agniy.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001036523917",
+  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "aac6f6cfc17c37df.jpg",
+  "avatar_source": "website"
  },
  "kostanay:костанайский мелькомбинат": {
   "name": "Костанайский мелькомбинат",
@@ -109204,6 +109315,19 @@
   "v": 3,
   "checked_at": "2026-10-30T17:43:02+00:00"
  },
+ "pavlodar:ozon": {
+  "name": "Ozon",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T05:44:25+00:00",
+  "website": "https://ozon.kz/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001100199188",
+  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "pavlodar:ozon обязанности": {
   "name": "Ozon Обязанности",
   "city": "pavlodar",
@@ -112345,6 +112469,13 @@
   "checked_at": "2026-12-03T06:45:33+00:00",
   "instagram": "pavlodar_8_balabaqshasy",
   "source": "https://2gis.kz/pavlodar/firm/70000001018637422"
+ },
+ "pavlodar:яценко о и": {
+  "name": "Яценко О.И",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-22T05:44:25+00:00"
  },
  "pavlodar:қоғамдық келісім": {
   "name": "Қоғамдық келісім",

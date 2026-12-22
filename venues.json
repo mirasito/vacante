@@ -99586,7 +99586,7 @@
   "checked_at": "2026-12-15T03:42:01+00:00",
   "website": "https://shubarkolpremium.kz/",
   "source": "https://kase.kz/ru/issuers/SHUP/",
-  "avatar_checked_at": "2026-12-15T03:42:01+00:00",
+  "avatar_checked_at": "2026-12-22T03:42:06+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -119495,6 +119495,13 @@
   "v": 3,
   "checked_at": "2026-10-29T12:47:32+00:00"
  },
+ "shymkent:east motors еаст моторс": {
+  "name": "East motors (Еаст моторс)",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T03:42:05+00:00"
+ },
  "shymkent:eco group kazakhstan эко групп казахстан": {
   "name": "ECO GROUP KAZAKHSTAN (ЭКО ГРУПП КАЗАХСТАН)",
   "city": "shymkent",
@@ -136137,6 +136144,15 @@
   "checked_at": "2026-11-08T16:46:43+00:00",
   "instagram": "amilcompany",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721318645"
+ },
+ "ust-kamenogorsk:эмиль фабрика мороженого": {
+  "name": "Эмиль Фабрика мороженого",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T03:42:05+00:00",
+  "instagram": "emil_icecream_factory",
+  "source": "https://www.instagram.com/emil_icecream_factory/"
  },
  "ust-kamenogorsk:эмити интернешнл": {
   "name": "ЭМИТИ Интернешнл",

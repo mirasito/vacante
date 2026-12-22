@@ -117,6 +117,18 @@ def test_compose_has_links_and_stop_word_and_varies():
         assert re.search(r"«Позвонить» — 2 раза", t)
 
 
+def test_clicks_line_pronoun_agrees_with_number_of_vacancies():
+    one = candidates(export(vacancy("rabota4astana-1")))[0]
+    two = candidates(export(vacancy("rabota4astana-1"), vacancy("rabota4astana-2", title="Официант")))[0]
+    seen = set()
+    for seed in range(40):
+        t1 = compose(one, random.Random(seed), {"astana": "vacanteastana"})
+        t2 = compose(two, random.Random(seed), {"astana": "vacanteastana"})
+        assert "на ним" not in t2 and "на них" not in t1 and "по ним" not in t1.lower()
+        seen |= {p for p in ("нажали на них", "по ним", "нажали на ней", "по ней") if p in (t1 + t2).lower()}
+    assert seen == {"нажали на них", "по ним", "нажали на ней", "по ней"}
+
+
 def test_times():
     assert [times(n) for n in (1, 2, 5, 12, 22)] == ["1 раз", "2 раза", "5 раз", "12 раз", "22 раза"]
 

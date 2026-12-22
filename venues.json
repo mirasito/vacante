@@ -66134,6 +66134,15 @@
    "website"
   ]
  },
+ "astana:mastersat": {
+  "name": "MasterSAT",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T19:42:14+00:00",
+  "instagram": "master.education",
+  "source": "https://hh.kz/employer/10954167"
+ },
  "astana:mauretti": {
   "name": "Mauretti",
   "city": "astana",

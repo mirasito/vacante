@@ -25050,6 +25050,13 @@
   "v": 3,
   "checked_at": "2026-11-16T16:44:05+00:00"
  },
+ "almaty:md studio": {
+  "name": "MD Studio",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T14:42:46+00:00"
+ },
  "almaty:mdent plus клиника dental club": {
   "name": "MDent Plus (Клиника Dental Club)",
   "city": "almaty",
@@ -36369,6 +36376,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-30T14:43:39+00:00"
+ },
+ "almaty:адильахунова": {
+  "name": "Адильахунова",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-22T14:42:46+00:00"
  },
  "almaty:адлгереев санат": {
   "name": "Адлгереев Санат",
@@ -64306,6 +64320,13 @@
   "avatar": "633c821fa7a1925e.jpg",
   "avatar_source": "website"
  },
+ "astana:js qazaqstan": {
+  "name": "JS Qazaqstan",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T14:42:46+00:00"
+ },
  "astana:js алматы": {
   "name": "JS Алматы",
   "city": "astana",
@@ -90552,6 +90573,13 @@
   "avatar": "c05f5414278df15f.jpg",
   "avatar_source": "website"
  },
+ "atyrau:qiwi": {
+  "name": "Qiwi",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T14:42:46+00:00"
+ },
  "atyrau:qsr тм burger king": {
   "name": "“QSR” ,ТМ BURGER KING",
   "city": "atyrau",
@@ -113069,6 +113097,13 @@
   "v": 3,
   "checked_at": "2026-11-06T21:44:54+00:00"
  },
+ "pavlodar:транспортная фирма таксомотор": {
+  "name": "транспортная фирма Таксомотор",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T14:42:46+00:00"
+ },
  "pavlodar:транстелеком": {
   "name": "Транстелеком",
   "city": "pavlodar",
@@ -113372,6 +113407,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-01T14:43:35+00:00"
+ },
+ "pavlodar:юсифов арис гусейн оглы": {
+  "name": "ИП ЮСИФОВ АРИС ГУСЕЙН ОГЛЫ",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-22T14:42:46+00:00"
  },
  "pavlodar:яндекс еда": {
   "name": "Яндекс.Еда",
@@ -119256,6 +119298,13 @@
   "checked_at": "2026-12-02T19:44:48+00:00",
   "instagram": "foodmaster_kz",
   "source": "https://2gis.kz/semej/firm/70000001093078135"
+ },
+ "semey:хайдарова нуржанат": {
+  "name": "ИП ХАЙДАРОВА НУРЖАНАТ",
+  "city": "semey",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-22T14:42:46+00:00"
  },
  "semey:халва": {
   "name": "ХАЛВА",

@@ -4063,6 +4063,20 @@
   "v": 3,
   "checked_at": "2026-11-12T10:43:50+00:00"
  },
+ "aktau:типография golden print": {
+  "name": "типография GOLDEN Print",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00",
+  "instagram": "aktaugoldenprint",
+  "website": "http://goldenprint.kz/",
+  "source": "https://2gis.kz/aktau/firm/70000001028892871",
+  "avatar_checked_at": "2026-12-22T07:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "aktau:тм меломан home video": {
   "name": "ТМ Меломан Home Video",
   "city": "aktau",
@@ -5287,6 +5301,20 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-09T05:44:45+00:00"
+ },
+ "aktobe:epcm construction": {
+  "name": "EPCM Construction",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00",
+  "instagram": "epsm.construction",
+  "website": "http://epcm.kz/",
+  "source": "https://2gis.kz/aktobe/firm/70000001096565263",
+  "avatar_checked_at": "2026-12-22T07:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "aktobe:erg kazakhstan": {
   "name": "ERG Kazakhstan",
@@ -7125,6 +7153,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T21:44:54+00:00"
+ },
+ "aktobe:бутик в торговом центре алия": {
+  "name": "бутик в торговом центре Алия",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00"
  },
  "aktobe:бэст прайс казахстан": {
   "name": "Бэст Прайс Казахстан",
@@ -18396,6 +18431,13 @@
   "v": 3,
   "checked_at": "2026-12-13T09:42:21+00:00"
  },
+ "almaty:fmcg group": {
+  "name": "FMCG group",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00"
+ },
  "almaty:food republic": {
   "name": "Food Republic",
   "city": "almaty",
@@ -20601,6 +20643,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T05:43:22+00:00"
+ },
+ "almaty:ibray": {
+  "name": "IBRAY",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00"
  },
  "almaty:ic line тоо": {
   "name": "IC Line, ТОО",
@@ -34191,6 +34240,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-17T18:43:40+00:00"
+ },
+ "almaty:vf services kazakhstan llp виэф сервисис казахстан ллпи": {
+  "name": "VF SERVICES (KAZAKHSTAN) LLP (ВИЭФ СЕРВИСИС (КАЗАХСТАН) ЛЛПИ)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00",
+  "website": "https://visa.vfsglobal.com/kaz/en/ita",
+  "source": "https://2gis.kz/almaty/firm/70000001098325395",
+  "avatar_checked_at": "2026-12-22T07:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:viar company": {
   "name": "VIAR-company",
@@ -82317,6 +82379,22 @@
   "v": 3,
   "checked_at": "2026-10-31T06:44:38+00:00"
  },
+ "astana:пекарня 5 kz": {
+  "name": "Пекарня №5 KZ",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00",
+  "instagram": "pekarnya_n5",
+  "website": "https://taplink.cc/pekarnya5",
+  "source": "https://2gis.kz/pavlodar/firm/70000001051327421",
+  "avatar_checked_at": "2026-12-22T07:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "0f7318c7f8358f98.jpg",
+  "avatar_source": "website"
+ },
  "astana:пекин палас": {
   "name": "Пекин Палас",
   "city": "astana",
@@ -88818,6 +88896,15 @@
   "checked_at": "2026-12-03T07:44:48+00:00",
   "instagram": "baby_city_atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001035339277"
+ },
+ "atyrau:babyroom06": {
+  "name": "Babyroom06",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00",
+  "instagram": "babyroom_atyrau_",
+  "source": "https://2gis.kz/atyrau/firm/70000001034738235"
  },
  "atyrau:bakerist": {
   "name": "Bakerist",
@@ -111434,6 +111521,13 @@
    "website"
   ]
  },
+ "pavlodar:павлодарский тепличный комплекс": {
+  "name": "Павлодарский Тепличный Комплекс",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00"
+ },
  "pavlodar:павлодартурист": {
   "name": "Павлодартурист",
   "city": "pavlodar",
@@ -120232,6 +120326,20 @@
   "v": 3,
   "checked_at": "2026-11-07T06:43:49+00:00"
  },
+ "shymkent:hartmann kazakhstan": {
+  "name": "Hartmann Kazakhstan",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00",
+  "instagram": "hartmann.kz",
+  "website": "http://hartmann.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001032680794",
+  "avatar_checked_at": "2026-12-22T07:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "shymkent:hd project": {
   "name": "HD Project",
   "city": "shymkent",
@@ -126976,7 +127084,7 @@
   "instagram": "alidi.kazakhstan",
   "website": "http://alidi.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001030531973",
-  "avatar_checked_at": "2026-12-15T06:44:42+00:00",
+  "avatar_checked_at": "2026-12-22T07:44:16+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -127439,6 +127547,22 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-02T10:44:27+00:00"
+ },
+ "taraz:климатика": {
+  "name": "КЛИМАТИКА",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00",
+  "instagram": "climatica.kz",
+  "website": "http://www.climatica.kz/",
+  "source": "https://2gis.kz/taraz/firm/70000001053821363",
+  "avatar_checked_at": "2026-12-22T07:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "40dd7bce4da86116.jpg",
+  "avatar_source": "website"
  },
  "taraz:кнауф гипс тараз": {
   "name": "Кнауф Гипс Тараз",
@@ -130130,6 +130254,20 @@
   "v": 3,
   "checked_at": "2026-11-07T11:45:05+00:00"
  },
+ "uralsk:truckmotors": {
+  "name": "TruckMotors",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00",
+  "instagram": "truckmotors_kazakhstan",
+  "website": "https://truckmotors.kz/",
+  "source": "https://2gis.kz/uralsk/firm/70000001102773579",
+  "avatar_checked_at": "2026-12-22T07:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "uralsk:tuysqan": {
   "name": "TUYSQAN",
   "city": "uralsk",
@@ -130351,6 +130489,13 @@
   "checked_at": "2026-11-25T14:43:09+00:00",
   "instagram": "asiamall_uralsk",
   "source": "https://2gis.kz/uralsk/firm/70000001025170186"
+ },
+ "uralsk:айсана": {
+  "name": "АЙСАНА",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00"
  },
  "uralsk:айша үйдің дәмі": {
   "name": "АЙША ҮЙДІҢ ДӘМІ",
@@ -132639,6 +132784,20 @@
   "website": "https://www.common.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001024663799",
   "avatar_checked_at": "2026-12-15T16:42:55+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "ust-kamenogorsk:de grand prixi": {
+  "name": "DE GRAND PRIXI",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T07:44:15+00:00",
+  "instagram": "degrandprixi_ukg",
+  "website": "https://degrandprixi.kz/",
+  "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001017179667",
+  "avatar_checked_at": "2026-12-22T07:44:16+00:00",
   "avatar_tried": [
    "website"
   ]

@@ -19979,6 +19979,20 @@
    "website"
   ]
  },
+ "almaty:hanas": {
+  "name": "HANAS",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00",
+  "instagram": "trilith_plastic",
+  "website": "https://trilithplastic.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001082002574",
+  "avatar_checked_at": "2026-12-22T11:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:handy yummy": {
   "name": "Handy Yummy",
   "city": "almaty",
@@ -22470,6 +22484,22 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:kazlux": {
+  "name": "Kazlux",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00",
+  "instagram": "kazlux.kz",
+  "website": "https://www.kazlux.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001041894095",
+  "avatar_checked_at": "2026-12-22T11:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "34a6cc14a3bb7f3d.jpg",
+  "avatar_source": "website"
  },
  "almaty:kazmedeq kz": {
   "name": "KAZMEDEQ.KZ",
@@ -35317,6 +35347,13 @@
   "instagram": "zenro_asiapark",
   "source": "https://2gis.kz/almaty/firm/70000001111580995"
  },
+ "almaty:zentrix group kz": {
+  "name": "ZENTRIX GROUP KZ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00"
+ },
  "almaty:zerberg": {
   "name": "ZERBERG",
   "city": "almaty",
@@ -37400,6 +37437,13 @@
   "v": 3,
   "checked_at": "2026-10-30T07:43:20+00:00"
  },
+ "almaty:алтын орда": {
+  "name": "Алтын Орда",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00"
+ },
  "almaty:алтын строй плюс": {
   "name": "Алтын Строй Плюс",
   "city": "almaty",
@@ -37441,6 +37485,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-08T22:43:57+00:00"
+ },
+ "almaty:альмешева": {
+  "name": "Альмешева",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00"
  },
  "almaty:альфа кт": {
   "name": "Альфа-КТ",
@@ -44044,6 +44095,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-30T23:43:10+00:00"
+ },
+ "almaty:ким д в": {
+  "name": "Ким Д.В",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00"
  },
  "almaty:ким н б": {
   "name": "КИМ Н. Б.",
@@ -53158,6 +53216,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T15:43:32+00:00"
+ },
+ "almaty:торговый мир": {
+  "name": "Торговый Мир",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00"
  },
  "almaty:торговый центр адем": {
   "name": "Торговый центр Адем",
@@ -65665,6 +65730,15 @@
   "v": 3,
   "checked_at": "2026-11-02T19:45:07+00:00"
  },
+ "astana:maki maki": {
+  "name": "Maki Maki",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00",
+  "instagram": "makimaki_astana",
+  "source": "https://2gis.kz/astana/firm/70000001102750234"
+ },
  "astana:maki maki astana": {
   "name": "Maki Maki Astana",
   "city": "astana",
@@ -74990,6 +75064,13 @@
   "v": 3,
   "checked_at": "2026-12-20T12:42:46+00:00"
  },
+ "astana:ашимова": {
+  "name": "Ашимова",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00"
+ },
  "astana:аяганова": {
   "name": "Аяганова",
   "city": "astana",
@@ -82442,6 +82523,24 @@
   "v": 3,
   "checked_at": "2026-10-31T09:42:43+00:00"
  },
+ "astana:палата предпринимателей города астаны": {
+  "name": "Палата предпринимателей города Астаны",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00",
+  "instagram": "atameken_astana",
+  "telegram": "atameken_astana",
+  "website": "https://atameken.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001021735993",
+  "avatar_checked_at": "2026-12-22T11:44:16+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "58ed7bcfc827f6d4.jpg",
+  "avatar_source": "telegram"
+ },
  "astana:пампушка": {
   "name": "Пампушка",
   "city": "astana",
@@ -83250,6 +83349,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T16:42:48+00:00"
+ },
+ "astana:райсервис": {
+  "name": "РайСервис",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00",
+  "instagram": "raiservice.astana",
+  "source": "https://2gis.kz/astana/firm/70000001113805646"
  },
  "astana:расман": {
   "name": "РасМан",
@@ -92215,6 +92323,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "atyrau:романтик глобал": {
+  "name": "РОМАНТИК ГЛОБАЛ",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00"
  },
  "atyrau:рублевка и к": {
   "name": "Рублёвка и К",
@@ -101590,6 +101705,15 @@
   "v": 3,
   "checked_at": "2026-11-27T17:42:52+00:00"
  },
+ "kokshetau:доброцен": {
+  "name": "ДОБРОЦЕН",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00",
+  "instagram": "dobrotsen_kz",
+  "source": "https://www.instagram.com/dobrotsen_kz/"
+ },
  "kokshetau:ергазиев": {
   "name": "Ергазиев",
   "city": "kokshetau",
@@ -107549,6 +107673,15 @@
   "v": 3,
   "checked_at": "2026-11-10T18:43:51+00:00"
  },
+ "kyzylorda:dariya med": {
+  "name": "Dariya-Med",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00",
+  "instagram": "dariyamed_clinic_kzo",
+  "source": "https://2gis.kz/kyzylorda/firm/70000001064408259"
+ },
  "kyzylorda:defacto retail store kz": {
   "name": "Defacto Retail Store Kz",
   "city": "kyzylorda",
@@ -112100,6 +112233,13 @@
   ],
   "avatar": "76f0ce26b1076708.jpg",
   "avatar_source": "website"
+ },
+ "pavlodar:пск ns group": {
+  "name": "ТОО ПСК NS - Group",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00"
  },
  "pavlodar:равелин group": {
   "name": "РАВЕЛИН GROUP",
@@ -125137,6 +125277,21 @@
    "website"
   ]
  },
+ "shymkent:спектрум": {
+  "name": "«СПЕКТРУМ»",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00",
+  "website": "https://www.spectrum.kz/",
+  "source": "https://2gis.kz/shymkent/firm/70000001025750918",
+  "avatar_checked_at": "2026-12-22T11:44:16+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "fa8ffd6409ea6e8b.jpg",
+  "avatar_source": "website"
+ },
  "shymkent:спортмастер казахстан": {
   "name": "Спортмастер Казахстан",
   "city": "shymkent",
@@ -135643,6 +135798,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-14T16:40:50+00:00"
+ },
+ "ust-kamenogorsk:локотош в м": {
+  "name": "Локотош В.М.",
+  "city": "ust-kamenogorsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-22T11:44:15+00:00"
  },
  "ust-kamenogorsk:лпгруп lpgroup": {
   "name": "ЛПГруп (LPGroup)",

@@ -234,10 +234,11 @@ def compose(c: dict, rng: random.Random, channels: dict[str, str | None] | None 
     if calls or was:
         parts = [p for p in (f"«Позвонить» — {times(calls)}" if calls else "",
                              f"«WhatsApp» — {times(was)}" if was else "") if p]
-        it = "ней" if len(vs) == 1 else "ним"
+        po = "ней" if len(vs) == 1 else "ним"  # «по ней / по ним»
+        na = "ней" if len(vs) == 1 else "них"  # «на ней / на них»
         lines.append(pick([
-            f"{'С ' + since + ' п' if since else 'П'}о {it} через vacante.kz нажали {', '.join(parts)}.",
-            f"Соискатели уже нажали на {it} {', '.join(parts)}" + (f" (с {since})." if since else "."),
+            f"{'С ' + since + ' п' if since else 'П'}о {po} через vacante.kz нажали {', '.join(parts)}.",
+            f"Соискатели уже нажали на {na} {', '.join(parts)}" + (f" (с {since})." if since else "."),
         ]))
     if c.get("applicants"):
         n = c["applicants"]

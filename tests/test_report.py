@@ -336,7 +336,12 @@ def test_outreach_funnel_and_kpis():
     for vid, sent in (("v1", "2026-12-06T06:00:00Z"), ("v2", "2026-12-06T04:00:00Z"), ("v3", "2026-12-06T06:00:00Z")):
         db.execute("INSERT INTO applications (seeker_id, vacancy_id, title, city, created_at, updated_at, sent_at) "
                    "VALUES (6, ?, 'Повар', 'almaty', ?, ?, ?)", (vid, sent, sent, sent))
+    # «Ещё в похожие»: WhatsApp из блока на сайте (more) и в приложении (appmore); обычная кнопка сайта не в счёт
+    for source, n_ in (("more", 2), ("appmore", 1), ("web", 5)):
+        db.execute("INSERT INTO vacancy_clicks (day, vacancy_id, kind, via, source, n) VALUES ('2026-12-06', 'chan-1', 'wa', '', ?, ?)",
+                   (source, n_))
     n = report.parse_kv(run_sql(db, report.report_sql(Period("week", date(2026, 12, 5), date(2026, 12, 6)))))
+    assert n["kpi_more_clicks"] == 3
     assert (n["kpi_sim_sent"], n["kpi_sim_applied"]) == (1, 1)
     assert (n["wa_letters"], n["wa_replied"], n["wa_stopped"]) == (2, 2, 1)
     assert (n["cab_open"], n["cab_pro_open"], n["cab_login"], n["cab_pro_paid"]) == (1, 1, 0, 0)

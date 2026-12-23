@@ -75,6 +75,32 @@ export function directAlternatives(target: { id: string; category?: string }, po
     .slice(0, n);
 }
 
+/**
+ * «Отправить этот же текст ещё в похожие» сразу после отклика (пункт 3 от 21.12: из «похожих вакансий» за неделю
+ * откликнулись один раз). Та же сфера, пост из канала с WhatsApp в объявлении: текст уходит одним нажатием через
+ * /go/…/wa. Без вакансий, куда человек уже откликался (skip). Про первыми, потом свежие; «Другое» не подбираем.
+ */
+export function moreLike(target: { id: string; category?: string }, pool: Vacancy[], skip: ReadonlySet<string>, n = 3): Vacancy[] {
+  if (!target.category || target.category === 'other') return [];
+  return pool
+    .filter(
+      (v) =>
+        v.id !== target.id &&
+        !skip.has(v.id) &&
+        v.shift !== 'slot' &&
+        v.category === target.category &&
+        sourceOf(v.source_url) === 'channel' &&
+        (v.contact ?? []).includes('whatsapp'),
+    )
+    .sort((a, b) => Number(!!b.top) - Number(!!a.top) || Date.parse(b.posted_at) - Date.parse(a.posted_at))
+    .slice(0, n);
+}
+
+/** Тот же текст отклика для другой вакансии: название первой меняем на название этой, остальное как написал человек. */
+export function swapTitle(text: string, from: string, to: string): string {
+  return from && from !== to ? text.split(from).join(to) : text;
+}
+
 /** Сколько дней после попытки отклика приложение ещё спрашивает при запуске, ушло ли сообщение. */
 export const TRIED_DAYS = 3;
 

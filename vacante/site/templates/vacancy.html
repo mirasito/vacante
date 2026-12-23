@@ -82,6 +82,17 @@
      открывает static/via.js после нажатия на кнопку отклика, в той же вкладке — и при возврате «Назад» #}
   {% if v.city %}
   <div class="after-contact" id="after-contact" hidden>
+    {# Ещё похожие одним нажатием (build.more_alternatives): WhatsApp работодателя с тем же готовым текстом #}
+    {% if more_alts %}
+    <div class="more-alts">
+      <p><b>{{ t("Отправить такое же сообщение в похожие вакансии?") }}</b> {{ t("Нажмите — откроется WhatsApp работодателя с готовым текстом.") }}</p>
+      <ul class="similar-list">
+      {% for o, wa in more_alts %}
+      <li><a href="{{ wa }}" rel="nofollow">{{ icon("chat") }} {{ title(o) }}</a>{% if o.employer %} · {{ o.employer }}{% endif %}{% set s = salary_label(o) %}{% if s %} · <b>{{ s }}</b>{% endif %}</li>
+      {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
     <p>{{ t("Пока ждёте ответа, подпишитесь на новые вакансии в {where}: бот пришлёт их в Telegram.", where=city_in(v.city)) }}</p>
     <a class="apply second" href="https://t.me/{{ BOT_USERNAME }}?start=podborka_{{ v.city }}" data-offer="sub" rel="nofollow">{{ icon("send") }} {{ t("Получать в Telegram") }}</a>
     <button type="button" class="offer-close" data-offer="close">{{ t("Не нужно") }}</button>

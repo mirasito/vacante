@@ -767,6 +767,29 @@ def direct_alternatives(v: Vacancy, items: list) -> list:
     return direct[:DIRECT_ALTS]
 
 
+MORE_ALTS = 3
+
+
+def more_alternatives(v: Vacancy, items: list) -> list[tuple[Vacancy, str]]:
+    """«Отправить такое же сообщение ещё в похожие» сразу после отклика (пункт 3 от 21.12: из «похожих» за неделю
+    откликнулись один раз). Вакансии той же сферы города из каналов с WhatsApp в посте, Про первыми, дальше новые,
+    и ссылка /go/…/wa на каждую: одно нажатие — чат с работодателем и тем же готовым текстом. Метка s=more —
+    сервер считает такие переходы отдельно. У hh.kz свой список похожих (direct_alternatives), смена на день и
+    вакансия от работодателя откликаются иначе. [(вакансия, ссылка)]"""
+    if v.source in ("hh", "bot") or v.shift_date or v.category == "other":
+        return []
+    out = []
+    for o in items:
+        if o.id == v.id or o.shift_date or "whatsapp" not in o.contact:
+            continue
+        wa = dict(launch.reply_buttons(o, "more")).get("whatsapp")
+        if wa:
+            out.append((o, wa))
+        if len(out) == MORE_ALTS:
+            break
+    return out
+
+
 def similar_of(items: list, i: int, k: int = SIMILAR) -> list:
     """«Похожие» для items[i] из той же сферы города (список от новых к старым): соседи по времени, по два с каждой
     стороны, и два прыжка на треть и две трети списка. Раньше все вакансии ссылались на одни и те же шесть новейших,
@@ -1009,6 +1032,7 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         similar = similar_of(by_city_cat[(v.city, v.category)], place_in[v.id])
         write(f"v/{v.id}", "vacancy.html", lastmod=v.posted_at[:10], ru_only=True, google=google_vacancy(v, job),
               v=v, similar=similar, channels=tg_channels, direct_alts=direct_alternatives(v, by_city_cat[(v.city, v.category)]),
+              more_alts=more_alternatives(v, by_city_cat[(v.city, v.category)]),
               pay_note=pay_note(v), job=lambda lang: job if lang == "ru" else None, nearby=nearby.get(v.id, 0),
               crumbs=lambda lang, v=v: vacancy_crumbs(v, base_url, lang, prof_of(v)))
 

@@ -247,7 +247,11 @@ export type SheetStep =
   | 'jobs_ask'
   | 'jobs_saved'
   | 'jobs_none'
-  | 'jobs_skip';
+  | 'jobs_skip'
+  | 'more_show'
+  | 'more_tap'
+  | 'more_open'
+  | 'more_yes';
 export type SheetKind = 'channel' | 'hh' | 'bot' | 'olx' | 'other';
 
 /**

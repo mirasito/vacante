@@ -362508,7 +362508,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "9076879",
-  "checked_at": "2026-12-20T21:25:58.079719+00:00",
+  "checked_at": "2026-12-23T21:26:01.290489+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -405660,7 +405660,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "13164428",
-  "checked_at": "2026-12-20T21:25:58.079719+00:00",
+  "checked_at": "2026-12-23T21:26:01.290489+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -405695,7 +405695,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "11968472",
-  "checked_at": "2026-12-20T21:25:58.079719+00:00",
+  "checked_at": "2026-12-23T21:26:01.290489+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -420681,7 +420681,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "4369940",
-  "checked_at": "2026-12-20T21:25:58.079719+00:00",
+  "checked_at": "2026-12-23T21:26:01.290489+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -420714,7 +420714,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "12099588",
-  "checked_at": "2026-12-20T21:25:58.079719+00:00",
+  "checked_at": "2026-12-23T21:26:01.290489+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -420747,7 +420747,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "12099588",
-  "checked_at": "2026-12-20T21:25:58.079719+00:00",
+  "checked_at": "2026-12-23T21:26:01.290489+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -420780,7 +420780,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "1714722",
-  "checked_at": "2026-12-20T21:25:58.079719+00:00",
+  "checked_at": "2026-12-23T21:26:01.290489+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -420813,7 +420813,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "3767131",
-  "checked_at": "2026-12-20T21:25:58.079719+00:00",
+  "checked_at": "2026-12-23T21:26:01.290489+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -437220,41 +437220,6 @@
   "need": null,
   "employer_hh": "1840719",
   "checked_at": "2026-12-22T06:25:58.764530+00:00",
-  "merged_ids": [],
-  "phone_key": null
- },
- {
-  "id": "hh-139769010",
-  "title": "Администратор",
-  "category": "service",
-  "city": "taraz",
-  "salary_min": 200000,
-  "salary_max": 400000,
-  "salary_period": "month",
-  "schedule": "Другое, Другое",
-  "perks": [
-   "Питание"
-  ],
-  "employer": "САРАФИНОВ О.Р.",
-  "text": "Обязанности: Прием и заселение гостей. Работа с бронированиями. Контроль чистоты, исправности и территории. Организация работы персонала. Координация, сопровождение питания гостей.\nТребования: Навыки продаж, умение заинтересовать клиента предложениями базы отдыха. Опыт работы с людьми - желательно. Грамотная речь, вежливость, пунктуальность. Стрессоустойчивость, инициативность.",
-  "source": "hh",
-  "source_url": "https://hh.kz/vacancy/139769010?tech_source=api",
-  "posted_at": "2026-11-23T20:50:47+00:00",
-  "fingerprint": "c55450d2d50c32bc",
-  "also_seen_in": [],
-  "address": "Жуалынский район",
-  "top_until": null,
-  "title_kk": null,
-  "contact": [],
-  "lat": 42.7315,
-  "lon": 70.9207,
-  "geo": "hh",
-  "approx": true,
-  "shift_date": null,
-  "shift_time": null,
-  "need": null,
-  "employer_hh": "12226250",
-  "checked_at": "2026-12-22T00:26:02.419971+00:00",
   "merged_ids": [],
   "phone_key": null
  }

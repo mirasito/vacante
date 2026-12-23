@@ -15,6 +15,8 @@ export interface FeedItem {
   employer?: string;
   pay?: string;
   pay_kk?: string;
+  /** Зарплата за месяц числом, если её можно посчитать (appfeed.py pay_month). */
+  pay_month?: number;
   lat?: number;
   lon?: number;
   approx?: boolean;
@@ -98,6 +100,39 @@ export function pickNew(
   return picked.sort(
     (a, b) => Number(!!b.item.top) - Number(!!a.item.top) || near(b) - near(a) || Date.parse(b.item.posted_at) - Date.parse(a.item.posted_at),
   );
+}
+
+/** Вакансий в недельной подборке тем, кто перестал открывать ежедневную. */
+export const WEEKLY = 3;
+
+/**
+ * Недельная подборка тем, кто перестал открывать ежедневную (пункт 5 от 21.12): три лучшие вакансии за неделю по его
+ * профессиям, только с оплатой и прямым номером в посте. Лучшие — «Срочно», потом рядом с домом (ближние первыми),
+ * потом с большей оплатой за месяц, потом свежие.
+ */
+export function pickWeekly(items: FeedItem[], o: { roles: string[]; home: Point | null; skip: Set<string>; now: number }): Picked[] {
+  const roles = new Set(o.roles);
+  const picked = items
+    .filter(
+      (v) =>
+        !o.skip.has(v.id) &&
+        !!v.pay?.trim() &&
+        hasDirectNumber(v) &&
+        o.now - Date.parse(v.posted_at) <= 7 * 86_400_000 &&
+        rolesOf(v.title).some((r) => roles.has(r)),
+    )
+    .map((item) => ({ item, km: distanceTo(o.home, item) }));
+  const near = (p: Picked) => (p.km !== null && p.km <= NEAR_KM ? 1 : 0);
+  return picked
+    .sort(
+      (a, b) =>
+        Number(!!b.item.top) - Number(!!a.item.top) ||
+        near(b) - near(a) ||
+        (near(a) && near(b) ? a.km! - b.km! : 0) ||
+        (b.item.pay_month ?? 0) - (a.item.pay_month ?? 0) ||
+        Date.parse(b.item.posted_at) - Date.parse(a.item.posted_at),
+    )
+    .slice(0, WEEKLY);
 }
 
 /** Похожие вакансии — не старше этого: работодатель с недельной вакансией тоже может молчать. */

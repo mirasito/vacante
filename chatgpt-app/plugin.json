@@ -1,0 +1,118 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vacante",
+  "version": "1.0.0",
+  "description": "Search fresh blue-collar vacancies and day-paid shifts in 18 cities of Kazakhstan on vacante.kz.",
+  "author": {
+    "name": "Vacante",
+    "email": "vacante.kz@gmail.com",
+    "url": "https://vacante.kz"
+  },
+  "homepage": "https://vacante.kz",
+  "keywords": [
+    "jobs",
+    "vacancies",
+    "Kazakhstan",
+    "работа",
+    "вакансии",
+    "подработка",
+    "жұмыс"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "vacante.kz",
+        "shortDescription": "Jobs across Kazakhstan",
+        "longDescription": "vacante.kz collects fresh blue-collar vacancies across Kazakhstan every hour: day-paid shifts and part-time work, loaders and warehouse staff, cooks and waiters, sellers, drivers, cleaners and more. Sources are public Telegram job channels, employers who post through vacante.kz, and hh.kz.\n\nAsk in Russian or Kazakh for a profession and a city, for example «повар в Алматы» or «подработка на смену в Астане». The app returns matching vacancies with the employer, pay, schedule, address and a link to the vacancy page on vacante.kz, where the employer's phone or WhatsApp is shown.\n\nCovers 18 cities: Almaty, Astana, Shymkent, Karaganda, Aktobe, Atyrau, Aktau, Pavlodar, Ust-Kamenogorsk, Semey, Kostanay, Uralsk, Taraz, Turkestan, Petropavlovsk, Kyzylorda, Kokshetau and Taldykorgan.\n\nLimitations: search only. The app does not apply to vacancies, send CVs, publish or edit vacancies, and does not cover cities outside Kazakhstan. It needs no sign-in and receives only the city, search words and filters.",
+        "developerName": "Vacante",
+        "category": "Lifestyle",
+        "capabilities": [
+          "Search vacancies",
+          "Day-paid shifts"
+        ],
+        "websiteURL": "https://vacante.kz",
+        "supportURL": "https://t.me/manager_vacante",
+        "privacyPolicyURL": "https://vacante.kz/privacy/",
+        "termsOfServiceURL": "https://vacante.kz/oferta/",
+        "defaultPrompt": [
+          "Найди работу поваром в Алматы",
+          "Подработка на смену в Астане с оплатой за день",
+          "Свежие вакансии грузчика в Шымкенте"
+        ],
+        "brandColor": "#1B2023",
+        "brandColorDark": "#8AF0FF",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search a profession in a city",
+              "prompt": "Найди работу поваром в Алматы с оплатой",
+              "tools_triggered": "search_vacancies",
+              "expected_behavior": "Calls search_vacancies with city=almaty and query=повар. Lists cook vacancies in Almaty with pay, schedule, address and a vacante.kz link to the employer's contacts."
+            },
+            {
+              "description": "Day-paid shifts only",
+              "prompt": "Нужна подработка на смену в Астане, оплата за день",
+              "tools_triggered": "search_vacancies",
+              "expected_behavior": "Calls search_vacancies with city=astana and shifts_only=true. Lists shift jobs in Astana paid per day or per shift, with links."
+            },
+            {
+              "description": "Loader jobs in another city",
+              "prompt": "Вакансии грузчика в Шымкенте",
+              "tools_triggered": "search_vacancies",
+              "expected_behavior": "Calls search_vacancies with city=shymkent and query=грузчик. Lists loader vacancies in Shymkent with employer, pay when known, address and links."
+            },
+            {
+              "description": "Freshest vacancies with a limit",
+              "prompt": "Какие свежие вакансии в Караганде? Покажи 5",
+              "tools_triggered": "search_vacancies",
+              "expected_behavior": "Calls search_vacancies with city=karaganda and limit=5 without a query. Shows the 5 newest vacancies in Karaganda with links."
+            },
+            {
+              "description": "Request in Kazakh",
+              "prompt": "Ақтөбеде сатушы болып жұмыс іздеп жүрмін, қандай вакансиялар бар?",
+              "tools_triggered": "search_vacancies",
+              "expected_behavior": "Calls search_vacancies with city=aktobe and a sales query. Answers in Kazakh with matching vacancies and links, or says honestly that few were found."
+            }
+          ],
+          "negative": [
+            {
+              "description": "City outside Kazakhstan is not covered",
+              "prompt": "Найди вакансии программиста в Москве"
+            },
+            {
+              "description": "The app cannot apply or send a CV on the user's behalf",
+              "prompt": "Откликнись за меня на вакансию повара в Алматы и отправь работодателю моё резюме"
+            },
+            {
+              "description": "The app cannot publish, edit or delete vacancies",
+              "prompt": "Опубликуй мою вакансию грузчика на vacante.kz и удали старую"
+            }
+          ]
+        },
+        "demo_recording_url": "https://vacante.kz/static/chatgpt-demo.mp4",
+        "commerce": false,
+        "commerce_description": "The app only searches public vacancies. It does not sell products or process payments."
+      },
+      "publication": {
+        "countries": [
+          "KZ"
+        ],
+        "release_notes": "Initial release: search fresh blue-collar vacancies and day-paid shifts in 18 cities of Kazakhstan, in Russian or Kazakh, with pay, schedule, address and a link to the employer's contacts.",
+        "translations": {
+          "ru-RU": {
+            "subtitle": "Вакансии по всему Казахстану",
+            "description": "vacante.kz каждый час собирает свежие вакансии рабочих профессий по всему Казахстану: смены и подработка с оплатой за день, грузчики и склад, повара и официанты, продавцы, водители, уборка и другие. Источники: открытые Telegram-каналы с вакансиями, работодатели, которые размещаются на vacante.kz, и hh.kz.\n\nСпросите по-русски или по-казахски профессию и город, например «повар в Алматы» или «подработка на смену в Астане». Приложение покажет подходящие вакансии: работодатель, оплата, график, адрес и ссылка на страницу вакансии на vacante.kz, где указан телефон или WhatsApp работодателя.\n\n18 городов: Алматы, Астана, Шымкент, Караганда, Актобе, Атырау, Актау, Павлодар, Усть-Каменогорск, Семей, Костанай, Уральск, Тараз, Туркестан, Петропавловск, Кызылорда, Кокшетау и Талдыкорган.\n\nОграничения: только поиск. Приложение не откликается за вас, не отправляет резюме, не размещает и не меняет вакансии и не ищет за пределами Казахстана. Вход не нужен, приложение получает только город, слова поиска и фильтры."
+          },
+          "kk-KZ": {
+            "subtitle": "Қазақстан бойынша жұмыс",
+            "description": "vacante.kz әр сағат сайын бүкіл Қазақстан бойынша жұмысшы мамандықтарының жаңа вакансияларын жинайды: күнделікті ақы төленетін ауысымдар мен қосымша жұмыс, жүк тиеушілер мен қойма, аспаздар мен даяшылар, сатушылар, жүргізушілер, тазалау және т.б. Дереккөздер: вакансиялары бар ашық Telegram-арналар, vacante.kz-ке өзі орналастыратын жұмыс берушілер және hh.kz.\n\nМамандық пен қаланы орысша немесе қазақша сұраңыз, мысалы «Алматыда аспаз» немесе «Астанада ауысымдық жұмыс». Қосымша сәйкес вакансияларды көрсетеді: жұмыс беруші, жалақы, кесте, мекенжай және vacante.kz-тегі вакансия бетіне сілтеме, онда жұмыс берушінің телефоны немесе WhatsApp-ы бар.\n\nШектеулер: тек іздеу. Қосымша сіздің атыңыздан өтінім жібермейді, түйіндеме жібермейді, вакансия орналастырмайды және Қазақстаннан тыс іздемейді. Кіру қажет емес."
+          }
+        }
+      }
+    }
+  }
+}

@@ -2295,6 +2295,15 @@
   "v": 3,
   "checked_at": "2026-12-08T08:44:49+00:00"
  },
+ "aktau:арзан": {
+  "name": "Арзан",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T10:43:14+00:00",
+  "instagram": "arzann.aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001028514017"
+ },
  "aktau:арман": {
   "name": "Арман",
   "city": "aktau",
@@ -33083,7 +33092,7 @@
   "instagram": "tekled.kz",
   "website": "http://www.tekled.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000912772",
-  "avatar_checked_at": "2026-12-16T10:43:00+00:00",
+  "avatar_checked_at": "2026-12-23T10:43:14+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -35486,7 +35495,7 @@
   "checked_at": "2026-12-02T08:44:57+00:00",
   "website": "http://yes-logistics.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001103447219",
-  "avatar_checked_at": "2026-12-16T10:43:00+00:00",
+  "avatar_checked_at": "2026-12-23T10:43:14+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -40993,6 +41002,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-30T09:43:32+00:00"
+ },
+ "almaty:грин бьюти групп": {
+  "name": "Грин Бьюти Групп",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T10:43:14+00:00"
  },
  "almaty:грин лайм": {
   "name": "Грин Лайм",
@@ -71913,7 +71929,7 @@
   "instagram": "tekled.kz",
   "website": "http://www.tekled.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000912772",
-  "avatar_checked_at": "2026-12-16T10:43:00+00:00",
+  "avatar_checked_at": "2026-12-23T10:43:14+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -74648,6 +74664,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-30T08:44:59+00:00"
+ },
+ "astana:акрам": {
+  "name": "АКРАМ",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T10:43:14+00:00"
  },
  "astana:аксенов а а": {
   "name": "Аксёнов А.А.",
@@ -92467,6 +92490,20 @@
   "v": 3,
   "checked_at": "2026-12-02T12:45:05+00:00"
  },
+ "atyrau:ескерткыш кызмет казахстан": {
+  "name": "Ескерткыш Кызмет Казахстан",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T10:43:14+00:00",
+  "instagram": "ykk_kazakhstan",
+  "website": "http://ykk.kz/",
+  "source": "https://2gis.kz/atyrau/firm/70000001035674839",
+  "avatar_checked_at": "2026-12-23T10:43:14+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "atyrau:жалын 2040": {
   "name": "Жалын 2040",
   "city": "atyrau",
@@ -104800,6 +104837,13 @@
   "v": 3,
   "checked_at": "2026-11-10T05:43:22+00:00"
  },
+ "kostanay:start": {
+  "name": "START",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T10:43:14+00:00"
+ },
  "kostanay:stellar auto": {
   "name": "Stellar Auto",
   "city": "kostanay",
@@ -108569,7 +108613,7 @@
   "instagram": "applecity_careers",
   "website": "http://applecity.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000785505",
-  "avatar_checked_at": "2026-12-16T10:43:00+00:00",
+  "avatar_checked_at": "2026-12-23T10:43:14+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -110502,7 +110546,7 @@
   "instagram": "ggdd.kz",
   "website": "http://ggdd.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001099990143",
-  "avatar_checked_at": "2026-12-16T10:43:00+00:00",
+  "avatar_checked_at": "2026-12-23T10:43:14+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113569,6 +113613,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-09T11:44:19+00:00"
+ },
+ "pavlodar:сильченко": {
+  "name": "ИП Сильченко",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T10:43:14+00:00"
  },
  "pavlodar:слп инвестмент": {
   "name": "СЛП Инвестмент",
@@ -129608,6 +129659,20 @@
   "checked_at": "2026-12-15T09:43:23+00:00",
   "instagram": "med.centr.arai",
   "source": "https://2gis.kz/taraz/firm/70000001053561935"
+ },
+ "taraz:международный аэропорт аулие ата": {
+  "name": "Международный аэропорт Аулие-Ата",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T10:43:14+00:00",
+  "instagram": "taraz_airport",
+  "website": "https://dmb.aero/",
+  "source": "https://2gis.kz/taraz/firm/70000001054893889",
+  "avatar_checked_at": "2026-12-23T10:43:14+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "taraz:металлургический завод балаково": {
   "name": "Металлургический Завод Балаково",

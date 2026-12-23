@@ -1,6 +1,6 @@
 import json
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from vacante.models import RawPost
 from vacante.parse import parse_post
@@ -401,6 +401,37 @@ def test_hh_page_offers_similar_vacancies_with_a_number_in_the_post(tmp_path):
     assert "hh.kz аккаунтыңыз жоқ па?" in (tmp_path / "public" / "kk" / "v" / "hh-7" / "index.html").read_text("utf-8")
     # У постов из каналов блока нет: там свои кнопки WhatsApp и звонка
     assert 'class="direct-alts"' not in (tmp_path / "public" / "v" / "chan-1" / "index.html").read_text("utf-8")
+
+
+def test_lists_rank_direct_contacts_and_responsive_employers_higher_and_hh_lower(tmp_path):
+    from dataclasses import replace
+
+    from vacante.sources import hh
+    now = datetime(2026, 12, 23, 12, tzinfo=timezone.utc)
+
+    def post(n, contact, hours_ago):
+        raw = RawPost("telegram", "chan", n, f"https://t.me/chan/{n}", f"Требуется повар {n}, 300 000 тг",
+                      datetime(2026, 12, 23, 12, tzinfo=timezone.utc), "almaty")
+        at = (now - timedelta(hours=hours_ago)).isoformat()
+        return replace(parse_post(raw), contact=contact, posted_at=at)
+    job = hh.to_vacancy({"id": "7", "name": "Повар", "area": {"name": "Алматы"},
+                         "published_at": "2026-12-23T16:00:00+0500", "alternate_url": "https://hh.kz/vacancy/7"})
+    items = [
+        job,                                  # hh.kz сегодня, час назад: как будто двое суток назад
+        post(1, ["whatsapp"], 30),            # WhatsApp, вчера
+        post(2, [], 10),                      # только пост, 10 часов назад: как будто 34 часа
+        post(3, ["phone"], 60),               # телефон, 2,5 дня назад
+        post(4, [], 55),                      # только пост, но работодатель отвечает: −сутки и +сутки, 55 часов
+    ]
+    responsive = {"chan-4"}
+    ranked = [v.id for v in sorted(items, key=lambda v: site.rank_key(v, now, responsive))]
+    assert ranked == ["chan-1", "chan-2", "hh-7", "chan-4", "chan-3"]
+    # Список отвечающих с сервера: свежий берём, старше трёх суток — нет
+    (tmp_path / "responsive.json").write_text(json.dumps({"vacancies": ["chan-4"], "employers": 1,
+                                                          "updated_at": "2026-12-23T11:00:00+00:00"}), "utf-8")
+    assert site.responsive_ids(tmp_path, now) == {"chan-4"}
+    assert site.responsive_ids(tmp_path, now + timedelta(days=4)) == set()
+    assert site.responsive_ids(tmp_path / "нет", now) == set()
 
 
 def test_after_contact_offers_the_same_message_to_similar_vacancies_with_whatsapp(tmp_path):

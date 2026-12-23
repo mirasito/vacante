@@ -860,6 +860,48 @@ test("цифры для «Работодателям»: переходы и пр
   assert.equal(typeof ok.json.clicks, "number");
 });
 
+test("недельная подборка замолчавшим: через неделю после вопроса три лучшие с оплатой и номером, тишина только после «Нет»", async () => {
+  const feed = feedFetch({ top: false });
+  await setup(undefined, feed.fetcher);
+  await createProfile();
+  const at = (day: string, time = "09:00") => new Date(local(day, time)).toISOString();
+  // Пять неоткрытых подборок подряд (приложение не открывали), шестая — вопрос «Присылать дальше?»
+  const days = ["2026-11-05", "2026-11-06", "2026-11-07", "2026-11-08", "2026-11-09", "2026-11-10"];
+  for (const day of days) {
+    feed.city.push({ id: `b-${day}`, title: "Бариста", posted_at: at(day), employer: `Кофейня ${day}` });
+    const sent = await run(local(day, "10:00"));
+    assert.equal(sent.length, 1, day);
+  }
+  const ask = s.db.prepare("SELECT text FROM reminders WHERE kind = 'digest' AND key = 'digest:2026-11-10:10'").get() as { text: string };
+  assert.equal(ask.text, "pause");
+  // Неделя после вопроса — тишина каждый день
+  for (const day of ["2026-11-11", "2026-11-14", "2026-11-16"]) assert.deepEqual(await run(local(day, "10:00")), [], day);
+  // Через неделю: три лучшие за неделю — с оплатой и номером в посте; без оплаты, без номера и чужая профессия не идут
+  const post = (id: string, extra: Record<string, unknown>) =>
+    feed.city.push({ id, title: "Бариста", posted_at: at("2026-11-16"), contact: ["whatsapp"], pay: "250 000 ₸", ...extra });
+  post("w-1", { pay: "300 000 ₸", pay_month: 300_000, employer: "Зерно" });
+  post("w-2", { pay_month: 250_000, employer: "Арман" });
+  post("w-3", { pay: "200 000 ₸", pay_month: 200_000 });
+  post("w-4", { pay_month: 400_000, contact: [] }); // без номера в посте
+  post("w-5", { pay: undefined }); // без оплаты
+  post("w-6", { title: "Охранник", pay_month: 500_000 }); // не его профессия
+  post("w-7", { pay: "180 000 ₸", pay_month: 180_000 }); // четвёртая по оплате
+  const week = (await run(local("2026-11-17", "10:00"))).filter((m) => first(m) === "📬");
+  assert.equal(week.length, 1);
+  const text = String(week[0]!.body.text);
+  assert.match(text, /^📬 Раз в неделю: 3 лучшие вакансии с оплатой по вашим профессиям \(Бариста\)/);
+  assert.ok(text.indexOf("Зерно") < text.indexOf("Арман"), "с большей оплатой выше");
+  for (const id of ["w-4", "w-5", "w-6", "w-7"]) assert.ok(!buttons(week[0]!).some((b) => String(b.web_app?.url ?? "").includes(id)), id);
+  assert.ok(buttons(week[0]!).some((b) => String(b.web_app?.url ?? "").includes("swk_v_almaty_w-1")));
+  assert.deepEqual(buttons(week[0]!).slice(-2).map((b) => b.text), ["🔔 Присылать каждый день", "🔕 Не присылать подборку"]);
+  // Следующие дни недели — снова тишина
+  assert.deepEqual(await run(local("2026-11-18", "10:00")), []);
+  // «Не присылать подборку» — полная тишина, и через неделю тоже
+  await press(week[0]!, callbackOf(week[0]!, "off"));
+  feed.city.push({ id: "w-8", title: "Бариста", posted_at: at("2026-11-23"), contact: ["phone"], pay: "260 000 ₸" });
+  assert.deepEqual(await run(local("2026-11-24", "10:00")), []);
+});
+
 test("отвечающие работодатели: открыли профиль из отклика или пригласили — выше в списках все их открытые вакансии", async () => {
   await setup();
   const db = s.db;
@@ -904,7 +946,7 @@ test("«Где вы живёте?» бот больше не спрашивае�
   assert.equal(count(s, "SELECT COUNT(*) AS n FROM reminders WHERE kind = 'home'"), 0);
 });
 
-test("подборка: «Присылать чаще» тем, кто открывал приложение, «Раз в день», после пяти неоткрытых — вопрос и тишина", async () => {
+test("подборка: «Присылать чаще» тем, кто открывал приложение, «Раз в день», после пяти неоткрытых — вопрос, потом раз в неделю", async () => {
   const feed = feedFetch({ top: false });
   await setup(undefined, feed.fetcher);
   await createProfile();
@@ -950,10 +992,10 @@ test("подборка: «Присылать чаще» тем, кто откр�
   assert.equal(
     ask.body.text,
     "⏸ Вы не открывали последние 5 подборок вакансий. Присылать их дальше?\n\n" +
-      "Если не ответите, подборка не придёт, пока вы сами не откроете приложение.",
+      "Если не ответите, будем присылать раз в неделю три лучшие вакансии с оплатой, пока вы сами не откроете приложение.",
   );
   assert.deepEqual(buttons(ask).map((b) => b.text), ["✅ Да, присылать", "🔕 Не присылать подборку"]);
-  // Не ответила: дальше тишина
+  // Не ответила: каждый день тишина
   fresh("2026-11-11");
   assert.deepEqual(await run(local("2026-11-11", "10:00")), []);
   // «Да, присылать» и через день работает: подборка снова приходит

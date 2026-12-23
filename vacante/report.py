@@ -326,6 +326,7 @@ def kpi_lines(cur: Numbers) -> list[str]:
         ("Бросили анкету на первом шаге", share("kpi_first_drop", "jobs_started") if "kpi_first_drop" in cur else None,
          "56%", 30, False, "%"),
         ("«Ещё в похожие» после отклика: открыли WhatsApp", value("kpi_more_clicks"), "0", 30, True, ""),
+        ("Вернулись в приложение после недельной подборки", share("kpi_weekly_back", "kpi_weekly_sent"), "0%", 5, True, "%"),
     ]
     out = []
     for name, v, base, target, up, unit in rows:

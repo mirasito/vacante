@@ -46097,6 +46097,15 @@
   "instagram": "laffa.cafe",
   "source": "https://2gis.kz/almaty/firm/70000001020792892"
  },
+ "almaty:лачин": {
+  "name": "ЛАЧИН",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T18:42:11+00:00",
+  "instagram": "cafelachin",
+  "source": "https://2gis.kz/almaty/firm/70000001032426489"
+ },
  "almaty:левин в в кресло kz": {
   "name": "Левин В. В. Кресло.kz",
   "city": "almaty",
@@ -67926,6 +67935,13 @@
   "v": 3,
   "checked_at": "2026-12-08T10:44:26+00:00"
  },
+ "astana:ni jie": {
+  "name": "Ni Jie",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T18:42:11+00:00"
+ },
  "astana:nikomilk": {
   "name": "NIKOMILK",
   "city": "astana",
@@ -72776,6 +72792,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:transform": {
+  "name": "Transform",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T18:42:11+00:00"
  },
  "astana:transport logistics service center транспорт логитикс сервис центр": {
   "name": "TRANSPORT LOGISTICS SERVICE CENTER (ТРАНСПОРТ ЛОГИТИКС СЕРВИС ЦЕНТР)",

@@ -22300,6 +22300,13 @@
   "v": 3,
   "checked_at": "2026-10-31T04:42:23+00:00"
  },
+ "almaty:karpat g": {
+  "name": "ТОО Karpat-G",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T05:42:17+00:00"
+ },
  "almaty:karvon logistic": {
   "name": "Karvon Logistic",
   "city": "almaty",
@@ -116814,6 +116821,15 @@
   "v": 3,
   "checked_at": "2026-11-01T04:43:00+00:00"
  },
+ "semey:dr watson": {
+  "name": "Dr. Watson",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T05:42:17+00:00",
+  "instagram": "dr.watson_semey",
+  "source": "https://2gis.kz/semej/firm/70000001051524684"
+ },
  "semey:dzen balance": {
   "name": "Dzen Balance",
   "city": "semey",
@@ -131389,6 +131405,15 @@
   "checked_at": "2026-11-20T10:43:56+00:00",
   "instagram": "shashlychok_07",
   "source": "https://2gis.kz/uralsk/firm/70000001070552549"
+ },
+ "uralsk:sibir saunasy": {
+  "name": "SIBIR SAUNASY",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T05:42:17+00:00",
+  "instagram": "sibir_saunasy07",
+  "source": "https://2gis.kz/uralsk/firm/70000001044767395"
  },
  "uralsk:silk road it силк роад айти": {
   "name": "Silk Road IT (Силк Роад Айти)",

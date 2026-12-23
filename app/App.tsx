@@ -18,6 +18,7 @@ import {
   copyOf,
   directAlternatives,
   fromLiked,
+  moreLike,
   lastTried,
   localSummary,
   methodsFor,
@@ -759,6 +760,25 @@ function Main() {
     const known = liked.find((x) => x.id === applying.copy.id);
     if (known?.stage && known.stage !== 'liked') return;
     saveLocal(applying.copy, applying.full, { tried_at: m ? new Date().toISOString() : null, tried_method: m });
+  };
+
+  /**
+   * «Ещё в похожие» с последнего экрана окна отклика: человек открыл WhatsApp по похожей вакансии (sent false —
+   * попытка, через час бот спросит «Удалось связаться?») или сказал «Да, отправил» (sent true).
+   */
+  const onMore = (v: Vacancy, app: Application | null, sent: boolean) => {
+    sheetActed.current = true;
+    if (tracker === 'server' && app) {
+      const done = sent ? patchApplication(app.id, { stage: 'sent', method: 'whatsapp', with_link: true }) : markTried(app.id, 'whatsapp');
+      done.then((r) => putApp(r.application, r.summary), () => undefined);
+      return;
+    }
+    if (sent) void sendSentPlain(v.id, 'whatsapp', prefs.source);
+    saveLocal(
+      copyOf(v, city ?? null),
+      v,
+      sent ? { stage: 'sent', method: 'whatsapp' } : { tried_at: new Date().toISOString(), tried_method: 'whatsapp' },
+    );
   };
 
   const patchItem = async (a: Application, patch: ApplicationPatch): Promise<Application> => {
@@ -1559,6 +1579,16 @@ function Main() {
                   ? directAlternatives(applying.full, filter.roles?.length ? withExtra : (feed ?? []))
                   : undefined
               }
+              more={
+                applying.full && !applying.preset && !applying.resume
+                  ? moreLike(
+                      applying.full,
+                      filter.roles?.length ? withExtra : (feed ?? []),
+                      new Set([...(apps ?? []).filter((a) => a.stage !== 'liked').map((a) => a.vacancy.id), ...liked.filter((l) => l.stage && l.stage !== 'liked').map((l) => l.id)]),
+                    )
+                  : undefined
+              }
+              onMore={onMore}
               onAlternative={(v) => {
                 // Нет аккаунта hh.kz: похожая вакансия с номером, окно отклика сразу для неё
                 track('similar');

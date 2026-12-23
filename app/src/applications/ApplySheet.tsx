@@ -29,7 +29,7 @@ import type { Index, Lang, Vacancy } from '../types';
 import { Button, Check, styles as ui } from '../ui';
 import { AskJobs } from './AskJobs';
 import { offerOnReturn } from './gate';
-import { methodsFor, needsContact, sourceOf } from './model';
+import { copyOf, methodsFor, needsContact, sourceOf, swapTitle } from './model';
 import { A } from './texts';
 
 /** Длиннее текст отклика не пишется; столько же принимает /go/ (server/src/go.ts, параметр m). */
@@ -92,6 +92,13 @@ export function ApplySheet(props: {
   /** Вакансия с hh.kz: похожие с номером прямо в объявлении для тех, у кого нет аккаунта hh (model.directAlternatives). */
   alternatives?: Vacancy[];
   onAlternative?(v: Vacancy): void;
+  /**
+   * «Отправить этот же текст ещё в похожие» на последнем экране (model.moreLike): вакансии с WhatsApp в посте.
+   * onMore — человек открыл WhatsApp по одной из них (sent false) или сказал «Да, отправил» (sent true).
+   * app — её отклик на сервере (с профилем), null — отклик на телефоне.
+   */
+  more?: Vacancy[];
+  onMore?(v: Vacancy, app: Application | null, sent: boolean): void;
 }) {
   const { c, lang, vacancy, server, preset, resume } = props;
   const t = A[lang];
@@ -109,6 +116,12 @@ export function ApplySheet(props: {
   const [notice, setNotice] = useState('');
   const [saving, setSaving] = useState(false);
   const [askingJobs, setAskingJobs] = useState(false);
+  // «Ещё в похожие»: с профилем у каждой вакансии свой отклик и своя ссылка на профиль, их заводим по нажатию
+  // «Отправить ещё», чтобы потом WhatsApp открылся сразу (Telegram открывает ссылки только в ответ на нажатие)
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [moreApps, setMoreApps] = useState<Record<string, { app: Application; message: Message | null } | null>>({});
+  const [moreOpened, setMoreOpened] = useState<string[]>([]);
+  const [moreDone, setMoreDone] = useState(false);
   const started = useRef(props.onStarted);
 
   // Шаги окна обезличенным числом: где окно бросают. Готовые тексты из напоминаний не считаем
@@ -277,6 +290,49 @@ export function ApplySheet(props: {
     if (resume) props.onTried?.(null, app);
     setStep(contact && method && needsContact(method) ? 'contact' : 'choose');
   };
+
+  const more = !preset ? (props.more ?? []) : [];
+  useEffect(() => {
+    if (step === 'done' && more.length) track('more_show');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step === 'done' && more.length > 0]);
+
+  const showMore = () => {
+    haptic();
+    track('more_tap');
+    setMoreOpen(true);
+    if (!server) return;
+    for (const v of more) {
+      startApplication(copyOf(v, vacancy.city), lang).then(
+        (r) => setMoreApps((m) => ({ ...m, [v.id]: { app: r.application, message: r.message } })),
+        () => setMoreApps((m) => ({ ...m, [v.id]: null })),
+      );
+    }
+  };
+
+  // Тот же текст, что ушёл первым, с названием этой вакансии и её ссылкой на профиль. WhatsApp открывает сервер:
+  // номер из поста приложение не видит (как кнопки сайта), метка appmore считает такие отправки отдельно
+  const sendMore = (v: Vacancy) => {
+    haptic();
+    const own = moreApps[v.id];
+    const to = (lang === 'kk' && v.title_kk) || v.title;
+    const body = swapTitle(text.trim(), title, to);
+    const m = own?.message && withLink && message ? `${body}\n${own.message.link_text}` : body;
+    const query = new URLSearchParams({ s: 'appmore', t: v.title.slice(0, 80), m: m.slice(0, MESSAGE_MAX) });
+    openUrl(`${API_URL}/go/${encodeURIComponent(v.id)}/wa?${query}`);
+    track('more_open', 'whatsapp');
+    setMoreOpened((x) => (x.includes(v.id) ? x : [...x, v.id]));
+    props.onMore?.(v, own?.app ?? null, false);
+  };
+
+  const moreSent = () => {
+    haptic();
+    track('more_yes', 'whatsapp');
+    for (const v of more) if (moreOpened.includes(v.id)) props.onMore?.(v, moreApps[v.id]?.app ?? null, true);
+    setMoreDone(true);
+  };
+  // С профилем строка готова, когда отклик заведён (или не завёлся: тогда текст уходит без ссылки)
+  const moreReady = (v: Vacancy) => !server || v.id in moreApps;
 
   // Вернулся из WhatsApp или звонка без профиля: вход или профиль предлагаем прямо на вопросе «Удалось отправить?»
   const onReturn =
@@ -501,6 +557,50 @@ export function ApplySheet(props: {
                 <View style={[s.card, s.wide, { backgroundColor: c.pill }]}>
                   <Text style={[s.cardTitle, { color: c.ink }]}>{t.followTitle}</Text>
                   <Login c={c} lang={lang} intro={t.followText} onDone={props.onSignedIn} />
+                </View>
+              ) : null}
+              {/* Ещё в похожие одним нажатием: тот же текст, WhatsApp работодателя (пункт 3 от 21.12) */}
+              {more.length ? (
+                <View style={[s.card, s.wide, { backgroundColor: c.pill }]}>
+                  <Text style={[s.cardTitle, { color: c.ink }]}>{t.moreTitle(more.length)}</Text>
+                  {!moreOpen ? (
+                    <>
+                      <Text style={[s.small, { color: c.ink }]}>
+                        {more.map((v) => i18n.title(v, lang)).join(', ')}
+                      </Text>
+                      <Button c={c} label={t.moreButton} onPress={showMore} />
+                    </>
+                  ) : moreDone ? (
+                    <Text style={[s.small, { color: c.ink }]}>{t.moreThanks}</Text>
+                  ) : (
+                    <>
+                      <Text style={[s.small, { color: c.ink }]}>{t.moreText}</Text>
+                      {more.map((v) => {
+                        const pay = i18n.pay(v, lang);
+                        const opened = moreOpened.includes(v.id);
+                        const ready = moreReady(v);
+                        return (
+                          <Pressable
+                            key={v.id}
+                            onPress={() => sendMore(v)}
+                            disabled={!ready}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: !ready }}
+                            style={[s.alt, { borderColor: c.line, backgroundColor: c.bg }]}
+                          >
+                            <Text style={[s.altTitle, { color: c.ink }]} numberOfLines={1}>
+                              {opened ? '✓ ' : '💬 '}
+                              {i18n.title(v, lang)}
+                            </Text>
+                            <Text style={[s.hint, { color: c.quiet }]} numberOfLines={1}>
+                              {ready ? [v.employer, pay].filter(Boolean).join(' · ') || t.openWhatsapp : t.preparing}
+                            </Text>
+                          </Pressable>
+                        );
+                      })}
+                      {moreOpened.length ? <Button c={c} ghost label={t.moreSent} onPress={moreSent} /> : null}
+                    </>
+                  )}
                 </View>
               ) : null}
               {/* Отклик с профилем ушёл: теперь спрашиваем, где человек работал (на 02.12 указали 0 из 199) */}

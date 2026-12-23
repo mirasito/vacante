@@ -78,6 +78,12 @@ export const SHEET_STEPS = [
   "jobs_saved",
   "jobs_none",
   "jobs_skip",
+  // «Отправить этот же текст ещё в похожие» на последнем экране (23.12): показали, нажали «Отправить ещё»,
+  // открыли WhatsApp по одной из них, сказали «Да, отправил»
+  "more_show",
+  "more_tap",
+  "more_open",
+  "more_yes",
 ] as const;
 export type SheetStep = (typeof SHEET_STEPS)[number];
 /** Вид вакансии: пост в канале, hh.kz, наш бот, OLX или другое (как sourceOf в приложении). */

@@ -1,4 +1,5 @@
 import json
+import re
 from datetime import datetime, timezone
 
 from vacante.models import RawPost
@@ -400,6 +401,29 @@ def test_hh_page_offers_similar_vacancies_with_a_number_in_the_post(tmp_path):
     assert "hh.kz аккаунтыңыз жоқ па?" in (tmp_path / "public" / "kk" / "v" / "hh-7" / "index.html").read_text("utf-8")
     # У постов из каналов блока нет: там свои кнопки WhatsApp и звонка
     assert 'class="direct-alts"' not in (tmp_path / "public" / "v" / "chan-1" / "index.html").read_text("utf-8")
+
+
+def test_after_contact_offers_the_same_message_to_similar_vacancies_with_whatsapp(tmp_path):
+    from dataclasses import replace
+
+    def post(n, contact, top=False):
+        raw = RawPost("telegram", "chan", n, f"https://t.me/chan/{n}", f"Требуется повар {n}, 300 000 тг",
+                      datetime(2026, 10, 27, n % 24, tzinfo=timezone.utc), "almaty")
+        return replace(parse_post(raw), contact=contact)
+    posts = [post(1, ["whatsapp", "phone"]), post(2, ["whatsapp"]), post(3, ["phone"]), post(4, ["whatsapp"]),
+             post(5, ["whatsapp"]), post(6, ["whatsapp"])]
+    save_vacancies(tmp_path / "data", posts)
+    build(tmp_path / "data", tmp_path / "public", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
+    page = (tmp_path / "public" / "v" / "chan-1" / "index.html").read_text("utf-8")
+    box = page[page.index('<div class="after-contact"'):page.index('data-offer="close"')]
+    block = box[box.index('<div class="more-alts">'):box.index("</div>", box.index('<div class="more-alts">'))]
+    assert "Отправить такое же сообщение в похожие вакансии?" in block
+    # Три похожие с WhatsApp в посте, каждая ссылкой /go/…/wa с меткой more; без самой вакансии и без поста только с номером
+    links = re.findall(r'href="([^"]+)"', block)
+    assert len(links) == 3 and all("/go/chan-" in u and "/wa?s=more" in u for u in links)
+    assert not any("/go/chan-1/" in u or "/go/chan-3/" in u for u in links)
+    assert "Дәл осындай хабарламаны ұқсас вакансияларға да жіберейік пе?" in (
+        tmp_path / "public" / "kk" / "v" / "chan-1" / "index.html").read_text("utf-8")
 
 
 def test_vacancy_page_has_whatsapp_and_call_buttons_when_post_has_contacts(tmp_path):

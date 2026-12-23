@@ -260,6 +260,9 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var
 .similar-list li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.4}
 /* Под кнопкой hh.kz: похожие с номером в посте для тех, у кого нет аккаунта hh */
 .direct-alts{margin:4px 0 8px;padding:12px 14px;border-radius:14px;background:var(--pill)}
+.more-alts{margin:0 0 var(--s-3)}
+.more-alts .similar-list{margin:4px 0 0}
+.more-alts .similar-list a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700}
 .direct-alts p{margin:0;font-size:var(--fs-small)}
 .direct-alts .similar-list{margin:4px 0 0}
 .direct-alts .similar-list li:last-child{border-bottom:0;padding-bottom:0}

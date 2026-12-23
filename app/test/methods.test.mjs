@@ -48,7 +48,7 @@ test('второй шанс при запуске: самая свежая по�
 });
 
 // Разбор UX 14.12: подпись «как откликнуться» на карточке и похожие с номером вместо hh.kz
-import { applyWay, directAlternatives } from '../src/applications/model.ts';
+import { applyWay, directAlternatives, moreLike, swapTitle } from '../src/applications/model.ts';
 
 const card = (id, extra) => ({
   id,
@@ -81,4 +81,28 @@ test('похожие для hh.kz: та же сфера, номер в пост�
   ];
   assert.deepEqual(directAlternatives(hh, pool).map((v) => v.id), ['a-6', 'a-2', 'a-1']);
   assert.deepEqual(directAlternatives({ ...hh, category: 'other' }, pool), []);
+});
+
+test('ещё в похожие после отклика: та же сфера, WhatsApp в посте, без откликнутых, сначала Про', () => {
+  const sent = card('a-1', { source_url: 'https://t.me/jobs_almaty/1', contact: ['whatsapp'] });
+  const pool = [
+    sent,
+    card('a-2', { source_url: 'https://t.me/jobs_almaty/2', contact: ['whatsapp'], posted_at: '2026-12-14T04:00:00Z' }),
+    card('a-3', { source_url: 'https://t.me/jobs_almaty/3', contact: ['phone'] }),
+    card('a-4', { source_url: 'https://t.me/jobs_almaty/4', contact: ['whatsapp'], category: 'sales' }),
+    card('a-5', { source_url: 'https://t.me/jobs_almaty/5', contact: ['whatsapp'], posted_at: '2026-12-01T05:00:00Z', top: true }),
+    card('a-6', { source_url: 'https://t.me/jobs_almaty/6', contact: ['whatsapp'] }),
+    card('a-7', { source_url: 'https://t.me/jobs_almaty/7', contact: ['whatsapp'], posted_at: '2026-12-10T05:00:00Z' }),
+    card('hh-8', { source_url: 'https://hh.kz/vacancy/8', contact: ['whatsapp'] }),
+    card('a-9', { source_url: 'https://t.me/jobs_almaty/9', contact: ['whatsapp'], shift: 'slot' }),
+  ];
+  // a-6 уже откликались: её нет
+  assert.deepEqual(moreLike(sent, pool, new Set(['a-6'])).map((v) => v.id), ['a-5', 'a-2', 'a-7']);
+  assert.deepEqual(moreLike({ ...sent, category: 'other' }, pool, new Set()), []);
+});
+
+test('тот же текст для другой вакансии: меняется только название', () => {
+  const text = 'Здравствуйте! Пишу по вакансии «Повар». Меня зовут Ержан. Вакансия ещё актуальна?';
+  assert.equal(swapTitle(text, 'Повар', 'Повар-универсал'), 'Здравствуйте! Пишу по вакансии «Повар-универсал». Меня зовут Ержан. Вакансия ещё актуальна?');
+  assert.equal(swapTitle('Мой текст без названия', 'Повар', 'Кассир'), 'Мой текст без названия');
 });

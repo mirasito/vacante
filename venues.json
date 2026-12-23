@@ -112005,6 +112005,13 @@
   "v": 3,
   "checked_at": "2026-12-02T10:44:27+00:00"
  },
+ "pavlodar:аманжолов": {
+  "name": "АМАНЖОЛОВ",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T14:41:53+00:00"
+ },
  "pavlodar:антон распопов": {
   "name": "Антон Распопов",
   "city": "pavlodar",
@@ -125292,6 +125299,13 @@
   ],
   "avatar": "ae7aa257807bedeb.jpg",
   "avatar_source": "website"
+ },
+ "shymkent:гамова е а": {
+  "name": "ИП Гамова Е.А",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T14:41:53+00:00"
  },
  "shymkent:гасыр энерджи констракшн": {
   "name": "Гасыр Энерджи Констракшн",

@@ -7712,6 +7712,13 @@
   "v": 3,
   "checked_at": "2026-11-06T00:44:08+00:00"
  },
+ "aktobe:иркиналинова зауреш енсегеновна": {
+  "name": "ИП ИРКИНАЛИНОВА ЗАУРЕШ ЕНСЕГЕНОВНА",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T04:43:11+00:00"
+ },
  "aktobe:ищанов т н": {
   "name": "Ищанов Т.Н.",
   "city": "aktobe",
@@ -10538,7 +10545,7 @@
   "instagram": "allsaintsbaralmaty",
   "website": "https://allsaintsbar.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001030857390",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -15743,7 +15750,7 @@
   "instagram": "damuzone",
   "website": "https://damuzone.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001019059840",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -20433,6 +20440,20 @@
   "avatar": "328ba408b545db9d.jpg",
   "avatar_source": "website"
  },
+ "almaty:holiday inn express almaty тоо тастай девелопмент": {
+  "name": "Holiday Inn Express Almaty (ТОО Тастай Девелопмент)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T04:43:11+00:00",
+  "instagram": "holidayinnexpress.almaty",
+  "website": "https://holidayinnexpress.com/almaty",
+  "source": "https://2gis.kz/almaty/firm/70000001054791402",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:home credit bank дб ао fortebank": {
   "name": "Home Credit Bank (ДБ АО «ForteBank»)",
   "city": "almaty",
@@ -22866,7 +22887,7 @@
   "instagram": "kemuri.lounge",
   "website": "https://kemuri.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001118573803",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -24677,6 +24698,13 @@
   "v": 3,
   "checked_at": "2026-11-01T16:42:40+00:00"
  },
+ "almaty:madonna almaty": {
+  "name": "Madonna Almaty",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T04:43:11+00:00"
+ },
  "almaty:magnetic": {
   "name": "Magnetic",
   "city": "almaty",
@@ -25784,6 +25812,13 @@
   "v": 3,
   "checked_at": "2026-12-16T00:42:35+00:00"
  },
+ "almaty:mini club": {
+  "name": "Mini Club",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T04:43:11+00:00"
+ },
  "almaty:mining capital group": {
   "name": "«Mining Capital Group».",
   "city": "almaty",
@@ -26429,7 +26464,7 @@
   "checked_at": "2026-11-10T16:45:28+00:00",
   "website": "https://my-pizza.kamiqr.com/",
   "source": "https://2gis.kz/almaty/branches/70000001060448923",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -36113,7 +36148,7 @@
   "checked_at": "2026-11-03T16:44:34+00:00",
   "website": "https://autopiter.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001039173098",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -51001,6 +51036,15 @@
   "v": 3,
   "checked_at": "2026-12-05T10:43:27+00:00"
  },
+ "almaty:сан дентал групп": {
+  "name": "САН ДЕНТАЛ ГРУПП",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T04:43:11+00:00",
+  "instagram": "sandental.clinic",
+  "source": "https://www.instagram.com/sandental.clinic/"
+ },
  "almaty:санаторий каргалы": {
   "name": "Санаторий Каргалы",
   "city": "almaty",
@@ -52963,6 +53007,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-19T08:44:53+00:00"
+ },
+ "almaty:техколор азия": {
+  "name": "ТЕХКОЛОР АЗИЯ",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T04:43:11+00:00",
+  "instagram": "techcolor.asia.kz",
+  "website": "https://techcolor.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001041663661",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:техно logic": {
   "name": "ИП Техно Logic",
@@ -58673,6 +58731,13 @@
    "website"
   ]
  },
+ "astana:b&a center": {
+  "name": "B&A Center",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T04:43:11+00:00"
+ },
  "astana:ba catering": {
   "name": "BA Catering",
   "city": "astana",
@@ -59749,7 +59814,7 @@
   "instagram": "capitalplast.kz",
   "website": "https://capital-plast.kz/",
   "source": "https://2gis.kz/astana/firm/70000001094215580",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -68920,7 +68985,7 @@
   "checked_at": "2026-11-17T17:43:18+00:00",
   "website": "http://qazrailautomatic.kz/",
   "source": "https://2gis.kz/astana/firm/70000001083323403",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -85299,6 +85364,13 @@
   "v": 3,
   "checked_at": "2026-10-31T14:43:47+00:00"
  },
+ "astana:строй маш комплект": {
+  "name": "Строй Маш Комплект",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T04:43:11+00:00"
+ },
  "astana:строй монтаж проект": {
   "name": "Строй Монтаж Проект",
   "city": "astana",
@@ -95494,7 +95566,7 @@
   "checked_at": "2026-11-17T17:43:18+00:00",
   "website": "https://www.mechta.kz/",
   "source": "https://digitalbusiness.kz/tag/mechta-kz/",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -96394,7 +96466,7 @@
   "checked_at": "2026-11-17T17:43:18+00:00",
   "website": "https://tanauto.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001059969996",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -99657,7 +99729,7 @@
   "checked_at": "2026-11-03T15:44:31+00:00",
   "website": "https://refloor.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001118400745",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -99916,7 +99988,7 @@
   "instagram": "sportmaster_kz",
   "website": "http://sportmaster.kz/",
   "source": "https://2gis.kz/karaganda/firm/11822477302834780",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -116271,7 +116343,7 @@
   "instagram": "advance.kz",
   "website": "http://advance.kz/",
   "source": "https://2gis.kz/petropavlovsk/firm/70000001089290927",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -116980,7 +117052,7 @@
   "instagram": "install1.kz",
   "website": "http://install1.kz/",
   "source": "https://2gis.kz/semej/firm/70000001052789954",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -122113,6 +122185,22 @@
   "instagram": "mykids_citymall",
   "source": "https://2gis.kz/shymkent/firm/70000001110569607"
  },
+ "shymkent:nemo kz": {
+  "name": "Nemo.kz",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T04:43:11+00:00",
+  "instagram": "nemo.kz",
+  "website": "https://nemo.kz/",
+  "source": "https://2gis.kz/shymkent/firm/70000001117388922",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "78cfdd0582dbe6c0.jpg",
+  "avatar_source": "website"
+ },
  "shymkent:neuromed clinic +": {
   "name": "Neuromed clinic +",
   "city": "shymkent",
@@ -123209,6 +123297,15 @@
   ],
   "avatar": "11ef8d7eac7e56c5.jpg",
   "avatar_source": "website"
+ },
+ "shymkent:ts оңтүстік мұнай сауда": {
+  "name": "TS ОҢТҮСТІК МҰНАЙ САУДА",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T04:43:11+00:00",
+  "instagram": "ts_ontustik",
+  "source": "https://2gis.kz/shymkent/firm/70000001033053307"
  },
  "shymkent:tsk trade": {
   "name": "TSK Trade",
@@ -126845,7 +126942,7 @@
   "checked_at": "2026-11-17T17:43:18+00:00",
   "website": "https://nomad.kz/",
   "source": "https://nomad.kz/ru/insurance-rules/pravila-med-za-RK-eng",
-  "avatar_checked_at": "2026-12-16T00:42:36+00:00",
+  "avatar_checked_at": "2026-12-23T04:43:12+00:00",
   "avatar_tried": [
    "website"
   ]

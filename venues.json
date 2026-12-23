@@ -5748,6 +5748,22 @@
    "website"
   ]
  },
+ "aktobe:kaspi": {
+  "name": "Kaspi",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00",
+  "instagram": "kaspi.kz",
+  "website": "https://kaspi.kz/",
+  "source": "https://2gis.kz/aktobe/firm/70000001031848232",
+  "avatar_checked_at": "2026-12-23T12:43:48+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "21894bc45015449a.jpg",
+  "avatar_source": "website"
+ },
  "aktobe:kaspi kz": {
   "name": "Kaspi.kz",
   "city": "aktobe",
@@ -8480,6 +8496,13 @@
   ],
   "avatar": "708d31e2525ed6ba.jpg",
   "avatar_source": "website"
+ },
+ "aktobe:сагиев": {
+  "name": "ИП Сагиев",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
  },
  "aktobe:сагимбаев с б": {
   "name": "САГИМБАЕВ С.Б.",
@@ -18832,6 +18855,15 @@
    "website"
   ]
  },
+ "almaty:franceska": {
+  "name": "Franceska",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00",
+  "instagram": "boutique_franceska",
+  "source": "https://2gis.kz/almaty/firm/9429940001450888"
+ },
  "almaty:free style": {
   "name": "Free Style",
   "city": "almaty",
@@ -25762,6 +25794,21 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T16:21:33+00:00"
+ },
+ "almaty:meteor it": {
+  "name": "Meteor it",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00",
+  "website": "http://meteorit.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001051827455",
+  "avatar_checked_at": "2026-12-23T12:43:48+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "790faf768cb9c99e.jpg",
+  "avatar_source": "website"
  },
  "almaty:metrix company": {
   "name": "metriX company",
@@ -34299,6 +34346,22 @@
   "v": 3,
   "checked_at": "2026-11-03T14:44:03+00:00"
  },
+ "almaty:uniqform": {
+  "name": "UNIQFORM",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00",
+  "instagram": "uniq.form.kz",
+  "website": "http://www.uniqform.com.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001084015884",
+  "avatar_checked_at": "2026-12-23T12:43:48+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "42c71b0ecb70df29.jpg",
+  "avatar_source": "website"
+ },
  "almaty:unique auto delivery": {
   "name": "Unique auto delivery",
   "city": "almaty",
@@ -39137,6 +39200,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-07T05:43:00+00:00"
+ },
+ "almaty:балакаев о а": {
+  "name": "ИП Балакаев О.А",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
  },
  "almaty:балгабаева": {
   "name": "Балгабаева",
@@ -48930,6 +49000,13 @@
   "instagram": "aikune.astana.kz",
   "source": "https://2gis.kz/almaty/firm/70000001118522270"
  },
+ "almaty:озен холдинг": {
+  "name": "Озен холдинг",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
+ },
  "almaty:озон": {
   "name": "Озон",
   "city": "almaty",
@@ -52057,6 +52134,13 @@
   ],
   "avatar": "37603eb3329d2afc.jpg",
   "avatar_source": "website"
+ },
+ "almaty:соколова лилия михайловна": {
+  "name": "Соколова Лилия Михайловна",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
  },
  "almaty:соло ллп solo llp": {
   "name": "СОЛО ЛЛП (SOLO LLP)",
@@ -63745,6 +63829,20 @@
   "checked_at": "2026-11-09T11:44:31+00:00",
   "instagram": "hotspotdonershop_",
   "source": "https://2gis.kz/astana/firm/70000001117475613"
+ },
+ "astana:hotel absolute kz": {
+  "name": "HOTEL-Absolute KZ",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00",
+  "instagram": "absolute_hotel_astana",
+  "website": "http://absolutehotel.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001019378006",
+  "avatar_checked_at": "2026-12-23T12:43:48+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:hotel aner": {
   "name": "ТОО Hotel ANER",
@@ -83068,6 +83166,13 @@
   "v": 3,
   "checked_at": "2026-12-03T16:43:56+00:00"
  },
+ "astana:омаров м и": {
+  "name": "Омаров М.И.",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
+ },
  "astana:омартрейд": {
   "name": "ОмарТрейд",
   "city": "astana",
@@ -84979,6 +85084,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T01:43:11+00:00"
+ },
+ "astana:северный": {
+  "name": "Северный",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
  },
  "astana:сегафредо": {
   "name": "Сегафредо",
@@ -91216,6 +91328,20 @@
   "avatar": "fd17ceba4a561cee.jpg",
   "avatar_source": "telegram"
  },
+ "atyrau:pca group": {
+  "name": "PCA Group",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00",
+  "instagram": "pcagroup.kz",
+  "website": "http://pcagroup.kz/",
+  "source": "https://2gis.kz/atyrau/firm/70000001046304531",
+  "avatar_checked_at": "2026-12-23T12:43:48+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "atyrau:peri": {
   "name": "PERI",
   "city": "atyrau",
@@ -95269,6 +95395,19 @@
   "website": "https://www.erg.kz/",
   "source": "https://www.erg.kz/en/about",
   "avatar_checked_at": "2026-12-17T12:45:43+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "karaganda:es group": {
+  "name": "Es group",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00",
+  "website": "http://loftpark.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001050229136",
+  "avatar_checked_at": "2026-12-23T12:43:48+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -103218,6 +103357,13 @@
   "avatar": "41feb2b98f3cc5be.jpg",
   "avatar_source": "website"
  },
+ "kokshetau:сабитов асет": {
+  "name": "Сабитов Асет",
+  "city": "kokshetau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
+ },
  "kokshetau:сапаров": {
   "name": "Сапаров",
   "city": "kokshetau",
@@ -111147,6 +111293,21 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-05T00:43:57+00:00"
+ },
+ "pavlodar:nordgold": {
+  "name": "Nordgold",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00",
+  "website": "https://nordgold.com/",
+  "source": "https://nordgold.com/about",
+  "avatar_checked_at": "2026-12-23T12:43:48+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "b48322173217fc80.jpg",
+  "avatar_source": "website"
  },
  "pavlodar:novaforma": {
   "name": "Novaforma",
@@ -122200,6 +122361,13 @@
   "v": 3,
   "checked_at": "2026-11-24T15:42:58+00:00"
  },
+ "shymkent:golden pallet shymkent": {
+  "name": "Golden Pallet Shymkent",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
+ },
  "shymkent:good vibes": {
   "name": "GOOD VIBES",
   "city": "shymkent",
@@ -129482,6 +129650,13 @@
   "v": 3,
   "checked_at": "2026-11-03T17:44:34+00:00"
  },
+ "taraz:завод металлоконструкций и резервуаров": {
+  "name": "Завод металлоконструкций и резервуаров",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
+ },
  "taraz:залиний": {
   "name": "Залиний",
   "city": "taraz",
@@ -132880,6 +133055,13 @@
   "v": 3,
   "checked_at": "2026-11-23T06:43:05+00:00"
  },
+ "uralsk:батыс арна": {
+  "name": "Батыс Арна",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
+ },
  "uralsk:батыс продукт": {
   "name": "Батыс-Продукт",
   "city": "uralsk",
@@ -136194,6 +136376,13 @@
   "instagram": "magazinavtokoleso",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721314218"
  },
+ "ust-kamenogorsk:агапеева о а": {
+  "name": "Агапеева О.А",
+  "city": "ust-kamenogorsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
+ },
  "ust-kamenogorsk:агротехменеджмент": {
   "name": "АгроТехМенеджмент",
   "city": "ust-kamenogorsk",
@@ -137982,6 +138171,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-28T09:43:44+00:00"
+ },
+ "ust-kamenogorsk:самойленко д а": {
+  "name": "Самойленко Д.А",
+  "city": "ust-kamenogorsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T12:43:48+00:00"
  },
  "ust-kamenogorsk:сапаров": {
   "name": "Сапаров",

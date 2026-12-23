@@ -41988,6 +41988,13 @@
    "website"
   ]
  },
+ "almaty:еренчиева": {
+  "name": "Еренчиева",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-23T00:41:48+00:00"
+ },
  "almaty:ерланов": {
   "name": "ЕРЛАНОВ",
   "city": "almaty",

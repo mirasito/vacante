@@ -1,11 +1,6 @@
 {
  "sent": [
   {
-   "date": "2026-11-23",
-   "theme": "tip",
-   "key": "pay"
-  },
-  {
    "date": "2026-11-24",
    "theme": "pay",
    "key": "Бариста"
@@ -149,6 +144,11 @@
    "date": "2026-12-22",
    "theme": "venue",
    "key": "almaty:sun group"
+  },
+  {
+   "date": "2026-12-23",
+   "theme": "tip",
+   "key": "whatsapp"
   }
  ]
 }

@@ -1,6 +1,6 @@
 // Работодатель размещает вакансию или смену: анкета, предпросмотр, отправка на проверку, закрытие.
 import { creditsLeft, endDialog, getJob, myJobs, setDialog, useCredit } from "./db.js";
-import { fetchPasted, fileOf, findCity, looksPasted, parseVacancy, pasteUrl } from "./paste.js";
+import { fetchPasted, fileOf, findCity, looksPasted, onlyCity, parseVacancy, pasteUrl } from "./paste.js";
 import { extractFile, siteCabinets } from "./server.js";
 import * as job from "./employer.js";
 import { sendNotice, wakeSite } from "./notices.js";
@@ -11,14 +11,8 @@ import { postPay } from "./payments.js";
 import { freeText, noteGone } from "./botlog.js";
 
 const postIntro = (price) =>
-  `Нет текста — ответьте на вопросы ниже, это пара минут. Вакансия выйдет${price ? ` за ${job.money(price)}` : ""} ` +
+  `Вакансия выйдет${price ? ` за ${job.money(price)}` : ""} ` +
   "на vacante.kz, в приложении, в подборках подписчикам бота и в Telegram-канале вашего города, отклики кандидатов придут сюда.";
-
-// Первым делом — вставить готовый текст: из 25 брошенных в ноябре анкет 19 бросили на первых двух вопросах,
-// а текст вакансии у работодателя обычно уже есть (пост в другом канале, объявление на hh.kz)
-const PASTE_HINT =
-  "<b>Есть готовое объявление? Просто пришлите его сюда</b>: текстом, ссылкой (hh.kz, пост в Telegram-канале), " +
-  "PDF, Word, фото или скриншотом. Я сам заполню анкету, останется проверить.";
 
 // Новый черновик вместо старого. Возвращает id черновика или текст ошибки.
 // cameFrom — откуда пришёл работодатель (jobs.came_from): его называет каждый вход в анкету, список в index.js
@@ -43,20 +37,27 @@ export async function startPost(env, m, kind, cameFrom) {
   const chatId = m.chat.id;
   const created = await newDraft(env, chatId, m.from, kind, cameFrom);
   if (created.error) return send(env, chatId, created.error);
-  const { text, keyboard } = job.askScreen(job.stepsFor({ kind })[0]);
+  // Первым — объявление одним сообщением (employer.js firstScreen), вопросы по одному — по кнопке
+  const { text, keyboard } = job.firstScreen(kind);
   const price = await postPriceFor(env, chatId);
   // Из меню работодателя: про размещение там уже рассказали, сразу к делу
-  const intro = cameFrom === "menu" ? "" : `${kind === "shift" ? shift.shiftIntro(price) : postIntro(price)}\n\n`;
-  return send(env, chatId, `${PASTE_HINT}\n\n${intro}${text}`, keyboard);
+  const intro = cameFrom === "menu" ? "" : `\n\n${kind === "shift" ? shift.shiftIntro(price) : postIntro(price)}`;
+  return send(env, chatId, `${text}${intro}`, keyboard);
 }
+
+/** Как заполнили анкету (jobs.filled): line — одной строкой, text — готовым текстом, link, file, ask — по вопросам.
+ * Первое и пишем: по нему отчёт видит, помог ли первый экран «одним сообщением». */
+const markFilled = (env, id, how) =>
+  env.DB.prepare("UPDATE jobs SET filled = ? WHERE id = ? AND filled IS NULL").bind(how, id).run();
 
 // Поля из вставленного текста, которые можно взять в анкету этого вида
 const PASTE_FIELDS = { vacancy: ["city", "title", "company", "salary", "schedule", "address", "details"],
   shift: ["city", "title", "company", "salary", "address", "details"] };
 
 /** Разбирает вставленный текст или ссылку в черновик. → { draft } или { error }.
- * fromFile: текст из файла или фото, ссылки в нём не открываем, разбираем сам текст. */
-export async function pasteInto(env, draft, text, fromFile = false) {
+ * fromFile: текст из файла или фото, ссылки в нём не открываем, разбираем сам текст.
+ * keepOptional: необязательные вопросы, ответа на которые в тексте нет, всё равно задать (короткое сообщение). */
+export async function pasteInto(env, draft, text, fromFile = false, keepOptional = false) {
   const url = fromFile ? null : pasteUrl(text);
   if (url?.kind === "other") return { error: "Эту ссылку открыть не могу. Вставьте текст вакансии сообщением или ответьте на вопрос." };
   const found = url ? await fetchPasted(url, fetch, env.SITE_URL || undefined) : parseVacancy(text);
@@ -69,13 +70,31 @@ export async function pasteInto(env, draft, text, fromFile = false) {
   }
   // Необязательное, чего в тексте не нашлось, не спрашиваем: всё видно в предпросмотре. Кроме компании: её
   // спросим последней, с кнопкой «Частное лицо»
-  for (const step of job.stepsFor(draft)) if (step.optional && step.field !== "company" && next[step.field] == null) next[step.field] = "";
+  if (!keepOptional) {
+    for (const step of job.stepsFor(draft)) if (step.optional && step.field !== "company" && next[step.field] == null) next[step.field] = "";
+  }
   return { draft: next, found: Object.keys(found).length };
 }
 
 const PASTED = "✍️ Заполнил анкету из вашего текста. Если чего-то не хватит, спрошу, а в конце покажу карточку для проверки.";
 const FROM_FILE = "📄 Заполнил анкету из вашего файла. Если чего-то не хватило, спрошу, а в конце покажу карточку для проверки.";
 const NOTHING_IN_FILE = "Прочитал файл, но не нашёл в нём вакансии. Вставьте текст сообщением или ответьте на вопрос.";
+// «Здравствуйте» на первом экране — не должность
+const GREETING = /^(?:здравствуйте|здраствуйте|привет|добрый\s+(?:день|вечер)|доброе\s+утро|салем|сәлем|ассалам\S*|hello|hi|да|нет|ок|хорошо|спасибо|рахмет)[\s!.,)]*$/i;
+/** Короткое сообщение на первом экране — объявление: нашлись два поля из должности, оплаты, города и графика
+ * («Повар, Астана»), или это одна должность без вопроса («Грузчик на склад») — остальное спросим. */
+const oneMessageOk = (before, after, text) => {
+  const found = ["title", "salary", "city", "schedule"].filter((f) => before[f] == null && after[f]);
+  if (found.length >= 2) return true;
+  // Выбрали «по вопросам» и отвечают на вопрос о городе: одно слово — не должность, а неудачный ответ
+  return before.filled !== "ask" && found[0] === "title" && !text.includes("?") && after.title.split(/\s+/).length <= 6;
+};
+const FIELD_WORDS = { city: "город", title: "должность", salary: "оплату", schedule: "график", address: "адрес", company: "название" };
+// «✍️ Взял из сообщения: должность, город, оплату.» — что легло в анкету из короткого сообщения
+const takenNote = (before, after) => {
+  const taken = Object.keys(FIELD_WORDS).filter((f) => before[f] == null && after[f] != null && after[f] !== "");
+  return `✍️ Взял из сообщения: ${taken.map((f) => FIELD_WORDS[f]).join(", ")}. Осталось несколько вопросов, в конце покажу карточку для проверки.`;
+};
 
 /** Кабинет в приложении: вакансия из вставленного текста, дальше анкета в чате с ботом. */
 export async function pasteFromApp(env, user, text) {
@@ -177,7 +196,10 @@ export async function postAnswer(env, m, d) {
     const got = await extractFile(env, file);
     if (got.error) return send(env, chatId, got.error, askAgain());
     const r = await pasteInto(env, draft, [m.caption, got.text].filter(Boolean).join("\n\n"), true);
-    if (r.draft && r.found) return advance(env, chatId, r.draft, undefined, FROM_FILE);
+    if (r.draft && r.found) {
+      await markFilled(env, draft.id, "file");
+      return advance(env, chatId, r.draft, undefined, FROM_FILE);
+    }
     return send(env, chatId, NOTHING_IN_FILE, askAgain());
   }
   const text = m.text || m.caption || "";
@@ -185,11 +207,29 @@ export async function postAnswer(env, m, d) {
   if ((draft.step === "city" || draft.step === "title") && looksPasted(text)) {
     const r = await pasteInto(env, draft, text);
     // На вопросе «Кого ищете?» длинная должность — обычный ответ, если разбор её не нашёл
-    if (r.draft && (draft.step !== "title" || r.draft.title)) return advance(env, chatId, r.draft, undefined, PASTED);
+    if (r.draft && (draft.step !== "title" || r.draft.title)) {
+      await markFilled(env, draft.id, pasteUrl(text) ? "link" : "text");
+      return advance(env, chatId, r.draft, undefined, PASTED);
+    }
     if (r.error) return send(env, chatId, r.error, job.askScreen(job.stepsFor(draft).find((s) => s.field === draft.step)).keyboard);
   }
-  // Город словами вместо кнопки: «Алматы», «в Астане»
-  if (draft.step === "city" && findCity(text)) return advance(env, chatId, { ...draft, city: findCity(text) });
+  if (draft.step === "city") {
+    const city = findCity(text);
+    // Город словами вместо кнопки: «Алматы», «в Астане»
+    if (city && onlyCity(text)) return advance(env, chatId, { ...draft, city });
+    // Первый экран: объявление одной строкой, «Нужен повар, Астана, 12 000 ₸ за смену»
+    const again = draft.filled === "ask" ? askAgain() : job.firstScreen(draft.kind).keyboard;
+    if (job.SEEKER_TEXT.test(text)) return send(env, chatId, job.SEEKER_HINT, job.firstScreen(draft.kind).keyboard);
+    const r = text.trim() && !GREETING.test(text.trim()) ? await pasteInto(env, draft, text, false, true) : {};
+    if (r.draft && oneMessageOk(draft, r.draft, text)) {
+      await markFilled(env, draft.id, "line");
+      return advance(env, chatId, r.draft, undefined, takenNote(draft, r.draft));
+    }
+    // Вопрос вместо объявления («Сколько стоит?»): его видит менеджер, анкета ждёт дальше
+    if (text.includes("?")) return freeText(env, m);
+    if (city) return advance(env, chatId, { ...draft, city });
+    return send(env, chatId, draft.filled === "ask" ? "Выберите город кнопкой." : job.FIRST_AGAIN, again);
+  }
   const { job: next, error } = job.answer(draft, draft.step, text);
   if (error) return send(env, chatId, error, job.askScreen(job.stepsFor(draft).find((s) => s.field === draft.step)).keyboard);
   return advance(env, chatId, next);
@@ -225,6 +265,12 @@ export async function postButton(env, q, ctx) {
     }
     await endDialog(env, chatId);
     return edit(env, chatId, messageId, "Отменили. Разместить вакансию заново: /vacancy");
+  }
+  // «Ответить на вопросы по одному» на первом экране: показываем первый вопрос — город
+  if (q.data === "jobask") {
+    if (draft.step !== "city") return null;
+    await markFilled(env, draft.id, "ask");
+    return edit(env, chatId, messageId, ...screen(job.askScreen(job.stepsFor(draft)[0])));
   }
   if (q.data === "jobsend") return draft.step ? null : submit(env, chatId, messageId, draft, ctx);
   if (q.data === "jobfree") return draft.step ? null : submit(env, chatId, messageId, draft, ctx, "free");
@@ -471,7 +517,9 @@ export async function resumeButton(env, q) {
   if (draft.cancelled_at) await env.DB.prepare("UPDATE jobs SET cancelled_at = NULL WHERE id = ?").bind(draft.id).run();
   await setDialog(env, chatId, "post", draft.id);
   const step = job.nextStep(draft);
-  const { text, keyboard } = step ? job.askScreen(step) : await preview(env, chatId, draft);
+  // Ничего не заполнено и вопросы не выбирали: снова первый экран «одним сообщением»
+  const fresh = step?.field === "city" && job.nudgeStage(draft) === "empty" && draft.filled !== "ask";
+  const { text, keyboard } = fresh ? job.firstScreen(draft.kind) : step ? job.askScreen(step) : await preview(env, chatId, draft);
   return edit(env, chatId, q.message.message_id, text, keyboard);
 }
 

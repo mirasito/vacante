@@ -342,7 +342,9 @@ def test_outreach_funnel_and_kpis():
     assert (n["cab_open"], n["cab_pro_open"], n["cab_login"], n["cab_pro_paid"]) == (1, 1, 0, 0)
     assert (n["kpi_consent_reached"], n["kpi_consent_passed"]) == (12, 9)
 
-    text = report.compose(Period("week", date(2026, 12, 5), date(2026, 12, 6)), {**n, "paid": 6, "applied": 100}, {}, [])
+    text = report.compose(Period("week", date(2026, 12, 5), date(2026, 12, 6)),
+                          {**n, "paid": 6, "applied": 100, "jobs_started": 10, "kpi_first_drop": 2}, {}, [])
+    assert "✅ Бросили анкету на первом шаге: 20% (было 56%, цель не больше 30%)" in text
     assert "Ушло 2, ответили 2, «нет» 1 → открыли кабинет 1, вошли 0, сводку включили 0 → «Поднять в топ» открыли 1" in text
     assert "<b>Доработки: показатели</b>" in text
     assert "✅ Оплаты работодателей: 6 (было 2, цель 5)" in text

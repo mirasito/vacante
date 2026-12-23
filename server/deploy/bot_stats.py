@@ -37,6 +37,10 @@ QUERIES = [
     ("работодатели: на каком вопросе бросили черновик (kind, step)",
      "SELECT kind, coalesce(step, '—') AS step, cancelled_at IS NOT NULL AS cancelled, COUNT(*) AS n FROM jobs "
      "WHERE status = 'draft' AND created_at >= ? GROUP BY 1, 2, 3 ORDER BY 4 DESC"),
+    ("работодатели: как начали анкету с периода (filled: line — одним сообщением на первом экране, text — готовым "
+     "текстом, link — ссылкой, file — файлом, ask — «по вопросам», — — ничего не прислали) → дошли до карточки, отправили",
+     "SELECT kind, coalesce(filled, '—') AS filled, COUNT(*) AS jobs, SUM(step IS NULL) AS to_card, "
+     "SUM(status != 'draft') AS sent FROM jobs WHERE created_at >= ? GROUP BY 1, 2 ORDER BY 3 DESC"),
     ("работодатели: брошенные черновики — подписан ли как соискатель, сек до последнего ответа, час (UTC+5)",
      "SELECT j.kind, coalesce(j.step, '—') AS step, (s.chat_id IS NOT NULL) AS seeker_sub, "
      "CAST(strftime('%s', j.updated_at) - strftime('%s', j.created_at) AS INTEGER) AS sec, "

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 
-import { publicNumbers } from "../src/internal.ts";
+import { publicNumbers, responsiveVacancies } from "../src/internal.ts";
 import { roleKey } from "../src/digest.ts";
 import { runReminders, type BotDeps } from "../src/reminder-bot.ts";
 import { putVideo } from "../src/seekers.ts";
@@ -858,6 +858,40 @@ test("цифры для «Работодателям»: переходы и пр
   const ok = await s.call("GET", "/internal/numbers", { headers: { authorization: `Bearer ${internalKey(TOKEN)}` } });
   assert.equal(ok.status, 200);
   assert.equal(typeof ok.json.clicks, "number");
+});
+
+test("отвечающие работодатели: открыли профиль из отклика или пригласили — выше в списках все их открытые вакансии", async () => {
+  await setup();
+  const db = s.db;
+  const T = "2026-12-01T05:00:00Z";
+  db.prepare("INSERT INTO seekers (id, first_name, lang, consent_version, consent_at, created_at, seen_at) VALUES (?, ?, 'ru', 'v', ?, ?, ?)")
+    .run(501, "Ержан", T, T, T);
+  db.prepare("INSERT INTO seekers (id, first_name, lang, consent_version, consent_at, created_at, seen_at) VALUES (?, ?, 'ru', 'v', ?, ?, ?)")
+    .run(502, "Тест", T, T, T);
+  const app = db.prepare(
+    "INSERT INTO applications (seeker_id, vacancy_id, title, city, stage, created_at, updated_at, sent_at) VALUES (?, ?, 'Повар', 'almaty', ?, ?, ?, ?)",
+  );
+  const viewed = Number(app.run(501, "chan-1", "sent", T, T, T).lastInsertRowid); // открыли профиль
+  app.run(501, "chan-5", "interview", T, T, T); // человек отметил собеседование
+  app.run(501, "chan-7", "sent", T, T, T); // молчат
+  const old = Number(app.run(501, "chan-8", "sent", "2026-09-01T05:00:00Z", "2026-09-01T05:00:00Z", "2026-09-01T05:00:00Z").lastInsertRowid);
+  const tester = Number(app.run(502, "chan-9", "sent", T, T, T).lastInsertRowid);
+  const view = db.prepare("INSERT INTO views (seeker_id, link_code, application_id, at) VALUES (?, 'x', ?, ?)");
+  view.run(501, viewed, "2026-12-02T05:00:00Z");
+  view.run(501, old, "2026-09-02T05:00:00Z"); // давно
+  view.run(502, tester, "2026-12-02T05:00:00Z"); // проверка выкладки
+  // CRM: у работодателя «Арман» две открытые вакансии и одна снятая, у «Зерна» одна
+  db.prepare("INSERT INTO employers (id, key, name, first_seen, last_seen) VALUES (1, 'арман', 'Арман', ?, ?), (2, 'зерно', 'Зерно', ?, ?)").run(T, T, T, T);
+  db.prepare("INSERT INTO venues (id, key, employer_id, name, first_seen, last_seen) VALUES (10, 'almaty:арман', 1, 'Арман', ?, ?), (20, 'almaty:зерно', 2, 'Зерно', ?, ?)").run(T, T, T, T);
+  const ev = db.prepare("INSERT INTO employer_vacancies (id, venue_id, title, source, posted_at, first_seen, last_seen, active) VALUES (?, ?, 'Повар', 'telegram', ?, ?, ?, ?)");
+  ev.run("chan-1", 10, T, T, T, 1);
+  ev.run("chan-2", 10, T, T, T, 1);
+  ev.run("chan-3", 10, T, T, T, 0);
+  ev.run("chan-7", 20, T, T, T, 1);
+  assert.deepEqual(responsiveVacancies(db, Date.parse("2026-12-04T06:00:00Z")), { vacancies: ["chan-1", "chan-2", "chan-5"], employers: 1 });
+  assert.equal((await s.call("GET", "/internal/responsive", {})).status, 403);
+  const ok = await s.call("GET", "/internal/responsive", { headers: { authorization: `Bearer ${internalKey(TOKEN)}` } });
+  assert.equal(ok.status, 200);
 });
 
 test("«Где вы живёте?» бот больше не спрашивает: ни в день профиля, ни потом", async () => {

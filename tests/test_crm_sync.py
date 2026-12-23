@@ -133,3 +133,19 @@ def test_hh_companies_reads_logo_site_and_plain_about():
     assert out[0] == {"id": "1", "logo": "https://img/240.png", "site": "https://greenwich.kz",
                       "about": "Сеть кофеен «Greenwich» Алматы"}
     assert out[1] == {"id": "2"}
+
+
+def test_save_responsive_keeps_last_list_when_server_fails(tmp_path):
+    from vacante.crm_sync import save_responsive
+
+    def handler(request):
+        assert request.url.path == "/internal/responsive"
+        return httpx.Response(200, json={"vacancies": ["chan-1", "hh-2"], "employers": 1})
+    with httpx.Client(base_url="https://api.test", transport=httpx.MockTransport(handler)) as client:
+        save_responsive(client, tmp_path)
+    saved = json.loads((tmp_path / "responsive.json").read_text("utf-8"))
+    assert saved["vacancies"] == ["chan-1", "hh-2"] and saved["employers"] == 1 and saved["updated_at"]
+    # Сервер не ответил: прошлый список остаётся
+    with httpx.Client(base_url="https://api.test", transport=httpx.MockTransport(lambda r: httpx.Response(502))) as client:
+        save_responsive(client, tmp_path)
+    assert json.loads((tmp_path / "responsive.json").read_text("utf-8"))["vacancies"] == ["chan-1", "hh-2"]

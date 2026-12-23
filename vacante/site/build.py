@@ -59,6 +59,42 @@ def employer_prices(wrangler: Path = HERE.parents[1] / "bot" / "wrangler.toml") 
 NUMBERS_FRESH = timedelta(days=2)
 
 
+# Порядок в списках (пункт 4 от 21.12): «Срочно» первыми, дальше по свежести с поправкой на то, ответит ли
+# работодатель. Пост без прямого контакта (только ссылка на пост, OLX) смотрится на сутки старше, hh.kz — на двое:
+# там откликаются только с аккаунтом hh, а к нему уходило 45% всех переходов при ответах в разы реже. Работодатель,
+# который открывал профили из откликов или приглашал, смотрится на сутки моложе. Ни одна вакансия не пропадает,
+# меняется только место в списке
+RANK_NO_DIRECT = timedelta(days=1)
+RANK_HH = timedelta(days=2)
+RANK_RESPONSIVE = timedelta(days=1)
+RESPONSIVE_FRESH = timedelta(days=3)
+DIRECT_CONTACTS = {"whatsapp", "phone", "telegram"}
+
+
+def responsive_ids(data_dir: Path, now: datetime) -> set[str]:
+    """Вакансии отвечающих работодателей (data/responsive.json, vacante.crm_sync). Старше трёх суток — не верим:
+    сервер давно не отвечал, и порядок идёт просто по свежести и контактам."""
+    try:
+        raw = json.loads((data_dir / "responsive.json").read_text("utf-8"))
+        if now - datetime.fromisoformat(raw["updated_at"]) > RESPONSIVE_FRESH:
+            return set()
+        return {str(v) for v in raw["vacancies"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+
+
+def rank_key(v: Vacancy, now: datetime, responsive: set[str]) -> tuple[bool, datetime]:
+    """Ключ сортировки списков: (не «Срочно», «как будто опубликована»). Меньше — выше."""
+    at = datetime.fromisoformat(v.posted_at)
+    if v.source == "hh":
+        at -= RANK_HH
+    elif v.source != "bot" and not v.shift_date and not DIRECT_CONTACTS & set(v.contact):
+        at -= RANK_NO_DIRECT
+    if v.id in responsive:
+        at += RANK_RESPONSIVE
+    return (not v.is_top(now), -at.timestamp())
+
+
 def employer_numbers(data_dir: Path, vacancies: int, now: datetime) -> dict | None:
     """Живые цифры для «Работодателям» (разбор UX 14.12): вакансий на сайте сейчас и с сервера (data/numbers.json,
     vacante.crm_sync) переходы к работодателям за 7 дней, прямые контакты, анкеты соискателей. Подписчики подборок
@@ -825,9 +861,9 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
           admin_password: str | None = None) -> int:
     now = now or datetime.now(timezone.utc)
     base_url = base_url.rstrip("/")
-    vacancies = sorted(load_vacancies(data_dir), key=lambda v: v.posted_at, reverse=True)
-    # Оплаченные «🔥 Срочно» первыми во всех списках, дальше по новизне
-    vacancies.sort(key=lambda v: not v.is_top(now))
+    # Оплаченные «🔥 Срочно» первыми во всех списках, дальше по новизне с поправкой на ответ работодателя (rank_key)
+    responsive = responsive_ids(data_dir, now)
+    vacancies = sorted(load_vacancies(data_dir), key=lambda v: rank_key(v, now, responsive))
     venues = venue_store.load(data_dir)
     tg_channels = telegram_channels(data_dir)
     envs = {lang: _env(lang) for lang in i18n.LANGS}

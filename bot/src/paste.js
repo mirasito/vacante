@@ -55,6 +55,32 @@ const LONG_LINE = 30;
 const split = (line) => (line.length > LONG_LINE ? line.split(SENTENCE) : [line])
   .flatMap((part) => part.split(CLAUSE)).map((part) => part.trim()).filter(Boolean);
 
+// Объявление одной строкой в ответ на «Пришлите объявление одним сообщением», бывает и без запятых:
+// «Нужен повар Астана 250000», «Нужна уборщица 2/2 Шымкент 150 тыс». Режем перед суммой, чтобы должность и оплата
+// легли в свои поля (запятые режет split). Только короткое сообщение в одну строку: в многострочных объявлениях
+// строки уже разложены по полям
+const ONE_LINE_MAX = 200;
+const BEFORE_MONEY = /(?<!\d)\s+(?=(?:(?:зарплата|заработная плата|з\/п|зп|оплата|оклад|ставка|доход)[\s:–—-]*)?(?:от\s+|до\s+)?\d[\d\s]*(?:₸|тг|тенге|теңге|тыс|000|к(?![а-яё]))(?![\d/]))/iu;
+const PAY_UNIT = /^(?:за|в|на)?\s*(?:смену|день|месяц|час|сутки|ауысым\S*|күн\S*|ай\S*|сағат\S*)[\s:,–—-]*$/i;
+const oneLine = (text) => (line) => {
+  if (text.includes("\n") || text.length > ONE_LINE_MAX) return [line];
+  // «Зарплата 200 000» — сумма при своей подписи, её не отрываем
+  if (Object.values(LABELS).some((re) => re !== LABELS.title && re.test(line))) return [line];
+  const at = line.search(BEFORE_MONEY);
+  // «ауысымына 15 000 ₸», «в день 15 000»: перед суммой не должность, а за что платят
+  if (at > 0 && PAY_UNIT.test(line.slice(0, at))) return [line];
+  return at > 0 ? [line.slice(0, at).replace(/[\s,]+$/, ""), line.slice(at).trim()] : [line];
+};
+
+// Город в конце должности («Повар Астана», «Грузчик в Алматы») — это поле «Город», не часть должности
+const CITY_TAIL = new RegExp(
+  `[\\s,–—-]+(?:(?:в|во|г\\.?|город)\\s*)?(?:${CITY_WORDS.map(([, re]) => re.source).join("|")})[\\p{L}-]*[\\s.,!]*$`, "iu");
+
+const CITY_ANY = new RegExp(`(?:${CITY_WORDS.map(([, re]) => re.source).join("|")})[\\p{L}-]*`, "giu");
+/** Сообщение — только город: «Алматы», «в Астане», «г. Шымкент». */
+export const onlyCity = (text) =>
+  !!findCity(text) && !/\p{L}{2,}|\d/u.test(String(text).replace(CITY_ANY, "").replace(/(?<!\p{L})(?:в|во|г|город)(?!\p{L})/giu, ""));
+
 // «В кафе «Арман» требуется повар»: должность после слова «требуется» в середине предложения, место — до него
 const INLINE_TITLE = /^(?:(?:в|во)\s+(.{2,50}?)\s+)?(?:срочно\s+)?(?:требуется|требуются|нужен|нужна|нужны|ищем|ищет)\s+(.{2,60})$/i;
 // По-казахски должность перед словом: «Аспаз керек», «Даяшылар қажет»
@@ -63,14 +89,24 @@ const KK_TITLE = /^(?:срочно\s+|шұғыл\s+)?(.{2,40}?)\s+(?:керек|
 /** Текст объявления → поля анкеты, которые удалось найти (остальные не возвращаются). */
 export function parseVacancy(raw) {
   const text = String(raw ?? "").replace(/\r/g, "");
-  const lines = text.split("\n").map(clean).filter(Boolean).flatMap(split);
+  const lines = text.split("\n").map(clean).filter(Boolean).flatMap(split).flatMap(oneLine(text));
   const out = {};
   // Строки, которые уже разложены по полям: в «Подробности» их не повторяем
   const used = new Set();
+  let softSalary = null;
   const take = (field, value, line) => {
     let v = clean(value).replace(/^[\s:–—-]+|[\s.,;!:]+$/g, "");
     // «12 000 тг, Алматы»: город в конце уходит в поле «Город», а не в зарплату или должность
     if (field !== "address" && field !== "details") v = v.replace(/,\s*[^,]*$/, (tail) => (findCity(tail) && !/\d/.test(tail) ? "" : tail));
+    if (field === "title" && out.title == null) {
+      v = v.replace(CITY_TAIL, "");
+      // «Уборщица 2/2», «Повар сменный график»: график из должности — в поле «График»
+      const sm = SCHEDULE.exec(v);
+      if (sm && sm.index > 2) {
+        if (out.schedule == null) out.schedule = cut(v.slice(sm.index).replace(/[\s.,;!:]+$/, ""), MAX.schedule);
+        v = v.slice(0, sm.index).replace(/[\s,(–—-]+$/, "");
+      }
+    }
     if (v && out[field] == null) {
       out[field] = cut(field === "title" ? upper(v) : v, MAX[field]);
       // Обрезанную строку оставляем и в подробностях, чтобы хвост не потерялся
@@ -91,7 +127,9 @@ export function parseVacancy(raw) {
           take("salary", rest.slice(from ? from.index : pay.index));
           rest = rest.slice(0, pay.index).replace(/[\s,(–—-]*(?:от|до|зп|з\/п|зарплата|оплата)?[\s:,(–—-]*$/i, "");
         }
-        if (rest && !(field === "title" && rest.length > 60)) take(field, rest, line);
+        // «Оплата каждый день» без суммы — не зарплата, если сумма есть в другой строке: решим после поиска сумм
+        if (field === "salary" && !/\d/.test(rest)) softSalary ??= { rest, line };
+        else if (rest && !(field === "title" && rest.length > 60)) take(field, rest, line);
         break;
       }
     }
@@ -118,6 +156,8 @@ export function parseVacancy(raw) {
     else if (out.schedule == null && SCHEDULE.test(line) && line.length <= 80) take("schedule", line, line);
     else if (out.address == null && ADDRESS.test(line) && line.length <= 120) take("address", line, line);
   }
+  // «Зарплата: договорная»: суммы нигде нет, подпись без цифр и есть зарплата
+  if (out.salary == null && softSalary) take("salary", softSalary.rest, softSalary.line);
   // «Требуется официант в кафе «Арман», Астана, ул. Кенесары 40»: адрес в конце строки, из которой уже взяли
   // должность. Раньше он терялся: строка целиком считалась разобранной и в подробности тоже не попадала
   if (out.address == null) {

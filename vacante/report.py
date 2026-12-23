@@ -171,6 +171,10 @@ BOT_QUERIES = {
                 "AND decided_at >= ?1 AND decided_at < ?2",
     "bot_apps": "SELECT COUNT(*) AS n FROM applications WHERE created_at >= ?1 AND created_at < ?2",
     "form_open": "SELECT coalesce(SUM(n), 0) AS n FROM form_events WHERE step = 'open' AND day BETWEEN ?3 AND ?4",
+    # Анкеты в боте, брошенные на первом экране: ничего не прислали и вопросов не выбрали (с 23.12 первый экран —
+    # «Пришлите объявление одним сообщением», bot/src/employer.js firstScreen)
+    "kpi_first_drop": "SELECT COUNT(*) AS n FROM jobs WHERE created_at >= ?1 AND created_at < ?2 "
+                      "AND status = 'draft' AND step = 'city' AND title IS NULL",
 }
 
 
@@ -318,6 +322,9 @@ def kpi_lines(cur: Numbers) -> list[str]:
          if g("emp_views") and "kpi_pf_clicks" in cur else None, "6%", 15, True, "%"),
         ("Переходы на hh.kz из всех", 100 * g("clicks_hh", 0) / contacts if contacts else None, "42%", 35, False, "%"),
         ("Работодатели открыли кабинет p.vacante.kz/e/", value("cab_open"), "1", 15, True, ""),
+        # Пункты от 23.12: база — неделя 14–20.12
+        ("Бросили анкету на первом шаге", share("kpi_first_drop", "jobs_started") if "kpi_first_drop" in cur else None,
+         "56%", 30, False, "%"),
     ]
     out = []
     for name, v, base, target, up, unit in rows:

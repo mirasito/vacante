@@ -1,0 +1,93 @@
+// Приложение vacante для ChatGPT (server/src/chatgpt-app.ts): MCP по JSON-RPC на /mcp.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import { search, stems } from "../src/chatgpt-app.ts";
+import { startServer } from "./helpers.ts";
+
+const FEED = {
+  city: "astana",
+  vacancies: [
+    { id: "tg-1", title: "Грузчик", employer: "ТОО Склад", pay: "15 000 ₸ за смену", posted_at: "2026-12-22T05:00:00+00:00", shift: "shift", contact: ["phone"] },
+    { id: "tg-2", title: "Повар", employer: "Кафе Арман", pay: "250 000 ₸", schedule: "5/2", posted_at: "2026-12-21T05:00:00+00:00" },
+    { id: "hh-3", title: "Помощник повара", text: "Помогать повару на кухне", posted_at: "2026-12-22T06:00:00+00:00" },
+    { id: "tg-4", title: "Разнорабочий", text: "Нужны грузчики на разгрузку фур", posted_at: "2026-12-20T05:00:00+00:00", shift: "part" },
+  ],
+};
+
+async function server() {
+  const fetched: string[] = [];
+  const fetchImpl = (async (url: string | URL) => {
+    fetched.push(String(url));
+    return String(url).endsWith("/app/data/astana.json")
+      ? new Response(JSON.stringify(FEED))
+      : new Response("Not Found", { status: 404 });
+  }) as typeof fetch;
+  const s = await startServer({ fetch: fetchImpl });
+  const rpc = (body: unknown) => s.call("POST", "/mcp", { body });
+  return { s, fetched, rpc };
+}
+
+test("stems: окончания не мешают найти профессию", () => {
+  assert.deepEqual(stems("Грузчики, поваром"), ["грузчи", "повар"]);
+  assert.deepEqual(stems("ночные смены"), ["ночн", "смен"]);
+});
+
+test("search: слово в названии выше слова в тексте, фильтр смен, ссылка с меткой", () => {
+  const found = search(FEED.vacancies, { query: "повар" }, "https://vacante.kz");
+  assert.deepEqual(found.map((f) => f.title), ["Повар", "Помощник повара"]);
+  assert.equal(found[0]!.url, "https://vacante.kz/v/tg-2/?utm_source=chatgpt_app");
+  const shifts = search(FEED.vacancies, { query: "грузчик", shiftsOnly: true }, "https://vacante.kz");
+  assert.deepEqual(shifts.map((f) => f.title), ["Грузчик", "Разнорабочий"]);
+  assert.equal(search(FEED.vacancies, { limit: 2 }, "https://vacante.kz").length, 2);
+});
+
+test("MCP: initialize, список инструментов, поиск, уведомление и ошибки", async () => {
+  const { s, fetched, rpc } = await server();
+  try {
+    const init = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {} } });
+    assert.equal(init.status, 200);
+    assert.equal(init.json.result.protocolVersion, "2025-06-18");
+    assert.ok(init.json.result.capabilities.tools);
+
+    const note = await rpc({ jsonrpc: "2.0", method: "notifications/initialized" });
+    assert.equal(note.status, 202);
+    assert.equal(note.text, "");
+
+    const list = await rpc({ jsonrpc: "2.0", id: 2, method: "tools/list" });
+    const tool = list.json.result.tools[0];
+    assert.equal(tool.name, "search_vacancies");
+    assert.equal(tool.annotations.readOnlyHint, true);
+    assert.ok(tool.inputSchema.properties.city.enum.includes("astana"));
+
+    const call = await rpc({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "search_vacancies", arguments: { city: "astana", query: "грузчик" } } });
+    const result = call.json.result;
+    assert.equal(result.structuredContent.vacancies.length, 2);
+    assert.match(result.content[0].text, /^Вакансии на vacante\.kz, Астана, «грузчик»:/);
+    assert.match(result.content[0].text, /1\. Грузчик — ТОО Склад, 15 000 ₸ за смену, опубликована 22\.12\. Контакты работодателя: https:\/\/vacante\.kz\/v\/tg-1\/\?utm_source=chatgpt_app/);
+    // Вторая выдача по тому же городу — из памяти, без нового запроса ленты
+    await rpc({ jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "search_vacancies", arguments: { city: "astana" } } });
+    assert.equal(fetched.length, 1);
+
+    const empty = await rpc({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "search_vacancies", arguments: { city: "taraz", query: "повар" } } });
+    assert.match(empty.json.result.content[0].text, /нет вакансий по запросу «повар»/);
+
+    const city = await rpc({ jsonrpc: "2.0", id: 6, method: "tools/call", params: { name: "search_vacancies", arguments: { city: "moscow" } } });
+    assert.equal(city.json.result.isError, true);
+
+    const unknown = await rpc({ jsonrpc: "2.0", id: 7, method: "resources/list" });
+    assert.equal(unknown.json.error.code, -32601);
+
+    const batch = await rpc([{ jsonrpc: "2.0", id: 8, method: "ping" }, { jsonrpc: "2.0", method: "notifications/initialized" }]);
+    assert.deepEqual(batch.json, [{ jsonrpc: "2.0", id: 8, result: {} }]);
+
+    assert.equal((await s.call("GET", "/mcp")).status, 405);
+    // Строки подтверждения домена пока нет
+    assert.equal((await s.call("GET", "/.well-known/openai-apps-challenge")).status, 404);
+    // Только API: на страницах профиля инструмента нет
+    const profile = await s.call("POST", "/mcp", { host: "p.vacante.kz", body: { jsonrpc: "2.0", id: 9, method: "ping" } });
+    assert.ok(profile.status >= 400);
+  } finally {
+    await s.close();
+  }
+});

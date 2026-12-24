@@ -15,6 +15,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import {
   Browsers,
   DisconnectReason,
+  downloadMediaMessage,
   isLidUser,
   isPnUser,
   makeWASocket,
@@ -26,7 +27,7 @@ import {
 } from "baileys";
 import QRCode from "qrcode";
 
-import { parse, phoneOfJid, quotaSpent, typingMs, type WaContent } from "./messages.ts";
+import { parse, phoneOfJid, quotaSpent, typingMs, voiceMedia, voiceSeconds, type WaContent } from "./messages.ts";
 
 export type WaState = "idle" | "pairing" | "connecting" | "open" | "stopped";
 
@@ -51,9 +52,11 @@ export type WaEvent =
   | { type: "state"; state: WaState; reason?: string; me?: string }
   | { type: "qr"; png: string; n: number }
   | { type: "limits"; restricted: Restriction; quota: Quota | null }
-  | { type: "message"; phone: string; id: string; from_me: boolean; kind: string; text: string; at: string; name?: string }
+  | { type: "message"; phone: string; id: string; from_me: boolean; kind: string; text: string; at: string; name?: string; seconds?: number }
   | { type: "edit"; phone: string; id: string; kind: string; text: string; at: string }
-  | { type: "delete"; phone: string; id: string; at: string };
+  | { type: "delete"; phone: string; id: string; at: string }
+  // Запись голосового, аудио или кружка к сообщению id (base64): сервер её расшифрует и сотрёт
+  | { type: "audio"; phone: string; id: string; seconds?: number; data: string };
 
 export class WaError extends Error {
   code: "not_connected" | "restricted" | "quota" | "not_on_whatsapp" | "failed";
@@ -62,6 +65,9 @@ export class WaError extends Error {
     this.code = code;
   }
 }
+
+/** Больше не качаем: столько же принимает сервер (server/src/voice.ts, MAX_BYTES). */
+const AUDIO_MAX_BYTES = 16 * 1024 * 1024;
 
 /** Паузы перед переподключением: после обрыва сразу не долбим WhatsApp. */
 const BACKOFF = [2_000, 5_000, 15_000, 30_000, 60_000, 120_000, 300_000];
@@ -282,15 +288,33 @@ export class WaClient {
     if (sock !== this.sock) return;
     const phone = await this.phoneOf(sock, m.key);
     if (!phone) return; // группы, рассылки, каналы
-    const parsed = parse(normalizeMessageContent(m.message) as WaContent | undefined);
+    const content = normalizeMessageContent(m.message) as WaContent | undefined;
+    const parsed = parse(content);
     if (!parsed) return;
     const at = tsOf(m.messageTimestamp);
     if (parsed.type === "delete") this.opts.emit({ type: "delete", phone, id: parsed.target, at });
     else if (parsed.type === "edit") this.opts.emit({ type: "edit", phone, id: parsed.target, kind: parsed.kind, text: parsed.text, at });
     else {
       const name = !m.key.fromMe && typeof m.pushName === "string" ? m.pushName.trim().slice(0, 60) : "";
-      this.opts.emit({ type: "message", phone, id: m.key.id ?? "", from_me: !!m.key.fromMe, kind: parsed.kind, text: parsed.text, at, ...(name ? { name } : {}) });
+      const secs = !m.key.fromMe ? voiceSeconds(content) : null;
+      this.opts.emit({ type: "message", phone, id: m.key.id ?? "", from_me: !!m.key.fromMe, kind: parsed.kind, text: parsed.text, at,
+        ...(name ? { name } : {}), ...(secs !== null ? { seconds: secs } : {}) });
+      // Голосовое собеседника: скачиваем запись и отдаём серверу на расшифровку (после самого сообщения)
+      const media = !m.key.fromMe && m.key.id ? voiceMedia(content) : null;
+      if (media) await this.sendAudio(sock, m, phone, media.seconds);
     }
+  }
+
+  private async sendAudio(sock: WASocket, m: WAMessage, phone: string, seconds: number | null) {
+    let data: Buffer;
+    try {
+      data = await downloadMediaMessage(m, "buffer", {}, { logger: quiet as never, reuploadRequest: sock.updateMediaMessage });
+    } catch (err) {
+      console.warn(`whatsapp: голосовое не скачать: ${(err as Error).message.replace(/\d{6,}/g, "…")}`);
+      return;
+    }
+    if (!data.length || data.length > AUDIO_MAX_BYTES) return;
+    this.opts.emit({ type: "audio", phone, id: m.key.id ?? "", ...(seconds !== null ? { seconds } : {}), data: data.toString("base64") });
   }
 
   /** Ограничение номера и квота новых чатов. Ошибку запроса не считаем ограничением. */

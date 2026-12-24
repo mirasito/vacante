@@ -398,6 +398,12 @@ export function internalRoutes(ctx: Ctx): Route[] {
       return { json: publicNumbers(ctx.db, ctx.now()) };
     }),
 
+    // Отвечающие работодатели для порядка в списках сайта и приложения: сбор раз в час кладёт их в data/responsive.json
+    route("GET", "api", "/internal/responsive", (req) => {
+      check(req);
+      return { json: responsiveVacancies(ctx.db, ctx.now()) };
+    }),
+
     route("POST", "api", "/internal/job-clicks", async (req) => {
       check(req);
       const body = (await req.json<{ job_id?: unknown; since?: unknown }>()) ?? {};
@@ -423,6 +429,50 @@ export function internalRoutes(ctx: Ctx): Route[] {
       return { json: { cabinets: cabinetsOfChat(digestDeps(), chat) } };
     }),
   ];
+}
+
+/** Сколько дней работодатель считается отвечающим после того, как открыл профиль из отклика или пригласил. */
+export const RESPONSIVE_DAYS = 60;
+/** Не считаются: проверка выкладки и тестовые имена, как в отчёте и publicNumbers. */
+const REAL_SEEKER = `s.id != 9007199254740991 AND lower(s.first_name) NOT LIKE '%test%' AND s.first_name NOT LIKE '%тест%'
+  AND s.first_name NOT LIKE '%Тест%'`;
+
+/**
+ * Вакансии работодателей, которые отвечают (пункт 4 от 21.12): за RESPONSIVE_DAYS дней открыли ссылку на профиль
+ * из отклика или человек отметил приглашение, собеседование, оффер или выход. Работодатель — по CRM (вакансия →
+ * заведение → работодатель), так в список попадают и его новые вакансии. Сайт и приложение ставят их выше в списках
+ * (vacante/site/build.py rank_key). Только id открытых вакансий и число работодателей, без людей.
+ */
+export function responsiveVacancies(db: Ctx["db"], now: number): { vacancies: string[]; employers: number } {
+  const since = new Date(now - RESPONSIVE_DAYS * DAY_MS).toISOString().replace(/\.\d{3}Z$/, "Z");
+  const answered = (
+    db
+      .prepare(
+        `SELECT DISTINCT a.vacancy_id AS id FROM applications a JOIN seekers s ON s.id = a.seeker_id
+         WHERE (EXISTS (SELECT 1 FROM views v WHERE v.application_id = a.id AND v.at >= ?)
+             OR (a.stage IN ('invited', 'interview', 'offer', 'hired') AND a.updated_at >= ?))
+           AND ${REAL_SEEKER}`,
+      )
+      .all(since, since) as { id: string }[]
+  ).map((r) => r.id);
+  const list = JSON.stringify(answered);
+  const employers = (
+    db
+      .prepare(
+        `SELECT DISTINCT ve.employer_id AS id FROM employer_vacancies ev JOIN venues ve ON ve.id = ev.venue_id
+         WHERE ev.id IN (SELECT value FROM json_each(?))`,
+      )
+      .all(list) as { id: number }[]
+  ).map((r) => r.id);
+  const theirs = (
+    db
+      .prepare(
+        `SELECT ev.id FROM employer_vacancies ev JOIN venues ve ON ve.id = ev.venue_id
+         WHERE ev.active = 1 AND ve.employer_id IN (SELECT value FROM json_each(?))`,
+      )
+      .all(JSON.stringify(employers)) as { id: string }[]
+  ).map((r) => r.id);
+  return { vacancies: [...new Set([...answered, ...theirs])].sort(), employers: employers.length };
 }
 
 /** Числа для страницы «Работодателям»: переходы к работодателям, прямые контакты, сколько вакансий их получили, анкеты. */

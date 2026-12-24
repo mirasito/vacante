@@ -138,4 +138,42 @@ if ! swapon --show --noheadings | grep -q .; then
   fi
 fi
 
+log "Расшифровка голосовых (server/src/voice.ts): whisper.cpp на этом сервере, без облака"
+# Сборка и модель — server/deploy/whisper.sh. Если не вышло (нет сети до GitHub или Hugging Face), выкладка
+# идёт дальше: голосовые просто не расшифруются, и ассистент попросит написать текстом, как раньше
+voice_ready=
+if bash "$here/whisper.sh"; then
+  voice_ready=1
+else
+  echo "::warning::Расшифровка голосовых не установилась, голосовые останутся без текста. Напишите Claude в тред"
+fi
+install -m 755 "$here/voice.sh" /usr/local/sbin/vacante-voice
+voice=/var/lib/vacante/voice
+install -d -o vacante -g vacante -m 700 "$voice" "$voice/in" "$voice/out" "$voice/tmp"
+install -m 644 "$here/vacante-voice.service" /etc/systemd/system/vacante-voice.service
+install -m 644 "$here/vacante-voice.path" /etc/systemd/system/vacante-voice.path
+systemctl daemon-reload
+systemctl enable --now vacante-voice.path
+if [ -n "$voice_ready" ]; then
+  # Проверка всей цепочки, как у настоящего голосового: запись в in/ → vacante-voice.path → служба → итог в out/.
+  # Запись — фраза из нашего ролика «Смены» (content/talk), в журнал выкладки можно
+  rm -f "$voice/out/check.txt" "$voice/out/check.err"
+  install -o vacante -g vacante -m 600 "$here/voice-check.ogg" "$voice/tmp/check"
+  mv "$voice/tmp/check" "$voice/in/check"
+  started=$(date +%s)
+  for _ in $(seq 120); do
+    if [ -f "$voice/out/check.txt" ] || [ -f "$voice/out/check.err" ]; then break; fi
+    sleep 5
+  done
+  if [ -f "$voice/out/check.txt" ]; then
+    heard=$(tail -n +2 "$voice/out/check.txt" | tr '\n' ' ')
+    echo "Проверочное голосовое (5 с) расшифровано за $(($(date +%s) - started)) с, язык $(head -n 1 "$voice/out/check.txt"): $heard"
+    grep -qi 'овар' <<< "$heard" || echo "::warning::Расшифровка проверочного голосового не похожа на «Повар получает около 17 000 тенге за смену…»"
+  else
+    echo "::warning::Проверочное голосовое не расшифровалось: $(cat "$voice/out/check.err" 2>/dev/null || echo 'служба не ответила за 10 минут')"
+    journalctl -u vacante-voice -n 20 --no-pager || true
+  fi
+  rm -f "$voice/in/check" "$voice/out/check.txt" "$voice/out/check.err"
+fi
+
 log "Готово"

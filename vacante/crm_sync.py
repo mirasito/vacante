@@ -226,6 +226,7 @@ def run(data_dir: Path, vacancies: list[Vacancy], now: datetime | None = None) -
         stats["bot_jobs"] = len(extra.get("jobs", []))
         stats["payments"] = len(extra.get("payments", []))
         save_numbers(client, data_dir)
+        save_responsive(client, data_dir)
         return stats
 
 
@@ -246,3 +247,23 @@ def save_numbers(client: httpx.Client, data_dir: Path) -> None:
         return
     numbers["updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     (data_dir / NUMBERS).write_text(json.dumps(numbers, ensure_ascii=False) + "\n", "utf-8")
+
+
+RESPONSIVE = "responsive.json"
+
+
+def save_responsive(client: httpx.Client, data_dir: Path) -> None:
+    """Вакансии работодателей, которые отвечают (server/src/internal.ts responsiveVacancies): открыли профиль из
+    отклика или пригласили. Сайт и приложение ставят их выше в списках (site/build.py rank_key). Сервер не ответил —
+    остаётся прошлый список."""
+    try:
+        r = client.get("/internal/responsive")
+        r.raise_for_status()
+        data = r.json()
+        vacancies = [str(v) for v in data["vacancies"]]
+    except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+        log.warning("CRM: отвечающие работодатели не пришли (%s)", type(exc).__name__)
+        return
+    out = {"vacancies": vacancies, "employers": int(data.get("employers") or 0),
+           "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    (data_dir / RESPONSIVE).write_text(json.dumps(out, ensure_ascii=False) + "\n", "utf-8")

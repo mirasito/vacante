@@ -16,9 +16,11 @@ import type { Ctx } from "./app.ts";
 import { adminGuard, bearer, internalGuard, sameKey } from "./auth.ts";
 import { langOf } from "./business-faq.ts";
 import { tx } from "./db.ts";
+import { cabinetKey } from "./employer-cabinet.ts";
 import { HttpError, route, type Route } from "./http.ts";
 import { open, serverKey, type Sealed } from "./seal.ts";
 import { iso } from "./seekers.ts";
+import { MAX_BYTES, transcriptField, VOICE_KINDS } from "./voice.ts";
 import { localDayStart, OFFSET_MS } from "./time.ts";
 
 /** Общий ключ сервера и службы vacante-wa: считается из токена бота, выкладка кладёт его службе в /etc/vacante/wa.env. */
@@ -33,7 +35,11 @@ export const GAP_MIN_MS = 20 * 60_000;
 export const GAP_MAX_MS = 40 * 60_000;
 /** На сообщения старше суток ассистент уже не отвечает. */
 export const REPLY_WINDOW_MS = 24 * 3_600_000;
+/** Второе письмо в наш чат без ответа — не раньше, чем через трое суток после нашего последнего. */
+export const FOLLOWUP_AFTER_MS = 3 * 24 * 3_600_000;
 const TEXT_LIMIT = 1500;
+/** Событие службы с записью голосового: base64 от MAX_BYTES (voice.ts) и немного на поля. */
+const WA_EVENT_LIMIT = Math.ceil((MAX_BYTES * 4) / 3) + 64 * 1024;
 const AGENT_NOTE = { ru: "🤖 Ответ ассистента vacante.kz", kk: "🤖 vacante.kz ассистентінің жауабы" } as const;
 
 /** «Нет» на наше письмо: больше первыми не пишем, отвечать не нужно. */
@@ -145,9 +151,11 @@ export type WaEvent =
   | { type: "state"; state: WaState; reason?: string; me?: string }
   | { type: "qr"; png: string; n: number }
   | { type: "limits"; restricted?: WaStatus["restricted"]; quota?: WaStatus["quota"] }
-  | { type: "message"; phone: string; id: string; from_me?: boolean; kind?: string; text?: string; at?: string; name?: string }
+  | { type: "message"; phone: string; id: string; from_me?: boolean; kind?: string; text?: string; at?: string; name?: string; seconds?: number }
   | { type: "edit"; phone: string; id: string; kind?: string; text?: string; at?: string }
-  | { type: "delete"; phone: string; id: string; at?: string };
+  | { type: "delete"; phone: string; id: string; at?: string }
+  // Запись голосового, аудио или кружка к уже присланному сообщению id: служба скачала её сама, data — base64
+  | { type: "audio"; phone: string; id: string; seconds?: number; data: string };
 
 /** Письма в очередь и чаты, начатые раньше вручную (workflow «WhatsApp», запечатано ключом сервера). */
 export interface QueueBox {
@@ -157,6 +165,13 @@ export interface QueueBox {
   contacted?: { vacancy?: unknown; at?: unknown; label?: unknown; stop?: unknown }[];
   /** Отменить письма, которые ещё не ушли (all — все). */
   cancel?: unknown;
+  /**
+   * Письма не по объявлению (Мирас 24.12: брошенные вакансии в боте и компании из списка на обзвон), те же 20 в день.
+   * Без followup — первое письмо на номер из карточки 2ГИС или из текста вакансии в боте, если с этим номером ещё
+   * не переписывались. С followup — второе письмо в наш чат по вакансии (номер сервер берёт из объявления), где нам
+   * не ответили, не раньше FOLLOWUP_AFTER_MS после нашего письма. ref — откуда письмо (bot-58, call-wefind), для журнала.
+   */
+  direct?: { ref?: unknown; phone?: unknown; vacancy?: unknown; text?: unknown; label?: unknown; followup?: unknown }[];
 }
 
 export function createWhatsApp(ctx: Ctx, service: WaService) {
@@ -173,7 +188,11 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
   const chatByPhone = db.prepare("SELECT * FROM wa_chats WHERE phone = ?");
   // Чат начали мы (письмо из очереди или вручную из WhatsApp Web): «нет» в нём — отказ от наших писем
   const weWroteFirst = db.prepare("SELECT 1 FROM wa_messages WHERE chat_ref = ? AND author IN ('outreach', 'note') LIMIT 1");
+  // Ответил работодатель или Мирас написал сам с телефона: второе письмо из очереди уже не к месту
+  const hasReply = db.prepare("SELECT 1 FROM wa_messages WHERE chat_ref = ? AND author IN ('client', 'owner') LIMIT 1");
   const chatById = db.prepare("SELECT * FROM wa_chats WHERE id = ?");
+  const vacancyTitle = db.prepare("SELECT title FROM employer_vacancies WHERE id = ?");
+  const titleOf = (id: string) => (vacancyTitle.get(id) as { title: string } | undefined)?.title ?? null;
 
   // ——— Мирасу в Telegram: чат @manager_vacante с ботом (как пересылка писем работодателей, botchats.ts)
   function ownerChat(): number | null {
@@ -244,12 +263,13 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
   }
 
   // ——— События службы
-  function upsertMessage(chat: ChatRow, id: string, author: string, kind: string, text: string, at: string): boolean {
-    const { changes } = db.prepare(
+  /** Новое сообщение → его id; null, если такое уже записано. */
+  function upsertMessage(chat: ChatRow, id: string, author: string, kind: string, text: string, at: string): number | null {
+    const row = db.prepare(
       `INSERT INTO wa_messages (chat_ref, wa_id, author, kind, text, at) VALUES (?, ?, ?, ?, ?, ?)
-       ON CONFLICT (chat_ref, wa_id) DO NOTHING`,
-    ).run(chat.id, id, author, kind, text.slice(0, 4000), at);
-    return Number(changes) > 0;
+       ON CONFLICT (chat_ref, wa_id) DO NOTHING RETURNING id`,
+    ).get(chat.id, id, author, kind, text.slice(0, 4000), at) as { id: number } | undefined;
+    return row ? row.id : null;
   }
 
   async function event(ev: WaEvent): Promise<void> {
@@ -310,8 +330,18 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
         .get(phone, name, when, when) as unknown as ChatRow;
     }
     if (!chat || !ev.id) return;
+    if (ev.type === "audio") {
+      // Расшифровываем только то, что прислал собеседник: свои голосовые Мирас знает и так
+      const msg = db.prepare("SELECT id, kind FROM wa_messages WHERE chat_ref = ? AND wa_id = ? AND author = 'client' AND deleted_at IS NULL")
+        .get(chat.id, ev.id) as { id: number; kind: string } | undefined;
+      const bytes = Buffer.from(String(ev.data ?? ""), "base64");
+      if (msg && VOICE_KINDS.has(msg.kind) && bytes.length && bytes.length <= MAX_BYTES) {
+        ctx.voice?.fromBytes({ source: "wa", messageRef: msg.id, chatRef: chat.id, kind: msg.kind, seconds: ev.seconds, bytes });
+      }
+      return;
+    }
     if (ev.type === "delete") {
-      db.prepare("UPDATE wa_messages SET text = '', deleted_at = ? WHERE chat_ref = ? AND wa_id = ?").run(at(ev.at), chat.id, ev.id);
+      db.prepare("UPDATE wa_messages SET text = '', transcript = NULL, deleted_at = ? WHERE chat_ref = ? AND wa_id = ?").run(at(ev.at), chat.id, ev.id);
       return;
     }
     const kind = typeof ev.kind === "string" && /^[a-z_]{1,20}$/.test(ev.kind) ? ev.kind : "text";
@@ -323,11 +353,14 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
     }
     const when = at(ev.at);
     // Наше письмо или ответ ассистента приходят обратно от службы с тем же номером: запись уже есть
-    if (!upsertMessage(chat, ev.id, ev.from_me ? "owner" : "client", kind, text, when)) return;
+    const messageRef = upsertMessage(chat, ev.id, ev.from_me ? "owner" : "client", kind, text, when);
+    if (messageRef === null) return;
     if (ev.from_me) {
       db.prepare("UPDATE wa_chats SET last_at = max(last_at, ?), last_owner_at = ?, waiting = 0 WHERE id = ?").run(when, when, chat.id);
       return;
     }
+    // Голосовое собеседника: запись служба пришлёт следом событием «audio», а разговор подождёт её уже сейчас
+    if (VOICE_KINDS.has(kind)) ctx.voice?.expect({ source: "wa", messageRef, chatRef: chat.id, kind, seconds: ev.seconds });
     const lang = text ? langOf(text) : chat.lang;
     if (kind === "text" && STOP.test(text) && weWroteFirst.get(chat.id)) {
       // «Нет» на наше письмо: как обещали, больше не пишем, и отвечать на него не нужно
@@ -374,6 +407,7 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
     const results: { item: string; status: string; reason?: string }[] = [];
     const hasMessages = db.prepare("SELECT 1 FROM wa_messages WHERE chat_ref = ? LIMIT 1");
     const hasQueued = db.prepare("SELECT 1 FROM wa_outbox WHERE chat_ref = ? AND status = 'queued' LIMIT 1");
+    const lastOurs = db.prepare("SELECT max(at) AS at FROM wa_messages WHERE chat_ref = ? AND author IN ('outreach', 'note', 'agent')");
     tx(db, () => {
       if (data.cancel === "all") {
         const { changes } = db.prepare("UPDATE wa_outbox SET status = 'cancelled', error = 'отменили' WHERE status = 'queued'").run();
@@ -412,6 +446,38 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
         db.prepare("INSERT INTO wa_outbox (chat_ref, text, created_at) VALUES (?, ?, ?)").run(chat.id, text, iso(now));
         results.push({ item: vacancy, status: "queued" });
       }
+      for (const d of (data.direct ?? []).slice(0, 100)) {
+        const ref = String(d.ref ?? "").trim().slice(0, 60);
+        const text = typeof d.text === "string" ? d.text.trim() : "";
+        const label = String(d.label ?? "").trim().slice(0, 120);
+        const skip = (reason: string) => results.push({ item: ref, status: "skipped", reason });
+        if (!ref || !label || !text || text.length > 4000) { skip("нет ref, названия или текста"); continue; }
+        if (d.followup === true) {
+          const contact = contactOf.get(String(d.vacancy ?? "")) as { whatsapp: string | null; phone: string | null } | undefined;
+          const phone = waPhone(contact?.whatsapp) ?? waPhone(contact?.phone);
+          const chat = phone ? (chatByPhone.get(phone) as ChatRow | undefined) : undefined;
+          if (!chat || !weWroteFirst.get(chat.id)) { skip("по этой вакансии мы ещё не писали"); continue; }
+          if (chat.stopped_at) { skip("просил не писать"); continue; }
+          if (hasReply.get(chat.id)) { skip("уже ответили, разговор ведёт ассистент"); continue; }
+          if (hasQueued.get(chat.id)) { skip("письмо уже в очереди"); continue; }
+          const last = (lastOurs.get(chat.id) as { at: string | null } | undefined)?.at;
+          if (last && now - Date.parse(last) < FOLLOWUP_AFTER_MS) { skip("наше письмо было меньше трёх дней назад"); continue; }
+          db.prepare("INSERT INTO wa_outbox (chat_ref, text, created_at, kind) VALUES (?, ?, ?, 'followup')").run(chat.id, text, iso(now));
+          results.push({ item: ref, status: "queued" });
+          continue;
+        }
+        const phone = waPhone(String(d.phone ?? ""));
+        if (!phone) { skip("нет номера"); continue; }
+        const existing = chatByPhone.get(phone) as ChatRow | undefined;
+        if (existing?.stopped_at) { skip("просил не писать"); continue; }
+        if (existing && (hasMessages.get(existing.id) || hasQueued.get(existing.id))) { skip("этому номеру уже писали"); continue; }
+        const chat = existing ?? (db.prepare(
+          "INSERT INTO wa_chats (phone, label, created_at, last_at) VALUES (?, ?, ?, ?) RETURNING *",
+        ).get(phone, label, iso(now), iso(now)) as unknown as ChatRow);
+        if (!chat.label) db.prepare("UPDATE wa_chats SET label = ? WHERE id = ?").run(label, chat.id);
+        db.prepare("INSERT INTO wa_outbox (chat_ref, text, created_at) VALUES (?, ?, ?)").run(chat.id, text, iso(now));
+        results.push({ item: ref, status: "queued" });
+      }
     });
     return results;
   }
@@ -429,18 +495,23 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
     const nextAt = Date.parse(getState("next_at") ?? "");
     if (Number.isFinite(nextAt) && now < nextAt) return "wait";
     const job = db.prepare(
-      `SELECT o.id, o.text, c.id AS chat_id, c.phone, c.stopped_at FROM wa_outbox o JOIN wa_chats c ON c.id = o.chat_ref
+      `SELECT o.id, o.text, o.kind, c.id AS chat_id, c.phone, c.stopped_at FROM wa_outbox o JOIN wa_chats c ON c.id = o.chat_ref
        WHERE o.status = 'queued' ORDER BY o.id LIMIT 1`,
-    ).get() as { id: number; text: string; chat_id: number; phone: string; stopped_at: string | null } | undefined;
+    ).get() as { id: number; text: string; kind: string; chat_id: number; phone: string; stopped_at: string | null } | undefined;
     if (!job) return "empty";
     const fail = (status: "failed" | "cancelled", error: string) =>
       db.prepare("UPDATE wa_outbox SET status = ?, error = ? WHERE id = ?").run(status, error, job.id);
-    // Пока письмо ждало, работодатель или Мирас могли написать сами: тогда первое письмо уже не первое
+    const followup = job.kind === "followup";
+    // Пока письмо ждало, работодатель или Мирас могли написать сами: тогда первое письмо уже не первое,
+    // а второе (followup) не нужно, если нам ответили
     if (job.stopped_at) { fail("cancelled", "просил не писать"); return "cancelled"; }
-    if (db.prepare("SELECT 1 FROM wa_messages WHERE chat_ref = ? LIMIT 1").get(job.chat_id)) { fail("cancelled", "чат уже начат"); return "cancelled"; }
+    if (followup ? hasReply.get(job.chat_id) : db.prepare("SELECT 1 FROM wa_messages WHERE chat_ref = ? LIMIT 1").get(job.chat_id)) {
+      fail("cancelled", followup ? "уже ответили" : "чат уже начат");
+      return "cancelled";
+    }
     busy = true;
     try {
-      const sent = await service.send(job.phone, job.text, true);
+      const sent = await service.send(job.phone, job.text, !followup);
       const done = iso(ctx.now());
       tx(db, () => {
         db.prepare("UPDATE wa_outbox SET status = 'sent', sent_at = ?, error = NULL WHERE id = ?").run(done, job.id);
@@ -473,29 +544,55 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
   }
 
   // ——— Ассистент: ждущие ответа чаты (их забирает chats.yml вместе с @manager_vacante) и его ответы
-  const recent = db.prepare("SELECT author, kind, text, at FROM wa_messages WHERE chat_ref = ? AND deleted_at IS NULL ORDER BY at DESC, id DESC LIMIT ?");
+  const recent = db.prepare("SELECT author, kind, text, transcript, at FROM wa_messages WHERE chat_ref = ? AND deleted_at IS NULL ORDER BY at DESC, id DESC LIMIT ?");
 
   function inboxChats(limit: number) {
     const now = ctx.now();
+    // Голосовое ещё расшифровывается (voice.ts): разговор подождёт, чтобы ассистент ответил на текст
+    const hold = ctx.voice?.notPending("wa", "c.id") ?? { sql: "1", args: [] };
     const rows = db.prepare(
-      `SELECT * FROM wa_chats WHERE waiting = 1 AND last_in_at >= ?
-         AND (agent_at IS NULL OR agent_at < last_in_at) AND (last_owner_at IS NULL OR last_owner_at < last_in_at)
-       ORDER BY last_in_at LIMIT ?`,
-    ).all(iso(now - REPLY_WINDOW_MS), limit) as unknown as ChatRow[];
-    return rows.map((c) => ({
-      conv: `wa-${c.id}`,
-      source: "whatsapp",
-      employer: c.label || null,
+      `SELECT c.* FROM wa_chats c WHERE c.waiting = 1 AND c.last_in_at >= ?
+         AND (c.agent_at IS NULL OR c.agent_at < c.last_in_at) AND (c.last_owner_at IS NULL OR c.last_owner_at < c.last_in_at)
+         AND ${hold.sql}
+       ORDER BY c.last_in_at LIMIT ?`,
+    ).all(iso(now - REPLY_WINDOW_MS), ...hold.args, limit) as unknown as ChatRow[];
+    return rows.map((c) => {
       // true — работодатель, которому vacante написал первым; false — человек написал на номер сам (кто угодно)
-      we_wrote_first: !!weWroteFirst.get(c.id),
-      lang: c.lang === "kk" ? "kk" : "ru",
-      messages: (recent.all(c.id, 12) as { author: string; kind: string; text: string; at: string }[]).reverse().map((m) => ({
-        from: m.author === "client" ? "client" : m.author === "owner" ? "manager" : m.author === "agent" ? "assistant" : "vacante",
-        minutes_ago: Math.max(0, Math.round((now - Date.parse(m.at)) / 60_000)),
-        ...(m.kind === "text" ? {} : { kind: m.kind }),
-        text: redactWa(m.author === "outreach" ? outreachForAgent(m.text) : m.text).slice(0, TEXT_LIMIT),
-      })),
-    }));
+      const first = !!weWroteFirst.get(c.id);
+      return {
+        conv: `wa-${c.id}`,
+        source: "whatsapp",
+        employer: c.label || null,
+        we_wrote_first: first,
+        ...(first ? linksFor(c) : {}),
+        lang: c.lang === "kk" ? "kk" : "ru",
+        messages: (recent.all(c.id, 12) as { author: string; kind: string; text: string; transcript: string | null; at: string }[]).reverse().map((m) => ({
+          from: m.author === "client" ? "client" : m.author === "owner" ? "manager" : m.author === "agent" ? "assistant" : "vacante",
+          minutes_ago: Math.max(0, Math.round((now - Date.parse(m.at)) / 60_000)),
+          ...(m.kind === "text" ? {} : { kind: m.kind }),
+          text: redactWa(m.author === "outreach" ? outreachForAgent(m.text) : m.text).slice(0, TEXT_LIMIT),
+          ...transcriptField(m.kind, m.transcript, redactWa, TEXT_LIMIT),
+        })),
+      };
+    });
+  }
+
+  /**
+   * Ссылки для ответа работодателю, которому мы написали первыми: в первом письме ссылок нет
+   * (короткий вопрос), их присылает ассистент, когда работодатель ответил с интересом.
+   * links.cabinet — его кабинет (отклики, вакансии), links.pro — оплата «Про» по каждой вакансии из наших писем.
+   */
+  function linksFor(c: ChatRow) {
+    if (c.employer_id == null) return {};
+    const key = cabinetKey(ctx.config.botToken, c.employer_id);
+    const base = `${ctx.config.profileOrigin}/e/${key}`;
+    const ids = (JSON.parse(c.vacancies || "[]") as unknown[]).filter((v): v is string => typeof v === "string").slice(-3);
+    return {
+      links: {
+        cabinet: base,
+        pro: ids.map((id) => ({ vacancy: id, title: titleOf(id), url: `${base}/pro/${id}` })),
+      },
+    };
   }
 
   async function reply(conv: string, r: { text?: unknown; skip?: unknown; stop?: unknown }) {
@@ -617,7 +714,7 @@ export function createWhatsApp(ctx: Ctx, service: WaService) {
     conversation(id: number) {
       const chat = db.prepare("SELECT id, label, lang, vacancies, created_at, last_at, last_in_at, waiting, stopped_at FROM wa_chats WHERE id = ?").get(id);
       if (!chat) throw new HttpError(404, "Нет такого чата");
-      const messages = db.prepare("SELECT author, kind, text, at, edited_at, deleted_at FROM wa_messages WHERE chat_ref = ? ORDER BY at, id LIMIT 3000").all(id);
+      const messages = db.prepare("SELECT author, kind, text, transcript, at, edited_at, deleted_at FROM wa_messages WHERE chat_ref = ? ORDER BY at, id LIMIT 3000").all(id);
       return { chat, messages };
     },
   };
@@ -645,7 +742,14 @@ export function whatsappRoutes(ctx: Ctx, wa: WhatsApp): Route[] {
     // Служба vacante-wa: события
     route("POST", "api", "/internal/wa/event", async (req) => {
       fromService(req);
-      const ev = (await req.json<WaEvent>()) ?? ({} as WaEvent);
+      // Событие «audio» несёт запись голосового (base64), поэтому предел больше обычных 64 КБ
+      let ev: WaEvent;
+      try {
+        ev = JSON.parse((await req.bytes(WA_EVENT_LIMIT)).toString("utf8") || "{}") as WaEvent;
+      } catch (err) {
+        if (err instanceof HttpError) throw err;
+        throw new HttpError(400, "Не JSON");
+      }
       if (!ev || typeof ev.type !== "string") throw new HttpError(400, "Нет события");
       await wa.event(ev);
       return { json: { ok: true } };

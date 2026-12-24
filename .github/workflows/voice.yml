@@ -1,0 +1,88 @@
+# Расшифровка голосовых (server/src/voice.ts): на проверке PR собирает whisper.cpp и качает модель так же, как
+# выкладка на сервер (server/deploy/whisper.sh), и расшифровывает службой vacante-voice (server/deploy/voice.sh)
+# фразы из нашего ролика «Смены» на русском и казахском (content/talk/voice), переведённые в ogg/opus, как
+# голосовые Telegram и WhatsApp. В журнал — сказанное, услышанное, язык и время.
+name: Голосовые
+
+on:
+  pull_request:
+    paths:
+      - "server/deploy/whisper.sh"
+      - "server/deploy/voice.sh"
+      - "server/deploy/voice-check.ogg"
+      - ".github/workflows/voice.yml"
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Модель whisper.cpp (пусто — как на сервере по памяти; например base или large-v3-turbo-q5_0)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  whisper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      WHISPER_DIR: /opt/whisper
+      WHISPER_MODEL: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Последние версии whisper.cpp
+        run: git ls-remote --tags https://github.com/ggml-org/whisper.cpp | grep -v '\^{}' | sort -V -k 2 | tail -n 3
+
+      - name: Сборка и модель (server/deploy/whisper.sh)
+        run: |
+          sudo apt-get update -q >/dev/null
+          sudo --preserve-env=WHISPER_DIR,WHISPER_MODEL bash server/deploy/whisper.sh
+
+      - name: Расшифровка (server/deploy/voice.sh)
+        run: |
+          dir=$(mktemp -d)
+          mkdir -p "$dir/in" "$dir/out"
+          # Голосовые как из Telegram: ogg/opus, моно, 24 кбит/с. Номер задания → файл фразы
+          n=0
+          for lang in ru kk; do
+            for f in $(ls content/talk/voice/$lang/*.wav | head -n 4); do
+              n=$((n + 1))
+              ffmpeg -nostdin -v error -i "$f" -ac 1 -ar 48000 -c:a libopus -b:a 24k -application voip -f ogg "$dir/in/$n"
+              touch -d "@$((1700000000 + n))" "$dir/in/$n"
+              echo "$n $lang $(basename "$f" .wav)" >> "$dir/map.txt"
+            done
+          done
+          cp server/deploy/voice-check.ogg "$dir/in/check"
+          start=$(date +%s)
+          VOICE_DIR="$dir" bash server/deploy/voice.sh
+          echo "Всего: $(($(date +%s) - start)) с на $((n + 1)) записей по 3–5 секунд, ядер $(nproc)"
+          python3 - "$dir" <<'EOF'
+          import json, re, sys, pathlib
+          d = pathlib.Path(sys.argv[1])
+          words = lambda s: {w for w in re.findall(r"[a-zа-яёәғқңөұүһі0-9]+", s.lower().replace("\u0301", "")) if len(w) >= 4 or w.isdigit()}
+          bad = []
+          for line in (d / "map.txt").read_text().splitlines():
+              n, lang, key = line.split()
+              said = json.loads(pathlib.Path(f"content/talk/voice/{lang}/index.json").read_text())[key]["text"]
+              out = d / "out" / f"{n}.txt"
+              if not out.exists():
+                  bad.append(f"{n}: нет итога ({(d / 'out' / f'{n}.err').read_text().strip() if (d / 'out' / f'{n}.err').exists() else '?'})")
+                  continue
+              got_lang, _, heard = out.read_text().partition("\n")
+              heard = " ".join(heard.split())
+              hit = len(words(said) & words(heard)) / max(1, len(words(said)))
+              print(f"{n} [{lang}→{got_lang or '?'}] {hit:.0%}\n  сказано:  {said}\n  услышано: {heard}")
+              if lang == "ru" and (got_lang != "ru" or hit < 0.5):
+                  bad.append(f"{n}: русская фраза расшифрована плохо")
+              if lang == "kk" and got_lang != "kk":
+                  print(f"::warning::{n}: казахская фраза распознана как {got_lang or '?'}")
+          check = d / "out" / "check.txt"
+          print("check:", check.read_text().replace("\n", " | ") if check.exists() else "нет итога")
+          if not check.exists() or "овар" not in check.read_text():
+              bad.append("check: проверочное голосовое выкладки не расшифровалось")
+          if list((d / "in").iterdir()):
+              bad.append("в in/ остались записи")
+          if bad:
+              print("\n".join(f"::error::{b}" for b in bad))
+              sys.exit(1)
+          EOF

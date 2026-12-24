@@ -29,6 +29,10 @@ DIR = "app/data"
 # Фильтр «Профессия» ищет по всему городу, а не только по 400 свежим: для каждой профессии, у которой
 # в городе есть вакансии дальше первых PER_CITY, отдельный файл app/data/<город>/<key>.json
 PER_ROLE = 300
+# Поиск из ChatGPT (server/src/chatgpt-app.ts) читает app/data/<город>/search.json: все вакансии города одним файлом,
+# поэтому в нём только поля, которые нужны поиску и ответу, и короткое начало текста
+SEARCH_TEXT = 300
+SEARCH_FIELDS = ("id", "title", "employer", "pay", "schedule", "address", "posted_at", "top", "contact", "shift")
 
 
 def role_key(title: str) -> str:
@@ -127,6 +131,7 @@ def write(out: Path, vacancies: list[Vacancy], base_url: str, now: datetime, ven
             page = {"city": slug, "page": n, "vacancies": [item(v, base_url, now, venues) for v in chunk]}
             (folder / slug / f"p{n}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), "utf-8")
         write_roles(folder / slug, items, base_url, now, venues)
+        write_search(folder / slug, items, base_url, now, venues)
     index = {
         "updated_at": now.isoformat(timespec="seconds"),
         # at — центр города: на карте приложения остальные города стоят метками, нажатие открывает их карту
@@ -156,3 +161,16 @@ def write_roles(folder: Path, items: list[Vacancy], base_url: str, now: datetime
         payload = {"role": title, "vacancies": [item(v, base_url, now, venues) for v in vs[:PER_ROLE]]}
         (folder / f"{role_key(title)}.json").write_text(
             json.dumps(payload, ensure_ascii=False, separators=(",", ":")), "utf-8")
+
+
+def write_search(folder: Path, items: list[Vacancy], base_url: str, now: datetime, venues: dict) -> None:
+    """Файл для поиска из ChatGPT: весь город в порядке ленты."""
+    rows = []
+    for v in items:
+        full = item(v, base_url, now, venues)
+        row = {k: full[k] for k in SEARCH_FIELDS if k in full}
+        if v.text:
+            row["text"] = v.text[:SEARCH_TEXT]
+        rows.append(row)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "search.json").write_text(json.dumps({"vacancies": rows}, ensure_ascii=False, separators=(",", ":")), "utf-8")

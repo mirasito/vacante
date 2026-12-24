@@ -19,8 +19,8 @@ export interface WaContent {
   extendedTextMessage?: { text?: string | null } | null;
   imageMessage?: { caption?: string | null } | null;
   videoMessage?: { caption?: string | null; gifPlayback?: boolean | null } | null;
-  ptvMessage?: object | null;
-  audioMessage?: { ptt?: boolean | null } | null;
+  ptvMessage?: { seconds?: number | null } | null;
+  audioMessage?: { ptt?: boolean | null; seconds?: number | null } | null;
   documentMessage?: { fileName?: string | null; caption?: string | null; title?: string | null } | null;
   documentWithCaptionMessage?: { message?: WaContent | null } | null;
   stickerMessage?: object | null;
@@ -101,6 +101,25 @@ export function parse(m: WaContent | null | undefined): Parsed {
   }
   const c = contentOf(m);
   return c ? { type: "message", ...c } : null;
+}
+
+/** Длиннее пяти минут запись не качаем: сервер такие не расшифровывает (server/src/voice.ts, MAX_SECONDS). */
+export const VOICE_MAX_SECONDS = 300;
+
+/**
+ * Голосовое, аудио или кружок, которые стоит расшифровать: служба скачивает запись и отдаёт серверу.
+ * null — не они или слишком длинные.
+ */
+export function voiceMedia(m: WaContent | null | undefined): { seconds: number | null } | null {
+  if (!m?.audioMessage && !m?.ptvMessage) return null;
+  const seconds = voiceSeconds(m);
+  return seconds !== null && seconds > VOICE_MAX_SECONDS ? null : { seconds };
+}
+
+/** Длина голосового, аудио или кружка в секундах (сервер по ней сразу видит слишком длинные), иначе null. */
+export function voiceSeconds(m: WaContent | null | undefined): number | null {
+  const media = m?.audioMessage ?? m?.ptvMessage;
+  return typeof media?.seconds === "number" && media.seconds >= 0 ? media.seconds : null;
 }
 
 /** Сколько «печатает…» перед отправкой: как человек, который вставил готовый текст, от 3 до 8 секунд. */

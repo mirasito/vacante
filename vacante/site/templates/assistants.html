@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{# «vacante.kz в Claude, ChatGPT и Gemini»: что умеет приложение, примеры вопросов, как подключить, что делать, если не
+   нашлось. Публичную инструкцию требует каталог Claude, её адрес указан в карточке приложения, поэтому внизу обеих
+   версий есть раздел по-английски для проверяющих. Сервер: server/src/chatgpt-app.ts #}
+{% set claude_url = "https://api.vacante.kz/mcp/claude" %}
+{% set chatgpt_url = "https://api.vacante.kz/mcp" %}
+{% block title %}{% if lang == "kk" %}Claude және ChatGPT арқылы жұмыс іздеу{% else %}Поиск работы в Claude и ChatGPT{% endif %} | vacante.kz{% endblock %}
+{% block description %}{% if lang == "kk" %}vacante.kz-ті Claude немесе ChatGPT-ке қосып, Қазақстанның 18 қаласындағы вакансияларды чатта іздеңіз: сұрақ мысалдары және қосу жолы.{% else %}Подключите vacante.kz к Claude или ChatGPT и ищите вакансии в 18 городах Казахстана прямо в чате: примеры вопросов и как подключить.{% endif %}{% endblock %}
+{% block content %}
+<article class="legal">
+{% filter toc(t("Содержание")) %}
+{% if lang == "kk" %}
+<h1>Claude және ChatGPT арқылы жұмыс іздеу</h1>
+<p>vacante.kz қосымшасын ЖИ-көмекшіге қосып, кәдімгі сөзбен сұраңыз: ол vacante.kz-тегі жаңа вакансияларды тауып, жалақысын, кестесін, мекенжайын және жұмыс берушінің контактілері бар бетке сілтемені көрсетеді. Тегін, тіркелусіз.</p>
+
+<h2>Не істей алады</h2>
+<ul>
+  <li>Қазақстанның 18 қаласында вакансия іздейді: {% for slug in assistant_cities %}{{ city_name(slug) }}{% if not loop.last %}, {% endif %}{% endfor %}.</li>
+  <li>Мамандық немесе вакансия мәтініндегі сөз бойынша іздейді, қаласаңыз, тек ауысымдар мен қосымша жұмысты көрсетеді.</li>
+  <li>Бір сұраққа 20-ға дейін вакансия береді. Вакансиялар ашық Telegram-арналардан, жұмыс берушілерден және hh.kz-тен жиналады, әр сағат сайын жаңарады.</li>
+  <li>Тек іздейді: өтінім жібермейді, ештеңені өзгертпейді және сіз туралы деректерді сұрамайды.</li>
+</ul>
+
+<h2>Не сұрауға болады</h2>
+<ul>
+  <li>«Алматыда ауысымына төлейтін жүк тасушы жұмысын тап»</li>
+  <li>«Астанада тәжірибесіз аспаз көмекшісі керек вакансиялар бар ма?»</li>
+  <li>«Шымкентте жүргізушіге қанша төлейді? 10 вакансия көрсет»</li>
+  <li>«Қарағандыда ертең шығатын қосымша жұмыс бар ма?»</li>
+</ul>
+
+<h2>Claude-қа қалай қосуға болады</h2>
+<ol>
+  <li><a href="https://claude.ai/customize/connectors" rel="noopener">Claude коннекторларының тізімін</a> ашыңыз.</li>
+  <li>«Добавить пользовательский коннектор» басып, мекенжайды қойыңыз: <code>{{ claude_url }}</code></li>
+  <li>«Продолжить» басыңыз, «Без входа» дегенді қалдырыңыз да, «Добавить» басыңыз.</li>
+  <li>Жаңа чатта «+» → «Плагины» → «Коннекторы» ішінде vacante.kz қосулы екенін тексеріп, сұрағыңызды жазыңыз.</li>
+</ol>
+
+<h2>ChatGPT-ке қалай қосуға болады</h2>
+<p>ChatGPT-тегі «Плагиндер» бөлімінде пайдаланушының MCP-серверін қосыңыз, мекенжайы: <code>{{ chatgpt_url }}</code>, кірусіз.</p>
+
+<h2>Табылмаса немесе жұмыс істемесе</h2>
+<ul>
+  <li>Мамандықты орысша жазып көріңіз: вакансиялардың көбі орыс тілінде («жүк тасушы» — «грузчик»).</li>
+  <li>Сөзді қысқартыңыз немесе көрші қаланы сұраңыз. Кейбір мамандық шағын қалаларда бірнеше күн болмауы мүмкін.</li>
+  <li>«Вакансияларды жүктеу мүмкін болмады» деген жауап келсе, бірнеше минуттан кейін қайталаңыз.</li>
+  <li>Жалақы мен шартты әрқашан жұмыс берушіден нақтылаңыз, жұмысқа орналасу үшін ақша жібермеңіз.</li>
+</ul>
+
+<h2>Деректер және көмек</h2>
+<p>Серверге тек іздеу параметрлері келеді: қала, сөздер, ауысым сүзгісі және вакансия саны. Біз оларды сақтамаймыз. Толығырақ: <a href="{{ home }}/privacy/">құпиялылық саясаты</a>. Сұрақтар: <a href="mailto:vacante.kz@gmail.com">vacante.kz@gmail.com</a> немесе Telegram <a href="https://t.me/manager_vacante">@manager_vacante</a>.</p>
+{% else %}
+<h1>Поиск работы в Claude и ChatGPT</h1>
+<p>Подключите vacante.kz к ИИ-помощнику и спросите обычными словами: он найдёт свежие вакансии с vacante.kz и покажет оплату, график, адрес и ссылку на страницу с контактами работодателя. Бесплатно и без регистрации.</p>
+
+<h2>Что умеет</h2>
+<ul>
+  <li>Ищет вакансии в 18 городах Казахстана: {% for slug in assistant_cities %}{{ city_name(slug) }}{% if not loop.last %}, {% endif %}{% endfor %}.</li>
+  <li>Ищет по профессии или словам из вакансии, а если нужно, показывает только смены и подработку.</li>
+  <li>Даёт до 20 вакансий на вопрос. Вакансии собраны из открытых Telegram-каналов, от работодателей и с hh.kz и обновляются каждый час.</li>
+  <li>Только ищет: не отправляет отклики, ничего не меняет и не спрашивает данные о вас.</li>
+</ul>
+
+<h2>Что можно спросить</h2>
+<ul>
+  <li>«Найди подработку грузчиком в Алматы с оплатой за смену»</li>
+  <li>«Есть вакансии помощника повара в Астане без опыта?»</li>
+  <li>«Сколько платят водителям в Шымкенте? Покажи 10 вакансий»</li>
+  <li>«Какая подработка есть в Караганде на завтра?»</li>
+</ul>
+
+<h2>Как подключить к Claude</h2>
+<ol>
+  <li>Откройте <a href="https://claude.ai/customize/connectors" rel="noopener">список коннекторов Claude</a>.</li>
+  <li>Нажмите «Добавить пользовательский коннектор» и вставьте адрес: <code>{{ claude_url }}</code></li>
+  <li>Нажмите «Продолжить», оставьте «Без входа» и нажмите «Добавить».</li>
+  <li>В новом чате проверьте в «+» → «Плагины» → «Коннекторы», что vacante.kz включён, и напишите свой вопрос.</li>
+</ol>
+
+<h2>Как подключить к ChatGPT</h2>
+<p>В ChatGPT в разделе «Плагины» добавьте пользовательский сервер MCP с адресом <code>{{ chatgpt_url }}</code>, без входа.</p>
+
+<h2>Если не нашлось или не работает</h2>
+<ul>
+  <li>Сократите запрос до профессии: «сварщик» найдёт больше, чем «сварщик 5 разряда вахта».</li>
+  <li>Спросите про соседний город. В небольших городах некоторых профессий может не быть по несколько дней.</li>
+  <li>Если пришёл ответ «Не удалось загрузить вакансии», повторите через несколько минут.</li>
+  <li>Оплату и условия всегда уточняйте у работодателя и не переводите деньги за трудоустройство.</li>
+</ul>
+
+<h2>Данные и помощь</h2>
+<p>На сервер приходят только параметры поиска: город, слова, фильтр смен и сколько вакансий показать. Мы их не сохраняем. Подробнее в <a href="{{ home }}/privacy/">политике конфиденциальности</a>. Вопросы: <a href="mailto:vacante.kz@gmail.com">vacante.kz@gmail.com</a> или Telegram <a href="https://t.me/manager_vacante">@manager_vacante</a>.</p>
+{% endif %}
+
+<h2>In English</h2>
+<div lang="en">
+<p>The vacante.kz connector lets an AI assistant search current job vacancies in 18 cities of Kazakhstan. It has one read-only tool and needs no account.</p>
+<ul>
+  <li><b>Server:</b> <code>{{ claude_url }}</code> (remote MCP, Streamable HTTP, no authentication).</li>
+  <li><b>Tool:</b> <code>search_vacancies</code>. Input: <code>city</code> (required), <code>query</code> (job title or words in Russian), <code>shifts_only</code>, <code>limit</code> (1–20, default 10). Output: title, employer, pay, schedule, address, posting date and a link to the vacancy page.</li>
+  <li><b>Examples:</b> “Find loader shifts in Almaty paid per day”, “Are there kitchen assistant jobs in Astana without experience?”, “Show 10 driver vacancies in Shymkent with pay”.</li>
+  <li><b>Setup in Claude:</b> Customize → Connectors → Add custom connector → paste the server address → No sign-in → Add.</li>
+  <li><b>Sources:</b> public Telegram job channels, employers who post on vacante.kz, and hh.kz through its API. Refreshed every hour.</li>
+  <li><b>Troubleshooting:</b> if nothing is found, use a shorter Russian job title or another city. If the tool says vacancies could not be loaded, try again in a few minutes.</li>
+  <li><b>Data:</b> the server receives only the search parameters and does not store them. <a href="{{ home }}/privacy/">Privacy policy</a>.</li>
+  <li><b>Support:</b> <a href="mailto:vacante.kz@gmail.com">vacante.kz@gmail.com</a>. Operated by Vacante LLP (ТОО «Vacante»), Kazakhstan.</li>
+</ul>
+</div>
+{% endfilter %}
+</article>
+{% endblock %}

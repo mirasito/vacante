@@ -5,14 +5,30 @@
 // Когда работодатель пишет боту своими словами (не ответ на вопрос анкеты), бот передаёт сообщение сюда
 // (/internal/botforward), а сервер пересылает его в чат @manager_vacante с ботом. Менеджер отвечает на это
 // сообщение в Telegram (или в админке), и ответ уходит работодателю от имени бота.
+//
+// Если менеджер не ответил, разговор раз в час достаётся ассистенту вместе с чатами @manager_vacante и WhatsApp
+// (workflow chats.yml, business.ts → inbox/replies, разговоры «bot-<номер>»; 2026-12-14, Мирас: «боту пишет
+// работодатель — тоже сам отвечай!!!»). Ответ ассистента уходит работодателю от бота, а Мирасу — копия под карточкой.
 import type { Ctx } from "./app.ts";
 import { adminGuard, internalGuard } from "./auth.ts";
+import { AGENT_NOTE, redact } from "./business.ts";
+import { langOf, type Lang } from "./business-faq.ts";
 import { tx } from "./db.ts";
 import { HttpError, route, type Route } from "./http.ts";
+import { transcriptField } from "./voice.ts";
 
 /** Начало пересланного сообщения: по нему бот понимает, что ответ менеджера нужно передать серверу. */
 export const FORWARD_MARK = "✉️ Работодатель написал боту";
+/** Начало копии ответа ассистента в чате @manager_vacante: на неё тоже можно ответить, чтобы дописать работодателю. */
+export const AGENT_MARK = "🤖 Ассистент ответил работодателю";
 const MANAGER_NOTE = "💬 Менеджер vacante.kz:";
+/** Сколько ждём ответа работодателю: потом ассистент разговор уже не берёт (боту Telegram писать не мешает, но поздно). */
+export const BOT_REPLY_WINDOW_MS = 3 * 86_400_000;
+/** Последние сообщения разговора для ассистента: в боте много экранов анкеты, берём больше, чем в чатах. */
+const INBOX_MESSAGES = 16;
+/** Экран бота для ассистента: начало текста, кнопки отдельно. */
+const BOT_TEXT_LIMIT = 600;
+const CLIENT_TEXT_LIMIT = 1500;
 
 const MAX_CHATS = 100;
 const MAX_MESSAGES = 300;
@@ -62,6 +78,7 @@ interface ChatRow {
   last_in_at: string | null;
   waiting: number;
   forwarded_at: string | null;
+  agent_at: string | null;
 }
 
 interface ManagerMessage {
@@ -128,22 +145,27 @@ export function createBotChats(ctx: Ctx) {
   }
 
   /** Записать сообщение и сдвинуть отметки чата. */
-  function record(chat: ChatRow, author: "employer" | "bot" | "manager", kind: string, text: string, buttons: string | null, when: string) {
-    putMessage.run(chat.id, author, kind, text, buttons, when);
+  function record(chat: ChatRow, author: "employer" | "bot" | "manager" | "assistant", kind: string, text: string, buttons: string | null, when: string): number {
+    const id = Number(putMessage.run(chat.id, author, kind, text, buttons, when).lastInsertRowid);
     if (author === "employer") {
       db.prepare("UPDATE bot_chats SET last_at = max(last_at, ?), last_in_at = max(coalesce(last_in_at, ''), ?) WHERE id = ?")
         .run(when, when, chat.id);
     } else {
       db.prepare("UPDATE bot_chats SET last_at = max(last_at, ?) WHERE id = ?").run(when, chat.id);
     }
+    return id;
   }
 
-  /** Сообщения от бота: { chats: [{ chat_id, name, username, jobs, messages: [{ author, kind, text, buttons, at }] }] }. */
+  /**
+   * Сообщения от бота: { chats: [{ chat_id, name, username, jobs, messages: [{ author, kind, text, buttons, at, file }] }] }.
+   * file { id, seconds } — у голосового или аудио работодателя: сервер скачает его и расшифрует (voice.ts).
+   */
   function log(body: { chats?: unknown }): { chats: number; messages: number } {
     const chats = Array.isArray(body.chats) ? body.chats.slice(0, MAX_CHATS) : [];
     const now = ctx.now();
     let saved = 0;
     let count = 0;
+    const voiceJobs: Parameters<NonNullable<Ctx["voice"]>["fromTelegram"]>[0][] = [];
     tx(db, () => {
       for (const c of chats as Record<string, unknown>[]) {
         const chat = upsert(c ?? {}, at(now));
@@ -157,11 +179,16 @@ export function createBotChats(ctx: Ctx) {
           const t = Date.parse(str(m.at, 40));
           // Время бота, но не из будущего и не старше суток: иначе берём время сервера
           const when = Number.isFinite(t) && t <= now + 60_000 && t > now - 86_400_000 ? at(t) : at(now);
-          record(chat, author, kind, str(m.text, TEXT_LIMIT), str(m.buttons, 1000) || null, when);
+          const id = record(chat, author, kind, str(m.text, TEXT_LIMIT), str(m.buttons, 1000) || null, when);
+          const file = (m.file ?? {}) as { id?: unknown; seconds?: unknown };
+          if (author === "employer" && typeof file.id === "string" && file.id) {
+            voiceJobs.push({ source: "bot", messageRef: id, chatRef: chat.id, kind, seconds: Number(file.seconds), fileId: file.id.slice(0, 300) });
+          }
           saved++;
         }
       }
     });
+    for (const job of voiceJobs) ctx.voice?.fromTelegram(job);
     return { chats: count, messages: saved };
   }
 
@@ -187,7 +214,8 @@ export function createBotChats(ctx: Ctx) {
       "",
       kind === "text" ? text : `[${kind}]${text ? ` ${text}` : ""} (ниже)`,
       "",
-      "Ответьте на это сообщение (Ответить), и бот отправит ответ работодателю от vacante.kz.",
+      "Ответьте на это сообщение (Ответить), и бот отправит ответ работодателю от vacante.kz. " +
+        "Если не ответите, в ближайший час (с 8 до 23) ответит ассистент, копия придёт сюда.",
     ].join("\n");
     let sent: { message_id: number };
     try {
@@ -231,7 +259,8 @@ export function createBotChats(ctx: Ctx) {
   /** Менеджер ответил в Telegram на пересланное сообщение. true, если это такой ответ (обработан здесь). */
   async function onManagerReply(m: ManagerMessage): Promise<boolean> {
     const replied = m.reply_to_message;
-    if (!replied?.text?.startsWith(FORWARD_MARK) || !m.from) return false;
+    const mark = !!replied?.text && (replied.text.startsWith(FORWARD_MARK) || replied.text.startsWith(AGENT_MARK));
+    if (!replied || !mark || !m.from) return false;
     const say = (text: string) => ctx.bot.call("sendMessage", { chat_id: m.chat.id, text }).catch(() => undefined);
     const owner = db.prepare("SELECT 1 FROM biz_connections WHERE owner_id = ? AND enabled = 1").get(m.from.id);
     if (!owner) {
@@ -260,6 +289,104 @@ export function createBotChats(ctx: Ctx) {
     return true;
   }
 
+  const recent = db.prepare("SELECT author, kind, text, transcript, buttons, at FROM bot_messages WHERE chat_ref = ? ORDER BY at DESC, id DESC LIMIT ?");
+  const lastCard = db.prepare("SELECT owner_chat, message_id FROM bot_forwards WHERE chat_ref = ? ORDER BY at DESC, message_id DESC LIMIT 1");
+
+  /** Язык разговора по тому, что работодатель писал сам (не кнопки). */
+  function langOfChat(chatRef: number): Lang {
+    const rows = recent.all(chatRef, INBOX_MESSAGES) as { author: string; kind: string; text: string; transcript: string | null }[];
+    // Свои слова работодателя: текст и расшифровки голосовых
+    const own = rows.filter((m) => m.author === "employer" && (m.kind === "text" || m.transcript))
+      .map((m) => (m.kind === "text" ? m.text : m.transcript)).join("\n");
+    return own ? langOf(own) : "ru";
+  }
+
+  /**
+   * Разговоры, где работодатель написал боту своими словами, а ответа ещё нет: для письма ассистенту (business.ts →
+   * inbox). Без имени, @username и id Telegram; телефоны, почта, ИИН и карты вырезаны.
+   */
+  function inboxChats(limit: number) {
+    const now = ctx.now();
+    // Голосовое ещё расшифровывается (voice.ts): разговор подождёт, чтобы ассистент ответил на текст
+    const hold = ctx.voice?.notPending("bot", "c.id") ?? { sql: "1", args: [] };
+    const rows = db.prepare(
+      `SELECT c.* FROM bot_chats c WHERE c.waiting = 1 AND c.forwarded_at >= ? AND (c.agent_at IS NULL OR c.agent_at < c.forwarded_at)
+         AND ${hold.sql}
+       ORDER BY c.forwarded_at LIMIT ?`,
+    ).all(at(now - BOT_REPLY_WINDOW_MS), ...hold.args, limit) as unknown as ChatRow[];
+    return rows.map((c) => ({
+      conv: `bot-${c.id}`,
+      source: "bot",
+      lang: langOfChat(c.id),
+      // Вакансии работодателя в боте, последние первыми: «№58 «Воспитатель», ждёт оплаты»
+      jobs: (JSON.parse(c.jobs || "[]") as BotJob[]).slice(0, 5).map(jobLine),
+      messages: (recent.all(c.id, INBOX_MESSAGES) as { author: string; kind: string; text: string; transcript: string | null; buttons: string | null; at: string }[])
+        .reverse()
+        .map((m) => ({
+          from: m.author === "employer" ? "client" : m.author,
+          minutes_ago: Math.max(0, Math.round((now - Date.parse(m.at)) / 60_000)),
+          ...(m.kind === "text" ? {} : { kind: m.kind }),
+          text: redact(m.text).slice(0, m.author === "bot" ? BOT_TEXT_LIMIT : CLIENT_TEXT_LIMIT),
+          ...(m.author === "bot" && m.buttons ? { buttons: redact(m.buttons).slice(0, 300) } : {}),
+          ...transcriptField(m.kind, m.transcript, redact, CLIENT_TEXT_LIMIT),
+        })),
+    }));
+  }
+
+  /** Ответ ассистента на разговор «bot-<номер>»: { text } — отправить работодателю, { skip: true } — оставить Мирасу. */
+  async function agentReply(conv: string, r: { text?: unknown; skip?: unknown }) {
+    const id = Number(/^bot-(\d+)$/.exec(conv)?.[1] ?? NaN);
+    const chat = Number.isSafeInteger(id) ? (chatById.get(id) as ChatRow | undefined) : undefined;
+    if (!chat) return { conv, status: "skipped", reason: "нет такого разговора" };
+    const now = ctx.now();
+    if (r.skip === true) {
+      db.prepare("UPDATE bot_chats SET agent_at = ? WHERE id = ?").run(at(now), chat.id);
+      return { conv, status: "seen" };
+    }
+    const text = typeof r.text === "string" ? r.text.trim() : "";
+    if (!text || text.length > 3000) return { conv, status: "skipped", reason: "пустой или слишком длинный текст" };
+    if (!chat.waiting) return { conv, status: "skipped", reason: "уже ответили" };
+    if (!chat.forwarded_at || now - Date.parse(chat.forwarded_at) > BOT_REPLY_WINDOW_MS) {
+      return { conv, status: "skipped", reason: "работодатель писал больше трёх суток назад" };
+    }
+    try {
+      await ctx.bot.call("sendMessage", {
+        chat_id: chat.chat_id,
+        text: `${text}\n\n${AGENT_NOTE[langOfChat(chat.id)]}`,
+        link_preview_options: { is_disabled: true },
+      });
+    } catch (err) {
+      return { conv, status: "skipped", reason: `Telegram не принял сообщение: ${(err as Error).message.slice(0, 120)}` };
+    }
+    record(chat, "assistant", "text", text, null, at(ctx.now()));
+    // Пока ответ уходил, работодатель мог написать ещё: тогда разговор по-прежнему ждёт. Отметка ассистента — время
+    // сообщения, на которое он ответил, а не время отправки: иначе новое сообщение выпало бы из ящика
+    const fresh = chatById.get(chat.id) as unknown as ChatRow;
+    db.prepare("UPDATE bot_chats SET agent_at = ?, waiting = CASE WHEN ? THEN 0 ELSE waiting END WHERE id = ?")
+      .run(chat.forwarded_at, fresh.forwarded_at === chat.forwarded_at ? 1 : 0, chat.id);
+    await copyToManager(chat, text);
+    return { conv, status: "sent" };
+  }
+
+  /** Копия ответа ассистента в чат @manager_vacante, ответом на карточку: Мирас видит, что ответили, и может дописать. */
+  async function copyToManager(chat: ChatRow, text: string): Promise<void> {
+    const card = lastCard.get(chat.id) as { owner_chat: number; message_id: number } | undefined;
+    if (!card) return;
+    const who = [chat.name || "Без имени", chat.username ? `@${chat.username}` : ""].filter(Boolean).join(" ");
+    try {
+      const sent = await ctx.bot.call<{ message_id: number }>("sendMessage", {
+        chat_id: card.owner_chat,
+        text: `${AGENT_MARK}\n${who}\n\n${text}\n\nЧтобы дописать от себя, ответьте на это сообщение.`.slice(0, 4096),
+        link_preview_options: { is_disabled: true },
+        reply_parameters: { message_id: card.message_id, allow_sending_without_reply: true },
+      });
+      db.prepare("INSERT OR REPLACE INTO bot_forwards (owner_chat, message_id, chat_ref, at) VALUES (?, ?, ?, ?)")
+        .run(card.owner_chat, sent.message_id, chat.id, at(ctx.now()));
+    } catch (err) {
+      console.warn(`копия ответа ассистента для @manager_vacante: ${(err as Error).message}`);
+    }
+  }
+
   const listChats = db.prepare(
     `SELECT c.*, (SELECT COUNT(*) FROM bot_messages m WHERE m.chat_ref = c.id) AS count,
        (SELECT m.text FROM bot_messages m WHERE m.chat_ref = c.id ORDER BY m.at DESC, m.id DESC LIMIT 1) AS last_text,
@@ -283,7 +410,7 @@ export function createBotChats(ctx: Ctx) {
     const c = chatById.get(id) as ChatRow | undefined;
     if (!c) throw new HttpError(404, "Нет такого чата");
     const messages = db.prepare(
-      "SELECT author, kind, text, buttons, at FROM bot_messages WHERE chat_ref = ? ORDER BY at, id LIMIT 3000",
+      "SELECT author, kind, text, transcript, buttons, at FROM bot_messages WHERE chat_ref = ? ORDER BY at, id LIMIT 3000",
     ).all(id);
     return { chat: chatPublic(c), messages };
   }
@@ -292,6 +419,8 @@ export function createBotChats(ctx: Ctx) {
     log,
     forward,
     onManagerReply,
+    inboxChats,
+    agentReply,
     chat,
     list() {
       const rows = listChats.all() as unknown as (ChatRow & { count: number; last_text: string; last_kind: string; last_author: string })[];

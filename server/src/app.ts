@@ -21,7 +21,9 @@ import { usageRoutes } from "./usage.ts";
 import { noticeRoutes } from "./notices.ts";
 import { goRoutes } from "./go.ts";
 import { businessRoutes, createBusiness } from "./business.ts";
+import { chatgptAppRoutes } from "./chatgpt-app.ts";
 import { botChatRoutes, createBotChats, type BotChats } from "./botchats.ts";
+import { createVoice, type Voice } from "./voice.ts";
 import { createWhatsApp, httpWaService, waKey, whatsappRoutes, type WaService, type WhatsApp } from "./whatsapp.ts";
 import { createCrmBot, type CrmBot } from "./crm-bot.ts";
 import { olxRoutes } from "./olx.ts";
@@ -57,6 +59,8 @@ export interface Ctx extends Deps {
   botChats?: BotChats;
   /** WhatsApp Мираса: чаты с работодателями и очередь первых писем (server/src/whatsapp.ts). */
   whatsapp?: WhatsApp;
+  /** Расшифровка голосовых из всех трёх чатов (server/src/voice.ts). */
+  voice?: Voice;
 }
 
 export function createApp(deps: Deps) {
@@ -79,6 +83,7 @@ export function createApp(deps: Deps) {
       return data;
     },
   };
+  ctx.voice = createVoice(ctx);
   ctx.crmBot = createCrmBot(ctx);
   ctx.business = createBusiness(ctx);
   ctx.botChats = createBotChats(ctx);
@@ -218,6 +223,8 @@ function buildRoutes(ctx: Ctx): Route[] {
     ...(ctx.whatsapp ? whatsappRoutes(ctx, ctx.whatsapp) : []),
     ...(ctx.botChats ? botChatRoutes(ctx, ctx.botChats) : []),
     ...goRoutes(ctx),
+    // Приложение vacante для ChatGPT: MCP-сервер /mcp (server/src/chatgpt-app.ts)
+    ...chatgptAppRoutes(ctx),
     ...cabinetRoutes(ctx),
     ...pageRoutes(ctx),
   ];

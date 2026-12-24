@@ -8,7 +8,7 @@
 import type { Ctx } from "./app.ts";
 import { ensureLink, getApplication, patchApplication, weekNumbers, type ApplicationRow, type Method, type Stage } from "./applications.ts";
 import { fetchPostContacts, POST_URL, type PostContacts } from "./contacts.ts";
-import { cityFeed, distanceTo, NEAR_KM, pickNew, pickSimilar, rolesOf, SHOW, SIMILAR, type FeedItem, type Picked } from "./digest.ts";
+import { cityFeed, distanceTo, NEAR_KM, pickNew, pickSimilar, pickWeekly, rolesOf, SHOW, SIMILAR, type FeedItem, type Picked } from "./digest.ts";
 import type { TgCallback } from "./internal.ts";
 import type { Lang } from "./labels.ts";
 import {
@@ -147,8 +147,13 @@ const T = {
     digestRare: "Присылать раз в день",
     pause: (n: number) =>
       `⏸ Вы не открывали последние ${n} ${plural(n, "подборку", "подборки", "подборок")} вакансий. Присылать их дальше?\n\n` +
-      "Если не ответите, подборка не придёт, пока вы сами не откроете приложение.",
+      "Если не ответите, будем присылать раз в неделю три лучшие вакансии с оплатой, пока вы сами не откроете приложение.",
     pauseKeep: "✅ Да, присылать",
+    weekly: (n: number, roles: string[]) =>
+      `📬 Раз в неделю: ${n} ${plural(n, "лучшая вакансия", "лучшие вакансии", "лучших вакансий")} с оплатой по вашим профессиям ` +
+      `(${roles.join(", ")}). Номер работодателя прямо в объявлении.`,
+    weeklyNote: "Каждый день подборку больше не присылаем: вы её не открывали. Хотите снова каждый день — нажмите кнопку.",
+    weeklyDaily: "🔔 Присылать каждый день",
     hot: "🔥 Новая вакансия по вашей профессии:",
     hotOpen: "Посмотреть и откликнуться",
     custom: (text: string) => `🔔 ${text}`,
@@ -344,8 +349,13 @@ const T = {
     digestRare: "Күніне бір рет жіберу",
     pause: (n: number) =>
       `⏸ Соңғы ${n} бос орын іріктемесін ашпадыңыз. Оларды әрі қарай жібере берейік пе?\n\n` +
-      "Жауап бермесеңіз, қосымшаны өзіңіз ашқанша іріктеме келмейді.",
+      "Жауап бермесеңіз, қосымшаны өзіңіз ашқанша аптасына бір рет жалақысы көрсетілген үш үздік бос орынды жібереміз.",
     pauseKeep: "✅ Иә, жібере беріңіз",
+    weekly: (n: number, roles: string[]) =>
+      `📬 Аптасына бір рет: мамандықтарыңыз бойынша (${roles.join(", ")}) жалақысы көрсетілген ${n} үздік бос орын. ` +
+      "Жұмыс берушінің нөмірі хабарландыруда.",
+    weeklyNote: "Іріктемені күн сайын енді жібермейміз: сіз оны ашпадыңыз. Қайтадан күн сайын алғыңыз келсе, түймені басыңыз.",
+    weeklyDaily: "🔔 Күн сайын жіберу",
     hot: "🔥 Мамандығыңыз бойынша жаңа бос орын:",
     hotOpen: "Қарау және өтінім беру",
     custom: (text: string) => `🔔 ${text}`,
@@ -532,7 +542,8 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
     const asked = db
       .prepare("SELECT 1 FROM reminders WHERE seeker_id = ? AND kind = 'digest' AND text = 'pause' AND sent_at > ? AND id != ?")
       .get(r.seeker_id, quiet, r.id);
-    if (asked) return null;
+    // На вопрос не ответили: раз в неделю три лучшие вакансии. Молчим совсем только после «Не присылать подборку»
+    if (asked) return weeklyMessage(deps, r, t, lang, now, profile);
     db.prepare("UPDATE reminders SET text = 'pause' WHERE id = ?").run(r.id);
     return {
       text: t.pause(DIGEST.pauseAfter),
@@ -613,6 +624,51 @@ async function digestMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang
   if (seeker.digest_often) keyboard.push([{ text: t.digestRare, callback_data: cb(r, "rare") }]);
   else if (opened) keyboard.push([{ text: t.digestOften, callback_data: cb(r, "often") }]);
   keyboard.push([{ text: t.digestOff, callback_data: cb(r, "off") }]);
+  return { text: lines.join("\n"), keyboard };
+}
+
+/**
+ * Недельная подборка (пункт 5 от 21.12) вместо полной тишины после «Присылать дальше?» без ответа: из 204 спрошенных
+ * к 21.12 ответили 8, остальные две трети достижимых в боте соискателей подборок не получали. Раз в DIGEST.weekly
+ * (с вопроса или прошлой недельной) три лучшие вакансии рядом с оплатой (digest.ts pickWeekly); в reminders.text —
+ * 'weekly'. Нечего прислать — null, попробуем на следующий день. Открыл приложение — снова каждый день сама собой.
+ */
+async function weeklyMessage(deps: BotDeps, r: ReminderRow, t: Texts, lang: Lang, now: number, profile: NonNullable<ReturnType<typeof getProfile>>): Promise<Message | null> {
+  const db = deps.db;
+  const last = db
+    .prepare(
+      `SELECT MAX(sent_at) AS at FROM reminders WHERE seeker_id = ? AND kind = 'digest' AND text IN ('pause', 'weekly')
+         AND sent_at IS NOT NULL AND id != ?`,
+    )
+    .get(r.seeker_id, r.id) as { at: string | null };
+  // Полсуток запаса: подборка уходит в 10:00 плюс-минус минуты, неделя не должна сдвигаться на восьмой день
+  if (last.at && now - Date.parse(last.at) < DIGEST.weekly - DAY_MS / 2) return null;
+  const skip = new Set(
+    (db.prepare("SELECT vacancy_id FROM applications WHERE seeker_id = ?").all(r.seeker_id) as { vacancy_id: string }[]).map((x) => x.vacancy_id),
+  );
+  let picked: Picked[];
+  try {
+    const feed = await cityFeed(deps.fetch, deps.config.siteUrl, profile.city, profile.roles, now);
+    picked = pickWeekly(feed, { roles: profile.roles, home: profile.home, skip, now });
+  } catch (err) {
+    console.warn(`недельная подборка ${r.id}: лента ${profile.city}: ${err instanceof Error ? err.message : err}`);
+    return null;
+  }
+  if (!picked.length) return null;
+  db.prepare("UPDATE reminders SET text = 'weekly' WHERE id = ?").run(r.id);
+  const lines = [t.weekly(picked.length, profile.roles), ""];
+  for (const { item, km } of picked) {
+    lines.push(t.digestLine((lang === "kk" && item.title_kk) || item.title, item.employer, (lang === "kk" && item.pay_kk) || item.pay, km));
+  }
+  lines.push("", t.weeklyNote);
+  // Метка «wk» в ссылке: в статистике видно, сколько вернулось в приложение из недельной подборки
+  const keyboard: Button[][] = picked.map(({ item }) => [
+    {
+      text: short([(lang === "kk" && item.title_kk) || item.title, item.employer].filter(Boolean).join(" · "), 48),
+      web_app: { url: launchUrl(deps, `swk_v_${profile.city}_${item.id}`) },
+    },
+  ]);
+  keyboard.push([{ text: t.weeklyDaily, callback_data: cb(r, "keep") }], [{ text: t.digestOff, callback_data: cb(r, "off") }]);
   return { text: lines.join("\n"), keyboard };
 }
 

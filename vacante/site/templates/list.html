@@ -48,7 +48,9 @@
 {% if vacancies %}
 <div class="filters selects">
   <select id="sort" aria-label="{{ t("Сортировка") }}">
-    <option value="new">{{ t("По новизне") }}</option>
+    {# «Рекомендуем» — порядок сборки (build.rank_key): «Срочно», потом свежие с поправкой на то, ответит ли работодатель #}
+    <option value="new">{{ t("Рекомендуем") }}</option>
+    <option value="date">{{ t("По новизне") }}</option>
     <option value="pay">{{ t("По зарплате") }}</option>
   </select>
   <select id="fresh" aria-label="{{ t("Свежесть") }}">
@@ -232,9 +234,10 @@
       cat: cat ? cat.value : '',
       need: toggles.filter((t) => t.getAttribute('aria-pressed') === 'true').map((t) => t.dataset.perk),
       byPay: !!sort && sort.value === 'pay',
+      byDate: !!sort && sort.value === 'date',
     };
   }
-  const blank = (s) => !s.words.length && !s.min && !s.fresh && !s.cat && !s.need.length && !s.byPay;
+  const blank = (s) => !s.words.length && !s.min && !s.fresh && !s.cat && !s.need.length && !s.byPay && !s.byDate;
   // Слова, зарплата и условия: всё, кроме свежести и сферы
   function basic(d, s) {
     return s.words.every((w) => d.search.includes(w)) && d.pay >= s.min
@@ -282,6 +285,7 @@
   function render(append = false) {
     const s = state();
     const hits = items.filter((d) => fits(d, s));
+    if (s.byDate) hits.sort((x, y) => (y.posted - x.posted) || (x.i - y.i));  // строго по дате публикации
     if (s.byPay) hits.sort((x, y) => (y.sortPay - x.sortPay) || (x.i - y.i));  // по нижней границе; без зарплаты в конце, внутри по новизне
     // Пока весь список не загружен, на странице только первые карточки, а всего их data-total.
     // Не загрузился, а поиск или фильтр уже есть: честно считаем то, что нашлось среди показанных

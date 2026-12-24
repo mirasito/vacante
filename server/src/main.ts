@@ -11,6 +11,7 @@ import { startContactsBackfill } from "./go.ts";
 import { startOlxHourly } from "./olx-hourly.ts";
 import { startScheduler } from "./reminder-bot.ts";
 import { Bot } from "./telegram.ts";
+import { startVoice } from "./voice.ts";
 import { startWhatsAppOutbox } from "./whatsapp.ts";
 
 const config = loadConfig();
@@ -44,6 +45,8 @@ const stopDigests = startEmployerDigests({
 const stopOlx = startOlxHourly({ config, db, now: Date.now, fetch });
 // WhatsApp Мираса (служба vacante-wa): первые письма работодателям по одному, не больше 20 в день
 const stopWhatsApp = app.ctx.whatsapp ? startWhatsAppOutbox(app.ctx.whatsapp) : () => undefined;
+// Голосовые: итоги службы расшифровки vacante-voice (whisper.cpp) раз в 15 секунд
+const stopVoice = app.ctx.voice ? startVoice(app.ctx.voice) : () => undefined;
 
 function stop() {
   stopReminders();
@@ -51,6 +54,7 @@ function stop() {
   stopDigests();
   stopOlx();
   stopWhatsApp();
+  stopVoice();
   server.close(() => {
     db.close();
     process.exit(0);

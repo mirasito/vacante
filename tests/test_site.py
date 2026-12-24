@@ -1,5 +1,6 @@
 import json
-from datetime import datetime, timezone
+import re
+from datetime import datetime, timedelta, timezone
 
 from vacante.models import RawPost
 from vacante.parse import parse_post
@@ -15,9 +16,9 @@ def test_build_writes_city_category_and_vacancy_pages(tmp_path):
     save_vacancies(tmp_path / "data", [parse_post(raw)])
     out = tmp_path / "public"
     count = build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
-    # главная, город, город+сфера, вакансия, конфиденциальность, «Работодателям», оферта, «Зарплаты» и две страницы
-    # «Подработка и смены» (оплата за смену): по-русски и по-казахски
-    assert count == 20
+    # главная, город, город+сфера, вакансия, конфиденциальность, «Claude и ChatGPT», «Работодателям», оферта, «Зарплаты»
+    # и две страницы «Подработка и смены» (оплата за смену): по-русски и по-казахски
+    assert count == 22
     page = (out / "v" / "chan-5" / "index.html").read_text("utf-8")
     assert "Официант" in page and "14 000 – 18 000 ₸/день" in page
     assert 'href="https://t.me/chan/5"' in page
@@ -205,6 +206,20 @@ def test_app_feed_writes_role_files_beyond_city_feed(tmp_path, monkeypatch):
     assert not (data / "almaty" / f"{appfeed.role_key('Повар')}.json").exists()
 
 
+def test_chatgpt_search_file_has_whole_city(tmp_path, monkeypatch):
+    import json
+    from vacante.site import appfeed
+    monkeypatch.setattr(appfeed, "PER_CITY", 1)
+    now = datetime(2026, 10, 27, 12, tzinfo=timezone.utc)
+    vs = [parse_post(RawPost("telegram", "chan", i, f"https://t.me/chan/{i}", t, now, "almaty"))
+          for i, t in enumerate(["Требуется повар, 300 000 тг", "Требуется кассир", "Требуется официант"])]
+    appfeed.write(tmp_path, vs, "https://vacante.kz", now, {})
+    found = json.loads((tmp_path / "app" / "data" / "almaty" / "search.json").read_text("utf-8"))["vacancies"]
+    # Все страницы города сразу, а не только первая, и только поля для поиска
+    assert [v["id"] for v in found] == [v.id for v in vs]
+    assert found[0]["pay"] and found[0]["text"] and "pay_kk" not in found[0] and "url" not in found[0]
+
+
 def test_privacy_page_in_both_languages_and_linked_from_footer(tmp_path):
     raw = RawPost("telegram", "chan", 10, "https://t.me/chan/10", "Требуется повар, 300 000 тг",
                   datetime(2026, 10, 27, tzinfo=timezone.utc), "astana")
@@ -248,6 +263,29 @@ def test_privacy_page_in_both_languages_and_linked_from_footer(tmp_path):
     home = (out / "index.html").read_text("utf-8")
     assert 'href="/privacy/"' in home and 'href="/app/"' in home
     assert 'href="/kk/privacy/"' in (out / "kk" / "index.html").read_text("utf-8")
+
+
+def test_assistants_page_tells_how_to_connect_and_links_privacy(tmp_path):
+    raw = RawPost("telegram", "chan", 10, "https://t.me/chan/10", "Требуется повар, 300 000 тг",
+                  datetime(2026, 10, 27, tzinfo=timezone.utc), "astana")
+    save_vacancies(tmp_path / "data", [parse_post(raw)])
+    out = tmp_path / "public"
+    build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 12, 24, 12, tzinfo=timezone.utc))
+    ru = (out / "claude-chatgpt" / "index.html").read_text("utf-8")
+    kk = (out / "kk" / "claude-chatgpt" / "index.html").read_text("utf-8")
+    assert "<h1>Поиск работы в Claude и ChatGPT</h1>" in ru and "<h1>Claude және ChatGPT арқылы жұмыс іздеу</h1>" in kk
+    for page in (ru, kk):
+        # Адреса сервера из server/src/chatgpt-app.ts и раздел по-английски для проверяющих каталогов
+        assert "<code>https://api.vacante.kz/mcp/claude</code>" in page and "<code>https://api.vacante.kz/mcp</code>" in page
+        assert "search_vacancies" in page and '<div lang="en">' in page
+    # Все города, по которым ищет инструмент
+    assert "Талдыкорган" in ru and "Кокшетау" in ru
+    assert 'href="/privacy/"' in ru and 'href="/kk/privacy/"' in kk
+    assert 'href="/claude-chatgpt/"' in (out / "index.html").read_text("utf-8")
+    assert "https://vacante.kz/claude-chatgpt/" in (out / "sitemap.xml").read_text("utf-8")
+    # В политике названы все помощники и метки в ссылках
+    privacy = (out / "privacy" / "index.html").read_text("utf-8")
+    assert "«chatgpt_app», «claude_app» или «gemini_app»" in privacy
 
 
 def test_oferta_page_in_both_languages_with_prices_requisites_and_links(tmp_path):
@@ -400,6 +438,60 @@ def test_hh_page_offers_similar_vacancies_with_a_number_in_the_post(tmp_path):
     assert "hh.kz аккаунтыңыз жоқ па?" in (tmp_path / "public" / "kk" / "v" / "hh-7" / "index.html").read_text("utf-8")
     # У постов из каналов блока нет: там свои кнопки WhatsApp и звонка
     assert 'class="direct-alts"' not in (tmp_path / "public" / "v" / "chan-1" / "index.html").read_text("utf-8")
+
+
+def test_lists_rank_direct_contacts_and_responsive_employers_higher_and_hh_lower(tmp_path):
+    from dataclasses import replace
+
+    from vacante.sources import hh
+    now = datetime(2026, 12, 23, 12, tzinfo=timezone.utc)
+
+    def post(n, contact, hours_ago):
+        raw = RawPost("telegram", "chan", n, f"https://t.me/chan/{n}", f"Требуется повар {n}, 300 000 тг",
+                      datetime(2026, 12, 23, 12, tzinfo=timezone.utc), "almaty")
+        at = (now - timedelta(hours=hours_ago)).isoformat()
+        return replace(parse_post(raw), contact=contact, posted_at=at)
+    job = hh.to_vacancy({"id": "7", "name": "Повар", "area": {"name": "Алматы"},
+                         "published_at": "2026-12-23T16:00:00+0500", "alternate_url": "https://hh.kz/vacancy/7"})
+    items = [
+        job,                                  # hh.kz сегодня, час назад: как будто двое суток назад
+        post(1, ["whatsapp"], 30),            # WhatsApp, вчера
+        post(2, [], 10),                      # только пост, 10 часов назад: как будто 34 часа
+        post(3, ["phone"], 60),               # телефон, 2,5 дня назад
+        post(4, [], 55),                      # только пост, но работодатель отвечает: −сутки и +сутки, 55 часов
+    ]
+    responsive = {"chan-4"}
+    ranked = [v.id for v in sorted(items, key=lambda v: site.rank_key(v, now, responsive))]
+    assert ranked == ["chan-1", "chan-2", "hh-7", "chan-4", "chan-3"]
+    # Список отвечающих с сервера: свежий берём, старше трёх суток — нет
+    (tmp_path / "responsive.json").write_text(json.dumps({"vacancies": ["chan-4"], "employers": 1,
+                                                          "updated_at": "2026-12-23T11:00:00+00:00"}), "utf-8")
+    assert site.responsive_ids(tmp_path, now) == {"chan-4"}
+    assert site.responsive_ids(tmp_path, now + timedelta(days=4)) == set()
+    assert site.responsive_ids(tmp_path / "нет", now) == set()
+
+
+def test_after_contact_offers_the_same_message_to_similar_vacancies_with_whatsapp(tmp_path):
+    from dataclasses import replace
+
+    def post(n, contact, top=False):
+        raw = RawPost("telegram", "chan", n, f"https://t.me/chan/{n}", f"Требуется повар {n}, 300 000 тг",
+                      datetime(2026, 10, 27, n % 24, tzinfo=timezone.utc), "almaty")
+        return replace(parse_post(raw), contact=contact)
+    posts = [post(1, ["whatsapp", "phone"]), post(2, ["whatsapp"]), post(3, ["phone"]), post(4, ["whatsapp"]),
+             post(5, ["whatsapp"]), post(6, ["whatsapp"])]
+    save_vacancies(tmp_path / "data", posts)
+    build(tmp_path / "data", tmp_path / "public", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
+    page = (tmp_path / "public" / "v" / "chan-1" / "index.html").read_text("utf-8")
+    box = page[page.index('<div class="after-contact"'):page.index('data-offer="close"')]
+    block = box[box.index('<div class="more-alts">'):box.index("</div>", box.index('<div class="more-alts">'))]
+    assert "Отправить такое же сообщение в похожие вакансии?" in block
+    # Три похожие с WhatsApp в посте, каждая ссылкой /go/…/wa с меткой more; без самой вакансии и без поста только с номером
+    links = re.findall(r'href="([^"]+)"', block)
+    assert len(links) == 3 and all("/go/chan-" in u and "/wa?s=more" in u for u in links)
+    assert not any("/go/chan-1/" in u or "/go/chan-3/" in u for u in links)
+    assert "Дәл осындай хабарламаны ұқсас вакансияларға да жіберейік пе?" in (
+        tmp_path / "public" / "kk" / "v" / "chan-1" / "index.html").read_text("utf-8")
 
 
 def test_vacancy_page_has_whatsapp_and_call_buttons_when_post_has_contacts(tmp_path):

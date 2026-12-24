@@ -70,20 +70,57 @@ def test_more_clicks_first():
     assert [c["label"] for c in candidates(data)] == ["Б", "А"]
 
 
-def test_compose_has_links_and_stop_word_and_varies():
-    data = export(vacancy("rabota4astana-1"), applicants=[{"vacancy_id": "rabota4astana-1"}])
+def test_mass_hiring_first_even_with_fewer_clicks():
+    # 15.12 «Про» купили за грузчиков: работодателям массового набора пишем первыми
+    data = export(vacancy("rabota4astana-1", employer_id=7, by_kind={"call": 9}),
+                  vacancy("rabota4astana-2", employer_id=8, phone="+77015554433", title="Грузчик", by_kind={}),
+                  vacancy("rabota4astana-3", employer_id=9, phone="+77015554400", title="Уборщица"),
+                  employers=[{"id": 7, "name": "А", "cabinet": KEY}, {"id": 8, "name": "Склад Б", "cabinet": "8-ab"},
+                             {"id": 9, "name": "В", "cabinet": "9-ab"}])
+    found = candidates(data)
+    assert [c["label"] for c in found] == ["Склад Б", "А", "В"]
+    assert [c["mass"] for c in found] == [True, False, False]  # «уборщица» — не «сборщица»
+
+
+def test_mass_vacancy_kept_and_first_among_many_titles():
+    data = export(vacancy("rabota4astana-1", by_kind={"call": 9}), vacancy("rabota4astana-2", title="Бармен", by_kind={"call": 8}),
+                  vacancy("rabota4astana-3", title="Официант", by_kind={"call": 7}),
+                  vacancy("rabota4astana-4", title="Грузчик", by_kind={}))
     [c] = candidates(data)
-    texts = {compose(c, random.Random(seed), {"astana": "vacanteastana"}) for seed in range(12)}
+    assert c["mass"] and len(c["vacancies"]) == 3
+    assert c["vacancies"][0]["id"] == "rabota4astana-4"  # и ссылка «Поднять в топ» — на неё
+
+
+def test_letter_is_short_question_without_links():
+    data = export(vacancy("rabota4astana-1", title="Грузчик"), applicants=[{"vacancy_id": "rabota4astana-1"}])
+    [c] = candidates(data)
+    texts = {compose(c, random.Random(seed)) for seed in range(16)}
     assert len(texts) > 6
     for t in texts:
-        assert "https://vacante.kz/v/rabota4astana-1/" in t
-        assert f"https://p.vacante.kz/e/{KEY}" in t
-        assert f"start=otk_{KEY}" in t
-        assert f"/e/{KEY}/pro/rabota4astana-1" in t
-        assert "«нет»" in t and "4 000 ₸" in t and "@vacanteastana" in t and "@rabota4astana" in t
-        assert "77011112233" not in t
-        assert "1 чел." in t
-        assert re.search(r"«Позвонить» — 2 раза", t)
+        # Карточка 17.12: вопрос про вакансию, нажатия, пример «Про», «Поднять вашу так же?», «нет» — и ни одной ссылки
+        assert "«Грузчик» в Астане" in t and "vacante.kz" in t and "«нет»" in t
+        assert re.search(r"«Позвонить» (и|или) «WhatsApp»", t) and "3 раза" in t
+        assert "20 откликов за 2 дня" in t and "Поднять вашу" in t
+        assert "http" not in t and "t.me" not in t and KEY not in t and "77011112233" not in t
+        assert t.endswith("\n— ассистент vacante.kz") and len(t) < 450
+
+
+def test_letter_without_clicks_skips_click_line_and_counts_all_vacancies():
+    [c] = candidates(export(vacancy("rabota4astana-1", by_kind={})))
+    t = compose(c, random.Random(1))
+    assert "нажали" not in t and "20 откликов" in t
+    [c] = candidates(export(vacancy("rabota4astana-1", title="Грузчик"), vacancy("rabota4astana-2", title="Кладовщик")))
+    t = compose(c, random.Random(2))
+    assert "вашим вакансиям" in t and "6 раз" in t
+
+
+def test_clicks_line_agrees_with_number_of_vacancies():
+    one = candidates(export(vacancy("rabota4astana-1")))[0]
+    two = candidates(export(vacancy("rabota4astana-1"), vacancy("rabota4astana-2", title="Официант")))[0]
+    for seed in range(40):
+        t1, t2 = compose(one, random.Random(seed)), compose(two, random.Random(seed))
+        assert "вашей вакансии" in t1 and "вашим вакансиям" not in t1
+        assert "вашим вакансиям" in t2 and "вашей вакансии" not in t2
 
 
 def test_times():

@@ -12,6 +12,7 @@ import { faqReply, langOf, topicOf, type Lang, type Prices, type Topic } from ".
 import { HttpError, route, type Route } from "./http.ts";
 import { open, publicText, seal, serverKey, type Sealed } from "./seal.ts";
 import { iso } from "./seekers.ts";
+import { transcriptField } from "./voice.ts";
 
 export interface BizUser {
   id: number;
@@ -42,10 +43,10 @@ export interface BizMessage {
   text?: string;
   caption?: string;
   photo?: unknown[];
-  voice?: { duration?: number };
-  audio?: { duration?: number; title?: string };
+  voice?: { file_id?: string; duration?: number };
+  audio?: { file_id?: string; duration?: number; title?: string };
   video?: { duration?: number };
-  video_note?: { duration?: number };
+  video_note?: { file_id?: string; duration?: number };
   animation?: unknown;
   document?: { file_name?: string };
   sticker?: { emoji?: string };
@@ -158,7 +159,8 @@ export function redact(text: string): string {
     .replace(/(?:\+?[78])[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}\b/g, "[телефон]");
 }
 
-const AGENT_NOTE: Record<Lang, string> = {
+/** Подпись под ответом ассистента: в чатах @manager_vacante и в боте (botchats.ts). */
+export const AGENT_NOTE: Record<Lang, string> = {
   ru: "🤖 Ответ ассистента vacante.kz",
   kk: "🤖 vacante.kz ассистентінің жауабы",
 };
@@ -175,7 +177,7 @@ export interface Business {
 }
 
 export function createBusiness(ctx: Ctx): Business & {
-  inbox(agentKey: string): { connected: boolean; count: number; whatsapp: number; box: Sealed | null; server_key: string };
+  inbox(agentKey: string): { connected: boolean; count: number; whatsapp: number; bot: number; box: Sealed | null; server_key: string };
   replies(box: Sealed): Promise<{ conv: number | string; status: string; reason?: string }[]>;
   conversations(): unknown;
   conversation(id: number): unknown;
@@ -214,7 +216,7 @@ export function createBusiness(ctx: Ctx): Business & {
   const editMessage = db.prepare(
     "UPDATE biz_messages SET text = ?, kind = ?, edited_at = ? WHERE chat_ref = ? AND message_id = ? AND deleted_at IS NULL",
   );
-  const deleteMessage = db.prepare("UPDATE biz_messages SET text = '', deleted_at = ? WHERE chat_ref = ? AND message_id = ?");
+  const deleteMessage = db.prepare("UPDATE biz_messages SET text = '', transcript = NULL, deleted_at = ? WHERE chat_ref = ? AND message_id = ?");
 
   async function connection(id: string | undefined): Promise<ConnRow | null> {
     if (!id || foreign.has(id)) return null;
@@ -325,8 +327,13 @@ export function createBusiness(ctx: Ctx): Business & {
       // Правку сообщения, которого у нас нет (было до подключения), сохраняем как обычное
     }
     const msgAt = iso(m.date * 1000 || ctx.now());
-    const { changes } = putMessage.run(chat.id, m.message_id, author, kind, text, msgAt);
+    const { changes, lastInsertRowid } = putMessage.run(chat.id, m.message_id, author, kind, text, msgAt);
     if (!Number(changes)) return true; // повтор того же обновления
+    // Голосовое, аудио или кружок собеседника: сервер расшифрует его сам (voice.ts), ассистент ответит на текст
+    const media = m.voice ?? m.audio ?? m.video_note;
+    if (author === "client" && !edited && media?.file_id) {
+      ctx.voice?.fromTelegram({ source: "biz", messageRef: Number(lastInsertRowid), chatRef: chat.id, kind, seconds: media.duration, fileId: media.file_id });
+    }
     if (author === "client") {
       const lang = text ? langOf(text, m.from?.language_code) : chat.lang ?? null;
       db.prepare("UPDATE biz_chats SET last_at = max(last_at, ?), last_in_at = ?, waiting = 1, lang = ? WHERE id = ?")
@@ -354,38 +361,45 @@ export function createBusiness(ctx: Ctx): Business & {
   }
 
   const recent = db.prepare(
-    `SELECT author, kind, text, at FROM biz_messages WHERE chat_ref = ? AND deleted_at IS NULL ORDER BY at DESC, id DESC LIMIT ?`,
-  );
-  const waitingChats = db.prepare(
-    `SELECT c.* FROM biz_chats c JOIN biz_connections b ON b.id = c.connection_id
-     WHERE c.waiting = 1 AND b.enabled = 1 AND b.can_reply = 1 AND c.last_in_at >= ?
-       AND (c.agent_at IS NULL OR c.agent_at < c.last_in_at)
-       AND (c.last_owner_at IS NULL OR c.last_owner_at < c.last_in_at)
-     ORDER BY c.last_in_at LIMIT ?`,
+    `SELECT author, kind, text, transcript, at FROM biz_messages WHERE chat_ref = ? AND deleted_at IS NULL ORDER BY at DESC, id DESC LIMIT ?`,
   );
 
   /** Разговоры, которые ждут ответа, запечатанные для ассистента: без имён, id Telegram, телефонов и почты. */
   function inbox(agentKey: string) {
     const now = ctx.now();
-    const rows = waitingChats.all(iso(now - REPLY_WINDOW_MS), INBOX_CHATS) as unknown as ChatRow[];
+    // Голосовое ещё расшифровывается: разговор подождёт следующего часа (или HOLD_MS), чтобы ассистент ответил на текст
+    const hold = ctx.voice?.notPending("biz", "c.id") ?? { sql: "1", args: [] };
+    const rows = db.prepare(
+      `SELECT c.* FROM biz_chats c JOIN biz_connections b ON b.id = c.connection_id
+       WHERE c.waiting = 1 AND b.enabled = 1 AND b.can_reply = 1 AND c.last_in_at >= ?
+         AND (c.agent_at IS NULL OR c.agent_at < c.last_in_at)
+         AND (c.last_owner_at IS NULL OR c.last_owner_at < c.last_in_at)
+         AND ${hold.sql}
+       ORDER BY c.last_in_at LIMIT ?`,
+    ).all(iso(now - REPLY_WINDOW_MS), ...hold.args, INBOX_CHATS) as unknown as ChatRow[];
     const chats = rows.map((c) => ({
       conv: c.id,
       lang: c.lang === "kk" ? "kk" : "ru",
-      messages: (recent.all(c.id, INBOX_MESSAGES) as { author: Author; kind: string; text: string; at: string }[])
+      messages: (recent.all(c.id, INBOX_MESSAGES) as { author: Author; kind: string; text: string; transcript: string | null; at: string }[])
         .reverse()
         .map((m) => ({
           from: m.author === "client" ? "client" : m.author === "owner" ? "manager" : m.author === "agent" ? "assistant" : m.author,
           minutes_ago: Math.max(0, Math.round((now - Date.parse(m.at)) / 60_000)),
           ...(m.kind === "text" ? {} : { kind: m.kind }),
           text: redact(m.text).slice(0, TEXT_LIMIT),
+          ...transcriptField(m.kind, m.transcript, redact, TEXT_LIMIT),
         })),
     }));
-    // Ответы работодателей в WhatsApp Мираса (whatsapp.ts): разговоры вида «wa-<номер>», в том же письме
-    const all = [...chats, ...(ctx.whatsapp?.inboxChats(INBOX_CHATS) ?? [])];
+    // Ответы работодателей в WhatsApp Мираса (whatsapp.ts): разговоры вида «wa-<номер>», в том же письме.
+    // Работодатели, которые написали своими словами боту @vacantekz_bot (botchats.ts): «bot-<номер>»
+    const wa = ctx.whatsapp?.inboxChats(INBOX_CHATS) ?? [];
+    const bot = ctx.botChats?.inboxChats(INBOX_CHATS) ?? [];
+    const all = [...chats, ...wa, ...bot];
     return {
       connected: !!db.prepare("SELECT 1 FROM biz_connections WHERE enabled = 1 LIMIT 1").get(),
       count: all.length,
-      whatsapp: all.length - chats.length,
+      whatsapp: wa.length,
+      bot: bot.length,
       box: all.length ? seal({ generated_at: iso(now), chats: all }, agentKey) : null,
       server_key: publicText(own),
     };
@@ -403,6 +417,10 @@ export function createBusiness(ctx: Ctx): Business & {
     for (const r of (data.replies ?? []).slice(0, INBOX_CHATS * 4)) {
       if (typeof r.conv === "string" && r.conv.startsWith("wa-")) {
         out.push(ctx.whatsapp ? await ctx.whatsapp.reply(r.conv, r) : { conv: r.conv, status: "skipped", reason: "WhatsApp не подключён" });
+        continue;
+      }
+      if (typeof r.conv === "string" && r.conv.startsWith("bot-")) {
+        out.push(ctx.botChats ? await ctx.botChats.agentReply(r.conv, r) : { conv: r.conv, status: "skipped", reason: "переписки бота нет" });
         continue;
       }
       const conv = Number(r.conv);
@@ -469,7 +487,7 @@ export function createBusiness(ctx: Ctx): Business & {
       const c = chatById.get(id) as ChatRow | undefined;
       if (!c) throw new HttpError(404, "Нет такого чата");
       const messages = db.prepare(
-        "SELECT message_id, author, kind, text, at, edited_at, deleted_at FROM biz_messages WHERE chat_ref = ? ORDER BY at, id LIMIT 3000",
+        "SELECT message_id, author, kind, text, transcript, at, edited_at, deleted_at FROM biz_messages WHERE chat_ref = ? ORDER BY at, id LIMIT 3000",
       ).all(id);
       return { chat: chatPublic(c), messages };
     },

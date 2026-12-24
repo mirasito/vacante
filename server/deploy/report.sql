@@ -121,6 +121,14 @@ SELECT 'kpi_start_filled', (SELECT COUNT(*) FROM prof JOIN profiles pr ON pr.see
 -- «Позвонить» и «WhatsApp» на странице профиля (server/src/page.ts, profile_clicks): с приглашениями это действия
 -- работодателя после просмотра профиля, база 7 из 116 (6%) за 07–13.12
 SELECT 'kpi_pf_clicks', (SELECT coalesce(SUM(n), 0) FROM profile_clicks, p WHERE day BETWEEN d1 AND d2);
+-- «Отправить такое же сообщение ещё в похожие» после отклика (23.12): нажатия WhatsApp из этого блока на сайте (more)
+-- и в приложении (appmore), переходы /go/ считает сервер
+SELECT 'kpi_more_clicks', (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks, p WHERE source IN ('more', 'appmore') AND kind = 'wa' AND day BETWEEN d1 AND d2);
+-- Недельная подборка тем, кто перестал открывать ежедневную (23.12, reminder-bot.ts weeklyMessage): сколько ушло
+-- и сколько из получивших потом открыли приложение (seen_at позже подборки)
+SELECT 'kpi_weekly_sent', (SELECT COUNT(*) FROM reminders, p WHERE kind = 'digest' AND text = 'weekly' AND message_id IS NOT NULL AND sent_at >= t1 AND sent_at < t2);
+SELECT 'kpi_weekly_back', (SELECT COUNT(DISTINCT r.seeker_id) FROM reminders r JOIN seekers s ON s.id = r.seeker_id, p
+  WHERE r.kind = 'digest' AND r.text = 'weekly' AND r.message_id IS NOT NULL AND r.sent_at >= p.t1 AND r.sent_at < p.t2 AND s.seen_at > r.sent_at);
 SELECT 'kpi_sim_sent', (SELECT COUNT(*) FROM reminders r, p
   WHERE r.kind = 'status_check' AND r.text LIKE 'similar:%' AND r.message_id IS NOT NULL AND r.sent_at >= p.t1 AND r.sent_at < p.t2);
 SELECT 'kpi_sim_applied', (SELECT COUNT(DISTINCT a.id) FROM applications a

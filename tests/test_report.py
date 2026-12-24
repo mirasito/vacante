@@ -336,13 +336,26 @@ def test_outreach_funnel_and_kpis():
     for vid, sent in (("v1", "2026-12-06T06:00:00Z"), ("v2", "2026-12-06T04:00:00Z"), ("v3", "2026-12-06T06:00:00Z")):
         db.execute("INSERT INTO applications (seeker_id, vacancy_id, title, city, created_at, updated_at, sent_at) "
                    "VALUES (6, ?, 'Повар', 'almaty', ?, ?, ?)", (vid, sent, sent, sent))
+    # «Ещё в похожие»: WhatsApp из блока на сайте (more) и в приложении (appmore); обычная кнопка сайта не в счёт
+    for source, n_ in (("more", 2), ("appmore", 1), ("web", 5)):
+        db.execute("INSERT INTO vacancy_clicks (day, vacancy_id, kind, via, source, n) VALUES ('2026-12-06', 'chan-1', 'wa', '', ?, ?)",
+                   (source, n_))
+    # Недельная подборка замолчавшим: ушла Ержану, он после неё открыл приложение
+    db.execute("INSERT INTO reminders (seeker_id, kind, key, text, due_at, created_at, updated_at, status, sent_at, message_id) "
+               "VALUES (6, 'digest', 'digest:2026-12-06:10', 'weekly', '2026-12-06T05:00:00Z', '2026-12-05T05:00:00Z', "
+               "'2026-12-06T05:00:00Z', 'sent', '2026-12-06T05:00:00Z', 10)")
+    db.execute("UPDATE seekers SET seen_at = '2026-12-06T09:00:00Z' WHERE id = 6")
     n = report.parse_kv(run_sql(db, report.report_sql(Period("week", date(2026, 12, 5), date(2026, 12, 6)))))
+    assert n["kpi_more_clicks"] == 3
+    assert (n["kpi_weekly_sent"], n["kpi_weekly_back"]) == (1, 1)
     assert (n["kpi_sim_sent"], n["kpi_sim_applied"]) == (1, 1)
     assert (n["wa_letters"], n["wa_replied"], n["wa_stopped"]) == (2, 2, 1)
     assert (n["cab_open"], n["cab_pro_open"], n["cab_login"], n["cab_pro_paid"]) == (1, 1, 0, 0)
     assert (n["kpi_consent_reached"], n["kpi_consent_passed"]) == (12, 9)
 
-    text = report.compose(Period("week", date(2026, 12, 5), date(2026, 12, 6)), {**n, "paid": 6, "applied": 100}, {}, [])
+    text = report.compose(Period("week", date(2026, 12, 5), date(2026, 12, 6)),
+                          {**n, "paid": 6, "applied": 100, "jobs_started": 10, "kpi_first_drop": 2}, {}, [])
+    assert "✅ Бросили анкету на первом шаге: 20% (было 56%, цель не больше 30%)" in text
     assert "Ушло 2, ответили 2, «нет» 1 → открыли кабинет 1, вошли 0, сводку включили 0 → «Поднять в топ» открыли 1" in text
     assert "<b>Доработки: показатели</b>" in text
     assert "✅ Оплаты работодателей: 6 (было 2, цель 5)" in text

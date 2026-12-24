@@ -46,9 +46,14 @@ async function flush() {
     flushing = false;
   }
 }
+/** Сколько записей голосовых держим в очереди, пока сервер недоступен: каждая до нескольких мегабайт. */
+const MAX_AUDIO_PENDING = 20;
 function emit(ev: WaEvent) {
   // QR-коды старше следующего не нужны; очередь не растёт без конца, пока сервер лежит
   if (ev.type === "qr") for (let i = pending.length - 1; i >= 0; i--) if (pending[i]!.type === "qr") pending.splice(i, 1);
+  if (ev.type === "audio" && pending.filter((p) => p.type === "audio").length >= MAX_AUDIO_PENDING) {
+    pending.splice(pending.findIndex((p) => p.type === "audio"), 1);
+  }
   if (pending.length >= 1000) pending.shift();
   pending.push(ev);
   void flush();

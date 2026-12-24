@@ -408,19 +408,19 @@ test("разных источников визита и мест кнопки з
   const SITE_VIAS = ["direct", "other", "google", "yandex", "bing", "ddg", "chatgpt", "perplex", "gemini", "copilot", "claude", "tg", "ig", "tiktok", "2gis"];
   for (const via of SITE_VIAS) await beacon(s, { id: "hh-2", kind: "hh", via, s: "web" });
   assert.deepEqual(clicks(s, "vacancy_id = 'hh-2'").map((r) => [r.via, r.source, r.n]), [...SITE_VIAS].sort().map((via) => [via, "web", 1]));
-  // tgt и tgc — неделя прямых кнопок под постами (Алматы и Астана для сравнения)
-  for (const place of ["web", "tg", "bot", "app", "tgt", "tgc"]) await beacon(s, { id: "hh-3", kind: "hh", s: place });
-  assert.deepEqual(clicks(s, "vacancy_id = 'hh-3'").map((r) => r.source), ["app", "bot", "tg", "tgc", "tgt", "web"]);
+  // tgt и tgc — неделя прямых кнопок под постами (Алматы и Астана для сравнения), more и appmore — «ещё в похожие»
+  for (const place of ["web", "tg", "bot", "app", "tgt", "tgc", "more", "appmore"]) await beacon(s, { id: "hh-3", kind: "hh", s: place });
+  assert.deepEqual(clicks(s, "vacancy_id = 'hh-3'").map((r) => r.source), ["app", "appmore", "bot", "more", "tg", "tgc", "tgt", "web"]);
   // Всего за день: 40 источников визита (other среди них) и 40 мест кнопки, не считая other
   assert.equal(distinct("via"), LABELS_PER_DAY);
   assert.equal(distinct("source"), LABELS_PER_DAY + 1);
 
   // Предел общий для маячка и кнопок связи, общий счётчик кнопок (contact_clicks) тоже пишет новую метку как other
-  await s.call("GET", "/go/almatyrabota1-21258/wa?s=more&via=more");
+  await s.call("GET", "/go/almatyrabota1-21258/wa?s=extra&via=extra");
   assert.deepEqual(clicks(s, "vacancy_id = 'almatyrabota1-21258'"), [
     { day: "2026-11-04", vacancy_id: "almatyrabota1-21258", kind: "wa", via: "other", source: "other", n: 1 },
   ]);
-  assert.equal(count(s, "SELECT COUNT(*) AS n FROM contact_clicks WHERE source = 'more'"), 0);
+  assert.equal(count(s, "SELECT COUNT(*) AS n FROM contact_clicks WHERE source = 'extra'"), 0);
   assert.equal(count(s, "SELECT n FROM contact_clicks WHERE source = 'other' AND kind = 'wa'"), 1);
 
   // На следующий день новые метки снова пишутся как есть

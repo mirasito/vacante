@@ -59,6 +59,42 @@ def employer_prices(wrangler: Path = HERE.parents[1] / "bot" / "wrangler.toml") 
 NUMBERS_FRESH = timedelta(days=2)
 
 
+# Порядок в списках (пункт 4 от 21.12): «Срочно» первыми, дальше по свежести с поправкой на то, ответит ли
+# работодатель. Пост без прямого контакта (только ссылка на пост, OLX) смотрится на сутки старше, hh.kz — на двое:
+# там откликаются только с аккаунтом hh, а к нему уходило 45% всех переходов при ответах в разы реже. Работодатель,
+# который открывал профили из откликов или приглашал, смотрится на сутки моложе. Ни одна вакансия не пропадает,
+# меняется только место в списке
+RANK_NO_DIRECT = timedelta(days=1)
+RANK_HH = timedelta(days=2)
+RANK_RESPONSIVE = timedelta(days=1)
+RESPONSIVE_FRESH = timedelta(days=3)
+DIRECT_CONTACTS = {"whatsapp", "phone", "telegram"}
+
+
+def responsive_ids(data_dir: Path, now: datetime) -> set[str]:
+    """Вакансии отвечающих работодателей (data/responsive.json, vacante.crm_sync). Старше трёх суток — не верим:
+    сервер давно не отвечал, и порядок идёт просто по свежести и контактам."""
+    try:
+        raw = json.loads((data_dir / "responsive.json").read_text("utf-8"))
+        if now - datetime.fromisoformat(raw["updated_at"]) > RESPONSIVE_FRESH:
+            return set()
+        return {str(v) for v in raw["vacancies"]}
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+
+
+def rank_key(v: Vacancy, now: datetime, responsive: set[str]) -> tuple[bool, datetime]:
+    """Ключ сортировки списков: (не «Срочно», «как будто опубликована»). Меньше — выше."""
+    at = datetime.fromisoformat(v.posted_at)
+    if v.source == "hh":
+        at -= RANK_HH
+    elif v.source != "bot" and not v.shift_date and not DIRECT_CONTACTS & set(v.contact):
+        at -= RANK_NO_DIRECT
+    if v.id in responsive:
+        at += RANK_RESPONSIVE
+    return (not v.is_top(now), -at.timestamp())
+
+
 def employer_numbers(data_dir: Path, vacancies: int, now: datetime) -> dict | None:
     """Живые цифры для «Работодателям» (разбор UX 14.12): вакансий на сайте сейчас и с сервера (data/numbers.json,
     vacante.crm_sync) переходы к работодателям за 7 дней, прямые контакты, анкеты соискателей. Подписчики подборок
@@ -767,6 +803,29 @@ def direct_alternatives(v: Vacancy, items: list) -> list:
     return direct[:DIRECT_ALTS]
 
 
+MORE_ALTS = 3
+
+
+def more_alternatives(v: Vacancy, items: list) -> list[tuple[Vacancy, str]]:
+    """«Отправить такое же сообщение ещё в похожие» сразу после отклика (пункт 3 от 21.12: из «похожих» за неделю
+    откликнулись один раз). Вакансии той же сферы города из каналов с WhatsApp в посте, Про первыми, дальше новые,
+    и ссылка /go/…/wa на каждую: одно нажатие — чат с работодателем и тем же готовым текстом. Метка s=more —
+    сервер считает такие переходы отдельно. У hh.kz свой список похожих (direct_alternatives), смена на день и
+    вакансия от работодателя откликаются иначе. [(вакансия, ссылка)]"""
+    if v.source in ("hh", "bot") or v.shift_date or v.category == "other":
+        return []
+    out = []
+    for o in items:
+        if o.id == v.id or o.shift_date or "whatsapp" not in o.contact:
+            continue
+        wa = dict(launch.reply_buttons(o, "more")).get("whatsapp")
+        if wa:
+            out.append((o, wa))
+        if len(out) == MORE_ALTS:
+            break
+    return out
+
+
 def similar_of(items: list, i: int, k: int = SIMILAR) -> list:
     """«Похожие» для items[i] из той же сферы города (список от новых к старым): соседи по времени, по два с каждой
     стороны, и два прыжка на треть и две трети списка. Раньше все вакансии ссылались на одни и те же шесть новейших,
@@ -788,12 +847,34 @@ def similar_of(items: list, i: int, k: int = SIMILAR) -> list:
     return [items[j] for j in picked]
 
 
+GONE_OPEN = 5
+
+
+def gone_open(items: list[Vacancy]) -> list[list[str]]:
+    """Открытые вакансии для страницы 404 (top.json рядом со страницей списка): по ссылке на закрытую вакансию
+    она сразу показывает пять открытых из того же списка, а не только ссылку на него. В декабре 2026 треть
+    переходов из ChatGPT на вакансии вела на уже закрытые (ChatGPT помнит вакансии дольше, чем они живут).
+    Порядок — как в списке (rank_key: Про первыми, потом свежие, где ответят); смены на день не берём: их берут
+    в боте. [[id, название, казахское название или "", работодатель, зарплата, зарплата по-казахски или ""]]"""
+    rows = []
+    for v in items:
+        if v.shift_date:
+            continue
+        title_kk, pay, pay_kk = i18n.title(v, "kk"), salary_label(v) or "", salary_label(v, "kk") or ""
+        rows.append([v.id, v.title, title_kk if title_kk != v.title else "", v.employer or "", pay,
+                     pay_kk if pay_kk != pay else ""])
+        if len(rows) == GONE_OPEN:
+            break
+    return rows
+
+
 def gone_data(root: str) -> str:
     """Данные для скрипта страницы 404: тексты на обоих языках (0 — русский, 1 — казахский) и города в форме «где»;
-    под пустым ключом — вся страна, для ссылки на главную."""
+    под пустым ключом — вся страна, для ссылки на главную. bot — подписка на подборку города в Telegram,
+    metrika — номер счётчика для параметра gone (show — показали открытые вакансии, open — открыли одну из них)."""
     texts = ["Вакансия «{title}» в {where} закрыта", "Вакансия «{title}» закрыта", "Похожие вакансии в {where}",
-             "Работа в {where}"]
-    return ld_json({"root": root, "shards": closed.SHARDS,
+             "Работа в {where}", "Открытые вакансии в {where}", "Получать новые вакансии в Telegram"]
+    return ld_json({"root": root, "shards": closed.SHARDS, "bot": BOT_USERNAME, "metrika": SITE_TAGS["metrika_id"],
                     "texts": [[i18n.t(lang, text) for text in texts] for lang in i18n.LANGS],
                     "cities": {slug: [city_in(slug or None, lang) for lang in i18n.LANGS] for slug in ("", *CITIES)}})
 
@@ -802,9 +883,9 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
           admin_password: str | None = None) -> int:
     now = now or datetime.now(timezone.utc)
     base_url = base_url.rstrip("/")
-    vacancies = sorted(load_vacancies(data_dir), key=lambda v: v.posted_at, reverse=True)
-    # Оплаченные «🔥 Срочно» первыми во всех списках, дальше по новизне
-    vacancies.sort(key=lambda v: not v.is_top(now))
+    # Оплаченные «🔥 Срочно» первыми во всех списках, дальше по новизне с поправкой на ответ работодателя (rank_key)
+    responsive = responsive_ids(data_dir, now)
+    vacancies = sorted(load_vacancies(data_dir), key=lambda v: rank_key(v, now, responsive))
     venues = venue_store.load(data_dir)
     tg_channels = telegram_channels(data_dir)
     envs = {lang: _env(lang) for lang in i18n.LANGS}
@@ -892,6 +973,10 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         write(path, "list.html", google=google, vacancies=items, total=len(items), cards=src, ids=ids,
               stats=pay_stats(items), shift_stats=pay_stats(items, "day") if ctx.get("shifts_page") else None,
               fresh=lambda lang: fresh_line(day, three, now, lang), **ctx)
+        # Открытые вакансии этого списка для страницы 404 закрытой вакансии (gone_open): один файл на оба языка
+        if path:
+            (out / path / "top.json").write_text(json.dumps(gone_open(items), ensure_ascii=False,
+                                                            separators=(",", ":")), "utf-8")
 
     by_city: dict[str, list[Vacancy]] = defaultdict(list)
     for v in vacancies:
@@ -972,6 +1057,8 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
 
     # Политика конфиденциальности: на неё ссылаются подвал сайта и страница приложения в Google Play
     write("privacy", "privacy.html")
+    # Как искать вакансии через Claude и ChatGPT: публичная инструкция, её адрес стоит в карточке в каталоге Claude
+    write("claude-chatgpt", "assistants.html", assistant_cities=list(CITIES))
     # Страница для работодателей: где выйдет вакансия, как придут отклики, сколько стоит. На неё ведёт кнопка в шапке
     prices = employer_prices()
     write("rabotodatelyam", "employers.html", channels=tg_channels, prices=prices,
@@ -1009,6 +1096,7 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         similar = similar_of(by_city_cat[(v.city, v.category)], place_in[v.id])
         write(f"v/{v.id}", "vacancy.html", lastmod=v.posted_at[:10], ru_only=True, google=google_vacancy(v, job),
               v=v, similar=similar, channels=tg_channels, direct_alts=direct_alternatives(v, by_city_cat[(v.city, v.category)]),
+              more_alts=more_alternatives(v, by_city_cat[(v.city, v.category)]),
               pay_note=pay_note(v), job=lambda lang: job if lang == "ru" else None, nearby=nearby.get(v.id, 0),
               crumbs=lambda lang, v=v: vacancy_crumbs(v, base_url, lang, prof_of(v)))
 

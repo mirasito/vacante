@@ -20,26 +20,29 @@ import json
 import random
 import re
 import sys
-from datetime import datetime
 from pathlib import Path
 
-import yaml
 
 from vacante import optout
 from vacante.parse import CITIES
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://vacante.kz"
-CABINET = "https://p.vacante.kz/e"
-BOT = "https://t.me/vacantekz_bot"
-PRICE, DAYS = "4 000 ₸", 14  # bot/wrangler.toml: BOOST_PRICE, BOOST_DAYS
-MONTHS = ("января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября",
-          "ноября", "декабря")
 MAX_VACANCIES = 3
+LOCATIVE = {"almaty": "Алматы", "astana": "Астане", "shymkent": "Шымкенте", "karaganda": "Караганде",
+            "aktobe": "Актобе", "atyrau": "Атырау", "aktau": "Актау", "pavlodar": "Павлодаре",
+            "ust-kamenogorsk": "Усть-Каменогорске", "semey": "Семее", "kostanay": "Костанае", "uralsk": "Уральске",
+            "taraz": "Таразе", "turkestan": "Туркестане", "petropavlovsk": "Петропавловске",
+            "kyzylorda": "Кызылорде", "kokshetau": "Кокшетау", "taldykorgan": "Талдыкоргане"}
 
 # В CRM под одним общим названием склеены разные фирмы: кабинет показал бы им чужие отклики (12-07)
 GENERIC = {"шаверма", "мико", "coffee boom", "саяхат", "аура", "jana post", "барс", "тойып ал", "сотрудники",
            "работа", "вакансия", "ип", "тоо", "кафе", "ресторан", "магазин", "записаться в офис"}
+# Массовый набор: грузчики, разнорабочие, склад. Мирас 15.12, после двух оплат «Про» за грузчиков в Алматы и
+# Астане (№95, №96): «таких же ищи других» — им пишем первыми. То же в server/deploy/applicants.sql (mass).
+MASS = re.compile(r"грузчик|разнорабоч|подсобн|сборщи|комплектовщи|упаковщи|фасовщи|сортировщи|склад|кладовщ", re.I)
+# Пример для письма: «Грузчик» в Алматы на «Про» с 15.12 — 20 откликов в боте за 2 дня (№95, stats.yml 17.12)
+PROOF = ["В декабре «Грузчик» в Алматы собрал у нас 20 откликов за 2 дня.",
+         "Для примера: «Грузчик» в Алматы на «Про» собрал у нас 20 откликов за 2 дня."]
 # Кому писали не с этого WhatsApp (Telegram @manager_vacante) или кто уже платит: на сервере их чата нет.
 # Остальных, кому писали в декабре из WhatsApp Web, сервер знает (импорт 12-09) и сам не даст написать снова.
 OUTSIDE = {"cubanos", "ilp group", "bravos", "seventy", "lamaro", "la maro", "dodo pizza", "додо пицца"}
@@ -72,11 +75,6 @@ def channel_of(vacancy_id: str) -> str | None:
     return head if head and tail.isdigit() and re.fullmatch(r"[A-Za-z0-9_]{4,}", head) else None
 
 
-def own_channels() -> dict[str, str | None]:
-    data = yaml.safe_load((ROOT / "config" / "own_channels.yaml").read_text("utf-8")) or {}
-    return {city: (c or {}).get("username") for city, c in (data.get("channels") or {}).items()}
-
-
 def load_skip(path: Path | None) -> tuple[set[str], set[str]]:
     """Кому уже писали вне сервера (журналы в памяти проекта): строки с id вакансий и названиями."""
     ids: set[str] = set()
@@ -96,7 +94,8 @@ def load_skip(path: Path | None) -> tuple[set[str], set[str]]:
 
 def candidates(export: dict, skip_ids: set[str] = frozenset(), skip_names: set[str] = frozenset(),
                opt_out: list[dict] | None = None) -> list[dict]:
-    """Работодатели, которым можно написать первое письмо, лучшие первыми (больше нажатий — выше).
+    """Работодатели, которым можно написать первое письмо, лучшие первыми: сначала массовый набор (MASS), внутри —
+    больше нажатий выше.
 
     Берём активные вакансии из Telegram-каналов с мобильным номером в посте. У работодателя — один номер:
     номер его вакансии с наибольшим числом нажатий; в письмо идут до трёх вакансий с ЭТИМ же номером и
@@ -133,6 +132,9 @@ def candidates(export: dict, skip_ids: set[str] = frozenset(), skip_names: set[s
             continue  # разные номера — возможно, разные фирмы под одним названием
         live.sort(key=lambda v: v.get("posted_at") or "", reverse=True)  # при равных нажатиях — свежие
         live.sort(key=clicks, reverse=True)
+        # Вакансия массового набора — первой, даже если нажатий меньше: иначе у работодателя с четырьмя должностями
+        # грузчик выпал бы за предел трёх и письмо ушло бы без пометки «массовый набор» (замечание Codex к #334)
+        live.sort(key=lambda v: bool(MASS.search(v.get("title") or "")), reverse=True)
         phone = mobile(live[0])
         picked, titles = [], set()
         for v in live:
@@ -147,9 +149,11 @@ def candidates(export: dict, skip_ids: set[str] = frozenset(), skip_names: set[s
             "employer_id": e["id"], "label": name, "cabinet": key, "phone": phone, "vacancies": picked,
             "applicants": len(set().union(*(applicants.get(v["id"], set()) for v in vacancies if mobile(v) == phone))),
             "score": sum(clicks(v) for v in picked),
+            "mass": any(MASS.search(v.get("title") or "") for v in picked),
         })
     out.sort(key=lambda c: max(v.get("posted_at") or "" for v in c["vacancies"]), reverse=True)
     out.sort(key=lambda c: c["score"], reverse=True)
+    out.sort(key=lambda c: c["mass"], reverse=True)
     return out
 
 
@@ -175,94 +179,39 @@ def city_name(city: str | None) -> str:
     return CITIES.get(city or "", (city or "",))[0] or "Казахстан"
 
 
-def day(posted_at: str | None) -> str | None:
-    try:
-        d = datetime.fromisoformat((posted_at or "").replace("Z", "+00:00"))
-    except ValueError:
-        return None
-    return f"{d.day} {MONTHS[d.month - 1]}"
+def city_in(city: str | None) -> str:
+    """Город для «в …»: «Астане», «Алматы» (как vacante/site/build.py _LOCATIVE)."""
+    return LOCATIVE.get(city or "") or (city_name(city) if city in CITIES else "Казахстане")
 
 
-def compose(c: dict, rng: random.Random, channels: dict[str, str | None] | None = None) -> str:
-    """Текст первого письма: каждый блок — случайный из нескольких вариантов, чтобы письма не были одинаковыми."""
-    channels = own_channels() if channels is None else channels
+def compose(c: dict, rng: random.Random) -> str:
+    """Короткое первое письмо без ссылок (Мирас 17.12, карточка «Запустить новое письмо»): вопрос про вакансию,
+    сколько у нас нажали, пример «Про» и «Поднять вашу так же?». ~220 длинных писем с четырьмя ссылками дали
+    0 оплат и 0 входов в кабинет. Ссылки на кабинет и «Поднять в топ» ассистент присылает тем, кто ответил
+    (.claude/skills/answer-chats, поле links в разговоре). Блоки чуть меняются, чтобы письма не были одинаковыми."""
     pick = rng.choice
     vs = c["vacancies"]
     first = vs[0]
-    city = first.get("city")
-    lines: list[str] = []
-
-    hello = pick(["Здравствуйте!", "Добрый день!", "Здравствуйте 👋", "Добрый день 👋", "Здравствуйте."])
-    intro = pick([
-        "Пишем из vacante.kz — это сайт и Telegram-каналы с вакансиями для рабочих профессий в Казахстане.",
-        "Это vacante.kz: собираем вакансии из открытых Telegram-каналов Казахстана на один сайт.",
-        "Пишу из vacante.kz, сайта вакансий для рабочих профессий по всему Казахстану.",
-        "Это vacante.kz — сайт и приложение с вакансиями из Telegram-каналов Казахстана.",
-    ])
-    lines.append(f"{hello} {intro}")
-
-    def where(v: dict) -> str:
-        src = channel_of(v["id"])
-        return f"{city_name(v.get('city'))}" + (f", из канала @{src}" if src else "")
-
-    if len(vs) == 1:
-        lines.append(pick([
-            "Ваша вакансия «{t}» ({w}) есть у нас на сайте: {u}",
-            "Нашли у себя вашу вакансию «{t}» ({w}): {u}",
-            "Ваша вакансия «{t}» ({w}) опубликована у нас: {u}",
-        ]).format(t=first["title"], w=where(first), u=f"{SITE}/v/{first['id']}/"))
-    else:
-        lines.append(pick(["Ваши вакансии есть у нас на сайте:", "Нашли у себя ваши вакансии:",
-                           "Ваши вакансии опубликованы у нас:"]))
-        lines.append("\n".join(f"• «{v['title']}» ({where(v)}): {SITE}/v/{v['id']}/" for v in vs))
-
-    calls = sum(int((v.get("by_kind") or {}).get("call", 0)) for v in vs)
-    was = sum(int((v.get("by_kind") or {}).get("wa", 0)) for v in vs)
-    since = day(min((v.get("posted_at") or "" for v in vs), default=""))
-    if calls or was:
-        parts = [p for p in (f"«Позвонить» — {times(calls)}" if calls else "",
-                             f"«WhatsApp» — {times(was)}" if was else "") if p]
-        it = "ней" if len(vs) == 1 else "ним"
-        lines.append(pick([
-            f"{'С ' + since + ' п' if since else 'П'}о {it} через vacante.kz нажали {', '.join(parts)}.",
-            f"Соискатели уже нажали на {it} {', '.join(parts)}" + (f" (с {since})." if since else "."),
-        ]))
-    if c.get("applicants"):
-        n = c["applicants"]
-        lines.append(pick([f"Ещё откликнулись с профилем: {n} чел. — имена и телефоны в кабинете.",
-                           f"С профилем откликнулись {n} чел., их видно в кабинете."]))
-
-    key = c["cabinet"]
+    where = city_in(first.get("city"))
+    hello = pick(["Здравствуйте!", "Добрый день!", "Здравствуйте 👋", "Добрый день 👋"])
+    lines = [hello + " " + pick([
+        "Вы ещё ищете людей на вакансию «{t}» в {w}?",
+        "Вакансия «{t}» в {w} ещё актуальна, люди нужны?",
+    ]).format(t=first["title"], w=where)]
     lines.append(pick([
-        "Ваш кабинет — все вакансии, нажатия и отклики: {u}\nВход по номеру, на который пришло это сообщение.",
-        "Все ваши вакансии, нажатия и отклики в кабинете: {u} (вход по этому номеру).",
-        "Кабинет с вакансиями и откликами: {u} — входите по номеру, на который пришло сообщение.",
-    ]).format(u=f"{CABINET}/{key}"))
-    lines.append(pick([
-        "Сводку каждый день в Telegram можно включить одной кнопкой: {u}",
-        "Если удобно, сводка по откликам будет приходить каждый день в Telegram: {u}",
-        "Ежедневная сводка в Telegram — одна кнопка: {u}",
-    ]).format(u=f"{BOT}?start=otk_{key}"))
-
-    own = channels.get(city or "")
-    where_post = f"в нашем канале @{own}" if own else "в нашем Telegram-канале города"
-    lines.append(pick([
-        f"Если нужны люди быстрее: «Про» на {DAYS} дней — {PRICE}. Вакансия первая в списке по городу "
-        f"{city_name(city)} с 🔥, закреплённый пост {where_post} и повтор через неделю.",
-        f"Можно поднять вакансию в топ: {DAYS} дней первой в списке по городу {city_name(city)} с 🔥, "
-        f"закреп {where_post} и повтор через неделю — {PRICE}.",
-        f"Чтобы откликались чаще, есть «Про»: {DAYS} дней первой в списке по городу {city_name(city)}, пометка 🔥, "
-        f"закреплённый пост {where_post}, повтор через неделю. Стоит {PRICE}.",
+        "Мы vacante.kz — работа для рабочих профессий в Telegram и на сайте.",
+        "Мы vacante.kz — сайт и Telegram-каналы с работой для рабочих профессий.",
     ]))
-    lines.append(pick(["🔥 Поднять в топ: {u}", "🔥 Поднять вакансию в топ: {u}", "Подключить «Про»: {u}"])
-                 .format(u=f"{CABINET}/{key}/pro/{first['id']}"))
-    lines.append(pick([
-        "Если неактуально, просто ответьте «нет», и мы больше не напишем.",
-        "Если не нужно, ответьте «нет» — больше не побеспокоим.",
-        "Неактуально — напишите «нет», и больше писать не будем.",
-    ]))
-    lines.append(pick(["🤖 Ассистент vacante.kz", "🤖 ассистент vacante.kz", "— ассистент vacante.kz 🤖"]))
-    return "\n\n".join(lines)
+    n = sum(clicks(v) for v in vs)
+    if n:
+        lines.append(pick([
+            "По {it} у нас уже нажали «Позвонить» и «WhatsApp» {n}.",
+            "Люди уже {n} нажали «Позвонить» или «WhatsApp» по {it} у нас.",
+        ]).format(it="вашей вакансии" if len(vs) == 1 else "вашим вакансиям", n=times(n)))
+    lines.append(pick(PROOF))
+    lines.append(pick(["Поднять вашу так же?", "Поднять вашу вакансию так же?"]))
+    lines.append(pick(["Если неактуально, ответьте «нет».", "Неактуально — ответьте «нет», больше не напишем."]))
+    return " ".join(lines) + "\n— ассистент vacante.kz"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -279,14 +228,14 @@ def main(argv: list[str] | None = None) -> int:
     found = candidates(export, skip_ids, skip_names, optout.load(ROOT / "config"))
     chosen = found[a.offset:a.offset + a.count]
     rng = random.Random(a.seed)
-    channels = own_channels()
     messages = [{"vacancy": c["vacancies"][0]["id"], "phone": c["phone"], "label": c["label"],
-                 "text": compose(c, rng, channels)} for c in chosen]
+                 "text": compose(c, rng)} for c in chosen]
     a.queue.write_text(json.dumps({"messages": messages}, ensure_ascii=False), "utf-8")
     a.queue.chmod(0o600)
     print(f"кандидатов {len(found)}, в очереди {len(messages)}")
     for c in chosen:  # без номеров: название и вакансии
-        print(f"- {c['label']}: {', '.join(v['id'] for v in c['vacancies'])} (нажатий {c['score']})")
+        mark = ", массовый набор" if c["mass"] else ""
+        print(f"- {c['label']}: {', '.join(v['id'] for v in c['vacancies'])} (нажатий {c['score']}{mark})")
     return 0
 
 

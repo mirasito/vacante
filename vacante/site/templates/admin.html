@@ -1108,7 +1108,8 @@ td.nowrap { white-space: nowrap; }
   // Чаты @manager_vacante (server/src/business.ts): список и переписка тем же ключом, что у CRM
   const CHAT_AUTHOR = { client: "", owner: "Менеджер", auto: "🤖 Автоответ", agent: "🤖 Ассистент", bot: "Бот" };
   const CHAT_KIND = { photo: "📷 Фото", voice: "🎤 Голосовое", video: "🎬 Видео", video_note: "⭕ Кружок", audio: "🎵 Аудио", document: "📎 Файл", sticker: "Стикер", contact: "👤 Контакт", location: "📍 Место", other: "Сообщение" };
-  const chatText = (m) => [m.kind && m.kind !== "text" ? CHAT_KIND[m.kind] || m.kind : "", m.text].filter(Boolean).join(" ");
+  // transcript — расшифровка голосового, аудио или кружка на сервере (server/src/voice.ts)
+  const chatText = (m) => [m.kind && m.kind !== "text" ? CHAT_KIND[m.kind] || m.kind : "", m.text, m.transcript ? `📝 «${m.transcript}»` : ""].filter(Boolean).join(" ");
   async function renderChats(api) {
     let data;
     try {
@@ -1187,7 +1188,7 @@ td.nowrap { white-space: nowrap; }
   }
 
   // Переписка бота с работодателями (server/src/botchats.ts): список, переписка и ответ тем же ключом, что у CRM
-  const BOT_AUTHOR = { employer: "", bot: "Бот", manager: "💬 Менеджер" };
+  const BOT_AUTHOR = { employer: "", bot: "Бот", manager: "💬 Менеджер", assistant: "🤖 Ассистент" };
   // cancelled: отменил анкету (пустую бот удаляет, заполненную хранит для одного напоминания), seeker: нажал «Я ищу работу» (bot/src/botlog.js)
   const BOT_STATUS = { draft: "черновик", payment: "ждёт оплаты", pending: "на проверке", approved: "опубликована", rejected: "отклонена", closed: "закрыта", cancelled: "отменил анкету", seeker: "оказался соискателем" };
   const BOT_STEP = { title: "должность", city: "город", company: "название", salary: "зарплата", schedule: "график", address: "адрес", details: "описание", date: "дата", time: "время" };

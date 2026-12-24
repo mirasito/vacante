@@ -81,7 +81,29 @@
     } else {
       metrika('reachGoal', 'contact', { kind: kind, via: via });
       metrika('params', { contact: kind });
+      if (!offer()) offer('on');
+      showOffer();
     }
+  }
+
+  // Подписка после контакта (vacancy.html, блок #after-contact). Состояние живёт во вкладке: '' — ещё не связывался,
+  // on — связался, блок показываем на этой и следующих страницах вакансий, done — подписался или нажал «Не нужно».
+  // В Метрике параметр sub_offer: show — блок показан, sub — нажали «Получать в Telegram», close — «Не нужно»
+  function offer(state) {
+    try {
+      if (state) sessionStorage.setItem('sub_offer', state);
+      return sessionStorage.getItem('sub_offer') || '';
+    } catch (e) {
+      return state || '';
+    }
+  }
+  function showOffer() {
+    try {
+      const box = document.getElementById('after-contact');
+      if (!box || !box.hidden || offer() !== 'on') return;
+      box.hidden = false;
+      metrika('params', { sub_offer: 'show' });
+    } catch (e) { /* блок не должен мешать странице */ }
   }
 
   // Нажатие для счётчика на сервере: вакансия, вид кнопки и метка источника
@@ -107,10 +129,14 @@
     try {
       // Считаем левую кнопку и колесо; правая кнопка открывает меню, это не переход
       if (event.button > 1) return;
-      const el = event.target.closest('a[href], [data-kind]');
+      const el = event.target.closest('a[href], [data-kind], [data-offer]');
       if (!el) return;
       const href = el.href || '';
-      if (API && href.startsWith(API + '/go/')) {
+      if (el.dataset.offer) {
+        offer('done');
+        metrika('params', { sub_offer: el.dataset.offer });
+        if (el.dataset.offer === 'close') document.getElementById('after-contact').hidden = true;
+      } else if (API && href.startsWith(API + '/go/')) {
         // Прямая кнопка связи <сервер>/go/<вакансия>/<вид>: нажатие сервер считает сам на переходе,
         // от страницы ему нужна только метка источника
         el.href = withVia(href);
@@ -130,4 +156,9 @@
   // даже если другой код остановит событие. auxclick — нажатие колесом, ссылка откроется в новой вкладке
   document.addEventListener('click', onClick, true);
   document.addEventListener('auxclick', onClick, true);
+  // Скрипт с defer: страница уже разобрана. pageshow — возврат «Назад» из WhatsApp или звонка из кэша браузера
+  showOffer();
+  try {
+    window.addEventListener('pageshow', showOffer);
+  } catch (e) { /* блок не должен мешать странице */ }
 })();

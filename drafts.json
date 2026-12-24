@@ -1,11 +1,6 @@
 {
  "sent": [
   {
-   "date": "2026-11-24",
-   "theme": "pay",
-   "key": "Бариста"
-  },
-  {
    "date": "2026-11-25",
    "theme": "venue",
    "key": "almaty:basilic"
@@ -149,6 +144,11 @@
    "date": "2026-12-23",
    "theme": "tip",
    "key": "whatsapp"
+  },
+  {
+   "date": "2026-12-24",
+   "theme": "pay",
+   "key": "Официант"
   }
  ]
 }

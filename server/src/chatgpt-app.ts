@@ -112,6 +112,8 @@ const TOOL = {
 const ENGLISH_TOOL = {
   ...TOOL,
   title: "Search vacancies in Kazakhstan",
+  // Каталог Claude берёт название инструмента из annotations.title
+  annotations: { title: "Search vacancies in Kazakhstan", ...TOOL.annotations },
   description:
     "Searches current vacancies on vacante.kz in 18 cities of Kazakhstan: loaders, warehouse, kitchen, sales, drivers, " +
     "cleaning, construction and other jobs, including one-day shifts. Vacancies come from public Telegram job channels, " +

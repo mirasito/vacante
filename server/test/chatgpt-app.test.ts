@@ -127,7 +127,8 @@ test("MCP для Claude и Gemini: свой адрес, метка claude_app, �
     assert.equal(init.json.result.instructions, undefined);
     const tool = (await claude({ jsonrpc: "2.0", id: 2, method: "tools/list" })).json.result.tools[0];
     assert.equal(tool.name, "search_vacancies");
-    assert.ok(tool.title);
+    assert.equal(tool.title, "Search vacancies in Kazakhstan");
+    assert.equal(tool.annotations.title, tool.title);
     assert.deepEqual([tool.annotations.readOnlyHint, tool.annotations.destructiveHint], [true, false]);
     assert.deepEqual(Object.keys(tool.inputSchema.properties), Object.keys(chatgpt.inputSchema.properties));
     assert.deepEqual(tool.inputSchema.required, ["city"]);

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { search, stems } from "../src/chatgpt-app.ts";
+import { APPS_CHALLENGE, search, stems } from "../src/chatgpt-app.ts";
 import { startServer } from "./helpers.ts";
 
 const FEED = {
@@ -82,8 +82,10 @@ test("MCP: initialize, список инструментов, поиск, уве
     assert.deepEqual(batch.json, [{ jsonrpc: "2.0", id: 8, result: {} }]);
 
     assert.equal((await s.call("GET", "/mcp")).status, 405);
-    // Строки подтверждения домена пока нет
-    assert.equal((await s.call("GET", "/.well-known/openai-apps-challenge")).status, 404);
+    // Подтверждение домена для OpenAI: ровно строка из кабинета, без JSON и переводов строк
+    const challenge = await s.call("GET", "/.well-known/openai-apps-challenge");
+    assert.equal(challenge.status, 200);
+    assert.equal(challenge.text, APPS_CHALLENGE);
     // Только API: на страницах профиля инструмента нет
     const profile = await s.call("POST", "/mcp", { host: "p.vacante.kz", body: { jsonrpc: "2.0", id: 9, method: "ping" } });
     assert.ok(profile.status >= 400);

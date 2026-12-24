@@ -25,7 +25,7 @@
         "shortDescription": "Jobs across Kazakhstan",
         "longDescription": "vacante.kz collects fresh blue-collar vacancies across Kazakhstan every hour: day-paid shifts and part-time work, loaders and warehouse staff, cooks and waiters, sellers, drivers, cleaners and more. Sources are public Telegram job channels, employers who post through vacante.kz, and hh.kz.\n\nAsk in Russian or Kazakh for a profession and a city, for example «повар в Алматы» or «подработка на смену в Астане». The app returns matching vacancies with the employer, pay, schedule, address and a link to the vacancy page on vacante.kz, where the employer's phone or WhatsApp is shown.\n\nCovers 18 cities: Almaty, Astana, Shymkent, Karaganda, Aktobe, Atyrau, Aktau, Pavlodar, Ust-Kamenogorsk, Semey, Kostanay, Uralsk, Taraz, Turkestan, Petropavlovsk, Kyzylorda, Kokshetau and Taldykorgan.\n\nLimitations: search only. The app does not apply to vacancies, send CVs, publish or edit vacancies, and does not cover cities outside Kazakhstan. It needs no sign-in and receives only the city, search words and filters.",
         "developerName": "Vacante",
-        "category": "Lifestyle",
+        "category": "Other",
         "capabilities": [
           "Search vacancies",
           "Day-paid shifts"

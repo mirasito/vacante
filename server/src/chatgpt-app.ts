@@ -159,6 +159,18 @@ const isItem = (x: unknown): x is Item => {
   return !!v && typeof v.id === "string" && typeof v.title === "string" && typeof v.posted_at === "string";
 };
 
+/** Лента начинается с оплаченных «Про»: на сайте они стоят первыми и помечены «Срочно». В ответах помощников оплата на
+ * порядок не влияет: каталог Claude запрещает платные места, да и пометить их в чужом чате нельзя. Поэтому такие
+ * вакансии встают среди остальных по дате. */
+export function unpaidOrder(items: Item[]): Item[] {
+  const out = items.filter((v) => !v.top);
+  for (const v of items.filter((x) => x.top)) {
+    const at = out.findIndex((x) => x.posted_at <= v.posted_at);
+    out.splice(at < 0 ? out.length : at, 0, v);
+  }
+  return out;
+}
+
 async function feed(ctx: Ctx, city: string): Promise<Item[]> {
   let cache = caches.get(ctx.fetch);
   if (!cache) caches.set(ctx.fetch, (cache = new Map()));
@@ -173,7 +185,7 @@ async function feed(ctx: Ctx, city: string): Promise<Item[]> {
   if (r.status === 404) return [];
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   const body = (await r.json()) as { vacancies?: unknown };
-  const items = Array.isArray(body.vacancies) ? body.vacancies.filter(isItem) : [];
+  const items = Array.isArray(body.vacancies) ? unpaidOrder(body.vacancies.filter(isItem)) : [];
   cache.set(city, { at: now, items });
   return items;
 }
@@ -198,10 +210,10 @@ export function search(items: Item[], opts: { query?: string; shiftsOnly?: boole
       const all = haystack(v);
       if (!words.every((w) => all.includes(w))) return null;
       const inTitle = words.filter((w) => title.includes(w)).length;
-      return { v, score: inTitle * 2 + (v.top ? 1 : 0) + (v.contact?.length ? 1 : 0) };
+      return { v, score: inTitle * 2 + (v.contact?.length ? 1 : 0) };
     })
     .filter((x): x is { v: Item; score: number } => !!x);
-  // Лента уже в порядке «срочные, потом новые»; сортировка устойчивая, поэтому при равном весе он сохраняется
+  // Лента уже в порядке «сначала новые» (unpaidOrder); сортировка устойчивая, поэтому при равном весе он сохраняется
   if (words.length) scored.sort((a, b) => b.score - a.score);
   return scored.slice(0, limit).map(({ v }) => ({
     title: v.title,

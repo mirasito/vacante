@@ -17,8 +17,8 @@ import type { Ctx } from "./app.ts";
 /** Версии протокола MCP, которые понимаем; на неизвестную отвечаем последней. */
 const PROTOCOLS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 /** Строка, которую OpenAI просит отдать по /.well-known/openai-apps-challenge, чтобы подтвердить домен. Её показывает
- * кабинет разработчика при подаче приложения; пока пусто, адрес отвечает 404. */
-export const APPS_CHALLENGE = "";
+ * кабинет разработчика при подаче приложения (24.12). Это не секрет: её и так видно по этому адресу. */
+export const APPS_CHALLENGE = "EnkykFfaCzA3KrjfSCCpP_v5UG_zVlflDrTXJ8nyMjc";
 /** Ленту города берём не чаще: она обновляется раз в час, а вопросов к инструменту может быть много подряд. */
 const TTL = 10 * 60_000;
 const MAX_LIMIT = 20;
@@ -268,7 +268,6 @@ export function chatgptAppRoutes(ctx: Ctx): Route[] {
       throw new HttpError(405, "Только POST");
     }),
     route("GET", "api", "/.well-known/openai-apps-challenge", () => {
-      if (!APPS_CHALLENGE) throw new HttpError(404, "Не найдено");
       return { headers: { "Content-Type": "text/plain; charset=utf-8" }, body: Buffer.from(APPS_CHALLENGE) };
     }),
   ];

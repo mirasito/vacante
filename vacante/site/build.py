@@ -1031,6 +1031,8 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
 
     # Политика конфиденциальности: на неё ссылаются подвал сайта и страница приложения в Google Play
     write("privacy", "privacy.html")
+    # Как искать вакансии через Claude и ChatGPT: публичная инструкция, её адрес стоит в карточке в каталоге Claude
+    write("claude-chatgpt", "assistants.html", assistant_cities=list(CITIES))
     # Страница для работодателей: где выйдет вакансия, как придут отклики, сколько стоит. На неё ведёт кнопка в шапке
     prices = employer_prices()
     write("rabotodatelyam", "employers.html", channels=tg_channels, prices=prices,

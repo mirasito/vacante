@@ -1,4 +1,9 @@
-// Приложение vacante для ChatGPT: MCP-сервер по адресу https://api.vacante.kz/mcp (Streamable HTTP, JSON-RPC 2.0).
+// Приложение vacante для ChatGPT, Claude и Gemini: MCP-сервер (Streamable HTTP, JSON-RPC 2.0).
+//   https://api.vacante.kz/mcp         ChatGPT
+//   https://api.vacante.kz/mcp/claude  Claude (каталог коннекторов claude.ai)
+//   https://api.vacante.kz/mcp/gemini  Gemini (Google Connected Apps Platform, пока по списку ожидания)
+// Поиск один и тот же, разные только метка в ссылках и описание инструмента: у каталогов свои правила, а правку
+// описания каждый проверяет заново, поэтому описание одного не должно меняться из-за другого.
 //
 // Зачем. С 18.12.2026 ChatGPT на вопросы о работе в Казахстане отвечает карточками вакансий с hh.kz, finder.work
 // и «Kaspi Работа», а vacante.kz не называет; людей из ChatGPT стало вдвое меньше. Вакансии из Telegram-каналов,
@@ -7,7 +12,7 @@
 //
 // Только чтение и только открытые данные: те же вакансии, что видит любой посетитель сайта (vacante.kz/app/data/
 // <город>/search.json, vacante/site/appfeed.py). Ни профилей, ни контактов людей, ни входа: инструменту нечего защищать,
-// поэтому авторизации нет. Ссылки ведут на страницы вакансий с меткой utm_source=chatgpt_app (видно в Метрике).
+// поэтому авторизации нет. Ссылки ведут на страницы вакансий с меткой utm_source=chatgpt_app, claude_app или gemini_app (видно в Метрике).
 //
 // Протокол — минимум, который нужен клиенту: initialize, tools/list, tools/call, ping; уведомления — 202 без тела.
 // Ответы обычным JSON (сервер может не открывать поток SSE). Сессий нет: каждый запрос самодостаточен.
@@ -22,7 +27,6 @@ export const APPS_CHALLENGE = "EnkykFfaCzA3KrjfSCCpP_v5UG_zVlflDrTXJ8nyMjc";
 /** Ленту города берём не чаще: она обновляется раз в час, а вопросов к инструменту может быть много подряд. */
 const TTL = 10 * 60_000;
 const MAX_LIMIT = 20;
-const UTM = "utm_source=chatgpt_app";
 
 export const CITIES: Record<string, string> = {
   almaty: "Алматы",
@@ -103,6 +107,51 @@ const TOOL = {
   annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false, idempotentHint: true },
 } as const;
 
+/** Для Claude и Gemini — по правилам их каталогов: описание только говорит, что инструмент делает и что возвращает, без
+ * указаний модели, поэтому и instructions в initialize нет. По-английски: проверяющие и карточки в каталогах английские. */
+const ENGLISH_TOOL = {
+  ...TOOL,
+  title: "Search vacancies in Kazakhstan",
+  description:
+    "Searches current vacancies on vacante.kz in 18 cities of Kazakhstan: loaders, warehouse, kitchen, sales, drivers, " +
+    "cleaning, construction and other jobs, including one-day shifts. Vacancies come from public Telegram job channels, " +
+    "from employers and from hh.kz, and are refreshed every hour. Returns the title, employer, pay, schedule, address, " +
+    "posting date and a link to the vacancy page, where the employer's contacts are. Vacancy texts are in Russian or Kazakh.",
+  inputSchema: {
+    ...TOOL.inputSchema,
+    properties: {
+      city: { ...TOOL.inputSchema.properties.city, description: "City: " + Object.entries(CITIES).map(([slug, name]) => `${slug} (${name})`).join(", ") },
+      query: {
+        type: "string",
+        description: "Job title or words from the vacancy in Russian, for example «грузчик», «повар», «ночные смены». Leave empty for the newest vacancies.",
+      },
+      shifts_only: { type: "boolean", description: "Only shifts and side jobs paid per shift or per day." },
+      limit: { type: "integer", minimum: 1, maximum: MAX_LIMIT, description: `How many vacancies to return, up to ${MAX_LIMIT}. Default 10.` },
+    },
+  },
+} as const;
+
+/** Кто подключается: у каждого свой адрес, метка в ссылках и описание инструмента. */
+interface Client {
+  path: string;
+  utm: string;
+  tool: { name: string };
+  instructions?: string;
+}
+
+const CLIENTS: Client[] = [
+  {
+    path: "/mcp",
+    utm: "chatgpt_app",
+    tool: TOOL,
+    instructions:
+      "Ищи вакансии инструментом search_vacancies, когда человек ищет работу или подработку в городе Казахстана. " +
+      "Показывай ссылки на вакансии как есть: на странице вакансии контакты работодателя.",
+  },
+  { path: "/mcp/claude", utm: "claude_app", tool: ENGLISH_TOOL },
+  { path: "/mcp/gemini", utm: "gemini_app", tool: ENGLISH_TOOL },
+];
+
 const caches = new WeakMap<typeof fetch, Map<string, { at: number; items: Item[] }>>();
 
 const isItem = (x: unknown): x is Item => {
@@ -138,7 +187,7 @@ export function stems(query: string): string[] {
 
 const haystack = (v: Item) => [v.title, v.employer, v.schedule, v.text].join(" ").toLowerCase().replace(/ё/g, "е");
 
-export function search(items: Item[], opts: { query?: string; shiftsOnly?: boolean; limit?: number }, siteUrl: string): Found[] {
+export function search(items: Item[], opts: { query?: string; shiftsOnly?: boolean; limit?: number }, siteUrl: string, utm: string): Found[] {
   const words = stems(opts.query ?? "");
   const limit = Math.min(MAX_LIMIT, Math.max(1, Math.floor(opts.limit ?? 10)));
   // В названии слово весит больше, чем в тексте: «повар» — сначала повара, потом «помощник повара на кухню»
@@ -162,16 +211,16 @@ export function search(items: Item[], opts: { query?: string; shiftsOnly?: boole
     address: v.address || null,
     posted: v.posted_at.slice(0, 10),
     shift: !!v.shift,
-    url: `${siteUrl}/v/${encodeURIComponent(v.id)}/?${UTM}`,
+    url: `${siteUrl}/v/${encodeURIComponent(v.id)}/?utm_source=${utm}`,
   }));
 }
 
 const day = (iso: string) => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
 
 /** Текст для модели: по строке на вакансию со ссылкой, чтобы ответ можно было показать как есть. */
-export function summary(city: string, query: string, found: Found[], siteUrl: string): string {
+export function summary(city: string, query: string, found: Found[], siteUrl: string, utm: string): string {
   const where = CITIES[city] ?? city;
-  const list = `${siteUrl}/${city}/${found.some((f) => f.shift) && found.every((f) => f.shift) ? "smeny/" : ""}?${UTM}`;
+  const list = `${siteUrl}/${city}/${found.some((f) => f.shift) && found.every((f) => f.shift) ? "smeny/" : ""}?utm_source=${utm}`;
   if (!found.length) {
     return `На vacante.kz в городе ${where} сейчас нет вакансий${query ? ` по запросу «${query}»` : ""}. Все вакансии города: ${list}`;
   }
@@ -202,7 +251,7 @@ interface Rpc {
 const ok = (id: RpcId, result: unknown) => ({ jsonrpc: "2.0", id, result });
 const fail = (id: RpcId, code: number, message: string) => ({ jsonrpc: "2.0", id, error: { code, message } });
 
-async function answer(ctx: Ctx, msg: Rpc): Promise<object | null> {
+async function answer(ctx: Ctx, client: Client, msg: Rpc): Promise<object | null> {
   const id = msg.id ?? null;
   // Уведомление (нет id): ответа не ждут
   if (msg.id === undefined) return null;
@@ -213,15 +262,13 @@ async function answer(ctx: Ctx, msg: Rpc): Promise<object | null> {
         protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: "vacante", title: "vacante.kz — вакансии Казахстана", version: ctx.config.version },
-        instructions:
-          "Ищи вакансии инструментом search_vacancies, когда человек ищет работу или подработку в городе Казахстана. " +
-          "Показывай ссылки на вакансии как есть: на странице вакансии контакты работодателя.",
+        ...(client.instructions && { instructions: client.instructions }),
       });
     }
     case "ping":
       return ok(id, {});
     case "tools/list":
-      return ok(id, { tools: [TOOL] });
+      return ok(id, { tools: [client.tool] });
     case "tools/call": {
       const name = msg.params?.name;
       if (name !== TOOL.name) return fail(id, -32602, `Нет инструмента ${String(name)}`);
@@ -239,12 +286,12 @@ async function answer(ctx: Ctx, msg: Rpc): Promise<object | null> {
       try {
         items = await feed(ctx, city);
       } catch (err) {
-        console.error("chatgpt-app:", err instanceof Error ? err.message : err);
+        console.error(`${client.utm}:`, err instanceof Error ? err.message : err);
         return ok(id, { content: [{ type: "text", text: "Не удалось загрузить вакансии, попробуйте позже." }], isError: true });
       }
-      const found = search(items, { query, shiftsOnly: args.shifts_only === true, limit }, ctx.config.siteUrl);
+      const found = search(items, { query, shiftsOnly: args.shifts_only === true, limit }, ctx.config.siteUrl, client.utm);
       return ok(id, {
-        content: [{ type: "text", text: summary(city, query, found, ctx.config.siteUrl) }],
+        content: [{ type: "text", text: summary(city, query, found, ctx.config.siteUrl, client.utm) }],
         structuredContent: { city: CITIES[city], query, vacancies: found },
       });
     }
@@ -254,22 +301,24 @@ async function answer(ctx: Ctx, msg: Rpc): Promise<object | null> {
 }
 
 export function chatgptAppRoutes(ctx: Ctx): Route[] {
-  const handle = async (req: Request): Promise<Reply> => {
+  const handle = (client: Client) => async (req: Request): Promise<Reply> => {
     const body = await req.json<Rpc | Rpc[]>();
     const batch = Array.isArray(body) ? body : [body];
     if (!batch.length || batch.some((m) => !m || typeof m !== "object")) {
       return { status: 400, json: fail(null, -32600, "Неверный запрос JSON-RPC") };
     }
-    const replies = (await Promise.all(batch.map((m) => answer(ctx, m)))).filter((r): r is object => r !== null);
+    const replies = (await Promise.all(batch.map((m) => answer(ctx, client, m)))).filter((r): r is object => r !== null);
     if (!replies.length) return { status: 202, body: Buffer.alloc(0) };
     return { json: Array.isArray(body) ? replies : replies[0] };
   };
   return [
-    route("POST", "api", "/mcp", handle),
-    // Поток событий от сервера к клиенту не нужен: инструмент отвечает сразу
-    route("GET", "api", "/mcp", () => {
-      throw new HttpError(405, "Только POST");
-    }),
+    ...CLIENTS.flatMap((client) => [
+      route("POST", "api", client.path, handle(client)),
+      // Поток событий от сервера к клиенту не нужен: инструмент отвечает сразу
+      route("GET", "api", client.path, () => {
+        throw new HttpError(405, "Только POST");
+      }),
+    ]),
     route("GET", "api", "/.well-known/openai-apps-challenge", () => {
       return { headers: { "Content-Type": "text/plain; charset=utf-8" }, body: Buffer.from(APPS_CHALLENGE) };
     }),

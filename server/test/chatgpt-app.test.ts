@@ -10,7 +10,7 @@ const FEED = {
   vacancies: [
     { id: "tg-1", title: "Грузчик", employer: "ТОО Склад", pay: "15 000 ₸ за смену", posted_at: "2026-12-22T05:00:00+00:00", shift: "shift", contact: ["phone"] },
     { id: "tg-2", title: "Повар", employer: "Кафе Арман", pay: "250 000 ₸", schedule: "5/2", posted_at: "2026-12-21T05:00:00+00:00" },
-    { id: "hh-3", title: "Помощник повара", text: "Помогать повару на кухне", posted_at: "2026-12-22T06:00:00+00:00" },
+    { id: "tg-3", title: "Помощник повара", text: "Помогать повару на кухне", posted_at: "2026-12-22T06:00:00+00:00" },
     { id: "tg-4", title: "Разнорабочий", text: "Нужны грузчики на разгрузку фур", posted_at: "2026-12-20T05:00:00+00:00", shift: "part" },
   ],
 };
@@ -19,7 +19,7 @@ async function server() {
   const fetched: string[] = [];
   const fetchImpl = (async (url: string | URL) => {
     fetched.push(String(url));
-    return String(url).endsWith("/app/data/astana.json")
+    return String(url).endsWith("/app/data/astana/search.json")
       ? new Response(JSON.stringify(FEED))
       : new Response("Not Found", { status: 404 });
   }) as typeof fetch;
@@ -70,7 +70,7 @@ test("MCP: initialize, список инструментов, поиск, уве
     assert.equal(fetched.length, 1);
 
     const empty = await rpc({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "search_vacancies", arguments: { city: "taraz", query: "повар" } } });
-    assert.match(empty.json.result.content[0].text, /нет вакансий по запросу «повар»/);
+    assert.match(empty.json.result.content[0].text, /не нашёл вакансий по запросу «повар»/);
 
     const city = await rpc({ jsonrpc: "2.0", id: 6, method: "tools/call", params: { name: "search_vacancies", arguments: { city: "moscow" } } });
     assert.equal(city.json.result.isError, true);

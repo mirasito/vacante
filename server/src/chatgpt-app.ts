@@ -5,8 +5,8 @@
 // которых нет на тех площадках, ChatGPT может брать у нас сам, если vacante подключено к нему как приложение
 // (Apps SDK, каталог приложений ChatGPT). Подключает Мирас в кабинете разработчика OpenAI, адрес сервера — этот.
 //
-// Только чтение и только открытые данные: та же лента, что видит любой посетитель сайта (vacante.kz/app/data/
-// <город>.json, vacante/site/appfeed.py). Ни профилей, ни контактов людей, ни входа: инструменту нечего защищать,
+// Только чтение и только открытые данные: вакансии сайта, кроме hh.kz (vacante.kz/app/data/<город>/search.json,
+// vacante/site/appfeed.py). Ни профилей, ни контактов людей, ни входа: инструменту нечего защищать,
 // поэтому авторизации нет. Ссылки ведут на страницы вакансий с меткой utm_source=chatgpt_app (видно в Метрике).
 //
 // Протокол — минимум, который нужен клиенту: initialize, tools/list, tools/call, ping; уведомления — 202 без тела.
@@ -76,8 +76,8 @@ const TOOL = {
   title: "Найти вакансии на vacante.kz",
   description:
     "Свежие вакансии рабочих профессий в городах Казахстана: смены и подработка с оплатой за день, грузчики, " +
-    "склад, кухня, продавцы, водители, уборка и другие. Собраны из Telegram-каналов с вакансиями, от работодателей " +
-    "и с hh.kz, обновляются каждый час. Возвращает название, работодателя, оплату, график, адрес и ссылку на " +
+    "склад, кухня, продавцы, водители, уборка и другие. Собраны из Telegram-каналов с вакансиями и от работодателей, " +
+    "обновляются каждый час. Возвращает название, работодателя, оплату, график, адрес и ссылку на " +
     "вакансию с контактами работодателя. Use it for job searches in Kazakhstan (Russian or Kazakh requests).",
   inputSchema: {
     type: "object",
@@ -116,7 +116,8 @@ async function feed(ctx: Ctx, city: string): Promise<Item[]> {
   const hit = cache.get(city);
   const now = ctx.now();
   if (hit && now - hit.at < TTL) return hit.items;
-  const url = `${ctx.config.siteUrl}/app/data/${city}.json`;
+  // Весь город без вакансий hh.kz: vacante/site/appfeed.py, write_search
+  const url = `${ctx.config.siteUrl}/app/data/${city}/search.json`;
   const r = await ctx.fetch(url, { signal: AbortSignal.timeout(15_000) });
   if (r.status === 404) return [];
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
@@ -170,7 +171,7 @@ export function summary(city: string, query: string, found: Found[], siteUrl: st
   const where = CITIES[city] ?? city;
   const list = `${siteUrl}/${city}/${found.some((f) => f.shift) && found.every((f) => f.shift) ? "smeny/" : ""}?${UTM}`;
   if (!found.length) {
-    return `На vacante.kz в городе ${where} сейчас нет вакансий${query ? ` по запросу «${query}»` : ""}. Все вакансии города: ${list}`;
+    return `Поиск не нашёл вакансий${query ? ` по запросу «${query}»` : ""} в городе ${where}. Все вакансии города на сайте: ${list}`;
   }
   const lines = found.map((f, i) =>
     [

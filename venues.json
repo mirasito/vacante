@@ -192,7 +192,7 @@
   "telegram": "arabicacoffee",
   "website": "https://www.arabicacoffee.kz/",
   "source": "https://2gis.kz/aktau/firm/70000001062335875",
-  "avatar_checked_at": "2026-12-17T18:42:58+00:00",
+  "avatar_checked_at": "2026-12-24T18:43:04+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -10251,7 +10251,7 @@
   "instagram": "akai.rest",
   "website": "https://akai-rest.kz/",
   "source": "https://yandex.kz/maps/ru/org/akai/51352962411/",
-  "avatar_checked_at": "2026-12-17T18:42:58+00:00",
+  "avatar_checked_at": "2026-12-24T18:43:04+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -12206,7 +12206,7 @@
   "instagram": "artmebel01",
   "website": "http://artmebel.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000785642",
-  "avatar_checked_at": "2026-12-17T18:42:58+00:00",
+  "avatar_checked_at": "2026-12-24T18:43:04+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -63425,6 +63425,20 @@
   "v": 3,
   "checked_at": "2026-12-10T14:43:13+00:00"
  },
+ "astana:furshet food": {
+  "name": "Furshet Food",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T18:43:02+00:00",
+  "instagram": "furshetfood.kz",
+  "website": "http://furshetfood.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001101197743",
+  "avatar_checked_at": "2026-12-24T18:43:04+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:future": {
   "name": "Future",
   "city": "astana",
@@ -73359,7 +73373,7 @@
   "instagram": "tolar.mebel",
   "website": "https://taplink.cc/tolar_mebel",
   "source": "https://2gis.kz/astana/firm/70000001059244554",
-  "avatar_checked_at": "2026-12-17T18:42:58+00:00",
+  "avatar_checked_at": "2026-12-24T18:43:04+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -89478,6 +89492,22 @@
   "instagram": "center_elite",
   "source": "https://2gis.kz/astana/firm/70000001018133691"
  },
+ "astana:центральный рынок": {
+  "name": "Центральный рынок",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T18:43:02+00:00",
+  "instagram": "centralmarket_kz",
+  "website": "https://centralmarket.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001035862490",
+  "avatar_checked_at": "2026-12-24T18:43:04+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "7c471ef33e2a9d50.jpg",
+  "avatar_source": "website"
+ },
  "astana:центртехформ": {
   "name": "ЦентрТехФорм",
   "city": "astana",
@@ -93653,6 +93683,13 @@
   ],
   "avatar": "b6cc60382730d092.jpg",
   "avatar_source": "website"
+ },
+ "atyrau:детско юношеская спортивная школа 1": {
+  "name": "Детско-юношеская спортивная школа №1",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T18:43:02+00:00"
  },
  "atyrau:диар и компания": {
   "name": "Диар и Компания",

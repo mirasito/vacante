@@ -16,9 +16,9 @@ def test_build_writes_city_category_and_vacancy_pages(tmp_path):
     save_vacancies(tmp_path / "data", [parse_post(raw)])
     out = tmp_path / "public"
     count = build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
-    # главная, город, город+сфера, вакансия, конфиденциальность, «Работодателям», оферта, «Зарплаты» и две страницы
-    # «Подработка и смены» (оплата за смену): по-русски и по-казахски
-    assert count == 20
+    # главная, город, город+сфера, вакансия, конфиденциальность, «Claude и ChatGPT», «Работодателям», оферта, «Зарплаты»
+    # и две страницы «Подработка и смены» (оплата за смену): по-русски и по-казахски
+    assert count == 22
     page = (out / "v" / "chan-5" / "index.html").read_text("utf-8")
     assert "Официант" in page and "14 000 – 18 000 ₸/день" in page
     assert 'href="https://t.me/chan/5"' in page
@@ -263,6 +263,29 @@ def test_privacy_page_in_both_languages_and_linked_from_footer(tmp_path):
     home = (out / "index.html").read_text("utf-8")
     assert 'href="/privacy/"' in home and 'href="/app/"' in home
     assert 'href="/kk/privacy/"' in (out / "kk" / "index.html").read_text("utf-8")
+
+
+def test_assistants_page_tells_how_to_connect_and_links_privacy(tmp_path):
+    raw = RawPost("telegram", "chan", 10, "https://t.me/chan/10", "Требуется повар, 300 000 тг",
+                  datetime(2026, 10, 27, tzinfo=timezone.utc), "astana")
+    save_vacancies(tmp_path / "data", [parse_post(raw)])
+    out = tmp_path / "public"
+    build(tmp_path / "data", out, "https://vacante.kz", now=datetime(2026, 12, 24, 12, tzinfo=timezone.utc))
+    ru = (out / "claude-chatgpt" / "index.html").read_text("utf-8")
+    kk = (out / "kk" / "claude-chatgpt" / "index.html").read_text("utf-8")
+    assert "<h1>Поиск работы в Claude и ChatGPT</h1>" in ru and "<h1>Claude және ChatGPT арқылы жұмыс іздеу</h1>" in kk
+    for page in (ru, kk):
+        # Адреса сервера из server/src/chatgpt-app.ts и раздел по-английски для проверяющих каталогов
+        assert "<code>https://api.vacante.kz/mcp/claude</code>" in page and "<code>https://api.vacante.kz/mcp</code>" in page
+        assert "search_vacancies" in page and '<div lang="en">' in page
+    # Все города, по которым ищет инструмент
+    assert "Талдыкорган" in ru and "Кокшетау" in ru
+    assert 'href="/privacy/"' in ru and 'href="/kk/privacy/"' in kk
+    assert 'href="/claude-chatgpt/"' in (out / "index.html").read_text("utf-8")
+    assert "https://vacante.kz/claude-chatgpt/" in (out / "sitemap.xml").read_text("utf-8")
+    # В политике названы все помощники и метки в ссылках
+    privacy = (out / "privacy" / "index.html").read_text("utf-8")
+    assert "«chatgpt_app», «claude_app» или «gemini_app»" in privacy
 
 
 def test_oferta_page_in_both_languages_with_prices_requisites_and_links(tmp_path):

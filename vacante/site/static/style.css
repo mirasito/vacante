@@ -329,6 +329,7 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var
 .legal { max-width: 760px; padding-bottom: 24px; line-height: 1.55; }
 .legal h2 { margin-top: 28px; font-size: 20px; }
 .legal .quiet { color: var(--quiet); }
+.legal code { padding: 1px 6px; border-radius: 6px; background: var(--soft); overflow-wrap: anywhere; }
 /* Оглавление оферты и политики (build.toc): ряд ссылок-чипов на разделы */
 .toc { margin: var(--s-4) 0 var(--s-2); padding: var(--s-4); border-radius: var(--r-lg); background: var(--soft); }
 .toc p { margin: 0 0 var(--s-2); font-weight: 700; }

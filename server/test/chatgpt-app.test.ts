@@ -1,4 +1,4 @@
-// Приложение vacante для ChatGPT (server/src/chatgpt-app.ts): MCP по JSON-RPC на /mcp.
+// Приложение vacante для ChatGPT, Claude и Gemini (server/src/chatgpt-app.ts): MCP по JSON-RPC на /mcp, /mcp/claude, /mcp/gemini.
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
@@ -34,12 +34,12 @@ test("stems: окончания не мешают найти профессию"
 });
 
 test("search: слово в названии выше слова в тексте, фильтр смен, ссылка с меткой", () => {
-  const found = search(FEED.vacancies, { query: "повар" }, "https://vacante.kz");
+  const found = search(FEED.vacancies, { query: "повар" }, "https://vacante.kz", "chatgpt_app");
   assert.deepEqual(found.map((f) => f.title), ["Повар", "Помощник повара"]);
   assert.equal(found[0]!.url, "https://vacante.kz/v/tg-2/?utm_source=chatgpt_app");
-  const shifts = search(FEED.vacancies, { query: "грузчик", shiftsOnly: true }, "https://vacante.kz");
+  const shifts = search(FEED.vacancies, { query: "грузчик", shiftsOnly: true }, "https://vacante.kz", "chatgpt_app");
   assert.deepEqual(shifts.map((f) => f.title), ["Грузчик", "Разнорабочий"]);
-  assert.equal(search(FEED.vacancies, { limit: 2 }, "https://vacante.kz").length, 2);
+  assert.equal(search(FEED.vacancies, { limit: 2 }, "https://vacante.kz", "chatgpt_app").length, 2);
 });
 
 test("MCP: initialize, список инструментов, поиск, уведомление и ошибки", async () => {
@@ -100,6 +100,39 @@ test("MCP: нет файла всего города — ищем по перв�
     const call = await rpc({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "search_vacancies", arguments: { city: "astana", query: "грузчик" } } });
     assert.equal(call.json.result.structuredContent.vacancies.length, 2);
     assert.deepEqual(fetched.map((u) => new URL(u).pathname), ["/app/data/astana/search.json", "/app/data/astana.json"]);
+  } finally {
+    await s.close();
+  }
+});
+
+test("MCP для Claude и Gemini: свой адрес, метка claude_app, описание без указаний модели", async () => {
+  const { s, rpc } = await server();
+  const claude = (body: unknown) => s.call("POST", "/mcp/claude", { body });
+  try {
+    // У ChatGPT описание прежнее: оно на проверке в OpenAI, менять его нельзя
+    const chatgpt = (await rpc({ jsonrpc: "2.0", id: 1, method: "tools/list" })).json.result.tools[0];
+    assert.match(chatgpt.description, /^Свежие вакансии рабочих профессий/);
+    assert.ok((await rpc({ jsonrpc: "2.0", id: 2, method: "initialize", params: {} })).json.result.instructions);
+
+    const init = await claude({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-11-25" } });
+    assert.equal(init.json.result.protocolVersion, "2025-06-18");
+    assert.equal(init.json.result.instructions, undefined);
+    const tool = (await claude({ jsonrpc: "2.0", id: 2, method: "tools/list" })).json.result.tools[0];
+    assert.equal(tool.name, "search_vacancies");
+    assert.ok(tool.title);
+    assert.deepEqual([tool.annotations.readOnlyHint, tool.annotations.destructiveHint], [true, false]);
+    assert.deepEqual(Object.keys(tool.inputSchema.properties), Object.keys(chatgpt.inputSchema.properties));
+    assert.deepEqual(tool.inputSchema.required, ["city"]);
+
+    const call = await claude({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "search_vacancies", arguments: { city: "astana", query: "грузчик" } } });
+    const text = JSON.stringify(call.json.result);
+    assert.match(text, /v\/tg-1\/\?utm_source=claude_app/);
+    assert.ok(!text.includes("chatgpt_app"));
+    assert.equal((await s.call("GET", "/mcp/claude")).status, 405);
+
+    // Gemini: то же описание, своя метка
+    const gemini = await s.call("POST", "/mcp/gemini", { body: { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "search_vacancies", arguments: { city: "astana" } } } });
+    assert.ok(gemini.json.result.structuredContent.vacancies.every((v: { url: string }) => v.url.endsWith("utm_source=gemini_app")));
   } finally {
     await s.close();
   }

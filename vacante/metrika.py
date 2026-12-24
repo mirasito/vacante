@@ -36,7 +36,7 @@ REPORTS = [
      {"dimensions": "ym:s:date", "metrics": "ym:s:visits,ym:s:users", "sort": "ym:s:date",
       "filters": "ym:s:lastUTMSource=='chatgpt.com'"}),
     ("ChatGPT: на какие страницы приходят",
-     {"dimensions": "ym:s:startURLPath", "metrics": "ym:s:visits,ym:s:users", "sort": "-ym:s:visits", "limit": 1000,
+     {"dimensions": "ym:s:startURLPath", "metrics": "ym:s:visits,ym:s:users", "sort": "-ym:s:visits", "limit": 25,
       "filters": "ym:s:lastUTMSource=='chatgpt.com'"}),
     ("ChatGPT: города", {"dimensions": "ym:s:regionCity", "metrics": "ym:s:visits,ym:s:users", "sort": "-ym:s:visits",
                          "limit": 10, "filters": "ym:s:lastUTMSource=='chatgpt.com'"}),

@@ -14825,6 +14825,22 @@
   "instagram": "capito_almaty",
   "source": "https://2gis.kz/almaty/firm/70000001074434988"
  },
+ "almaty:caps lock": {
+  "name": "CAPS LOCK",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T05:43:07+00:00",
+  "instagram": "capslock.future.hotel",
+  "website": "http://capslock.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001082737550",
+  "avatar_checked_at": "2026-12-24T05:43:08+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "14d307513c66ce15.jpg",
+  "avatar_source": "website"
+ },
  "almaty:car id": {
   "name": "CAR ID",
   "city": "almaty",
@@ -28138,6 +28154,20 @@
    "telegram"
   ]
  },
+ "almaty:pain management": {
+  "name": "Pain management",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T05:43:07+00:00",
+  "instagram": "painmanagement_kz",
+  "website": "http://www.pain-clinic.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001089231701",
+  "avatar_checked_at": "2026-12-24T05:43:08+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:pakim": {
   "name": "PAKIM",
   "city": "almaty",
@@ -37309,6 +37339,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-05T09:44:32+00:00"
+ },
+ "almaty:акжол": {
+  "name": "АКЖОЛ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T05:43:07+00:00"
  },
  "almaty:акимбекова": {
   "name": "ИП Акимбекова",
@@ -46964,6 +47001,22 @@
    "website"
   ],
   "avatar": "3089f66e2a9ebcc3.jpg",
+  "avatar_source": "website"
+ },
+ "almaty:маслодел": {
+  "name": "ТОО Маслодел",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T05:43:07+00:00",
+  "instagram": "maslodel_kz",
+  "website": "http://www.maslodel.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001036557222",
+  "avatar_checked_at": "2026-12-24T05:43:08+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "c66801c69771d01d.jpg",
   "avatar_source": "website"
  },
  "almaty:маслосервис пзм": {
@@ -69353,6 +69406,22 @@
   "instagram": "procomfort.astana",
   "source": "https://2gis.kz/astana/firm/70000001113089758"
  },
+ "astana:prodent": {
+  "name": "PRODENT",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T05:43:07+00:00",
+  "instagram": "prodent.kz",
+  "website": "http://prodent.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001035928586",
+  "avatar_checked_at": "2026-12-24T05:43:08+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "645a57e4997bf951.jpg",
+  "avatar_source": "website"
+ },
  "astana:prodom invest": {
   "name": "PRODOM INVEST",
   "city": "astana",
@@ -90238,6 +90307,13 @@
   "checked_at": "2026-12-01T14:43:35+00:00",
   "instagram": "asemok_damhanasy",
   "source": "https://2gis.kz/atyrau/firm/70000001061594733"
+ },
+ "atyrau:asia engineering group": {
+  "name": "Asia Engineering Group",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T05:43:07+00:00"
  },
  "atyrau:asia stal group": {
   "name": "Asia Stal Group",
@@ -115250,6 +115326,13 @@
   "v": 3,
   "checked_at": "2026-11-12T21:43:52+00:00"
  },
+ "petropavlovsk:consumer trade company": {
+  "name": "Consumer Trade Company",
+  "city": "petropavlovsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T05:43:07+00:00"
+ },
  "petropavlovsk:continental петропавловск": {
   "name": "Continental Петропавловск",
   "city": "petropavlovsk",
@@ -137057,6 +137140,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-01T00:42:45+00:00"
+ },
+ "ust-kamenogorsk:в в1 с с1 ве се с1е де д1е": {
+  "name": "В; В1; С; С1; ВЕ; СЕ;С1Е; ДЕ; Д1Е",
+  "city": "ust-kamenogorsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-24T05:43:07+00:00"
  },
  "ust-kamenogorsk:васик т в": {
   "name": "Васик Т.В.",

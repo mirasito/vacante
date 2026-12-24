@@ -847,12 +847,34 @@ def similar_of(items: list, i: int, k: int = SIMILAR) -> list:
     return [items[j] for j in picked]
 
 
+GONE_OPEN = 5
+
+
+def gone_open(items: list[Vacancy]) -> list[list[str]]:
+    """Открытые вакансии для страницы 404 (top.json рядом со страницей списка): по ссылке на закрытую вакансию
+    она сразу показывает пять открытых из того же списка, а не только ссылку на него. В декабре 2026 треть
+    переходов из ChatGPT на вакансии вела на уже закрытые (ChatGPT помнит вакансии дольше, чем они живут).
+    Порядок — как в списке (rank_key: Про первыми, потом свежие, где ответят); смены на день не берём: их берут
+    в боте. [[id, название, казахское название или "", работодатель, зарплата, зарплата по-казахски или ""]]"""
+    rows = []
+    for v in items:
+        if v.shift_date:
+            continue
+        title_kk, pay, pay_kk = i18n.title(v, "kk"), salary_label(v) or "", salary_label(v, "kk") or ""
+        rows.append([v.id, v.title, title_kk if title_kk != v.title else "", v.employer or "", pay,
+                     pay_kk if pay_kk != pay else ""])
+        if len(rows) == GONE_OPEN:
+            break
+    return rows
+
+
 def gone_data(root: str) -> str:
     """Данные для скрипта страницы 404: тексты на обоих языках (0 — русский, 1 — казахский) и города в форме «где»;
-    под пустым ключом — вся страна, для ссылки на главную."""
+    под пустым ключом — вся страна, для ссылки на главную. bot — подписка на подборку города в Telegram,
+    metrika — номер счётчика для параметра gone (show — показали открытые вакансии, open — открыли одну из них)."""
     texts = ["Вакансия «{title}» в {where} закрыта", "Вакансия «{title}» закрыта", "Похожие вакансии в {where}",
-             "Работа в {where}"]
-    return ld_json({"root": root, "shards": closed.SHARDS,
+             "Работа в {where}", "Открытые вакансии в {where}", "Получать новые вакансии в Telegram"]
+    return ld_json({"root": root, "shards": closed.SHARDS, "bot": BOT_USERNAME, "metrika": SITE_TAGS["metrika_id"],
                     "texts": [[i18n.t(lang, text) for text in texts] for lang in i18n.LANGS],
                     "cities": {slug: [city_in(slug or None, lang) for lang in i18n.LANGS] for slug in ("", *CITIES)}})
 
@@ -951,6 +973,10 @@ def build(data_dir: Path, out: Path, base_url: str = "https://vacante.kz", now: 
         write(path, "list.html", google=google, vacancies=items, total=len(items), cards=src, ids=ids,
               stats=pay_stats(items), shift_stats=pay_stats(items, "day") if ctx.get("shifts_page") else None,
               fresh=lambda lang: fresh_line(day, three, now, lang), **ctx)
+        # Открытые вакансии этого списка для страницы 404 закрытой вакансии (gone_open): один файл на оба языка
+        if path:
+            (out / path / "top.json").write_text(json.dumps(gone_open(items), ensure_ascii=False,
+                                                            separators=(",", ":")), "utf-8")
 
     by_city: dict[str, list[Vacancy]] = defaultdict(list)
     for v in vacancies:

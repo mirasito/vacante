@@ -72887,6 +72887,15 @@
   "instagram": "lammi.me.astana",
   "source": "https://2gis.kz/astana/firm/70000001080663230"
  },
+ "astana:tec": {
+  "name": "TEC",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T19:42:15+00:00",
+  "instagram": "total_electrical_connect",
+  "source": "https://2gis.kz/astana/firm/70000001094473210"
+ },
  "astana:technodom operator технодом оператор": {
   "name": "TECHNODOM Operator (Технодом Оператор)",
   "city": "astana",

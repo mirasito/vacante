@@ -40,6 +40,9 @@ REPORTS = [
       "filters": "ym:s:lastUTMSource=='chatgpt.com'"}),
     ("ChatGPT: города", {"dimensions": "ym:s:regionCity", "metrics": "ym:s:visits,ym:s:users", "sort": "-ym:s:visits",
                          "limit": 10, "filters": "ym:s:lastUTMSource=='chatgpt.com'"}),
+    ("ChatGPT: города по неделям",
+     {"dimensions": "ym:s:startOfWeek,ym:s:regionCity", "metrics": "ym:s:visits", "sort": "ym:s:startOfWeek,-ym:s:visits",
+      "limit": 200, "filters": "ym:s:lastUTMSource=='chatgpt.com'"}),
     # Параметры визитов шлёт vacante/site/static/via.js: contact и to_app — вид нажатой кнопки отклика,
     # post_form — с какой ссылки открыли форму размещения; kind и via приходят с целью «contact»
     ("параметры визитов: нажатия на кнопки отклика и переходы в форму размещения",
@@ -73,6 +76,38 @@ REPORTS = [
      {"dimensions": "ym:s:startOfWeek,ym:s:lastReferalSource", "metrics": "ym:s:visits,ym:s:users",
       "sort": "ym:s:startOfWeek,-ym:s:visits"}),
 ]
+
+
+def page_kind(path: str) -> str:
+    """Вид страницы сайта по адресу: так видно, какие страницы ChatGPT перестал или продолжает давать."""
+    parts = [p for p in path.split("/") if p]
+    if not parts:
+        return "главная"
+    if parts[0] == "v":
+        return "вакансия /v/"
+    if parts[0] == "smeny" or (len(parts) == 2 and parts[1] == "smeny"):
+        return "смены города"
+    if len(parts) == 1:
+        return "город"
+    if len(parts) == 2:
+        return "город + профессия или сфера"
+    return "другое"
+
+
+# ChatGPT по дням и виду страницы входа: считается из адресов, поэтому отдельно от REPORTS
+CHATGPT_KINDS = {"dimensions": "ym:s:date,ym:s:startURLPath", "metrics": "ym:s:visits", "limit": 10000,
+                 "filters": "ym:s:lastUTMSource=='chatgpt.com'"}
+
+
+def chatgpt_kinds(body: dict) -> list[str]:
+    days: dict[str, dict[str, float]] = {}
+    for row in body.get("data", []):
+        day = str(row["dimensions"][0].get("name") or "—")
+        kind = page_kind(str(row["dimensions"][1].get("name") or ""))
+        days.setdefault(day, {})
+        days[day][kind] = days[day].get(kind, 0) + row["metrics"][0]
+    return [f"    {day}: " + ", ".join(f"{kind} {fmt(n)}" for kind, n in sorted(kinds.items(), key=lambda kv: -kv[1]))
+            for day, kinds in sorted(days.items())]
 
 
 def fmt(value) -> str:
@@ -109,6 +144,13 @@ def main() -> int:
                 name = " / ".join(str(d.get("name") or "—") for d in row["dimensions"])
                 print(f"    {name}: " + ", ".join(fmt(m) for m in row["metrics"]))
             print("    итого: " + ", ".join(fmt(m) for m in body.get("totals", [])))
+        r = client.get(API, params={"ids": COUNTER, "date1": str(date1), "date2": str(date2), "accuracy": "full",
+                                    **CHATGPT_KINDS})
+        print("\n--- ChatGPT по дням: вид страницы входа (визиты)")
+        if r.status_code == 200:
+            print("\n".join(chatgpt_kinds(r.json())))
+        else:
+            print(f"    ошибка {r.status_code}")
     if failed:
         print("::error::Метрика не приняла токен: проверьте секрет METRIKA_TOKEN и доступ к счётчику")
     return 1 if failed else 0

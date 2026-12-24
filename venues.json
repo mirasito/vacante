@@ -86560,7 +86560,7 @@
   "instagram": "union_expert",
   "website": "http://www.unionexpert.kz/",
   "source": "https://2gis.kz/astana/firm/70000001047708275",
-  "avatar_checked_at": "2026-12-17T13:44:16+00:00",
+  "avatar_checked_at": "2026-12-24T14:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -94958,6 +94958,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "atyrau:филиал тоо alina group в городе атырау": {
+  "name": "Филиал ТОО Alina Group в городе Атырау",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T14:42:30+00:00",
+  "instagram": "alinagroup.careers",
+  "source": "https://2gis.kz/atyrau/firm/70000001035839588"
  },
  "atyrau:фирма наркес": {
   "name": "Фирма НАРКЕС",
@@ -136682,6 +136691,20 @@
   "website": "http://ehsmachinery.com/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001039909920",
   "avatar_checked_at": "2026-12-22T12:44:45+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "ust-kamenogorsk:eurasia crop care": {
+  "name": "Eurasia Crop Care",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T14:42:30+00:00",
+  "instagram": "cropcare.egk",
+  "website": "http://eurasia-crop-care.kz/",
+  "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001110079653",
+  "avatar_checked_at": "2026-12-24T14:42:31+00:00",
   "avatar_tried": [
    "website"
   ]

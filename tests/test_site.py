@@ -206,6 +206,20 @@ def test_app_feed_writes_role_files_beyond_city_feed(tmp_path, monkeypatch):
     assert not (data / "almaty" / f"{appfeed.role_key('Повар')}.json").exists()
 
 
+def test_chatgpt_search_file_has_whole_city(tmp_path, monkeypatch):
+    import json
+    from vacante.site import appfeed
+    monkeypatch.setattr(appfeed, "PER_CITY", 1)
+    now = datetime(2026, 10, 27, 12, tzinfo=timezone.utc)
+    vs = [parse_post(RawPost("telegram", "chan", i, f"https://t.me/chan/{i}", t, now, "almaty"))
+          for i, t in enumerate(["Требуется повар, 300 000 тг", "Требуется кассир", "Требуется официант"])]
+    appfeed.write(tmp_path, vs, "https://vacante.kz", now, {})
+    found = json.loads((tmp_path / "app" / "data" / "almaty" / "search.json").read_text("utf-8"))["vacancies"]
+    # Все страницы города сразу, а не только первая, и только поля для поиска
+    assert [v["id"] for v in found] == [v.id for v in vs]
+    assert found[0]["pay"] and found[0]["text"] and "pay_kk" not in found[0] and "url" not in found[0]
+
+
 def test_privacy_page_in_both_languages_and_linked_from_footer(tmp_path):
     raw = RawPost("telegram", "chan", 10, "https://t.me/chan/10", "Требуется повар, 300 000 тг",
                   datetime(2026, 10, 27, tzinfo=timezone.utc), "astana")

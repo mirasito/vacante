@@ -15,11 +15,11 @@ const FEED = {
   ],
 };
 
-async function server() {
+async function server(file = "/app/data/astana/search.json") {
   const fetched: string[] = [];
   const fetchImpl = (async (url: string | URL) => {
     fetched.push(String(url));
-    return String(url).endsWith("/app/data/astana.json")
+    return String(url).endsWith(file)
       ? new Response(JSON.stringify(FEED))
       : new Response("Not Found", { status: 404 });
   }) as typeof fetch;
@@ -89,6 +89,17 @@ test("MCP: initialize, список инструментов, поиск, уве
     // Только API: на страницах профиля инструмента нет
     const profile = await s.call("POST", "/mcp", { host: "p.vacante.kz", body: { jsonrpc: "2.0", id: 9, method: "ping" } });
     assert.ok(profile.status >= 400);
+  } finally {
+    await s.close();
+  }
+});
+
+test("MCP: нет файла всего города — ищем по первой странице ленты", async () => {
+  const { s, fetched, rpc } = await server("/app/data/astana.json");
+  try {
+    const call = await rpc({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "search_vacancies", arguments: { city: "astana", query: "грузчик" } } });
+    assert.equal(call.json.result.structuredContent.vacancies.length, 2);
+    assert.deepEqual(fetched.map((u) => new URL(u).pathname), ["/app/data/astana/search.json", "/app/data/astana.json"]);
   } finally {
     await s.close();
   }

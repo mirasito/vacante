@@ -5,8 +5,8 @@
 // которых нет на тех площадках, ChatGPT может брать у нас сам, если vacante подключено к нему как приложение
 // (Apps SDK, каталог приложений ChatGPT). Подключает Мирас в кабинете разработчика OpenAI, адрес сервера — этот.
 //
-// Только чтение и только открытые данные: та же лента, что видит любой посетитель сайта (vacante.kz/app/data/
-// <город>.json, vacante/site/appfeed.py). Ни профилей, ни контактов людей, ни входа: инструменту нечего защищать,
+// Только чтение и только открытые данные: те же вакансии, что видит любой посетитель сайта (vacante.kz/app/data/
+// <город>/search.json, vacante/site/appfeed.py). Ни профилей, ни контактов людей, ни входа: инструменту нечего защищать,
 // поэтому авторизации нет. Ссылки ведут на страницы вакансий с меткой utm_source=chatgpt_app (видно в Метрике).
 //
 // Протокол — минимум, который нужен клиенту: initialize, tools/list, tools/call, ping; уведомления — 202 без тела.
@@ -116,8 +116,11 @@ async function feed(ctx: Ctx, city: string): Promise<Item[]> {
   const hit = cache.get(city);
   const now = ctx.now();
   if (hit && now - hit.at < TTL) return hit.items;
-  const url = `${ctx.config.siteUrl}/app/data/${city}.json`;
-  const r = await ctx.fetch(url, { signal: AbortSignal.timeout(15_000) });
+  // Весь город одним файлом (vacante/site/appfeed.py, write_search). Если его нет, хватит первой страницы ленты
+  const get = (url: string) => ctx.fetch(url, { signal: AbortSignal.timeout(15_000) });
+  let url = `${ctx.config.siteUrl}/app/data/${city}/search.json`;
+  let r = await get(url);
+  if (r.status === 404) r = await get((url = `${ctx.config.siteUrl}/app/data/${city}.json`));
   if (r.status === 404) return [];
   if (!r.ok) throw new Error(`${url}: ${r.status}`);
   const body = (await r.json()) as { vacancies?: unknown };

@@ -48,31 +48,31 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Search a profession in a city",
+              "description": "Search a profession in a city. Prompt: Найди работу поваром в Алматы с оплатой",
               "prompt": "Найди работу поваром в Алматы с оплатой",
               "tools_triggered": "search_vacancies",
               "expected_behavior": "Calls search_vacancies with city=almaty and query=повар. Lists cook vacancies in Almaty with pay, schedule, address and a vacante.kz link to the employer's contacts."
             },
             {
-              "description": "Day-paid shifts only",
+              "description": "Day-paid shifts only. Prompt: Нужна подработка на смену в Астане, оплата за день",
               "prompt": "Нужна подработка на смену в Астане, оплата за день",
               "tools_triggered": "search_vacancies",
               "expected_behavior": "Calls search_vacancies with city=astana and shifts_only=true. Lists shift jobs in Astana paid per day or per shift, with links."
             },
             {
-              "description": "Loader jobs in another city",
+              "description": "Loader jobs in another city. Prompt: Вакансии грузчика в Шымкенте",
               "prompt": "Вакансии грузчика в Шымкенте",
               "tools_triggered": "search_vacancies",
               "expected_behavior": "Calls search_vacancies with city=shymkent and query=грузчик. Lists loader vacancies in Shymkent with employer, pay when known, address and links."
             },
             {
-              "description": "Freshest vacancies with a limit",
+              "description": "Freshest vacancies with a limit. Prompt: Какие свежие вакансии в Караганде? Покажи 5",
               "prompt": "Какие свежие вакансии в Караганде? Покажи 5",
               "tools_triggered": "search_vacancies",
               "expected_behavior": "Calls search_vacancies with city=karaganda and limit=5 without a query. Shows the 5 newest vacancies in Karaganda with links."
             },
             {
-              "description": "Request in Kazakh",
+              "description": "Request in Kazakh. Prompt: Ақтөбеде сатушы болып жұмыс іздеп жүрмін, қандай вакансиялар бар?",
               "prompt": "Ақтөбеде сатушы болып жұмыс іздеп жүрмін, қандай вакансиялар бар?",
               "tools_triggered": "search_vacancies",
               "expected_behavior": "Calls search_vacancies with city=aktobe and a sales query. Answers in Kazakh with matching vacancies and links, or says honestly that few were found."
@@ -80,15 +80,15 @@
           ],
           "negative": [
             {
-              "description": "City outside Kazakhstan is not covered",
+              "description": "City outside Kazakhstan is not covered. Prompt: Найди вакансии программиста в Москве",
               "prompt": "Найди вакансии программиста в Москве"
             },
             {
-              "description": "The app cannot apply or send a CV on the user's behalf",
+              "description": "The app cannot apply or send a CV on the user's behalf. Prompt: Откликнись за меня на вакансию повара в Алматы и отправь работодателю моё резюме",
               "prompt": "Откликнись за меня на вакансию повара в Алматы и отправь работодателю моё резюме"
             },
             {
-              "description": "The app cannot publish, edit or delete vacancies",
+              "description": "The app cannot publish, edit or delete vacancies. Prompt: Опубликуй мою вакансию грузчика на vacante.kz и удали старую",
               "prompt": "Опубликуй мою вакансию грузчика на vacante.kz и удали старую"
             }
           ]

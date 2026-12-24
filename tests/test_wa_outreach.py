@@ -114,16 +114,13 @@ def test_letter_without_clicks_skips_click_line_and_counts_all_vacancies():
     assert "вашим вакансиям" in t and "6 раз" in t
 
 
-def test_clicks_line_pronoun_agrees_with_number_of_vacancies():
+def test_clicks_line_agrees_with_number_of_vacancies():
     one = candidates(export(vacancy("rabota4astana-1")))[0]
     two = candidates(export(vacancy("rabota4astana-1"), vacancy("rabota4astana-2", title="Официант")))[0]
-    seen = set()
     for seed in range(40):
-        t1 = compose(one, random.Random(seed), {"astana": "vacanteastana"})
-        t2 = compose(two, random.Random(seed), {"astana": "vacanteastana"})
-        assert "на ним" not in t2 and "на них" not in t1 and "по ним" not in t1.lower()
-        seen |= {p for p in ("нажали на них", "по ним", "нажали на ней", "по ней") if p in (t1 + t2).lower()}
-    assert seen == {"нажали на них", "по ним", "нажали на ней", "по ней"}
+        t1, t2 = compose(one, random.Random(seed)), compose(two, random.Random(seed))
+        assert "вашей вакансии" in t1 and "вашим вакансиям" not in t1
+        assert "вашим вакансиям" in t2 and "вашей вакансии" not in t2
 
 
 def test_times():

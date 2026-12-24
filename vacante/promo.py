@@ -35,7 +35,7 @@ PIN_RETRY = timedelta(hours=6)  # не смогли закрепить (у бо�
 FRESH = timedelta(hours=48)
 
 EMPLOYER_HOUR = 12  # пост для работодателей: полдень, когда в каналах читают обеденные вакансии
-EMPLOYER_FROM = date(2026, 12, 18)  # первый пост; дальше по понедельникам
+EMPLOYER_FROM = date(2026, 12, 24)  # первый пост (Мирас 24.12); дальше по понедельникам
 EMPLOYER_LINK = "https://t.me/vacantekz_bot?start=post_chweek"  # анкета работодателя, jobs.came_from = 'chweek'
 EMPLOYER_TEXT = ("<b>Ищете сотрудников?</b> Разместите вакансию в vacante.kz — её увидят в нашем канале и на сайте. "
                  "На «Про» вакансия грузчика в Алматы собрала 20 откликов за 2 дня. "

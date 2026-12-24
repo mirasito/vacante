@@ -88,37 +88,37 @@ def test_autopost_run_sends_promo_only_in_daytime(tmp_path):
     assert state["app_on"] == "2026-11-12" and state["app_pin"]["message_id"] == 102
 
 
-def test_employer_post_first_on_18_december_then_mondays_at_noon():
+def test_employer_post_first_on_24_december_then_mondays_at_noon():
     bot, state, stats = Bot(), {}, {}
     local = lambda y, m, d, h: datetime(y, m, d, h, tzinfo=LOCAL)
     run = lambda t: promo.run_channel("@vacanteastana", "astana", state, t.astimezone(timezone.utc), t, 50,
                                       bot.send, None, stats)
     employer = lambda: [s for s in bot.sent if "Ищете сотрудников?" in s[1]]
-    run(local(2026, 12, 17, 15))  # до 18.12 не выходит
-    run(local(2026, 12, 18, 11))  # 18.12 до полудня — тоже
+    run(local(2026, 12, 23, 15))  # до 24.12 не выходит
+    run(local(2026, 12, 24, 11))  # 24.12 до полудня — тоже
     assert employer() == []
-    run(local(2026, 12, 18, 12))
-    run(local(2026, 12, 18, 16))
+    run(local(2026, 12, 24, 12))
+    run(local(2026, 12, 24, 16))
     assert len(employer()) == 1
     chat, text, buttons = employer()[0]
     assert chat == "@vacanteastana"
     assert "20 откликов за 2 дня" in text and "1 000 ₸" in text and "4 000 ₸ на 14 дней" in text and "@vacantekz_bot" in text
     assert buttons == [("⚡ Разместить вакансию · Орналастыру", "https://t.me/vacantekz_bot?start=post_chweek")]
-    run(local(2026, 12, 19, 12))  # суббота
-    run(local(2026, 12, 20, 12))  # воскресенье
+    run(local(2026, 12, 26, 12))  # суббота
+    run(local(2026, 12, 27, 12))  # воскресенье
     assert len(employer()) == 1
-    run(local(2026, 12, 21, 12))  # понедельник
-    run(local(2026, 12, 21, 18))
+    run(local(2026, 12, 28, 12))  # понедельник
+    run(local(2026, 12, 28, 18))
     assert len(employer()) == 2
-    run(local(2026, 12, 28, 13))
+    run(local(2027, 1, 4, 13))
     assert len(employer()) == 3 and stats["employer_post"] == 3
 
 
 def test_employer_post_late_start_goes_out_once_then_waits_for_monday():
     bot, state = Bot(), {}
-    t = datetime(2026, 12, 23, 14, tzinfo=LOCAL)  # влили в среду: первый пост сразу
+    t = datetime(2026, 12, 30, 14, tzinfo=LOCAL)  # влили в среду: первый пост сразу
     promo.run_channel("@vacantealmaty", "almaty", state, t.astimezone(timezone.utc), t, 50, bot.send, None, {})
-    t2 = datetime(2026, 12, 24, 14, tzinfo=LOCAL)
+    t2 = datetime(2026, 12, 31, 14, tzinfo=LOCAL)
     promo.run_channel("@vacantealmaty", "almaty", state, t2.astimezone(timezone.utc), t2, 50, bot.send, None, {})
     assert sum("Ищете сотрудников?" in s[1] for s in bot.sent) == 1
-    assert state["emp_on"] == "2026-12-23"
+    assert state["emp_on"] == "2026-12-30"

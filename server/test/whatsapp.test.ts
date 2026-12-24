@@ -123,6 +123,58 @@ test("очередь: номер только из объявления этой
   assert.equal((await t.s.call("POST", "/internal/wa/queue", { body: { box: seal({}, SERVER) } })).status, 403);
 });
 
+test("письма не по объявлению: брошенная вакансия и список на обзвон — один раз на номер; второе письмо — только без ответа", async () => {
+  const t = await setup();
+  const NEW = "77015550011";
+  const r = await t.queue({
+    direct: [
+      { ref: "bot-58", phone: "+7 (701) 555-00-11", label: "Детский сад (№58 в боте)", text: "Здравствуйте! Вы начали размещать вакансию" },
+      { ref: "bot-58-again", phone: NEW, label: "Детский сад", text: "второй раз" },
+      { ref: "call-x", phone: "", label: "X", text: "без номера" },
+      { ref: "call-y", phone: OTHER, label: "", text: "без названия" },
+      // Второе письмо — только в чат, где мы уже писали первыми
+      { ref: "call-z", vacancy: "rabota4astana-7521", followup: true, label: "Z", text: "Напоминаю" },
+    ],
+  });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json.results.map((x: { status: string }) => x.status), ["queued", "skipped", "skipped", "skipped", "skipped"]);
+  assert.match(r.json.results[1].reason, /уже писали/);
+  assert.match(r.json.results[4].reason, /ещё не писали/);
+  assert.equal(t.s.db.prepare("SELECT label FROM wa_chats WHERE phone = ?").get(NEW)!.label, "Детский сад (№58 в боте)");
+  assert.equal(await t.tick(), "sent");
+  assert.deepEqual(t.wa.sent[0], { phone: NEW, text: "Здравствуйте! Вы начали размещать вакансию", first: true });
+  // Ответ «нет» на такое письмо закрывает чат, как после обычной рассылки
+  await t.event({ type: "message", phone: NEW, id: "D1", text: "нет" });
+  assert.ok(t.s.db.prepare("SELECT stopped_at FROM wa_chats WHERE phone = ?").get(NEW)!.stopped_at);
+
+  // Второе письмо по вакансии из списка на обзвон: первое ушло 07.12 — рано; ушло 05.12 и ответа нет — можно
+  await t.queue({ contacted: [{ vacancy: "rabota4almaty-7141", at: "2026-12-07T13:10:00Z" }] });
+  const early = await t.queue({ direct: [{ ref: "call-a", vacancy: "rabota4almaty-7141", followup: true, label: "A", text: "Ещё ищете?" }] });
+  assert.match(early.json.results[0].reason, /меньше трёх дней/);
+  t.s.db.prepare("UPDATE wa_messages SET at = '2026-12-05T13:10:00Z' WHERE author = 'note'").run();
+  const first = await t.queue({ direct: [{ ref: "call-a", vacancy: "rabota4almaty-7141", followup: true, label: "A", text: "Ещё ищете?" }] });
+  assert.equal(first.json.results[0].status, "queued");
+  const twice = await t.queue({ direct: [{ ref: "call-a", vacancy: "rabota4almaty-7141", followup: true, label: "A", text: "Ещё ищете?" }] });
+  assert.match(twice.json.results[0].reason, /уже в очереди/);
+  t.move(41 * MIN);
+  assert.equal(await t.tick(), "sent");
+  assert.deepEqual(t.wa.sent[1], { phone: PHONE, text: "Ещё ищете?", first: false });
+  // Сразу третье — нет: наше письмо было меньше трёх дней назад
+  const soon = await t.queue({ direct: [{ ref: "call-a", vacancy: "rabota4almaty-7141", followup: true, label: "A", text: "Ну что?" }] });
+  assert.match(soon.json.results[0].reason, /меньше трёх дней/);
+  // Ответили, пока второе письмо ждало в очереди: не отправляем
+  t.move(4 * 24 * 60 * MIN);
+  t.at(Date.parse("2026-12-14T06:00:00Z"));
+  const later = await t.queue({ direct: [{ ref: "call-a", vacancy: "rabota4almaty-7141", followup: true, label: "A", text: "Ну что?" }] });
+  assert.equal(later.json.results[0].status, "queued");
+  await t.event({ type: "message", phone: PHONE, id: "A1", text: "Да, ищем" });
+  assert.equal(await t.tick(), "cancelled");
+  assert.equal(t.s.db.prepare("SELECT error FROM wa_outbox ORDER BY id DESC LIMIT 1").get()!.error, "уже ответили");
+  assert.equal(t.wa.sent.length, 2);
+  const replied = await t.queue({ direct: [{ ref: "call-a", vacancy: "rabota4almaty-7141", followup: true, label: "A", text: "Ну что?" }] });
+  assert.match(replied.json.results[0].reason, /уже ответили/);
+});
+
 test("рассылка: по одному письму с паузой, днём и не больше 20 в день", async () => {
   const t = await setup();
   const messages = [];

@@ -16621,6 +16621,15 @@
   "avatar": "3ace7ba2ba928508.jpg",
   "avatar_source": "website"
  },
+ "almaty:diksy": {
+  "name": "DIKSY",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00",
+  "instagram": "diksy.coffee",
+  "source": "https://2gis.kz/almaty/firm/70000001103991788"
+ },
  "almaty:dina": {
   "name": "ИП Dina",
   "city": "almaty",
@@ -19817,6 +19826,13 @@
   "checked_at": "2026-12-04T10:46:26+00:00",
   "instagram": "gnatho.center",
   "source": "https://2gis.kz/almaty/firm/70000001119773104"
+ },
+ "almaty:go abroad": {
+  "name": "Go abroad",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00"
  },
  "almaty:gold": {
   "name": "Gold",
@@ -28726,6 +28742,20 @@
   "v": 3,
   "checked_at": "2026-11-09T10:43:43+00:00"
  },
+ "almaty:platinum sharks 2 0": {
+  "name": "Platinum Sharks 2.0",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00",
+  "instagram": "_platinumsharks_ps_company",
+  "website": "https://platinumsharks.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001042655398",
+  "avatar_checked_at": "2026-12-24T11:44:50+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:platinum travel kazakhstan": {
   "name": "Platinum Travel Kazakhstan",
   "city": "almaty",
@@ -32161,6 +32191,13 @@
   "checked_at": "2026-10-31T12:44:38+00:00",
   "instagram": "solva_app",
   "source": "https://www.instagram.com/solva_app/"
+ },
+ "almaty:solve logistics": {
+  "name": "Solve Logistics",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00"
  },
  "almaty:solvera": {
   "name": "Solvera",
@@ -47136,6 +47173,15 @@
   "v": 3,
   "checked_at": "2026-11-02T15:09:09+00:00"
  },
+ "almaty:маритель": {
+  "name": "Маритель",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00",
+  "instagram": "maritell.kz",
+  "source": "https://2gis.kz/almaty/firm/70000001077206273"
+ },
  "almaty:мария": {
   "name": "Мария",
   "city": "almaty",
@@ -60828,6 +60874,13 @@
   "v": 3,
   "checked_at": "2026-11-03T06:44:20+00:00"
  },
+ "astana:cee logistics a s czech republic": {
+  "name": "CEE Logistics a.s. Czech Republic",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00"
+ },
  "astana:center beton company": {
   "name": "Center Beton Company",
   "city": "astana",
@@ -71156,6 +71209,13 @@
   "avatar": "52ebd5b8838f42cc.jpg",
   "avatar_source": "website"
  },
+ "astana:saparbek": {
+  "name": "Saparbek",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00"
+ },
  "astana:sapashev": {
   "name": "SAPASHEV",
   "city": "astana",
@@ -77912,6 +77972,20 @@
   "instagram": "gorkytheatre.kz",
   "source": "https://www.instagram.com/gorkytheatre.kz/"
  },
+ "astana:гкп на пхв городская поликлиника 13 акимата города астаны": {
+  "name": "ГКП на ПХВ ГОРОДСКАЯ ПОЛИКЛИНИКА № 13 АКИМАТА ГОРОДА АСТАНЫ",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00",
+  "instagram": "emhana13_astana",
+  "website": "https://emhana13.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018437301",
+  "avatar_checked_at": "2026-12-24T11:44:50+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:гкп на пхв многопрофильная городская больница 1 акимата города астаны": {
   "name": "ГКП на ПХВ Многопрофильная городская больница №1 акимата города Астаны",
   "city": "astana",
@@ -83221,6 +83295,22 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-11T03:49:35+00:00"
+ },
+ "astana:мфк": {
+  "name": "МФК",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00",
+  "instagram": "gippokrat.kz",
+  "website": "https://gippokrat.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018087427",
+  "avatar_checked_at": "2026-12-24T11:44:50+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "6488024f5d243ba4.jpg",
+  "avatar_source": "website"
  },
  "astana:мфо express finance group": {
   "name": "МФО Express Finance Group",
@@ -92311,6 +92401,13 @@
    "telegram"
   ]
  },
+ "atyrau:stroycom astana": {
+  "name": "StroyCom.Astana",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00"
+ },
  "atyrau:stylus": {
   "name": "STYLUS",
   "city": "atyrau",
@@ -93085,6 +93182,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T06:43:49+00:00"
+ },
+ "atyrau:буркит сэйфти": {
+  "name": "Буркит Сэйфти",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00",
+  "instagram": "borkit_safety",
+  "website": "https://borkitsafety.com/",
+  "source": "https://2gis.kz/aktau/firm/70000001028918290",
+  "avatar_checked_at": "2026-12-24T11:44:50+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "atyrau:бэст прайс казахстан": {
   "name": "Бэст Прайс Казахстан",
@@ -101366,6 +101477,13 @@
   "v": 3,
   "checked_at": "2026-11-30T10:44:44+00:00"
  },
+ "karaganda:складской комплекс": {
+  "name": "Складской комплекс",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00"
+ },
  "karaganda:служба безопасности litera m": {
   "name": "Служба безопасности «Litera-M»",
   "city": "karaganda",
@@ -105830,6 +105948,13 @@
   "v": 3,
   "checked_at": "2026-10-29T06:44:07+00:00"
  },
+ "kostanay:staff up consulting group": {
+  "name": "Staff-UP Consulting Group",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00"
+ },
  "kostanay:star brands asia стар брэндс азия": {
   "name": "Star Brands Asia (Стар Брэндс Азия)",
   "city": "kostanay",
@@ -109911,6 +110036,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kyzylorda:kptm": {
+  "name": "KPTM",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00"
  },
  "kyzylorda:kyzylorda refinery": {
   "name": "Kyzylorda Refinery",
@@ -118420,6 +118552,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-15T05:43:29+00:00"
+ },
+ "semey:amile": {
+  "name": "Amile",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00"
  },
  "semey:amira bln": {
   "name": "Amira BLN",
@@ -137253,6 +137392,20 @@
   "checked_at": "2026-11-10T18:43:51+00:00",
   "instagram": "studylink.oskemen",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001117744902"
+ },
+ "ust-kamenogorsk:sulpak": {
+  "name": "Sulpak",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T11:44:49+00:00",
+  "instagram": "sulpak",
+  "website": "https://sulpak.kz/",
+  "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001040927792",
+  "avatar_checked_at": "2026-12-24T11:44:50+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "ust-kamenogorsk:syngenta": {
   "name": "Syngenta",

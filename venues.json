@@ -8193,6 +8193,13 @@
   "v": 3,
   "checked_at": "2026-11-05T20:43:06+00:00"
  },
+ "aktobe:лимб 2": {
+  "name": "ЛИМБ 2",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T17:43:25+00:00"
+ },
  "aktobe:лучойл техсервис": {
   "name": "Лучойл Техсервис",
   "city": "aktobe",
@@ -15124,6 +15131,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-11T19:44:03+00:00"
+ },
+ "almaty:cellea clinic": {
+  "name": "Cellea clinic",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T17:43:25+00:00",
+  "instagram": "cellea.clinic",
+  "source": "https://2gis.kz/almaty/firm/70000001110030936"
  },
  "almaty:celviano": {
   "name": "CELVIANO",
@@ -30989,7 +31005,7 @@
   "instagram": "salut_de_luxe",
   "website": "http://saluthotel.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001027991312",
-  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-24T17:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70874,7 +70890,7 @@
   "instagram": "rentabox.kz",
   "website": "http://www.rentabox.kz/",
   "source": "https://yandex.kz/maps/ru/org/rentabox/169852581688/",
-  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-24T17:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -75094,6 +75110,20 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-10T12:44:06+00:00"
+ },
+ "astana:автобусный парк 1": {
+  "name": "Автобусный парк №1",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T17:43:25+00:00",
+  "instagram": "avtopark_01",
+  "website": "https://www.avtopark1.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018076362",
+  "avatar_checked_at": "2026-12-24T17:43:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:автогранд": {
   "name": "Автогранд",
@@ -91544,7 +91574,7 @@
   "checked_at": "2026-12-17T17:42:48+00:00",
   "website": "https://www.erreesse-valves.com/",
   "source": "https://2gis.kz/atyrau/firm/70000001099742884",
-  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-24T17:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -92686,7 +92716,7 @@
   "checked_at": "2026-11-19T15:42:44+00:00",
   "website": "https://bayansulu.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001033678476",
-  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-24T17:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -93794,6 +93824,20 @@
   ],
   "avatar": "655fbe4080e4b6bd.jpg",
   "avatar_source": "website"
+ },
+ "atyrau:жк кристалл 2": {
+  "name": "ЖК Кристалл 2",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-24T17:43:25+00:00",
+  "instagram": "renaissance_by_crystall",
+  "website": "http://rhbycrystallkz.com/ru-ru/",
+  "source": "https://2gis.kz/atyrau/firm/70000001034700059",
+  "avatar_checked_at": "2026-12-24T17:43:26+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "atyrau:жәрдемов м қ": {
   "name": "Жәрдемов М.Қ",
@@ -97294,7 +97338,7 @@
   "checked_at": "2026-12-10T16:45:43+00:00",
   "website": "http://marden.kz/",
   "source": "https://hh.kz/employer/793800",
-  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-24T17:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -98777,6 +98821,13 @@
   "checked_at": "2026-10-29T02:44:24+00:00",
   "instagram": "alidi.kazakhstan",
   "source": "https://www.instagram.com/alidi.kazakhstan/"
+ },
+ "karaganda:алинова": {
+  "name": "ИП Алинова",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-24T17:43:25+00:00"
  },
  "karaganda:алихан": {
   "name": "ИП Алихан",
@@ -100713,7 +100764,7 @@
   "instagram": "ldsp_karaganda",
   "website": "http://ldsp-krg.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001026694520",
-  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-24T17:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -101320,6 +101371,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T16:44:49+00:00"
+ },
+ "karaganda:охранная фирма скат": {
+  "name": "Охранная фирма СКАТ",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-24T17:43:25+00:00"
  },
  "karaganda:охранное агентство эверест": {
   "name": "Охранное Агентство Эверест",
@@ -106312,7 +106370,7 @@
   "checked_at": "2026-11-19T15:42:44+00:00",
   "website": "https://bayansulu.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001033678476",
-  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-24T17:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -112751,7 +112809,7 @@
   "instagram": "qazaq.republic",
   "website": "https://qazaqrepublic.com/",
   "source": "https://yandex.kz/maps/ru/org/qazaq_republic/68426402931/",
-  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-24T17:43:26+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -120821,7 +120879,7 @@
   "checked_at": "2026-12-10T16:45:43+00:00",
   "website": "http://www.efeskazakhstancareers.kz/",
   "source": "https://hh.kz/employer/37463",
-  "avatar_checked_at": "2026-12-17T17:42:49+00:00",
+  "avatar_checked_at": "2026-12-24T17:43:26+00:00",
   "avatar_tried": [
    "website"
   ]

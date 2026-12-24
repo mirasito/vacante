@@ -595,7 +595,8 @@ _DAY_TOO_BIG = 100_000
 _PER_HOUR = re.compile(r"час(?:а|ов)?\b|почасов")
 _PER_MONTH = re.compile(r"\bмес\b|месяц")
 
-_SCHEDULE = re.compile(r"(?<![\d/])(\d{1,2})\s*/\s*(\d{1,2})(?![\d/])")
+# Пара через косую черту, в том числе обратную: «График работы 3\3», «5\2 или 3\3»
+_SCHEDULE = re.compile(r"(?<![\d/\\])(\d{1,2})\s*[/\\]\s*(\d{1,2})(?![\d/\\])")
 # Обычные сменные графики и вахты. Другие пары («11/4») принимаем только в строке про график,
 # иначе это номер дома или корпус в адресе.
 COMMON_SCHEDULES = {
@@ -851,10 +852,12 @@ def _line_at(text: str, pos: int) -> str:
     return text[text.rfind("\n", 0, pos) + 1: end if end != -1 else len(text)]
 
 
-# Подработка: прямо так и написано, разовая или временная работа, смены по выходным.
-# «Не подработка», «временная работа не рассматривается» не считаем (_offered)
+# Подработка: прямо так и написано, разовая или временная работа, смены по выходным, неполный рабочий день,
+# частичная занятость, по совместительству. «Не подработка», «временная работа не рассматривается» не считаем
+# (_offered). Хэштег «#подработка» не считаем (см. parse_schedule)
 _PART_TIME = re.compile(r"подработ\w*|разов\w* (?:работ|выход|смен)\w*|временн\w* работ\w*|"
-                        r"(?:работа|смены) (?:по|на) выходн\w*|в свободное от учё?е?бы")
+                        r"(?:работа|смены) (?:по|на) выходн\w*|в свободное от учё?е?бы|"
+                        r"(?<![а-я])не ?полн\w* рабоч\w* (?:день|дн\w*)|частичн\w* занятост\w*|по совместительству")
 
 
 # График словами: «сутки через двое» (1/2), «сутки через сутки», «сутки через трое», «2 через 2», «два через два»,
@@ -872,10 +875,56 @@ _SCHEDULE_WORDS = re.compile(
 # Хэштег ленты poiskraboty.kz «#график_2_2»: сайт ставит его, когда 2/2 есть в полном объявлении (в канал
 # попадает только начало описания). Берём, только если в самом тексте графика нет
 _SCHEDULE_TAG = re.compile(r"#график_(\d{1,2})_(\d{1,2})\b")
+# «2×2», «2х2», «6x1»: только обычная пара графика («оплата 50×50» — не график), не в адресе и не колёсная
+# формула машины («тягач 4х2»), если в строке нет слова про график
+_SCHEDULE_TIMES = re.compile(r"(?<![\w/])(\d{1,2})[ \t]*[×хx][ \t]*(\d{1,2})(?![\w/])")
+_WHEELS = re.compile(r"тягач|камаз|самосвал|грузовик|колесн|привод|шасси|howo|хово|shacman|шакман")
+# «График 6 на 1», «посменный 2 на 2 дня»: только в строке про график («1 на 1 с клиентом» — не график)
+_SCHEDULE_ON = re.compile(r"(?<![\w/])(\d{1,2})[ \t]+на[ \t]+(\d{1,2})(?![\w/])(?![ \t]*(?:час|ч\b|мин|недел|месяц))")
+_SCHEDULE_ON_LINE = re.compile(r"график|смен|режим|кесте")
+
+
+# Неделя словами. Пять дней: «пятидневка», «5 дневка», «5 дней в неделю», «с понедельника по пятницу», «пн–пт»,
+# «аптасына 5 күн»; прилагательное («пятидневная рабочая неделя», «пятидневный рабочий график») — только в строке
+# про график или неделю. Шесть: «шестидневка», «6-ти дневка», «шестидневный», «6 дней в неделю», «с понедельника
+# по субботу», «пн–сб», «аптасына 6 күн». «4–5 дней в неделю», «пятидневная стажировка» — не график
+def _week_words(n: str, word: str, kk: str, day: str, short_day: str) -> tuple[re.Pattern, re.Pattern]:
+    alone = r"(?<![\w–-])(?<![–-] )"  # не «4–5 дней в неделю»
+    prefix = rf"{alone}(?:{n}[ \t-]*(?:ти[ \t-]*|и[ \t-]*)?|{word[:-1]}и)"  # «5-ти», «5 дневка», «пяти»
+    noun = re.compile(rf"{prefix}дневк\w*|{alone}(?:{n}|{word})[ \t]+(?:рабоч\w*[ \t]+)?дней[ \t]+в[ \t]+неделю|"
+                      rf"аптасына[ \t]+(?:{n}|{kk})[ \t]+күн|с[ \t]+понедельника[ \t]+по[ \t]+{day}\w*|"
+                      rf"(?<![а-я])пн\.?[ \t]*[-–—][ \t]*{short_day}(?![а-я])")
+    return noun, re.compile(rf"{prefix}дневн\w*")
+
+
+_WEEK_5, _WEEK_5_ADJ = _week_words("5", "пять", "бес", "пятниц", "пт")
+_WEEK_6, _WEEK_6_ADJ = _week_words("6", "шесть", "алты", "суббот", "сб")
+_WEEK_LINE = re.compile(r"график|режим|недел|кесте")
+# Пн–пт и ещё суббота с часами («сб — 10:00–14:00», «в субботу с 9 до 13») — шесть рабочих дней.
+# «сб-вс выходной», «суббота, воскресенье — выходные» — пять
+_SATURDAY = re.compile(r"(?<![а-я])(?:сб|суббот\w*)(?![а-я])")
+_SATURDAY_OFF = re.compile(r"(?<![а-я])(?:сб|суббот\w*)[ \t,и/—–-]*(?:(?:вс|воскресень\w*)[ \t]*)?[—–:-]?[ \t]*выходн|"
+                           r"выходн\w*[ \t]*[—–:-]?[ \t]*(?:сб|суббот)")
 
 
 def _days(word: str) -> int:
     return int(word) if word.isdigit() else _DAYS[word]
+
+
+def _week_match(noun: re.Pattern, adj: re.Pattern, low: str) -> re.Match | None:
+    return noun.search(low) or next((m for m in adj.finditer(low) if _WEEK_LINE.search(_line_at(low, m.start()))), None)
+
+
+def _schedule_week(low: str) -> str | None:
+    if _week_match(_WEEK_6, _WEEK_6_ADJ, low):
+        return "6/1"
+    m = _week_match(_WEEK_5, _WEEK_5_ADJ, low)
+    if not m:
+        return None
+    after = low[m.end():m.end() + 80]
+    if _SATURDAY.search(after) and not _SATURDAY_OFF.search(after):
+        return "6/1"
+    return "5/2"
 
 
 def _schedule_in_words(low: str) -> str | None:
@@ -888,6 +937,16 @@ def _schedule_in_words(low: str) -> str | None:
         pair = f"{_days(groups[0])}/{_days(groups[1])}"
         if pair in COMMON_SCHEDULES:
             return pair
+    for m in _SCHEDULE_TIMES.finditer(low):
+        line = _line_at(low, m.start())
+        if (f"{int(m[1])}/{int(m[2])}" in COMMON_SCHEDULES and not _ADDRESS_LINE.search(line)
+                and (_SCHEDULE_ON_LINE.search(line) or not _WHEELS.search(line))):
+            return f"{int(m[1])}/{int(m[2])}"
+    for m in _SCHEDULE_ON.finditer(low):
+        if f"{int(m[1])}/{int(m[2])}" in COMMON_SCHEDULES and _SCHEDULE_ON_LINE.search(_line_at(low, m.start())):
+            return f"{int(m[1])}/{int(m[2])}"
+    if week := _schedule_week(low):
+        return week
     m = _SCHEDULE_TAG.search(low)
     if m and f"{int(m[1])}/{int(m[2])}" in COMMON_SCHEDULES:
         return f"{int(m[1])}/{int(m[2])}"
@@ -912,7 +971,7 @@ def parse_schedule(text: str) -> str | None:
         parts.append("вахта")
     if re.search(r"ночн\w* смен", low):
         parts.append("ночные смены")
-    if _offered(_PART_TIME, low):
+    if _offered(_PART_TIME, _without_hashtags(low)):  # «#подработка» в ленте poiskraboty — рубрика, а не условие
         parts.append("подработка")
     return ", ".join(parts) or None
 

@@ -11,7 +11,7 @@ import pytest
 from vacante import closed, collect, direct
 from vacante.models import RawPost, Vacancy
 from vacante.parse import parse_post
-from vacante.site.build import build
+from vacante.site.build import build, gone_open
 from vacante.store import load_vacancies, save_vacancies
 
 NOW = datetime(2026, 10, 27, 12, tzinfo=timezone.utc)
@@ -185,11 +185,13 @@ const fs = require('fs'), path = require('path');
 const [out, root, cases] = [process.argv[2], process.argv[3], JSON.parse(process.argv[4])];
 const html = fs.readFileSync(path.join(out, '404.html'), 'utf8');
 const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes("'/closed/'"));
-const el = () => ({ textContent: '', hidden: false, children: [], appendChild(child) { this.children.push(child); } });
+const el = () => ({ textContent: '', hidden: false, href: '', children: [], appendChild(child) { this.children.push(child); },
+                    addEventListener() {} });
 const run = ({ pathname, mode }) => new Promise((done) => {
-  const els = { 'gone-title': el(), 'gone-links': el(), 'gone-text': el() };
+  const els = { 'gone-title': el(), 'gone-links': el(), 'gone-text': el(), 'gone-open': el(), 'gone-open-title': el(),
+                'gone-list': el(), 'gone-sub': el() };
   els['gone-title'].textContent = 'Вакансия уже закрыта';
-  els['gone-links'].hidden = true;
+  els['gone-links'].hidden = els['gone-open'].hidden = true;
   const document = { title: '404', documentElement: { lang: 'ru' }, getElementById: (id) => els[id], createElement: el };
   const fetched = [];
   const fetch = (url) => {
@@ -202,7 +204,11 @@ const run = ({ pathname, mode }) => new Promise((done) => {
   new Function('location', 'document', 'window', 'fetch', code)({ pathname }, document, mode === 'old' ? {} : { fetch }, fetch);
   setTimeout(() => done({ title: els['gone-title'].textContent, links: els['gone-links'].children.map((a) => [a.textContent, a.href]),
                           shown: !els['gone-links'].hidden, generic: !els['gone-text'].hidden, tab: document.title,
-                          lang: document.documentElement.lang, fetched }), 5);
+                          lang: document.documentElement.lang, fetched,
+                          open: els['gone-open'].hidden ? null : {
+                            title: els['gone-open-title'].textContent, sub: [els['gone-sub'].textContent, els['gone-sub'].href],
+                            rows: els['gone-list'].children.map((li) => [li.children[0].textContent, li.children[0].href,
+                                                                         li.children[1].textContent]) } }), 5);
 });
 (async () => {
   const results = [];
@@ -225,7 +231,8 @@ def open_404(tmp_path, out, *addresses: str, root: str = "", mode: str = "") -> 
     return json.loads(done.stdout)
 
 
-GENERIC = {"title": "Вакансия уже закрыта", "links": [], "shown": False, "generic": True, "tab": "404", "lang": "ru"}
+GENERIC = {"title": "Вакансия уже закрыта", "links": [], "shown": False, "generic": True, "tab": "404", "lang": "ru",
+           "open": None}
 
 
 def site_with_archive(tmp_path, base_url: str = "https://vacante.kz", extra: dict | None = None):
@@ -291,22 +298,33 @@ def test_404_page_names_the_closed_vacancy_and_links_to_similar_ones(tmp_path):
     out = site_with_archive(tmp_path)
     page = (out / "404.html").read_text("utf-8")
     assert "<h1 id=\"gone-title\">Вакансия уже закрыта</h1>" in page and "http-equiv" not in page
-    assert len(page.encode()) < 10_000  # страница остаётся маленькой
+    assert len(page.encode()) < 13_000  # страница остаётся маленькой
     ru, kk, no_slash, city_only, no_page, no_city, two = open_404(
         tmp_path, out, "/v/chan_a-1/", "/kk/v/chan_a-1/", "/v/chan_a-2", "/v/chan_a-3/", "/v/chan_a-4/", "/kk/v/hh-5/",
         "/v/chan_a-6/")
+    sub = "https://t.me/vacantekz_bot?start=podborka_almaty"
+    waiters = [[f"/v/chan_a-10{i}/", f" · Зерно {i} · от 20{i}\u00a0000 ₸/мес"] for i in range(3)]
     assert ru == {"title": "Вакансия «Официант» в Алматы закрыта", "shown": True, "generic": False, "lang": "ru",
                   "links": [["Похожие вакансии в Алматы", "/almaty/oficiant/"], ["Работа в Алматы", "/almaty/"]],
                   "tab": "Вакансия «Официант» в Алматы закрыта | vacante.kz",
-                  "fetched": [f"/closed/{closed.shard('chan_a-1')}.json"]}
+                  "fetched": [f"/closed/{closed.shard('chan_a-1')}.json", "/almaty/oficiant/top.json"],
+                  # Сразу открытые вакансии того же списка и подписка на новые в городе
+                  "open": {"title": "Открытые вакансии в Алматы", "sub": ["Получать новые вакансии в Telegram", sub],
+                           "rows": [["Официант", *row] for row in waiters]}}
     assert kk == {"title": "Алматыдағы «Даяшы» вакансиясы жабылған", "shown": True, "generic": False, "lang": "kk",
                   "links": [["Алматыдағы ұқсас вакансиялар", "/kk/almaty/oficiant/"], ["Алматыдағы жұмыс", "/kk/almaty/"]],
                   "tab": "Алматыдағы «Даяшы» вакансиясы жабылған | vacante.kz",
-                  "fetched": [f"/closed/{closed.shard('chan_a-1')}.json"]}
+                  "fetched": [f"/closed/{closed.shard('chan_a-1')}.json", "/almaty/oficiant/top.json"],
+                  "open": {"title": "Алматыдағы ашық вакансиялар", "sub": ["Жаңа вакансияларды Telegram-да алу", sub],
+                           "rows": [["Даяшы", f"/kk/v/chan_a-10{i}/", f" · Зерно {i} · 20{i}\u00a0000 ₸/ай бастап"]
+                                    for i in range(3)]}}
     assert no_slash["links"] == [["Похожие вакансии в Алматы", "/almaty/horeca/"], ["Работа в Алматы", "/almaty/"]]
+    assert no_slash["open"]["rows"][-1] == ["Повар", "/v/chan_a-110/", " · от 300\u00a0000 ₸/мес"]  # без работодателя
     assert (city_only["title"], city_only["links"]) == ("Вакансия «Грузчик» в Алматы закрыта", [["Работа в Алматы", "/almaty/"]])
-    # Страницы города в этой сборке нет: город называем, а ссылка ведёт на главную
+    assert city_only["fetched"][1] == "/almaty/top.json" and len(city_only["open"]["rows"]) == 4
+    # Страницы города в этой сборке нет: город называем, а ссылка ведёт на главную; открытых вакансий не ищем
     assert (no_page["title"], no_page["links"]) == ("Вакансия «Курьер» в Таразе закрыта", [["Работа в Казахстане", "/"]])
+    assert (no_page["open"], len(no_page["fetched"]), no_city["open"]) == (None, 1, None)
     assert (no_city["title"], no_city["links"]) == ("«Үй жанындағы дүкенге сатушы» вакансиясы жабылған",
                                                     [["Қазақстандағы жұмыс", "/kk/"]])
     assert two["title"] == "Вакансия «Повар, Официант» в Алматы закрыта"
@@ -349,6 +367,32 @@ def test_404_page_trusts_nothing_from_the_archive_file(tmp_path):
         assert untouched["title"] == GENERIC["title"] and untouched["generic"] and not untouched["shown"]
 
 
+def test_list_pages_get_their_first_open_vacancies_for_the_404_page(tmp_path):
+    """Рядом со страницей списка top.json: первые пять вакансий списка в его порядке, без смен на день; у главной нет."""
+    out = site_with_archive(tmp_path)
+    assert json.loads((out / "almaty" / "oficiant" / "top.json").read_text("utf-8")) == [
+        [f"chan_a-10{i}", "Официант", "Даяшы", f"Зерно {i}", f"от 20{i}\u00a0000 ₸/мес", f"20{i}\u00a0000 ₸/ай бастап"]
+        for i in range(3)]
+    assert [row[0] for row in json.loads((out / "almaty" / "top.json").read_text("utf-8"))] == [
+        "chan_a-100", "chan_a-101", "chan_a-102", "chan_a-110"]
+    assert not (out / "top.json").exists() and not (out / "kk" / "almaty" / "top.json").exists()
+    rows = [replace(card("chan_b", i, text=COOK), shift_date="2026-10-28" if i < 2 else None) for i in range(9)]
+    assert [row[0] for row in gone_open(rows)] == ["chan_b-2", "chan_b-3", "chan_b-4", "chan_b-5", "chan_b-6"]
+
+
+def test_404_page_trusts_nothing_from_the_open_vacancies_file(tmp_path):
+    """Строки top.json идут на страницу только текстом, а в ссылку — только id из букв, цифр, «_» и «-»."""
+    out = site_with_archive(tmp_path)
+    (out / "almaty" / "oficiant" / "top.json").write_text(json.dumps([
+        ["../../evil", "Повар"], ["ok-1", "<b>Повар</b>", "", "<img src=x onerror=alert(1)>", 5], "строка", ["ok-2"],
+        [5, "Повар"], ["javascript:alert(1)", "Повар"]]), "utf-8")
+    [page] = open_404(tmp_path, out, "/v/chan_a-1/")
+    assert page["open"]["rows"] == [["<b>Повар</b>", "/v/ok-1/", " · <img src=x onerror=alert(1)>"]]
+    (out / "almaty" / "oficiant" / "top.json").write_text('{"не": "список"}', "utf-8")
+    [page] = open_404(tmp_path, out, "/v/chan_a-1/")
+    assert page["open"] is None and page["shown"]
+
+
 def test_404_page_works_under_a_base_path_and_finds_every_id_in_its_part(tmp_path):
     """Сайт на <user>.github.io/vacante: адреса с /vacante. И браузер считает номер части так же, как сборка."""
     ids = ["bot-7", "olx-398112345", "hh-123456789", "almaty_rabota01-12345", "A-Z_09-1", "-", "_", "x" * 80,
@@ -359,7 +403,8 @@ def test_404_page_works_under_a_base_path_and_finds_every_id_in_its_part(tmp_pat
     results = open_404(tmp_path, out, *(f"/vacante/v/{key}/" for key in ids), root="/vacante")
     assert [r["title"] for r in results] == [f"Вакансия «Повар {number}» в Алматы закрыта" for number in range(len(ids))]
     assert results[0]["links"] == [["Похожие вакансии в Алматы", "/vacante/almaty/horeca/"], ["Работа в Алматы", "/vacante/almaty/"]]
-    assert results[0]["fetched"] == [f"/vacante/closed/{closed.shard('bot-7')}.json"]
+    assert results[0]["fetched"] == [f"/vacante/closed/{closed.shard('bot-7')}.json", "/vacante/almaty/horeca/top.json"]
+    assert results[0]["open"]["rows"][0][1] == "/vacante/v/chan_a-100/"
     [kk, outside] = open_404(tmp_path, out, "/vacante/kk/v/bot-7/", "/v/bot-7/", root="/vacante")
     assert kk["links"][1] == ["Алматыдағы жұмыс", "/vacante/kk/almaty/"]
     assert outside == {**GENERIC, "fetched": []}  # адрес не под /vacante: это не наш сайт

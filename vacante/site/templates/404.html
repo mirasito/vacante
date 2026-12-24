@@ -3,9 +3,20 @@
 {% block head %}<style>
 #gone-links a { display: block; background: var(--pill); border-radius: 12px; padding: 12px 16px; margin-bottom: 12px; text-decoration: none; font-weight: 600; }
 #gone-links a:first-child { background: var(--accent); color: var(--on-accent); }
+#gone-open { margin-bottom: 16px; }
+#gone-open .apply { margin-top: 8px; }
+#gone-open h2 { font-size: 1.1rem; margin: 16px 0 4px; }
+#gone-list a { font-weight: 600; }
 </style>{% endblock %}
 {% block content %}
 <section class="hero"><h1 id="gone-title">Вакансия уже закрыта</h1></section>
+{# Пять открытых вакансий из того же списка (build.gone_open, файл top.json рядом со страницей списка) и подписка
+   на новые в Telegram: человек из ChatGPT или старого поста видит работу сразу, без лишнего перехода #}
+<section id="gone-open" hidden>
+<h2 id="gone-open-title"></h2>
+<ul class="similar-list" id="gone-list"></ul>
+<a class="apply second" id="gone-sub" href="#" data-offer="gone" rel="nofollow"></a>
+</section>
 <nav id="gone-links" hidden></nav>
 <div id="gone-text">
 <p>Эта страница больше не существует: скорее всего, вакансию закрыли. <a href="{{ root }}/">Смотрите свежие вакансии</a>.</p>
@@ -46,6 +57,32 @@
     if (kk) document.documentElement.lang = 'kk';
     $('gone-links').hidden = false;
     $('gone-text').hidden = true;
+    if (page) openNow(page, city, home);
+  }).catch(() => {});
+
+  // Открытые вакансии списка (top.json): [[id, название, казахское, работодатель, зарплата, зарплата по-казахски]].
+  // Только текстом; id — только из букв, цифр, «_» и «-», как у адреса вакансии
+  const metrika = (value) => { try { if (window.ym) window.ym(D.metrika, 'params', { gone: value }); } catch (e) { /* счётчик не мешает */ } };
+  const openNow = (page, city, home) => fetch(D.root + '/' + page + '/top.json').then((r) => (r.ok ? r.json() : null)).then((rows) => {
+    const str = (x) => (typeof x == 'string' ? x : '');
+    const good = (Array.isArray(rows) ? rows : []).filter((row) => Array.isArray(row) && /^[A-Za-z0-9_-]+$/.test(str(row[0])) && str(row[1]));
+    if (!good.length) return;
+    for (const row of good) {
+      const li = document.createElement('li'), a = document.createElement('a'), rest = document.createElement('span');
+      a.href = home + 'v/' + row[0] + '/';
+      a.textContent = (kk && str(row[2])) || row[1];
+      const pay = (kk && str(row[5])) || str(row[4]);
+      rest.textContent = (str(row[3]) ? ' · ' + str(row[3]) : '') + (pay ? ' · ' + pay : '');
+      li.appendChild(a);
+      li.appendChild(rest);
+      $('gone-list').appendChild(li);
+    }
+    $('gone-open-title').textContent = T[4].replace('{where}', D.cities[city][kk]);
+    $('gone-sub').href = 'https://t.me/' + D.bot + '?start=podborka_' + city;
+    $('gone-sub').textContent = T[5];
+    $('gone-open').hidden = false;
+    $('gone-list').addEventListener('click', (event) => { if (event.target.closest && event.target.closest('a')) metrika('open'); });
+    metrika('show');
   }).catch(() => {});
 })();
 </script>

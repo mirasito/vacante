@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { APPS_CHALLENGE, search, stems } from "../src/chatgpt-app.ts";
+import { APPS_CHALLENGE, search, stems, unpaidOrder } from "../src/chatgpt-app.ts";
 import { startServer } from "./helpers.ts";
 
 const FEED = {
@@ -40,6 +40,14 @@ test("search: слово в названии выше слова в тексте
   const shifts = search(FEED.vacancies, { query: "грузчик", shiftsOnly: true }, "https://vacante.kz", "chatgpt_app");
   assert.deepEqual(shifts.map((f) => f.title), ["Грузчик", "Разнорабочий"]);
   assert.equal(search(FEED.vacancies, { limit: 2 }, "https://vacante.kz", "chatgpt_app").length, 2);
+});
+
+test("unpaidOrder: «Про» не поднимает вакансию в ответах помощников", () => {
+  const v = (id: string, day: number, top = false) => ({ id, title: "Повар", posted_at: `2026-12-${day}T05:00:00+00:00`, top });
+  const items = unpaidOrder([v("pro", 15, true), v("a", 22), v("b", 16), v("c", 14)]);
+  assert.deepEqual(items.map((x) => x.id), ["a", "b", "pro", "c"]);
+  assert.match(search(items, { query: "повар" }, "https://vacante.kz", "claude_app")[0]!.url, /\/v\/a\//);
+  assert.deepEqual(unpaidOrder([v("old", 10, true), v("a", 22)]).map((x) => x.id), ["a", "old"]);
 });
 
 test("MCP: initialize, список инструментов, поиск, уведомление и ошибки", async () => {
@@ -119,7 +127,8 @@ test("MCP для Claude и Gemini: свой адрес, метка claude_app, �
     assert.equal(init.json.result.instructions, undefined);
     const tool = (await claude({ jsonrpc: "2.0", id: 2, method: "tools/list" })).json.result.tools[0];
     assert.equal(tool.name, "search_vacancies");
-    assert.ok(tool.title);
+    assert.equal(tool.title, "Search vacancies in Kazakhstan");
+    assert.equal(tool.annotations.title, tool.title);
     assert.deepEqual([tool.annotations.readOnlyHint, tool.annotations.destructiveHint], [true, false]);
     assert.deepEqual(Object.keys(tool.inputSchema.properties), Object.keys(chatgpt.inputSchema.properties));
     assert.deepEqual(tool.inputSchema.required, ["city"]);

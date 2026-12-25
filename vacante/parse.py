@@ -591,6 +591,22 @@ _LIMITS = {"hour": (300, 15_000), "day": (2_000, 150_000), "month": (40_000, 5_0
 # 100 000 тг и больше за смену в рабочих вакансиях не платят: «смена» или «день» рядом с такой суммой — про график
 # («График сменный», «на полный день», «техничка на день»), а сумма месячная. _LIMITS шире: ими же проверяют hh и OLX
 _DAY_TOO_BIG = 100_000
+# «800 ₸ за заказ», «700 тг за каждую доставку», «1 000 ₸ за одно зеркало», «оплата за каждый заказ — 1 200 ₸»,
+# «әр заказ 1000тг» — сдельная оплата, а не ставка в час; «от 70.000 тг. в неделю», «95.000 тг. за 1 неделю»,
+# «Аптасына: 250 000» — недельный заработок, а не месячный. Таких периодов на карточке нет: сумму пропускаем и берём
+# следующую («минимальная ЗП за смену: 12.000 тг»), а без неё зарплата не указана. «Выплата в неделю один раз» — не то
+_PIECE = r"(?:кажд\w+ |одн\w+ |один |1 )?(?:заказ|доставк|посылк|издели|издел|зеркал|штук)"
+_NOT_PERIOD_TAIL = re.compile(
+    rf"^\s*(?:{_CUR}\.?)?\s*(?:(?:за|/)\s*{_PIECE}|за (?:1 |одну )?неделю|"
+    # «10 000 тг. В неделю 30 000 тг»: «в неделю» — уже о следующей сумме
+    rf"в неделю(?! (?:один|1) раз|\s*[:—–-]?\s*\d{{1,3}}{_SEP}?\d{{3}}))")
+_NOT_PERIOD_HEAD = re.compile(
+    rf"(?:за {_PIECE}\w*|әр (?:заказ|тапсырыс|жеткізу)\w*|в неделю|аптасына)\s*[:—–-]?\s*(?:от\s*)?$")
+# Период назван сразу после суммы: «10.000 тг за смену (8 часов)», «14.000 тг. за смену (1.090 тг./час)» — за смену
+_PER_SHIFT_TAIL = re.compile(rf"^\s*(?:{_CUR}\.?)?\s*(?:за|в|/)\s*(?:смену|день|сутки)\b")
+_PER_MONTH_TAIL = re.compile(rf"^\s*(?:{_CUR}\.?)?\s*(?:за|в|/)\s*мес")
+# «95.000 тг. (4 ч в день)» — длина смены, а не оплата за день
+_HOURS_A_DAY = re.compile(r"\d+\s*ч(?:ас\w*|\.)?\s*в день")
 # Слова периода целиком: «частичная выплата», «12-часовой день», казахское «немесе» и «ежемесячно» — не период
 _PER_HOUR = re.compile(r"час(?:а|ов)?\b|почасов")
 _PER_MONTH = re.compile(r"\bмес\b|месяц")
@@ -608,9 +624,13 @@ _ADDRESS_LINE = re.compile(r"адрес|\bул\b|улиц|\bд\.|\bдом\b|мк
 _EMPLOYER_LABEL = re.compile(
     r"(?i:название компании|компания|работодатель|организация)\s*[:\-–—]\s*([^\n]{2,60})"
 )
-_EMPLOYER_INVITES = re.compile(r"^[^\w\n]*([^\n]{2,40}?)\s+приглашает на работу", re.M)
-# Кавычки «ёлочки», "прямые" и “лапки” (кафе “SAAD”, ресторан “The Menu”, ТОО “S Beton”)
-_EMPLOYER_QUOTED = re.compile(r"[«\"“„]([^«»\"“”„\n]{2,40})[»\"”“]")
+# По-казахски — только в ленте poiskraboty.kz, где дальше город в скобках: «BI Group жұмысқа шақырады (Актобе)», а не
+# «Компания өз командасына сату менеджерін жұмысқа шақырады»
+_EMPLOYER_INVITES = re.compile(
+    r"^[^\w\n]*([^\n]{2,150}?)\s+(?:приглашает на работу|жұмысқа шақырады(?=[ \t]*\())", re.M)
+# Кавычки «ёлочки», "прямые" и “лапки” (кафе “SAAD”, ресторан “The Menu”, ТОО “S Beton”). Прямая кавычка после
+# пробела открывает вложенное название: ТОО "Охранная компания "KOD-8" → KOD-8
+_EMPLOYER_QUOTED = re.compile(r"[«\"“„]([^«»\"“”„\n]{2,40})(?:[»”“]|(?<![ \t])\"|\"(?!\w))")
 _EMPLOYER_PLACE = re.compile(
     r"(?i:\b(?:кафе|ресторан\w*|рестопарк\w*|рестобар\w*|кофейн\w*|магазин\w*|бар(?:а|е|ы|ов)?\b|"
     r"сет(ь|и)(?:[ \t]+(?!требу|нужн|ищ|приглаша|срочно)[а-яё]+){1,3}|компани\w*|супермаркет\w*|"
@@ -674,7 +694,7 @@ def _not_vacancy_reason(text: str, low: str) -> str | None:
         return "scam"
     if not any(rx.search(low) for rx, _, _ in _PROFESSIONS + _FALLBACK):
         return "no_profession"
-    if not HIRING.search(low) and parse_salary(text)[0] is None:
+    if not HIRING.search(low) and parse_salary(text, any_period=True)[0] is None:
         return "no_hiring"
     return None
 
@@ -791,9 +811,13 @@ def _in_limits(period: str, a: int, b: int | None) -> bool:
     return lo <= a <= hi and (b is None or lo <= b <= hi)
 
 
-def parse_salary(text: str) -> tuple[int | None, int | None, str | None]:
-    """Первая сумма, похожая на зарплату: (минимум, максимум, период)."""
+def parse_salary(text: str, any_period: bool = False) -> tuple[int | None, int | None, str | None]:
+    """Первая сумма, похожая на зарплату: (минимум, максимум, период).
+
+    any_period — считать и сдельную оплату («800 ₸ за заказ»), и недельный заработок: для вопроса «есть ли в посте
+    оплата», а не для карточки."""
     low = _lower(_PHONE.sub(" ", text))
+    skipped = False
     for m in SALARY.finditer(low):
         a_raw, b_raw, tail = m["a"], m["b"], m["tail"]
         if len(re.sub(r"\D", "", a_raw)) >= 9 or _NOT_MONEY_TAIL.match(tail):
@@ -807,6 +831,10 @@ def parse_salary(text: str) -> tuple[int | None, int | None, str | None]:
             continue
         if _FOREIGN_CURRENCY_HEAD.search(head):
             continue
+        if not any_period and (_NOT_PERIOD_TAIL.match(tail) or (
+                _NOT_PERIOD_HEAD.search(head) and not _PER_SHIFT_TAIL.match(tail) and not _PER_MONTH_TAIL.match(tail))):
+            skipped = True
+            continue
         a, b = _to_int(a_raw), _to_int(b_raw) if b_raw else None
         # «160 000 тыс.», «200.000 тысяч»: сумма уже полная, «тыс» лишнее
         a *= 1000 if m["am"] and a < 10_000 else 1
@@ -816,10 +844,12 @@ def parse_salary(text: str) -> tuple[int | None, int | None, str | None]:
                 a, b = b, None  # «график 5х2 - 120 000 тг», «смена 2 - 15000 тг»: первое число не сумма
             elif a < 1000 and (m["bm"] or (b >= 10_000 and a * 1000 <= b)):
                 a *= 1000  # «от 250 до 400 тыс», «250 - 300.000», «15-40.000»
-        context = tail + " " + head[-15:]
+        context = _HOURS_A_DAY.sub(" ", tail) + " " + head[-15:]
         by_amount = "hour" if a < 3_000 else "day" if a < 40_000 else "month"
         if re.match(r"[^\d\n]{0,15}за\s*\d\d\s*(?:[а-я]+\s+)?смен", tail):
             period = "month"  # «100 000 тг за 15 смен», «от 270.000 тг. и выше за 15 рабочих смен»
+        elif _PER_SHIFT_TAIL.match(tail):
+            period = "day"
         elif _PER_HOUR.search(context) and not (re.search(r"почасов", context) and re.search(r"за смену", context)):
             period = "hour"  # но «12000 тг за смену (почасовая)» — за смену
         elif (re.search(r"день|дн\b|смен|сутк", context)
@@ -830,6 +860,8 @@ def parse_salary(text: str) -> tuple[int | None, int | None, str | None]:
             period = "day"
         elif _PER_MONTH.search(context):
             period = "month"
+        elif skipped and by_amount == "hour":
+            continue  # после «60 000 тг в неделю»: «на развозку выдаётся 500тг» — не ставка в час
         else:
             period = by_amount
         if period == "day" and max(a, b or a) >= _DAY_TOO_BIG and _in_limits("month", a, b):
@@ -1053,7 +1085,7 @@ def _clean_name(name: str) -> str | None:
     if quoted:
         name = quoted[1]
     name = _VERB_TAIL.sub("", name)
-    name = re.sub(r"[^\w\s&'’.,\-+()]", "", name).strip(" .,-")
+    name = re.sub(r"(?!(?<=\d)/\d)[^\w\s&'’.,\-+()]", "", name).strip(" .,-")  # «Minimarket 24/7»
     if not 2 <= len(name) <= 40 or _NOT_EMPLOYER.search(_lower(name)):
         return None
     if _lower(name) in _TITLE_NAMES:
@@ -1204,6 +1236,34 @@ def _is_title_name(name: str) -> bool:
 _CAPITALIZED = re.compile(r"(?<![^\W\d_])[A-ZА-ЯЁӘҒҚҢӨҰҮҺІ]")
 
 
+# Филиалы в ленте poiskraboty.kz названы как в реестре: «Филиал товарищества с ограниченной ответственностью ТАРЛАН
+# САРБАЗ в городе Костанай», «Астанинский филиал товарищества … Sweet City», «Филиал ТОО Alina Group в городе Атырау»,
+# «Кызылординский областной филиал акционерного общества Казпочта». Берём само название, без города
+_REGISTRY_PREFIX = re.compile(
+    r"(?i)^(?:(?:[а-яё-]+\s+){0,2}филиал\s+(?:тоо|ао|товариществ\w*\s+с ограниченной ответственностью|"
+    r"акционерн\w*\s+обществ\w*)|товариществ\w*\s+с ограниченной ответственностью)\s+")
+_REGISTRY_PLACE = re.compile(r"(?i)\s+(?:в\s+(?:городе\s|г\.)|по\s+[а-яё-]+\s+области|-\s).*$")
+# Название с переводом длиннее 40 знаков: ТОО «Access and Coating Group/Аксесс энд коатинг групп»
+_LONG_QUOTED = re.compile(r"«([^«»\n]{41,})»")
+
+
+def _employer_invites(text: str) -> str | None:
+    """«X приглашает на работу» и «X жұмысқа шақырады (город)» из ленты poiskraboty.kz."""
+    m = _EMPLOYER_INVITES.search(text)
+    if not m:
+        return None
+    name = m[1].strip()
+    if registry := _REGISTRY_PREFIX.match(name):
+        name = _REGISTRY_PLACE.sub("", name[registry.end():])
+    elif long := _LONG_QUOTED.search(name):
+        name = re.split(r"\s*[/(]", long[1])[0]
+    # «Юлия приглашает на работу» — это рекрутер, а не компания: одно русское слово без кавычек не берём;
+    # «Иван Иванович», «ИВАНОВ ИВАН ИВАНОВИЧ» — человек по имени-отчеству (рекрутер или ИП без «ИП»), тоже не берём
+    elif _LONE_WORD.match(name) or _bare_person(name):
+        return None
+    return _clean_name(name) if len(name) <= 40 else None
+
+
 def _employer_candidates(text: str):
     m = _EMPLOYER_LABEL.search(text)
     if m:
@@ -1214,11 +1274,7 @@ def _employer_candidates(text: str):
     if m and (name := _VERB_TAIL.sub("", m[2]).strip(" .,")) and not _NOT_EMPLOYER.search(_lower(name)) \
             and not _PLACE_NAME_START.match(name) and _lower(name) not in _TITLE_NAMES:
         yield name  # но не «в кафе Требуется повар», не «столовую БЦ» и не «бар В КОФЕЙНЮ»
-    m = _EMPLOYER_INVITES.search(text)
-    # «Юлия приглашает на работу» — это рекрутер, а не компания: одно русское слово без кавычек не берём;
-    # «Иван Иванович», «ИВАНОВ ИВАН ИВАНОВИЧ» — человек по имени-отчеству (рекрутер или ИП без «ИП»), тоже не берём
-    if m and not _LONE_WORD.match(m[1].strip()) and not _bare_person(m[1]):
-        yield _clean_name(m[1])
+    yield _employer_invites(text)
     yield _employer_check_header(text)  # последним: остальные правила точнее («Ресторан Bao» → «Bao»)
 
 
@@ -1238,7 +1294,7 @@ _PLACE_AFTER_QUOTE = re.compile(r"(?i)^\s*(?:трк|трц|тц|тд|бц|жк|�
 _MALL_NAME = re.compile(r"(?i)(?:\bmall|молл)$")
 # Кодовое слово или мессенджер по-казахски: «“СТУДЕНТ”-деп жаз» («напиши „СТУДЕНТ“»), «“WhatsApp” арқылы»
 _PROMO_AFTER_QUOTE = re.compile(r"^\W{0,3}(?:деп|арқылы)(?![а-яёәғқңөұүһі])")
-_LONE_WORD = re.compile(r"^[А-ЯЁ][а-яё]+$")
+_LONE_WORD = re.compile(r"^[А-ЯЁӘҒҚҢӨҰҮҺІ][а-яёәғқңөұүһі]+$")
 # В кавычках не заведение, а премия, акция, кнопка или кодовое слово: «Премия «Приведи друга»», «по программе
 # «Приведи друга»», «до кнопки «Записаться в офис»», «кодовое слово «Готов работать»» (разбор UX 14.12)
 _PROMO_BEFORE_QUOTE = re.compile(
@@ -1274,6 +1330,15 @@ _ADDRESS_LABEL = re.compile(
     r"(?im)^[^\w\n]*(?:адрес\w*|мекенжай\w*|место работы|локаци\w*)(?:[ \t][^:\n]{1,30})?[ \t]*[:.\-–—][ \t]*(.*)$"
 )
 _PIN_LINE = re.compile(r"(?m)^[ \t]*📍[ \t]*(.+)$")
+# Подпись без двоеточия, адрес строкой ниже: «📍 Мекенжай ⏎ Орал қаласы, Абай көшесі, 49», «📍 Адрес ⏎ г. Актобе,
+# ул. Санкибай батыра, 14/1», «📍 Адреса складов ⏎ 1. Алаш 23/1» (берём первый). «📌 Жұмыс орны» без 📍 — это
+# вакансия, «Адрес для собеседования» — не место работы
+_ADDRESS_HEADER = re.compile(
+    r"(?im)^(?:[^\w\n]*(?:адреса?|мекен[ \t-]?жай\w*|мест[оа][ \t]+работы)|"
+    r"[^\S\n]*📍[^\S\n]*(?:местоположение|локаци[ия]|филиалы?|жұмыс[ \t]+(?:орны|орындары)))"
+    r"(?:[ \t]+(?!для\b)[а-яё]+){0,3}[^\S\n]*\n[^\w№«\"(]*(?:\d{1,2}[.)][ \t]+|№[ \t]?\d+[ \t]*:[ \t]*)?([^\n]+)")
+# «Атырауская область / г. Атырау , Бейбарыс Даңғылы 506» (tengiz_vahta): область перед городом не нужна
+_REGION_PREFIX = re.compile(r"(?i)^[^\w\n]*[а-яё-]+ская область\s*[/,]\s*")
 # Подпись перед адресом в строке «📍 …»: «Место/Места работы:», «Место работы Ростовская 50», «Жұмыс орны:», «Город:»
 _INLINE_LABEL = re.compile(
     r"(?i)^(?:[^:\d\n]{0,25}?\b(?:мест[оа](?: работы)?|мекенжай\w*|район|локаци\w*|жұмыс орн\w*|город)\s*:|"
@@ -1286,7 +1351,7 @@ _NOT_PLACE = re.compile(
     r"кестес|уақыт"  # «Жұмыс кестесі 5/2», «жұмыс уақыты 2/2» — график по-казахски
 )
 _PLACE_WORD = re.compile(
-    r"(?i)\d|\bул\b|улиц|проспект|\bпр\b|переул|мкр|микрорайон|\b(?:жк|трц|трк|тц|тд|бц)\b|көше|даңғыл|район|берег|рынок|базар"
+    r"(?i)\d|\bул\b|улиц|проспект|\bпр\b|переул|мкр|микрорайон|шағынаудан|\b(?:жк|трц|трк|тц|тд|бц)\b|көше|даңғыл|район|берег|рынок|базар"
 )
 _CITY_NAMES = "|".join(name for name, _ in CITIES.values()) + "|нур-султан"
 # «г. Алматы», «г.КОСТАНАЙ», «Г Шымкент», «Город: Астана», «Алматы,»; по-казахски «Орал қаласы», «Астана қ.»
@@ -1317,11 +1382,13 @@ def detect_address(text: str) -> str | None:
     else:
         pins = (_INLINE_LABEL.sub("", p[1].strip()) for p in _PIN_LINE.finditer(text))
         line = next((p for p in pins if _PLACE_WORD.search(p) and not _NOT_PLACE.search(p)), "")
+        if not line and (m := _ADDRESS_HEADER.search(text)):
+            line = _REGION_PREFIX.sub("", m[1].strip())
     line = _ADDRESS_NOTE.sub("", re.split(r";|\s/\s", line)[0])
     line = re.sub(r"^[^\w«\"(]+", "", line).strip(" \t.,:")
     line = _CITY_SUFFIX.sub("", _CITY_PREFIX.sub("", line))
-    if line.startswith("(") and line.endswith(")"):
-        line = line[1:-1].strip()
+    if line.startswith("(") and (line.endswith(")") or ")" not in line):  # «(9мкр; Зачаган)»: хвост отрезан по «;»
+        line = line.strip("()").strip()
     # Лента poiskraboty: «Алматы, Медеуский район, г. Алматы, мкр. Атырау 159/8» — город ещё раз после района
     line = _CITY_PREFIX.sub("", _DISTRICT_PREFIX.sub("", line)).strip(" .,")
     if _NOT_PLACE.search(line) or not _PLACE_WORD.search(line) or (

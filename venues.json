@@ -2246,6 +2246,13 @@
   "v": 3,
   "checked_at": "2026-10-30T14:43:59+00:00"
  },
+ "aktau:акбазар": {
+  "name": "Акбазар",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
+ },
  "aktau:аккала молл": {
   "name": "Аккала Молл",
   "city": "aktau",
@@ -25938,6 +25945,15 @@
    "website"
   ]
  },
+ "almaty:med co мед ко": {
+  "name": "Med Co (Мед Ко)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00",
+  "instagram": "medco_company",
+  "source": "https://2gis.kz/almaty/firm/70000001049842917"
+ },
  "almaty:medcitykz": {
   "name": "MedCitykz",
   "city": "almaty",
@@ -27565,6 +27581,20 @@
   "checked_at": "2026-12-10T09:43:51+00:00",
   "instagram": "nikko.kz",
   "source": "https://hh.kz/employer/5249654"
+ },
+ "almaty:niyaz group": {
+  "name": "NIYAZ Group",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00",
+  "instagram": "niyazgroup.kz",
+  "website": "https://niyazgroup.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001045541357",
+  "avatar_checked_at": "2026-12-25T10:43:40+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:nk teck": {
   "name": "NK-teck",
@@ -33067,6 +33097,13 @@
   ],
   "avatar": "93189afffc9bb3d9.jpg",
   "avatar_source": "website"
+ },
+ "almaty:structure kz": {
+  "name": "Structure KZ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
  },
  "almaty:studio dent": {
   "name": "Studio dent",
@@ -50551,6 +50588,15 @@
   "avatar": "ab894d39885dd505.jpg",
   "avatar_source": "website"
  },
+ "almaty:пекарня три пирога": {
+  "name": "ИП Пекарня Три Пирога",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00",
+  "instagram": "tripiroga_almaty",
+  "source": "https://2gis.kz/almaty/firm/70000001047458849"
+ },
  "almaty:пельмень": {
   "name": "Пельмень",
   "city": "almaty",
@@ -52005,6 +52051,13 @@
   "v": 3,
   "checked_at": "2026-11-05T02:43:49+00:00"
  },
+ "almaty:рынок алматы": {
+  "name": "Рынок алматы",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
+ },
  "almaty:рысжанова ж т": {
   "name": "Рысжанова Ж. Т",
   "city": "almaty",
@@ -52238,6 +52291,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-04T05:44:16+00:00"
+ },
+ "almaty:самира": {
+  "name": "ИП Самира",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
  },
  "almaty:самрук химия": {
   "name": "САМРУК-ХИМИЯ",
@@ -58956,6 +59016,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-02T01:43:26+00:00"
+ },
+ "astana:anga triumph": {
+  "name": "Anga Triumph",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00",
+  "instagram": "anga_triumph",
+  "website": "http://anga.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001077822154",
+  "avatar_checked_at": "2026-12-25T10:43:40+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "astana:angels kz": {
   "name": "Angels.kz",
@@ -79643,6 +79717,13 @@
   "v": 3,
   "checked_at": "2026-12-16T06:42:57+00:00"
  },
+ "astana:дуйсенов куаныш": {
+  "name": "Дуйсенов Куаныш",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
+ },
  "astana:думан и б": {
   "name": "Думан и Б",
   "city": "astana",
@@ -80151,6 +80232,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:женская одежда": {
+  "name": "Женская одежда",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
  },
  "astana:женский молодежный отдел": {
   "name": "Женский молодежный отдел",
@@ -94096,6 +94184,20 @@
   "v": 3,
   "checked_at": "2026-11-18T10:44:18+00:00"
  },
+ "atyrau:гелиос": {
+  "name": "Гелиос",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00",
+  "instagram": "helios_kz",
+  "website": "https://helios.kz/",
+  "source": "https://2gis.kz/atyrau/firm/70000001035644226",
+  "avatar_checked_at": "2026-12-25T10:43:40+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "atyrau:глобал сервис": {
   "name": "Глобал Сервис",
   "city": "atyrau",
@@ -98436,6 +98538,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-18T10:43:40+00:00"
+ },
+ "karaganda:proстосервис": {
+  "name": "ProСТОсервис",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00",
+  "instagram": "prosto_service_krg",
+  "source": "https://2gis.kz/karaganda/firm/70000001061215091"
  },
  "karaganda:proцветай": {
   "name": "PROЦВЕТАЙ",
@@ -109298,6 +109409,13 @@
   "avatar": "0cd4ac76e5f5e54f.jpg",
   "avatar_source": "website"
  },
+ "kostanay:молочные продукты": {
+  "name": "Молочные продукты",
+  "city": "kostanay",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
+ },
  "kostanay:мохито кст": {
   "name": "Мохито КСТ",
   "city": "kostanay",
@@ -110684,6 +110802,13 @@
   "avatar": "bf1a15b50956f1a3.jpg",
   "avatar_source": "website"
  },
+ "kostanay:фьютчер5": {
+  "name": "Фьютчер5",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
+ },
  "kostanay:хабибуллина наталья васильевна": {
   "name": "ХАБИБУЛЛИНА НАТАЛЬЯ ВАСИЛЬЕВНА",
   "city": "kostanay",
@@ -111564,6 +111689,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kyzylorda:аман құрылыс kzo": {
+  "name": "Аман Құрылыс KZO",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
  },
  "kyzylorda:анар": {
   "name": "ИП Анар",
@@ -113289,6 +113421,13 @@
   ],
   "avatar": "cd6e83f0e494276b.jpg",
   "avatar_source": "telegram"
+ },
+ "pavlodar:kvant": {
+  "name": "KVANT",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
  },
  "pavlodar:lavash_no1": {
   "name": "Lavash_No1",
@@ -120614,6 +120753,15 @@
   "avatar": "d28ac459eb58f5f9.jpg",
   "avatar_source": "telegram"
  },
+ "semey:pepperoni": {
+  "name": "PEPPERONI",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00",
+  "instagram": "restaurant_pepperoni",
+  "source": "https://2gis.kz/semej/firm/70000001051429832"
+ },
  "semey:ploff center": {
   "name": "PLOFF CENTER",
   "city": "semey",
@@ -120702,6 +120850,13 @@
   "checked_at": "2026-11-05T15:45:29+00:00",
   "instagram": "extreme_rabbit_semey",
   "source": "https://2gis.kz/semej/firm/70000001077121151"
+ },
+ "semey:restoit рестоайти": {
+  "name": "RestoIT (РестоАйти)",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
  },
  "semey:rossko": {
   "name": "ROSSKO",
@@ -128845,6 +129000,13 @@
   "v": 3,
   "checked_at": "2026-12-06T20:41:36+00:00"
  },
+ "shymkent:мураз": {
+  "name": "МурАз",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
+ },
  "shymkent:мфо taj finance": {
   "name": "МФО TAJ FINANCE",
   "city": "shymkent",
@@ -131311,6 +131473,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T04:44:15+00:00"
+ },
+ "taraz:get target agency": {
+  "name": "Get Target Agency",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T10:43:39+00:00"
  },
  "taraz:gold company": {
   "name": "Gold Company",

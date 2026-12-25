@@ -5313,6 +5313,13 @@
   "instagram": "colibri_dk_aktobe",
   "source": "https://2gis.kz/aktobe/firm/70000001084404358"
  },
+ "aktobe:comfort sales": {
+  "name": "Comfort Sales",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
+ },
  "aktobe:common market corporation": {
   "name": "Common Market Corporation",
   "city": "aktobe",
@@ -6188,6 +6195,13 @@
   "v": 3,
   "checked_at": "2026-10-31T08:43:03+00:00"
  },
+ "aktobe:minimarket 24 7": {
+  "name": "Minimarket 24/7",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
+ },
  "aktobe:mkr plus": {
   "name": "MKR PLUS",
   "city": "aktobe",
@@ -6415,7 +6429,7 @@
   "instagram": "qmobilekz",
   "website": "https://qmobile.kz/",
   "source": "https://2gis.kz/aktobe/firm/70000001033149586",
-  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -6592,6 +6606,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T20:44:31+00:00"
+ },
+ "aktobe:sufra fast food": {
+  "name": "SUFRA FAST FOOD",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
  },
  "aktobe:sulpak": {
   "name": "Sulpak",
@@ -16568,6 +16589,22 @@
   "checked_at": "2026-11-05T08:45:21+00:00",
   "instagram": "dentalkorzina_kz",
   "source": "https://2gis.kz/almaty/firm/70000001081262259"
+ },
+ "almaty:desiderio": {
+  "name": "DESIDERIO",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00",
+  "instagram": "desiderio_interiors",
+  "website": "http://www.desiderio.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000786635",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "aee55e21e63cab01.jpg",
+  "avatar_source": "website"
  },
  "almaty:deus tour": {
   "name": "DEUS TOUR",
@@ -30209,6 +30246,13 @@
   "checked_at": "2026-12-07T11:44:59+00:00",
   "instagram": "renome_beautysalon",
   "source": "https://2gis.kz/almaty/firm/70000001032690020"
+ },
+ "almaty:rentalhouse": {
+  "name": "Rentalhouse",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
  },
  "almaty:repair": {
   "name": "Repair",
@@ -45745,7 +45789,7 @@
   "checked_at": "2026-12-04T03:42:20+00:00",
   "website": "http://kamerton.com.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001036215090",
-  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -46464,6 +46508,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T11:45:28+00:00"
+ },
+ "almaty:кх ераділ": {
+  "name": "КХ Ераділ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
  },
  "almaty:кх хан": {
   "name": "Кх Хан",
@@ -47527,7 +47578,7 @@
   "instagram": "toomasterkip",
   "website": "https://toomasterkip.com/",
   "source": "https://2gis.kz/almaty/firm/70000001030123635",
-  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -66493,6 +66544,13 @@
   "avatar": "5ea31544fab6a249.jpg",
   "avatar_source": "website"
  },
+ "astana:kod 8": {
+  "name": "KOD-8",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
+ },
  "astana:koktem": {
   "name": "Koktem",
   "city": "astana",
@@ -78254,6 +78312,22 @@
   "v": 3,
   "checked_at": "2026-11-11T17:48:33+00:00"
  },
+ "astana:гиппокра": {
+  "name": "Гиппокра",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00",
+  "instagram": "gippokrat.kz",
+  "website": "https://gippokrat.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018087427",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "bf3920847046e0e4.jpg",
+  "avatar_source": "website"
+ },
  "astana:гк sabyrzhan group": {
   "name": "ГК SABYRZHAN GROUP",
   "city": "astana",
@@ -88173,7 +88247,7 @@
   "instagram": "asia.park",
   "website": "https://nursultan.asiapark.kz/",
   "source": "https://sxodim.com/astana/place/asia-park",
-  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -90927,6 +91001,21 @@
   "instagram": "asip_astana_etnocafe",
   "source": "https://2gis.kz/astana/firm/70000001052590035"
  },
+ "atyrau:access and coating group": {
+  "name": "Access and Coating Group",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00",
+  "website": "https://access-coating.com/",
+  "source": "https://2gis.kz/atyrau/firm/70000001060034945",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "9f9bbe6c4de27de7.jpg",
+  "avatar_source": "website"
+ },
  "atyrau:adal clinic": {
   "name": "ADAL CLINIC",
   "city": "atyrau",
@@ -91014,6 +91103,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-12T16:42:47+00:00"
+ },
+ "atyrau:alina group": {
+  "name": "Alina Group",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00",
+  "instagram": "alinagroup.careers",
+  "website": "http://www.alina.kz/",
+  "source": "https://2gis.kz/atyrau/firm/70000001035839588",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "atyrau:altra tyres": {
   "name": "ALTRA TYRES",
@@ -94993,7 +95096,7 @@
   "checked_at": "2026-12-18T04:43:08+00:00",
   "website": "https://www.tengizchevroil.com/",
   "source": "https://2gis.kz/atyrau/firm/70000001035021329",
-  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -99532,7 +99635,7 @@
   "instagram": "gidroservis.kz",
   "website": "http://www.hydroservis.kz/",
   "source": "https://yandex.kz/maps/ru/org/gidro_servis_kz/1567740159/",
-  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -101031,6 +101134,22 @@
   "avatar_source": "website",
   "source": "https://2gis.kz/almaty/firm/9429940000797732"
  },
+ "karaganda:мегаполис казахстан": {
+  "name": "Мегаполис-Казахстан",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00",
+  "instagram": "megapoliskazakhstan",
+  "website": "http://tc-megapolis.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001039527423",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "05a19de17a3ff50e.jpg",
+  "avatar_source": "website"
+ },
  "karaganda:медицинский центр qarmed": {
   "name": "Медицинский центр QarMed",
   "city": "karaganda",
@@ -101472,6 +101591,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-27T07:46:33+00:00"
+ },
+ "karaganda:охранная организация vip": {
+  "name": "Охранная организация vip",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
  },
  "karaganda:охранная фирма барс астана 7": {
   "name": "Охранная фирма Барс- Астана 7",
@@ -104520,6 +104646,13 @@
   "instagram": "electroline_kokshetau",
   "source": "https://2gis.kz/kokshetau/firm/70000001034238987"
  },
+ "kokshetau:корасев а а": {
+  "name": "Корасев А.А.",
+  "city": "kokshetau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
+ },
  "kokshetau:лосось 1": {
   "name": "Лосось №1",
   "city": "kokshetau",
@@ -105392,6 +105525,13 @@
   ],
   "avatar": "9b64edf839ce14d9.jpg",
   "avatar_source": "website"
+ },
+ "kostanay:bud capital": {
+  "name": "ИП Bud Capital",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
  },
  "kostanay:business 360": {
   "name": "Business 360",
@@ -108728,6 +108868,15 @@
   "v": 3,
   "checked_at": "2026-11-16T20:44:15+00:00"
  },
+ "kostanay:новые технологии безопасности костанай": {
+  "name": "Новые Технологии Безопасности Костанай",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00",
+  "instagram": "toontbk",
+  "source": "https://2gis.kz/kostanaj/firm/70000001038357443"
+ },
  "kostanay:ноутбуксервис": {
   "name": "НоутбукСервис",
   "city": "kostanay",
@@ -109545,6 +109694,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kostanay:тарлан сарбаз": {
+  "name": "ТАРЛАН САРБАЗ",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
  },
  "kostanay:тарлан сервис": {
   "name": "Тарлан Сервис",
@@ -111717,6 +111873,13 @@
   ],
   "avatar": "a5a19f2a504aa89d.jpg",
   "avatar_source": "website"
+ },
+ "kz:kor kaz catering": {
+  "name": "KOR-KAZ Catering",
+  "city": "kz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
  },
  "kz:алатау гранд": {
   "name": "Алатау Гранд",
@@ -119858,6 +120021,15 @@
   "avatar": "d28ac459eb58f5f9.jpg",
   "avatar_source": "telegram"
  },
+ "semey:ploff center": {
+  "name": "PLOFF CENTER",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00",
+  "instagram": "center_ploff",
+  "source": "https://2gis.kz/semej/firm/70000001057544439"
+ },
  "semey:prima distribution": {
   "name": "Prima Distribution",
   "city": "semey",
@@ -124240,6 +124412,13 @@
   "v": 3,
   "checked_at": "2026-11-16T05:44:34+00:00"
  },
+ "shymkent:kaspi": {
+  "name": "Kaspi",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
+ },
  "shymkent:kaspi kz": {
   "name": "Kaspi.kz",
   "city": "shymkent",
@@ -126596,7 +126775,7 @@
   "instagram": "centercreditkz",
   "website": "https://www.bcc.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001116530644",
-  "avatar_checked_at": "2026-12-18T04:43:09+00:00",
+  "avatar_checked_at": "2026-12-25T05:44:18+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -128421,6 +128600,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T04:42:23+00:00"
+ },
+ "shymkent:сая": {
+  "name": "САЯ",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T05:44:17+00:00"
  },
  "shymkent:свс юг": {
   "name": "СВС-Юг",

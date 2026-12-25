@@ -6,7 +6,7 @@
 - Instagram: только через официальный API (Business Discovery), если задан секрет INSTAGRAM_TOKEN;
 - Telegram-канал заведения: аватар через Bot API нашим ботом;
 - сайт заведения: значок для телефонов (apple-touch-icon) или картинка превью (og:image), если robots.txt
-  не запрещает.
+  не запрещает. Пустые картинки и стандартные значки чужих платформ (default_icons/) не берём: буква лучше.
 Аватары лежат в ветке data в папке venues/. Сайт показывает аватар и ссылки, а картинка поста в канал
 рисует аватар на месте значка с буквой.
 """
@@ -19,6 +19,7 @@ import logging
 import re
 from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote, urljoin, urlparse
@@ -26,7 +27,7 @@ from urllib.robotparser import RobotFileParser
 
 import httpx
 from bs4 import BeautifulSoup
-from PIL import Image, ImageOps, UnidentifiedImageError
+from PIL import Image, ImageChops, ImageFilter, ImageOps, ImageStat, UnidentifiedImageError
 
 from vacante import tg
 from vacante.models import Vacancy
@@ -53,6 +54,13 @@ GRAPH = "https://graph.facebook.com/v23.0"
 INSTAGRAM_GRAPH = "https://graph.instagram.com/v23.0"
 USER_AGENT = "vacante.kz/1.0 (+https://vacante.kz)"
 MIN_AVATAR = 96  # меньше этого значок будет мутным
+# Перепад цвета в середине картинки, при котором на ней ещё что-то видно. Скачанные раньше аватары убираем
+# по более мягкому порогу: иначе картинка на самой границе удалялась бы и скачивалась заново каждый час.
+MIN_CONTRAST = 48
+MIN_CONTRAST_SAVED = 40
+# Значки, которые сайт получает от платформы (Satu, WordPress, Joomla, Wix, Vercel, Tapter, Zapis...), а не от
+# заведения, и заглушки вроде «нет фото». Новый значок достаточно положить в папку: уже скачанные копии уйдут сами.
+DEFAULT_ICONS = Path(__file__).parent / "default_icons"
 
 _HANDLE = re.compile(r"^[a-z0-9._]{1,30}$")
 _TG_HANDLE = re.compile(r"^[a-z][a-z0-9_]{3,31}$")
@@ -191,15 +199,74 @@ def write_queue(data_dir: Path, vacancies: list[Vacancy], now: datetime | None =
     return len(items)
 
 
+def _square(image: bytes) -> Image.Image:
+    """Квадрат 320×320 из любой картинки, прозрачность сохраняется."""
+    with Image.open(BytesIO(image)) as img:
+        return ImageOps.fit(ImageOps.exif_transpose(img).convert("RGBA"), (AVATAR_SIZE, AVATAR_SIZE), Image.LANCZOS)
+
+
+def _on(img: Image.Image, background: str) -> Image.Image:
+    return Image.alpha_composite(Image.new("RGBA", img.size, background), img).convert("RGB")
+
+
+def _background(img: Image.Image) -> str:
+    """Фон вместо прозрачности, на котором логотип виден: белый, а под светлый логотип чёрный.
+    Смотрим только на край рисунка: белый текст внутри цветной плашки виден на любом фоне."""
+    if img.getextrema()[3][0] == 255:
+        return "white"  # прозрачности нет, фон не виден
+    solid = img.getchannel("A").point(lambda a: 255 if a > 128 else 0)
+    edge = ImageChops.subtract(solid, solid.filter(ImageFilter.MinFilter(5)))
+    levels = img.convert("L").histogram(edge)
+    light, dark = sum(levels[200:]), sum(levels[:56])
+    return "black" if light > max(dark, sum(levels) * 0.2) else "white"
+
+
+@lru_cache(maxsize=1)
+def _default_icons() -> list[Image.Image]:
+    return [_thumb(_square(path.read_bytes())) for path in sorted(DEFAULT_ICONS.glob("*.png"))]
+
+
+def _thumb(img: Image.Image) -> Image.Image:
+    return img.convert("RGB").resize((32, 32), Image.BOX)
+
+
+def is_logo(image: bytes, min_contrast: int = MIN_CONTRAST) -> bool:
+    """Похожа ли картинка на логотип: не одноцветная и не стандартный значок чужой платформы."""
+    img = _square(image)
+    margin = AVATAR_SIZE // 10  # цветной квадрат с каймой по краю тоже пустой
+    middle = _on(img, _background(img)).crop((margin, margin, AVATAR_SIZE - margin, AVATAR_SIZE - margin))
+    if max(high - low for low, high in middle.resize((40, 40), Image.BOX).getextrema()) < min_contrast:
+        return False
+    # Один значок в разных размерах отличается меньше чем на 4 уровня из 255, другие логотипы на 6 и больше
+    thumbs = [_thumb(_on(img, background)) for background in ("white", "black")]
+    return not any(sum(ImageStat.Stat(ImageChops.difference(thumb, icon)).mean) / 3 < 4.5
+                   for thumb in thumbs for icon in _default_icons())
+
+
 def save_avatar(data_dir: Path, venue_key: str, image: bytes) -> str:
     """Квадратный JPEG 320×320 из любой картинки; возвращает имя файла в папке venues/."""
-    with Image.open(BytesIO(image)) as img:
-        img = ImageOps.exif_transpose(img).convert("RGB")
-        img = ImageOps.fit(img, (AVATAR_SIZE, AVATAR_SIZE), Image.LANCZOS)
-        name = avatar_file(venue_key)
-        (data_dir / AVATARS).mkdir(parents=True, exist_ok=True)
-        img.save(data_dir / AVATARS / name, "JPEG", quality=86, optimize=True)
+    img = _square(image)
+    name = avatar_file(venue_key)
+    (data_dir / AVATARS).mkdir(parents=True, exist_ok=True)
+    _on(img, _background(img)).save(data_dir / AVATARS / name, "JPEG", quality=86, optimize=True)
     return name
+
+
+def drop_bad_avatars(data_dir: Path, venues: dict[str, dict]) -> list[str]:
+    """Убирает скачанные с сайтов аватары, которые не похожи на логотип. Источник у таких заведений пробуем
+    сразу снова: на сайте мог найтись значок получше. Возвращает ключи заведений."""
+    dropped = []
+    for k, venue in venues.items():
+        if venue.get("avatar_source") != "website" or not venue.get("avatar"):
+            continue
+        path = data_dir / AVATARS / venue["avatar"]
+        if path.exists() and is_logo(path.read_bytes(), MIN_CONTRAST_SAVED):
+            continue
+        path.unlink(missing_ok=True)
+        for field in ("avatar", "avatar_source", "avatar_checked_at", "avatar_tried"):
+            venue.pop(field, None)
+        dropped.append(k)
+    return dropped
 
 
 def apply(data_dir: Path, results: list[dict], now: datetime | None = None) -> list[tuple[str, str]]:
@@ -253,9 +320,10 @@ def _read_queue(data_dir: Path) -> list[dict]:
 def fetch_avatars(data_dir: Path, sources: dict[str, AvatarSource], now: datetime | None = None,
                   limit: int = AVATARS_PER_RUN) -> list[tuple[str, str]]:
     """Скачивает аватары заведениям без аватара. sources: {"instagram" | "telegram" | "website": функция},
-    пробуются по порядку, первый найденный аватар побеждает."""
+    пробуются по порядку, первый найденный аватар побеждает. Перед этим убирает пустые и чужие значки."""
     now = now or datetime.now(timezone.utc)
     venues = load(data_dir)
+    dropped = drop_bad_avatars(data_dir, venues)
     retry_before = (now - AVATAR_RETRY).isoformat()
 
     def due(v: dict) -> bool:
@@ -298,6 +366,8 @@ def fetch_avatars(data_dir: Path, sources: dict[str, AvatarSource], now: datetim
                 venue.pop("avatar_checked_at")  # заведение ни при чём: попробуем, когда токен заработает
                 venue.pop("avatar_tried")
     save(data_dir, venues)
+    if dropped:
+        report.append(("убраны пустые и чужие значки", ", ".join(dropped)))
     return report + [(field, f"error: {message}") for field, message in broken.items()]
 
 
@@ -495,11 +565,11 @@ class WebsiteLogo:
         try:
             with Image.open(BytesIO(r.content)) as img:
                 w, h = img.size
+            if min(w, h) < MIN_AVATAR or square and not 0.8 <= w / h <= 1.25:
+                return None
+            return r.content if is_logo(r.content) else None
         except (UnidentifiedImageError, OSError):
             return None  # например, SVG: Pillow его не читает
-        if min(w, h) < MIN_AVATAR or square and not 0.8 <= w / h <= 1.25:
-            return None
-        return r.content
 
     def avatar(self, url: str) -> bytes | None:
         if not self._allowed(url):

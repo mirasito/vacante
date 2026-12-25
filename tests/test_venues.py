@@ -4,7 +4,7 @@ from io import BytesIO
 
 import httpx
 import pytest
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from vacante import autopost, card, venues
 from vacante.models import RawPost
@@ -21,10 +21,22 @@ def make(post_id: int, text: str, city: str = "almaty", hours_ago: int = 1):
                               NOW - timedelta(hours=hours_ago), city))
 
 
-def png(color: str = "orange", size: tuple[int, int] = (500, 400)) -> bytes:
+def encode(img: Image.Image, format: str = "PNG") -> bytes:
     out = BytesIO()
-    Image.new("RGB", size, color).save(out, "PNG")
+    img.save(out, format)
     return out.getvalue()
+
+
+def png(color: str = "orange", size: tuple[int, int] = (500, 400)) -> bytes:
+    """Логотип: цветной фон и тёмный знак посередине."""
+    img = Image.new("RGB", size, color)
+    draw_mark(img, "navy")
+    return encode(img)
+
+
+def draw_mark(img: Image.Image, color: str) -> None:
+    w, h = img.size
+    ImageDraw.Draw(img).rectangle((w * 0.4, h * 0.4, w * 0.6, h * 0.6), fill=color)
 
 
 def test_key_ignores_case_quotes_and_legal_form():
@@ -316,6 +328,66 @@ def test_website_logo_prefers_touch_icon_and_respects_robots():
         "https://shop.kz/touch.png": image(),
     }))
     assert closed.avatar("https://shop.kz/") is None
+
+
+@pytest.mark.parametrize("color", ["black", "white", "red"])
+def test_blank_picture_is_not_a_logo(color):
+    assert not venues.is_logo(encode(Image.new("RGB", (180, 180), color)))
+    framed = Image.new("RGB", (180, 180), "gray")  # кайма по краю пустую картинку логотипом не делает
+    framed.paste(color, (6, 6, 174, 174))
+    assert not venues.is_logo(encode(framed))
+
+
+@pytest.mark.parametrize("path", sorted(venues.DEFAULT_ICONS.glob("*.png")), ids=lambda p: p.stem)
+def test_default_icons_are_not_logos_at_any_size(path):
+    with Image.open(path) as icon:
+        for size in (96, 180, 512):
+            assert not venues.is_logo(encode(icon.convert("RGB").resize((size, size), Image.LANCZOS), "JPEG"))
+
+
+@pytest.mark.parametrize("ink, background", [("black", 255), ("darkblue", 255), ("red", 255), ("white", 0)])
+def test_transparent_logo_stays_visible(tmp_path, ink, background):
+    img = Image.new("RGBA", (200, 200), (0, 0, 0, 0))  # чёрный знак без фона раньше превращался в чёрный квадрат
+    draw_mark(img, ink)
+    assert venues.is_logo(encode(img))
+    name = venues.save_avatar(tmp_path, "almaty:v", encode(img))
+    with Image.open(tmp_path / "venues" / name) as saved:
+        assert all(abs(level - background) < 6 for level in saved.getpixel((10, 10)))
+
+
+def test_website_logo_skips_blank_and_default_icons():
+    with Image.open(venues.DEFAULT_ICONS / "satu.png") as icon:
+        satu = httpx.Response(200, content=encode(icon.resize((180, 180))), headers={"content-type": "image/png"})
+    blank = httpx.Response(200, content=encode(Image.new("RGB", (180, 180))), headers={"content-type": "image/png"})
+    head = '<link rel="apple-touch-icon" href="/touch.png"><meta property="og:image" content="/og.png">'
+    for bad in (satu, blank):
+        pages = {"https://follis.kz/": html(head), "https://follis.kz/touch.png": bad}
+        assert venues.WebsiteLogo(site(pages)).avatar("https://follis.kz/") is None
+        pages["https://follis.kz/og.png"] = image((400, 400))  # берём следующую картинку сайта
+        assert venues.WebsiteLogo(site(pages)).avatar("https://follis.kz/") == png(size=(400, 400))
+
+
+def test_bad_website_avatars_are_dropped_and_tried_again(tmp_path):
+    black = encode(Image.new("RGB", (320, 320)), "JPEG")
+    table = {}
+    for name, source, picture in [("blank", "website", black), ("good", "website", png()), ("branch", "website", png()),
+                                  ("fixed", "website", black), ("channel", "telegram", black),
+                                  ("manual", "manual", black)]:
+        k = f"almaty:{name}"
+        venues.save_avatar(tmp_path, k, picture)
+        table[k] = {"name": name, "status": "found", "website": f"https://{name}.kz/", "avatar": venues.avatar_file(k),
+                    "avatar_source": source, "avatar_checked_at": NOW.isoformat(), "avatar_tried": ["website"]}
+    venues.save(tmp_path, table)
+    website = {"https://fixed.kz/": png()}.get
+    report = venues.fetch_avatars(tmp_path, {"website": website}, NOW)
+    assert report == [("almaty:blank", "аватара нет: website: нет"), ("almaty:fixed", "аватар скачан (website)"),
+                      ("убраны пустые и чужие значки", "almaty:blank, almaty:fixed")]
+    after = venues.load(tmp_path)
+    assert "avatar" not in after["almaty:blank"] and "avatar_source" not in after["almaty:blank"]
+    assert not (tmp_path / "venues" / venues.avatar_file("almaty:blank")).exists()
+    # Одинаковый логотип у филиалов, аватар канала и картинка, поставленная вручную, остаются
+    assert {k for k, v in after.items() if v.get("avatar")} == set(table) - {"almaty:blank"}
+    assert venues.fetch_avatars(tmp_path, {"website": website}, NOW + timedelta(hours=1)) == []
 
 
 def test_initial_placeholder_skips_quotes_and_legal_form():

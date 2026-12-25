@@ -733,6 +733,15 @@
   "instagram": "ganami_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001103443831"
  },
+ "aktau:garden": {
+  "name": "Garden",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00",
+  "instagram": "cafe.garden.aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001061020502"
+ },
  "aktau:garden 3": {
   "name": "Garden 3",
   "city": "aktau",
@@ -2639,6 +2648,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "aktau:боденешка": {
+  "name": "Боденешка",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00",
+  "instagram": "bodeneshka",
+  "source": "https://2gis.kz/aktau/firm/70000001064527647"
  },
  "aktau:бота": {
   "name": "Бота",
@@ -5768,6 +5786,15 @@
   "checked_at": "2026-11-06T21:44:54+00:00",
   "instagram": "ideal.service_aktobe",
   "source": "https://2gis.kz/aktobe/firm/70000001110466948"
+ },
+ "aktobe:irada arzan": {
+  "name": "Irada arzan",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00",
+  "instagram": "irada_arzan_aktobe",
+  "source": "https://2gis.kz/aktobe/firm/70000001110011862"
  },
  "aktobe:istokpharm 2015": {
   "name": "IstokPharm 2015",
@@ -12906,6 +12933,15 @@
   "checked_at": "2026-11-03T06:44:20+00:00",
   "instagram": "auris_restobar_almaty",
   "source": "https://2gis.kz/almaty/firm/70000001109861034"
+ },
+ "almaty:auterra group": {
+  "name": "AUTERRA GROUP",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00",
+  "instagram": "auterra.group_",
+  "source": "https://2gis.kz/almaty/firm/70000001069043198"
  },
  "almaty:auto city ltd тоо": {
   "name": "Auto City LTD, ТОО",
@@ -71574,6 +71610,13 @@
   "v": 3,
   "checked_at": "2026-11-17T09:44:41+00:00"
  },
+ "astana:sana интегра сана интегра": {
+  "name": "Sana Интегра(Сана Интегра)",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00"
+ },
  "astana:sanalux": {
   "name": "SaNaLux",
   "city": "astana",
@@ -86148,6 +86191,15 @@
   "v": 3,
   "checked_at": "2026-11-04T00:43:58+00:00"
  },
+ "astana:сакские бани": {
+  "name": "Сакские бани",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00",
+  "instagram": "sakskayabanya_astana",
+  "source": "https://www.instagram.com/sakskayabanya_astana/"
+ },
  "astana:сактаганов касымхан киикбаевич": {
   "name": "САКТАГАНОВ КАСЫМХАН КИИКБАЕВИЧ",
   "city": "astana",
@@ -93977,6 +94029,15 @@
   "instagram": "dana_market_atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001117128961"
  },
+ "atyrau:данара fast food": {
+  "name": "Данара Fast Food",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00",
+  "instagram": "danara_chiken_erkinkala",
+  "source": "https://2gis.kz/atyrau/firm/70000001065555036"
+ },
  "atyrau:даньяров е д": {
   "name": "Даньяров Е.Д.",
   "city": "atyrau",
@@ -94873,6 +94934,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-12T06:44:11+00:00"
+ },
+ "atyrau:ренко проперти": {
+  "name": "Ренко Проперти",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00",
+  "instagram": "riverpalacehotel",
+  "website": "http://www.hotelriverpalace.com/",
+  "source": "https://2gis.kz/atyrau/firm/70000001034880760",
+  "avatar_checked_at": "2026-12-25T08:43:35+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "atyrau:риал capone": {
   "name": "Риал (CAPONE)",
@@ -105795,6 +105870,13 @@
   "avatar": "9b64edf839ce14d9.jpg",
   "avatar_source": "website"
  },
+ "kostanay:berkut market kst": {
+  "name": "BERKUT MARKET KST",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00"
+ },
  "kostanay:bud capital": {
   "name": "ИП Bud Capital",
   "city": "kostanay",
@@ -109862,6 +109944,13 @@
   "v": 3,
   "checked_at": "2026-12-01T13:46:28+00:00"
  },
+ "kostanay:стелл": {
+  "name": "СТЕЛЛ",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00"
+ },
  "kostanay:сто тарлан": {
   "name": "СТО Тарлан",
   "city": "kostanay",
@@ -110743,6 +110832,13 @@
   "instagram": "auto_house_kzo",
   "source": "https://2gis.kz/kyzylorda/firm/70000001101711600"
  },
+ "kyzylorda:baitaq stroy ltd": {
+  "name": "BAITAQ Stroy LTD",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00"
+ },
  "kyzylorda:baraka 1": {
   "name": "BARAKA №1",
   "city": "kyzylorda",
@@ -111590,6 +111686,21 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-09T13:44:22+00:00"
+ },
+ "kyzylorda:казпочта": {
+  "name": "Казпочта",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00",
+  "website": "https://post.kz/",
+  "source": "https://2gis.kz/kyzylorda/firm/70000001062457523",
+  "avatar_checked_at": "2026-12-25T08:43:35+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "fd47ebde9d54401b.jpg",
+  "avatar_source": "website"
  },
  "kyzylorda:казстроймонолит": {
   "name": "Казстроймонолит",
@@ -116300,6 +116411,13 @@
   ],
   "avatar": "7465f71d353e87e1.jpg",
   "avatar_source": "website"
+ },
+ "pavlodar:усолка": {
+  "name": "Усолка",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00"
  },
  "pavlodar:федорова е л": {
   "name": "Федорова Е.Л.",
@@ -124419,6 +124537,13 @@
   "instagram": "global_coffee_kz",
   "source": "https://2gis.kz/shymkent/firm/70000001063794293"
  },
+ "shymkent:global group": {
+  "name": "Global group",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00"
+ },
  "shymkent:global mnf": {
   "name": "GLOBAL MNF",
   "city": "shymkent",
@@ -125889,6 +126014,15 @@
   "v": 3,
   "checked_at": "2026-11-05T00:43:57+00:00"
  },
+ "shymkent:s doner": {
+  "name": "S doner",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00",
+  "instagram": "s__doner",
+  "source": "https://2gis.kz/shymkent/firm/70000001117243883"
+ },
  "shymkent:safia кондитерский дом safia coffee & bakery": {
   "name": "Safia Кондитерский дом (Safia Coffee & Bakery)",
   "city": "shymkent",
@@ -126976,6 +127110,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-25T04:47:57+00:00"
+ },
+ "shymkent:ансар food": {
+  "name": "АНСАР FOOD",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00",
+  "instagram": "ansarr_food",
+  "source": "https://2gis.kz/shymkent/firm/70000001119112351"
  },
  "shymkent:антикафе loft park": {
   "name": "АНТИКАФЕ LOFT PARK",
@@ -128604,6 +128747,13 @@
   "v": 3,
   "checked_at": "2026-12-18T10:43:40+00:00"
  },
+ "shymkent:низанов ботирбек": {
+  "name": "ИП НИЗАНОВ БОТИРБЕК",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00"
+ },
  "shymkent:никульшин": {
   "name": "НИКУЛЬШИН",
   "city": "shymkent",
@@ -128841,6 +128991,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-10T18:44:48+00:00"
+ },
+ "shymkent:рахметова з ю": {
+  "name": "ИП Рахметова З.Ю",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00"
  },
  "shymkent:раходжанов": {
   "name": "Раходжанов",
@@ -131967,6 +132124,13 @@
   "v": 3,
   "checked_at": "2026-12-14T09:44:15+00:00"
  },
+ "taraz:исмаилов т ю": {
+  "name": "ИП ИСМАИЛОВ Т.Ю",
+  "city": "taraz",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00"
+ },
  "taraz:казахстанская топливная компания": {
   "name": "Казахстанская топливная компания",
   "city": "taraz",
@@ -132011,6 +132175,20 @@
   "website": "https://kpp.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001055945094",
   "avatar_checked_at": "2026-12-21T21:42:13+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "taraz:казфосфат минеральные удобрения": {
+  "name": "КАЗФОСФАТ Минеральные удобрения",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T08:43:34+00:00",
+  "instagram": "kazphosphate",
+  "website": "http://kpp.kz/",
+  "source": "https://2gis.kz/taraz/firm/70000001055945094",
+  "avatar_checked_at": "2026-12-25T08:43:35+00:00",
   "avatar_tried": [
    "website"
   ]

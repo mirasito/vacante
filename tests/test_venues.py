@@ -390,6 +390,19 @@ def test_bad_website_avatars_are_dropped_and_tried_again(tmp_path):
     assert venues.fetch_avatars(tmp_path, {"website": website}, NOW + timedelta(hours=1)) == []
 
 
+def test_accepted_website_avatar_is_never_dropped_later(tmp_path):
+    # Иначе картинка на границе «пустой» удалялась бы и скачивалась заново при каждом запуске
+    for step in range(venues.MIN_CONTRAST - 4, venues.MIN_CONTRAST + 5):
+        img = Image.new("RGB", (180, 180), (100, 100, 100))
+        draw_mark(img, (100 + step,) * 3)
+        pages = {"https://v.kz/": html('<link rel="apple-touch-icon" href="/touch.png">'),
+                 "https://v.kz/touch.png": httpx.Response(200, content=encode(img), headers={"content-type": "image/png"})}
+        if picture := venues.WebsiteLogo(site(pages)).avatar("https://v.kz/"):
+            name = venues.save_avatar(tmp_path, "almaty:v", picture)
+            assert venues.is_logo((tmp_path / "venues" / name).read_bytes())
+    assert picture
+
+
 def test_initial_placeholder_skips_quotes_and_legal_form():
     assert initial('ТОО «Жеті Аспан»')[0] == "Ж"
     assert initial("dino fest")[0] == "D"

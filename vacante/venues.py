@@ -54,10 +54,7 @@ GRAPH = "https://graph.facebook.com/v23.0"
 INSTAGRAM_GRAPH = "https://graph.instagram.com/v23.0"
 USER_AGENT = "vacante.kz/1.0 (+https://vacante.kz)"
 MIN_AVATAR = 96  # меньше этого значок будет мутным
-# Перепад цвета в середине картинки, при котором на ней ещё что-то видно. Скачанные раньше аватары убираем
-# по более мягкому порогу: иначе картинка на самой границе удалялась бы и скачивалась заново каждый час.
-MIN_CONTRAST = 48
-MIN_CONTRAST_SAVED = 40
+MIN_CONTRAST = 40  # перепад цвета в середине картинки, при котором на ней ещё что-то видно
 # Значки, которые сайт получает от платформы (Satu, WordPress, Joomla, Wix, Vercel, Tapter, Zapis...), а не от
 # заведения, и заглушки вроде «нет фото». Новый значок достаточно положить в папку: уже скачанные копии уйдут сами.
 DEFAULT_ICONS = Path(__file__).parent / "default_icons"
@@ -230,12 +227,12 @@ def _thumb(img: Image.Image) -> Image.Image:
     return img.convert("RGB").resize((32, 32), Image.BOX)
 
 
-def is_logo(image: bytes, min_contrast: int = MIN_CONTRAST) -> bool:
+def is_logo(image: bytes) -> bool:
     """Похожа ли картинка на логотип: не одноцветная и не стандартный значок чужой платформы."""
     img = _square(image)
     margin = AVATAR_SIZE // 10  # цветной квадрат с каймой по краю тоже пустой
     middle = _on(img, _background(img)).crop((margin, margin, AVATAR_SIZE - margin, AVATAR_SIZE - margin))
-    if max(high - low for low, high in middle.resize((40, 40), Image.BOX).getextrema()) < min_contrast:
+    if max(high - low for low, high in middle.resize((40, 40), Image.BOX).getextrema()) < MIN_CONTRAST:
         return False
     # Один значок в разных размерах отличается меньше чем на 4 уровня из 255, другие логотипы на 6 и больше
     thumbs = [_thumb(_on(img, background)) for background in ("white", "black")]
@@ -243,12 +240,19 @@ def is_logo(image: bytes, min_contrast: int = MIN_CONTRAST) -> bool:
                    for thumb in thumbs for icon in _default_icons())
 
 
-def save_avatar(data_dir: Path, venue_key: str, image: bytes) -> str:
-    """Квадратный JPEG 320×320 из любой картинки; возвращает имя файла в папке venues/."""
+def avatar_jpeg(image: bytes) -> bytes:
+    """Квадратный JPEG 320×320 из любой картинки."""
     img = _square(image)
+    out = BytesIO()
+    _on(img, _background(img)).save(out, "JPEG", quality=86, optimize=True)
+    return out.getvalue()
+
+
+def save_avatar(data_dir: Path, venue_key: str, image: bytes) -> str:
+    """Сохраняет аватар из любой картинки; возвращает имя файла в папке venues/."""
     name = avatar_file(venue_key)
     (data_dir / AVATARS).mkdir(parents=True, exist_ok=True)
-    _on(img, _background(img)).save(data_dir / AVATARS / name, "JPEG", quality=86, optimize=True)
+    (data_dir / AVATARS / name).write_bytes(avatar_jpeg(image))
     return name
 
 
@@ -260,7 +264,7 @@ def drop_bad_avatars(data_dir: Path, venues: dict[str, dict]) -> list[str]:
         if venue.get("avatar_source") != "website" or not venue.get("avatar"):
             continue
         path = data_dir / AVATARS / venue["avatar"]
-        if path.exists() and is_logo(path.read_bytes(), MIN_CONTRAST_SAVED):
+        if path.exists() and is_logo(path.read_bytes()):
             continue
         path.unlink(missing_ok=True)
         for field in ("avatar", "avatar_source", "avatar_checked_at", "avatar_tried"):
@@ -567,7 +571,8 @@ class WebsiteLogo:
                 w, h = img.size
             if min(w, h) < MIN_AVATAR or square and not 0.8 <= w / h <= 1.25:
                 return None
-            return r.content if is_logo(r.content) else None
+            # Готовый аватар проверяем тоже: иначе drop_bad_avatars мог бы убирать его, а мы скачивать каждый час
+            return r.content if is_logo(r.content) and is_logo(avatar_jpeg(r.content)) else None
         except (UnidentifiedImageError, OSError):
             return None  # например, SVG: Pillow его не читает
 

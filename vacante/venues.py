@@ -18,6 +18,7 @@ import json
 import logging
 import re
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from io import BytesIO
@@ -55,6 +56,8 @@ INSTAGRAM_GRAPH = "https://graph.instagram.com/v23.0"
 USER_AGENT = "vacante.kz/1.0 (+https://vacante.kz)"
 MIN_AVATAR = 96  # меньше этого значок будет мутным
 MIN_CONTRAST = 40  # перепад цвета в середине картинки, при котором на ней ещё что-то видно
+# Один значок в разных размерах отличается меньше чем на 4 уровня из 255, другие логотипы на 6 и больше
+SAME_PICTURE = 4.5
 # Значки, которые сайт получает от платформы (Satu, WordPress, Joomla, Wix, Vercel, Tapter, Zapis...), а не от
 # заведения, и заглушки вроде «нет фото». Новый значок достаточно положить в папку: уже скачанные копии уйдут сами.
 DEFAULT_ICONS = Path(__file__).parent / "default_icons"
@@ -227,6 +230,11 @@ def _thumb(img: Image.Image) -> Image.Image:
     return img.convert("RGB").resize((32, 32), Image.BOX)
 
 
+def _difference(a: Image.Image, b: Image.Image) -> float:
+    """Насколько отличаются две картинки _thumb: от 0 до 255."""
+    return sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
+
+
 def is_logo(image: bytes) -> bool:
     """Похожа ли картинка на логотип: не одноцветная и не стандартный значок чужой платформы."""
     img = _square(image)
@@ -234,10 +242,8 @@ def is_logo(image: bytes) -> bool:
     middle = _on(img, _background(img)).crop((margin, margin, AVATAR_SIZE - margin, AVATAR_SIZE - margin))
     if max(high - low for low, high in middle.resize((40, 40), Image.BOX).getextrema()) < MIN_CONTRAST:
         return False
-    # Один значок в разных размерах отличается меньше чем на 4 уровня из 255, другие логотипы на 6 и больше
     thumbs = [_thumb(_on(img, background)) for background in ("white", "black")]
-    return not any(sum(ImageStat.Stat(ImageChops.difference(thumb, icon)).mean) / 3 < 4.5
-                   for thumb in thumbs for icon in _default_icons())
+    return not any(_difference(thumb, icon) < SAME_PICTURE for thumb in thumbs for icon in _default_icons())
 
 
 def avatar_jpeg(image: bytes) -> bytes:
@@ -271,6 +277,58 @@ def drop_bad_avatars(data_dir: Path, venues: dict[str, dict]) -> list[str]:
             venue.pop(field, None)
         dropped.append(k)
     return dropped
+
+
+def _lost_transparency(jpeg: bytes) -> bool:
+    """Похоже ли, что у сохранённого аватара прозрачный фон стал чёрным или зелёным. Так было до декабря 2026:
+    прозрачность отбрасывалась, а под ней чаще всего чёрный цвет или (71, 112, 76), его пишет сжатие PNG."""
+    with Image.open(BytesIO(jpeg)) as img:
+        corners = [img.convert("RGB").getpixel((x, y)) for x in (2, img.width - 3) for y in (2, img.height - 3)]
+    return any(sum(max(abs(a - b) for a, b in zip(corner, color)) < 8 for corner in corners) >= 2
+               for color in ((0, 0, 0), (71, 112, 76)))
+
+
+def _redrawn(jpeg: bytes, image: bytes) -> bytes | None:
+    """Аватар jpeg с правильным фоном, если image — тот же логотип с сайта и фон у него прозрачный."""
+    with Image.open(BytesIO(image)) as img:
+        flat = ImageOps.fit(ImageOps.exif_transpose(img).convert("RGB"), (AVATAR_SIZE, AVATAR_SIZE), Image.LANCZOS)
+    old, new = _thumb(_square(jpeg)), avatar_jpeg(image)
+    if _difference(old, _thumb(flat)) >= SAME_PICTURE:
+        return None  # на сайте уже другая картинка
+    return new if _difference(old, _thumb(_square(new))) >= 1.5 else None  # фон и правда чёрный
+
+
+def redraw_transparent(data_dir: Path, source: AvatarSource, workers: int = 16) -> list[tuple[str, str]]:
+    """Скачивает заново аватары сайтов, у которых потерялась прозрачность, и меняет в них только фон.
+    Не скачалось, на сайте другая картинка или фон настоящий: аватар остаётся прежним."""
+    venues = load(data_dir)
+    groups: dict[str, list[str]] = {}
+    for k, venue in venues.items():
+        if venue.get("avatar_source") == "website" and (old := avatar_bytes(data_dir, venue)) and _lost_transparency(old):
+            groups.setdefault(venue["website"], []).append(k)
+
+    def fetch(url: str) -> bytes | None:
+        try:
+            return source(url)
+        except (httpx.HTTPError, RuntimeError, OSError, ValueError) as exc:
+            log.info("заведения: %s: %s", url, tg.error_text(exc))
+            return None
+
+    with ThreadPoolExecutor(workers) as pool:  # сайты разные, на каждый по-прежнему один запрос за другим
+        images = dict(zip(groups, pool.map(fetch, groups)))
+    redrawn, kept, failed = [], [], []
+    for url, keys in groups.items():
+        for k in keys:
+            path = data_dir / AVATARS / venues[k]["avatar"]
+            if images[url] is None:
+                failed.append(k)
+            elif new := _redrawn(path.read_bytes(), images[url]):
+                path.write_bytes(new)
+                redrawn.append(k)
+            else:
+                kept.append(k)
+    return [(title, f"{len(keys)}: {', '.join(keys)}") for title, keys in (
+        ("фон исправлен", redrawn), ("оставлены как есть", kept), ("не скачались, оставлены прежние", failed)) if keys]
 
 
 def apply(data_dir: Path, results: list[dict], now: datetime | None = None) -> list[tuple[str, str]]:

@@ -403,6 +403,49 @@ def test_accepted_website_avatar_is_never_dropped_later(tmp_path):
     assert picture
 
 
+def test_redraw_fixes_only_lost_transparency(tmp_path):
+    def legacy(img: Image.Image) -> bytes:  # так аватары сохранялись раньше
+        return encode(img.convert("RGB").resize((320, 320), Image.LANCZOS), "JPEG")
+
+    clear = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
+    draw_mark(clear, "red")
+    green = Image.new("RGBA", (200, 200), (71, 112, 76, 0))
+    draw_mark(green, "red")
+    light = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
+    draw_mark(light, "white")
+    solid = Image.new("RGBA", (200, 200), "black")
+    draw_mark(solid, "red")
+    saved = {"clear": clear, "branch": clear, "green": green, "light": light, "solid": solid, "moved": clear,
+             "down": clear}
+    on_site = {"https://clear.kz/": clear, "https://green.kz/": green, "https://light.kz/": light,
+               "https://solid.kz/": solid, "https://moved.kz/": Image.open(BytesIO(png()))}
+    table = {}
+    for name, img in saved.items():
+        k = f"almaty:{name}"
+        venues.save_avatar(tmp_path, k, legacy(img))
+        table[k] = {"name": name, "avatar": venues.avatar_file(k), "avatar_source": "website",
+                    "website": f"https://{'clear' if name == 'branch' else name}.kz/"}
+    venues.save(tmp_path, table)
+    before = {k: venues.avatar_bytes(tmp_path, v) for k, v in table.items()}
+    asked = []
+
+    def source(url):
+        asked.append(url)
+        if url not in on_site:
+            raise httpx.ConnectTimeout("нет ответа")
+        return encode(on_site[url])
+
+    assert venues.redraw_transparent(tmp_path, source) == [
+        ("фон исправлен", "3: almaty:branch, almaty:clear, almaty:green"),
+        ("оставлены как есть", "3: almaty:light, almaty:moved, almaty:solid"),
+        ("не скачались, оставлены прежние", "1: almaty:down")]
+    assert sorted(asked) == sorted({v["website"] for v in table.values()})  # один сайт спрашиваем один раз
+    after = {k: venues.avatar_bytes(tmp_path, v) for k, v in table.items()}
+    assert {k for k in table if before[k] != after[k]} == {"almaty:branch", "almaty:clear", "almaty:green"}
+    with Image.open(BytesIO(after["almaty:green"])) as img:
+        assert min(img.getpixel((10, 10))) > 249 and img.getpixel((160, 160))[0] > 240
+
+
 def test_initial_placeholder_skips_quotes_and_legal_form():
     assert initial('ТОО «Жеті Аспан»')[0] == "Ж"
     assert initial("dino fest")[0] == "D"

@@ -2,6 +2,7 @@
 # а workflow записывает их в venues.json ветки data и скачивает аватары: из Instagram только через
 # официальный API (секрет INSTAGRAM_TOKEN), из Telegram-канала через Bot API, с сайта заведения его значок.
 # Пустой список [] просто докачивает аватары тем заведениям, у которых есть ссылки, а аватара нет.
+# Галочка redraw — вручную: у логотипов с сайтов, где прозрачный фон когда-то стал чёрным, фон исправляется.
 name: Заведения
 
 on:
@@ -11,6 +12,10 @@ on:
         description: 'JSON: [{"key": "almaty:dino fest", "status": "found | none | skip", "instagram": "...", "telegram": "...", "website": "https://...", "source": "..."}]'
         required: true
         default: "[]"
+      redraw:
+        description: Перекачать логотипы с сайтов, у которых прозрачный фон стал чёрным
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -47,6 +52,10 @@ jobs:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: python -m vacante venues apply --data-dir data
+
+      - name: Исправить фон старых аватаров
+        if: inputs.redraw
+        run: python -m vacante venues redraw --data-dir data
 
       # venues.json и venues/ пишет только этот workflow, поэтому rebase на свежие вакансии проходит без конфликтов
       - name: Сохранить

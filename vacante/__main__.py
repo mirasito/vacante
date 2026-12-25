@@ -70,9 +70,10 @@ def main() -> None:
     p_digest.add_argument("--base-url", default="https://vacante.kz")
 
     p_venues = sub.add_parser("venues", help="заведения: Instagram и аватары")
-    p_venues.add_argument("action", choices=["apply", "avatars", "set-avatar"],
+    p_venues.add_argument("action", choices=["apply", "avatars", "redraw", "set-avatar"],
                           help="apply: записать находки агента из VENUES_RESULTS и скачать аватары (Instagram по API, "
-                               "Telegram, сайт); avatars: только скачать аватары; set-avatar: поставить аватар вручную")
+                               "Telegram, сайт); avatars: только скачать аватары; redraw: вернуть прозрачный фон старым аватарам с сайтов; "
+                               "set-avatar: поставить аватар вручную")
     p_venues.add_argument("--data-dir", type=Path, default=Path("data"))
     p_venues.add_argument("--name", help="set-avatar: название заведения, как на сайте")
     p_venues.add_argument("--city", help="set-avatar: город, например almaty")
@@ -328,6 +329,10 @@ def run_venues(args: argparse.Namespace) -> None:
     if args.action == "set-avatar":
         key = venues.set_avatar(args.data_dir, args.name, args.city, args.image.read_bytes(), args.instagram)
         logging.info("заведения: аватар %s", key)
+        return
+    if args.action == "redraw":
+        with httpx.Client(timeout=20, follow_redirects=True) as client:
+            annotate(venues.redraw_transparent(args.data_dir, venues.WebsiteLogo(client).avatar), "Фон аватаров")
         return
     if args.action == "apply":
         try:

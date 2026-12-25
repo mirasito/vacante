@@ -7684,6 +7684,15 @@
   "v": 3,
   "checked_at": "2026-11-10T14:44:20+00:00"
  },
+ "aktobe:госпиталь феникс": {
+  "name": "Госпиталь Феникс",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T14:43:55+00:00",
+  "instagram": "klinika_fenix_aktobe",
+  "source": "https://2gis.kz/aktobe/firm/70000001033696968"
+ },
  "aktobe:гулдер": {
   "name": "Гулдер",
   "city": "aktobe",
@@ -31532,6 +31541,15 @@
   "v": 3,
   "checked_at": "2026-11-08T20:44:20+00:00"
  },
+ "almaty:satti logistics": {
+  "name": "Satti Logistics",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T14:43:55+00:00",
+  "instagram": "satti_logistics",
+  "source": "https://2gis.kz/almaty/firm/70000001091479033"
+ },
  "almaty:satu academy": {
   "name": "Satu Academy",
   "city": "almaty",
@@ -32654,6 +32672,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T15:43:43+00:00"
+ },
+ "almaty:spa sauna u irini": {
+  "name": "Spa - sauna u Irini",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T14:43:55+00:00"
  },
  "almaty:spa на аблай хана": {
   "name": "SPA НА АБЛАЙ ХАНА",
@@ -43483,6 +43508,19 @@
   ],
   "avatar": "983748b42fc2db9e.jpg",
   "avatar_source": "website"
+ },
+ "almaty:жилстройсервис": {
+  "name": "ИП ЖИЛСТРОЙСЕРВИС",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T14:43:55+00:00",
+  "website": "https://jilstroi-service-almaty.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001035003542",
+  "avatar_checked_at": "2026-12-25T14:43:56+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:жир": {
   "name": "ЖИР",
@@ -92742,6 +92780,15 @@
    "website"
   ]
  },
+ "atyrau:kg transport": {
+  "name": "KG Transport",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T14:43:55+00:00",
+  "instagram": "kgtransportkz",
+  "source": "https://2gis.kz/atyrau/firm/70000001115035447"
+ },
  "atyrau:kolgu limited колгу лимитед": {
   "name": "KOLGU LIMITED “Колгу Лимитед”",
   "city": "atyrau",
@@ -96758,6 +96805,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "karaganda:aura": {
+  "name": "AURA",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T14:43:55+00:00"
  },
  "karaganda:autocity karaganda": {
   "name": "AutoCity Karaganda",
@@ -112074,6 +112128,13 @@
   "avatar": "11c4f45cfbc38dbe.jpg",
   "avatar_source": "website"
  },
+ "kyzylorda:детский ясли сад зере жан": {
+  "name": "детский ясли-сад Зере Жан",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T14:43:55+00:00"
+ },
  "kyzylorda:дос инжиниринг": {
   "name": "Дос Инжиниринг",
   "city": "kyzylorda",
@@ -122661,6 +122722,13 @@
   "v": 3,
   "checked_at": "2026-12-04T13:44:57+00:00"
  },
+ "semey:нуршыгыс маркет": {
+  "name": "Нуршыгыс маркет",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T14:43:55+00:00"
+ },
  "semey:объединенная энергосервисная компания": {
   "name": "Объединённая ЭнергоСервисная Компания",
   "city": "semey",
@@ -126678,6 +126746,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-11T06:44:46+00:00"
+ },
+ "shymkent:satti logistics": {
+  "name": "Satti Logistics",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T14:43:55+00:00",
+  "instagram": "satti_logistics",
+  "source": "https://2gis.kz/shymkent/firm/70000001091476564"
  },
  "shymkent:satu consult": {
   "name": "Satu Consult",

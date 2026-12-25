@@ -8471,6 +8471,13 @@
   "instagram": "minimarket_hadisha",
   "source": "https://2gis.kz/aktobe/firm/70000001039328044"
  },
+ "aktobe:мир market": {
+  "name": "МИР market",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T17:41:50+00:00"
+ },
  "aktobe:мир телевизоров": {
   "name": "Мир телевизоров",
   "city": "aktobe",
@@ -12204,6 +12211,15 @@
   "v": 3,
   "checked_at": "2026-10-29T06:44:07+00:00"
  },
+ "almaty:ariana kids": {
+  "name": "Ariana Kids",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T17:41:50+00:00",
+  "instagram": "ariana_kids_almaty",
+  "source": "https://2gis.kz/almaty/firm/70000001034671623"
+ },
  "almaty:ariba": {
   "name": "ARIBA",
   "city": "almaty",
@@ -13332,7 +13348,7 @@
   "instagram": "avtovozy_axios",
   "website": "http://axioslogistic.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001080550080",
-  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
+  "avatar_checked_at": "2026-12-25T17:41:52+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -62614,7 +62630,7 @@
   "instagram": "diaverum.kz",
   "website": "https://www.diaverum.com/",
   "source": "https://2gis.kz/astana/firm/70000001091213892",
-  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
+  "avatar_checked_at": "2026-12-25T17:41:52+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -64745,6 +64761,13 @@
   "checked_at": "2026-11-03T06:44:20+00:00",
   "instagram": "guess.kazakhstan",
   "source": "https://2gis.kz/astana/firm/70000001027095682"
+ },
+ "astana:gulmira": {
+  "name": "Gulmira",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-25T17:41:50+00:00"
  },
  "astana:gulzhan": {
   "name": "gulzhan",
@@ -75635,7 +75658,7 @@
   "instagram": "avangardstone",
   "website": "http://avangardstone.kz/",
   "source": "https://2gis.kz/astana/firm/70000001069618266",
-  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
+  "avatar_checked_at": "2026-12-25T17:41:52+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -82751,7 +82774,7 @@
   "instagram": "nelly_dental",
   "website": "http://www.nellydental.kz/",
   "source": "https://2gis.kz/astana/firm/70000001062508343",
-  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
+  "avatar_checked_at": "2026-12-25T17:41:52+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -87575,7 +87598,7 @@
   "instagram": "polyplastic.kz",
   "website": "https://www.polyplastic.kz/",
   "source": "https://2gis.kz/astana/firm/70000001033559684",
-  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
+  "avatar_checked_at": "2026-12-25T17:41:52+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -100102,7 +100125,7 @@
   "instagram": "ayan_supermarket",
   "website": "https://ayan.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001023573470",
-  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
+  "avatar_checked_at": "2026-12-25T17:41:52+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -125964,7 +125987,7 @@
   "instagram": "medcomfort.kz",
   "website": "http://www.medcomfort.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001056584033",
-  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
+  "avatar_checked_at": "2026-12-25T17:41:52+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -130338,6 +130361,20 @@
   "instagram": "too_tk_bars",
   "source": "https://2gis.kz/shymkent/firm/70000001103152637"
  },
+ "shymkent:транстелеком": {
+  "name": "Транстелеком",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-25T17:41:50+00:00",
+  "instagram": "ttc_kz",
+  "website": "https://www.ttc.kz/",
+  "source": "https://2gis.kz/shymkent/firm/70000001026157407",
+  "avatar_checked_at": "2026-12-25T17:41:52+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "shymkent:тулебаева": {
   "name": "ТУЛЕБАЕВА",
   "city": "shymkent",
@@ -134015,7 +134052,7 @@
   "instagram": "kaztorltd.kz",
   "website": "https://www.kaztorltd.kz/",
   "source": "https://2gis.kz/turkestan/firm/70000001075594914",
-  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
+  "avatar_checked_at": "2026-12-25T17:41:52+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -141453,7 +141490,7 @@
   "instagram": "produktoff.kz",
   "website": "http://produktoff.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721392351",
-  "avatar_checked_at": "2026-12-18T16:42:58+00:00",
+  "avatar_checked_at": "2026-12-25T17:41:52+00:00",
   "avatar_tried": [
    "website"
   ]

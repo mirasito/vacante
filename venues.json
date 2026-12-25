@@ -50911,6 +50911,13 @@
   "v": 3,
   "checked_at": "2026-11-24T16:42:54+00:00"
  },
+ "almaty:пиволюбов": {
+  "name": "ПИВОЛЮБОВ",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T19:41:35+00:00"
+ },
  "almaty:пинтерест нэйл": {
   "name": "ПИНТЕРЕСТ НЭЙЛ",
   "city": "almaty",
@@ -131886,6 +131893,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-12T12:43:39+00:00"
+ },
+ "taraz:dana shop": {
+  "name": "Dana Shop",
+  "city": "taraz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-25T19:41:35+00:00"
  },
  "taraz:danone тм": {
   "name": "Danone, ТМ",

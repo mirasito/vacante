@@ -20,7 +20,7 @@ dev = ["pytest>=8.0", "numpy>=1.26"]  # numpy — для тестов говор
 include = ["vacante*"]
 
 [tool.setuptools.package-data]
-"vacante" = ["fonts/*"]
+"vacante" = ["fonts/*", "default_icons/*"]
 "vacante.site" = ["templates/*.html", "static/*", "static/fonts/*"]
 
 [tool.pytest.ini_options]

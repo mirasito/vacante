@@ -2737,6 +2737,15 @@
   "v": 3,
   "checked_at": "2026-11-19T06:44:05+00:00"
  },
+ "aktau:вагончик": {
+  "name": "Вагончик",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T12:42:39+00:00",
+  "instagram": "vagonchik_aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001028868799"
+ },
  "aktau:виктория": {
   "name": "Виктория",
   "city": "aktau",
@@ -48862,6 +48871,13 @@
   "v": 3,
   "checked_at": "2026-11-22T06:41:54+00:00"
  },
+ "almaty:мкр думан": {
+  "name": "мкр Думан",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-26T12:42:39+00:00"
+ },
  "almaty:мкхоум": {
   "name": "МКХоум",
   "city": "almaty",
@@ -75533,6 +75549,15 @@
   "v": 3,
   "checked_at": "2026-12-06T07:43:10+00:00"
  },
+ "astana:zeyn": {
+  "name": "ZEYN",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T12:42:39+00:00",
+  "instagram": "zeyn_astana",
+  "source": "https://2gis.kz/astana/firm/70000001114596393"
+ },
  "astana:zhak": {
   "name": "Zhak",
   "city": "astana",
@@ -86797,6 +86822,15 @@
   "checked_at": "2026-11-12T19:44:10+00:00",
   "instagram": "level_ladies_center",
   "source": "https://2gis.kz/astana/firm/70000001043603429"
+ },
+ "astana:салон красоты bota abdiramanova": {
+  "name": "Салон красоты Bota Abdiramanova",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T12:42:39+00:00",
+  "instagram": "bota.beautysalon_astana",
+  "source": "https://2gis.kz/astana/firm/70000001112942598"
  },
  "astana:салтанат": {
   "name": "САЛТАНАТ",
@@ -117989,6 +118023,20 @@
    "website"
   ]
  },
+ "petropavlovsk:centr petro": {
+  "name": "Centr Petro",
+  "city": "petropavlovsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T12:42:39+00:00",
+  "instagram": "centrpetro.kz",
+  "website": "http://centrpetro.kz/",
+  "source": "https://2gis.kz/petropavlovsk/firm/70000001040619473",
+  "avatar_checked_at": "2026-12-26T12:42:40+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "petropavlovsk:cherezova tatyana": {
   "name": "Cherezova Tatyana",
   "city": "petropavlovsk",
@@ -128451,6 +128499,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-13T06:42:06+00:00"
+ },
+ "shymkent:береке ифтар": {
+  "name": "Береке-Ифтар",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T12:42:39+00:00",
+  "instagram": "bereke_iftar_turan",
+  "source": "https://2gis.kz/shymkent/firm/70000001102846484"
  },
  "shymkent:берен": {
   "name": "БЕРЕН",

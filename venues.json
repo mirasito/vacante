@@ -37739,6 +37739,24 @@
   "v": 3,
   "checked_at": "2026-11-25T09:43:03+00:00"
  },
+ "almaty:азуми": {
+  "name": "Азуми",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T08:42:23+00:00",
+  "instagram": "azumi_international",
+  "telegram": "azumistaff_kz",
+  "website": "https://azumi-staff.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001098700673",
+  "avatar_checked_at": "2026-12-26T08:42:23+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "b57766c7a0ab34b5.jpg",
+  "avatar_source": "telegram"
+ },
  "almaty:азур хоум": {
   "name": "АЗУР ХОУМ",
   "city": "almaty",
@@ -67382,7 +67400,7 @@
   "instagram": "lanzhou_astana",
   "website": "http://lanzhou.kz/",
   "source": "https://2gis.kz/astana/firm/70000001087702459",
-  "avatar_checked_at": "2026-12-19T07:42:56+00:00",
+  "avatar_checked_at": "2026-12-26T08:42:23+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -77418,6 +77436,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-24T09:44:12+00:00"
+ },
+ "astana:астықжан": {
+  "name": "Астықжан",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T08:42:23+00:00"
  },
  "astana:асхана": {
   "name": "Асхана",
@@ -141457,6 +141482,13 @@
   "checked_at": "2026-10-30T12:44:25+00:00",
   "instagram": "newyorkeronline",
   "source": "https://2gis.kz/pavlodar/firm/70000001059331894"
+ },
+ "ust-kamenogorsk:о железнодорожном транспорте": {
+  "name": "О железнодорожном транспорте",
+  "city": "ust-kamenogorsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-26T08:42:23+00:00"
  },
  "ust-kamenogorsk:объединенная энергосервисная компания": {
   "name": "Объединённая ЭнергоСервисная Компания",

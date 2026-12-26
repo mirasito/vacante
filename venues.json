@@ -656,6 +656,15 @@
   "avatar": "17db3dbfebe101a9.jpg",
   "avatar_source": "website"
  },
+ "aktau:fiesta 7 26": {
+  "name": "Fiesta(7:26)",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T09:42:41+00:00",
+  "instagram": "fiesta.aqtau",
+  "source": "https://2gis.kz/aktau/firm/70000001103431522"
+ },
  "aktau:fircaspian": {
   "name": "FIRCaspian",
   "city": "aktau",
@@ -3495,6 +3504,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-22T12:43:53+00:00"
+ },
+ "aktau:майда тапчаны": {
+  "name": "Майда Тапчаны",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T09:42:41+00:00",
+  "instagram": "maida.aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001055774238"
  },
  "aktau:максим": {
   "name": "Максим",
@@ -38792,6 +38810,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:алтын адам": {
+  "name": "Алтын Адам",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T09:42:41+00:00",
+  "instagram": "altyn_adam.1",
+  "source": "https://2gis.kz/almaty/firm/9429940000913816"
  },
  "almaty:алтын алма": {
   "name": "Алтын Алма",
@@ -82164,7 +82191,7 @@
   "instagram": "tamaqtime.kz",
   "website": "http://tamaqtime.kz/",
   "source": "https://2gis.kz/astana/firm/70000001119286920",
-  "avatar_checked_at": "2026-12-19T08:43:54+00:00",
+  "avatar_checked_at": "2026-12-26T09:42:42+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -93305,6 +93332,13 @@
   "checked_at": "2026-12-02T23:45:54+00:00",
   "instagram": "ohana_atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001045470390"
+ },
+ "atyrau:orda services": {
+  "name": "Orda Services",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T09:42:41+00:00"
  },
  "atyrau:osstem implant": {
   "name": "Osstem Implant",
@@ -114447,6 +114481,22 @@
   "avatar": "6d25cb52bd4742b9.jpg",
   "avatar_source": "website"
  },
+ "pavlodar:salon galia": {
+  "name": "salon Galia",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T09:42:41+00:00",
+  "instagram": "salon_galia",
+  "website": "http://taplink.cc/salongalia",
+  "source": "https://2gis.kz/pavlodar/firm/70000001035291079",
+  "avatar_checked_at": "2026-12-26T09:42:42+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "c54970779fbe4424.jpg",
+  "avatar_source": "website"
+ },
  "pavlodar:sameri logistic": {
   "name": "SaMeRi Logistic",
   "city": "pavlodar",
@@ -116647,7 +116697,7 @@
   "checked_at": "2026-12-19T08:43:52+00:00",
   "website": "https://kdr.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018661796",
-  "avatar_checked_at": "2026-12-19T08:43:54+00:00",
+  "avatar_checked_at": "2026-12-26T09:42:42+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -128512,6 +128562,20 @@
   "v": 3,
   "checked_at": "2026-11-02T05:43:53+00:00"
  },
+ "shymkent:гелиос": {
+  "name": "Гелиос",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T09:42:41+00:00",
+  "instagram": "helios_kz",
+  "website": "http://www.helios.kz/",
+  "source": "https://2gis.kz/shymkent/firm/70000001112744951",
+  "avatar_checked_at": "2026-12-26T09:42:42+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "shymkent:генерал стафф": {
   "name": "ГЕНЕРАЛ-СТАФФ",
   "city": "shymkent",
@@ -137113,12 +137177,26 @@
   "v": 3,
   "checked_at": "2026-11-02T02:43:14+00:00"
  },
+ "uralsk:және тәжірибесі жоқ": {
+  "name": "ЖӘНЕ ТӘЖІРИБЕСІ ЖОҚ",
+  "city": "uralsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-26T09:42:41+00:00"
+ },
  "uralsk:жәңгір хан": {
   "name": "Жәңгір хан",
   "city": "uralsk",
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T01:44:25+00:00"
+ },
+ "uralsk:заказов wildberries": {
+  "name": "ЗАКАЗОВ WILDBERRIES",
+  "city": "uralsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-26T09:42:41+00:00"
  },
  "uralsk:западно казахстанский областной молочный комбинат береке": {
   "name": "Западно-Казахстанский областной молочный комбинат - БЕРЕКЕ",

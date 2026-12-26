@@ -100,14 +100,14 @@ def test_post_has_one_apply_button_even_when_original_post_has_contacts():
     # В посте есть WhatsApp и телефон, но под вакансией одна кнопка отклика: она ведёт в приложение, где человек
     # делает профиль и пишет работодателю в WhatsApp со ссылкой на него. Прямых кнопок мимо приложения нет
     v = replace(make(14, "Кафе «Зерно» ищет бариста"), contact=["whatsapp", "phone"])
-    for day in (2, 10):
+    for day in (2, 24):
         assert autopost.make_post(v, "https://vacante.kz", now=datetime(2026, 12, day, 6, tzinfo=timezone.utc)).buttons == [
             ("✉️ Откликнуться", "https://t.me/vacantekz_bot?startapp=stg_a_almaty_chan-14"),
             ("👆 Подробнее", "https://vacante.kz/v/chan-14/" + UTM_POST + "almaty")]
 
 
 def test_week_of_direct_buttons_in_almaty_channel_with_astana_to_compare():
-    # 03.12–09.12 под постом канала Алматы с контактами — WhatsApp и звонок через сервер и «С профилем», метка tgt;
+    # 03.12–23.12 под постом канала Алматы с контактами — WhatsApp и звонок через сервер и «С профилем», метка tgt;
     # Астана в эту неделю с одной кнопкой, но своей меткой tgc. Остальные города как раньше
     week = datetime(2026, 12, 3, 4, tzinfo=timezone.utc)  # 09:00 в Алматы
     v = replace(make(14, "Кафе «Зерно» ищет бариста"), contact=["whatsapp", "phone"])
@@ -126,9 +126,10 @@ def test_week_of_direct_buttons_in_almaty_channel_with_astana_to_compare():
     shymkent = replace(make(18, "Кафе «Зерно» ищет бариста", city="shymkent"), contact=["whatsapp"])
     assert autopost.make_post(shymkent, "https://vacante.kz", now=week).buttons[0] == (
         "✉️ Откликнуться", "https://t.me/vacantekz_bot?startapp=stg_a_shymkent_chan-18")
-    # Последний день теста — 09.12 по Алматы, 10.12 уже как раньше
-    assert autopost.trial_label("almaty", datetime(2026, 12, 9, 18, 59, tzinfo=timezone.utc)) == "tgt"
-    assert autopost.trial_label("almaty", datetime(2026, 12, 9, 19, 0, tzinfo=timezone.utc)) is None
+    # Тест продлён: последний день — 23.12 по Алматы, 24.12 уже как раньше
+    assert autopost.trial_label("almaty", datetime(2026, 12, 9, 19, 0, tzinfo=timezone.utc)) == "tgt"
+    assert autopost.trial_label("almaty", datetime(2026, 12, 23, 18, 59, tzinfo=timezone.utc)) == "tgt"
+    assert autopost.trial_label("almaty", datetime(2026, 12, 23, 19, 0, tzinfo=timezone.utc)) is None
     assert autopost.trial_label("almaty", datetime(2026, 12, 2, 18, 59, tzinfo=timezone.utc)) is None
 
 

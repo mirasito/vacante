@@ -27338,7 +27338,7 @@
   "instagram": "mycar_kz",
   "website": "http://mycar.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001071478998",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -33897,10 +33897,12 @@
   "instagram": "technosector_kz",
   "website": "https://www.technosector.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001019577023",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
-  ]
+  ],
+  "avatar": "096b0ecfb73c2ee6.jpg",
+  "avatar_source": "website"
  },
  "almaty:technodom": {
   "name": "Technodom",
@@ -47480,7 +47482,7 @@
   "checked_at": "2026-11-14T09:42:46+00:00",
   "website": "https://loftpark.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001119072622",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -61834,7 +61836,7 @@
   "instagram": "centralsupply.kz",
   "website": "https://centralsupply.kz/",
   "source": "https://2gis.kz/astana/firm/70000001110868203",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -62952,7 +62954,7 @@
   "instagram": "dodopizza_astana",
   "website": "https://dodopizza.kz/",
   "source": "https://www.instagram.com/dodopizza_astana/",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -64172,7 +64174,7 @@
   "instagram": "galamat.astana",
   "website": "http://galamat.kz/",
   "source": "https://2gis.kz/astana/firm/70000001101165265",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -67457,7 +67459,7 @@
   "instagram": "lanzhou_astana",
   "website": "https://lanzhou.kz/",
   "source": "https://2gis.kz/astana/firm/70000001104987225",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -73218,7 +73220,7 @@
   "instagram": "stool.kz.astana",
   "website": "https://stool.kz/",
   "source": "https://2gis.kz/astana/firm/70000001054703097",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -76348,6 +76350,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T14:44:20+00:00"
+ },
+ "astana:айтбаев": {
+  "name": "Айтбаев",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-26T13:42:30+00:00"
  },
  "astana:айтжанов": {
   "name": "Айтжанов",
@@ -92849,6 +92858,15 @@
   "instagram": "haiat_atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001095162774"
  },
+ "atyrau:halal bites": {
+  "name": "HALAL BITES",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T13:42:30+00:00",
+  "instagram": "halal_bites_atyrau",
+  "source": "https://2gis.kz/atyrau/firm/70000001113060073"
+ },
  "atyrau:haridus харидус": {
   "name": "Haridus (Харидус)",
   "city": "atyrau",
@@ -93163,7 +93181,7 @@
   "checked_at": "2026-12-05T11:43:35+00:00",
   "website": "https://loftpark.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001099943243",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -96530,7 +96548,7 @@
   "instagram": "shashlikoff_atyrau",
   "website": "http://atyrau.shashlikoff.com/",
   "source": "https://2gis.kz/atyrau/firm/70000001041137385",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -101280,7 +101298,7 @@
   "instagram": "zhem.kz",
   "website": "http://zhem.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001022393601",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -104802,7 +104820,7 @@
   "instagram": "kcell.kz",
   "website": "https://www.kcell.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001033792530",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -108122,7 +108140,7 @@
   "instagram": "avtovybor_kst",
   "website": "https://avtovybor.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001035635790",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113626,6 +113644,19 @@
   "v": 3,
   "checked_at": "2026-12-03T13:44:56+00:00"
  },
+ "pavlodar:defacto retail store kz": {
+  "name": "Defacto Retail Store Kz",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T13:42:30+00:00",
+  "website": "https://www.defacto.com/ru-kz",
+  "source": "https://2gis.kz/pavlodar/firm/70000001020223605",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "pavlodar:delivery fast": {
   "name": "Delivery Fast",
   "city": "pavlodar",
@@ -115061,7 +115092,7 @@
   "instagram": "greenwich.kz",
   "website": "https://www.greenwich-pvl.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018646667",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -116504,7 +116535,7 @@
   "instagram": "pmz_damak",
   "website": "http://damak.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001023999037",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -130206,7 +130237,7 @@
   "instagram": "proservis.shymkent",
   "website": "http://pross.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001026013728",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -133325,7 +133356,7 @@
   "checked_at": "2026-12-19T12:43:41+00:00",
   "website": "https://senim.org/",
   "source": "https://2gis.kz/taraz/firm/70000001089020039",
-  "avatar_checked_at": "2026-12-19T12:43:42+00:00",
+  "avatar_checked_at": "2026-12-26T13:42:31+00:00",
   "avatar_tried": [
    "website"
   ]

@@ -9095,6 +9095,15 @@
   "avatar": "6c2450691701359a.jpg",
   "avatar_source": "website"
  },
+ "aktobe:тд далида": {
+  "name": "ТД далида",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T15:41:32+00:00",
+  "instagram": "dalidacenter_aktobe",
+  "source": "https://www.instagram.com/dalidacenter_aktobe/"
+ },
  "aktobe:тд мерей": {
   "name": "ТД Мерей",
   "city": "aktobe",
@@ -11021,7 +11030,7 @@
   "instagram": "alidarservice",
   "telegram": "alidarservice",
   "source": "https://2gis.kz/almaty/firm/70000001118459437",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "telegram"
   ]
@@ -20506,6 +20515,13 @@
   "v": 3,
   "checked_at": "2026-11-23T07:43:42+00:00"
  },
+ "almaty:great wood": {
+  "name": "Great Wood",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T15:41:32+00:00"
+ },
  "almaty:green": {
   "name": "ИП Green",
   "city": "almaty",
@@ -28956,7 +28972,7 @@
   "instagram": "pcagroup.kz",
   "website": "http://www.pcagroup.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940001010624",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -29244,7 +29260,7 @@
   "instagram": "spaplatinum_corona",
   "website": "http://new.platinum-corona.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110581207",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -30271,7 +30287,7 @@
   "instagram": "rai_company",
   "website": "http://rai-company.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001035551354",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -34578,7 +34594,7 @@
   "instagram": "top.kz",
   "website": "https://top.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001021055352",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -49057,7 +49073,7 @@
   "checked_at": "2026-11-07T11:45:05+00:00",
   "website": "http://www.montazhproekt.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000798229",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -50199,7 +50215,7 @@
   "checked_at": "2026-12-19T14:42:39+00:00",
   "website": "https://ozon.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001081652990",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -61766,7 +61782,7 @@
   "instagram": "caviarhouse.kz",
   "website": "http://caviarhouse.kz/",
   "source": "https://2gis.kz/astana/firm/70000001025428203",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -78904,6 +78920,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-18T08:44:34+00:00"
+ },
+ "astana:ганатаускайте магдалина ионасовна": {
+  "name": "ИП Ганатаускайте Магдалина Ионасовна",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-26T15:41:32+00:00"
  },
  "astana:гарант авто сити": {
   "name": "Гарант Авто Сити",
@@ -104905,7 +104928,7 @@
   "instagram": "mechta.kz",
   "website": "https://mechta.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001034028148",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -116562,7 +116585,7 @@
   "checked_at": "2026-10-31T11:43:29+00:00",
   "website": "https://pavlodarenergo.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018658154",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -122248,11 +122271,13 @@
   "telegram": "blin_coffee",
   "website": "https://blin-coffee.kz/",
   "source": "https://2gis.kz/semej/firm/70000001054630421",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "telegram",
    "website"
-  ]
+  ],
+  "avatar": "931bcbb0c8abb1b3.jpg",
+  "avatar_source": "website"
  },
  "semey:бм трейд": {
   "name": "БМ Трейд",
@@ -139635,7 +139660,7 @@
   "instagram": "mechta.kz",
   "website": "https://www.mechta.kz/",
   "source": "https://www.instagram.com/mechta.kz/",
-  "avatar_checked_at": "2026-12-19T14:42:39+00:00",
+  "avatar_checked_at": "2026-12-26T15:41:33+00:00",
   "avatar_tried": [
    "website"
   ]

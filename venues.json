@@ -21028,7 +21028,7 @@
   "instagram": "hellagood_taxi",
   "website": "https://hellagood.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001043707108",
-  "avatar_checked_at": "2026-12-19T15:42:33+00:00",
+  "avatar_checked_at": "2026-12-26T16:42:44+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -33503,6 +33503,15 @@
   "v": 3,
   "checked_at": "2026-11-13T01:44:50+00:00"
  },
+ "almaty:sweet day": {
+  "name": "Sweet Day",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T16:42:43+00:00",
+  "instagram": "sweet_dayy__",
+  "source": "https://2gis.kz/almaty/firm/70000001118761809"
+ },
  "almaty:swiss factoring": {
   "name": "Swiss Factoring",
   "city": "almaty",
@@ -40439,7 +40448,7 @@
   "instagram": "spaplatinum_corona",
   "website": "http://new.platinum-corona.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110581207",
-  "avatar_checked_at": "2026-12-19T15:42:33+00:00",
+  "avatar_checked_at": "2026-12-26T16:42:44+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -73805,7 +73814,7 @@
   "instagram": "teploheat_too",
   "website": "http://teploheat.kz/",
   "source": "https://2gis.kz/astana/firm/70000001054305561",
-  "avatar_checked_at": "2026-12-19T15:42:33+00:00",
+  "avatar_checked_at": "2026-12-26T16:42:44+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -92748,6 +92757,15 @@
   ],
   "avatar": "c59bc9b27cc36e5c.jpg",
   "avatar_source": "telegram"
+ },
+ "atyrau:fprime": {
+  "name": "FPrime",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T16:42:43+00:00",
+  "instagram": "spacex_atyrau",
+  "source": "https://2gis.kz/atyrau/firm/70000001098162412"
  },
  "atyrau:fssa": {
   "name": "FSSA",
@@ -117686,7 +117704,7 @@
   "instagram": "lyceum.8",
   "website": "http://www.lizey8.edu.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018651556",
-  "avatar_checked_at": "2026-12-19T15:42:33+00:00",
+  "avatar_checked_at": "2026-12-26T16:42:44+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -136769,6 +136787,13 @@
    "website"
   ]
  },
+ "uralsk:аль бейт": {
+  "name": "АЛЬ-БЕЙТ",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T16:42:43+00:00"
+ },
  "uralsk:альтернатива": {
   "name": "Альтернатива",
   "city": "uralsk",
@@ -138236,6 +138261,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "uralsk:суши маки": {
+  "name": "СУШИ МАКИ",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T16:42:43+00:00",
+  "instagram": "sushi_maki_uralsk",
+  "source": "https://2gis.kz/uralsk/firm/70000001044941858"
  },
  "uralsk:табер трейд кз сеть магазинов подружка": {
   "name": "ТАБЕР ТРЕЙД КЗ (сеть магазинов Подружка)",

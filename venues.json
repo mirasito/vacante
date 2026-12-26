@@ -11164,7 +11164,7 @@
   "instagram": "almaclean.kz",
   "website": "http://almaclean.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001053490464",
-  "avatar_checked_at": "2026-12-19T17:42:47+00:00",
+  "avatar_checked_at": "2026-12-26T17:42:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -15931,6 +15931,15 @@
    "website"
   ]
  },
+ "almaty:comabooks": {
+  "name": "comabooks",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T17:42:56+00:00",
+  "instagram": "comabooks",
+  "source": "https://www.instagram.com/comabooks/"
+ },
  "almaty:comfort plus": {
   "name": "ИП COMFORT PLUS",
   "city": "almaty",
@@ -20358,10 +20367,12 @@
   "instagram": "gorki.kz",
   "website": "http://gorki.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001096246272",
-  "avatar_checked_at": "2026-12-19T17:42:47+00:00",
+  "avatar_checked_at": "2026-12-26T17:42:57+00:00",
   "avatar_tried": [
    "website"
-  ]
+  ],
+  "avatar": "52615046ee4efdda.jpg",
+  "avatar_source": "website"
  },
  "almaty:gotourist": {
   "name": "GOTOURIST",
@@ -29090,7 +29101,7 @@
   "checked_at": "2026-11-07T14:44:39+00:00",
   "website": "https://shop.phaeton.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001094364353",
-  "avatar_checked_at": "2026-12-19T17:42:47+00:00",
+  "avatar_checked_at": "2026-12-26T17:42:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -29975,6 +29986,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-30T05:44:57+00:00"
+ },
+ "almaty:qamora cleaning": {
+  "name": "Qamora Cleaning",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T17:42:56+00:00"
  },
  "almaty:qazan tai": {
   "name": "Qazan Tai",
@@ -30946,7 +30964,7 @@
   "checked_at": "2026-11-07T13:43:51+00:00",
   "website": "https://alm.rossko.ru/",
   "source": "https://2gis.kz/almaty/firm/70000001069584939",
-  "avatar_checked_at": "2026-12-19T17:42:47+00:00",
+  "avatar_checked_at": "2026-12-26T17:42:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -43185,7 +43203,7 @@
   "instagram": "eurasianbank",
   "website": "http://eubank.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000884856",
-  "avatar_checked_at": "2026-12-19T17:42:47+00:00",
+  "avatar_checked_at": "2026-12-26T17:42:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -56044,7 +56062,7 @@
   "instagram": "aprofile_kz",
   "website": "https://a-profile.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000792740",
-  "avatar_checked_at": "2026-12-19T17:42:47+00:00",
+  "avatar_checked_at": "2026-12-26T17:42:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -76316,6 +76334,13 @@
   "v": 3,
   "checked_at": "2026-10-29T21:43:48+00:00"
  },
+ "astana:айва": {
+  "name": "АЙВА",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T17:42:56+00:00"
+ },
  "astana:айганым бижанова": {
   "name": "Айганым Бижанова",
   "city": "astana",
@@ -96384,7 +96409,7 @@
   "checked_at": "2026-10-31T12:44:38+00:00",
   "website": "http://en.sepco1.com/",
   "source": "https://2gis.kz/almaty/firm/70000001089659724",
-  "avatar_checked_at": "2026-12-19T17:42:47+00:00",
+  "avatar_checked_at": "2026-12-26T17:42:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -116138,7 +116163,7 @@
   "instagram": "maxrazmah_official",
   "website": "https://maxrazmah.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001089189059",
-  "avatar_checked_at": "2026-12-19T17:42:47+00:00",
+  "avatar_checked_at": "2026-12-26T17:42:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -119595,7 +119620,7 @@
   "checked_at": "2026-10-31T14:43:47+00:00",
   "website": "https://www.medservice.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001066009845",
-  "avatar_checked_at": "2026-12-19T17:42:47+00:00",
+  "avatar_checked_at": "2026-12-26T17:42:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -124369,7 +124394,7 @@
   "instagram": "altyn_kilem_shym",
   "website": "https://www.altynkilem.com/",
   "source": "https://2gis.kz/shymkent/firm/70000001101688009",
-  "avatar_checked_at": "2026-12-19T17:42:47+00:00",
+  "avatar_checked_at": "2026-12-26T17:42:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -129117,6 +129142,13 @@
   ],
   "avatar": "8a4a3adb4136f640.jpg",
   "avatar_source": "website"
+ },
+ "shymkent:жибек жолы базар 48 склад": {
+  "name": "Жибек жолы базар 48 склад",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-26T17:42:56+00:00"
  },
  "shymkent:жилищный строительный сберегательный банк отбасы банк": {
   "name": "Жилищный строительный сберегательный банк Отбасы банк",
@@ -135367,7 +135399,7 @@
   "instagram": "sadik_babi_uralsk",
   "website": "https://babi.sad.tilda.ws/",
   "source": "https://2gis.kz/uralsk/firm/70000001043815793",
-  "avatar_checked_at": "2026-12-19T17:42:47+00:00",
+  "avatar_checked_at": "2026-12-26T17:42:57+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -136036,6 +136068,13 @@
   ],
   "avatar": "eb89b33773f03236.jpg",
   "avatar_source": "website"
+ },
+ "uralsk:nomad lounge": {
+  "name": "NOMAD LOUNGE",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T17:42:56+00:00"
  },
  "uralsk:novapos kz": {
   "name": "NovaPos.kz",

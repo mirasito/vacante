@@ -23059,6 +23059,13 @@
   "instagram": "kabel__kz",
   "source": "https://2gis.kz/almaty/firm/70000001116295944"
  },
+ "almaty:kaisar group": {
+  "name": "Kaisar Group",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T20:42:25+00:00"
+ },
  "almaty:kalazhan tm": {
   "name": "Kalazhan.tm",
   "city": "almaty",
@@ -26401,6 +26408,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-03T00:43:42+00:00"
+ },
+ "almaty:mens wear": {
+  "name": "Mens wear",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T20:42:25+00:00",
+  "instagram": "msw.mart",
+  "source": "https://2gis.kz/almaty/firm/70000001029578268"
  },
  "almaty:menzo": {
   "name": "Menzo",

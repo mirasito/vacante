@@ -7084,6 +7084,13 @@
   "v": 3,
   "checked_at": "2026-11-16T13:44:52+00:00"
  },
+ "aktobe:академия феникс": {
+  "name": "Академия Феникс",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T05:42:21+00:00"
+ },
  "aktobe:акватория актобе": {
   "name": "Акватория-Актобе",
   "city": "aktobe",
@@ -17423,6 +17430,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T06:44:38+00:00"
+ },
+ "almaty:dream": {
+  "name": "Dream",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T05:42:21+00:00"
  },
  "almaty:dream design studio дрим дизайн студио": {
   "name": "Dream Design Studio (Дрим Дизайн Студио)",
@@ -85793,6 +85807,13 @@
   "v": 3,
   "checked_at": "2026-11-07T01:44:11+00:00"
  },
+ "astana:производство мебели": {
+  "name": "Производство мебели",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-26T05:42:21+00:00"
+ },
  "astana:прокат сервис": {
   "name": "Прокат Сервис",
   "city": "astana",
@@ -103078,6 +103099,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T21:43:07+00:00"
+ },
+ "karaganda:специальная школа интернат 2": {
+  "name": "Специальная школа-интернат № 2",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T05:42:21+00:00",
+  "instagram": "kar_obl_schnoda",
+  "source": "https://2gis.kz/karaganda/firm/11822477302825285"
  },
  "karaganda:спецтреидтм": {
   "name": "СпецтреидТМ",

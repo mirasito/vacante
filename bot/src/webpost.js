@@ -73,7 +73,7 @@ export function postInfo(env) {
 // остальные как other. Так число строк form_events за день ограничено, сколько бы меток ни выдумали
 export const FORM_FROM = ["land", "site_header", "site_footer", "site_list", "site", "miniapp", "cabinet", "nudge"];
 export const FORM_VIAS = ["direct", "other", "google", "yandex", "bing", "ddg", "chatgpt", "perplex", "gemini", "copilot",
-  "claude", "tg", "ig", "2gis"];
+  "claude", "tg", "ig", "tiktok", "threads", "2gis"];
 const known = (list, value) => (typeof value !== "string" || !value ? "" : list.includes(value) ? value : "other");
 
 /**

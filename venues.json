@@ -102928,6 +102928,13 @@
   "v": 3,
   "checked_at": "2026-12-24T07:43:38+00:00"
  },
+ "karaganda:регис": {
+  "name": "ТОО РЕГИС",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T11:41:48+00:00"
+ },
  "karaganda:резинотехника": {
   "name": "Резинотехника",
   "city": "karaganda",
@@ -106663,6 +106670,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-16T11:43:54+00:00"
+ },
+ "kostanay:balfood": {
+  "name": "BALFOOD",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T11:41:48+00:00"
  },
  "kostanay:barashkikz": {
   "name": "BARASHKIKZ",
@@ -130547,6 +130561,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "shymkent:такама": {
+  "name": "такама",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T11:41:48+00:00",
+  "instagram": "takama_autocenter",
+  "source": "https://2gis.kz/shymkent/firm/70000001046927408"
  },
  "shymkent:таласбек": {
   "name": "Таласбек",

@@ -1,11 +1,6 @@
 {
  "sent": [
   {
-   "date": "2026-11-26",
-   "theme": "tip",
-   "key": "whatsapp"
-  },
-  {
    "date": "2026-11-27",
    "theme": "pay",
    "key": "Бармен"
@@ -149,6 +144,11 @@
    "date": "2026-12-25",
    "theme": "venue",
    "key": "almaty:kms invest"
+  },
+  {
+   "date": "2026-12-26",
+   "theme": "tip",
+   "key": "hours"
   }
  ]
 }

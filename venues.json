@@ -5957,7 +5957,7 @@
   "checked_at": "2026-12-19T09:43:25+00:00",
   "website": "https://kz.kari.com/",
   "source": "https://2gis.kz/aktobe/firm/70000001031914813",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -14466,6 +14466,13 @@
    "website"
   ]
  },
+ "almaty:billow": {
+  "name": "BILLOW",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T10:42:30+00:00"
+ },
  "almaty:biodetox": {
   "name": "Biodetox",
   "city": "almaty",
@@ -19947,6 +19954,20 @@
   "website": "http://ginger-sushi.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001031931340",
   "avatar_checked_at": "2026-12-22T12:44:45+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "almaty:gippo": {
+  "name": "GIPPO",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T10:42:30+00:00",
+  "instagram": "gippo.kz",
+  "website": "https://www.gippo.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001101198714",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -35757,7 +35778,7 @@
   "instagram": "vistaline.kz",
   "website": "http://www.vistaline.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001037933871",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -36197,7 +36218,7 @@
   "checked_at": "2026-10-31T05:43:11+00:00",
   "website": "https://wildberries.ru/",
   "source": "https://2gis.kz/almaty/firm/70000001033122288",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -45596,7 +45617,7 @@
   "instagram": "kelet.kz",
   "website": "https://kelet.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000796758",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -57923,6 +57944,13 @@
   "v": 3,
   "checked_at": "2026-10-30T20:45:03+00:00"
  },
+ "almaty:юрийi": {
+  "name": "юрийi",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-26T10:42:30+00:00"
+ },
  "almaty:юсупова": {
   "name": "Юсупова",
   "city": "almaty",
@@ -60099,7 +60127,7 @@
   "checked_at": "2026-11-07T07:43:53+00:00",
   "website": "https://astana.atkglobal.kz/",
   "source": "https://2gis.kz/astana/firm/70000001093323985",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -71661,7 +71689,7 @@
   "instagram": "negroni_astana",
   "website": "https://negroni.taptable.kz/",
   "source": "https://2gis.kz/astana/firm/70000001088744333",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -75863,6 +75891,13 @@
   "v": 3,
   "checked_at": "2026-11-03T21:45:41+00:00"
  },
+ "astana:автогранд астана": {
+  "name": "АВТОГРАНД-АСТАНА",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T10:42:30+00:00"
+ },
  "astana:автодом м": {
   "name": "Автодом-М",
   "city": "astana",
@@ -76358,7 +76393,7 @@
   "instagram": "da_istina_official",
   "website": "https://istina.kz/",
   "source": "https://2gis.kz/astana/firm/70000001083260205",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -86461,7 +86496,7 @@
   "instagram": "mandarin.astana",
   "website": "https://mandarinastana.taplink.ws/",
   "source": "https://2gis.kz/astana/firm/70000001068978315",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -89342,6 +89377,13 @@
   "v": 3,
   "checked_at": "2026-11-16T19:44:25+00:00"
  },
+ "astana:управляющая компания экодом": {
+  "name": "Управляющая компания Экодом",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T10:42:30+00:00"
+ },
  "astana:управляющая компания қазмедиа орталығы": {
   "name": "«Управляющая компания «Қазмедиа орталығы»",
   "city": "astana",
@@ -90181,7 +90223,7 @@
   "instagram": "ananasflowers.kz",
   "website": "http://ananasflowers.kz/",
   "source": "https://2gis.kz/astana/firm/70000001075910091",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -93074,7 +93116,7 @@
   "instagram": "lift_capital",
   "website": "https://liftcapital.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001095550821",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -103079,6 +103121,20 @@
   "v": 3,
   "checked_at": "2026-12-16T16:42:24+00:00"
  },
+ "karaganda:сенатор": {
+  "name": "Сенатор",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T10:42:30+00:00",
+  "instagram": "hotelsenator.kz",
+  "website": "http://hotelsenator.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001027390312",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "karaganda:серикбай": {
   "name": "Серикбай",
   "city": "karaganda",
@@ -104014,6 +104070,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T03:44:24+00:00"
+ },
+ "karaganda:шеф": {
+  "name": "шеф",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-26T10:42:30+00:00"
  },
  "karaganda:шонбаева ирина": {
   "name": "ИП ШОНБАЕВА ИРИНА",
@@ -105320,7 +105383,7 @@
   "telegram": "astralombard_kz",
   "website": "https://astra-lombard.kz/",
   "source": "https://2gis.kz/kokshetau/firm/70000001033357709",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -106359,7 +106422,7 @@
   "checked_at": "2026-10-31T07:43:27+00:00",
   "website": "https://agro-s.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001042928156",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113938,6 +114001,13 @@
   "v": 3,
   "checked_at": "2026-12-19T05:43:14+00:00"
  },
+ "pavlodar:ks international": {
+  "name": "ТОО KS-International",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-26T10:42:30+00:00"
+ },
  "pavlodar:ksp steel": {
   "name": "KSP Steel",
   "city": "pavlodar",
@@ -115164,7 +115234,7 @@
   "instagram": "greenwich.kz",
   "website": "https://www.greenwich-pvl.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001110405600",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -121689,7 +121759,7 @@
   "checked_at": "2026-12-19T09:43:25+00:00",
   "website": "https://tele2.kz/",
   "source": "https://2gis.kz/semej/firm/70000001088144549",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -125122,6 +125192,15 @@
   "checked_at": "2026-11-05T08:45:21+00:00",
   "instagram": "donix_autoshop",
   "source": "https://2gis.kz/shymkent/firm/70000001055482256"
+ },
+ "shymkent:dons": {
+  "name": "DON'S",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-26T10:42:30+00:00",
+  "instagram": "dolce_by.dons",
+  "source": "https://2gis.kz/shymkent/firm/70000001100520572"
  },
  "shymkent:dos education shymkent": {
   "name": "DOS EDUCATION SHYMKENT",
@@ -128811,6 +128890,13 @@
   "v": 3,
   "checked_at": "2026-11-28T06:43:37+00:00"
  },
+ "shymkent:есенбаев": {
+  "name": "ИП Есенбаев",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-26T10:42:30+00:00"
+ },
  "shymkent:есиль премиум": {
   "name": "Есиль Премиум",
   "city": "shymkent",
@@ -131557,7 +131643,7 @@
   "checked_at": "2026-10-31T06:44:38+00:00",
   "website": "https://www.bcc.kz/",
   "source": "https://www.bcc.kz/llms.txt",
-  "avatar_checked_at": "2026-12-19T09:43:26+00:00",
+  "avatar_checked_at": "2026-12-26T10:42:31+00:00",
   "avatar_tried": [
    "website"
   ]

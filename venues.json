@@ -29,6 +29,15 @@
   "v": 3,
   "checked_at": "2026-11-23T11:43:04+00:00"
  },
+ "aktau:5000": {
+  "name": "5000",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-27T12:42:21+00:00",
+  "instagram": "5000melochei.aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001031905790"
+ },
  "aktau:adamant": {
   "name": "Adamant",
   "city": "aktau",
@@ -27659,6 +27668,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-03T21:45:41+00:00"
+ },
+ "almaty:neblagodari": {
+  "name": "NeBlagodari",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-27T12:42:21+00:00"
  },
  "almaty:neka trade": {
   "name": "NEKA TRADE",
@@ -73835,6 +73851,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-11T10:44:24+00:00"
+ },
+ "astana:techswift": {
+  "name": "Techswift",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-27T12:42:21+00:00"
  },
  "astana:tedeco": {
   "name": "TeDeCo",

@@ -1,5 +1,38 @@
 [
  {
+  "id": "hh-141115569",
+  "title": "Водитель-курьер на личном автомобиле — Кокшетау",
+  "category": "delivery",
+  "city": "kokshetau",
+  "salary_min": null,
+  "salary_max": 570000,
+  "salary_period": "month",
+  "schedule": "Свободный, 2 часа, 4 часа, подработка",
+  "perks": [],
+  "employer": "Haridus (Харидус)",
+  "text": "Обязанности: Вы получаете оплату за выполненные заказы. Фактический доход зависит от спроса, времени доставки и числа заказов. При расчёте своего дохода...\nТребования: Доставляйте заказы на своём автомобиле в Кокшетау. Вы сами выбираете дни и часы доставки. Можно совмещать с основной работой или...",
+  "source": "hh",
+  "source_url": "https://hh.kz/vacancy/141115569?tech_source=api",
+  "posted_at": "2026-12-27T21:38:42+00:00",
+  "fingerprint": "edcf810600db4616",
+  "also_seen_in": [],
+  "address": null,
+  "top_until": null,
+  "title_kk": null,
+  "contact": [],
+  "lat": null,
+  "lon": null,
+  "geo": null,
+  "approx": false,
+  "shift_date": null,
+  "shift_time": null,
+  "need": null,
+  "employer_hh": "10915578",
+  "checked_at": null,
+  "merged_ids": [],
+  "phone_key": null
+ },
+ {
   "id": "hh-141114312",
   "title": "Менеджер по продаже автомобилей",
   "category": "retail",
@@ -287801,7 +287834,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "11982150",
-  "checked_at": null,
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -287834,7 +287867,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "11184601",
-  "checked_at": null,
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -338823,7 +338856,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "10877056",
-  "checked_at": "2026-12-24T21:26:05.038419+00:00",
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -338856,7 +338889,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "13180037",
-  "checked_at": "2026-12-24T21:26:05.038419+00:00",
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -338889,7 +338922,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "12151386",
-  "checked_at": "2026-12-24T21:26:05.038419+00:00",
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -338922,7 +338955,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "3987349",
-  "checked_at": "2026-12-24T21:26:05.038419+00:00",
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -338955,7 +338988,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "3738152",
-  "checked_at": "2026-12-24T21:26:05.038419+00:00",
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -361299,7 +361332,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "11563769",
-  "checked_at": "2026-12-24T21:26:05.038419+00:00",
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -377727,7 +377760,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "10490424",
-  "checked_at": "2026-12-24T22:26:01.368807+00:00",
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -377760,7 +377793,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "702318",
-  "checked_at": "2026-12-24T21:26:05.038419+00:00",
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -401656,7 +401689,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "10592693",
-  "checked_at": "2026-12-24T21:26:05.038419+00:00",
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -401689,7 +401722,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "10641023",
-  "checked_at": "2026-12-24T21:26:05.038419+00:00",
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },
@@ -401722,7 +401755,7 @@
   "shift_time": null,
   "need": null,
   "employer_hh": "12644916",
-  "checked_at": "2026-12-24T21:26:05.038419+00:00",
+  "checked_at": "2026-12-27T22:26:03.183324+00:00",
   "merged_ids": [],
   "phone_key": null
  },

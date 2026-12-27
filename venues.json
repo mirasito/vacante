@@ -71449,6 +71449,15 @@
   "v": 3,
   "checked_at": "2026-11-19T18:42:11+00:00"
  },
+ "astana:qazaq_motors astana": {
+  "name": "Qazaq_motors Astana",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-27T22:42:07+00:00",
+  "instagram": "easy_motors01",
+  "source": "https://2gis.kz/astana/firm/70000001103990031"
+ },
  "astana:qazaqoil petroretail": {
   "name": "QazaqOil (PetroRetail)",
   "city": "astana",

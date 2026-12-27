@@ -8109,6 +8109,13 @@
   "instagram": "inshab.kz",
   "source": "https://2gis.kz/aktobe/firm/70000001110872047"
  },
+ "aktobe:ип аязбаев": {
+  "name": "ИП.АЯЗБАЕВ",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-27T10:43:16+00:00"
+ },
  "aktobe:иркиналинова з е": {
   "name": "Иркиналинова З.Е.",
   "city": "aktobe",
@@ -8751,6 +8758,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-07T08:43:57+00:00"
+ },
+ "aktobe:печатник": {
+  "name": "Печатник",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-27T10:43:16+00:00",
+  "instagram": "p.dvorik04",
+  "source": "https://2gis.kz/aktobe/firm/70000001050197867"
  },
  "aktobe:планета инструментов актобе": {
   "name": "ПЛАНЕТА ИНСТРУМЕНТОВ-АКТОБЕ",
@@ -35533,7 +35549,7 @@
   "instagram": "valesco_kz",
   "website": "http://www.valesco.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000790908",
-  "avatar_checked_at": "2026-12-20T10:42:36+00:00",
+  "avatar_checked_at": "2026-12-27T10:43:16+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -67784,7 +67800,7 @@
   "checked_at": "2026-11-01T07:43:00+00:00",
   "website": "http://likedecor.kz/",
   "source": "https://2gis.kz/astana/firm/70000001044766457",
-  "avatar_checked_at": "2026-12-20T10:42:36+00:00",
+  "avatar_checked_at": "2026-12-27T10:43:16+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -77426,6 +77442,13 @@
   "v": 3,
   "checked_at": "2026-11-22T17:42:38+00:00"
  },
+ "astana:арсен": {
+  "name": "Арсен",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-27T10:43:16+00:00"
+ },
  "astana:арсенал": {
   "name": "Арсенал",
   "city": "astana",
@@ -83275,7 +83298,7 @@
   "checked_at": "2026-11-15T08:42:08+00:00",
   "website": "https://like.service.kz/",
   "source": "https://2gis.kz/astana/firm/70000001111842779",
-  "avatar_checked_at": "2026-12-20T10:42:36+00:00",
+  "avatar_checked_at": "2026-12-27T10:43:16+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -103611,6 +103634,22 @@
   "instagram": "guljan_supermarket",
   "source": "https://2gis.kz/karaganda/firm/70000001059971395"
  },
+ "karaganda:сушипвл": {
+  "name": "СУШИПВЛ",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-27T10:43:16+00:00",
+  "instagram": "yobidoyobi.krgnd",
+  "website": "https://karaganda.yobidoyobi.kz/",
+  "source": "https://2gis.kz/karaganda/firm/70000001100715039",
+  "avatar_checked_at": "2026-12-27T10:43:16+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "801881d4d043a2c5.jpg",
+  "avatar_source": "website"
+ },
  "karaganda:сфера продаж": {
   "name": "Сфера продаж",
   "city": "karaganda",
@@ -117934,7 +117973,7 @@
   "instagram": "vodapvl",
   "website": "http://ekvos.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018634499",
-  "avatar_checked_at": "2026-12-20T10:42:36+00:00",
+  "avatar_checked_at": "2026-12-27T10:43:16+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -128265,6 +128304,13 @@
   "checked_at": "2026-12-25T09:44:24+00:00",
   "instagram": "zerdeli.ubt.shymkent",
   "source": "https://2gis.kz/shymkent/firm/70000001065054374"
+ },
+ "shymkent:а н пайзулдаевич": {
+  "name": "А.Н.ПАЙЗУЛДАЕВИЧ",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-27T10:43:16+00:00"
  },
  "shymkent:аdil": {
   "name": "Аdil",

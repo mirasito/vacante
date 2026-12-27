@@ -822,11 +822,9 @@ def _mentioned(low: str, pos: int, duties: int) -> bool:
     """Должность только упомянута в пункте обязанностей, требований или условий, а не предлагается: «осмотр
     водителей» у фельдшера, «опыт работы поваром», «карьерный рост до администратора». duties — где в посте
     начинается первый такой раздел."""
-    if pos < duties:
-        return False
     line = _line_at(low, pos)
-    return (not _ITEM_START.match(low[low.rfind("\n", 0, pos) + 1:pos])
-            and bool(_BULLET_LINE.match(line) or _REQUIREMENTS_LINE.match(line)) and not _ITEM_HIRING.search(line))
+    return (pos > duties and bool(_BULLET_LINE.match(line) or _REQUIREMENTS_LINE.match(line))
+            and not _ITEM_HIRING.search(line))
 
 
 def _word_start(low: str, pos: int) -> int:
@@ -840,14 +838,19 @@ def _title_hits(low: str) -> list[tuple[int, int, str, str]]:
     обязанностей и требований (_mentioned, _MANAGED) не считаем, если должность в посте названа."""
     section = _DUTY_SECTION.search(low)
     duties = section.start() if section else len(low)
-    hits, mentions = [], []
+    found = []  # (начало строки, начало слова, совпадение)
     for rx, title, cat in _PROFESSIONS:
         for m in rx.finditer(low):
             start = m.start("t") if "t" in rx.groupindex and m.start("t") >= 0 else m.start()
             word = _word_start(low, start)
-            if _MANAGED.search(low, low.rfind("\n", 0, word) + 1, word):
-                continue
-            (mentions if _mentioned(low, word, duties) else hits).append((start, -(m.end() - start), title, cat))
+            line = low.rfind("\n", 0, word) + 1
+            if not _MANAGED.search(low, line, word):
+                found.append((line, word, (start, -(m.end() - start), title, cat)))
+    # Пункт, который начинается с должности, — перечень вакансий целиком: «• Повар, официант и бармен»
+    listed = {line for line, word, _ in found if _ITEM_START.match(low[line:word])}
+    hits, mentions = [], []
+    for line, word, hit in found:
+        (mentions if line not in listed and _mentioned(low, word, duties) else hits).append(hit)
     specific = [h for h in hits if h[2] != GENERIC_TITLE]
     if not specific and _UNNAMED.search(low, 0, duties):
         specific = [h for h in mentions if h[2] != GENERIC_TITLE]

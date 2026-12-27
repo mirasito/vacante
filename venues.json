@@ -27363,6 +27363,13 @@
    "website"
   ]
  },
+ "almaty:muslim transport logistics": {
+  "name": "MUSLIM TRANSPORT LOGISTICS",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-27T14:42:27+00:00"
+ },
  "almaty:must have": {
   "name": "MUST HAVE",
   "city": "almaty",
@@ -41548,6 +41555,13 @@
   "v": 3,
   "checked_at": "2026-11-17T06:44:55+00:00"
  },
+ "almaty:вкусный мир": {
+  "name": "Вкусный Мир",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-27T14:42:27+00:00"
+ },
  "almaty:вкусняшки": {
   "name": "ИП Вкусняшки",
   "city": "almaty",
@@ -44312,6 +44326,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-18T16:44:57+00:00"
+ },
+ "almaty:ибраева б м": {
+  "name": "ИБРАЕВА Б.М",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-27T14:42:27+00:00"
  },
  "almaty:ибраимова": {
   "name": "ИБРАИМОВА",
@@ -64972,6 +64993,19 @@
   "instagram": "greek_food_astana",
   "source": "https://2gis.kz/astana/firm/70000001119019256"
  },
+ "astana:green country": {
+  "name": "Green Country",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-27T14:42:27+00:00",
+  "website": "https://greencountry.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001094340171",
+  "avatar_checked_at": "2026-12-27T14:42:28+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:green electro": {
   "name": "Green Electro",
   "city": "astana",
@@ -77303,6 +77337,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-14T13:42:30+00:00"
+ },
+ "astana:ангиме ест": {
+  "name": "Ангиме ест",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-27T14:42:27+00:00"
  },
  "astana:андромеда эду": {
   "name": "АНДРОМЕДА ЭДУ",
@@ -137003,6 +137044,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-01T00:42:45+00:00"
+ },
+ "uralsk:админ админ": {
+  "name": "Админ Админ",
+  "city": "uralsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-27T14:42:27+00:00"
  },
  "uralsk:азал07": {
   "name": "АЗАЛ07",

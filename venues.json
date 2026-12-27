@@ -24081,6 +24081,13 @@
   "avatar": "68748cea6eb38ca6.jpg",
   "avatar_source": "website"
  },
+ "almaty:knakikd": {
+  "name": "knakikd",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-27T05:41:15+00:00"
+ },
  "almaty:knowledge & business": {
   "name": "Knowledge & Business",
   "city": "almaty",
@@ -83709,6 +83716,13 @@
   "v": 3,
   "checked_at": "2026-10-30T01:43:30+00:00"
  },
+ "astana:марат": {
+  "name": "ИП Марат",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-27T05:41:15+00:00"
+ },
  "astana:маринад": {
   "name": "МАРИНАД",
   "city": "astana",
@@ -107398,7 +107412,7 @@
   "instagram": "kamlit.kz",
   "website": "https://kamlit.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001082867577",
-  "avatar_checked_at": "2026-12-20T04:42:19+00:00",
+  "avatar_checked_at": "2026-12-27T05:41:16+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -129087,6 +129101,13 @@
   ],
   "avatar": "ad0225073c1cacdb.jpg",
   "avatar_source": "website"
+ },
+ "shymkent:дүйсенбі": {
+  "name": "Дүйсенбі",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-27T05:41:15+00:00"
  },
  "shymkent:дәмді ет": {
   "name": "Дәмді ет",

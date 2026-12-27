@@ -6577,6 +6577,15 @@
    "website"
   ]
  },
+ "aktobe:rizyq food": {
+  "name": "RIZYQ FOOD",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-27T06:42:23+00:00",
+  "instagram": "rizyq_food_aktobe",
+  "source": "https://2gis.kz/aktobe/firm/70000001120640017"
+ },
  "aktobe:rm": {
   "name": "RM",
   "city": "aktobe",
@@ -39018,7 +39027,7 @@
   "instagram": "lyubimaya.stom",
   "website": "https://lyubimaya.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000792594",
-  "avatar_checked_at": "2026-12-20T05:42:31+00:00",
+  "avatar_checked_at": "2026-12-27T06:42:23+00:00",
   "avatar_tried": [
    "website"
   ]

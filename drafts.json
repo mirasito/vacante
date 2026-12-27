@@ -1,11 +1,6 @@
 {
  "sent": [
   {
-   "date": "2026-11-27",
-   "theme": "pay",
-   "key": "Бармен"
-  },
-  {
    "date": "2026-11-28",
    "theme": "venue",
    "key": "almaty:gourmand group"
@@ -149,6 +144,11 @@
    "date": "2026-12-26",
    "theme": "tip",
    "key": "hours"
+  },
+  {
+   "date": "2026-12-27",
+   "theme": "pay",
+   "key": "Бариста"
   }
  ]
 }

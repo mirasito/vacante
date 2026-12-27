@@ -8447,6 +8447,13 @@
   "v": 3,
   "checked_at": "2026-12-12T18:42:03+00:00"
  },
+ "aktobe:магазин мужской одежды": {
+  "name": "Магазин мужской одежды",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-27T11:42:05+00:00"
+ },
  "aktobe:мама знает": {
   "name": "Мама знает",
   "city": "aktobe",
@@ -110876,6 +110883,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kostanay:ресторан бавария": {
+  "name": "Ресторан бавария",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-27T11:42:05+00:00",
+  "instagram": "restaurant_bavaria_kostanai",
+  "source": "https://2gis.kz/kostanaj/firm/70000001035251744"
  },
  "kostanay:романов павел валерьевич": {
   "name": "Романов Павел Валерьевич",

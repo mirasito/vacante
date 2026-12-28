@@ -86595,6 +86595,19 @@
   "v": 3,
   "checked_at": "2026-12-01T11:46:42+00:00"
  },
+ "astana:раимбек боттлерс тм": {
+  "name": "Раимбек Боттлерс ТМ",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T03:41:58+00:00",
+  "website": "https://raimbek.com/",
+  "source": "https://hh.kz/employer/4021725",
+  "avatar_checked_at": "2026-12-28T03:41:59+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:раимкулова а а": {
   "name": "РАИМКУЛОВА А.А.",
   "city": "astana",

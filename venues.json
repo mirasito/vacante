@@ -22780,6 +22780,15 @@
   "avatar": "18a8c6ba48a66beb.jpg",
   "avatar_source": "website"
  },
+ "almaty:interium hall": {
+  "name": "Interium Hall",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T17:41:52+00:00",
+  "instagram": "interium_hall",
+  "source": "https://2gis.kz/almaty/firm/70000001115685115"
+ },
  "almaty:intermode интермоде": {
   "name": "Intermode (Интермоде)",
   "city": "almaty",
@@ -95448,6 +95457,13 @@
   "avatar": "e4befd58090de12f.jpg",
   "avatar_source": "telegram"
  },
+ "atyrau:the best food": {
+  "name": "The Best Food",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T17:41:52+00:00"
+ },
  "atyrau:transit": {
   "name": "TRANSIT",
   "city": "atyrau",
@@ -114661,6 +114677,13 @@
   "checked_at": "2026-12-21T04:43:29+00:00",
   "instagram": "menimen.soile",
   "source": "https://2gis.kz/kyzylorda/firm/70000001076577198"
+ },
+ "kyzylorda:минсаит": {
+  "name": "ИП Минсаит",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T17:41:52+00:00"
  },
  "kyzylorda:многопрофильная городская больница": {
   "name": "Многопрофильная городская больница",

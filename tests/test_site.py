@@ -494,6 +494,21 @@ def test_after_contact_offers_the_same_message_to_similar_vacancies_with_whatsap
         tmp_path / "public" / "kk" / "v" / "chan-1" / "index.html").read_text("utf-8")
 
 
+def test_vacancy_page_offers_telegram_subscription_before_contact(tmp_path):
+    raw = RawPost("telegram", "chan", 31, "https://t.me/chan/31", "Требуется повар, 300 000 тг",
+                  datetime(2026, 10, 27, tzinfo=timezone.utc), "almaty")
+    save_vacancies(tmp_path / "data", [parse_post(raw)])
+    build(tmp_path / "data", tmp_path / "public", now=datetime(2026, 10, 27, 12, tzinfo=timezone.utc))
+    page = (tmp_path / "public" / "v" / "chan-31" / "index.html").read_text("utf-8")
+    box = page[page.index('<div class="sub-page" id="sub-page">'):page.index("</div>", page.index('id="sub-page"'))]
+    assert "Новые вакансии в Алматы каждый день в Telegram: бот пришлёт их сам, бесплатно." in box
+    assert 'href="https://t.me/vacantekz_bot?start=podborka_almaty" data-offer="page"' in box
+    # Видна сразу, до плашки после контакта, и не скрыта
+    assert page.index('id="sub-page"') < page.index('id="after-contact"') and "hidden" not in box.split(">")[0]
+    kk = (tmp_path / "public" / "kk" / "v" / "chan-31" / "index.html").read_text("utf-8")
+    assert "Алматыдағы жаңа вакансиялар күн сайын Telegram-да: бот өзі жібереді, тегін." in kk
+
+
 def test_vacancy_page_has_whatsapp_and_call_buttons_when_post_has_contacts(tmp_path):
     raw = RawPost("telegram", "chan", 31, "https://t.me/chan/31", "Требуется повар, 300 000 тг",
                   datetime(2026, 10, 27, tzinfo=timezone.utc), "almaty")

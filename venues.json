@@ -2246,6 +2246,13 @@
   "v": 3,
   "checked_at": "2026-11-24T13:44:42+00:00"
  },
+ "aktau:айзере": {
+  "name": "АЙзере",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T05:45:36+00:00"
+ },
  "aktau:айтан": {
   "name": "Айтан",
   "city": "aktau",
@@ -4257,6 +4264,13 @@
   "checked_at": "2026-11-18T14:45:03+00:00",
   "instagram": "tanym.mektebi",
   "source": "https://2gis.kz/aktau/firm/70000001077162850"
+ },
+ "aktau:тасбулат ойл корпорэйшн": {
+  "name": "ТАСБУЛАТ ОЙЛ КОРПОРЭЙШН",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T05:45:36+00:00"
  },
  "aktau:тбилиси": {
   "name": "Тбилиси",
@@ -9869,7 +9883,7 @@
   "checked_at": "2026-12-07T04:43:32+00:00",
   "website": "https://a-trade.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940001165867",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -12843,7 +12857,7 @@
   "instagram": "astana_motors_finance",
   "website": "https://finance.astana-motors.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001051371263",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -13726,7 +13740,7 @@
   "checked_at": "2026-11-08T20:44:20+00:00",
   "website": "https://bakertilly-ca.com/",
   "source": "https://2gis.kz/almaty/firm/70000001067985765",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -24494,7 +24508,7 @@
   "instagram": "kulikov_kz",
   "website": "https://kulikov.com/",
   "source": "https://2gis.kz/almaty/firm/9429940001671404",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -27065,6 +27079,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-06T10:44:16+00:00"
+ },
+ "almaty:modebild": {
+  "name": "MODEBILD",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T05:45:36+00:00",
+  "instagram": "modebild.kz",
+  "website": "https://modebild.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001069381596",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "e5acfd51bbeee6c0.jpg",
+  "avatar_source": "website"
  },
  "almaty:modern technologies kz": {
   "name": "Modern Technologies KZ",
@@ -39692,7 +39722,7 @@
   "instagram": "artrolife_clinic",
   "website": "https://artrolife.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001109832897",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -46212,6 +46242,13 @@
   "v": 3,
   "checked_at": "2026-11-05T21:44:29+00:00"
  },
+ "almaty:кннк интернационал в казахстане": {
+  "name": "КННК Интернационал в Казахстане",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T05:45:36+00:00"
+ },
  "almaty:кобеген кофейня travelers coffee 4you": {
   "name": "Кобеген Кофейня Traveler’s Coffee 4YOU",
   "city": "almaty",
@@ -49522,7 +49559,7 @@
   "instagram": "credit365.online",
   "website": "https://credit365.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001052997063",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -57168,7 +57205,7 @@
   "instagram": "connectedhome.kz",
   "website": "https://connectedhome.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001066750669",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -64555,7 +64592,7 @@
   "instagram": "gastro_music_bar1",
   "telegram": "gastromusicbar",
   "source": "https://2gis.kz/astana/firm/70000001047238220",
-  "avatar_checked_at": "2026-12-21T04:43:31+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "telegram"
   ]
@@ -69070,6 +69107,13 @@
   "instagram": "mir_instrumentov_kz",
   "source": "https://2gis.kz/astana/firm/70000001018105515"
  },
+ "astana:mira akulina": {
+  "name": "mira.akulina",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-28T05:45:36+00:00"
+ },
  "astana:mirai dental clinic": {
   "name": "MIRAI DENTAL CLINIC",
   "city": "astana",
@@ -73204,7 +73248,7 @@
   "instagram": "smart_technological_school",
   "website": "http://smart-technological-school.kz/",
   "source": "https://2gis.kz/astana/firm/70000001052781412",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -75761,7 +75805,7 @@
   "instagram": "yes_exchange",
   "website": "https://astana.yes-exchange.com/",
   "source": "https://2gis.kz/astana/firm/70000001050751632",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -80452,7 +80496,7 @@
   "instagram": "eurasia_cinema7",
   "website": "http://eurasia-cinema.kz/",
   "source": "https://2gis.kz/astana/firm/70000001028256423",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -81083,7 +81127,7 @@
   "telegram": "galmartsupermarket",
   "website": "https://galmart.kz/",
   "source": "https://2gis.kz/astana/firm/70000001100238120",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -86438,6 +86482,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:промснаб альянс": {
+  "name": "ПРОМСНАБ-АЛЬЯНС",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T05:45:36+00:00"
  },
  "astana:промстрой": {
   "name": "ПромСтрой",
@@ -101071,7 +101122,7 @@
   "instagram": "berg_compressors_official",
   "website": "https://www.berg-air.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001063178988",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -102580,7 +102631,7 @@
   "checked_at": "2026-11-01T20:43:30+00:00",
   "website": "https://www.medservice.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001066009845",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -107291,6 +107342,22 @@
   "v": 3,
   "checked_at": "2026-12-25T08:43:34+00:00"
  },
+ "kostanay:borusan cat казахстан": {
+  "name": "Borusan Cat Казахстан",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T05:45:36+00:00",
+  "instagram": "borusan_kazakhstan",
+  "website": "https://www.borusancat.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001035216403",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "f3d2416937054b5f.jpg",
+  "avatar_source": "website"
+ },
  "kostanay:bud capital": {
   "name": "ИП Bud Capital",
   "city": "kostanay",
@@ -111951,7 +112018,7 @@
   "instagram": "starline_kostanay",
   "website": "https://www.caralarmkst.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001060423267",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113803,6 +113870,13 @@
   ],
   "avatar": "a5a19f2a504aa89d.jpg",
   "avatar_source": "website"
+ },
+ "kz:ipilot soft": {
+  "name": "IPILOT SOFT",
+  "city": "kz",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T05:45:36+00:00"
  },
  "kz:kor kaz catering": {
   "name": "KOR-KAZ Catering",
@@ -119994,7 +120068,7 @@
   "checked_at": "2026-11-08T22:43:57+00:00",
   "website": "https://koderline.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001099667603",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -121035,6 +121109,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-18T05:45:27+00:00"
+ },
+ "petropavlovsk:ширещеки": {
+  "name": "ШИРЕЩЁКИ",
+  "city": "petropavlovsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T05:45:36+00:00",
+  "instagram": "sushi_sh_sh",
+  "website": "http://sh-sh.kz/",
+  "source": "https://2gis.kz/petropavlovsk/firm/70000001064963609",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "d0e54c5651fc33e4.jpg",
+  "avatar_source": "website"
  },
  "petropavlovsk:эдванс kz": {
   "name": "ЭДВАНС.KZ",
@@ -125160,6 +125250,13 @@
   "avatar": "2ca8781eb3e4df0b.jpg",
   "avatar_source": "website"
  },
+ "shymkent:asyl": {
+  "name": "ASYL",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T05:45:36+00:00"
+ },
  "shymkent:asylauto kz": {
   "name": "ASYLAUTO.KZ",
   "city": "shymkent",
@@ -126723,7 +126820,7 @@
   "instagram": "aqua.kursiy",
   "website": "https://kursiy.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001089988886",
-  "avatar_checked_at": "2026-12-21T04:43:31+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -131046,7 +131143,7 @@
   "instagram": "sequoiaservice_kz",
   "website": "https://sequoia-service.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110980544",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -133415,6 +133512,22 @@
   "v": 3,
   "checked_at": "2026-11-18T04:42:45+00:00"
  },
+ "taraz:recruit expert": {
+  "name": "Recruit expert",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T05:45:36+00:00",
+  "instagram": "recruitexpert.kz",
+  "website": "https://recruitexpert.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001105223267",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "ace45972369ae6ae.jpg",
+  "avatar_source": "website"
+ },
  "taraz:renessans taraz дистрибьюторская компания": {
   "name": "Renessans Taraz (дистрибьюторская компания)",
   "city": "taraz",
@@ -133521,7 +133634,7 @@
   "instagram": "tezber_resmi",
   "website": "https://tezber.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001093104134",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -139033,7 +139146,7 @@
   "checked_at": "2026-12-14T05:43:18+00:00",
   "website": "https://www.forum-auto.kz/",
   "source": "https://hh.kz/employer/9355182",
-  "avatar_checked_at": "2026-12-21T05:44:11+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -142689,7 +142802,7 @@
   "checked_at": "2026-12-14T04:42:48+00:00",
   "website": "http://raiderspec.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721363191",
-  "avatar_checked_at": "2026-12-21T04:43:31+00:00",
+  "avatar_checked_at": "2026-12-28T05:45:38+00:00",
   "avatar_tried": [
    "website"
   ]

@@ -198,6 +198,11 @@ a.employer { display: block; border: 1px dashed var(--quiet); border-radius: var
 .after-contact[hidden] { display: none; }
 .after-contact p { margin: 0 0 var(--s-2); font-size: var(--fs-small); line-height: var(--lh-body); }
 .after-contact .apply { margin: 0; }
+/* Подписка на странице вакансии до контакта (vacancy.html): та же спокойная плашка */
+.sub-page { margin: var(--s-4) 0 0; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: var(--soft); }
+.sub-page[hidden] { display: none; }
+.sub-page p { margin: 0 0 var(--s-2); font-size: var(--fs-small); line-height: var(--lh-body); }
+.sub-page .apply { margin: 0; }
 .offer-close { display: block; margin: var(--s-2) auto 0; min-height: 44px; padding: 0 var(--s-4); border: 0; background: none;
   color: var(--quiet); font: inherit; font-size: var(--fs-small); cursor: pointer; }
 .pill.top-pill { background: var(--hot); color: var(--on-hot); font-weight: 700; }  /* 5.2:1 */

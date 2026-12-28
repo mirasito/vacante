@@ -34,6 +34,8 @@ const done = JSON.parse(fs.readFileSync(0, 'utf8')).map((page) => {
   if (page.offer !== undefined) stored.set('sub_offer', page.offer);
   // Блок подписки после контакта (#after-contact в vacancy.html): есть только на страницах, где его задали
   const box = page.box ? { hidden: true } : null;
+  // Плашка подписки до контакта (#sub-page): видна с загрузки, прячется, когда открывается блок после контакта
+  const subPage = page.box ? { hidden: false } : null;
   // Ссылки, которые скрипт находит на странице через querySelectorAll
   const links = (page.links || []).map((href) => ({ href }));
   const dataset = { api: page.api === undefined ? 'https://api.vacante.kz' : page.api,
@@ -44,7 +46,7 @@ const done = JSON.parse(fs.readFileSync(0, 'utf8')).map((page) => {
     document: Object.assign({ referrer: page.referrer || '', currentScript: { dataset },
       addEventListener: (type, fn) => { listeners[type] = fn; },
       querySelectorAll: (selector) => { seen.selector = selector; return links; } },
-      box ? { getElementById: (id) => (id === 'after-contact' ? box : null) } : {}),
+      box ? { getElementById: (id) => (id === 'after-contact' ? box : id === 'sub-page' ? subPage : null) } : {}),
     navigator: {},
     fetch: (url, init) => { seen.fetches.push([url, init]); return Promise.resolve(); },
   };
@@ -70,7 +72,7 @@ const done = JSON.parse(fs.readFileSync(0, 'utf8')).map((page) => {
     seen.hrefs.push(el && el.href);
   }
   return Object.assign(seen, { links: links.map((a) => a.href), via: window.vacanteVia, stored: stored.get('via'), offer: stored.get('sub_offer') || '',
-    box: box ? !box.hidden : null });
+    box: box ? !box.hidden : null, sub_page: subPage ? !subPage.hidden : null });
 });
 console.log(JSON.stringify(done));
 """
@@ -202,6 +204,7 @@ def test_subscription_offer_after_contact():
          "clicks": [{"href": "https://t.me/vacantekz_bot?start=podborka_almaty", "data": {"offer": "sub"}}]},
         {"url": url, "box": True, "offer": "on", "clicks": [{"href": "", "data": {"offer": "close"}}]},
         # Подписался или нажал «Не нужно»: больше не показываем, даже после нового контакта
+    # (подписка кнопкой на странице, data-offer="page", тоже ставит done)
         {"url": url, "box": True, "offer": "done", "clicks": [HH]},
         # Переход в приложение — не контакт с работодателем
         {"url": url, "box": True, "clicks": [APP]})
@@ -212,6 +215,9 @@ def test_subscription_offer_after_contact():
     assert (closed["box"], closed["offer"]) == (False, "done") and closed["ym"][-1] == [77, "params", {"sub_offer": "close"}]
     assert (done["box"], done["offer"]) == (False, "done") and show not in done["ym"]
     assert (to_app["box"], to_app["offer"]) == (False, "")
+    # Плашка подписки до контакта: видна, пока нет плашки после контакта, и прячется, когда та открылась
+    assert fresh["sub_page"] is True and to_app["sub_page"] is True and done["sub_page"] is True
+    assert after_wa["sub_page"] is False and next_page["sub_page"] is False
     # На страницах без блока (списки, главная) контакт только запоминается
     page, = open_pages({"url": "https://vacante.kz/almaty/", "clicks": [HH]})
     assert (page["box"], page["offer"], page["errors"]) == (None, "on", [])

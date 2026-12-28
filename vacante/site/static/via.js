@@ -102,6 +102,9 @@
       const box = document.getElementById('after-contact');
       if (!box || !box.hidden || offer() !== 'on') return;
       box.hidden = false;
+      // Плашка подписки до контакта (#sub-page) больше не нужна: та же кнопка теперь в этой плашке
+      const page = document.getElementById('sub-page');
+      if (page) page.hidden = true;
       metrika('params', { sub_offer: 'show' });
     } catch (e) { /* блок не должен мешать странице */ }
   }

@@ -7932,6 +7932,13 @@
   "v": 3,
   "checked_at": "2026-12-10T15:46:33+00:00"
  },
+ "aktobe:бирманов": {
+  "name": "ИП Бирманов",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-28T19:42:52+00:00"
+ },
  "aktobe:блинова елена владимировна": {
   "name": "Блинова Елена Владимировна",
   "city": "aktobe",
@@ -46459,6 +46466,22 @@
   "v": 3,
   "checked_at": "2026-11-12T03:44:21+00:00"
  },
+ "almaty:квинтет ум": {
+  "name": "КВИНТЕТ УМ",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T19:42:52+00:00",
+  "instagram": "uhoimedved.almaty",
+  "website": "https://uhoimedvedalmaty.taplink.ws/",
+  "source": "https://2gis.kz/almaty/firm/70000001033478401",
+  "avatar_checked_at": "2026-12-28T19:42:53+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "a4ae1ac49611d57d.jpg",
+  "avatar_source": "website"
+ },
  "almaty:квон д с": {
   "name": "КВОН Д.С.",
   "city": "almaty",
@@ -47917,7 +47940,7 @@
   "checked_at": "2026-11-16T15:43:44+00:00",
   "website": "https://mslab.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001089697585",
-  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
+  "avatar_checked_at": "2026-12-28T19:42:53+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -49128,7 +49151,7 @@
   "checked_at": "2026-11-16T15:43:44+00:00",
   "website": "https://mediker.kz/",
   "source": "https://mediker.kz/en/public-private-partnership",
-  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
+  "avatar_checked_at": "2026-12-28T19:42:53+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -62072,7 +62095,7 @@
   "instagram": "bigdreamlab",
   "website": "https://bigdreamlab.kz/",
   "source": "https://bigdreamlab.kz/",
-  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
+  "avatar_checked_at": "2026-12-28T19:42:53+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -63592,7 +63615,7 @@
   "checked_at": "2026-12-21T18:43:02+00:00",
   "website": "https://damuplus.kz/",
   "source": "https://astanahub.com/account/v2/company/13415/profile/data/",
-  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
+  "avatar_checked_at": "2026-12-28T19:42:53+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -80738,7 +80761,7 @@
   "instagram": "shashlikoff_kz",
   "website": "http://www.shashlikoff.com/",
   "source": "https://2gis.kz/astana/firm/70000001046104600",
-  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
+  "avatar_checked_at": "2026-12-28T19:42:53+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -90860,7 +90883,7 @@
   "instagram": "mardenproperty",
   "website": "http://marden.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018313008",
-  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
+  "avatar_checked_at": "2026-12-28T19:42:53+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -92577,6 +92600,15 @@
   "v": 3,
   "checked_at": "2026-11-12T05:44:57+00:00"
  },
+ "astana:шойбеков": {
+  "name": "ШОЙБЕКОВ",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T19:42:52+00:00",
+  "instagram": "zebracoffee.kz",
+  "source": "https://2gis.kz/astana/firm/70000001062719564"
+ },
  "astana:штаб": {
   "name": "Штаб",
   "city": "astana",
@@ -92722,6 +92754,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:экопром": {
+  "name": "ТОО ЭКОПРОМ",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T19:42:52+00:00"
  },
  "astana:экотерм": {
   "name": "Экотерм",
@@ -96657,7 +96696,7 @@
   "checked_at": "2026-11-16T15:43:44+00:00",
   "website": "https://www.intertek.com/",
   "source": "https://2gis.kz/atyrau/firm/70000001037612741",
-  "avatar_checked_at": "2026-12-21T18:43:03+00:00",
+  "avatar_checked_at": "2026-12-28T19:42:53+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -113459,7 +113498,7 @@
   "instagram": "kst_18_mektep_gimnaziya",
   "website": "http://ksg18.edu.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001035160117",
-  "avatar_checked_at": "2026-12-21T19:41:53+00:00",
+  "avatar_checked_at": "2026-12-28T19:42:53+00:00",
   "avatar_tried": [
    "website"
   ]

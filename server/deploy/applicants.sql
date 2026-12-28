@@ -19,7 +19,7 @@ WITH testers AS (
     e.id AS employer_id, e.name AS employer, p.name AS venue, p.city
   FROM employer_vacancies v JOIN venues p ON p.id = v.venue_id JOIN employers e ON e.id = p.employer_id
 ), touches AS (
-  SELECT day, vacancy_id, kind, n, 0 AS with_profile FROM vacancy_clicks WHERE kind NOT IN ('miss', 'ig', 'map')
+  SELECT day, vacancy_id, kind, n, 0 AS with_profile FROM human_clicks WHERE kind NOT IN ('miss', 'ig', 'map')
   UNION ALL
   SELECT date(a.sent_at, '+5 hours'), a.vacancy_id,
     CASE a.method WHEN 'whatsapp' THEN 'wa' WHEN 'telegram' THEN 'tg' WHEN 'call' THEN 'call' WHEN 'hh' THEN 'hh' WHEN 'bot' THEN 'bot' ELSE 'orig' END,

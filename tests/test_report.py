@@ -66,8 +66,10 @@ def test_report_sql_counts_people_not_days():
     db.execute("INSERT INTO profiles (seeker_id, name, city, roles, experience, employment, start, updated_at) "
                "VALUES (5, 'Айгерим', 'almaty', '[]', '', '[]', '', '2026-12-06T05:00:00Z')")
     db.execute("INSERT INTO views (seeker_id, phone_shown, at) VALUES (5, 1, '2026-12-06T06:00:00Z')")
+    # Кнопки сайта с меткой via — люди; без метки — программа без скрипта страницы, в отчёт не идёт (миграция 0046)
     db.execute("INSERT INTO vacancy_clicks (day, vacancy_id, kind, via, source, n) VALUES "
-               "('2026-12-06', 'hh-1', 'wa', '', 'web', 3), ('2026-12-06', 'hh-1', 'hh', '', 'web', 2)")
+               "('2026-12-06', 'hh-1', 'wa', 'chatgpt', 'web', 3), ('2026-12-06', 'hh-1', 'hh', 'chatgpt', 'web', 2), "
+               "('2026-12-06', 'chan-9', 'call', '', 'web', 7), ('2026-12-06', 'chan-9', 'wa', '', 'more', 4)")
 
     week = Period("week", date(2026, 12, 5), date(2026, 12, 6))
     n = report.parse_kv(run_sql(db, report.report_sql(week)))
@@ -338,7 +340,7 @@ def test_outreach_funnel_and_kpis():
                    "VALUES (6, ?, 'Повар', 'almaty', ?, ?, ?)", (vid, sent, sent, sent))
     # «Ещё в похожие»: WhatsApp из блока на сайте (more) и в приложении (appmore); обычная кнопка сайта не в счёт
     for source, n_ in (("more", 2), ("appmore", 1), ("web", 5)):
-        db.execute("INSERT INTO vacancy_clicks (day, vacancy_id, kind, via, source, n) VALUES ('2026-12-06', 'chan-1', 'wa', '', ?, ?)",
+        db.execute("INSERT INTO vacancy_clicks (day, vacancy_id, kind, via, source, n) VALUES ('2026-12-06', 'chan-1', 'wa', 'direct', ?, ?)",
                    (source, n_))
     # Недельная подборка замолчавшим: ушла Ержану, он после неё открыл приложение
     db.execute("INSERT INTO reminders (seeker_id, kind, key, text, due_at, created_at, updated_at, status, sent_at, message_id) "

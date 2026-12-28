@@ -75,13 +75,13 @@ SELECT 'emp_rejected', (SELECT COUNT(DISTINCT application_id) FROM application_e
 SELECT 'emp_messages', (SELECT COUNT(*) FROM messages, p WHERE by = 'employer' AND at >= t1 AND at < t2);
 SELECT 'hired', (SELECT COUNT(DISTINCT application_id) FROM application_events, p WHERE stage = 'hired' AND at >= t1 AND at < t2);
 
--- Переходы к работодателям по вакансиям (vacancy_clicks): прямые кнопки, hh.kz и другие сайты, в приложение
-SELECT 'clicks_direct', (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks, p WHERE kind IN ('wa', 'call', 'tg') AND day BETWEEN d1 AND d2);
-SELECT 'clicks_hh', (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks, p WHERE kind = 'hh' AND day BETWEEN d1 AND d2);
-SELECT 'clicks_other', (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks, p WHERE kind IN ('olx', 'orig', 'bot', 'take') AND day BETWEEN d1 AND d2);
-SELECT 'clicks_app', (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks, p WHERE kind IN ('app', 'pf') AND day BETWEEN d1 AND d2);
-SELECT 'clicks_venue', (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks, p WHERE kind IN ('ig', 'map') AND day BETWEEN d1 AND d2);
-SELECT 'clicks_vacancies', (SELECT COUNT(DISTINCT vacancy_id) FROM vacancy_clicks, p
+-- Переходы к работодателям по вакансиям (human_clicks: vacancy_clicks без обхода программами, миграция 0046): прямые кнопки, hh.kz и другие сайты, в приложение
+SELECT 'clicks_direct', (SELECT coalesce(SUM(n), 0) FROM human_clicks, p WHERE kind IN ('wa', 'call', 'tg') AND day BETWEEN d1 AND d2);
+SELECT 'clicks_hh', (SELECT coalesce(SUM(n), 0) FROM human_clicks, p WHERE kind = 'hh' AND day BETWEEN d1 AND d2);
+SELECT 'clicks_other', (SELECT coalesce(SUM(n), 0) FROM human_clicks, p WHERE kind IN ('olx', 'orig', 'bot', 'take') AND day BETWEEN d1 AND d2);
+SELECT 'clicks_app', (SELECT coalesce(SUM(n), 0) FROM human_clicks, p WHERE kind IN ('app', 'pf') AND day BETWEEN d1 AND d2);
+SELECT 'clicks_venue', (SELECT coalesce(SUM(n), 0) FROM human_clicks, p WHERE kind IN ('ig', 'map') AND day BETWEEN d1 AND d2);
+SELECT 'clicks_vacancies', (SELECT COUNT(DISTINCT vacancy_id) FROM human_clicks, p
   WHERE kind IN ('wa', 'call', 'tg', 'hh', 'olx', 'orig', 'bot', 'take') AND day BETWEEN d1 AND d2);
 
 -- Бот соискателям: сколько сообщений ушло (подборки, напоминания) и скольким людям не дошло (403/400 — заблокировали)
@@ -123,7 +123,7 @@ SELECT 'kpi_start_filled', (SELECT COUNT(*) FROM prof JOIN profiles pr ON pr.see
 SELECT 'kpi_pf_clicks', (SELECT coalesce(SUM(n), 0) FROM profile_clicks, p WHERE day BETWEEN d1 AND d2);
 -- «Отправить такое же сообщение ещё в похожие» после отклика (23.12): нажатия WhatsApp из этого блока на сайте (more)
 -- и в приложении (appmore), переходы /go/ считает сервер
-SELECT 'kpi_more_clicks', (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks, p WHERE source IN ('more', 'appmore') AND kind = 'wa' AND day BETWEEN d1 AND d2);
+SELECT 'kpi_more_clicks', (SELECT coalesce(SUM(n), 0) FROM human_clicks, p WHERE source IN ('more', 'appmore') AND kind = 'wa' AND day BETWEEN d1 AND d2);
 -- Недельная подборка тем, кто перестал открывать ежедневную (23.12, reminder-bot.ts weeklyMessage): сколько ушло
 -- и сколько из получивших потом открыли приложение (seen_at позже подборки)
 SELECT 'kpi_weekly_sent', (SELECT COUNT(*) FROM reminders, p WHERE kind = 'digest' AND text = 'weekly' AND message_id IS NOT NULL AND sent_at >= t1 AND sent_at < t2);

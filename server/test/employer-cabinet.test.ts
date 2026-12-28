@@ -37,12 +37,12 @@ async function setup() {
     INSERT INTO employer_vacancies (id, venue_id, title, source, posted_at, first_seen, last_seen, active) VALUES
       ('rabota4almaty-6919', 1, 'Упаковщик', 'telegram', '2026-11-26T05:00:00Z', '2026-11-26T05:00:00Z', '2026-12-07T05:00:00Z', 1),
       ('rabota4almaty-7000', 2, 'Повар', 'telegram', '2026-11-26T05:00:00Z', '2026-11-26T05:00:00Z', '2026-12-07T05:00:00Z', 1);
-    INSERT INTO vacancy_clicks (day, vacancy_id, source, kind, n) VALUES
-      ('2026-11-30', 'rabota4almaty-6919', 'web', 'call', 9),
-      ('2026-12-06', 'rabota4almaty-6919', 'web', 'call', 3),
-      ('2026-12-06', 'rabota4almaty-6919', 'tg', 'wa', 1),
-      ('2026-12-06', 'rabota4almaty-6919', 'web', 'miss', 4),
-      ('2026-12-06', 'rabota4almaty-7000', 'web', 'wa', 5);
+    INSERT INTO vacancy_clicks (day, vacancy_id, source, kind, n, via) VALUES
+      ('2026-11-30', 'rabota4almaty-6919', 'web', 'call', 9, 'direct'),
+      ('2026-12-06', 'rabota4almaty-6919', 'web', 'call', 3, 'direct'),
+      ('2026-12-06', 'rabota4almaty-6919', 'tg', 'wa', 1, 'direct'),
+      ('2026-12-06', 'rabota4almaty-6919', 'web', 'miss', 4, 'direct'),
+      ('2026-12-06', 'rabota4almaty-7000', 'web', 'wa', 5, 'direct');
     INSERT INTO applications (id, seeker_id, vacancy_id, title, created_at, updated_at, sent_at, method, with_link, stage) VALUES
       (1, 1, 'rabota4almaty-6919', 'Упаковщик', 't', 't', '2026-12-06T05:00:00Z', 'whatsapp', 1, 'sent'),
       (2, 2, 'rabota4almaty-6919', 'Упаковщик', 't', 't', NULL, NULL, 0, 'liked'),
@@ -148,7 +148,7 @@ test("подписка по ссылке из письма, ежедневная
 
   // 07.12: новое нажатие и новый отклик с профилем — сводка 08.12 после 10:00
   s.db.exec(`
-    INSERT INTO vacancy_clicks (day, vacancy_id, source, kind, n) VALUES ('2026-12-07', 'rabota4almaty-6919', 'web', 'wa', 2);
+    INSERT INTO vacancy_clicks (day, vacancy_id, source, kind, n, via) VALUES ('2026-12-07', 'rabota4almaty-6919', 'web', 'wa', 2, 'direct');
     INSERT INTO applications (id, seeker_id, vacancy_id, title, created_at, updated_at, sent_at, method, with_link, stage) VALUES
       (5, 5, 'rabota4almaty-6919', 'Упаковщик', 't', 't', '2026-12-07T09:00:00Z', 'whatsapp', 1, 'sent');
   `);
@@ -172,6 +172,6 @@ test("подписка по ссылке из письма, ежедневная
   const stop = await tg({ callback_query: { id: "q1", from: { id: 900, first_name: "Р" }, data: "es:stop:5", message: { message_id: 7, chat: { id: 900, type: "private" } } } });
   assert.equal(stop.json.handled, true);
   assert.ok((s.db.prepare("SELECT stopped_at FROM employer_digests WHERE tg_chat = 900").get() as { stopped_at: string | null }).stopped_at);
-  s.db.exec(`INSERT INTO vacancy_clicks (day, vacancy_id, source, kind, n) VALUES ('2026-12-09', 'rabota4almaty-6919', 'web', 'call', 2)`);
+  s.db.exec(`INSERT INTO vacancy_clicks (day, vacancy_id, source, kind, n, via) VALUES ('2026-12-09', 'rabota4almaty-6919', 'web', 'call', 2, 'direct')`);
   assert.equal(await runDigests({ ...deps, now: () => T("2026-12-10T06:00:00Z") }), 0);
 });

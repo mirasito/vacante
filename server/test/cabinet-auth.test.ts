@@ -295,7 +295,7 @@ test("убранный из кабинета Telegram перестаёт пол�
 
   // Новый отклик: сводка ему не уходит, даже если бы её кто-то снова включил в базе
   s.db.exec(`UPDATE employer_digests SET stopped_at = NULL WHERE tg_chat = 777;
-    INSERT INTO vacancy_clicks (day, vacancy_id, source, kind, n) VALUES ('2026-12-07', 'rabota4almaty-6919', 'web', 'wa', 2);`);
+    INSERT INTO vacancy_clicks (day, vacancy_id, source, kind, n, via) VALUES ('2026-12-07', 'rabota4almaty-6919', 'web', 'wa', 2, 'direct');`);
   const sent: Sent[] = [];
   const deps = { db: s.db, bot: fakeBot(sent), botToken: TOKEN, profileOrigin: "https://p.vacante.kz", botUsername: "vacantekz_bot" };
   assert.equal(await runDigests({ ...deps, now: () => Date.parse("2026-12-08T06:00:00Z") }), 0);

@@ -148,7 +148,7 @@ export function employerSummary(db: Db, employerId: number, day: string, nowMs: 
     const ids = shown.map((v) => v.id);
     const marks = ids.map(() => "?").join(",");
     for (const c of db
-      .prepare(`SELECT vacancy_id, kind, day, SUM(n) AS n FROM vacancy_clicks WHERE vacancy_id IN (${marks}) GROUP BY 1, 2, 3`)
+      .prepare(`SELECT vacancy_id, kind, day, SUM(n) AS n FROM human_clicks WHERE vacancy_id IN (${marks}) GROUP BY 1, 2, 3`)
       .all(...ids) as { vacancy_id: string; kind: string; day: string; n: number }[]) {
       add(c.vacancy_id, CLICK_KIND[c.kind], c.n, c.day);
     }

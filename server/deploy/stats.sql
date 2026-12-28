@@ -432,12 +432,12 @@ FROM vacancy_clicks WHERE day >= :since AND source = 'web' GROUP BY 1 ORDER BY 2
 
 -- Метку via дописывает к ссылке static/via.js при нажатии. WhatsApp и звонок с сайта без метки — переход
 -- по ссылке из HTML без скрипта страницы: так ходят программы, а не люди
-SELECT '--- WhatsApp и звонок с сайта по дням: с меткой via (люди) и без неё (без скрипта сайта); vacancies — разных вакансий без метки ---' AS '';
-SELECT day,
+SELECT '--- WhatsApp и звонок с сайта по дням (web — кнопки вакансии, more — «Ещё в похожие»): с меткой via (люди) и без неё (без скрипта сайта); vacancies — разных вакансий без метки ---' AS '';
+SELECT day, source,
   SUM(CASE WHEN coalesce(via, '') <> '' THEN n ELSE 0 END) AS with_via,
   SUM(CASE WHEN coalesce(via, '') = '' THEN n ELSE 0 END) AS no_via,
   COUNT(DISTINCT CASE WHEN coalesce(via, '') = '' THEN vacancy_id END) AS vacancies
-FROM vacancy_clicks WHERE day >= :since AND source = 'web' AND kind IN ('wa', 'call') GROUP BY 1 ORDER BY 1;
+FROM vacancy_clicks WHERE day >= :since AND source IN ('web', 'more') AND kind IN ('wa', 'call') GROUP BY 1, 2 ORDER BY 1, 2;
 
 -- Контакты по вакансиям из трёх мест в одном виде: нажатия на сайте и отклики без профиля из приложения
 -- (vacancy_clicks; miss не берём: контакта не нашлось) и отклики с профилем (applications, без тестовых:

@@ -1231,11 +1231,51 @@ def _work_hours(low: str) -> list[tuple[int, int, tuple[int, int]]]:
     return sorted(found)
 
 
+def _next_position(low: str, line_end: int, pairs: list[re.Match], found: list[tuple[int, int, tuple[int, int]]]) -> int:
+    """Где в посте после строки с первым графиком (она кончается в line_end) начинается другая должность со своими
+    часами: заголовок новой должности, блок с другим графиком или с тем же ещё раз («Официанты ⏎ График 2/2 …
+    Техперсонал ⏎ График 2/2, с 21:00 до 09:00»). Нет такой — конец текста."""
+    cuts = [len(low)]
+    hits = _title_hits(low)
+    named = {title for start, _, title, _ in hits if start < line_end}
+    others = [start for start, _, title, _ in hits if start > line_end and title not in named]
+    for start in others:
+        line_start = low.rfind("\n", 0, start) + 1
+        if _ITEM_START.match(_HIRING_WORD.sub("", low[line_start:start])):
+            cuts.append(line_start)
+            break
+    days = {m.groups() for m in pairs if m.start() < line_end}
+    for m in pairs:
+        if m.start() < line_end:
+            continue
+        # Часы другой должности бывают и выше её графика: «Ночная смена: 21:00–09:00 ⏎ График: 2/2»
+        block = low.rfind("\n\n", line_end, m.start())
+        cut = block if block >= 0 else low.rfind("\n", 0, m.start())
+        # Тот же график ещё раз бывает и у одной должности: «Работа посменно 2/2 … График: 2/2, с 10:00 до 22:00»
+        if m.groups() not in days or block >= 0 and (others or any(start < block for start, _, _ in found)):
+            cuts.append(cut)
+            break
+    return min(cuts)
+
+
 def parse_hours(text: str) -> str | None:
-    """Часы работы, когда дней в посте нет: «10:00–22:00», две смены на выбор — «09:00–18:00 или 13:00–22:00», день и
-    ночь — «08:00–20:00 или 20:00–08:00». У должностей или дней разные часы — None: чьи они, по карточке не понять."""
+    """Часы работы: «10:00–22:00», две смены на выбор — «09:00–18:00 или 13:00–22:00», день и ночь — «08:00–20:00 или
+    20:00–08:00». У должностей или дней разные часы — None: чьи они, по карточке не понять. Если дальше в посте другой
+    график (у официанта 2/2, у техперсонала 6/1), берём часы только первого: его дни и стоят на карточке."""
     low = _lower(text)
+    pairs = [m for m in _SCHEDULE.finditer(low)
+             if f"{int(m[1])}/{int(m[2])}" in COMMON_SCHEDULES and not _ADDRESS_LINE.search(_line_at(low, m.start()))]
     found = _work_hours(low)
+    if pairs:
+        first = pairs[0]
+        line_end = low.find("\n", first.start()) % (len(low) + 1)
+        same_line = [m for m in pairs if m.start() < line_end]
+        for m in same_line[1:]:  # «6/1 с 09:00 до 18:00 или 2/2 с 09:00 до 23:00», но не «5/2, 6/1 ⏎ 07:00–19:00»
+            if any(first.end() <= start < m.start() for start, _, _ in found):
+                found = [f for f in found if f[0] < m.start()]
+                break
+        cut = _next_position(low, line_end, pairs, found)
+        found = [f for f in found if f[0] < cut]
     hours = list(dict.fromkeys(h for _, _, h in found))
     if len(hours) == 2 and hours[0] != hours[1][::-1]:
         second = next(i for i, f in enumerate(found) if f[2] == hours[1])
@@ -1838,7 +1878,7 @@ def explain(post: RawPost) -> tuple[Vacancy | None, str | None]:
         salary_min=salary_min,
         salary_max=salary_max,
         salary_period=period,
-        schedule=parse_schedule(own) or parse_schedule(post.text) or parse_hours(own),
+        schedule=", ".join(filter(None, (parse_schedule(own) or parse_schedule(post.text), parse_hours(own)))) or None,
         perks=parse_perks(post.text),
         employer=detect_employer(post.text),
         text=text,

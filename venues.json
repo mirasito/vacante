@@ -61529,6 +61529,13 @@
   "v": 3,
   "checked_at": "2026-11-10T17:48:14+00:00"
  },
+ "astana:baikal": {
+  "name": "Baikal",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T14:41:58+00:00"
+ },
  "astana:baitan": {
   "name": "Baitan",
   "city": "astana",
@@ -73814,6 +73821,13 @@
   "checked_at": "2026-10-28T08:43:39+00:00",
   "instagram": "sherlock_coffee_astana",
   "source": "https://2gis.kz/astana/firm/70000001077842327"
+ },
+ "astana:shopik": {
+  "name": "Shopik",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T14:41:58+00:00"
  },
  "astana:shoqan": {
   "name": "SHOQAN",
@@ -105116,6 +105130,13 @@
   "v": 3,
   "checked_at": "2026-11-10T11:44:07+00:00"
  },
+ "karaganda:темир лизинг": {
+  "name": "ТЕМИР ЛИЗИНГ",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T14:41:58+00:00"
+ },
  "karaganda:теплотранзит караганда": {
   "name": "Теплотранзит Караганда",
   "city": "karaganda",
@@ -116156,6 +116177,22 @@
   "instagram": "navi_pavlodar",
   "source": "https://2gis.kz/pavlodar/firm/70000001031842810"
  },
+ "pavlodar:nazaragrotrade": {
+  "name": "NazarAgroTrade",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T14:41:58+00:00",
+  "instagram": "nazaragrotrade",
+  "website": "https://nazaragrotrade.com/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001097585399",
+  "avatar_checked_at": "2026-12-28T14:41:59+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "18bcd2d7ae43ffa9.jpg",
+  "avatar_source": "website"
+ },
  "pavlodar:neka trade": {
   "name": "NEKA TRADE",
   "city": "pavlodar",
@@ -119098,6 +119135,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-03T06:45:33+00:00"
+ },
+ "pavlodar:темиртранс пв": {
+  "name": "ТемирТранс-ПВ",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T14:41:58+00:00"
  },
  "pavlodar:теннисный центр": {
   "name": "Теннисный центр",

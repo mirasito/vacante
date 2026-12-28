@@ -830,7 +830,7 @@ test("итог «Про» для бота: нажатия на вакансию 
   await setup();
   const clicks = (body: unknown, headers: Record<string, string> = { authorization: `Bearer ${internalKey(TOKEN)}` }) =>
     s.call("POST", "/internal/job-clicks", { headers, body });
-  const add = s.db.prepare("INSERT INTO vacancy_clicks (day, vacancy_id, kind, via, source, n) VALUES (?, ?, ?, '', 'web', ?)");
+  const add = s.db.prepare("INSERT INTO vacancy_clicks (day, vacancy_id, kind, via, source, n) VALUES (?, ?, ?, 'direct', 'web', ?)");
   add.run("2026-12-01", "bot-57", "wa", 5); // до начала «Про»
   add.run("2026-12-02", "bot-57", "wa", 3);
   add.run("2026-12-03", "bot-57", "call", 2);
@@ -844,7 +844,7 @@ test("итог «Про» для бота: нажатия на вакансию 
 
 test("цифры для «Работодателям»: переходы и прямые контакты за 7 полных дней, только по ключу", async () => {
   await setup();
-  const add = s.db.prepare("INSERT INTO vacancy_clicks (day, vacancy_id, kind, via, source, n) VALUES (?, ?, ?, '', 'web', ?)");
+  const add = s.db.prepare("INSERT INTO vacancy_clicks (day, vacancy_id, kind, via, source, n) VALUES (?, ?, ?, 'direct', 'web', ?)");
   add.run("2026-11-26", "a-1", "wa", 50); // раньше недели
   add.run("2026-11-27", "a-1", "wa", 3);
   add.run("2026-12-02", "a-2", "call", 2);

@@ -412,7 +412,7 @@ export function internalRoutes(ctx: Ctx): Route[] {
       if (!Number.isSafeInteger(jobId) || jobId <= 0 || !since) throw new HttpError(400, "Нужны job_id и since (ГГГГ-ММ-ДД)");
       const row = ctx.db
         .prepare(
-          `SELECT coalesce(SUM(n), 0) AS n FROM vacancy_clicks
+          `SELECT coalesce(SUM(n), 0) AS n FROM human_clicks
            WHERE vacancy_id = ? AND day >= ? AND kind IN ('wa', 'call', 'tg', 'bot', 'take')`,
         )
         .get(`bot-${jobId}`, since) as { n: number };
@@ -480,10 +480,10 @@ export function publicNumbers(db: Ctx["db"], now: number) {
   const to = localDay(now - DAY_MS);
   const from = localDay(now - 7 * DAY_MS);
   const sum = (kinds: string) =>
-    Number((db.prepare(`SELECT coalesce(SUM(n), 0) AS n FROM vacancy_clicks WHERE day BETWEEN ? AND ? AND kind IN (${kinds})`).get(from, to) as { n: number }).n);
+    Number((db.prepare(`SELECT coalesce(SUM(n), 0) AS n FROM human_clicks WHERE day BETWEEN ? AND ? AND kind IN (${kinds})`).get(from, to) as { n: number }).n);
   const direct = sum("'wa', 'call', 'tg'");
   const reached = Number(
-    (db.prepare("SELECT COUNT(DISTINCT vacancy_id) AS n FROM vacancy_clicks WHERE day BETWEEN ? AND ? AND kind IN ('wa', 'call', 'tg')").get(from, to) as { n: number }).n,
+    (db.prepare("SELECT COUNT(DISTINCT vacancy_id) AS n FROM human_clicks WHERE day BETWEEN ? AND ? AND kind IN ('wa', 'call', 'tg')").get(from, to) as { n: number }).n,
   );
   // Анкеты без тестовых (проверка выкладки и имена «тест/test»), как в отчёте
   const profiles = Number(

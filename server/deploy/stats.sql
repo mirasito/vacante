@@ -404,11 +404,11 @@ SELECT week, days, site_direct, site_out, app_sent, site_direct + site_out + app
   SELECT w.week, w.days,
     (SELECT coalesce(SUM(n), 0) FROM contact_clicks c WHERE c.day BETWEEN w.first_day AND w.last_day AND c.kind IN ('wa', 'call', 'tg')
        AND c.day NOT IN ('2026-11-18', '2026-11-23')) AS site_direct,
-    (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks c WHERE c.day BETWEEN w.first_day AND w.last_day
+    (SELECT coalesce(SUM(n), 0) FROM human_clicks c WHERE c.day BETWEEN w.first_day AND w.last_day
        AND c.kind IN ('hh', 'olx', 'orig', 'bot', 'take') AND c.source <> 'app') AS site_out,
     (SELECT COUNT(*) FROM sent s WHERE s.day BETWEEN w.first_day AND w.last_day)
       + (SELECT coalesce(SUM(n), 0) FROM funnel_counts f WHERE f.day BETWEEN w.first_day AND w.last_day AND f.step = 'sent_plain') AS app_sent,
-    (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks c WHERE c.day BETWEEN w.first_day AND w.last_day AND c.kind IN ('app', 'pf')) AS to_app
+    (SELECT coalesce(SUM(n), 0) FROM human_clicks c WHERE c.day BETWEEN w.first_day AND w.last_day AND c.kind IN ('app', 'pf')) AS to_app
   FROM weeks w
 ) ORDER BY week;
 
@@ -444,7 +444,7 @@ FROM vacancy_clicks WHERE day >= :since AND source IN ('web', 'more') AND kind I
 -- способ отклика переведён в тот же вид, with_profile = 1). Отклики с профилем добавлены, чтобы в списки
 -- попадали и вакансии, на которые откликаются из каналов: там кнопка ведёт сразу в приложение, мимо сайта.
 CREATE TEMP VIEW touches AS
-  SELECT day, vacancy_id, kind, n, 0 AS with_profile FROM vacancy_clicks WHERE kind NOT IN ('miss', 'ig', 'map')
+  SELECT day, vacancy_id, kind, n, 0 AS with_profile FROM human_clicks WHERE kind NOT IN ('miss', 'ig', 'map')
   UNION ALL
   SELECT date(a.sent_at, '+5 hours'), a.vacancy_id,
     CASE a.method WHEN 'whatsapp' THEN 'wa' WHEN 'telegram' THEN 'tg' WHEN 'call' THEN 'call' WHEN 'hh' THEN 'hh' WHEN 'bot' THEN 'bot' ELSE 'orig' END,
@@ -572,9 +572,9 @@ FROM emp_touch WHERE direct > 0 ORDER BY direct DESC, total DESC, employer_id LI
 -- этого дня. Имя и Telegram работодателя не выводим, только номер вакансии и название, как на сайте.
 SELECT '--- вакансии работодателей из бота: контакты на сайте и в приложении (с 27.11), отклики с профилем, открытия профилей ---' AS '';
 SELECT v.id AS vacancy, substr(v.title, 1, 30) AS title, date(v.posted_at, '+5 hours') AS posted, v.active,
-  (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks c WHERE c.vacancy_id = v.id AND c.kind IN ('wa', 'call', 'tg')) AS direct,
-  (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks c WHERE c.vacancy_id = v.id AND c.kind IN ('bot', 'take')) AS to_bot,
-  (SELECT coalesce(SUM(n), 0) FROM vacancy_clicks c WHERE c.vacancy_id = v.id AND c.kind IN ('app', 'pf')) AS to_app,
+  (SELECT coalesce(SUM(n), 0) FROM human_clicks c WHERE c.vacancy_id = v.id AND c.kind IN ('wa', 'call', 'tg')) AS direct,
+  (SELECT coalesce(SUM(n), 0) FROM human_clicks c WHERE c.vacancy_id = v.id AND c.kind IN ('bot', 'take')) AS to_bot,
+  (SELECT coalesce(SUM(n), 0) FROM human_clicks c WHERE c.vacancy_id = v.id AND c.kind IN ('app', 'pf')) AS to_app,
   (SELECT COUNT(*) FROM emp_apps a WHERE a.vacancy_id = v.id) AS applies,
   (SELECT coalesce(SUM(views > 0), 0) FROM emp_apps a WHERE a.vacancy_id = v.id) AS opened
 FROM employer_vacancies v WHERE v.source = 'bot' ORDER BY v.posted_at;

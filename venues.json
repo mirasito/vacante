@@ -250,6 +250,15 @@
   "avatar": "57b6970a6082bf65.jpg",
   "avatar_source": "website"
  },
+ "aktau:augan light": {
+  "name": "AUGAN Light",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "instagram": "augan_light",
+  "source": "https://2gis.kz/aktau/firm/70000001096845931"
+ },
  "aktau:autostock": {
   "name": "AUTOSTOCK",
   "city": "aktau",
@@ -366,6 +375,13 @@
   "avatar": "15cfc8537dd7bb56.jpg",
   "avatar_source": "website"
  },
+ "aktau:cameli": {
+  "name": "CAMELI",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00"
+ },
  "aktau:caspian coast": {
   "name": "Caspian Coast",
   "city": "aktau",
@@ -410,6 +426,15 @@
   "checked_at": "2026-11-30T13:45:24+00:00",
   "instagram": "caspian.safety",
   "source": "https://2gis.kz/aktau/firm/70000001065263453"
+ },
+ "aktau:celebrity": {
+  "name": "Celebrity",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "instagram": "celebrity_aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001058941847"
  },
  "aktau:chechil aktau": {
   "name": "Chechil Aktau",
@@ -598,6 +623,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "aktau:dolce": {
+  "name": "Dolce",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "instagram": "dolce.aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001119888672"
  },
  "aktau:doral": {
   "name": "DORAL",
@@ -1471,6 +1505,15 @@
   "instagram": "pinta_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001063253681"
  },
+ "aktau:place coffee & lounge": {
+  "name": "PLACE coffee & lounge",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "instagram": "place_coffee_lounge",
+  "source": "https://2gis.kz/aktau/firm/70000001103409849"
+ },
  "aktau:poplate": {
   "name": "POPLATE",
   "city": "aktau",
@@ -1669,6 +1712,15 @@
   "checked_at": "2026-11-13T14:45:29+00:00",
   "instagram": "sak_monshasy_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001089559868"
+ },
+ "aktau:salam bro": {
+  "name": "SALAM BRO",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "instagram": "salam_bro_aktau",
+  "source": "https://2gis.kz/aktau/firm/70000001110428203"
  },
  "aktau:sandavinci": {
   "name": "SanDaVinci",
@@ -7962,6 +8014,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-06T16:42:33+00:00"
+ },
+ "aktobe:ермеков р к": {
+  "name": "Ермеков Р.К.",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00"
  },
  "aktobe:жалын 2040": {
   "name": "Жалын 2040",
@@ -20396,6 +20455,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-05T21:44:29+00:00"
+ },
+ "almaty:golden lotus hogo": {
+  "name": "GOLDEN LOTUS HOGO",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "instagram": "goldenlotus_hogo",
+  "source": "https://2gis.kz/almaty/firm/70000001119564029"
  },
  "almaty:golden musk": {
   "name": "Golden Musk",
@@ -38503,6 +38571,13 @@
   "v": 3,
   "checked_at": "2026-11-30T06:45:33+00:00"
  },
+ "almaty:актерские кастинги": {
+  "name": "Актерские кастинги",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00"
+ },
  "almaty:актуаль клуб оптика лтд": {
   "name": "Актуаль Клуб Оптика ЛТД",
   "city": "almaty",
@@ -38518,6 +38593,15 @@
   ],
   "avatar": "efbdd60afc45a0a9.jpg",
   "avatar_source": "telegram"
+ },
+ "almaty:акунин": {
+  "name": "Акунин",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "instagram": "akunin.almaty.sushi",
+  "source": "https://2gis.kz/almaty/firm/70000001050828729"
  },
  "almaty:акхатова": {
   "name": "ИП Акхатова",
@@ -61341,6 +61425,15 @@
   "v": 3,
   "checked_at": "2026-11-19T02:41:44+00:00"
  },
+ "astana:best chicken": {
+  "name": "Best Chicken",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "instagram": "best_chicken_astana",
+  "source": "https://2gis.kz/astana/firm/70000001118770543"
+ },
  "astana:best chicken astana": {
   "name": "BEST CHICKEN ASTANA",
   "city": "astana",
@@ -67732,6 +67825,21 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T22:45:03+00:00"
+ },
+ "astana:kt&g global kazakhstan кей ти энд джи глобал казахстан": {
+  "name": "KT&G GLOBAL KAZAKHSTAN (КЕЙ-ТИ-ЭНД-ДЖИ ГЛОБАЛ КАЗАХСТАН)",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "website": "https://ktng.com/",
+  "source": "https://2gis.kz/almaty/firm/70000001117733850",
+  "avatar_checked_at": "2026-12-28T07:43:41+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "ba54faa1cc1a430e.jpg",
+  "avatar_source": "website"
  },
  "astana:kuandyk partners": {
   "name": "KUANDYK PARTNERS",
@@ -87580,6 +87688,13 @@
   "v": 3,
   "checked_at": "2026-10-30T03:43:38+00:00"
  },
+ "astana:сафия": {
+  "name": "Сафия",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00"
+ },
  "astana:сая констракшн": {
   "name": "“Сая Констракшн",
   "city": "astana",
@@ -103546,6 +103661,15 @@
   "v": 3,
   "checked_at": "2026-12-05T09:42:52+00:00"
  },
+ "karaganda:производственный кооператив фирма дантист": {
+  "name": "Производственный кооператив фирма Дантист",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "instagram": "stomatologiya_dantist_krg",
+  "source": "https://2gis.kz/karaganda/firm/11822477302830585"
+ },
  "karaganda:проф стиль": {
   "name": "Проф-Стиль",
   "city": "karaganda",
@@ -110275,6 +110399,13 @@
   "v": 3,
   "checked_at": "2026-12-13T10:42:12+00:00"
  },
+ "kostanay:костанай 2026": {
+  "name": "ИП Костанай-2026",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00"
+ },
  "kostanay:костанай dwt двт": {
   "name": "Костанай DWT/ДВТ",
   "city": "kostanay",
@@ -114986,6 +115117,19 @@
   "v": 3,
   "checked_at": "2026-11-15T08:42:08+00:00"
  },
+ "pavlodar:loft park": {
+  "name": "LOFT PARK",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "website": "https://loftpark.kz/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001100237368",
+  "avatar_checked_at": "2026-12-28T07:43:41+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "pavlodar:log4": {
   "name": "LOG4",
   "city": "pavlodar",
@@ -117747,6 +117891,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-09T11:44:19+00:00"
+ },
+ "pavlodar:северный": {
+  "name": "СЕВЕРНЫЙ",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00"
  },
  "pavlodar:секвойя сервис": {
   "name": "СЕКВОЙЯ СЕРВИС",
@@ -127512,6 +127663,13 @@
   "v": 3,
   "checked_at": "2026-11-13T09:43:52+00:00"
  },
+ "shymkent:olzha security": {
+  "name": "OLZHA SECURITY",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00"
+ },
  "shymkent:omar group": {
   "name": "ИП OMAR group",
   "city": "shymkent",
@@ -129959,6 +130117,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-17T08:44:12+00:00"
+ },
+ "shymkent:жібек жолы 48": {
+  "name": "Жібек жолы 48",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00"
  },
  "shymkent:жұманова ақерке": {
   "name": "Жұманова Ақерке",
@@ -137397,6 +137562,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-08T07:43:16+00:00"
+ },
+ "uralsk:wildberries": {
+  "name": "WILDBERRIES",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T07:43:40+00:00",
+  "website": "https://wildberries.kz/",
+  "source": "https://2gis.kz/uralsk/firm/70000001057258596",
+  "avatar_checked_at": "2026-12-28T07:43:41+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "uralsk:yuki": {
   "name": "YUKI",

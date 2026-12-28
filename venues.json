@@ -655,6 +655,15 @@
    "website"
   ]
  },
+ "aktau:danatuman": {
+  "name": "DANATUMAN",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "danatuman",
+  "source": "https://2gis.kz/aktau/firm/70000001031006114"
+ },
  "aktau:dark cloud": {
   "name": "Dark Cloud",
   "city": "aktau",
@@ -1259,6 +1268,15 @@
   "checked_at": "2026-10-29T23:43:36+00:00",
   "instagram": "kitsu.rolls",
   "source": "https://2gis.kz/aktau/firm/70000001102936200"
+ },
+ "aktau:kohico": {
+  "name": "KOHICO",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "kohico.kz",
+  "source": "https://2gis.kz/aktau/firm/70000001102456800"
  },
  "aktau:koktem": {
   "name": "KOKTEM",
@@ -2387,6 +2405,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T07:44:34+00:00"
+ },
+ "aktau:yomy": {
+  "name": "YOMY",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "yomy.kz",
+  "source": "https://2gis.kz/aktau/firm/70000001120309561"
  },
  "aktau:yomy mart": {
   "name": "YOMY Mart",
@@ -9026,6 +9053,15 @@
   "v": 3,
   "checked_at": "2026-12-08T18:42:48+00:00"
  },
+ "aktobe:общеобразовательная средняя школа 86": {
+  "name": "Общеобразовательная средняя школа №86",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "86school.86",
+  "source": "https://2gis.kz/aktobe/firm/70000001110731483"
+ },
  "aktobe:олжа": {
   "name": "ОЛЖА",
   "city": "aktobe",
@@ -9286,6 +9322,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-14T07:44:28+00:00"
+ },
+ "aktobe:сарқыт": {
+  "name": "Сарқыт",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "sarqyt.qazaqstan",
+  "source": "https://2gis.kz/aktobe/firm/70000001058778248"
  },
  "aktobe:саулет құрылыс сервис 2007": {
   "name": "Саулет Құрылыс Сервис - 2007",
@@ -14157,6 +14202,15 @@
   "checked_at": "2026-11-11T11:45:06+00:00",
   "instagram": "balbakery",
   "source": "https://2gis.kz/almaty/firm/70000001116397066"
+ },
+ "almaty:bal bakery": {
+  "name": "BAL BAKERY",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "balbakery",
+  "source": "https://2gis.kz/almaty/firm/70000001104437752"
  },
  "almaty:bal food": {
   "name": "Bal food",
@@ -25812,6 +25866,13 @@
   "v": 3,
   "checked_at": "2026-10-29T07:46:02+00:00"
  },
+ "almaty:looglecom": {
+  "name": "ТОО Looglecom",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00"
+ },
  "almaty:lord": {
   "name": "Lord",
   "city": "almaty",
@@ -29543,6 +29604,15 @@
   ],
   "avatar": "28c6cec3ca51ca61.jpg",
   "avatar_source": "website"
+ },
+ "almaty:passo": {
+  "name": "PASSO",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "passo_kz",
+  "source": "https://2gis.kz/almaty/firm/70000001087607871"
  },
  "almaty:patentes talgo s l филиал в республике казахстан": {
   "name": "Patentes Talgo, S.L. Филиал в Республике Казахстан",
@@ -35664,6 +35734,20 @@
   "v": 3,
   "checked_at": "2026-11-11T13:44:34+00:00"
  },
+ "almaty:tutin lounge bar": {
+  "name": "TUTIN LOUNGE BAR",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "tytin_lounge_bar",
+  "website": "https://www.tytinbar.kz/",
+  "source": "https://yandex.kz/maps/ru/org/tytin/158951172293/",
+  "avatar_checked_at": "2026-12-28T13:44:20+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:tvin kazakhstan твин казахстан": {
   "name": "TVIN KAZAKHSTAN (ТВИН КАЗАХСТАН)",
   "city": "almaty",
@@ -40261,10 +40345,12 @@
   "instagram": "architecture_of_happiness.kz",
   "website": "https://arhitekturaschastya.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001104536798",
-  "avatar_checked_at": "2026-12-21T13:42:50+00:00",
+  "avatar_checked_at": "2026-12-28T13:44:20+00:00",
   "avatar_tried": [
    "website"
-  ]
+  ],
+  "avatar": "338a2f424e984a6e.jpg",
+  "avatar_source": "website"
  },
  "almaty:арыстанова ж б": {
   "name": "Арыстанова Ж.Б.",
@@ -54347,7 +54433,7 @@
   "instagram": "spk_stalkom",
   "website": "http://seversteel.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001043987524",
-  "avatar_checked_at": "2026-12-21T13:42:50+00:00",
+  "avatar_checked_at": "2026-12-28T13:44:20+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -64579,6 +64665,15 @@
   "instagram": "fade.lab.x",
   "source": "https://2gis.kz/astana/firm/70000001113637339"
  },
+ "astana:fagum": {
+  "name": "FAGUM",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "fagum_kz",
+  "source": "https://2gis.kz/astana/firm/70000001034896167"
+ },
  "astana:fahrenhite jewelry studio": {
   "name": "Fahrenhite Jewelry Studio",
   "city": "astana",
@@ -73462,6 +73557,13 @@
   "checked_at": "2026-10-29T05:44:59+00:00",
   "instagram": "senimstaff",
   "source": "https://2gis.kz/astana/firm/70000001117886885"
+ },
+ "astana:senimen books": {
+  "name": "Senimen Books",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00"
  },
  "astana:seoultechservice": {
   "name": "SEOULTECHSERVICE",
@@ -95023,6 +95125,15 @@
   "instagram": "shafran.kz",
   "source": "https://2gis.kz/atyrau/firm/70000001034738612"
  },
+ "atyrau:shelby": {
+  "name": "SHELBY",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "shelby.atyrau",
+  "source": "https://2gis.kz/atyrau/firm/70000001118729520"
+ },
  "atyrau:shishka edition": {
   "name": "shishka edition",
   "city": "atyrau",
@@ -103863,6 +103974,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-23T08:45:49+00:00"
+ },
+ "karaganda:многопрофильная больница 1": {
+  "name": "Многопрофильная больница № 1",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "auruhana1_karagandy",
+  "source": "https://2gis.kz/karaganda/firm/11822477302846415"
  },
  "karaganda:молочный альянс": {
   "name": "Молочный альянс",
@@ -141140,6 +141260,19 @@
   "instagram": "doscar_service_ukg",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001094244777"
  },
+ "ust-kamenogorsk:dosjan temir joly": {
+  "name": "Dosjan temir joly",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "website": "https://www.dtj.kz/",
+  "source": "https://kase.kz/kz/listing/issuers/DTJL",
+  "avatar_checked_at": "2026-12-28T13:44:20+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "ust-kamenogorsk:dpd kazakhstan": {
   "name": "DPD Kazakhstan",
   "city": "ust-kamenogorsk",
@@ -142443,6 +142576,20 @@
   "checked_at": "2026-11-05T19:43:27+00:00",
   "instagram": "alle_ukg",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001034692436"
+ },
+ "ust-kamenogorsk:аллея": {
+  "name": "Аллея",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T13:44:19+00:00",
+  "instagram": "metal_mebel_ukg",
+  "website": "http://alea.kz/",
+  "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001019195715",
+  "avatar_checked_at": "2026-12-28T13:44:20+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "ust-kamenogorsk:алтай ойл": {
   "name": "Алтай Ойл",

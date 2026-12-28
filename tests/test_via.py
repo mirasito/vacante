@@ -34,13 +34,16 @@ const done = JSON.parse(fs.readFileSync(0, 'utf8')).map((page) => {
   if (page.offer !== undefined) stored.set('sub_offer', page.offer);
   // Блок подписки после контакта (#after-contact в vacancy.html): есть только на страницах, где его задали
   const box = page.box ? { hidden: true } : null;
+  // Ссылки, которые скрипт находит на странице через querySelectorAll
+  const links = (page.links || []).map((href) => ({ href }));
   const dataset = { api: page.api === undefined ? 'https://api.vacante.kz' : page.api,
     metrika: page.metrika === undefined ? '77' : page.metrika };
   const window = {
     URL, URLSearchParams,
     location: new URL(page.url),
     document: Object.assign({ referrer: page.referrer || '', currentScript: { dataset },
-      addEventListener: (type, fn) => { listeners[type] = fn; } },
+      addEventListener: (type, fn) => { listeners[type] = fn; },
+      querySelectorAll: (selector) => { seen.selector = selector; return links; } },
       box ? { getElementById: (id) => (id === 'after-contact' ? box : null) } : {}),
     navigator: {},
     fetch: (url, init) => { seen.fetches.push([url, init]); return Promise.resolve(); },
@@ -66,7 +69,7 @@ const done = JSON.parse(fs.readFileSync(0, 'utf8')).map((page) => {
     } catch (e) { seen.errors.push(String(e)); }
     seen.hrefs.push(el && el.href);
   }
-  return Object.assign(seen, { via: window.vacanteVia, stored: stored.get('via'), offer: stored.get('sub_offer') || '',
+  return Object.assign(seen, { links: links.map((a) => a.href), via: window.vacanteVia, stored: stored.get('via'), offer: stored.get('sub_offer') || '',
     box: box ? !box.hidden : null });
 });
 console.log(JSON.stringify(done));
@@ -168,6 +171,21 @@ def test_direct_button_gets_source_label_and_is_not_counted_twice():
     assert page["ym"] == [[77, "reachGoal", "contact", {"kind": "wa", "via": "google"}],
                           [77, "params", {"contact": "wa"}]] * 2
 
+
+
+def test_direct_buttons_get_source_label_on_page_load():
+    # «Открыть в новой вкладке» из меню и долгое нажатие на телефоне не дают click: метка нужна в ссылке заранее
+    page, no_api = open_pages(
+        {"url": "https://vacante.kz/v/chan-31/", "referrer": "https://chatgpt.com/", "links": [GO, GO + "&via=tg"]},
+        {"url": "https://vacante.kz/v/chan-31/", "api": "", "links": [GO]})
+    assert page["selector"] == 'a[href^="https://api.vacante.kz/go/"]'
+    assert page["links"] == [GO + "&via=chatgpt", GO + "&via=tg"] and page["errors"] == []
+    # Нажатие на ту же ссылку метку второй раз не дописывает
+    again = open_pages({"url": "https://vacante.kz/v/chan-31/", "referrer": "https://chatgpt.com/", "links": [GO],
+                        "clicks": [{"href": GO + "&via=chatgpt"}]})[0]
+    assert again["hrefs"] == [GO + "&via=chatgpt"]
+    # Без адреса сервера ссылки не трогаем
+    assert no_api["links"] == [GO] and "selector" not in no_api
 
 
 def test_subscription_offer_after_contact():

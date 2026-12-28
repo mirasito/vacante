@@ -70,7 +70,7 @@ const beacon = (s: TestServer, body: unknown, headers: Record<string, string> = 
 
 test("WhatsApp: сразу в чат с номером из поста и готовым текстом; номер сохраняется на сервере", async () => {
   const { s, fetched } = await server();
-  const r = await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&t=" + encodeURIComponent("Бариста"));
+  const r = await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&via=direct&t=" + encodeURIComponent("Бариста"));
   assert.equal(r.status, 302);
   const to = new URL(String(r.headers.location));
   assert.equal(to.origin + to.pathname, "https://wa.me/77011234567");
@@ -138,8 +138,8 @@ test("свой текст из окна отклика уходит в WhatsApp 
 
 test("нажатия считаются по дням, источникам и видам; видны в админке", async () => {
   const { s } = await server();
-  await s.call("GET", "/go/almatyrabota1-21258/wa?s=web");
-  await s.call("GET", "/go/almatyrabota1-21258/wa?s=web");
+  await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&via=direct");
+  await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&via=direct");
   await s.call("GET", "/go/almatyrabota1-21258/call?s=tg");
   await s.call("GET", "/go/almatyrabota1-21300/wa?s=%3Cscript%3E"); // метка не по формату, контакта нет
   const r = await s.call("GET", "/admin/funnel?days=7", { headers: admin });
@@ -210,13 +210,13 @@ test("робот под видом браузера, который обходи
   const robot = { "x-forwarded-for": "203.0.113.7" };
   const statuses: string[] = [];
   for (let i = 0; i < 20; i++) {
-    const r = await s.call("GET", `/go/almatyrabota1-${22000 + i}/wa?s=web`, { headers: robot });
+    const r = await s.call("GET", `/go/almatyrabota1-${22000 + i}/wa?s=web&via=direct`, { headers: robot });
     statuses.push(String(r.headers.location).startsWith("https://wa.me/") ? "wa" : "post");
   }
   // Первые 15 разных вакансий — как у человека, дальше ведём на пост без номера
   assert.deepEqual(statuses, [...Array(15).fill("wa"), ...Array(5).fill("post")]);
   // Человек с другого адреса в тот же день получает номер как обычно
-  const person = await s.call("GET", "/go/almatyrabota1-22000/wa?s=web", { headers: { "x-forwarded-for": "198.51.100.2" } });
+  const person = await s.call("GET", "/go/almatyrabota1-22000/wa?s=web&via=direct", { headers: { "x-forwarded-for": "198.51.100.2" } });
   assert.match(String(person.headers.location), /^https:\/\/wa\.me\//);
   const kinds = Object.fromEntries(
     (s.db.prepare("SELECT kind, n FROM contact_clicks").all() as { kind: string; n: number }[]).map((r) => [r.kind, Number(r.n)]),
@@ -225,6 +225,36 @@ test("робот под видом браузера, который обходи
   // Тот же человек много раз открывает одну вакансию — это не обход
   for (let i = 0; i < 30; i++) await s.call("GET", "/go/almatyrabota1-22001/wa", { headers: { "x-forwarded-for": "198.51.100.3" } });
   assert.equal((s.db.prepare("SELECT n FROM contact_clicks WHERE kind = 'robot'").get() as { n: number }).n, 5);
+});
+
+test("кнопка сайта и «Ещё в похожие» без метки via (ссылку открыли без скрипта страницы) — робот: номера нет, в нажатия людей не идёт", async () => {
+  const { s } = await server();
+  const visitor = { "x-forwarded-for": "198.51.100.20" };
+  // Ссылка как в HTML страницы, без via: ведём на пост, номер не отдаём
+  const bare = await s.call("GET", "/go/almatyrabota1-21258/call?s=web", { headers: visitor });
+  assert.equal(bare.status, 302);
+  assert.equal(bare.headers.location, "https://t.me/almatyrabota1/21258");
+  const wa = await s.call("GET", "/go/almatyrabota1-21258/wa?s=web", { headers: visitor });
+  assert.equal(wa.headers.location, "https://t.me/almatyrabota1/21258");
+  // Метка не по формату — то же самое
+  await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&via=" + encodeURIComponent("<b>"), { headers: visitor });
+  // Человек на сайте: скрипт дописал via — номер как обычно
+  const person = await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&via=chatgpt", { headers: visitor });
+  assert.match(String(person.headers.location), /^https:\/\/wa\.me\//);
+  // «Ещё в похожие» на той же странице: так же
+  const more = await s.call("GET", "/go/almatyrabota1-21258/wa?s=more", { headers: visitor });
+  assert.equal(more.headers.location, "https://t.me/almatyrabota1/21258");
+  // Кнопки каналов и бота метки via не несут: им номер отдаётся как раньше
+  const channel = await s.call("GET", "/go/almatyrabota1-21258/wa?s=tg", { headers: visitor });
+  assert.match(String(channel.headers.location), /^https:\/\/wa\.me\//);
+  assert.deepEqual(
+    s.db.prepare("SELECT source, kind, n FROM contact_clicks ORDER BY source, kind").all().map((r) => ({ ...r })),
+    [{ source: "more", kind: "robot", n: 1 }, { source: "tg", kind: "wa", n: 1 }, { source: "web", kind: "robot", n: 3 }, { source: "web", kind: "wa", n: 1 }],
+  );
+  assert.deepEqual(
+    clicks(s).map(({ source, kind, via, n }) => ({ source, kind, via, n })),
+    [{ source: "tg", kind: "wa", via: "", n: 1 }, { source: "web", kind: "wa", via: "chatgpt", n: 1 }],
+  );
 });
 
 test("нажатие человека пишется ещё и по вакансии, с источником визита из ссылки (via)", async () => {
@@ -236,12 +266,12 @@ test("нажатие человека пишется ещё и по ваканс
   await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&via=chatgpt");
   await s.call("GET", "/go/almatyrabota1-21258/call?s=web&via=google");
   await s.call("GET", "/go/almatyrabota1-21258/tg?s=tg"); // ссылка без via: страница из кэша или старая ссылка
-  await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&via=" + encodeURIComponent("Chat GPT<script>")); // via не по формату
+  // via не по формату: как без метки, это не нажатие человека на сайте
+  await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&via=" + encodeURIComponent("Chat GPT<script>"));
   await s.call("GET", "/go/almatyrabota1-21300/wa?s=web&via=direct"); // контакта нет: человек ушёл на пост
   assert.deepEqual(clicks(s), [
     { day: "2026-11-04", vacancy_id: "almatyrabota1-21258", kind: "call", via: "google", source: "web", n: 1 },
     { day: "2026-11-04", vacancy_id: "almatyrabota1-21258", kind: "tg", via: "", source: "tg", n: 1 },
-    { day: "2026-11-04", vacancy_id: "almatyrabota1-21258", kind: "wa", via: "", source: "web", n: 1 },
     { day: "2026-11-04", vacancy_id: "almatyrabota1-21258", kind: "wa", via: "chatgpt", source: "web", n: 2 },
     { day: "2026-11-04", vacancy_id: "almatyrabota1-21300", kind: "miss", via: "direct", source: "web", n: 1 },
   ]);
@@ -252,7 +282,8 @@ test("нажатие человека пишется ещё и по ваканс
       { source: "tg", kind: "tg", n: 1 },
       { source: "web", kind: "call", n: 1 },
       { source: "web", kind: "miss", n: 1 },
-      { source: "web", kind: "wa", n: 3 },
+      { source: "web", kind: "robot", n: 1 },
+      { source: "web", kind: "wa", n: 2 },
     ],
   );
 });
@@ -373,7 +404,7 @@ test("маячок: от одного посетителя за день счи�
   for (let i = 0; i < 3; i++) await beacon(s, { id: "hh-1", kind: "hh", via: "google" }, { "x-forwarded-for": "198.51.100.2" });
   assert.equal(count(s, "SELECT n FROM vacancy_clicks WHERE vacancy_id = 'hh-1'"), 4);
   // Порог кнопок связи маячок не трогает: тот же посетитель получает номер работодателя
-  const go = await s.call("GET", "/go/almatyrabota1-21258/wa?s=web", { headers: visitor });
+  const go = await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&via=direct", { headers: visitor });
   assert.match(String(go.headers.location), /^https:\/\/wa\.me\//);
   assert.equal(count(s, "SELECT COUNT(*) AS n FROM contact_clicks WHERE kind = 'robot'"), 0);
   // На следующий день счёт посетителя начинается заново
@@ -445,7 +476,7 @@ test("разных вакансий за день пишется не больш
   assert.equal(count(s, "SELECT n FROM vacancy_clicks WHERE vacancy_id = 'hh-42'"), 2);
 
   // У кнопок связи свой такой же предел: маячок его не расходует, а сверх него переход и общий счётчик работают как раньше
-  await each((i) => s.call("GET", `/go/channel-${i}/wa?s=web`, { headers: from(i) }));
+  await each((i) => s.call("GET", `/go/channel-${i}/wa?s=web&via=direct`, { headers: from(i) }));
   assert.equal(count(s, "SELECT COUNT(*) AS n FROM vacancy_clicks WHERE kind = 'miss'"), VACANCIES_PER_DAY);
   tick(61_000); // новая минута: сервер снова читает посты с t.me
   const r = await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&via=google", { headers: from(VACANCIES_PER_DAY) });
@@ -471,7 +502,7 @@ test("поток выдуманных меток в /go не раздувает 
   }
   assert.ok(count(s, "SELECT COUNT(DISTINCT source) AS n FROM contact_clicks") <= LABELS_PER_DAY + 1);
   assert.equal(count(s, "SELECT COUNT(*) AS n FROM contact_clicks WHERE source IN ('web', 'tg', 'bot', 'app')"), 0);
-  await s.call("GET", "/go/somechannel-1/wa?s=web", { headers: { "x-forwarded-for": "192.0.2.250" } });
+  await s.call("GET", "/go/somechannel-1/wa?s=web&via=direct", { headers: { "x-forwarded-for": "192.0.2.250" } });
   assert.equal(count(s, "SELECT n FROM contact_clicks WHERE source = 'web'"), 1); // свои места всегда пишутся как есть
 });
 
@@ -480,7 +511,7 @@ test("с одного адреса в минуту записывается не
   const ip = { "x-forwarded-for": "203.0.113.9" };
   // Робот-фильтр (15 вакансий) не должен сработать раньше: жмём одну и ту же вакансию
   for (let i = 0; i < COUNTS_PER_MINUTE + 30; i++) {
-    const r = await s.call("GET", "/go/almatyrabota1-21300/wa?s=web", { headers: ip });
+    const r = await s.call("GET", "/go/almatyrabota1-21300/wa?s=web&via=direct", { headers: ip });
     assert.equal(r.status, 302);
   }
   assert.equal(count(s, "SELECT SUM(n) AS n FROM contact_clicks"), COUNTS_PER_MINUTE);
@@ -491,6 +522,6 @@ test("с одного адреса в минуту записывается не
   assert.equal(count(s, "SELECT n FROM vacancy_clicks WHERE vacancy_id = 'hh-5'"), 1);
   // Новая минута: снова пишется
   tick(61_000);
-  await s.call("GET", "/go/almatyrabota1-21300/wa?s=web", { headers: ip });
+  await s.call("GET", "/go/almatyrabota1-21300/wa?s=web&via=direct", { headers: ip });
   assert.equal(count(s, "SELECT SUM(n) AS n FROM contact_clicks"), COUNTS_PER_MINUTE + 1);
 });

@@ -227,7 +227,7 @@ test("робот под видом браузера, который обходи
   assert.equal((s.db.prepare("SELECT n FROM contact_clicks WHERE kind = 'robot'").get() as { n: number }).n, 5);
 });
 
-test("кнопка сайта без метки via (ссылку открыли без скрипта страницы) — робот: номера нет, в нажатия людей не идёт", async () => {
+test("кнопка сайта и «Ещё в похожие» без метки via (ссылку открыли без скрипта страницы) — робот: номера нет, в нажатия людей не идёт", async () => {
   const { s } = await server();
   const visitor = { "x-forwarded-for": "198.51.100.20" };
   // Ссылка как в HTML страницы, без via: ведём на пост, номер не отдаём
@@ -241,12 +241,15 @@ test("кнопка сайта без метки via (ссылку открыли
   // Человек на сайте: скрипт дописал via — номер как обычно
   const person = await s.call("GET", "/go/almatyrabota1-21258/wa?s=web&via=chatgpt", { headers: visitor });
   assert.match(String(person.headers.location), /^https:\/\/wa\.me\//);
+  // «Ещё в похожие» на той же странице: так же
+  const more = await s.call("GET", "/go/almatyrabota1-21258/wa?s=more", { headers: visitor });
+  assert.equal(more.headers.location, "https://t.me/almatyrabota1/21258");
   // Кнопки каналов и бота метки via не несут: им номер отдаётся как раньше
   const channel = await s.call("GET", "/go/almatyrabota1-21258/wa?s=tg", { headers: visitor });
   assert.match(String(channel.headers.location), /^https:\/\/wa\.me\//);
   assert.deepEqual(
     s.db.prepare("SELECT source, kind, n FROM contact_clicks ORDER BY source, kind").all().map((r) => ({ ...r })),
-    [{ source: "tg", kind: "wa", n: 1 }, { source: "web", kind: "robot", n: 3 }, { source: "web", kind: "wa", n: 1 }],
+    [{ source: "more", kind: "robot", n: 1 }, { source: "tg", kind: "wa", n: 1 }, { source: "web", kind: "robot", n: 3 }, { source: "web", kind: "wa", n: 1 }],
   );
   assert.deepEqual(
     clicks(s).map(({ source, kind, via, n }) => ({ source, kind, via, n })),

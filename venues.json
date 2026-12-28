@@ -47621,6 +47621,20 @@
   "v": 3,
   "checked_at": "2026-12-04T04:46:39+00:00"
  },
+ "almaty:кровмаркет алматы": {
+  "name": "КРОВМАРКЕТ АЛМАТЫ",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T20:42:32+00:00",
+  "instagram": "krov_market_",
+  "website": "http://krov-market.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001110525371",
+  "avatar_checked_at": "2026-12-28T20:42:33+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:крыкпаева": {
   "name": "Крыкпаева",
   "city": "almaty",
@@ -115255,6 +115269,13 @@
   "v": 3,
   "checked_at": "2026-12-28T10:43:59+00:00"
  },
+ "pavlodar:agbirklen": {
+  "name": "ИП AGBirkleN",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T20:42:32+00:00"
+ },
  "pavlodar:agrinur": {
   "name": "AgriNur",
   "city": "pavlodar",
@@ -121125,6 +121146,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "petropavlovsk:батыр": {
+  "name": "Батыр",
+  "city": "petropavlovsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T20:42:32+00:00"
  },
  "petropavlovsk:бахыт": {
   "name": "Бахыт",

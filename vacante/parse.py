@@ -1174,6 +1174,9 @@ _OTHER_HOURS = re.compile(
     r"звон|писа|пиши|обращ|связ|whats|ватс|вацап|вотс|тел\b|телефон|собесед|сұхбат|әңгімелес|хабарлас|қоңырау|байланыс|"
     r"стажиров|сынақ|развоз|резюме|при[её]м |прийти|приходи|подойти|подходи|между|[📞📲☎]")
 _OTHER_HOURS_AFTER = re.compile(r"[^\n.!?]{0,25}(?:звон|хабарлас|қоңырау|стажиров|собесед)")
+# Подпись строкой выше часов: «Собеседование: ⏎ с 10:00 до 18:00», «📞 Звонить ⏎ 10:00–18:00»
+_LABEL_ABOVE = re.compile(r"([^\n]*)\n\s*(?:[^\w\n]*)(?:(?:с|ежедневно|күн сайын|пн|дс)\W[^\w\n]*|(?:пн|дс)[^\w\n]*(?:пт|сб|вс|жм|сн|жс)[^\w\n]*(?:с\s+)?)?$")
+_LABEL = re.compile(r"[^\n]{0,60}:[^\w\n]*|\W*\w+(?:[ \t]+\w+){0,3}\W*")
 _SENTENCE_BREAK = re.compile(r"[!?;]|\.(?=\s)|требу|нуж(?:ен|на|ны)|график|время работы|режим|смен|қажет|керек|жұмыс уақыты")
 # «Суббота: с 10:00 до 14:00», «пт–сб 15:00–03:00», «в выходные с 16:00» — часы только этих дней
 _WEEKEND_HOURS = re.compile(
@@ -1215,6 +1218,9 @@ def _work_hours(low: str) -> list[tuple[int, int, tuple[int, int]]]:
                 continue  # «с 18 до 35 лет», «с 5 до 10 числа»
             before = low[max(line_start, m.start() - 60):m.start()]
             if _OTHER_HOURS.search(_SENTENCE_BREAK.split(before)[-1]) or _OTHER_HOURS_AFTER.match(low, m.end()):
+                continue
+            above = _LABEL_ABOVE.search(low[max(0, m.start() - 160):m.start()])
+            if above and _LABEL.fullmatch(above[1]) and _OTHER_HOURS.search(above[1]):
                 continue
             listed = re.search(r"\d[:.]\d\d\s*[/,]\s*$", before)
             if listed and not any(m.start() - len(before) + listed.start() <= e for e in ends):

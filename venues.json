@@ -1336,6 +1336,22 @@
   "instagram": "msq.aktau_",
   "source": "https://2gis.kz/aktau/firm/70000001077247454"
  },
+ "aktau:mycar aktau": {
+  "name": "MyCar Aktau",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00",
+  "instagram": "mycar_aktau",
+  "website": "https://www.mycar.kz/",
+  "source": "https://2gis.kz/aktau/firm/70000001066739420",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "1336fdf4e6256ce5.jpg",
+  "avatar_source": "website"
+ },
  "aktau:mykinder": {
   "name": "MyKinder",
   "city": "aktau",
@@ -4116,7 +4132,7 @@
   "instagram": "dns_qazaqstan",
   "website": "https://dns-shop.kz/",
   "source": "https://2gis.kz/aktau/firm/70000001118028908",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -12583,7 +12599,7 @@
   "instagram": "aspro.kz",
   "website": "http://asproduction.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940001669893",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -16003,6 +16019,13 @@
   "checked_at": "2026-12-26T17:42:56+00:00",
   "instagram": "comabooks",
   "source": "https://www.instagram.com/comabooks/"
+ },
+ "almaty:comersant": {
+  "name": "Comersant",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00"
  },
  "almaty:comfort plus": {
   "name": "ИП COMFORT PLUS",
@@ -19569,6 +19592,19 @@
   "v": 3,
   "checked_at": "2026-11-20T07:44:26+00:00"
  },
+ "almaty:fresh kazakhstan": {
+  "name": "FRESH KAZAKHSTAN",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00",
+  "website": "https://freshauto.ru/",
+  "source": "https://hh.kz/employer/13166087",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:fresh market": {
   "name": "Fresh Market",
   "city": "almaty",
@@ -21052,7 +21088,7 @@
   "checked_at": "2026-11-02T02:43:14+00:00",
   "website": "https://hh.kz/",
   "source": "https://hh.kz/article/15661",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -23686,7 +23722,7 @@
   "instagram": "kazprice.kz",
   "website": "https://kazprice.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000918303",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -23924,7 +23960,7 @@
   "instagram": "khanperfume_kz",
   "website": "https://khanparfume.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001086742631",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -23984,7 +24020,7 @@
   "instagram": "kimep_university",
   "website": "http://kimep.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000796820",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -28833,7 +28869,7 @@
   "instagram": "ortalyq.apteka",
   "website": "https://ortalyqdarihana.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001088800986",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -31014,6 +31050,20 @@
   "website": "https://all.accor.com/hotel/B1N9/index.ru.shtml",
   "source": "https://2gis.kz/almaty/firm/9429940000789746",
   "avatar_checked_at": "2026-12-21T21:42:13+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "almaty:riza global": {
+  "name": "Riza global",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00",
+  "instagram": "rizaglobal.kz",
+  "website": "https://rizaglobal.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001017564109",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -43088,7 +43138,7 @@
   "telegram": "doctorsluh",
   "website": "http://doctorsluh.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001059203714",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -43456,7 +43506,7 @@
   "checked_at": "2026-11-09T00:43:54+00:00",
   "website": "https://euroimplant.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001109835505",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -44433,7 +44483,7 @@
   "instagram": "ivushka_sadik",
   "website": "https://ivushkasadik.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000795153",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -50395,7 +50445,7 @@
   "telegram": "attractor_almaty11",
   "website": "http://attractor.school/",
   "source": "https://2gis.kz/almaty/firm/70000001031712803",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "telegram",
    "website"
@@ -50984,7 +51034,7 @@
   "checked_at": "2026-11-09T00:43:54+00:00",
   "website": "https://officedom.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940001166904",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -51910,6 +51960,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-03T16:44:34+00:00"
+ },
+ "almaty:промат а": {
+  "name": "Промат-А",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00",
+  "instagram": "deasystemkz",
+  "website": "http://deasystem.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001103008133",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "almaty:промет": {
   "name": "ПРОМЕТ",
@@ -54091,6 +54155,13 @@
   "instagram": "buffetalmaty",
   "source": "https://2gis.kz/almaty/firm/70000001060617551"
  },
+ "almaty:столовая студент": {
+  "name": "Столовая Студент",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00"
+ },
  "almaty:стоматологическая клиника adodent": {
   "name": "Стоматологическая клиника «ADOdent»",
   "city": "almaty",
@@ -55404,7 +55475,7 @@
   "instagram": "ademsc.kz",
   "website": "https://adem.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001032691078",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -56052,7 +56123,7 @@
   "instagram": "herbion.kazakhstan",
   "website": "https://kz.herbion.com/",
   "source": "https://2gis.kz/almaty/firm/9429940000801720",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -57968,7 +58039,7 @@
   "instagram": "eldorado_print",
   "website": "http://eldorado.com.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001061215687",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -59799,6 +59870,22 @@
   "v": 3,
   "checked_at": "2026-12-24T13:42:51+00:00"
  },
+ "astana:argun corp": {
+  "name": "ARGUN Corp.",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00",
+  "instagram": "argun.kazakhstan",
+  "website": "http://argun-kazakhstan.com/",
+  "source": "https://2gis.kz/astana/firm/70000001104015622",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "3f22047c8df4f0e6.jpg",
+  "avatar_source": "website"
+ },
  "astana:argyn": {
   "name": "ARGYN",
   "city": "astana",
@@ -60157,7 +60244,7 @@
   "instagram": "hiltongardeninnastana",
   "website": "https://www.hilton.com/en/hotels/tseakgi-hilton-garden-inn-astana/",
   "source": "https://2gis.kz/astana/firm/70000001020421186",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -61827,6 +61914,13 @@
   "instagram": "burabayfoodkz",
   "source": "https://2gis.kz/astana/firm/70000001034196809"
  },
+ "astana:burkompany": {
+  "name": "Burkompany",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00"
+ },
  "astana:bus": {
   "name": "ИП bus",
   "city": "astana",
@@ -62940,7 +63034,7 @@
   "instagram": "darkside.bar",
   "website": "http://darkside.bar/",
   "source": "https://2gis.kz/astana/firm/70000001037354430",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -65043,6 +65137,15 @@
   "checked_at": "2026-10-28T09:43:33+00:00",
   "instagram": "good_lombard_astana",
   "source": "https://2gis.kz/astana/firm/70000001039438500"
+ },
+ "astana:gorgona lounge bar": {
+  "name": "GORGONA LOUNGE BAR",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00",
+  "instagram": "gorgona.ast",
+  "source": "https://2gis.kz/astana/firm/70000001062359601"
  },
  "astana:gra ltd": {
   "name": "GRA LTD",
@@ -67579,6 +67682,15 @@
    "website"
   ]
  },
+ "astana:kosta": {
+  "name": "KOSTA",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00",
+  "instagram": "alcomarket_kosta",
+  "source": "https://2gis.kz/astana/firm/70000001045257098"
+ },
  "astana:koton textile котон текстиль": {
   "name": "KOTON TEXTILE (КОТОН Текстиль)",
   "city": "astana",
@@ -69560,7 +69672,7 @@
   "instagram": "naturalia.kz",
   "website": "http://naturalia.kz/",
   "source": "https://2gis.kz/astana/firm/70000001113286768",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70249,7 +70361,7 @@
   "instagram": "orda_invest.kz",
   "website": "https://orda-invest.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018108675",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -73687,7 +73799,7 @@
   "instagram": "subaru_motor_astana",
   "website": "https://astana.subaru.kz/ru/",
   "source": "https://2gis.kz/astana/firm/70000001020355429",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -74109,7 +74221,7 @@
   "instagram": "templ_fitness.kz",
   "website": "https://www.templ.kz/",
   "source": "https://2gis.kz/astana/firm/70000001089147040",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -75112,6 +75224,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:v & garnet": {
+  "name": "V & Garnet",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00"
  },
  "astana:v oil": {
   "name": "V-Oil",
@@ -90063,7 +90182,7 @@
   "instagram": "herbion.kazakhstan",
   "website": "https://kz.herbion.com/",
   "source": "https://2gis.kz/almaty/firm/9429940000801720",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -95887,6 +96006,13 @@
   "v": 3,
   "checked_at": "2026-11-19T13:43:14+00:00"
  },
+ "atyrau:мариям": {
+  "name": "Мариям",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00"
+ },
  "atyrau:марк формэль": {
   "name": "Марк Формэль",
   "city": "atyrau",
@@ -96099,7 +96225,7 @@
   "instagram": "ostin.kz",
   "website": "https://ostin.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000977705",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -99202,7 +99328,7 @@
   "instagram": "millhousecapitalkz",
   "website": "https://millhouse.kz/",
   "source": "https://2gis.kz/karaganda/firm/70000001020585916",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -103479,7 +103605,7 @@
   "checked_at": "2026-11-30T04:43:38+00:00",
   "website": "http://www.kdr.kz/",
   "source": "https://2gis.kz/karaganda/firm/11822477302834119",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -106605,6 +106731,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-08T14:43:58+00:00"
+ },
+ "kokshetau:республиканский центр клинико лабораторных исследований": {
+  "name": "Республиканский центр клинико-лабораторных исследований",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00",
+  "instagram": "allergoproba",
+  "source": "https://2gis.kz/astana/firm/70000001058927175"
  },
  "kokshetau:рогнеда казахстан": {
   "name": "Рогнеда Казахстан",
@@ -111633,7 +111768,7 @@
   "instagram": "tarlan.auto",
   "website": "https://tarlan-auto.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001035754650",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -114666,7 +114801,7 @@
   "instagram": "kcell.kz",
   "website": "https://www.kcell.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018648660",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -114762,6 +114897,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-25T10:43:39+00:00"
+ },
+ "pavlodar:lanzhou": {
+  "name": "LANZHOU",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00",
+  "instagram": "lanzhou_pavlodar",
+  "website": "http://lanzhou.kz/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001047458509",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "pavlodar:lavash_no1": {
   "name": "Lavash_No1",
@@ -115313,6 +115462,15 @@
   ],
   "avatar": "795c428d7ef31d20.jpg",
   "avatar_source": "telegram"
+ },
+ "pavlodar:smartycom": {
+  "name": "SmartyCom",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00",
+  "instagram": "smarty_pvl",
+  "source": "https://2gis.kz/pavlodar/firm/70000001036248443"
  },
  "pavlodar:star brands asia стар брэндс азия": {
   "name": "Star Brands Asia (Стар Брэндс Азия)",
@@ -116032,7 +116190,7 @@
   "instagram": "tipografia_dom_pechati",
   "website": "https://printhouse.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018651751",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -116424,7 +116582,7 @@
   "checked_at": "2026-11-09T00:43:54+00:00",
   "website": "https://www.koktem.org/",
   "source": "https://2gis.kz/pavlodar/firm/70000001028788563",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -119958,7 +120116,7 @@
   "instagram": "implantstom.petro",
   "website": "http://implantstom.kz/",
   "source": "https://2gis.kz/petropavlovsk/firm/70000001041422084",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -120293,6 +120451,13 @@
   "v": 3,
   "checked_at": "2026-12-12T07:42:52+00:00"
  },
+ "petropavlovsk:муканова г д": {
+  "name": "МУКАНОВА Г.Д.",
+  "city": "petropavlovsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00"
+ },
  "petropavlovsk:мухаметжанов а": {
   "name": "Мухаметжанов А.",
   "city": "petropavlovsk",
@@ -120525,7 +120690,7 @@
   "checked_at": "2026-11-23T03:42:54+00:00",
   "website": "https://www.rzd.ru/",
   "source": "https://2gis.kz/petropavlovsk/firm/70000001045138909",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -122548,6 +122713,13 @@
   "v": 3,
   "checked_at": "2026-10-29T12:47:32+00:00"
  },
+ "semey:vr world cinema": {
+  "name": "VR World Cinema",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00"
+ },
  "semey:welldis": {
   "name": "WellDis",
   "city": "semey",
@@ -124182,7 +124354,7 @@
   "checked_at": "2026-11-23T03:42:54+00:00",
   "website": "http://shifer.kz/",
   "source": "https://2gis.kz/semej/firm/70000001053027972",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -125846,6 +126018,13 @@
    "website"
   ]
  },
+ "shymkent:das транс": {
+  "name": "Das Транс",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00"
+ },
  "shymkent:daulet alliance": {
   "name": "DAULET ALLIANCE",
   "city": "shymkent",
@@ -126948,7 +127127,7 @@
   "instagram": "magnum.kz",
   "website": "https://magnum.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001025991413",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -127879,7 +128058,7 @@
   "instagram": "sbsanbel.kz",
   "website": "http://www.sbsanbel.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001060177555",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -128978,7 +129157,7 @@
   "checked_at": "2026-12-14T06:43:09+00:00",
   "website": "http://amanat.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001026020278",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -131421,6 +131600,13 @@
   "instagram": "vectortd13",
   "source": "https://2gis.kz/shymkent/firm/70000001026016923"
  },
+ "shymkent:тд мансуров": {
+  "name": "ТД Мансуров",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00"
+ },
  "shymkent:темирбеков с м": {
   "name": "ТЕМИРБЕКОВ С. М",
   "city": "shymkent",
@@ -131644,7 +131830,7 @@
   "instagram": "herbion.kazakhstan",
   "website": "https://kz.herbion.com/",
   "source": "https://2gis.kz/almaty/firm/9429940000801720",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -134306,7 +134492,7 @@
   "checked_at": "2026-12-07T05:44:56+00:00",
   "website": "https://knauf.com/ru-KZ/knauf-gypsum",
   "source": "https://knauf.com/ru-KZ/knauf-gypsum",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -134415,7 +134601,7 @@
   "checked_at": "2026-11-23T04:42:19+00:00",
   "website": "https://lombard-b.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001089912066",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -136973,7 +137159,7 @@
   "instagram": "sevalo.kz",
   "website": "https://sevalo.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940001474390",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -141759,6 +141945,13 @@
   "v": 3,
   "checked_at": "2026-11-09T09:44:49+00:00"
  },
+ "ust-kamenogorsk:и п чистякова": {
+  "name": "И.П Чистякова",
+  "city": "ust-kamenogorsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-28T06:45:11+00:00"
+ },
  "ust-kamenogorsk:иванова terrasport fitness club": {
   "name": "Иванова (TERRASPORT fitness club)",
   "city": "ust-kamenogorsk",
@@ -143037,7 +143230,7 @@
   "instagram": "sovplim",
   "website": "https://sovplim.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721317741",
-  "avatar_checked_at": "2026-12-21T06:44:48+00:00",
+  "avatar_checked_at": "2026-12-28T06:45:12+00:00",
   "avatar_tried": [
    "website"
   ]

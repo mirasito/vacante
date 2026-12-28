@@ -318,8 +318,11 @@ export function goRoutes(ctx: Ctx): Route[] {
       };
       // Поисковые и другие роботы: не считаем нажатие и не отдаём номер, ведём к объявлению
       if (isPreviewBot(req.header("user-agent"))) return { status: 302, headers: { ...noindex, Location: url } };
-      // Робот под видом браузера обходит все кнопки подряд: считаем отдельно и номер не отдаём
-      if (robots.check(visitorOf(req), id, now)) {
+      // Робот под видом браузера обходит все кнопки подряд: считаем отдельно и номер не отдаём.
+      // Кнопкам сайта метку via дописывает static/via.js в момент нажатия. Без неё ссылку открыла программа,
+      // которая читает HTML без скрипта страницы: с 24.12 такая обходит все вакансии по разу с разных адресов
+      const scripted = source !== "web" || labelOf(req.query.get("via")) !== "";
+      if (!scripted || robots.check(visitorOf(req), id, now)) {
         if (mayCount(req, now)) countClick(ctx.db, source, "robot", now);
         return { status: 302, headers: { ...noindex, Location: url } };
       }

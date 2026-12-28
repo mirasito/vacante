@@ -278,7 +278,8 @@ PROFESSIONS: list[tuple[str, str, str]] = [
      r"ойын[- ]?сауы[қк]\w* орталы[ғг]\w*[^\n]{0,40}(?:\n[^\n]{0,30}){0,2}?оператор|аттракцион\w*[^\n]{0,30}оператор|"
      r"оператор\w*[- ]аниматор|(?<![а-я])парк\w*[^\n]{0,30}\n?[^\n]{0,40}требу\w* оператор|"
      r"(?<![а-я])кафе\w*[^\n]{0,30}требу\w* оператор(?:а|ы|ов)?\b(?! колл| call| 1с)|"
-     r"оператор\w* (?:детск\w* |развлекательн\w* )парк|(?<![a-z])vr(?![a-z])[^\n]{0,20}оператор|доставк\w* еды[^\n]{0,20}\s{0,3}\W{0,3}оператор|"
+     r"оператор\w* (?:в )?(?:детск\w* |развлекательн\w* )+(?:парк|центр)|оператор\w* в игров\w* (?:зал|центр|комнат)|"
+     r"(?<![a-z])vr(?![a-z])[^\n]{0,20}оператор|доставк\w* еды[^\n]{0,20}\s{0,3}\W{0,3}оператор|"
      # «Детский развлекательный парк Lollipop приглашает … оператора», «AVENUE PARK / Вакансия оператора»,
      # «оператор в симрейсинг клуб», «оператор на самомойку». «Оператор кассир» в Loft Park — кассир
      r"(?:развлекательн|детск)\w* парк[^\n]{0,60}оператор(?!\w*[ -](?:колл|call|1с|кассир))|"
@@ -354,7 +355,7 @@ PROFESSIONS: list[tuple[str, str, str]] = [
      r"телефон жөнде\w* шеберхана\w* көмекші", "Мастер по ремонту", "construction"),
     # «Мастер для СТО», «СТОға көмекші Мастер керек» — мастер в автосервис
     # Моторист — ремонт двигателей в автосервисе; «моторист цементировочного агрегата», «буровой установки» — не автосервис
-    (r"автослесар|автомеханик|ходовик|ходовщ|мастер\w* (?:по )?ходов\w* част|моторист(?!\w*(?: \w+)? (?:агрегат|установ|насос|компрессор|бетон|судн|судов|катер|лодк))|(?:установщик|моторист)\w*[^\n]{0,40}(?:на |в )авторазбор|мастер\w* (?:и \w+ )?(?:на |в |для )сто\b|(?<![а-я])сто(?:ға|га)\b[^\n]{0,20}(?:мастер|шебер)|(?<![а-я])(?:в|на) сто\b(?! тысяч)[^\n]{0,40}мастер(?:а|ов)\b|"
+    (r"автослесар|автомеханик|ходовик|ходовщ|мастер\w* (?:по )?ходов\w* част|мастер\w* по ходов|ремонт\w* рулев\w* реек|моторист(?!\w*(?: \w+)? (?:агрегат|установ|насос|компрессор|бетон|судн|судов|катер|лодк))|(?:установщик|моторист)\w*[^\n]{0,40}(?:на |в )авторазбор|мастер\w* (?:и \w+ )?(?:на |в |для )сто\b|(?<![а-я])сто(?:ға|га)\b[^\n]{0,20}(?:мастер|шебер)|(?<![а-я])(?:в|на) сто\b(?! тысяч)[^\n]{0,40}мастер(?:а|ов)\b|"
      r"(?:специалист\w* по )?ремонт\w* акпп|акпп жөнде", "Автомеханик", "construction"),
     (r"механик(?:и|ов|у|а)?\b", "Механик", "construction"),
     # «Осмотрщик(-ремонтник) вагонов» в вагонном депо КТЖ: осмотр и безотцепочный ремонт вагонов
@@ -427,7 +428,9 @@ HIRING = re.compile(
     # Короткий пост «Должность / график / оплата» без «требуется»: тоже вакансия
     r"график|жалақ|айлығ|еңбекақ|(?<![а-я])с \d{1,2}[:.]\d{2} до\b|"
     # Список должностей и «все подробности при собеседовании», казахское «бос орын» — вакансия
-    r"собеседовани|бос (?:жұмыс )?ор(?:ын|ны)"
+    r"собеседовани|бос (?:жұмыс )?ор(?:ын|ны)|"
+    # Шаблон rabotaaktau без «требуется»: «Кассир … Как откликнуться», «NUR супермаркетіне қызметкерлер», «#работаактау»
+    r"как откликнуться|(?:іне|ына|[ғг][ае]|[қк][ае]) қызметкерлер|#работаактау"
 )
 # Офисные и руководящие позиции: если такая должность названа раньше рабочей, пост не наш
 WHITE_COLLAR = re.compile(
@@ -513,7 +516,7 @@ def works_abroad(low: str) -> bool:
 # «Аренда» в условиях работы или в описании компании: уборка квартир посуточной аренды, аренда жилья
 # или байка за счёт компании, «компания по аренде прицепов». Это не объявление о сдаче
 _RENT_IN_JOB = re.compile(
-    r"посуточн\w* аренд\w*|по аренде|аренд\w* (?:жиль|байк)\w*|арендн\w* жиль\w*|специализирующ\w* на аренд\w*|"
+    r"(?:по)?суточн\w* аренд\w*|по аренде|аренд\w* (?:жиль|байк)\w*|арендн\w* жиль\w*|специализирующ\w* на аренд\w*|"
     # Мастеру в салоне платят процентом или сдают кресло: «На % или аренда», «На процент ⏎ На аренду», «требуется
     # мужской мастер … на аренду»
     r"на (?:процент\w*|%)[^\w\n]*(?:\n[^\w\n]*)?(?:или |и )?(?:на |в )?аренд\w*|"
@@ -1151,6 +1154,92 @@ def parse_schedule(text: str) -> str | None:
     return ", ".join(parts) or None
 
 
+# Часы работы рядом с графиком: «с 10:00 до 22:00», «09:00–18:00», «9.00 - 18.00», «с 08.00-17.00», «09:30-дан 23:00-ге
+# дейін», «с 08:00 утра до 17:00 вечера». Без минут или через дефис («с 9 до 18», «с 8-30 до 19-00») — только со «с»
+_GAP = r"[^\S\n]"
+_DASH = "[-‐‑–—]"
+_DAY_PART = rf"(?:{_GAP}?(утра|дня|вечера|ночи)\b)?"
+_HOUR_WORD = rf"(?:{_GAP}?ч(?:ас\w*)?\b\.?)?"
+_CLOCK = rf"(\d{{1,2}}){_GAP}?([:.,]){_GAP}?([0-5]\d){_HOUR_WORD}{_DAY_PART}"
+_CLOCK_LOOSE = rf"(\d{{1,2}})(?:(?:{_GAP}?([:.,-])|{_GAP}){_GAP}?([03]0))?{_HOUR_WORD}{_DAY_PART}"
+_HOURS = (
+    re.compile(rf"(?<![\d.,:/])(?<!\d-){_CLOCK}(?:{_GAP}?-?(?:ден|дан|нен|нан|тен|тан)\b{_GAP}*(?:{_DASH}{_GAP}*)?|"
+               rf"[.,]?{_GAP}*(?:{_DASH}+{_GAP}*(?:до{_GAP}+)?|до{_GAP}*|по{_GAP}+)){_CLOCK}(?![\d:…]|[.,]\d)"),
+    re.compile(rf"(?<![а-я\d])с{_GAP}+{_CLOCK_LOOSE}{_GAP}*(?:до|по|{_DASH}){_GAP}*{_CLOCK_LOOSE}(?![\d:/…]|{_GAP}?%)"),
+)
+_HOURS_LINE = re.compile(r"график|режим|время|смен|час|работ|жұмыс|уақыт|кесте|ауысым|ежедневн|[⏰🕐-🕧📆📅🗓⏳⌛]|\d/\d")
+_NOT_HOURS = re.compile(rf"{_GAP}*(?:лет|год|жас|чел|числ|тыс|тг|тенге|₸|км|кг|дн(?!я)|дней|раз|недел|мес|декабр|январ|феврал|класс)")
+# Часы не работы, а звонков, собеседования, стажировки или развозки: «писать на WhatsApp с 10:00 до 18:00»
+_OTHER_HOURS = re.compile(
+    r"звон|писа|пиши|обращ|связ|whats|ватс|вацап|вотс|тел\b|телефон|собесед|сұхбат|әңгімелес|хабарлас|қоңырау|байланыс|"
+    r"стажиров|сынақ|развоз|резюме|при[её]м |прийти|приходи|подойти|подходи|между|[📞📲☎]")
+_OTHER_HOURS_AFTER = re.compile(r"[^\n.!?]{0,25}(?:звон|хабарлас|қоңырау|стажиров|собесед)")
+_SENTENCE_BREAK = re.compile(r"[!?;]|\.(?=\s)|требу|нуж(?:ен|на|ны)|график|время работы|режим|смен|қажет|керек|жұмыс уақыты")
+# «Суббота: с 10:00 до 14:00», «пт–сб 15:00–03:00», «в выходные с 16:00» — часы только этих дней
+_WEEKEND_HOURS = re.compile(
+    rf"(?<!{_DASH})(?<!{_DASH} )(?<!по )(?<![а-яәғқңөұүһі])(?:(?:пт|сб|сенбі|пятниц\w*|суббот\w*){_GAP}*(?:{_DASH}|и|,|по){_GAP}*"
+    r"(?:вс|сб|жексенбі|воскресень\w*|суббот\w*)|сб|вс|пт|жм|суббот\w*|воскресень\w*|пятниц\w*|сенбі|жексенбі|"
+    r"(?:по|в) выходны\w*|выходные)[ \t,:.()—–-]*(?:с )?$")
+# Между двумя сменами на выбор: «09:00–18:00 или 13:00–22:00», «первая смена с 10:00 до 19:00, вторая смена с 13:00…»
+_OR_SHIFT = re.compile(
+    r"(?:[\s,;/|()·•:.–—-]|(?:или|либо|и|с|немесе|және|не|перв\w+|втор\w+|i|ii|1|2|смен\w*|ауысым|день|дневн\w+|ночь|"
+    r"ночн\w+|күндізгі|түнгі)(?![\wәғқңөұүһі]))*")
+
+
+def _minutes(hour: str, minute: str | None, part: str | None) -> int | None:
+    h = int(hour)
+    if part == "вечера" and h < 12 or part == "дня" and h <= 6 or part == "ночи" and 9 <= h < 12:
+        h += 12
+    elif h == 24 or part == "ночи" and h == 12:
+        h = 0
+    return h * 60 + int(minute or 0) if h < 24 else None
+
+
+def _work_hours(low: str) -> list[tuple[int, int, tuple[int, int]]]:
+    """Все часы работы в тексте: (начало, конец, (с минуты дня, до минуты дня)). Часы звонков, обеда (короче трёх
+    часов), стажировки и отдельные часы выходных не берём."""
+    found: list[tuple[int, int, tuple[int, int]]] = []
+    ends = set()
+    for rx in _HOURS:
+        for m in rx.finditer(low):
+            if any(s < m.end() and m.start() < e for s, e, _ in found):
+                continue
+            h1, sep1, m1, part1, h2, sep2, m2, part2 = m.groups()
+            start, end = _minutes(h1, m1, part1), _minutes(h2, m2, part2)
+            if start is None or end is None or not 180 <= (end - start) % 1440 <= 1080:
+                continue
+            if {sep1, sep2} & {".", ","} and (int(m1 or 0) % 30 or int(m2 or 0) % 30):
+                continue  # «01.12 до 15.12» — даты
+            line_start = low.rfind("\n", 0, m.start()) + 1
+            if not (m1 and m2) and (_NOT_HOURS.match(low, m.end()) or not _HOURS_LINE.search(_line_at(low, m.start()))):
+                continue  # «с 18 до 35 лет», «с 5 до 10 числа»
+            before = low[max(line_start, m.start() - 60):m.start()]
+            if _OTHER_HOURS.search(_SENTENCE_BREAK.split(before)[-1]) or _OTHER_HOURS_AFTER.match(low, m.end()):
+                continue
+            listed = re.search(r"\d[:.]\d\d\s*[/,]\s*$", before)
+            if listed and not any(m.start() - len(before) + listed.start() <= e for e in ends):
+                continue  # «начало смены: 08:30 / 10:30 / 12:00, до 02:00» — список, а не «с 12:00»
+            ends.add(m.end())
+            if not _WEEKEND_HOURS.search(before[-24:]):
+                found.append((m.start(), m.end(), (start, end)))
+    return sorted(found)
+
+
+def parse_hours(text: str) -> str | None:
+    """Часы работы, когда дней в посте нет: «10:00–22:00», две смены на выбор — «09:00–18:00 или 13:00–22:00», день и
+    ночь — «08:00–20:00 или 20:00–08:00». У должностей или дней разные часы — None: чьи они, по карточке не понять."""
+    low = _lower(text)
+    found = _work_hours(low)
+    hours = list(dict.fromkeys(h for _, _, h in found))
+    if len(hours) == 2 and hours[0] != hours[1][::-1]:
+        second = next(i for i, f in enumerate(found) if f[2] == hours[1])
+        if not _OR_SHIFT.fullmatch(low[found[second - 1][1]:found[second][0]]):
+            return None
+    if not 1 <= len(hours) <= 2:
+        return None
+    return " или ".join(f"{a // 60:02}:{a % 60:02}–{b // 60:02}:{b % 60:02}" for a, b in hours)
+
+
 # «Развозки нет», «без питания», «жильё не предоставляем», «развозка жоқ»: условие упомянуто, но его нет
 # Только в той же строке: «Развозки нет ⏎ Питание есть», «Опыт не обязателен ⏎ Не студент» — о разном
 _NEGATED_BEFORE = re.compile(r"\b(?:без|нет|не)[ \t]+(?!только\b)(?:\w+[ \t]+)?$")
@@ -1245,9 +1334,13 @@ _PATRONYMIC = re.compile(r"(?i)(?<![а-яё])[а-яё]+(?:ович|евич|ов
 _LEGAL_FORM = re.compile(r"(?i)^\W*(?:ип|кх|тоо|ооо|ао|тд|чп)(?![а-яё])")
 
 
+# «Ахметов Алихан», «Махамбетова А.Ж» — фамилия с именем или инициалами
+_SURNAME_NAME = re.compile(r"[А-ЯЁӘҒҚҢӨҰҮҺІ][а-яёәғқңөұүһі]+[оеё]ва?\s+[А-ЯЁӘҒҚҢӨҰҮҺІ](?:[а-яёәғқңөұүһі]+|\.\s?[А-ЯЁӘҒҚҢӨҰҮҺІ]?\.?)$")
+
+
 def _bare_person(name: str) -> bool:
-    """Имя с отчеством без ИП, КХ или ТОО впереди — человек, а не название работодателя."""
-    return bool(_PATRONYMIC.search(name)) and not _LEGAL_FORM.match(name)
+    """Имя с отчеством или фамилия с именем без ИП, КХ или ТОО впереди — человек, а не название работодателя."""
+    return not _LEGAL_FORM.match(name) and bool(_PATRONYMIC.search(name) or _SURNAME_NAME.match(name))
 
 
 def _clean_name(name: str) -> str | None:
@@ -1255,7 +1348,7 @@ def _clean_name(name: str) -> str | None:
     if quoted:
         name = quoted[1]
     name = _VERB_TAIL.sub("", name)
-    name = re.sub(r"(?!(?<=\d)/\d)[^\w\s&'’.,\-+()]", "", name).strip(" .,-")  # «Minimarket 24/7»
+    name = re.sub(r"(?!(?<=\d)/\d)[^\w\s&'’.,\-+()№]", "", name).strip(" .,-")  # «Minimarket 24/7»
     if not 2 <= len(name) <= 40 or _NOT_EMPLOYER.search(_lower(name)):
         return None
     if _lower(name) in _TITLE_NAMES:
@@ -1370,7 +1463,7 @@ def _header_into_name(line: str) -> str | None:
 # «магазин БАРС. 5 микрорайон», «Кофе бумм. Мангилик ел 47». Инициалы («ИП Заитова Р. У»), «A.D.S. company»,
 # сокращения капсом («ТД. Береке») и «Mr. Grill» не режем
 _SENTENCE_TAIL = re.compile(r"(\w+)\.\s+[A-ZА-ЯЁ0-9].*$")
-_NAME_ABBREVIATIONS = {"mr", "mrs", "ms", "dr", "st"}
+_NAME_ABBREVIATIONS = {"mr", "mrs", "ms", "dr", "st", "им"}
 # Казахское окончание через дефис: «Кафе Jamesburger-ге қызметкерлер қажет» — заведение Jamesburger
 _KAZAKH_CASE = re.compile(r"(?<=\w)-(?:ға|ге|қа|ке|на|не|да|де|та|те|ның|нің|дың|дің|тың|тің)$", re.I)
 # Описание вместо названия в посте капсом: «В МАГАЗИН ЖЕНСКОЙ ОДЕЖДЫ И ОБУВИ», «РЕСТОРАН ЕВРОПЕЙСКОЙ КУХНИ»,
@@ -1386,9 +1479,33 @@ def _tidy_employer(name: str) -> str | None:
             and (len(m[1]) >= 4 or not m[1].isupper()):
         name = name[:m.end(1)]
     name = _GENITIVE_DESCRIPTION.sub("", _KAZAKH_CASE.sub("", name.strip(" .,"))).strip(" .,-")
+    name = re.sub(r"(?i)^заказов\s+", "", name)  # «пункт выдачи ЗАКАЗОВ WILDBERRIES»
     if len(name) < 2:
         return None
     return None if _is_title_name(name) else name
+
+
+# Без кавычек это описание, а не название: «Мясной магазин», «Охранная компания», «Магазин мужской одежды», «стоматология»
+_PLACE_NOUN = (r"(?:магазин|кафе|ресторан|столовая|комплекс|компания|фирма|организация|предприятие|отдел|хозяйство|склад|"
+               r"цех|клиника|мебель|продукты|оформление)")
+_DESCRIPTION = re.compile(
+    rf"[А-ЯЁа-яё][а-яё-]+(?:[ыои]й|[ая]я|[оеы]е|ие)\s+(?:{_PLACE_NOUN}|АЗС)|(?i:(?:гостевой|частный)\s+дом|стоматология|"
+    r"производство\s+[а-яё]+|(?:магазин|салон|бутик|склад|цех|ресторан|кафе|сеть)\s+(?:[а-яё]+(?:ой|ей|ого|его|[ыи]х)\s+[а-яё]+|"
+    r"одежды|обуви|мебели|цветов|продуктов|косметики))")
+# Обрывок фразы из поста капсом или слово из следующей строки: «ЖЕЛІСІНЕ», «ТАЗАЛЫҚҚА ЖАУАПТЫ», «НАПИТКОВ», «Режим»
+_NAME_FRAGMENT = re.compile(
+    r"(?i)(?:режим|адрес|комплекс|студент|газель|напитков|украшений|продуктов|цветов|одежды|обуви|мебели|быстрого питания|"
+    r"общественного питания|(?:дүй|сей|сәр|бей)сенбі|желісіне|(?:по|для|и|от|с|және)\s.*|.*\s(?:жауапты|көмекші|орналасқан))")
+
+
+def _is_description(name: str, text: str) -> bool:
+    """Описание, обрывок фразы или город вместо названия. Название в кавычках («Мясные Продукты») или из реестра
+    («Филиал товарищества с ограниченной ответственностью Новая АЗС») не трогаем."""
+    if _NAME_FRAGMENT.fullmatch(name):
+        return True
+    if re.search(rf"(?:[«\"“„]|ответственностью\s|ТОО\s)\s*{re.escape(name)}", text):
+        return False
+    return bool(_DESCRIPTION.fullmatch(name)) or any(re.fullmatch(rx, _lower(name)) for _, rx in CITIES.values())
 
 
 def _is_title_name(name: str) -> bool:
@@ -1406,15 +1523,24 @@ def _is_title_name(name: str) -> bool:
 _CAPITALIZED = re.compile(r"(?<![^\W\d_])[A-ZА-ЯЁӘҒҚҢӨҰҮҺІ]")
 
 
-# Филиалы в ленте poiskraboty.kz названы как в реестре: «Филиал товарищества с ограниченной ответственностью ТАРЛАН
+# Компании в ленте poiskraboty.kz названы как в реестре: «Филиал товарищества с ограниченной ответственностью ТАРЛАН
 # САРБАЗ в городе Костанай», «Астанинский филиал товарищества … Sweet City», «Филиал ТОО Alina Group в городе Атырау»,
-# «Кызылординский областной филиал акционерного общества Казпочта». Берём само название, без города
+# «Представительство товарищества … OLZHA SECURITY в городе Шымкент», «Филиал Республиканского государственного
+# предприятия на праве хозяйственного ведения Казгидромет». Берём само название, без города
 _REGISTRY_PREFIX = re.compile(
-    r"(?i)^(?:(?:[а-яё-]+\s+){0,2}филиал\s+(?:тоо|ао|товариществ\w*\s+с ограниченной ответственностью|"
-    r"акционерн\w*\s+обществ\w*)|товариществ\w*\s+с ограниченной ответственностью)\s+")
-_REGISTRY_PLACE = re.compile(r"(?i)\s+(?:в\s+(?:городе\s|г\.)|по\s+[а-яё-]+\s+области|-\s).*$")
-# Название с переводом длиннее 40 знаков: ТОО «Access and Coating Group/Аксесс энд коатинг групп»
+    r"(?i)^(?=[^«]*$)(?:(?:[а-яё-]+\s+){0,2}(?:филиал|представительство|дочерняя организация)\s+(?:(?:тоо|ао)\s+|"
+    r"(?=товари|акцион|респуб|коммун|госуд)))?(?:(?<=тоо )|(?<=ао )|"
+    r"(?:товарищест\w*\s+с ограниченной ответственностью|акционерн\w*\s+обществ\w*|"
+    r"(?:(?:республиканск|коммунальн)\w+\s+)?государственн\w+\s+(?:предприят|учрежден)\w+"
+    r"(?:\s+на праве (?:хозяйственного ведения|оперативного управления))?|"
+    r"(?:(?:сельскохозяйственный|производственный|потребительский)\s+)+кооператив(?:\s+садоводческого товарищества)?)\s+)"
+    r"(?:национальн\w+ компани\w+\s+)?")
+_REGISTRY_PLACE = re.compile(r"(?i)\s+(?:в\s+(?:городе\s|г\.)|(?<=\d )города\s|по\s+[а-яё-]+\s+области|-\s).*$")
+# Название длиннее 40 знаков в кавычках: с переводом — ТОО «Access and Coating Group/Аксесс энд коатинг групп», с
+# ведомством — КГУ «Средняя общеобразовательная школа №10 города Актобе государственного учреждения»
 _LONG_QUOTED = re.compile(r"«([^«»\n]{41,})»")
+_SUBSIDIARY = re.compile(r"(?i)^(?:дочернее|научно-производственное) предприятие\s+")
+_LONG_NAME_TAIL = re.compile(r"(?i)\s*(?:[/(,]|\b(?:государственного учреждения|комитета|города)\s).*$")
 
 
 def _employer_invites(text: str) -> str | None:
@@ -1424,14 +1550,77 @@ def _employer_invites(text: str) -> str | None:
         return None
     name = m[1].strip()
     if registry := _REGISTRY_PREFIX.match(name):
-        name = _REGISTRY_PLACE.sub("", name[registry.end():])
-    elif long := _LONG_QUOTED.search(name):
-        name = re.split(r"\s*[/(]", long[1])[0]
+        return _clean_name(_REGISTRY_PLACE.sub("", name[registry.end():]))
+    if long := _LONG_QUOTED.search(name):
+        return _clean_name(_LONG_NAME_TAIL.sub("", _SUBSIDIARY.sub("", long[1])))
     # «Юлия приглашает на работу» — это рекрутер, а не компания: одно русское слово без кавычек не берём;
     # «Иван Иванович», «ИВАНОВ ИВАН ИВАНОВИЧ» — человек по имени-отчеству (рекрутер или ИП без «ИП»), тоже не берём
-    elif _LONE_WORD.match(name) or _bare_person(name):
+    if _LONE_WORD.match(name) or _bare_person(name):
         return None
     return _clean_name(name) if len(name) <= 40 else None
+
+
+# Заведение отдельной строкой: «🏢 TORTELLO», «🏢 Магазин косметики CAMELI», «🏢 Celebrity дүкені» (rabotaaktau)
+_BUILDING_LINE = re.compile(r"(?m)^[^\S\n]*🏢[^\S\n]*([^\n]{2,80})$")
+_ADDRESS_WORDS = re.compile(r"(?i)\b(?:адрес|мекен|ул\.|улиц|мкр|көше|трц|трк|тц|бц|жк|офис)")
+# Заведение в первых строках: «LANZHOU — ТРЕБУЕТСЯ ТЕХ ПЕРСОНАЛ», «Jungle Park приглашает», «GIPPO ищет», «Megafish —
+# открыт набор», «Магазину мужской одежды BRAND BOSS требуется», «DAYIN FOOD ЖҰМЫСҚА ШАҚЫРАДЫ!»
+_INVITING_LINE = re.compile(
+    r"(?i)^([^\n]{2,70}?)(?:\s*[—–|:!-]+)?\s+(?:срочно\s+)?(?:приглаша|ищ[еу]т|в поиск|требу[ею]тся|открыт\w*\s+(?:набор|ваканси)|"
+    r"объявля|набира|вед[её]т\s+набор|расширя|жұмысқа\s+(?:шақыр|қабылда|адам)|шақырады|іздейді)")
+_ANNOUNCE_LINE = re.compile(r"^[^\S\n]*📢[^\S\n]*([^\n]{2,60})\n")
+# Латиницей, но не название: «SMM-специалист», «HR ищет», «VIP сауна», «FAST FOOD»
+_LATIN_GENERIC = {"smm", "hr", "it", "pr", "vip", "spa", "fast", "food", "fastfood", "crm", "seo", "call", "center", "bar",
+                  "lounge", "cafe", "coffee", "shop", "market", "club", "beauty", "b2b", "pos", "online", "team", "instagram",
+                  "whatsapp", "telegram", "playstation", "street", "fashion", "brand", "the", "and"}
+
+
+def _latin_name(line: str) -> tuple[str, str, str] | None:
+    """Название латиницей и слова до и после него: «Магазин косметики CAMELI» → «CAMELI», «Гүлдер үйі Dolce» →
+    «Dolce». Нет, если перед ним место («в ТРЦ ADK») или должность («Водитель BMW»)."""
+    words = [w.strip(_NAME_EDGES) for w in re.split(r"[\s()]+", line)]
+    first = next((i for i, w in enumerate(words) if _latin_word(w)), None)
+    if first is None:
+        return None
+    last = first
+    while last + 1 < len(words) and (_latin_word(words[last + 1])
+                                     or words[last + 1] == "&" and _latin_word("".join(words[last + 2:last + 3]))):
+        last += 1
+    run = words[first:last + 1]
+    before = " ".join(words[:first])
+    if all(w.lower() in _LATIN_GENERIC for w in run) or not any(len(w) > 2 for w in run) or run[0][0].islower() \
+            or _PLACE_BEFORE_QUOTE.search(before) or _ADDRESS_WORDS.search(before) or detect_titles(before):
+        return None
+    if first > 0 and words[first - 1].isdigit():
+        run.insert(0, words[first - 1])  # «35 Health Clubs»
+    name = _clean_name(" ".join(run))
+    return (name, before, " ".join(words[last + 1:])) if name else None
+
+
+def _employer_headline(text: str) -> str | None:
+    """Название латиницей из первых строк («LANZHOU — ТРЕБУЕТСЯ») или из строки «🏢 …»."""
+    m = _BUILDING_LINE.search(text)
+    if m and not _ADDRESS_WORDS.search(m[1]) and (found := _latin_name(m[1])):
+        return found[0]
+    m = _ANNOUNCE_LINE.match(text)
+    if m and not _HEADER_NOT_NAME.search(m[1]) and (found := _latin_name(m[1])):
+        return found[0]
+    for line in map(str.strip, text.split("\n")[:3]):
+        m = _INVITING_LINE.match(line)
+        if not m or not (found := _latin_name(re.sub(r"\([^)]*\)", " ", m[1]))):
+            continue
+        name, before, after = found
+        after = re.sub(r"^\W+|\bг\.? |\bв ", "", after)  # «FOOD PLAY | Актау», «Fiesta(7:26) в Актау»
+        # После названия — ничего, город, одно слово («LAZZAT ЧАЙХАНАСЫНА») или должность («Senimen Books сату
+        # менеджерін іздейді»), но не описание: «на склад товаров Pinduoduo и Temu требуются»
+        if " " in after and not detect_titles(after):
+            continue
+        # «KARI ищет администратора»: одно слово в обычной фразе бывает именем рекрутера; в шапке со значком, капсом
+        # или с «в» впереди («🔥 GIPPO ищет», «LANDSBY ИЩЕТ», «В KOHICO открыта вакансия») это заведение, как и
+        # «AirGas-Eurasia», «CloudCyberClub»
+        if " " in name or before or line.isupper() or not line[0].isalnum() or re.search(r"[a-z][A-Z]|-", name):
+            return name
+    return None
 
 
 def _employer_candidates(text: str):
@@ -1445,12 +1634,13 @@ def _employer_candidates(text: str):
             and not _PLACE_NAME_START.match(name) and _lower(name) not in _TITLE_NAMES:
         yield name  # но не «в кафе Требуется повар», не «столовую БЦ» и не «бар В КОФЕЙНЮ»
     yield _employer_invites(text)
-    yield _employer_check_header(text)  # последним: остальные правила точнее («Ресторан Bao» → «Bao»)
+    yield _employer_check_header(text)  # последними: остальные правила точнее («Ресторан Bao» → «Bao»)
+    yield _employer_headline(text)
 
 
 def detect_employer(text: str) -> str | None:
     for name in _employer_candidates(text):
-        if name and (name := _tidy_employer(name)):
+        if name and (name := _tidy_employer(name)) and not _is_description(name, text):
             return name
     return None
 
@@ -1459,7 +1649,12 @@ def detect_employer(text: str) -> str | None:
 _PLACE_BEFORE_QUOTE = re.compile(
     r"(?i)(?:\b(?:трк|трц|тц|тд|бц|жк|рынок\w*|базар\w*|район\w*|мкр|микрорайон\w*|ул|улиц\w*|проспект\w*|пр|остановк\w*|"
     r"кв-л|квартал\w*|көше\w*|даңғыл\w*|ауыл\w*|посел\w*|город\w*|г)\.?)\s*$")
-_PLACE_AFTER_QUOTE = re.compile(r"(?i)^\s*(?:трк|трц|тц|тд|бц|жк|маңында|ауданы|көшесі|рынок|базар)\b")
+_PLACE_AFTER_QUOTE = re.compile(
+    r"(?i)^\s*(?:(?:трк|трц|тц|тд|бц|жк|ауданы|көшесі|рынок|базар)\b|сауда(?:\sүйінде|[\w\s-]{0,14}\sорталығы)|"
+    r"(?:[^\S\n]*[\w-]+){0,2}[^\S\n]*(?:маңында|қасында|жанында|қарама-қарсы)(?![а-яёәғқңөұүһі]))")
+# Ориентир: «Район магазина «Северный»», «около Б/Ц «Хаким»», «парковка перед «Астана-Арена»»
+_LANDMARK_BEFORE_QUOTE = re.compile(
+    r"(?i)\b(?:(?:район|около|возле|рядом с|напротив|перед|месторождени\w*)(?:\s+(?!требу|нуж|ищ)[а-яё/]+)?|мкрн\.?)\s*$")
 # Торговый центр без «ТРЦ» впереди: «В “Samal Mall” по адресу …» — место, а не работодатель
 _MALL_NAME = re.compile(r"(?i)(?:\bmall|молл)$")
 # Кодовое слово или мессенджер по-казахски: «“СТУДЕНТ”-деп жаз» («напиши „СТУДЕНТ“»), «“WhatsApp” арқылы»
@@ -1484,7 +1679,8 @@ def _quoted_employer(text: str) -> str | None:
         name = m[1].strip()
         if not name or not (name[0].isupper() or name[0].isdigit()):
             continue
-        if _PLACE_BEFORE_QUOTE.search(text[max(0, m.start() - 20):m.start()]) or _PLACE_AFTER_QUOTE.match(text[m.end():m.end() + 20]):
+        if _PLACE_BEFORE_QUOTE.search(text[max(0, m.start() - 20):m.start()]) or _PLACE_AFTER_QUOTE.match(text[m.end():m.end() + 60]) \
+                or _LANDMARK_BEFORE_QUOTE.search(text[max(0, m.start() - 35):m.start()].split("\n")[-1]):
             continue
         if _NOT_EMPLOYER.search(_lower(name)) or _lower(name) in _TITLE_NAMES or "менеджер" in _lower(name):
             continue
@@ -1636,7 +1832,7 @@ def explain(post: RawPost) -> tuple[Vacancy | None, str | None]:
         salary_min=salary_min,
         salary_max=salary_max,
         salary_period=period,
-        schedule=parse_schedule(own) or parse_schedule(post.text),
+        schedule=parse_schedule(own) or parse_schedule(post.text) or parse_hours(own),
         perks=parse_perks(post.text),
         employer=detect_employer(post.text),
         text=text,

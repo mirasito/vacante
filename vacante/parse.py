@@ -1232,10 +1232,27 @@ def _work_hours(low: str) -> list[tuple[int, int, tuple[int, int]]]:
 
 
 def parse_hours(text: str) -> str | None:
-    """Часы работы, когда дней в посте нет: «10:00–22:00», две смены на выбор — «09:00–18:00 или 13:00–22:00», день и
-    ночь — «08:00–20:00 или 20:00–08:00». У должностей или дней разные часы — None: чьи они, по карточке не понять."""
+    """Часы работы: «10:00–22:00», две смены на выбор — «09:00–18:00 или 13:00–22:00», день и ночь — «08:00–20:00 или
+    20:00–08:00». У должностей или дней разные часы — None: чьи они, по карточке не понять. Если дальше в посте другой
+    график (у официанта 2/2, у техперсонала 6/1), берём часы только первого: его дни и стоят на карточке."""
     low = _lower(text)
+    pairs = [m for m in _SCHEDULE.finditer(low)
+             if f"{int(m[1])}/{int(m[2])}" in COMMON_SCHEDULES and not _ADDRESS_LINE.search(_line_at(low, m.start()))]
     found = _work_hours(low)
+    if pairs:
+        first = pairs[0]
+        line_end = low.find("\n", first.start()) % (len(low) + 1)
+        same_line = [m for m in pairs if m.start() < line_end]
+        for m in same_line[1:]:  # «6/1 с 09:00 до 18:00 или 2/2 с 09:00 до 23:00», но не «5/2, 6/1 ⏎ 07:00–19:00»
+            if any(first.end() <= start < m.start() for start, _, _ in found):
+                found = [f for f in found if f[0] < m.start()]
+                break
+        days = {m.groups() for m in same_line}
+        if other := next((m for m in pairs if m.groups() not in days), None):
+            # Часы другой должности бывают и выше её графика: «Ночная смена: 21:00–09:00 ⏎ График: 2/2»
+            block = low.rfind("\n\n", 0, other.start())
+            cut = block if block > first.start() else low.rfind("\n", 0, other.start())
+            found = [f for f in found if f[0] < cut]
     hours = list(dict.fromkeys(h for _, _, h in found))
     if len(hours) == 2 and hours[0] != hours[1][::-1]:
         second = next(i for i, f in enumerate(found) if f[2] == hours[1])
@@ -1838,7 +1855,7 @@ def explain(post: RawPost) -> tuple[Vacancy | None, str | None]:
         salary_min=salary_min,
         salary_max=salary_max,
         salary_period=period,
-        schedule=parse_schedule(own) or parse_schedule(post.text) or parse_hours(own),
+        schedule=", ".join(filter(None, (parse_schedule(own) or parse_schedule(post.text), parse_hours(own)))) or None,
         perks=parse_perks(post.text),
         employer=detect_employer(post.text),
         text=text,

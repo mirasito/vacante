@@ -2603,6 +2603,21 @@
   "v": 3,
   "checked_at": "2026-12-25T10:43:39+00:00"
  },
+ "aktau:аквафор профешнл казахстан": {
+  "name": "Аквафор Профешнл Казахстан",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00",
+  "website": "https://aquaphorpro.com/ru-kz",
+  "source": "https://dreamjob.ru/employers/424587",
+  "avatar_checked_at": "2026-12-29T10:43:46+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "1ea2b94acb295835.jpg",
+  "avatar_source": "website"
+ },
  "aktau:аккала молл": {
   "name": "Аккала Молл",
   "city": "aktau",
@@ -11080,6 +11095,22 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T15:44:26+00:00"
+ },
+ "almaty:al lombard": {
+  "name": "AL LOMBARD",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00",
+  "instagram": "al_lombard.kz",
+  "website": "http://allombard.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001031650108",
+  "avatar_checked_at": "2026-12-29T10:43:46+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "beee44da54e6641c.jpg",
+  "avatar_source": "website"
  },
  "almaty:al qasr halal": {
   "name": "Al Qasr Halal",
@@ -55097,6 +55128,13 @@
   "v": 3,
   "checked_at": "2026-10-28T07:59:01+00:00"
  },
+ "almaty:студия 40": {
+  "name": "Студия 40",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00"
+ },
  "almaty:студия leto": {
   "name": "Студия LETO",
   "city": "almaty",
@@ -56718,6 +56756,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-08T12:43:42+00:00"
+ },
+ "almaty:усипбаева": {
+  "name": "Усипбаева",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00"
  },
  "almaty:уткелбаева": {
   "name": "УТКЕЛБАЕВА",
@@ -95409,6 +95454,15 @@
   "instagram": "qazgulder_atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001035174390"
  },
+ "atyrau:qazna consulting": {
+  "name": "Qazna Consulting",
+  "city": "atyrau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00",
+  "instagram": "qazna.consulting.atyrau",
+  "source": "https://2gis.kz/atyrau/firm/70000001117104682"
+ },
  "atyrau:qiwi": {
   "name": "Qiwi",
   "city": "atyrau",
@@ -110678,6 +110732,19 @@
   "v": 3,
   "checked_at": "2026-10-30T22:43:08+00:00"
  },
+ "kostanay:аруана 2010": {
+  "name": "Аруана 2010",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00",
+  "website": "http://aruana.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001037791773",
+  "avatar_checked_at": "2026-12-29T10:43:46+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kostanay:арука": {
   "name": "Арука",
   "city": "kostanay",
@@ -113260,6 +113327,20 @@
   "v": 3,
   "checked_at": "2026-11-09T04:44:32+00:00"
  },
+ "kostanay:сәтті жұлдыз": {
+  "name": "Сәтті Жұлдыз",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00",
+  "instagram": "sattyzhuldyz",
+  "website": "http://sz.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001041770354",
+  "avatar_checked_at": "2026-12-29T10:43:46+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kostanay:табыс": {
   "name": "ТАБЫС",
   "city": "kostanay",
@@ -114650,6 +114731,13 @@
   "v": 3,
   "checked_at": "2026-10-30T12:44:25+00:00"
  },
+ "kyzylorda:алтай торг сервис": {
+  "name": "Алтай Торг Сервис",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00"
+ },
  "kyzylorda:алтын айдарлы": {
   "name": "Алтын Айдарлы",
   "city": "kyzylorda",
@@ -114955,6 +115043,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-10T14:43:13+00:00"
+ },
+ "kyzylorda:казахский республиканский лепрозорий": {
+  "name": "Казахский республиканский лепрозорий",
+  "city": "kyzylorda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00"
  },
  "kyzylorda:казводхоз": {
   "name": "Казводхоз",
@@ -119647,6 +119742,22 @@
   "avatar": "0e38110ec771c1f8.jpg",
   "avatar_source": "website"
  },
+ "pavlodar:строй дизайн пв": {
+  "name": "ТОО Строй Дизайн Пв",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00",
+  "instagram": "sdpv.kz",
+  "website": "http://sdpv.kz/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001024156420",
+  "avatar_checked_at": "2026-12-29T10:43:46+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "c738a3387922e78e.jpg",
+  "avatar_source": "website"
+ },
  "pavlodar:стройбат": {
   "name": "СТРОЙБАТ",
   "city": "pavlodar",
@@ -120239,6 +120350,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-22T14:42:46+00:00"
+ },
+ "pavlodar:якутская 44": {
+  "name": "Якутская 44",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00"
  },
  "pavlodar:яндекс еда": {
   "name": "Яндекс.Еда",
@@ -126449,6 +126567,15 @@
   "v": 3,
   "checked_at": "2026-11-29T13:43:19+00:00"
  },
+ "semey:удивительный дүкен": {
+  "name": "Удивительный дүкен",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00",
+  "instagram": "udivitelnyi_duken",
+  "source": "https://2gis.kz/semej/firm/70000001068087856"
+ },
  "semey:управление образования области абай": {
   "name": "Управление образования области Абай",
   "city": "semey",
@@ -128952,6 +129079,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-02T10:44:27+00:00"
+ },
+ "shymkent:log t": {
+  "name": "ИП Log T",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00"
  },
  "shymkent:lpp kazakhstan лпп казахстан": {
   "name": "LPP Kazakhstan (ЛПП Казахстан)",
@@ -134809,6 +134943,13 @@
   "checked_at": "2026-12-14T05:43:18+00:00",
   "instagram": "stroytekh_tdk",
   "source": "https://www.instagram.com/stroytekh_tdk/"
+ },
+ "taldykorgan:талдыкорганкабель": {
+  "name": "Талдыкорганкабель",
+  "city": "taldykorgan",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T10:43:45+00:00"
  },
  "taldykorgan:темір сауда": {
   "name": "Темір сауда",

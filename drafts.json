@@ -1,11 +1,6 @@
 {
  "sent": [
   {
-   "date": "2026-11-29",
-   "theme": "tip",
-   "key": "hours"
-  },
-  {
    "date": "2026-11-30",
    "theme": "pay",
    "key": "Пекарь"
@@ -149,6 +144,11 @@
    "date": "2026-12-28",
    "theme": "venue",
    "key": "almaty:кафе лаффа"
+  },
+  {
+   "date": "2026-12-29",
+   "theme": "tip",
+   "key": "pay"
   }
  ]
 }

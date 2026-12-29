@@ -5982,6 +5982,20 @@
    "website"
   ]
  },
+ "aktobe:fortebank": {
+  "name": "ForteBank",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T06:44:27+00:00",
+  "instagram": "fortebankkz",
+  "website": "https://forte.kz/",
+  "source": "https://2gis.kz/aktobe/firm/70000001031825307",
+  "avatar_checked_at": "2026-12-29T06:44:28+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "aktobe:fruit plus": {
   "name": "Fruit Plus",
   "city": "aktobe",
@@ -7494,6 +7508,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-22T08:45:17+00:00"
+ },
+ "aktobe:ака": {
+  "name": "ИП АКА",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T06:44:27+00:00"
  },
  "aktobe:академия здоровья тоо беркут 2016": {
   "name": "Академия здоровья (ТОО БЕРКУТ-2016)",
@@ -24688,7 +24709,7 @@
   "instagram": "kmgwi.kz",
   "website": "http://kmgwi.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001088061063",
-  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_checked_at": "2026-12-29T06:44:28+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -32804,6 +32825,13 @@
   "instagram": "shar_landkz",
   "source": "https://2gis.kz/almaty/firm/9429940001165956"
  },
+ "almaty:sharimov": {
+  "name": "Sharimov",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-29T06:44:27+00:00"
+ },
  "almaty:shark store": {
   "name": "Shark Store",
   "city": "almaty",
@@ -34276,7 +34304,7 @@
   "checked_at": "2026-12-15T05:43:29+00:00",
   "website": "https://sutochno24.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110213654",
-  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_checked_at": "2026-12-29T06:44:28+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -37376,7 +37404,7 @@
   "instagram": "yourhome.almaty",
   "website": "http://yhome.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001080425051",
-  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_checked_at": "2026-12-29T06:44:28+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -50284,7 +50312,7 @@
   "instagram": "swisscapital.kz",
   "website": "http://swisscapital.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001086801314",
-  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_checked_at": "2026-12-29T06:44:28+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -60059,7 +60087,7 @@
   "instagram": "alinagroup.careers",
   "website": "https://alina.kz/",
   "source": "https://2gis.kz/astana/firm/70000001033620890",
-  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_checked_at": "2026-12-29T06:44:28+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -61991,6 +62019,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-17T06:44:55+00:00"
+ },
+ "astana:belissimo": {
+  "name": "Belissimo",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T06:44:27+00:00",
+  "instagram": "belissimokz",
+  "source": "https://2gis.kz/astana/firm/70000001116015781"
  },
  "astana:bellissimo pizza kz": {
   "name": "Bellissimo Pizza KZ",
@@ -64402,6 +64439,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-06T10:44:16+00:00"
+ },
+ "astana:elevate school": {
+  "name": "Elevate School",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T06:44:27+00:00"
  },
  "astana:elite": {
   "name": "Elite",
@@ -74534,6 +74578,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-09T14:44:32+00:00"
+ },
+ "astana:stem academia": {
+  "name": "STEM Academia",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T06:44:27+00:00"
  },
  "astana:stepline": {
   "name": "STEPLine",
@@ -96060,6 +96111,13 @@
   "avatar": "7cf255c0723869b6.jpg",
   "avatar_source": "website"
  },
+ "atyrau:асия": {
+  "name": "ИП Асия",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-29T06:44:27+00:00"
+ },
  "atyrau:атаким": {
   "name": "Атаким",
   "city": "atyrau",
@@ -104504,6 +104562,19 @@
   ],
   "avatar": "a561bd43b3934734.jpg",
   "avatar_source": "telegram"
+ },
+ "karaganda:олжа": {
+  "name": "ОЛЖА",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T06:44:27+00:00",
+  "website": "http://olzha.com/",
+  "source": "https://hh.ru/employer/1322281",
+  "avatar_checked_at": "2026-12-29T06:44:28+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "karaganda:омельницкий": {
   "name": "Омельницкий",
@@ -116530,7 +116601,7 @@
   "checked_at": "2026-12-22T05:44:25+00:00",
   "website": "https://ozon.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001100199188",
-  "avatar_checked_at": "2026-12-22T05:44:26+00:00",
+  "avatar_checked_at": "2026-12-29T06:44:28+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -126168,6 +126239,24 @@
   "checked_at": "2026-12-02T19:44:48+00:00",
   "instagram": "foodmaster_kz",
   "source": "https://2gis.kz/semej/firm/70000001093078135"
+ },
+ "semey:футзальный клуб semey": {
+  "name": "Футзальный клуб Semey",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T06:44:27+00:00",
+  "instagram": "fcsemey",
+  "telegram": "fcsemey",
+  "website": "http://fcsemey.com/",
+  "source": "https://2gis.kz/semej/firm/70000001079128304",
+  "avatar_checked_at": "2026-12-29T06:44:28+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "b21319bd0173164c.jpg",
+  "avatar_source": "telegram"
  },
  "semey:хайдарова нуржанат": {
   "name": "ИП ХАЙДАРОВА НУРЖАНАТ",

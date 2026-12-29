@@ -36483,6 +36483,13 @@
   "v": 3,
   "checked_at": "2026-12-10T09:43:51+00:00"
  },
+ "almaty:valtorefin": {
+  "name": "ValtoreFin",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T18:42:32+00:00"
+ },
  "almaty:vanilla collection": {
   "name": "Vanilla Collection",
   "city": "almaty",
@@ -48249,6 +48256,20 @@
   "v": 3,
   "checked_at": "2026-11-10T03:44:14+00:00"
  },
+ "almaty:лазаренко г в": {
+  "name": "Лазаренко Г.В.",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T18:42:32+00:00",
+  "instagram": "starnails_kz",
+  "website": "http://www.starnails.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940000836625",
+  "avatar_checked_at": "2026-12-29T18:42:34+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:лазерный центр коновалова": {
   "name": "Лазерный центр Коновалова",
   "city": "almaty",
@@ -53942,6 +53963,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-09T10:43:43+00:00"
+ },
+ "almaty:сантехтепло": {
+  "name": "СантехТепло",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T18:42:32+00:00"
  },
  "almaty:сапаргали": {
   "name": "САПАРГАЛИ",
@@ -63582,6 +63610,15 @@
   "v": 3,
   "checked_at": "2026-11-20T11:43:55+00:00"
  },
+ "astana:cominvestgroup": {
+  "name": "ComInvestGroup",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T18:42:32+00:00",
+  "instagram": "opalubka_cig",
+  "source": "https://2gis.kz/astana/firm/70000001090725088"
+ },
  "astana:commercium": {
   "name": "Commercium",
   "city": "astana",
@@ -65144,6 +65181,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T14:43:47+00:00"
+ },
+ "astana:falcon integration systems": {
+  "name": "Falcon Integration Systems",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T18:42:32+00:00"
  },
  "astana:family beauty": {
   "name": "Family Beauty",
@@ -115855,6 +115899,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-09T15:44:54+00:00"
+ },
+ "kyzylorda:усенбаева райхан": {
+  "name": "ИП Усенбаева Райхан",
+  "city": "kyzylorda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-29T18:42:32+00:00"
  },
  "kyzylorda:филиал тоо comfort tk в городе кызылорда": {
   "name": "Филиал ТОО Comfort TK в городе Кызылорда",

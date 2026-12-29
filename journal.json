@@ -2,348 +2,590 @@
 "channels": {
 "almatyrabota1": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "almaty_rabota01": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "almaty_rabota_work": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "almaty_rabota05": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota_a1maty": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": "нет ленты: превью выключено или канал сменил адрес"
 },
 "rabotaalmatyyyy": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota_almaty": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "almatyvacancies": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabotaaty": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota4almaty": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
-"error": "HTTPStatusError"
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 3,
+"error": null
 },
 "almatyrabota360": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "alaportjobs": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "almatyfoodwork": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "almaty_rabota": {
 "city": "almaty",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
-"error": "HTTPStatusError"
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 2,
+"error": null
 },
 "astana_job_vakansii": {
 "city": "astana",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "zhumys_astana_kz": {
 "city": "astana",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "Astana_rabota": {
 "city": "astana",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "astana_hh": {
 "city": "astana",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota_Astanakz": {
 "city": "astana",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota_astana": {
 "city": "astana",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "astana_rabota_jumys": {
 "city": "astana",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota_v_nursultane1": {
 "city": "astana",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "astanakettik": {
 "city": "astana",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": "нет ленты: превью выключено или канал сменил адрес"
 },
 "jobkz_1": {
 "city": null,
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
-"error": "HTTPStatusError"
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 1,
+"error": null
 },
 "jumystap1": {
 "city": null,
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "jobs_kazakhstan": {
 "city": null,
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "tengiz_vahta": {
 "city": null,
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "shymkentwork_wk": {
 "city": "shymkent",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota_uralsk": {
 "city": "uralsk",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "vakansii_rabota_atyrau": {
 "city": "atyrau",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "atyrauwork": {
 "city": "atyrau",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "aktobevakansii": {
 "city": "aktobe",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabotavturkestane": {
 "city": "turkestan",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota_semey_official": {
 "city": "semey",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "vakansiya_ukg": {
 "city": "ust-kamenogorsk",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabotapetropavlovsk1": {
 "city": "petropavlovsk",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
-"error": "HTTPStatusError"
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 1,
+"error": null
 },
 "vakansii_oskemen": {
 "city": "ust-kamenogorsk",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
-"error": "HTTPStatusError"
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 2,
+"error": null
 },
 "oskemenjob": {
 "city": "ust-kamenogorsk",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota_v_pavlodare": {
 "city": "pavlodar",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota_v_shymkente": {
 "city": "shymkent",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota_v_semee": {
 "city": "semey",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabotaaktau": {
 "city": "aktau",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
-"error": "HTTPStatusError"
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 1,
+"error": null
 },
 "rabota_v_aktobe": {
 "city": "aktobe",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
-"error": "HTTPStatusError"
+"error": null
 },
 "rabota4shymkent": {
 "city": "shymkent",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
-"error": "HTTPStatusError"
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 3,
+"error": null
 },
 "rabota4karagandy": {
 "city": "karaganda",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
-"error": "HTTPStatusError"
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 2,
+"error": null
 },
 "rabota4taraz": {
 "city": "taraz",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
-"error": "HTTPStatusError"
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 3,
+"error": null
 },
 "rabota4pavlodar": {
 "city": "pavlodar",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
-"error": "HTTPStatusError"
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 1,
+"error": null
 },
 "rabota4astana": {
 "city": "astana",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
-"error": "HTTPStatusError"
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 3,
+"error": null
 },
 "rabota4aktobe": {
 "city": "aktobe",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 1,
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 2,
 "error": null
 },
 "rabota4atyrau": {
 "city": "atyrau",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 1,
 "error": null
 },
 "rabota4semey": {
 "city": "semey",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
 "error": null
 },
 "rabota4kostanay": {
 "city": "kostanay",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 1,
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 2,
 "error": null
 },
 "rabota4qyzylorda": {
 "city": "kyzylorda",
-"checked_at": "2026-12-29T15:26:10+00:00",
-"new_posts": 0,
+"checked_at": "2026-12-29T16:25:58+00:00",
+"new_posts": 2,
 "error": null
 },
 "rabota_sko": {
 "city": "petropavlovsk",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
 "error": null
 },
 "kokshetauwork": {
 "city": "kokshetau",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
 "error": null
 },
 "pavlodar_rabota01": {
 "city": "pavlodar",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
 "error": null
 },
 "karagandawork": {
 "city": "karaganda",
-"checked_at": "2026-12-29T15:26:10+00:00",
+"checked_at": "2026-12-29T16:25:58+00:00",
 "new_posts": 0,
 "error": null
 }
 },
 "posts": [
+{
+"id": "rabotapetropavlovsk1-112133",
+"channel": "rabotapetropavlovsk1",
+"url": "https://t.me/rabotapetropavlovsk1/112133",
+"posted_at": "2026-12-29T16:15:33+00:00",
+"status": "accepted",
+"reason": null,
+"title": "Пекарь, Повар, Лепщица",
+"snippet": "📢 СУПЕРМАРКЕТ «АЙСБЕРГ» ПРИГЛАШАЕТ НА РАБОТУ! 📢 · Открыты вакансии",
+"vacancy": "rabotapetropavlovsk1-112133"
+},
+{
+"id": "almaty_rabota-15246",
+"channel": "almaty_rabota",
+"url": "https://t.me/almaty_rabota/15246",
+"posted_at": "2026-12-29T15:46:11+00:00",
+"status": "accepted",
+"reason": null,
+"title": "Администратор",
+"snippet": "Администратор зала · 400000 - 500000 ₸",
+"vacancy": "almaty_rabota-15246"
+},
+{
+"id": "vakansii_oskemen-9781",
+"channel": "vakansii_oskemen",
+"url": "https://t.me/vakansii_oskemen/9781",
+"posted_at": "2026-12-29T15:46:11+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "Вакансия из города Павлодар · Управляющий КХ",
+"vacancy": null
+},
+{
+"id": "rabota4karagandy-2871",
+"channel": "rabota4karagandy",
+"url": "https://t.me/rabota4karagandy/2871",
+"posted_at": "2026-12-29T15:41:13+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 КГУ «Кабинет психолого-педагогической коррекции №3» приглашает на работу (Караганда) · • Методист — З/П: 286 000 тг",
+"vacancy": null
+},
+{
+"id": "rabota4taraz-1785",
+"channel": "rabota4taraz",
+"url": "https://t.me/rabota4taraz/1785",
+"posted_at": "2026-12-29T15:41:12+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 Коммугальное государственное учреждение Детско-юношеский клуб физической подготовки жұмысқа шақырады (Тараз) · • Тренер-преподаватель по…",
+"vacancy": null
+},
+{
+"id": "rabota4taraz-1786",
+"channel": "rabota4taraz",
+"url": "https://t.me/rabota4taraz/1786",
+"posted_at": "2026-12-29T15:41:12+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 КГУ «Школа-гимназия № 68» жұмысқа шақырады (Тараз) · • Учитель математики (алгебра и геометрия) — Жалақы: 180 000 - 190 000 тг",
+"vacancy": null
+},
+{
+"id": "rabota4aktobe-2797",
+"channel": "rabota4aktobe",
+"url": "https://t.me/rabota4aktobe/2797",
+"posted_at": "2026-12-29T15:41:11+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 ТОО «АТЭК Актобе» приглашает на работу (Актобе) · • Инструментальщик — З/П: от 287 000 тг",
+"vacancy": null
+},
+{
+"id": "rabota4aktobe-2796",
+"channel": "rabota4aktobe",
+"url": "https://t.me/rabota4aktobe/2796",
+"posted_at": "2026-12-29T15:41:10+00:00",
+"status": "accepted",
+"reason": null,
+"title": "Помощник воспитателя",
+"snippet": "🏭 ТОО «ДС Дони» приглашает на работу (Актобе) · • Помощник воспитателя — З/П: от 100 000 тг",
+"vacancy": "rabota4aktobe-2796"
+},
+{
+"id": "rabota4kostanay-2987",
+"channel": "rabota4kostanay",
+"url": "https://t.me/rabota4kostanay/2987",
+"posted_at": "2026-12-29T15:41:10+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 ИП Family KST приглашает на работу (Костанай) · • Начальник отдела (по маркетингу и сбыту продукции) — З/П: от 473 000 тг",
+"vacancy": null
+},
+{
+"id": "rabota4astana-8141",
+"channel": "rabota4astana",
+"url": "https://t.me/rabota4astana/8141",
+"posted_at": "2026-12-29T15:41:09+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 ТОО «Bunge Kazakhstan» приглашает на работу (Астана) · • Инженер по автоматизации — З/П: от 748 000 тг",
+"vacancy": null
+},
+{
+"id": "rabota4kostanay-2986",
+"channel": "rabota4kostanay",
+"url": "https://t.me/rabota4kostanay/2986",
+"posted_at": "2026-12-29T15:41:09+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 Филиал Акционерного общества KMF Банк в городе Костанай приглашает на работу (Костанай) · • Кредитный менеджер — З/П: 277 000 - 400 000 тг",
+"vacancy": null
+},
+{
+"id": "rabota4shymkent-5389",
+"channel": "rabota4shymkent",
+"url": "https://t.me/rabota4shymkent/5389",
+"posted_at": "2026-12-29T15:41:08+00:00",
+"status": "rejected",
+"reason": "white_collar",
+"title": null,
+"snippet": "🏭 ТОО «Astana Mix Building» приглашает на работу (Шымкент) · • Инженер-строитель — З/П: от 290 000 тг",
+"vacancy": null
+},
+{
+"id": "rabota4astana-8140",
+"channel": "rabota4astana",
+"url": "https://t.me/rabota4astana/8140",
+"posted_at": "2026-12-29T15:41:08+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 АО «Казгеология» приглашает на работу (Астана) · • Заместитель главного бухгалтера — З/П: от 729 000 тг",
+"vacancy": null
+},
+{
+"id": "rabota4shymkent-5388",
+"channel": "rabota4shymkent",
+"url": "https://t.me/rabota4shymkent/5388",
+"posted_at": "2026-12-29T15:41:07+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 Шымкентский филиал товарищество с ограниченной ответственностью Sweet City приглашает на работу (Шымкент) · • Супервайзер касс — З/П: 200…",
+"vacancy": null
+},
+{
+"id": "rabota4qyzylorda-1976",
+"channel": "rabota4qyzylorda",
+"url": "https://t.me/rabota4qyzylorda/1976",
+"posted_at": "2026-12-29T15:41:07+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 ИП Усенбаева Райхан приглашает на работу (Кызылорда) · • Бухгалтер — З/П: 208 000 - 300 000 тг",
+"vacancy": null
+},
+{
+"id": "rabota4almaty-7719",
+"channel": "rabota4almaty",
+"url": "https://t.me/rabota4almaty/7719",
+"posted_at": "2026-12-29T15:41:06+00:00",
+"status": "duplicate",
+"reason": null,
+"title": "Монтажник, Мебельщик",
+"snippet": "💼 Вакансии в Алматы · • Монтажник и сборщик мебели — З/П: зарплата не указана",
+"vacancy": "almaty_rabota_work-32269"
+},
+{
+"id": "rabota4atyrau-2691",
+"channel": "rabota4atyrau",
+"url": "https://t.me/rabota4atyrau/2691",
+"posted_at": "2026-12-29T15:41:06+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 ТОО «Азиан терминал снаб» приглашает на работу (Атырау) · • Менеджер по персоналу — З/П: 200 000 тг",
+"vacancy": null
+},
+{
+"id": "rabota4qyzylorda-1975",
+"channel": "rabota4qyzylorda",
+"url": "https://t.me/rabota4qyzylorda/1975",
+"posted_at": "2026-12-29T15:41:06+00:00",
+"status": "accepted",
+"reason": null,
+"title": "Кассир, Заправщик",
+"snippet": "🏭 Кызылординский филиал товарищества с ограниченной ответственностью Sinooil приглашает на работу (Кызылорда) · • Кассир-оператор АЗС — З/П…",
+"vacancy": "rabota4qyzylorda-1975"
+},
+{
+"id": "rabota4almaty-7718",
+"channel": "rabota4almaty",
+"url": "https://t.me/rabota4almaty/7718",
+"posted_at": "2026-12-29T15:41:05+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 Объявления от частных лиц приглашает на работу (Алматы) · • Бухгалтер по расчету заработной платы — З/П: 400 000 - 500 000 тг",
+"vacancy": null
+},
+{
+"id": "jobkz_1-23618",
+"channel": "jobkz_1",
+"url": "https://t.me/jobkz_1/23618",
+"posted_at": "2026-12-29T15:03:54+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🚀 Карьера и фриланс: всё, что помогает расти в доходе · Ищем не мотивацию, а рабочие инструменты: вакансии, заказы, схемы работы на себя и…",
+"vacancy": null
+},
+{
+"id": "rabota4pavlodar-2528",
+"channel": "rabota4pavlodar",
+"url": "https://t.me/rabota4pavlodar/2528",
+"posted_at": "2026-12-29T14:41:08+00:00",
+"status": "accepted",
+"reason": null,
+"title": "Помощник воспитателя",
+"snippet": "🏭 КГКП «Ясли-сад № 51 города Павлодара» приглашает на работу (Павлодар) · • Помощник воспитателя — З/П: 110 000 - 120 000 тг (минималка по…",
+"vacancy": "rabota4pavlodar-2528"
+},
+{
+"id": "rabota4karagandy-2870",
+"channel": "rabota4karagandy",
+"url": "https://t.me/rabota4karagandy/2870",
+"posted_at": "2026-12-29T14:41:07+00:00",
+"status": "duplicate",
+"reason": null,
+"title": "Портной",
+"snippet": "🏭 ИП БАЛАБЕКОВА приглашает на работу (Караганда) · • Портной — З/П: 85 000 тг (минималка по закону — точную сумму уточняйте)",
+"vacancy": "rabota4karagandy-2869"
+},
 {
 "id": "rabota4aktobe-2795",
 "channel": "rabota4aktobe",
@@ -353,6 +595,17 @@
 "reason": "no_profession",
 "title": null,
 "snippet": "🏭 Актюбинский филиал товарищества с ограниченной ответственностью КДЛ ОЛИМП Каспий приглашает на работу (Актобе) · • Менеджер (фармацевтика…",
+"vacancy": null
+},
+{
+"id": "rabota4taraz-1784",
+"channel": "rabota4taraz",
+"url": "https://t.me/rabota4taraz/1784",
+"posted_at": "2026-12-29T14:41:06+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 ТОО «Коррекционный детский ясли сад ZEREK BALA TARAZ» приглашает на работу (Тараз) · • Медицинская(ий) сестра/брат — З/П: 100 000 - 120 0…",
 "vacancy": null
 },
 {
@@ -367,6 +620,39 @@
 "vacancy": "rabota4kostanay-2985"
 },
 {
+"id": "rabota4astana-8139",
+"channel": "rabota4astana",
+"url": "https://t.me/rabota4astana/8139",
+"posted_at": "2026-12-29T14:41:05+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "🏭 АО «Казгеология» приглашает на работу (Астана) · • Руководитель структурного подразделения по экономике — З/П: от 942 000 тг",
+"vacancy": null
+},
+{
+"id": "rabota4almaty-7717",
+"channel": "rabota4almaty",
+"url": "https://t.me/rabota4almaty/7717",
+"posted_at": "2026-12-29T14:41:04+00:00",
+"status": "accepted",
+"reason": null,
+"title": "Менеджер по продажам",
+"snippet": "💼 Вакансии в Алматы · • Менеджер по продажам в ИТ продукт — З/П: оплата сдельная",
+"vacancy": "rabota4almaty-7717"
+},
+{
+"id": "rabota4shymkent-5387",
+"channel": "rabota4shymkent",
+"url": "https://t.me/rabota4shymkent/5387",
+"posted_at": "2026-12-29T14:41:04+00:00",
+"status": "rejected",
+"reason": "white_collar",
+"title": null,
+"snippet": "🏭 ТОО «Astana Mix Building» приглашает на работу (Шымкент) · • Инженер по гражданскому строительству — З/П: от 417 000 тг",
+"vacancy": null
+},
+{
 "id": "rabota4atyrau-2690",
 "channel": "rabota4atyrau",
 "url": "https://t.me/rabota4atyrau/2690",
@@ -376,6 +662,39 @@
 "title": "Разнорабочий, Уборщица",
 "snippet": "💼 Вакансии в Атырау · • Разнорабочий — З/П: 250 000 тг",
 "vacancy": "rabota4atyrau-2690"
+},
+{
+"id": "rabotaaktau-144741",
+"channel": "rabotaaktau",
+"url": "https://t.me/rabotaaktau/144741",
+"posted_at": "2026-12-29T14:32:15+00:00",
+"status": "duplicate",
+"reason": null,
+"title": "Повар",
+"snippet": "📢 SALAM BRO · Повар",
+"vacancy": "rabotaaktau-144426"
+},
+{
+"id": "almaty_rabota-15245",
+"channel": "almaty_rabota",
+"url": "https://t.me/almaty_rabota/15245",
+"posted_at": "2026-12-29T14:28:45+00:00",
+"status": "rejected",
+"reason": "no_profession",
+"title": null,
+"snippet": "Производитель работ (прораб) · 110000 - 130000 ₸",
+"vacancy": null
+},
+{
+"id": "vakansii_oskemen-9780",
+"channel": "vakansii_oskemen",
+"url": "https://t.me/vakansii_oskemen/9780",
+"posted_at": "2026-12-29T14:28:45+00:00",
+"status": "accepted",
+"reason": null,
+"title": "Слесарь",
+"snippet": "Вакансия из города Павлодар · Электрослесарь АХО",
+"vacancy": "vakansii_oskemen-9780"
 },
 {
 "id": "rabotaaktau-144740",
@@ -58885,281 +59204,6 @@
 "title": "Менеджер по продажам, Оператор станков",
 "snippet": "🏭 Asar приглашает на работу (Астана) · • Требуется менеджер отдела продаж — З/П: 250 000 - 600 000 тг",
 "vacancy": "rabota4astana-7826"
-},
-{
-"id": "rabota_uralsk-75071",
-"channel": "rabota_uralsk",
-"url": "https://t.me/rabota_uralsk/75071",
-"posted_at": "2026-12-15T16:07:05+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Официант",
-"snippet": "🍽️📢 «LOFT PARK» АНТИКАФЕСІНЕ ДАЯШЫЛАР ҚАЖЕТ! · «LOFT Park» антикафесі өз командасына жауапкершілігі мол, сыпайы және белсенді қызметкерлерд…",
-"vacancy": "rabota_uralsk-75071"
-},
-{
-"id": "rabota_uralsk-75070",
-"channel": "rabota_uralsk",
-"url": "https://t.me/rabota_uralsk/75070",
-"posted_at": "2026-12-15T16:05:55+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Официант",
-"snippet": "☕🔥 «BURKU COFFEE» КОФЕХАНАСЫНА ДАЯШЫЛАР ҚАЖЕТ! · «Burku Coffee» кофеханасы өз командасына жауапкершілігі мол, жұмыс істеуге ынталы даяшылар…",
-"vacancy": "rabota_uralsk-75070"
-},
-{
-"id": "rabota_uralsk-75069",
-"channel": "rabota_uralsk",
-"url": "https://t.me/rabota_uralsk/75069",
-"posted_at": "2026-12-15T16:05:01+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Повар, Администратор",
-"snippet": "🍽️📢 «ЛАНКОН» КАФЕСІНЕ ҚЫЗМЕТКЕРЛЕР ҚАЖЕТ! · «Ланкон» кафесі өз командасына жауапкершілігі мол қызметкерлерді жұмысқа шақырады!",
-"vacancy": "rabota_uralsk-75069"
-},
-{
-"id": "rabota_uralsk-75068",
-"channel": "rabota_uralsk",
-"url": "https://t.me/rabota_uralsk/75068",
-"posted_at": "2026-12-15T16:04:14+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Официант, Уборщица, Технический персонал",
-"snippet": "🍽️📢 «ДОМБРА» МЕЙРАМХАНАСЫНА ҚЫЗМЕТКЕРЛЕР ҚАЖЕТ! · «Домбра» мейрамханасы өз командасына қызметкерлерді жұмысқа шақырады!",
-"vacancy": "rabota_uralsk-75068"
-},
-{
-"id": "vakansii_oskemen-9644",
-"channel": "vakansii_oskemen",
-"url": "https://t.me/vakansii_oskemen/9644",
-"posted_at": "2026-12-15T15:58:59+00:00",
-"status": "rejected",
-"reason": "no_profession",
-"title": null,
-"snippet": "Менеджер проекта · Зарплата по договоренности.",
-"vacancy": null
-},
-{
-"id": "rabota4taraz-1649",
-"channel": "rabota4taraz",
-"url": "https://t.me/rabota4taraz/1649",
-"posted_at": "2026-12-15T15:41:15+00:00",
-"status": "rejected",
-"reason": "white_collar",
-"title": null,
-"snippet": "🏭 КГУ «Управление природных ресурсов и регулирования природопользования» приглашает на работу (Тараз) · • Главный специалист, Категория D-O…",
-"vacancy": null
-},
-{
-"id": "rabota4pavlodar-2331",
-"channel": "rabota4pavlodar",
-"url": "https://t.me/rabota4pavlodar/2331",
-"posted_at": "2026-12-15T15:41:15+00:00",
-"status": "rejected",
-"reason": "no_profession",
-"title": null,
-"snippet": "🏭 ГУ «Комплекс Музыкальный колледж - музыкальная школа-интернат для одаренных детей» приглашает на работу (Павлодар) · • Менеджер по закупк…",
-"vacancy": null
-},
-{
-"id": "rabota4kostanay-2800",
-"channel": "rabota4kostanay",
-"url": "https://t.me/rabota4kostanay/2800",
-"posted_at": "2026-12-15T15:41:14+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Продавец",
-"snippet": "🏭 ИП Алпысбаев приглашает на работу (Костанай) · • Продавец — З/П: 85 000 тг (минималка по закону — точную сумму уточняйте)",
-"vacancy": "rabota4kostanay-2800"
-},
-{
-"id": "rabota4karagandy-2661",
-"channel": "rabota4karagandy",
-"url": "https://t.me/rabota4karagandy/2661",
-"posted_at": "2026-12-15T15:41:13+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Водитель",
-"snippet": "🏭 Наталья приглашает на работу (Караганда) · • Требуется водитель — З/П: зарплата не указана",
-"vacancy": "rabota4karagandy-2661"
-},
-{
-"id": "rabota4kostanay-2799",
-"channel": "rabota4kostanay",
-"url": "https://t.me/rabota4kostanay/2799",
-"posted_at": "2026-12-15T15:41:13+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Продавец-консультант",
-"snippet": "🏭 Елена приглашает на работу (Костанай) · • Требуется продавец консультант — З/П: зарплата не указана",
-"vacancy": "rabota4kostanay-2799"
-},
-{
-"id": "rabota4karagandy-2660",
-"channel": "rabota4karagandy",
-"url": "https://t.me/rabota4karagandy/2660",
-"posted_at": "2026-12-15T15:41:12+00:00",
-"status": "duplicate",
-"reason": null,
-"title": "Уборщица",
-"snippet": "🏭 ТОО «ЦЕНТР ЦВЕТОВ КРГ» приглашает на работу (Караганда) · • Уборщик помещений — З/П: от 120 000 тг",
-"vacancy": "rabota4karagandy-2486"
-},
-{
-"id": "rabota4atyrau-2446",
-"channel": "rabota4atyrau",
-"url": "https://t.me/rabota4atyrau/2446",
-"posted_at": "2026-12-15T15:41:10+00:00",
-"status": "rejected",
-"reason": "no_profession",
-"title": null,
-"snippet": "🏭 ТОО «Достар Мед Престиж» приглашает на работу (Атырау) · • Врач-гинеколог — З/П: от 615 000 тг",
-"vacancy": null
-},
-{
-"id": "rabota4shymkent-5123",
-"channel": "rabota4shymkent",
-"url": "https://t.me/rabota4shymkent/5123",
-"posted_at": "2026-12-15T15:41:09+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Разнорабочий",
-"snippet": "🏭 ТОО «Адгезия» приглашает на работу (Шымкент) · • Рабочий по комплексному обслуживанию и ремонту зданий — З/П: от 150 000 тг",
-"vacancy": "rabota4shymkent-5123"
-},
-{
-"id": "rabota4shymkent-5124",
-"channel": "rabota4shymkent",
-"url": "https://t.me/rabota4shymkent/5124",
-"posted_at": "2026-12-15T15:41:09+00:00",
-"status": "rejected",
-"reason": "no_profession",
-"title": null,
-"snippet": "🏭 ТОО «ARSAN GROUP» приглашает на работу (Шымкент) · • Заведующий складом — З/П: 215 000 - 250 000 тг",
-"vacancy": null
-},
-{
-"id": "rabota4qyzylorda-1836",
-"channel": "rabota4qyzylorda",
-"url": "https://t.me/rabota4qyzylorda/1836",
-"posted_at": "2026-12-15T15:41:08+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Кассир",
-"snippet": "🏭 Кызылординский областной филиал акционерного общества Казпочта приглашает на работу (Кызылорда) · • Оператор-кассир — З/П: от 133 185 тг",
-"vacancy": "rabota4qyzylorda-1836"
-},
-{
-"id": "rabota4qyzylorda-1837",
-"channel": "rabota4qyzylorda",
-"url": "https://t.me/rabota4qyzylorda/1837",
-"posted_at": "2026-12-15T15:41:08+00:00",
-"status": "rejected",
-"reason": "no_profession",
-"title": null,
-"snippet": "🏭 ТОО «MaxTransStroy» приглашает на работу (Кызылорда) · • Директор предприятия — З/П: 100 000 - 500 000 тг",
-"vacancy": null
-},
-{
-"id": "rabota4aktobe-2504",
-"channel": "rabota4aktobe",
-"url": "https://t.me/rabota4aktobe/2504",
-"posted_at": "2026-12-15T15:41:07+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Технический персонал",
-"snippet": "💼 Вакансии в Актобе · • Техперсонал — З/П: 12 000 тг в день",
-"vacancy": "rabota4aktobe-2504"
-},
-{
-"id": "rabota4aktobe-2503",
-"channel": "rabota4aktobe",
-"url": "https://t.me/rabota4aktobe/2503",
-"posted_at": "2026-12-15T15:41:06+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Промоутер",
-"snippet": "💼 Вакансии в Актобе · • Бренд-промоутер — З/П: зарплата не указана",
-"vacancy": "rabota4aktobe-2503"
-},
-{
-"id": "rabota4atyrau-2445",
-"channel": "rabota4atyrau",
-"url": "https://t.me/rabota4atyrau/2445",
-"posted_at": "2026-12-15T15:41:06+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Водитель, Грузчик",
-"snippet": "💼 Вакансии в Атырау · • Водитель-грузчик — З/П: 250 000 тг",
-"vacancy": "rabota4atyrau-2445"
-},
-{
-"id": "rabota4almaty-7385",
-"channel": "rabota4almaty",
-"url": "https://t.me/rabota4almaty/7385",
-"posted_at": "2026-12-15T15:41:05+00:00",
-"status": "rejected",
-"reason": "no_profession",
-"title": null,
-"snippet": "🏭 Pilove Catering приглашает на работу (Алматы) · • Кофе леди/кофе бой Турксбиский р-н — З/П: 280 000 - 330 000 тг",
-"vacancy": null
-},
-{
-"id": "rabota4almaty-7386",
-"channel": "rabota4almaty",
-"url": "https://t.me/rabota4almaty/7386",
-"posted_at": "2026-12-15T15:41:05+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Массажист",
-"snippet": "🏭 ИП ЛОТОС приглашает на работу (Алматы) · • Требуются массажистки — З/П: 550 000 - 900 000 тг",
-"vacancy": "rabota4almaty-7386"
-},
-{
-"id": "rabota4astana-7824",
-"channel": "rabota4astana",
-"url": "https://t.me/rabota4astana/7824",
-"posted_at": "2026-12-15T15:41:04+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Администратор, Бармен",
-"snippet": "🏭 Bariton приглашает на работу (Астана) · • Требуется Ночной-администратор-бармен — З/П: от 375 000 тг",
-"vacancy": "rabota4astana-7824"
-},
-{
-"id": "rabota4astana-7825",
-"channel": "rabota4astana",
-"url": "https://t.me/rabota4astana/7825",
-"posted_at": "2026-12-15T15:41:04+00:00",
-"status": "duplicate",
-"reason": null,
-"title": "Менеджер по продажам",
-"snippet": "🏭 FM Online приглашает на работу (Астана) · • Менеджер по продажам — З/П: 300 000 - 800 000 тг",
-"vacancy": "rabota_astana-15729"
-},
-{
-"id": "aktobevakansii-44938",
-"channel": "aktobevakansii",
-"url": "https://t.me/aktobevakansii/44938",
-"posted_at": "2026-12-15T15:39:29+00:00",
-"status": "accepted",
-"reason": null,
-"title": "Уборщица",
-"snippet": "👥 Срочно требуются сотрудницы по уборке торгового зала и служебных помещений (уборщицы) просьба писать на ватсап · 📌 Магазин RM одежда и об…",
-"vacancy": "aktobevakansii-44938"
-},
-{
-"id": "aktobevakansii-44936",
-"channel": "aktobevakansii",
-"url": "https://t.me/aktobevakansii/44936",
-"posted_at": "2026-12-15T15:32:22+00:00",
-"status": "duplicate",
-"reason": null,
-"title": "Кассир, Пиццамейкер",
-"snippet": "👥 Пиццерия «Papa John’s» в поиске · – Кассир/Пиццера",
-"vacancy": "rabota4aktobe-2168"
 }
 ]
 }

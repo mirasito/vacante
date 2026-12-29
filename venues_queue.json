@@ -1,6 +1,17 @@
 {
- "updated_at": "2026-12-29T09:27:34+00:00",
+ "updated_at": "2026-12-29T09:35:57+00:00",
  "venues": [
+  {
+   "key": "petropavlovsk:каскад строй алянс",
+   "name": "КАСКАД СТРОЙ АЛЯНС",
+   "city": "petropavlovsk",
+   "city_name": "Петропавловск",
+   "vacancies": 1,
+   "title": "Сварщик, Разнорабочий",
+   "address": null,
+   "text": "📌 Вакансии\n\nСВАРЩИКИ;\nРАЗНОРАБОЧИЕ;\n\n› Компания: ТОО «КАСКАД СТРОЙ АЛЯНС»\n\n📞 Телефон: ;",
+   "twogis": "https://2gis.kz/petropavlovsk/search/%D0%9A%D0%90%D0%A1%D0%9A%D0%90%D0%94%20%D0%A1%D0%A2%D0%A0%D0%9E%D0%99%20%D0%90%D0%9B%D0%AF%D0%9D%D0%A1"
+  },
   {
    "key": "atyrau:умирзак сервис",
    "name": "Умирзак-Сервис",

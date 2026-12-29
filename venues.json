@@ -7956,6 +7956,13 @@
   "v": 3,
   "checked_at": "2026-12-11T18:41:58+00:00"
  },
+ "aktobe:бекбулова": {
+  "name": "Бекбулова",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-29T16:42:47+00:00"
+ },
  "aktobe:бекеев": {
   "name": "Бекеев",
   "city": "aktobe",
@@ -8322,6 +8329,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-01T21:43:44+00:00"
+ },
+ "aktobe:дс дони": {
+  "name": "ДС Дони",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T16:42:47+00:00"
  },
  "aktobe:дс коныс": {
   "name": "ДС Коныс",
@@ -114880,6 +114894,20 @@
   "v": 3,
   "checked_at": "2026-12-18T16:42:58+00:00"
  },
+ "kyzylorda:sinooil": {
+  "name": "Sinooil",
+  "city": "kyzylorda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-29T16:42:47+00:00",
+  "instagram": "sinooil.kz",
+  "website": "https://sinooil.kz/",
+  "source": "https://2gis.kz/kyzylorda/firm/70000001062552370",
+  "avatar_checked_at": "2026-12-29T16:42:49+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kyzylorda:slt consulting": {
   "name": "SLT-consulting",
   "city": "kyzylorda",
@@ -120687,6 +120715,13 @@
   "checked_at": "2026-12-12T16:42:47+00:00",
   "instagram": "sad5.pav",
   "source": "https://2gis.kz/pavlodar/firm/70000001018654876"
+ },
+ "pavlodar:ясли сад 51 города павлодара": {
+  "name": "Ясли-сад № 51 города Павлодара",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-29T16:42:47+00:00"
  },
  "pavlodar:ясли сад 79 города павлодара": {
   "name": "Ясли-сад № 79 города Павлодара",

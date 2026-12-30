@@ -4,3 +4,6 @@
 # ids — уже собранные вакансии (id карточки или повтора из also_seen_in), since — когда попросили.
 employers:
   - {employer: AQQU, city: almaty, since: 2026-12-08, ids: [almatyrabota1-21453]}
+  # Подписывались и как «Ideasbox . kz». 32111 — их вакансия без названия: тот же контакт, дата и условия, что в 32112
+  - {employer: Ideasbox, city: almaty, since: 2026-12-30, ids: [almaty_rabota_work-32111, almaty_rabota_work-32112]}
+  - {employer: Ideasbox.kz, city: almaty, since: 2026-12-30}

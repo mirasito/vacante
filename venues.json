@@ -130729,15 +130729,9 @@
  "shymkent:plasttreat пласттрит": {
   "name": "PlastTreat (ПластТрит)",
   "city": "shymkent",
-  "status": "found",
+  "status": "none",
   "v": 3,
-  "checked_at": "2026-12-30T11:42:44+00:00",
-  "website": "https://www.plasttreat.com/",
-  "source": "https://2gis.kz/astana/firm/70000001113471283",
-  "avatar_checked_at": "2026-12-30T11:42:44+00:00",
-  "avatar_tried": [
-   "website"
-  ]
+  "checked_at": "2026-12-30T11:43:45+00:00"
  },
  "shymkent:prima distribution": {
   "name": "Prima Distribution",

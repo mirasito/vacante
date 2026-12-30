@@ -9732,6 +9732,20 @@
    "website"
   ]
  },
+ "aktobe:технониколь казахстан": {
+  "name": "ТехноНИКОЛЬ-КАЗАХСТАН",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T06:43:56+00:00",
+  "instagram": "technonicol.kz",
+  "website": "https://aktobe.tstn.kz/",
+  "source": "https://2gis.kz/aktobe/firm/70000001032751263",
+  "avatar_checked_at": "2026-12-30T06:43:57+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "aktobe:техноскаут": {
   "name": "ТехноСкаут",
   "city": "aktobe",
@@ -34471,6 +34485,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:svoi": {
+  "name": "SVOI",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T06:43:56+00:00",
+  "instagram": "svoi.barbershop_",
+  "source": "https://2gis.kz/almaty/firm/70000001066081673"
  },
  "almaty:svydis astana": {
   "name": "Svydis Astana",
@@ -67328,6 +67351,22 @@
   "avatar": "ce1a8dac7706d3ef.jpg",
   "avatar_source": "website"
  },
+ "astana:iek group торговый дом иэк каз": {
+  "name": "IEK GROUP (ТОРГОВЫЙ ДОМ ИЭК.КАЗ)",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T06:43:56+00:00",
+  "instagram": "iek_kz",
+  "website": "https://www.iek.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001069368546",
+  "avatar_checked_at": "2026-12-30T06:43:57+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "b3e533826746db6e.jpg",
+  "avatar_source": "website"
+ },
  "astana:ielts club": {
   "name": "IELTS CLUB",
   "city": "astana",
@@ -71243,6 +71282,13 @@
   "checked_at": "2026-12-20T17:43:13+00:00",
   "instagram": "nomadmarket.astana",
   "source": "https://2gis.kz/astana/firm/70000001116654796"
+ },
+ "astana:nomadlogistics": {
+  "name": "NomadLogistics",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-30T06:43:56+00:00"
  },
  "astana:nomado partners": {
   "name": "Nomado Partners",
@@ -88168,6 +88214,13 @@
   ],
   "avatar": "bec3e0b120537ab4.jpg",
   "avatar_source": "website"
+ },
+ "astana:проф строй company": {
+  "name": "Проф Строй Company",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-30T06:43:56+00:00"
  },
  "astana:профи центр аст": {
   "name": "Профи центр АСТ",
@@ -108263,6 +108316,19 @@
   "instagram": "dobrotsen_kz",
   "source": "https://www.instagram.com/dobrotsen_kz/"
  },
+ "kokshetau:дорожно строительный трест 1": {
+  "name": "Дорожно-строительный трест № 1",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T06:43:56+00:00",
+  "website": "http://www.dst1.su/",
+  "source": "https://hh.kz/employer/916842",
+  "avatar_checked_at": "2026-12-30T06:43:57+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "kokshetau:дудар": {
   "name": "Дудар",
   "city": "kokshetau",
@@ -115271,6 +115337,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "kyzylorda:ахметов": {
+  "name": "ИП Ахметов",
+  "city": "kyzylorda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-30T06:43:56+00:00"
  },
  "kyzylorda:байсон": {
   "name": "Байсон",
@@ -143067,6 +143140,20 @@
   "instagram": "glasman.kz",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001037097266"
  },
+ "ust-kamenogorsk:glovo kazakhstan": {
+  "name": "Glovo Kazakhstan",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T06:43:56+00:00",
+  "instagram": "glovo_kz",
+  "website": "https://glovoapp.com/",
+  "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001071794015",
+  "avatar_checked_at": "2026-12-30T06:43:57+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "ust-kamenogorsk:golden trade": {
   "name": "GOLDEN TRADE",
   "city": "ust-kamenogorsk",
@@ -146244,6 +146331,20 @@
   ],
   "avatar": "b240d6e344fb66cc.jpg",
   "avatar_source": "website"
+ },
+ "ust-kamenogorsk:технониколь казахстан": {
+  "name": "ТехноНИКОЛЬ-КАЗАХСТАН",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T06:43:56+00:00",
+  "instagram": "technonicol.kz",
+  "website": "https://tstn.kz/",
+  "source": "https://hh.kz/employer/571829",
+  "avatar_checked_at": "2026-12-30T06:43:57+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "ust-kamenogorsk:тимофеева яна викторовна": {
   "name": "ТИМОФЕЕВА ЯНА ВИКТОРОВНА",

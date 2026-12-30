@@ -8517,6 +8517,15 @@
   "v": 3,
   "checked_at": "2026-11-20T10:43:56+00:00"
  },
+ "aktobe:зәру шипажай": {
+  "name": "Зәру Шипажай",
+  "city": "aktobe",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T04:43:10+00:00",
+  "instagram": "zaru___aktobe60",
+  "source": "https://2gis.kz/aktobe/firm/70000001038110819"
+ },
  "aktobe:идеал пласт construction": {
   "name": "Идеал Пласт Construction",
   "city": "aktobe",
@@ -16220,6 +16229,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-17T07:43:35+00:00"
+ },
+ "almaty:chenfan electric": {
+  "name": "Chenfan Electric",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-30T04:43:10+00:00"
  },
  "almaty:chery luxcar almaty": {
   "name": "Chery LuxCar Almaty",
@@ -53393,6 +53409,22 @@
   "avatar": "d8364f9715378789.jpg",
   "avatar_source": "website"
  },
+ "almaty:республиканский центр делового развития": {
+  "name": "РЕСПУБЛИКАНСКИЙ ЦЕНТР ДЕЛОВОГО РАЗВИТИЯ",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T04:43:10+00:00",
+  "instagram": "rcdreducation",
+  "website": "http://rcdr.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001043815149",
+  "avatar_checked_at": "2026-12-30T04:43:11+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "729ab35d7373c796.jpg",
+  "avatar_source": "website"
+ },
  "almaty:республиканский центр клинико лабораторных исследований": {
   "name": "Республиканский центр клинико-лабораторных исследований",
   "city": "almaty",
@@ -81971,6 +82003,19 @@
   "v": 3,
   "checked_at": "2026-11-24T16:42:54+00:00"
  },
+ "astana:дорожно строительный трест 1": {
+  "name": "Дорожно-строительный трест № 1",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T04:43:10+00:00",
+  "website": "http://www.dst1.su/",
+  "source": "https://hh.kz/employer/916842",
+  "avatar_checked_at": "2026-12-30T04:43:11+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:дорремслужба 2": {
   "name": "ДОРРЕМСЛУЖБА-2",
   "city": "astana",
@@ -108193,6 +108238,21 @@
   "instagram": "dobrotsen_kz",
   "source": "https://www.instagram.com/dobrotsen_kz/"
  },
+ "kokshetau:дудар": {
+  "name": "Дудар",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T04:43:10+00:00",
+  "website": "http://dudar.kz/",
+  "source": "https://2gis.kz/kokshetau/firm/70000001037100061",
+  "avatar_checked_at": "2026-12-30T04:43:11+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "20d8dc57d202ff66.jpg",
+  "avatar_source": "website"
+ },
  "kokshetau:ергазиев": {
   "name": "Ергазиев",
   "city": "kokshetau",
@@ -111639,6 +111699,19 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-18T10:43:40+00:00"
+ },
+ "kostanay:дорожно строительный трест 1": {
+  "name": "Дорожно-строительный трест № 1",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T04:43:10+00:00",
+  "website": "http://www.dst1.su/",
+  "source": "https://hh.kz/employer/916842",
+  "avatar_checked_at": "2026-12-30T04:43:11+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "kostanay:дочерний банк казахстан зираат интернешнл банк": {
   "name": "Дочерний Банк Казахстан-Зираат Интернешнл Банк",
@@ -144575,6 +144648,19 @@
   "website": "https://dokka.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001030050301",
   "avatar_checked_at": "2026-12-24T13:42:52+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "ust-kamenogorsk:дорожно строительный трест 1": {
+  "name": "Дорожно-строительный трест № 1",
+  "city": "ust-kamenogorsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T04:43:10+00:00",
+  "website": "http://www.dst1.su/",
+  "source": "https://hh.kz/employer/916842",
+  "avatar_checked_at": "2026-12-30T04:43:11+00:00",
   "avatar_tried": [
    "website"
   ]

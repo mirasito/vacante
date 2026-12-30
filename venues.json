@@ -98849,6 +98849,13 @@
   "avatar": "e10c5a81cd1282b3.jpg",
   "avatar_source": "website"
  },
+ "atyrau:темирлан": {
+  "name": "Темирлан",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-30T11:42:44+00:00"
+ },
  "atyrau:тенгизшевройл": {
   "name": "Тенгизшевройл",
   "city": "atyrau",
@@ -111280,6 +111287,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-12-21T05:44:10+00:00"
+ },
+ "kostanay:авангард строй": {
+  "name": "Авангард строй",
+  "city": "kostanay",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-30T11:42:44+00:00"
  },
  "kostanay:августа": {
   "name": "Августа",
@@ -125722,6 +125736,13 @@
    "website"
   ]
  },
+ "semey:абай авто": {
+  "name": "Абай Авто",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-30T11:42:44+00:00"
+ },
  "semey:абай букет": {
   "name": "АБАЙ БУКЕТ",
   "city": "semey",
@@ -130704,6 +130725,19 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-10T04:44:15+00:00"
+ },
+ "shymkent:plasttreat пласттрит": {
+  "name": "PlastTreat (ПластТрит)",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T11:42:44+00:00",
+  "website": "https://www.plasttreat.com/",
+  "source": "https://2gis.kz/astana/firm/70000001113471283",
+  "avatar_checked_at": "2026-12-30T11:42:44+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "shymkent:prima distribution": {
   "name": "Prima Distribution",

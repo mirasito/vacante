@@ -54,3 +54,7 @@ def test_collect_drops_the_employer_and_does_not_archive_it(tmp_path):
 def test_repository_rules_load():
     rules = optout.load(ROOT / "config")
     assert {"employer": "aqqu", "city": "almaty", "ids": {"almatyrabota1-21453"}} in rules
+    assert {"employer": "ideasbox", "city": "almaty",
+            "ids": {"almaty_rabota_work-32111", "almaty_rabota_work-32112"}} in rules
+    # Новый пост с названием «Ideasbox.kz» — тот же работодатель
+    assert optout.blocked(replace(card("chan_a", 1), employer="Ideasbox.kz"), rules)

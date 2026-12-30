@@ -5191,6 +5191,13 @@
   "v": 3,
   "checked_at": "2026-11-13T14:45:29+00:00"
  },
+ "aktobe:aiaman сервис": {
+  "name": "Aiaman сервис",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-30T15:43:20+00:00"
+ },
  "aktobe:aitas kz": {
   "name": "Aitas KZ",
   "city": "aktobe",
@@ -32845,6 +32852,19 @@
   "instagram": "sbdental.kz",
   "source": "https://2gis.kz/almaty/firm/70000001061846708"
  },
+ "almaty:sb eurasia trans": {
+  "name": "SB Eurasia Trans",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T15:43:20+00:00",
+  "website": "http://sbeurasia.kz/",
+  "source": "https://hh.kz/employer/4569404",
+  "avatar_checked_at": "2026-12-30T15:43:21+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:sb printpack": {
   "name": "SB Printpack",
   "city": "almaty",
@@ -33909,6 +33929,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T11:43:44+00:00"
+ },
+ "almaty:sonix": {
+  "name": "Too Sonix",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-30T15:43:20+00:00"
  },
  "almaty:sortex techno": {
   "name": "Sortex Techno",
@@ -75441,6 +75468,15 @@
   "v": 3,
   "checked_at": "2026-12-18T11:45:20+00:00"
  },
+ "astana:stockcenter": {
+  "name": "Stockcenter",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T15:43:20+00:00",
+  "instagram": "stockcenter.kz",
+  "source": "https://hh.kz/employer/5366097"
+ },
  "astana:stoneword": {
   "name": "STONEWORD",
   "city": "astana",
@@ -97679,6 +97715,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "atyrau:есіркеп": {
+  "name": "ЕСІРКЕП",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-30T15:43:20+00:00"
  },
  "atyrau:жалын": {
   "name": "Жалын",

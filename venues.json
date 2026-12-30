@@ -54538,6 +54538,22 @@
   "v": 3,
   "checked_at": "2026-11-16T12:44:10+00:00"
  },
+ "almaty:севадиа": {
+  "name": "СЕВАДИА",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T19:42:23+00:00",
+  "instagram": "cevadiaschool",
+  "website": "https://cevadia.com/",
+  "source": "https://hh.kz/employer/13195220",
+  "avatar_checked_at": "2026-12-30T19:42:24+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "8abdc3108af43cf4.jpg",
+  "avatar_source": "website"
+ },
  "almaty:севостьянова л в": {
   "name": "Севостьянова Л.В.",
   "city": "almaty",

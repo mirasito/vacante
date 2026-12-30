@@ -118518,6 +118518,15 @@
   "v": 3,
   "checked_at": "2026-12-06T10:44:16+00:00"
  },
+ "pavlodar:авокадо": {
+  "name": "Авокадо",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T16:42:45+00:00",
+  "instagram": "avocado_flowers_pvl",
+  "source": "https://2gis.kz/pavlodar/firm/70000001080213495"
+ },
  "pavlodar:автобусный парк 1": {
   "name": "Автобусный парк №1",
   "city": "pavlodar",
@@ -133134,6 +133143,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-18T07:44:21+00:00"
+ },
+ "shymkent:даско": {
+  "name": "ДАСКО",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-30T16:42:45+00:00"
  },
  "shymkent:дауренбекова мариям": {
   "name": "ДАУРЕНБЕКОВА МАРИЯМ",

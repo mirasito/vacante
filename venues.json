@@ -71121,6 +71121,24 @@
   "avatar": "c8497e03a7c4be1a.jpg",
   "avatar_source": "website"
  },
+ "astana:myd production": {
+  "name": "Myd Production",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T13:41:56+00:00",
+  "instagram": "mydproduction",
+  "telegram": "mydproduction",
+  "website": "http://myd.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001024239558",
+  "avatar_checked_at": "2026-12-30T13:41:57+00:00",
+  "avatar_tried": [
+   "telegram",
+   "website"
+  ],
+  "avatar": "46ac3b50020e163b.jpg",
+  "avatar_source": "telegram"
+ },
  "astana:mylock": {
   "name": "MYLOCK",
   "city": "astana",
@@ -91823,6 +91841,13 @@
   "avatar": "888a8197c5eb02d8.jpg",
   "avatar_source": "website"
  },
+ "astana:улы дала": {
+  "name": "Улы дала",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-30T13:41:56+00:00"
+ },
  "astana:ультра мода казахстан": {
   "name": "Ультра Мода Казахстан",
   "city": "astana",
@@ -100560,6 +100585,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-20T09:44:07+00:00"
+ },
+ "karaganda:ego club spa": {
+  "name": "EGO CLUB SPA",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-30T13:41:56+00:00",
+  "instagram": "egoclub_spa_krg",
+  "source": "https://2gis.kz/karaganda/firm/70000001113937364"
  },
  "karaganda:ekibastuzferroalloys": {
   "name": "EkibastuzFerroAlloys",
@@ -144203,7 +144237,7 @@
   "instagram": "mykhat.kz",
   "website": "http://www.mykhat.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001029818433",
-  "avatar_checked_at": "2026-12-23T11:44:28+00:00",
+  "avatar_checked_at": "2026-12-30T13:41:57+00:00",
   "avatar_tried": [
    "website"
   ]

@@ -1459,7 +1459,7 @@
   "instagram": "mechta.kz",
   "website": "http://mechta.kz/",
   "source": "https://2gis.kz/aktau/firm/70000001067347100",
-  "avatar_checked_at": "2026-12-24T04:44:03+00:00",
+  "avatar_checked_at": "2026-12-31T05:43:19+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -8251,6 +8251,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-12T11:43:45+00:00"
+ },
+ "aktobe:гбр": {
+  "name": "ГБР",
+  "city": "aktobe",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-31T05:43:16+00:00"
  },
  "aktobe:гелиос": {
   "name": "Гелиос",
@@ -16740,7 +16747,7 @@
   "instagram": "colliers_kz",
   "website": "http://colliers.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001095016173",
-  "avatar_checked_at": "2026-12-24T04:44:03+00:00",
+  "avatar_checked_at": "2026-12-31T05:43:19+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -29899,7 +29906,7 @@
   "instagram": "painmanagement_kz",
   "website": "http://www.pain-clinic.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001089231701",
-  "avatar_checked_at": "2026-12-24T05:43:08+00:00",
+  "avatar_checked_at": "2026-12-31T05:43:19+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -48982,6 +48989,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-30T22:43:08+00:00"
+ },
+ "almaty:ломбард экспресс финанс 1": {
+  "name": "Ломбард Экспресс Финанс №1",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-31T05:43:16+00:00"
  },
  "almaty:лор практика": {
   "name": "Лор практика",
@@ -77138,6 +77152,20 @@
   "instagram": "very_wood.kz",
   "source": "https://2gis.kz/astana/firm/70000001104024692"
  },
+ "astana:vf services kazakhstan llp виэф сервисис казахстан ллпи": {
+  "name": "VF SERVICES (KAZAKHSTAN) LLP (ВИЭФ СЕРВИСИС (КАЗАХСТАН) ЛЛПИ)",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-31T05:43:16+00:00",
+  "instagram": "vfsglobalofficial",
+  "website": "https://www.vfsglobal.com/",
+  "source": "https://2gis.kz/astana/firm/70000001019215920",
+  "avatar_checked_at": "2026-12-31T05:43:19+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:viaggio": {
   "name": "VIAGGIO",
   "city": "astana",
@@ -93274,6 +93302,20 @@
   "website": "https://smartestprep.com/ru",
   "source": "https://2gis.kz/astana/firm/70000001043880139",
   "avatar_checked_at": "2026-12-25T06:44:31+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
+ "astana:частное учреждение institute of new materials and energy technologies": {
+  "name": "Частное учреждение Institute of New Materials and Energy Technologies",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-31T05:43:16+00:00",
+  "instagram": "inmet.official",
+  "website": "https://inmet.nu.edu.kz/",
+  "source": "https://inmet.nu.edu.kz/",
+  "avatar_checked_at": "2026-12-31T05:43:19+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -138467,6 +138509,20 @@
    "website"
   ]
  },
+ "taraz:разведка и добыча qazaqgaz": {
+  "name": "Разведка и добыча QazaqGaz",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-31T05:43:16+00:00",
+  "instagram": "qazaqgaz.kz",
+  "website": "https://qazaqgaz.kz/",
+  "source": "https://2gis.kz/astana/firm/70000001018098314",
+  "avatar_checked_at": "2026-12-31T05:43:19+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "taraz:райана": {
   "name": "ИП РАЙАНА",
   "city": "taraz",
@@ -143218,6 +143274,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T23:44:10+00:00"
+ },
+ "uralsk:эскейп": {
+  "name": "ЭСКЕЙП",
+  "city": "uralsk",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-31T05:43:16+00:00"
  },
  "uralsk:юбилейная": {
   "name": "Юбилейная",

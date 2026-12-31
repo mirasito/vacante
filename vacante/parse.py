@@ -665,8 +665,9 @@ _LIMITS = {"hour": (300, 15_000), "day": (2_000, 150_000), "month": (40_000, 5_0
 # 100 000 тг и больше за смену в рабочих вакансиях не платят: «смена» или «день» рядом с такой суммой — про график
 # («График сменный», «на полный день», «техничка на день»), а сумма месячная. _LIMITS шире: ими же проверяют hh и OLX
 _DAY_TOO_BIG = 100_000
-# Форма ленты требует вилку, и сумму пишут «200 000 - 200 001 тг», «219 999 - 220 000 тг»: это одна сумма
-_FAKE_RANGE = 100
+# Форма ленты требует вилку, и сумму пишут «200 000 - 200 001 тг», «300 000 - 301 000 тг», «349 000 - 350 000 тг»: это
+# одна сумма, та, что круглее
+_FAKE_RANGE = 1_000
 # «800 ₸ за заказ», «700 тг за каждую доставку», «1 000 ₸ за одно зеркало», «оплата за каждый заказ — 1 200 ₸»,
 # «әр заказ 1000тг» — сдельная оплата, а не ставка в час; «от 70.000 тг. в неделю», «95.000 тг. за 1 неделю»,
 # «Аптасына: 250 000» — недельный заработок, а не месячный. Таких периодов на карточке нет: сумму пропускаем и берём
@@ -997,6 +998,11 @@ def _to_int(num: str) -> int:
     return int(re.sub(_SEP, "", num))
 
 
+def _zeros(n: int) -> int:
+    """Сколько нулей в конце числа: 350 000 круглее, чем 349 000."""
+    return len(str(n)) - len(str(n).rstrip("0"))
+
+
 def _in_limits(period: str, a: int, b: int | None) -> bool:
     lo, hi = _LIMITS[period]
     return lo <= a <= hi and (b is None or lo <= b <= hi)
@@ -1069,7 +1075,7 @@ def parse_salary(text: str, any_period: bool = False) -> tuple[int | None, int |
         if b is not None and b < a:
             a, b = b, a
         if b is not None and period == "month" and 0 < b - a <= _FAKE_RANGE:
-            a, b = (a if a % 1000 == 0 or b % 1000 else b), None
+            a, b = max(a, b, key=_zeros), None
         if head.rstrip().endswith("до"):
             return None, b or a, period
         return a, b, period
@@ -1098,8 +1104,18 @@ _DAYS = {"сутки": 1, "сутка": 1, "двое": 2, "двоя": 2, "тро
          "пять": 5, "шесть": 6, "день": 1, "бір": 1, "екі": 2, "үш": 3, "төрт": 4, "бес": 5, "алты": 6}
 _SCHEDULE_WORDS = re.compile(
     rf"(?<![\w/]){_DAYS_WORD}[ \t]*(?:/[ \t]*|через[ \t]+){_DAYS_WORD}(?![\w/])(?![ \t]+(?:час|дн|недел|месяц|минут))|"
-    rf"(?<![\w/]){_DAYS_WORD}[ \t]+(?:тәулік|күн)[ \t]+жұмыс,?[ \t]+{_DAYS_WORD}[ \t]+(?:тәулік|күн)[ \t]+демалыс|"
+    rf"(?<![\w/]){_DAYS_WORD}[ \t]+(?:тәулік|күн)[ \t]+жұмыс[ \t]*[,/]?[ \t]*"
+    rf"{_DAYS_WORD}[ \t]+(?:тәулік|күн)[ \t]+демалыс|"
     r"(?:график\w*(?:[ \t]+работы)?|работа)[ \t]*:?[ \t]*(через)[ \t]+(день)\b"
+)
+# То же без «через»: «сутки двое», «сутки/два дня отдыха», «сутки / 2 выходных», «сутки работаем двое отдыхаем»,
+# «2 суток работа / 2 суток отдых», «по 2 суток, через 2 суток»
+_DAYS_OFF = r"(двое|трое|два|три|\d)"
+_FULL_DAYS = re.compile(
+    r"(?<![\w/])(?:(сутки)[ \t]+(двое|трое)(?!\w)(?![ \t]+(?:дет|чел|сотр|муж|жен|охран))|"
+    rf"(сутки|\d(?=[ \t]+суток))(?:[ \t]+суток)?(?:[ \t]+работа\w*)?[ \t]*[,/—–-]?[ \t]*{_DAYS_OFF}"
+    r"(?:[ \t]+(?:суток|дня|дней))?[ \t]+(?:отд(?:ых|\.|(?!\w))|выходн\w*(?!\w|[ \t]+(?:в|на)[ \t]+(?:мес|недел)))|"
+    r"(\d)[ \t]+суток,?[ \t]+через[ \t]+(\d)[ \t]+суток)"
 )
 # Хэштег ленты poiskraboty.kz «#график_2_2»: сайт ставит его, когда 2/2 есть в полном объявлении (в канал
 # попадает только начало описания). Берём, только если в самом тексте графика нет
@@ -1114,14 +1130,16 @@ _SCHEDULE_ON_LINE = re.compile(r"график|смен|режим|кесте")
 
 
 # Неделя словами. Пять дней: «пятидневка», «5 дневка», «5 дней в неделю», «с понедельника по пятницу», «пн–пт»,
-# «аптасына 5 күн»; прилагательное («пятидневная рабочая неделя», «пятидневный рабочий график») — только в строке
-# про график или неделю. Шесть: «шестидневка», «6-ти дневка», «шестидневный», «6 дней в неделю», «с понедельника
-# по субботу», «пн–сб», «аптасына 6 күн». «4–5 дней в неделю», «пятидневная стажировка» — не график
+# «понедельник – пятница», «аптасына 5 күн»; прилагательное («пятидневная рабочая неделя», «пятидневный рабочий
+# график») — только в строке про график или неделю. Шесть: «шестидневка», «6-ти дневка», «шестидневный», «6 дней
+# в неделю», «с понедельника по субботу», «пн–сб», «аптасына 6 күн». «4–5 дней в неделю», «пятидневная стажировка» —
+# не график
 def _week_words(n: str, word: str, kk: str, day: str, short_day: str) -> tuple[re.Pattern, re.Pattern]:
     alone = r"(?<![\w–-])(?<![–-] )"  # не «4–5 дней в неделю»
     prefix = rf"{alone}(?:{n}[ \t-]*(?:ти[ \t-]*|и[ \t-]*)?|{word[:-1]}и)"  # «5-ти», «5 дневка», «пяти»
     noun = re.compile(rf"{prefix}дневк\w*|{alone}(?:{n}|{word})[ \t]+(?:рабоч\w*[ \t]+)?дней[ \t]+в[ \t]+неделю|"
                       rf"аптасына[ \t]+(?:{n}|{kk})[ \t]+күн|с[ \t]+понедельника[ \t]+по[ \t]+{day}\w*|"
+                      rf"понедельник\w*[ \t]*(?:[-–—]|по[ \t])[ \t]*{day}\w*|"
                       rf"(?<![а-я])пн\.?[ \t]*[-–—][ \t]*{short_day}(?![а-я])")
     return noun, re.compile(rf"{prefix}дневн\w*")
 
@@ -1134,6 +1152,13 @@ _WEEK_LINE = re.compile(r"график|режим|недел|кесте")
 _SATURDAY = re.compile(r"(?<![а-я])(?:сб|суббот\w*)(?![а-я])")
 _SATURDAY_OFF = re.compile(r"(?<![а-я])(?:сб|суббот\w*)[ \t,и/—–-]*(?:(?:вс|воскресень\w*)[ \t]*)?[—–:-]?[ \t]*выходн|"
                            r"выходн\w*[ \t]*[—–:-]?[ \t]*(?:сб|суббот)")
+# Названы только выходные: «выходной воскресенье» — шесть рабочих дней, «суббота и воскресенье выходной», «выходные вс
+# и пн» — пять
+_DAY_OFF = r"(?:сб|пн|вт|ср|чт|пт|суббот\w*|понедельник\w*|вторник\w*|сред[аыу]|четверг\w*|пятниц\w*)"
+_WEEKEND_OFF = re.compile(
+    rf"(?<![а-я])(?:({_DAY_OFF})[ \t]*(?:[,/и—–-][ \t]*)?)?(?:вс|воскресень\w*)[ \t]*[—–:-]?[ \t]*выходн|"
+    rf"(?<!в )(?<!на )(?<!по )выходн\w*(?:[ \t]+д(?:ень|ни))?[ \t]*[—–:-]?[ \t]*(?:({_DAY_OFF})[ \t]*[,/и—–-][ \t]*)?"
+    rf"(?:вс|воскресень\w*)(?![а-я])(?:[ \t]*[,/и][ \t]*({_DAY_OFF})(?![а-я]))?")
 
 
 def _days(word: str) -> int:
@@ -1149,7 +1174,8 @@ def _schedule_week(low: str) -> str | None:
         return "6/1"
     m = _week_match(_WEEK_5, _WEEK_5_ADJ, low)
     if not m:
-        return None
+        off = _WEEKEND_OFF.search(low)
+        return ("5/2" if any(off.groups()) else "6/1") if off else None
     after = low[m.end():m.end() + 80]
     if _SATURDAY.search(after) and not _SATURDAY_OFF.search(after):
         return "6/1"
@@ -1165,6 +1191,10 @@ def _schedule_in_words(low: str) -> str | None:
             continue  # «2/2» цифрами уже разобраны выше; здесь только «сутки/трое»
         pair = f"{_days(groups[0])}/{_days(groups[1])}"
         if pair in COMMON_SCHEDULES:
+            return pair
+    for m in _FULL_DAYS.finditer(low):
+        work, rest = (g for g in m.groups() if g)
+        if (pair := f"{_days(work)}/{_days(rest)}") in COMMON_SCHEDULES:
             return pair
     for m in _SCHEDULE_TIMES.finditer(low):
         line = _line_at(low, m.start())
@@ -1182,6 +1212,54 @@ def _schedule_in_words(low: str) -> str | None:
     return None
 
 
+# «5/2 или 6/1», «5/2, 6/1», «2/2 немесе 3/1», «на выбор: 5/2, 6/1, 2/2»: график на выбор, на карточке все. Второй —
+# только сразу за первым: в «официант 2/2, повар 6/1» у должностей разные графики
+_OR_SCHEDULE = re.compile(
+    r"[ \t]*(?:[,;/|·]|(?:,[ \t]*)?(?:или|либо|немесе|и|және)(?!\w))[ \t]*(\d{1,2})[ \t]*[/\\][ \t]*(\d{1,2})"
+    r"(?![\d/\\]|[ \t]*(?:ставк|оклад))")
+
+
+def _with_choice(low: str, end: int, pair: str) -> str:
+    pairs = [pair]
+    while m := _OR_SCHEDULE.match(low, end):
+        work, rest = int(m[1]), int(m[2])
+        if f"{work}/{rest}" not in COMMON_SCHEDULES and work + rest > 7:
+            break  # «2/2, 10/22» — часы
+        pairs.append(f"{work}/{rest}")
+        end = m.end()
+    pairs = list(dict.fromkeys(pairs))[:4]
+    return " или ".join(filter(None, (", ".join(pairs[:-1]), pairs[-1])))
+
+
+# График без дней: «График работы: сменный», «гибкий график», «посменная работа», «икемді кесте». Хэштеги ленты
+# «#гибкий_график» и «#сменный_график» не считаем: они стоят и у «7 дней в неделю», и у «смены постельного белья»
+_KIND = (r"(?:(?P<flex{0}>гибк|икемді)|(?P<free{0}>свободн(?!о(?!\w))|еркін)|(?P<slide{0}>скользящ|плавающ)|"
+         r"(?P<shift{0}>(?:по)?сменн(?!ост)|ауысымд))\w*(?!\w|[ \t]+(?:выходн|обув|одежд))")
+_SCHEDULE_KIND = re.compile(
+    r"(?<!\w)(?:" + _KIND.format(1) + r"[ \t]*(?:[/,][ \t]*(?:гибк|свободн|(?:по)?сменн|удобн|скользящ|плавающ)\w*[ \t]*)?"
+    r"(?:(?:рабоч|жұмыс)\w*[ \t]+)?(?:график|расписани|режим|кесте|основ)|"
+    r"(?:график|режим|расписание|кесте(?:сі)?|работа|работы)(?:[ \t]+работы)?[^\w\n]{0,6}(?:удобн\w*[, \t]+)?"
+    + _KIND.format(2) + ")")
+_KIND_NAMES = {"flex": "гибкий график", "free": "свободный график", "slide": "скользящий график",
+               "shift": "сменный график"}
+
+
+def parse_schedule_kind(text: str) -> str | None:
+    """Каким назван график, когда дней («2/2») в посте нет: «гибкий график», «сменный график»."""
+    low = _without_hashtags(_lower(text))
+    for m in _SCHEDULE_KIND.finditer(low):
+        if not (_NEGATED_BEFORE.search(low[:m.start()]) or _NEGATED_AFTER.match(low[m.end():])):
+            return next(_KIND_NAMES[k[:-1]] for k, v in m.groupdict().items() if v)
+    return None
+
+
+def _card_schedule(own: str, text: str) -> str | None:
+    """График для карточки: дни или их название и часы работы."""
+    schedule = parse_schedule(own) or parse_schedule(text)
+    named = None if schedule and re.search(r"\d/\d|вахт", schedule) else parse_schedule_kind(own)
+    return ", ".join(filter(None, (named, schedule, parse_hours(own)))) or None
+
+
 def parse_schedule(text: str) -> str | None:
     low = _lower(text)
     parts = []
@@ -1192,7 +1270,7 @@ def parse_schedule(text: str) -> str | None:
         if pair in COMMON_SCHEDULES and not _ADDRESS_LINE.search(line) or (
             _SCHEDULE_LINE.search(line) and 1 <= work <= 30 and 1 <= rest <= 30
         ):
-            parts.append(pair)
+            parts.append(_with_choice(low, m.end(), pair))
             break
     if not parts and (pair := _schedule_in_words(low)):
         parts.append(pair)
@@ -2073,7 +2151,7 @@ def explain(post: RawPost) -> tuple[Vacancy | None, str | None]:
         salary_min=salary_min,
         salary_max=salary_max,
         salary_period=period,
-        schedule=", ".join(filter(None, (parse_schedule(own) or parse_schedule(post.text), parse_hours(own)))) or None,
+        schedule=_card_schedule(own, post.text),
         perks=parse_perks(post.text),
         employer=detect_employer(post.text),
         text=text,

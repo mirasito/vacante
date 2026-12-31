@@ -30440,7 +30440,7 @@
   "instagram": "_platinumsharks_ps_company",
   "website": "https://platinumsharks.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001042655398",
-  "avatar_checked_at": "2026-12-24T11:44:50+00:00",
+  "avatar_checked_at": "2026-12-31T12:42:35+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -81718,7 +81718,7 @@
   "instagram": "emhana13_astana",
   "website": "https://emhana13.kz/",
   "source": "https://2gis.kz/astana/firm/70000001018437301",
-  "avatar_checked_at": "2026-12-24T11:44:50+00:00",
+  "avatar_checked_at": "2026-12-31T12:42:35+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -84995,6 +84995,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "astana:компания занимается сдачей в аренду коммерческой недвижимости": {
+  "name": "Компания занимается сдачей в аренду коммерческой недвижимости",
+  "city": "astana",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-31T12:42:34+00:00"
  },
  "astana:компания казтехресурс": {
   "name": "КОМПАНИЯ КАЗТЕХРЕСУРС",
@@ -97661,7 +97668,7 @@
   "instagram": "borkit_safety",
   "website": "https://borkitsafety.com/",
   "source": "https://2gis.kz/aktau/firm/70000001028918290",
-  "avatar_checked_at": "2026-12-24T11:44:50+00:00",
+  "avatar_checked_at": "2026-12-31T12:42:35+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -108467,6 +108474,15 @@
   "avatar": "5e3738e1581b20fb.jpg",
   "avatar_source": "website"
  },
+ "kokshetau:new rich inc": {
+  "name": "New Rich Inc",
+  "city": "kokshetau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-31T12:42:34+00:00",
+  "instagram": "cotton_kokshetau_kz",
+  "source": "https://2gis.kz/kokshetau/firm/70000001097667719"
+ },
  "kokshetau:nomad insurance": {
   "name": "NOMAD insurance",
   "city": "kokshetau",
@@ -114175,6 +114191,20 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-09T22:43:40+00:00"
+ },
+ "kostanay:пони экспресс": {
+  "name": "Пони Экспресс",
+  "city": "kostanay",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-31T12:42:34+00:00",
+  "instagram": "ponyexpress_kz",
+  "website": "https://ponyexpress.kz/",
+  "source": "https://2gis.kz/kostanaj/firm/70000001036536635",
+  "avatar_checked_at": "2026-12-31T12:42:35+00:00",
+  "avatar_tried": [
+   "website"
+  ]
  },
  "kostanay:премьерстройдизайн": {
   "name": "ПремьерСтройДизайн",
@@ -124917,6 +124947,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T02:43:54+00:00"
+ },
+ "semey:akshauli": {
+  "name": "ИП Akshauli",
+  "city": "semey",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-31T12:42:34+00:00"
  },
  "semey:alina group": {
   "name": "Alina Group",
@@ -138683,6 +138720,15 @@
   "v": 3,
   "checked_at": "2026-12-03T00:44:35+00:00"
  },
+ "taraz:нұрлы сәт": {
+  "name": "Нұрлы сәт",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-31T12:42:34+00:00",
+  "instagram": "nurlysat_taraz",
+  "source": "https://2gis.kz/taraz/firm/70000001051555358"
+ },
  "taraz:нұрсұлтан": {
   "name": "НҰРСҰЛТАН",
   "city": "taraz",
@@ -145114,7 +145160,7 @@
   "instagram": "sulpak",
   "website": "https://sulpak.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001040927792",
-  "avatar_checked_at": "2026-12-24T11:44:50+00:00",
+  "avatar_checked_at": "2026-12-31T12:42:35+00:00",
   "avatar_tried": [
    "website"
   ]

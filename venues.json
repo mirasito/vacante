@@ -90471,7 +90471,7 @@
   "instagram": "union_expert",
   "website": "http://www.unionexpert.kz/",
   "source": "https://2gis.kz/astana/firm/70000001047708275",
-  "avatar_checked_at": "2026-12-24T14:42:31+00:00",
+  "avatar_checked_at": "2026-12-31T15:42:03+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -99483,6 +99483,13 @@
   "checked_at": "2026-12-30T12:44:04+00:00",
   "instagram": "ugadjiprime",
   "source": "https://2gis.kz/atyrau/firm/70000001104235073"
+ },
+ "atyrau:умаргалиева м с": {
+  "name": "ИП Умаргалиева М.С",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2026-12-31T15:42:02+00:00"
  },
  "atyrau:умирзак сервис": {
   "name": "Умирзак-Сервис",
@@ -119313,6 +119320,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-10T06:44:05+00:00"
+ },
+ "pavlodar:вера пв": {
+  "name": "ВЕРА-ПВ",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-31T15:42:02+00:00"
  },
  "pavlodar:витапрофи": {
   "name": "ВитаПрофи",
@@ -144272,7 +144286,7 @@
   "instagram": "cropcare.egk",
   "website": "http://eurasia-crop-care.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001110079653",
-  "avatar_checked_at": "2026-12-24T14:42:31+00:00",
+  "avatar_checked_at": "2026-12-31T15:42:03+00:00",
   "avatar_tried": [
    "website"
   ]

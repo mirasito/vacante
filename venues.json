@@ -3173,6 +3173,13 @@
   "avatar": "729c0357b48979b7.jpg",
   "avatar_source": "website"
  },
+ "aktau:восход сервис лтд": {
+  "name": "Восход сервис ЛТД",
+  "city": "aktau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-31T06:42:57+00:00"
+ },
  "aktau:восхождение": {
   "name": "Восхождение",
   "city": "aktau",
@@ -10445,6 +10452,21 @@
    "website"
   ],
   "avatar": "5f5e912036feb865.jpg",
+  "avatar_source": "website"
+ },
+ "almaty:360 professional ltd": {
+  "name": "360 Professional LTD",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-31T06:42:57+00:00",
+  "website": "http://www.360pro.kz/",
+  "source": "https://2gis.kz/almaty/firm/9429940001076930",
+  "avatar_checked_at": "2026-12-31T06:42:59+00:00",
+  "avatar_tried": [
+   "website"
+  ],
+  "avatar": "3338d4f5f2c8940b.jpg",
   "avatar_source": "website"
  },
  "almaty:365 consulting": {
@@ -44720,6 +44742,15 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-13T09:43:52+00:00"
+ },
+ "almaty:елемент": {
+  "name": "ЕЛЕМЕНТ",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2026-12-31T06:42:57+00:00",
+  "instagram": "element.cyberclub",
+  "source": "https://2gis.kz/almaty/firm/70000001105219978"
  },
  "almaty:елемесов": {
   "name": "Елемесов",
@@ -100744,6 +100775,13 @@
   ],
   "avatar": "30456a70a1a0d901.jpg",
   "avatar_source": "website"
+ },
+ "karaganda:ecotrans gp": {
+  "name": "ECOTRANS GP",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2026-12-31T06:42:57+00:00"
  },
  "karaganda:eda group": {
   "name": "EDA GROUP",

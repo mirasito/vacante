@@ -85,7 +85,9 @@ function card(x, y, w, h, fill = C.white, r = 44) {
 }
 function fitLines(s, size, weight, fam, maxW, maxLines, min = 36) {
   let z = size;
-  while (z > min && wrap(s, z, weight, fam, maxW).length > maxLines) z -= 2;
+  // Строк не больше maxLines, и самое длинное слово целиком внутри: «продавец-консультант?» вылезал за карточку.
+  const over = ls => ls.length > maxLines || ls.some(l => tw_(l, z, weight, fam) > maxW);
+  while (z > min && over(wrap(s, z, weight, fam, maxW))) z -= 2;
   return z;
 }
 /** Текст по центру в несколько строк вокруг cy. */

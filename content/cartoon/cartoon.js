@@ -760,9 +760,11 @@ function framed(i, t, bare) {
   return `<g transform="translate(${f2(540 + c.sx)} ${f2(960 + c.sy)}) scale(${f2(c.s)}) translate(${f2(-c.cx)} ${f2(-c.cy)})">${scene(i, t)}</g>` +
     (bare ? '' : labelOverlay(sh, t));
 }
-/** Надпись сцены (Ошибка 1: …) поверх камеры, в безопасной зоне. После перемотки — когда она кончилась. */
+/** Надпись сцены (Ошибка 1: …) поверх камеры, в безопасной зоне. После перемотки — когда она кончилась.
+ *  Сцены money, bars и calendar рисуют label сами: вторая плашка легла бы под субтитры. */
+const OWN_LABEL = new Set(['money', 'bars', 'calendar']);
 function labelOverlay(sh, t) {
-  if (!sh.label) return '';
+  if (!sh.label || OWN_LABEL.has(sh.scene)) return '';
   const delay = sh.trans === 'rewind' ? TRANS.rewind : 0.2, u = t - sh.t0 - delay;
   if (u < 0) return '';
   return pill(540, LABEL_Y, sh.label, fit(sh.label, 52, 800, 'VD', 860, 30), sh.labelColor || C.yellow, pop(u, 0, 0.35));

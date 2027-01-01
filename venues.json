@@ -4626,7 +4626,7 @@
   "instagram": "sportmaster_kz",
   "website": "https://sportmaster.kz/",
   "source": "https://2gis.kz/aktau/firm/70000001028649046",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -10184,7 +10184,7 @@
   "instagram": "aiplus.kz",
   "website": "http://mektep.aiplus.kz/",
   "source": "https://2gis.kz/aktobe/firm/70000001118967126",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -30202,6 +30202,15 @@
   "v": 3,
   "checked_at": "2026-11-06T06:44:52+00:00"
  },
+ "almaty:peak resort": {
+  "name": "Peak resort",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-01T10:42:13+00:00",
+  "instagram": "peak.resort",
+  "source": "https://2gis.kz/almaty/firm/70000001120254616"
+ },
  "almaty:pelagia kz": {
   "name": "ИП Pelagia KZ",
   "city": "almaty",
@@ -32252,7 +32261,7 @@
   "checked_at": "2026-12-04T07:45:11+00:00",
   "website": "http://hotelrp.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940000789778",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -57706,7 +57715,7 @@
   "checked_at": "2026-12-25T09:44:24+00:00",
   "website": "https://pharmstock.kz/",
   "source": "https://2gis.kz/almaty/firm/9429940001044689",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70579,7 +70588,7 @@
   "instagram": "mantello.kz",
   "website": "https://mantello.kz/",
   "source": "https://2gis.kz/astana/firm/70000001037749261",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -74393,7 +74402,7 @@
   "instagram": "rokoslogistics",
   "website": "https://www.rokoslogistics.kz/",
   "source": "https://yandex.kz/maps/ru/org/rokos_logistik/174622796995/",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -84877,7 +84886,7 @@
   "instagram": "keruen_tech_trade",
   "website": "http://keruen-tt.kz/",
   "source": "https://2gis.kz/astana/firm/70000001088214963",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -93167,7 +93176,7 @@
   "instagram": "xlebnik_bakery",
   "website": "http://www.xleb.ru/",
   "source": "https://2gis.kz/astana/firm/70000001071794093",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -96173,7 +96182,7 @@
   "instagram": "janymsoul_guw",
   "website": "http://janymsoul.kz/atyrau",
   "source": "https://2gis.kz/atyrau/firm/70000001084338231",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -96429,7 +96438,7 @@
   "instagram": "monamie.kz",
   "website": "https://www.monamie.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001034797637",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -105053,6 +105062,13 @@
   "avatar": "ab4a9f211661cae2.jpg",
   "avatar_source": "website"
  },
+ "karaganda:исмайлова рб": {
+  "name": "Исмайлова РБ",
+  "city": "karaganda",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-01T10:42:13+00:00"
+ },
  "karaganda:ихсанова диана": {
   "name": "Ихсанова Диана",
   "city": "karaganda",
@@ -112577,7 +112593,7 @@
   "instagram": "bkstroy.kst",
   "website": "http://bkstroy.kz/",
   "source": "https://2gis.kz/kostanaj/firm/70000001093687721",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -130343,6 +130359,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-17T12:44:29+00:00"
+ },
+ "shymkent:eurolink": {
+  "name": "ИП Eurolink",
+  "city": "shymkent",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-01T10:42:13+00:00"
  },
  "shymkent:europharma тм тоо ak niet group": {
   "name": "EUROPHARMA, ТМ (ТОО AK NIET GROUP)",
@@ -148252,7 +148275,7 @@
   "instagram": "uktmp.official",
   "website": "https://uktmp.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721318165",
-  "avatar_checked_at": "2026-12-25T09:44:26+00:00",
+  "avatar_checked_at": "2027-01-01T10:42:13+00:00",
   "avatar_tried": [
    "website"
   ]

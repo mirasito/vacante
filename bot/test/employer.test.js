@@ -211,3 +211,27 @@ test("предпросмотр: подсказки про обрезанное �
   const pay = job.postPayScreen({ ...filled, status: "payment" }, { kaspi: "+7 700", price: 4000, days: 14, postPrice: 1000 });
   assert.ok(pay.keyboard.some((row) => row[0].callback_data === "postedit:5" && row[0].text === job.EDIT_BUTTON));
 });
+
+// №132 (01.01.2027): водитель заполнил анкету работодателя («Работу», «ИЩУ РАБОТУ») и заплатил 1 000 ₸
+test("соискатель в анкете работодателя: явное «ищу работу» отличаем от объявлений работодателей", () => {
+  for (const j of [
+    { title: "Работу", details: "Минивэн 6МЕСТ ИЩУ РАБОТУ НОЧНАЯ РАЗВОЗКА ПЕРСОНАЛА" },
+    { title: "Ищу работу" }, { title: "Подработка" }, { title: "Резюме водителя" }, { title: "Жұмыс іздеймін" },
+    { title: "Водитель", details: "Ищу ночную работу, свой минивэн." }, { title: "Повар", details: "Жұмыс іздеймін, тәжірибем бар" },
+  ]) assert.equal(job.seekerJob(j), true, JSON.stringify(j));
+  for (const j of [
+    { title: "Повар", details: "Нужна работа? Приходите к нам!" }, { title: "Официант", details: "Ищу на работу официанта." },
+    { title: "Водитель", details: "Ищу на постоянную работу водителя." }, { title: "Работник склада" }, { title: "Разнорабочий", details: null },
+    { title: "Жұмысшы" }, { title: "Повар", details: "Если вы ищете работу, звоните." },
+  ]) assert.equal(job.seekerJob(j), false, JSON.stringify(j));
+});
+
+test("карточка модератора: предупреждает о резюме и пишет, когда выйдет пост в канале", () => {
+  const j = { id: 132, status: "pending", employer_name: "Асан", city: "astana", title: "Работу", company: "", salary: "300 000 ₸", details: "ИЩУ РАБОТУ" };
+  assert.match(job.moderationScreen(j).text, /⚠️ Похоже, это не вакансия/);
+  assert.doesNotMatch(job.moderationScreen({ ...j, title: "Повар", details: "Питание." }).text, /⚠️/);
+  const day = new Date("2027-01-01T05:23:00Z");
+  const own = { ...j, status: "approved", decided_by: "Мирас", reviewed_at: null };
+  assert.match(job.moderationScreen(own, day).text, /✅ Опубликована: Мирас\nНа сайте появится через несколько минут\. Пост в канале города выйдет в течение часа/);
+  assert.match(job.moderationScreen({ ...own, reviewed_at: "2027-01-01 05:57:00" }, day).text, /✅ Опубликована: Мирас$/);
+});

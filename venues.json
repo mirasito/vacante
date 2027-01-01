@@ -125007,6 +125007,13 @@
    "website"
   ]
  },
+ "petropavlovsk:скобликов в м": {
+  "name": "СКОБЛИКОВ В М",
+  "city": "petropavlovsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-01T20:41:39+00:00"
+ },
  "petropavlovsk:скородумов ю ю": {
   "name": "Скородумов Ю.Ю",
   "city": "petropavlovsk",

@@ -1,11 +1,6 @@
 {
  "sent": [
   {
-   "date": "2026-12-02",
-   "theme": "tip",
-   "key": "pay"
-  },
-  {
    "date": "2026-12-03",
    "theme": "pay",
    "key": "Кондитер"
@@ -149,6 +144,11 @@
    "date": "2026-12-31",
    "theme": "venue",
    "key": "almaty:kingfresh"
+  },
+  {
+   "date": "2027-01-01",
+   "theme": "tip",
+   "key": "whatsapp"
   }
  ]
 }

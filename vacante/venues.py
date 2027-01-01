@@ -382,31 +382,33 @@ def _read_queue(data_dir: Path) -> list[dict]:
 def fetch_avatars(data_dir: Path, sources: dict[str, AvatarSource], now: datetime | None = None,
                   limit: int = AVATARS_PER_RUN) -> list[tuple[str, str]]:
     """Скачивает аватары заведениям без аватара. sources: {"instagram" | "telegram" | "website": функция},
-    пробуются по порядку, первый найденный аватар побеждает. Перед этим убирает пустые и чужие значки."""
+    пробуются по порядку, первый найденный аватар побеждает. Источник, у которого не подошёл токен, до конца запуска
+    не используется. Перед этим убирает пустые и чужие значки."""
     now = now or datetime.now(timezone.utc)
     venues = load(data_dir)
     dropped = drop_bad_avatars(data_dir, venues)
     retry_before = (now - AVATAR_RETRY).isoformat()
 
+    broken: dict[str, str] = {}  # источники, у которых не подошёл токен: текст ошибки
+
     def due(v: dict) -> bool:
-        available = {f for f in sources if v.get(f)}
+        available = {f for f in sources if v.get(f) and f not in broken}
         # Новый источник (например, появился токен Instagram) пробуем сразу, остальные раз в неделю
         return bool(available) and (v.get("avatar_checked_at", "") < retry_before
                                     or not available <= set(v.get("avatar_tried", [])))
 
-    todo = [k for k, v in venues.items() if not v.get("avatar") and due(v)]
     report = []
-    broken: dict[str, str] = {}  # источники, у которых не подошёл токен: текст ошибки
-    for k in todo[:limit]:
-        venue = venues[k]
-        venue["avatar_checked_at"] = now.isoformat(timespec="seconds")
-        venue["avatar_tried"] = sorted(f for f in sources if venue.get(f) and f not in broken)
+    done = 0
+    # Очередь считаем на ходу: источник с нерабочим токеном выпадает из неё сразу. Иначе заведения, у которых есть
+    # только он, занимали бы весь запуск, каждый раз одни и те же, и до остальных очередь не доходила бы
+    for k, venue in venues.items():
+        if done == limit:
+            break
+        if venue.get("avatar") or not due(venue):
+            continue
         tried = []
         for field, source in sources.items():
-            if not venue.get(field):
-                continue
-            if field in broken:
-                tried.append(f"{field}: токен не подошёл")
+            if not venue.get(field) or field in broken:
                 continue
             try:
                 image = source(venue[field])
@@ -417,16 +419,17 @@ def fetch_avatars(data_dir: Path, sources: dict[str, AvatarSource], now: datetim
                 tried.append(f"{field}: нет")
             except TokenError as exc:
                 broken[field] = str(exc)
-                tried.append(f"{field}: токен не подошёл")
+                if not due(venue):
+                    break  # остальные источники заведения на этой неделе уже пробовали
             except (httpx.HTTPError, RuntimeError, UnidentifiedImageError, OSError, ValueError) as exc:
                 tried.append(f"{field}: {tg.error_text(exc)}")
-        if venue.get("avatar"):
-            report.append((k, f"аватар скачан ({venue['avatar_source']})"))
-        else:
-            report.append((k, "аватара нет: " + "; ".join(tried)))
-            if any(t.endswith("токен не подошёл") for t in tried):
-                venue.pop("avatar_checked_at")  # заведение ни при чём: попробуем, когда токен заработает
-                venue.pop("avatar_tried")
+        if not venue.get("avatar") and not tried:
+            continue  # заведение ни при чём: попробуем, когда токен заработает
+        done += 1
+        venue["avatar_checked_at"] = now.isoformat(timespec="seconds")
+        venue["avatar_tried"] = sorted(f for f in sources if venue.get(f) and f not in broken)
+        report.append((k, f"аватар скачан ({venue['avatar_source']})" if venue.get("avatar")
+                       else "аватара нет: " + "; ".join(tried)))
     save(data_dir, venues)
     if dropped:
         report.append(("убраны пустые и чужие значки", ", ".join(dropped)))

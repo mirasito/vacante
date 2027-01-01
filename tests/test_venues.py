@@ -176,6 +176,37 @@ def test_bad_token_stops_source_and_retries_next_time(tmp_path):
     assert len(venues.fetch_avatars(tmp_path, {"instagram": lambda u: png()}, NOW)) == 3
 
 
+def test_bad_token_does_not_hold_up_venues_with_other_sources(tmp_path):
+    """Токен Instagram истёк: заведения только с Instagram не занимают запуск, сайты качаются как обычно."""
+    table = {f"aktau:v{i}": {"name": f"V{i}", "status": "found", "instagram": f"v{i}"} for i in range(5)}
+    table["aktau:v0"]["website"] = "https://v0.kz/"
+    table["almaty:a"] = {"name": "A", "status": "found", "instagram": "a", "website": "https://a.kz/"}
+    table["almaty:b"] = {"name": "B", "status": "found", "website": "https://b.kz/"}
+    venues.save(tmp_path, table)
+    calls = []
+
+    def expired(username):
+        calls.append(username)
+        raise venues.TokenError("Instagram API 400: token expired (code 190, subcode 463)")
+
+    def website(url):
+        calls.append(url)
+        return png() if url == "https://b.kz/" else None
+
+    sources = {"instagram": expired, "website": website}
+    error = ("instagram", "error: Instagram API 400: token expired (code 190, subcode 463)")
+    assert venues.fetch_avatars(tmp_path, sources, NOW, limit=3) == [
+        ("aktau:v0", "аватара нет: website: нет"), ("almaty:a", "аватара нет: website: нет"),
+        ("almaty:b", "аватар скачан (website)"), error]
+    assert calls == ["v0", "https://v0.kz/", "https://a.kz/", "https://b.kz/"]  # негодный токен пробуем один раз
+    # В следующем запуске ошибка токена видна снова, а проверенные сайты ждут неделю
+    assert venues.fetch_avatars(tmp_path, sources, NOW + timedelta(hours=2), limit=3) == [error]
+    assert calls[4:] == ["v0"]
+    # Токен заработал: Instagram пробуем сразу у всех
+    report = venues.fetch_avatars(tmp_path, {**sources, "instagram": lambda u: png()}, NOW + timedelta(hours=4))
+    assert report == [(k, "аватар скачан (instagram)") for k in sorted(table) if k != "almaty:b"]
+
+
 def graph(handler):
     return httpx.Client(transport=httpx.MockTransport(handler))
 

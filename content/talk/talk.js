@@ -42,10 +42,11 @@ function panel(s, t) {
     g += centered(650, s.show.label || '', 54, { w: 700, fam: 'VU', fill: C.white, maxW: 860, max: 2 }).svg;
   } else if (s.show && s.show.bars) {
     const rows = s.show.bars, top = Math.max(...rows.map(r => r[1]));
-    g += card(70, 250, 940, 120 + rows.length * 170, C.paper);
+    const step = rows.length > 2 ? 140 : 170; // три строки — теснее, иначе карточка заходит на субтитры
+    g += card(70, 250, 940, 294 + (rows.length - 1) * step, C.paper);
     g += text(120, 330, s.show.label || '', 40, { w: 600, fam: 'VU', fill: 'rgba(27,32,35,.6)' });
     rows.forEach((r, i) => {
-      const y = 380 + i * 170, grow = E.outCubic(prog(t, s.t0 + i * 0.25, s.t0 + i * 0.25 + 0.6));
+      const y = 380 + i * step, grow = E.outCubic(prog(t, s.t0 + i * 0.25, s.t0 + i * 0.25 + 0.6));
       const w = Math.max(30, 520 * r[1] / top * grow);
       g += text(120, y + 50, r[0], 52, { w: 800, fam: 'VD' });
       g += `<rect x="120" y="${y + 74}" width="${w}" height="66" rx="20" fill="${i ? C.teal : C.orange}" stroke="${C.ink}" stroke-width="6"/>`;

@@ -1,5 +1,7 @@
 # Контент-завод vacante
 
+Что работает и чего не делать — `RULES.md`. Раз в месяц его, серии и сценарии обновляет задача «Контент-завод».
+
 Ролики и слайды для TikTok, Instagram и YouTube из данных vacante. План и правила: документ «Контент-завод vacante»
 (ссылка в памяти проекта, vacante-smm-strategy).
 
@@ -32,8 +34,9 @@
   рот открывается по громкости голоса, сверху — хук или цифра/график/фильтр/телефон, посередине — крупные субтитры.
   Сценарий `talk/scripts/<id>.json`: три хука (каждый ролик выходит в трёх вариантах начала), реплики с `show`
   (`big`, `bars`, `pill`, `phone`, `end`) и `arms`, подписи RU/KZ. `talk.py voice` озвучивает новые реплики
-  (кэш `talk/voice/<lang>/<hash>.wav`), `make.sh OUT` собирает ролики, `send_tg.py` шлёт модераторам.
-  Запуск — workflow «Говорящий ролик» (`.github/workflows/talk.yml`). Без ключа SpeechKit вид можно проверить
+  (кэш `talk/voice/<lang>/<hash>.wav`; в CI — кэш Actions, WAV новых сценариев в репозиторий не кладём),
+  `make.sh OUT` собирает ролики, `send_tg.py` шлёт модераторам. Запуск — workflow «Говорящий ролик»
+  (`.github/workflows/talk.yml`), поле «Сценарий» — id файла; сам по расписанию не запускается. Без ключа SpeechKit вид можно проверить
   черновым голосом: `STAND_IN=cartoons/ryadom-s-domom/voice/ru content/talk/make.sh /tmp/talk smeny`.
 
 Локально:

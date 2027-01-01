@@ -28978,7 +28978,7 @@
   "instagram": "niyazgroup.kz",
   "website": "https://niyazgroup.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001045541357",
-  "avatar_checked_at": "2026-12-25T10:43:40+00:00",
+  "avatar_checked_at": "2027-01-01T11:42:32+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -61344,7 +61344,7 @@
   "instagram": "anga_triumph",
   "website": "http://anga.kz/",
   "source": "https://2gis.kz/astana/firm/70000001077822154",
-  "avatar_checked_at": "2026-12-25T10:43:40+00:00",
+  "avatar_checked_at": "2027-01-01T11:42:32+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -83218,6 +83218,15 @@
   "v": 3,
   "checked_at": "2026-12-18T10:43:40+00:00"
  },
+ "astana:еркеблан": {
+  "name": "ИП Еркеблан",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-01T11:42:32+00:00",
+  "instagram": "esteticmassage01",
+  "source": "https://2gis.kz/astana/firm/70000001083317494"
+ },
  "astana:ермекбаев": {
   "name": "Ермекбаев",
   "city": "astana",
@@ -98011,7 +98020,7 @@
   "instagram": "helios_kz",
   "website": "https://helios.kz/",
   "source": "https://2gis.kz/atyrau/firm/70000001035644226",
-  "avatar_checked_at": "2026-12-25T10:43:40+00:00",
+  "avatar_checked_at": "2027-01-01T11:42:32+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -98787,6 +98796,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "atyrau:мир одежды и обуви": {
+  "name": "МИР ОДЕЖДЫ И ОБУВИ",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-01T11:42:32+00:00"
  },
  "atyrau:муратов": {
   "name": "Муратов",

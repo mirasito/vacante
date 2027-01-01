@@ -1,4 +1,16 @@
 {
- "updated_at": "2027-01-01T23:27:03+00:00",
- "venues": []
+ "updated_at": "2027-01-01T23:37:23+00:00",
+ "venues": [
+  {
+   "key": "shymkent:aidabdimurat",
+   "name": "AIDABDIMURAT",
+   "city": "shymkent",
+   "city_name": "Шымкент",
+   "vacancies": 1,
+   "title": "Менеджер по продажам",
+   "address": "улица Еримбетова, 59",
+   "text": "Обязанности: Қала: Шымкент. Жұмыс форматы: офисте. Бос орын саны: 2. Банк саласында жұмыс тәжірибесі. Сауатты сөйлеу және тиімді коммуникация орнату.",
+   "twogis": "https://2gis.kz/shymkent/search/AIDABDIMURAT"
+  }
+ ]
 }

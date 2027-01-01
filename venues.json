@@ -27549,6 +27549,22 @@
   "v": 3,
   "checked_at": "2026-11-09T03:44:14+00:00"
  },
+ "almaty:megavision мегавижн": {
+  "name": "Megavision (Мегавижн)",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-01T14:41:45+00:00",
+  "instagram": "megavision.kz",
+  "website": "http://www.megavision.kz/",
+  "source": "https://2gis.kz/almaty/firm/70000001041078208",
+  "avatar": "04600ef58c1c3fbc.jpg",
+  "avatar_source": "website",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "almaty:mehanik": {
   "name": "Mehanik",
   "city": "almaty",
@@ -39197,7 +39213,7 @@
   "instagram": "adili.kz",
   "website": "https://www.shopadili.com/",
   "source": "https://2gis.kz/almaty/firm/70000001092047224",
-  "avatar_checked_at": "2026-12-25T13:45:03+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -40264,6 +40280,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-10-30T15:44:36+00:00"
+ },
+ "almaty:алматы кибер": {
+  "name": "Алматы Кибер",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-01T14:41:45+00:00"
  },
  "almaty:алматы лакшери трэвел": {
   "name": "Алматы Лакшери Трэвел",
@@ -66077,6 +66100,15 @@
    "website"
   ]
  },
+ "astana:fest 425": {
+  "name": "Fest 425",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-01T14:41:45+00:00",
+  "instagram": "fest.425.mangilik",
+  "source": "https://2gis.kz/astana/firm/70000001069489489"
+ },
  "astana:financial services audit": {
   "name": "Financial services audit",
   "city": "astana",
@@ -88678,7 +88710,7 @@
   "checked_at": "2026-12-11T12:44:34+00:00",
   "website": "https://tagil-steel.ru/",
   "source": "https://2gis.kz/astana/firm/70000001100414550",
-  "avatar_checked_at": "2026-12-25T13:45:03+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -95185,6 +95217,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-16T12:44:20+00:00"
+ },
+ "atyrau:apeiron bar": {
+  "name": "Apeiron Bar",
+  "city": "atyrau",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-01T14:41:45+00:00"
  },
  "atyrau:apple city corps": {
   "name": "Apple City Corps",
@@ -105736,7 +105775,7 @@
   "instagram": "korzina_supermarket",
   "website": "https://korzinavdom.kz/",
   "source": "https://2gis.kz/karaganda/firm/11822477302855346",
-  "avatar_checked_at": "2026-12-25T13:45:03+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -122537,7 +122576,7 @@
   "instagram": "alemagro",
   "website": "http://alemagro.com/",
   "source": "https://2gis.kz/petropavlovsk/firm/70000001040037620",
-  "avatar_checked_at": "2026-12-25T13:45:03+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -131059,7 +131098,7 @@
   "checked_at": "2026-12-25T12:44:47+00:00",
   "website": "https://tkz1965.kz/",
   "source": "https://hh.kz/employer/5124981",
-  "avatar_checked_at": "2026-12-25T12:44:48+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -131376,7 +131415,7 @@
   "checked_at": "2026-11-13T10:43:49+00:00",
   "website": "https://www.marai.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001032484947",
-  "avatar_checked_at": "2026-12-25T12:44:48+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -132579,7 +132618,7 @@
   "instagram": "southprint.kz",
   "website": "https://s-pc.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001029267048",
-  "avatar_checked_at": "2026-12-25T13:04:16+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -133072,7 +133111,7 @@
   "instagram": "wok_wok_kz",
   "website": "https://wokwok.kz/",
   "source": "https://2gis.kz/shymkent/firm/70000001056936927",
-  "avatar_checked_at": "2026-12-25T12:44:48+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -134545,7 +134584,7 @@
   "instagram": "kazakhyuvelir_official",
   "website": "http://kazyuvelir.kz/",
   "source": "https://yandex.kz/maps/ru/org/qazaqyuvelir/81868940660/",
-  "avatar_checked_at": "2026-12-25T12:44:48+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -137930,7 +137969,7 @@
   "instagram": "firkaan24",
   "website": "https://firkan24.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001053380292",
-  "avatar_checked_at": "2026-12-25T12:44:48+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -139254,7 +139293,7 @@
   "instagram": "kazphosphate",
   "website": "http://kpp.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001055945094",
-  "avatar_checked_at": "2026-12-25T12:44:48+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -141853,7 +141892,7 @@
   "instagram": "uralsk_karcher",
   "website": "http://tazagroup.kz/",
   "source": "https://2gis.kz/uralsk/firm/70000001035249910",
-  "avatar_checked_at": "2026-12-25T13:04:16+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -142686,7 +142725,7 @@
   "instagram": "dinamarket_uralsk",
   "website": "https://dinamarket.kz/",
   "source": "https://2gis.kz/uralsk/firm/70000001025373991",
-  "avatar_checked_at": "2026-12-25T12:44:48+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -144324,7 +144363,7 @@
   "checked_at": "2026-10-30T09:43:32+00:00",
   "website": "https://aitas.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721385082",
-  "avatar_checked_at": "2026-12-25T12:44:48+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -144452,7 +144491,7 @@
   "instagram": "askona_official.kz",
   "website": "https://askona.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001093653740",
-  "avatar_checked_at": "2026-12-25T12:44:48+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -144489,7 +144528,7 @@
   "instagram": "geely.galaxy_autotrader.uk",
   "website": "http://auto-trader-uk.geely-galaxy.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001114992959",
-  "avatar_checked_at": "2026-12-25T13:04:16+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -144800,7 +144839,7 @@
   "instagram": "fircaspian",
   "website": "http://fircaspian.com/",
   "source": "https://2gis.kz/atyrau/firm/70000001034789098",
-  "avatar_checked_at": "2026-12-25T12:44:48+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -146152,7 +146191,7 @@
   "instagram": "toobeakris.uka",
   "website": "https://beakris.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721314886",
-  "avatar_checked_at": "2026-12-25T13:04:16+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -146721,7 +146760,7 @@
   "instagram": "invivokz",
   "website": "http://invivo.kz/",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/70000001018509664",
-  "avatar_checked_at": "2026-12-25T13:45:03+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -147480,7 +147519,7 @@
   "checked_at": "2026-10-30T05:43:28+00:00",
   "website": "https://oricaminingservices.com/kz/ru",
   "source": "https://2gis.kz/ust-kamenogorsk/firm/12807639721317099",
-  "avatar_checked_at": "2026-12-25T12:44:48+00:00",
+  "avatar_checked_at": "2027-01-01T14:41:46+00:00",
   "avatar_tried": [
    "website"
   ]

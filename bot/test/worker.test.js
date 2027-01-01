@@ -2023,6 +2023,11 @@ test("форма на сайте: разбор текста, черновик, �
   r = await api("/api/cabinet", dana, { action: "submit", fields: full, tariff: "free" });
   assert.match(r.error, /только модераторы/);
   assert.equal(env.DB.get("SELECT status FROM jobs").status, "draft");
+  // Соискатель в форме работодателя: до оплаты не доходит, вакансия остаётся черновиком
+  r = await api("/api/cabinet", dana, { action: "submit", fields: { ...full, title: "Работу", details: "Минивэн, ИЩУ РАБОТУ" }, tariff: "basic" });
+  assert.equal(r.status, 400);
+  assert.match(r.error, /вы сами ищете работу[\s\S]*vacante\.kz\/app/);
+  assert.equal(env.DB.get("SELECT status FROM jobs").status, "draft");
   // Базовый: ждёт оплаты, модераторам ничего, в чат реквизиты с «Я оплатил»
   const before = sentTo(calls, 900).length;
   r = await api("/api/cabinet", dana, { action: "submit", fields: full, tariff: "basic" });

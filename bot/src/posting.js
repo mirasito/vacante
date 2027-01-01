@@ -378,6 +378,8 @@ export async function postEdit(env, q) {
 // пока он не ответит dup: "new" (это другая) или номер старой (заменить её этой).
 // Общая для кнопок бота и формы на сайте (webSubmit).
 export async function submitDraft(env, chatId, draft, tariff = "basic", ctx, dup = null) {
+  // До оплаты: за резюме деньги пришлось бы возвращать
+  if (job.seekerJob(draft)) return { error: job.SEEKER_STOP, seeker: true };
   const boost = job.boostOffer(env);
   const price = await postPriceFor(env);
   if (price && (tariff === "basic" || tariff === "pro")) {
@@ -427,7 +429,7 @@ async function submit(env, chatId, messageId, draft, ctx, tariff = "basic", dup 
   }
   if (r.error) {
     const view = await preview(env, chatId, draft);
-    return edit(env, chatId, messageId, ...screen(typeof dup === "number" ? { ...view, text: `${r.error}\n\n${view.text}` } : view));
+    return edit(env, chatId, messageId, ...screen(typeof dup === "number" || r.seeker ? { ...view, text: `${r.error}\n\n${view.text}` } : view));
   }
   if (r.outcome === "payment") return edit(env, chatId, messageId, ...screen(job.postPayScreen(r.job, job.boostOffer(env))));
   const extra = tariff === "credit" ? `🔥 Тариф Про из пакета, осталось: ${r.credits}.\n` : tariff === "free" ? "🛡 Без оплаты, как модератор.\n" : "";
@@ -559,6 +561,7 @@ export async function nudgeDrafts(env, now = new Date()) {
   const done = new Set(); // одному работодателю одно напоминание за раз, даже если вакансий несколько
   let sent = 0;
   for (const row of results) {
+    if (job.seekerJob(row)) continue; // сам ищет работу (SEEKER_STOP): звать его оплатить вакансию не надо
     const stage = job.nudgeStage(row);
     if (done.has(row.employer_chat) || row.nudged >= job.nudgeLimit(stage)) continue;
     if (stage === "payment" && !(boost && job.postPriceFor(row, boost, now))) continue; // оплата выключена

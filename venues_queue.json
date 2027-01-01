@@ -1,6 +1,17 @@
 {
- "updated_at": "2027-01-01T05:23:18+00:00",
+ "updated_at": "2027-01-01T05:26:12+00:00",
  "venues": [
+  {
+   "key": "astana:работу",
+   "name": "Работу",
+   "city": "astana",
+   "city_name": "Астана",
+   "vacancies": 1,
+   "title": "Работу",
+   "address": null,
+   "text": "Минивэн 6МЕСТ ИЩУ РАБОТУ НОЧНАЯ РАЗВОЗКА ПЕРСОНАЛА КАФЕ И РЕСТОРАНОВ ВЕЧЕРНЕЕ и ночное время",
+   "twogis": "https://2gis.kz/astana/search/%D0%A0%D0%B0%D0%B1%D0%BE%D1%82%D1%83"
+  },
   {
    "key": "astana:nurb",
    "name": "Nurb",

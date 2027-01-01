@@ -4035,6 +4035,13 @@
   "instagram": "mahallya_aktau_4_7",
   "source": "https://2gis.kz/aktau/firm/70000001028516762"
  },
+ "aktau:махметов б т": {
+  "name": "МАХМЕТОВ Б Т",
+  "city": "aktau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-01T09:41:21+00:00"
+ },
  "aktau:машталер елена леонидовна": {
   "name": "МАШТАЛЕР ЕЛЕНА ЛЕОНИДОВНА",
   "city": "aktau",
@@ -41998,6 +42005,13 @@
   "status": "skip",
   "v": 3,
   "checked_at": "2026-11-21T12:42:34+00:00"
+ },
+ "almaty:белозерова": {
+  "name": "Белозерова",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-01T09:41:21+00:00"
  },
  "almaty:белорусские продукты": {
   "name": "Белорусские продукты",
@@ -99037,7 +99051,7 @@
   "instagram": "riverpalacehotel",
   "website": "http://www.hotelriverpalace.com/",
   "source": "https://2gis.kz/atyrau/firm/70000001034880760",
-  "avatar_checked_at": "2026-12-25T08:43:35+00:00",
+  "avatar_checked_at": "2027-01-01T09:41:22+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -104218,6 +104232,15 @@
   ],
   "avatar": "76b7f3daf5222980.jpg",
   "avatar_source": "website"
+ },
+ "karaganda:бресто": {
+  "name": "Бресто",
+  "city": "karaganda",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-01T09:41:21+00:00",
+  "instagram": "baiterekresort_krg",
+  "source": "https://2gis.kz/karaganda/firm/70000001074352235"
  },
  "karaganda:бэст прайс казахстан": {
   "name": "Бэст Прайс Казахстан",
@@ -138804,7 +138827,7 @@
   "instagram": "kazphosphate",
   "website": "http://kpp.kz/",
   "source": "https://2gis.kz/taraz/firm/70000001055945094",
-  "avatar_checked_at": "2026-12-25T08:43:35+00:00",
+  "avatar_checked_at": "2027-01-01T09:41:22+00:00",
   "avatar_tried": [
    "website"
   ]

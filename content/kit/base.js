@@ -40,8 +40,10 @@ function mix(c1, c2, u) {
 
 const mctx = document.createElement('canvas').getContext('2d');
 function tw_(s, size, weight = 800, fam = 'VD') { mctx.font = `${weight} ${size}px ${fam}`; return mctx.measureText(s).width; }
+/** Число с пробелами и знак ₸ не рвём между строками: «110 000 ₸» — одно слово. */
+const SPLIT = /(?<!\d) | (?!\d{3}(?!\d)|₸)/;
 function wrap(s, size, weight, fam, maxW) {
-  const words = s.split(' '); const lines = []; let cur = '';
+  const words = s.split(SPLIT); const lines = []; let cur = '';
   for (const w of words) { const n = cur ? cur + ' ' + w : w; if (tw_(n, size, weight, fam) <= maxW || !cur) cur = n; else { lines.push(cur); cur = w; } }
   if (cur) lines.push(cur); return lines;
 }

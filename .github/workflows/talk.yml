@@ -1,6 +1,7 @@
 # Говорящие ролики с героем vacante (content/talk/): сценарий → голос SpeechKit → ролик 1080×1920, 3 хука × RU/KZ.
-# Push в ветку claude/** с изменениями в content/talk или content/kit — озвучивает новые реплики (WAV коммитятся
-# обратно в ветку) и собирает ролики последнего изменённого сценария в артефакт «talk» (ничего не шлёт).
+# Push в ветку claude/** с изменениями в content/talk или content/kit — озвучивает и собирает ролики последнего
+# изменённого сценария в артефакт «talk» (ничего не шлёт). Озвучка лежит в кэше, а не в репозитории: сценарий —
+# это ~8 МБ WAV, а на месяц сценариев восемь.
 # Ручной запуск: поле «Сценарий» и галочка «Отправить» — ролики с подписями модераторам в Telegram.
 # Публикация в Buffer — после «ок» Мираса на вид роликов и подключения Buffer.
 name: Говорящий ролик
@@ -21,7 +22,7 @@ on:
         default: true
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: talk-${{ github.ref }}
@@ -55,23 +56,18 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - uses: actions/cache@v4
+        with:
+          path: content/talk/voice
+          key: talk-voice-${{ github.run_id }}
+          restore-keys: talk-voice-
+
       - name: Озвучка
         env:
           YANDEX_TTS_API_KEY: ${{ secrets.YANDEX_TTS_API_KEY }}
         run: |
           pip install . numpy
-          python content/talk/talk.py voice
-
-      - name: Сохранить озвучку в ветку
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "vacante-bot"
-          git config user.email "vacante-bot@users.noreply.github.com"
-          git add content/talk/voice
-          if ! git diff --cached --quiet; then
-            git commit -m "Озвучка говорящих роликов: новые реплики [skip ci]"
-            git push
-          fi
+          python content/talk/talk.py voice "$SCRIPT_ID"
 
       - name: Собрать ролики
         run: |

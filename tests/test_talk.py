@@ -47,6 +47,12 @@ def test_subtitle_chunks_keep_prepositions_and_names():
     assert "«Смены и подработка»," in [c["text"] for c in talk.chunks("раздел «Смены и подработка», и город", 0, 2)]
 
 
+def test_subtitle_chunks_keep_numbers_whole():
+    texts = [c["text"] for c in talk.chunks("А у официанта наоборот: в Алматы 425 000, в Астане 400 000.", 0, 4)]
+    assert " ".join(texts) == "А у официанта наоборот: в Алматы 425 000, в Астане 400 000."
+    assert not any(t.endswith("425") or t.startswith("000") for t in texts)
+
+
 def test_mouth_follows_loudness():
     sr = 48000
     t = np.arange(sr) / sr

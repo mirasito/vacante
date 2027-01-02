@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -27,6 +28,7 @@ import tts
 FPS = 30
 LEAD, GAP, AFTER_HOOK, TAIL = 0.25, 0.28, 0.4, 1.4  # секунды тишины: в начале, между репликами, после хука, в конце
 LANGS = ("ru", "kk")
+WORD = re.compile(r"\d{1,3}(?: \d{3})+\S*|\S+")  # «425 000,» — одно слово: субтитр не рвёт число
 
 
 def note(level: str, text: str) -> None:
@@ -89,7 +91,7 @@ def voice(ids: list[str]) -> int:
 def chunks(text: str, t0: float, t1: float, max_chars: int = 22) -> list[dict]:
     """Субтитры кусками по 2–4 слова; время куска пропорционально числу букв."""
     words, out, cur = [], [], ""
-    for w in text.split():  # «Смены и подработка» не рвём, если название короткое
+    for w in WORD.findall(text):  # «Смены и подработка» не рвём, если название короткое
         if words and words[-1].startswith("«") and "»" not in words[-1] and len(words[-1]) + len(w) < max_chars:
             words[-1] += " " + w
         else:

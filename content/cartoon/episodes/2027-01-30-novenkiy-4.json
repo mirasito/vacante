@@ -1,0 +1,216 @@
+{
+ "title": {
+  "ru": "Новенький. Серия 4: финал",
+  "kk": "Жаңа қызметкер. 4-серия: финал"
+ },
+ "about": "Сериал «Новенький», финал (4 из 4): петля — новенький встречает новенькую теми же словами, что шеф в серии 1.",
+ "topic": "novenkiy-4",
+ "feature": "serial-novenkiy",
+ "shots": [
+  {
+   "scene": "dialog",
+   "kind": "cafe",
+   "boss": "chef",
+   "bossMood": "angry",
+   "mood": "shock",
+   "ru": {
+    "lines": [
+     {
+      "who": "boss",
+      "say": "Где торт на пятьдесят гостей?!",
+      "tone": "stern"
+     },
+     {
+      "who": "hero",
+      "say": "Пять минут!",
+      "punch": true
+     }
+    ],
+    "label": "Новенький · финал"
+   },
+   "kk": {
+    "lines": [
+     {
+      "who": "boss",
+      "say": "Елу қонаққа торт қайда?!",
+      "tone": "stern"
+     },
+     {
+      "who": "hero",
+      "say": "Бес минут!",
+      "punch": true
+     }
+    ],
+    "label": "Жаңа қызметкер · финал"
+   },
+   "trans": "cut"
+  },
+  {
+   "scene": "think",
+   "mood": "worry",
+   "ru": {
+    "say": "Мука есть. Яйца есть. Сахар… Левая банка? Правая?",
+    "thought": "Левая? Правая?"
+   },
+   "kk": {
+    "say": "Ұн бар. Жұмыртқа бар. Қант… Сол банка ма? Оң ба?",
+    "thought": "Сол ма? Оң ба?"
+   },
+   "trans": "whip"
+  },
+  {
+   "scene": "dialog",
+   "kind": "cafe",
+   "friendMood": "shock",
+   "mood": "worry",
+   "ru": {
+    "lines": [
+     {
+      "who": "friend",
+      "say": "Торт солёный!",
+      "friendMood": "shock",
+      "react": 0.6
+     },
+     {
+      "who": "hero",
+      "say": "Всё. Меня уволят.",
+      "tone": "sad",
+      "sfx": "sad"
+     },
+     {
+      "who": "friend",
+      "say": "Как модно! А можно рецепт?",
+      "punch": true,
+      "friendMood": "happy"
+     }
+    ]
+   },
+   "kk": {
+    "lines": [
+     {
+      "who": "friend",
+      "say": "Торт тұзды екен!",
+      "friendMood": "shock",
+      "react": 0.6
+     },
+     {
+      "who": "hero",
+      "say": "Бітті. Мені шығарады.",
+      "tone": "sad",
+      "sfx": "sad"
+     },
+     {
+      "who": "friend",
+      "say": "Қандай сәнді! Рецептін беріңізші!",
+      "punch": true,
+      "friendMood": "happy"
+     }
+    ]
+   },
+   "trans": "cut"
+  },
+  {
+   "scene": "dialog",
+   "kind": "cafe",
+   "boss": "chef",
+   "bossMood": "think",
+   "mood": "worry",
+   "turn": true,
+   "ru": {
+    "lines": [
+     {
+      "who": "hero",
+      "say": "Шеф, может, подпишем банки?"
+     },
+     {
+      "who": "boss",
+      "say": "Ни в коем случае!",
+      "punch": true,
+      "bossMood": "happy",
+      "sfx": "wow"
+     }
+    ]
+   },
+   "kk": {
+    "lines": [
+     {
+      "who": "hero",
+      "say": "Шеф, банкаларға жазу жазайық па?"
+     },
+     {
+      "who": "boss",
+      "say": "Ешқашан!",
+      "punch": true,
+      "bossMood": "happy",
+      "sfx": "wow"
+     }
+    ]
+   },
+   "trans": "whip"
+  },
+  {
+   "scene": "dialog",
+   "kind": "cafe",
+   "friendMood": "shock",
+   "mood": "angry",
+   "ru": {
+    "lines": [
+     {
+      "who": "hero",
+      "say": "Опоздала!",
+      "tone": "stern"
+     },
+     {
+      "who": "friend",
+      "say": "На собеседование?"
+     },
+     {
+      "who": "hero",
+      "say": "На работу. Надевай фартук!",
+      "punch": true,
+      "heroMood": "happy"
+     }
+    ],
+    "label": "Понедельник"
+   },
+   "kk": {
+    "lines": [
+     {
+      "who": "hero",
+      "say": "Кешіктің!",
+      "tone": "stern"
+     },
+     {
+      "who": "friend",
+      "say": "Сұхбатқа ма?"
+     },
+     {
+      "who": "hero",
+      "say": "Жұмысқа. Алжапқыш ки!",
+      "punch": true,
+      "heroMood": "happy"
+     }
+    ],
+    "label": "Дүйсенбі"
+   },
+   "trans": "flash"
+  },
+  {
+   "scene": "end",
+   "ru": {
+    "say": "Отправь другу, который помнит свою первую смену.",
+    "pill": "Вакансии без опыта"
+   },
+   "kk": {
+    "say": "Алғашқы ауысымын ұмытпаған досыңа жібер.",
+    "pill": "Тәжірибесіз вакансиялар"
+   }
+  }
+ ],
+ "caption": {
+  "ru": "Солёный торт, сладкий суп и новая новенькая. Финал мини-сериала «Новенький». Отправь другу, который помнит свою первую смену.\n\n#новенький #кухня #перваясмена #сериал #казахстан",
+  "kk": "Тұзды торт, тәтті сорпа және тағы бір жаңа қызметкер. «Жаңа қызметкер» шағын сериалының финалы. Алғашқы ауысымын ұмытпаған досыңа жібер.\n\n#жаңақызметкер #асхана #алғашқыауысым #сериал #қазақстан"
+ },
+ "music": "keeping-fit",
+ "music_turn": "happy-times"
+}

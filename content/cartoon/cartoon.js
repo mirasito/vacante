@@ -85,7 +85,9 @@ function card(x, y, w, h, fill = C.white, r = 44) {
 }
 function fitLines(s, size, weight, fam, maxW, maxLines, min = 36) {
   let z = size;
-  while (z > min && wrap(s, z, weight, fam, maxW).length > maxLines) z -= 2;
+  // Строк не больше maxLines, и самое длинное слово целиком внутри: «продавец-консультант?» вылезал за карточку.
+  const over = ls => ls.length > maxLines || ls.some(l => tw_(l, z, weight, fam) > maxW);
+  while (z > min && over(wrap(s, z, weight, fam, maxW))) z -= 2;
   return z;
 }
 /** Текст по центру в несколько строк вокруг cy. */
@@ -760,9 +762,11 @@ function framed(i, t, bare) {
   return `<g transform="translate(${f2(540 + c.sx)} ${f2(960 + c.sy)}) scale(${f2(c.s)}) translate(${f2(-c.cx)} ${f2(-c.cy)})">${scene(i, t)}</g>` +
     (bare ? '' : labelOverlay(sh, t));
 }
-/** Надпись сцены (Ошибка 1: …) поверх камеры, в безопасной зоне. После перемотки — когда она кончилась. */
+/** Надпись сцены (Ошибка 1: …) поверх камеры, в безопасной зоне. После перемотки — когда она кончилась.
+ *  Сцены money, bars и calendar рисуют label сами: вторая плашка легла бы под субтитры. */
+const OWN_LABEL = new Set(['money', 'bars', 'calendar']);
 function labelOverlay(sh, t) {
-  if (!sh.label) return '';
+  if (!sh.label || OWN_LABEL.has(sh.scene)) return '';
   const delay = sh.trans === 'rewind' ? TRANS.rewind : 0.2, u = t - sh.t0 - delay;
   if (u < 0) return '';
   return pill(540, LABEL_Y, sh.label, fit(sh.label, 52, 800, 'VD', 860, 30), sh.labelColor || C.yellow, pop(u, 0, 0.35));

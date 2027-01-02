@@ -13125,6 +13125,15 @@
   "v": 3,
   "checked_at": "2026-11-01T02:42:54+00:00"
  },
+ "almaty:aqua city almaty": {
+  "name": "AQUA CITY ALMATY",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T09:41:54+00:00",
+  "instagram": "aqua_city_jurek_tau",
+  "source": "https://2gis.kz/almaty/firm/70000001083288150"
+ },
  "almaty:aqua deluxe": {
   "name": "Aqua Deluxe",
   "city": "almaty",
@@ -70199,7 +70208,7 @@
   "instagram": "lanzhou_astana",
   "website": "http://lanzhou.kz/",
   "source": "https://2gis.kz/astana/firm/70000001087702459",
-  "avatar_checked_at": "2026-12-26T08:42:23+00:00",
+  "avatar_checked_at": "2027-01-02T09:41:54+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -70490,6 +70499,15 @@
   "checked_at": "2026-11-24T14:43:37+00:00",
   "instagram": "lord.astana",
   "source": "https://2gis.kz/astana/firm/70000001115284807"
+ },
+ "astana:lord_loft": {
+  "name": "Lord_Loft",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T09:41:54+00:00",
+  "instagram": "lordloft_restoran",
+  "source": "https://2gis.kz/astana/firm/70000001066403686"
  },
  "astana:lou lou kz": {
   "name": "Lou Lou KZ",
@@ -118696,6 +118714,15 @@
    "website"
   ]
  },
+ "pavlodar:joy factory": {
+  "name": "JOY FACTORY",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T09:41:54+00:00",
+  "instagram": "joy_factory.pvl",
+  "source": "https://2gis.kz/pavlodar/firm/70000001120228812"
+ },
  "pavlodar:k&k gmbh": {
   "name": "K&K GmbH",
   "city": "pavlodar",
@@ -122632,6 +122659,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-10-31T12:44:38+00:00"
+ },
+ "pavlodar:шахман": {
+  "name": "шахман",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-02T09:41:54+00:00"
  },
  "pavlodar:школа лицей 8 для одаренных детей": {
   "name": "Школа-лицей № 8 для одаренных детей",
@@ -127113,6 +127147,15 @@
   "v": 3,
   "checked_at": "2026-11-11T11:45:06+00:00"
  },
+ "semey:torlet": {
+  "name": "TORLET",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T09:41:54+00:00",
+  "instagram": "torlet_semey",
+  "source": "https://2gis.kz/semej/firm/70000001051860023"
+ },
  "semey:torty mika": {
   "name": "TORTY MIKA",
   "city": "semey",
@@ -127468,6 +127511,15 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "semey:банка бар": {
+  "name": "Банка Бар",
+  "city": "semey",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T09:41:54+00:00",
+  "instagram": "banka_bar_semey",
+  "source": "https://2gis.kz/semej/firm/70000001079960860"
  },
  "semey:береке": {
   "name": "Береке",
@@ -139020,6 +139072,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-16T18:44:06+00:00"
+ },
+ "taraz:дабарова": {
+  "name": "ИП Дабарова",
+  "city": "taraz",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-02T09:41:54+00:00"
  },
  "taraz:даниял даму оптовый торговый центр": {
   "name": "Даниял-Даму, оптовый торговый центр",

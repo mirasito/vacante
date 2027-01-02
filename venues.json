@@ -7689,6 +7689,13 @@
   "v": 3,
   "checked_at": "2026-12-10T19:44:34+00:00"
  },
+ "aktobe:west telecom service": {
+  "name": "West Telecom Service",
+  "city": "aktobe",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-02T17:42:56+00:00"
+ },
  "aktobe:westlinedoors": {
   "name": "WestLineDoors",
   "city": "aktobe",
@@ -22265,7 +22272,7 @@
   "instagram": "hellagood_taxi",
   "website": "https://hellagood.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001043707108",
-  "avatar_checked_at": "2026-12-26T16:42:44+00:00",
+  "avatar_checked_at": "2027-01-02T17:42:56+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -42263,7 +42270,7 @@
   "instagram": "spaplatinum_corona",
   "website": "http://new.platinum-corona.kz/",
   "source": "https://2gis.kz/almaty/firm/70000001110581207",
-  "avatar_checked_at": "2026-12-26T16:42:44+00:00",
+  "avatar_checked_at": "2027-01-02T17:42:56+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -43486,6 +43493,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-17T04:42:18+00:00"
+ },
+ "almaty:гамма принт": {
+  "name": "Гамма-принт",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-02T17:42:56+00:00"
  },
  "almaty:гап 1": {
   "name": "ГАП-1",
@@ -76899,7 +76913,7 @@
   "instagram": "teploheat_too",
   "website": "http://teploheat.kz/",
   "source": "https://2gis.kz/astana/firm/70000001054305561",
-  "avatar_checked_at": "2026-12-26T16:42:44+00:00",
+  "avatar_checked_at": "2027-01-02T17:42:56+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -122187,6 +122201,13 @@
   "v": 3,
   "checked_at": "2026-12-23T10:43:14+00:00"
  },
+ "pavlodar:ск новый мир": {
+  "name": "СК Новый Мир",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-02T17:42:56+00:00"
+ },
  "pavlodar:слп инвестмент": {
   "name": "СЛП Инвестмент",
   "city": "pavlodar",
@@ -122858,7 +122879,7 @@
   "instagram": "lyceum.8",
   "website": "http://www.lizey8.edu.kz/",
   "source": "https://2gis.kz/pavlodar/firm/70000001018651556",
-  "avatar_checked_at": "2026-12-26T16:42:44+00:00",
+  "avatar_checked_at": "2027-01-02T17:42:56+00:00",
   "avatar_tried": [
    "website"
   ]
@@ -131031,6 +131052,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-12-08T08:44:49+00:00"
+ },
+ "shymkent:euphoria": {
+  "name": "Euphoria",
+  "city": "shymkent",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T17:42:56+00:00",
+  "instagram": "euphoria_hamam_spa",
+  "source": "https://2gis.kz/shymkent/firm/70000001061119766"
  },
  "shymkent:eurasia group kazakhstan": {
   "name": "Eurasia Group Kazakhstan",

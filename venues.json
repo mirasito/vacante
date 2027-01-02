@@ -76310,6 +76310,15 @@
    "website"
   ]
  },
+ "astana:suitgarment": {
+  "name": "Suitgarment",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T12:42:32+00:00",
+  "instagram": "suitgarment_kz",
+  "source": "https://2gis.kz/astana/firm/70000001115919651"
+ },
  "astana:sulpak": {
   "name": "Sulpak",
   "city": "astana",
@@ -77155,6 +77164,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-01T23:43:36+00:00"
+ },
+ "astana:togyz enlik": {
+  "name": "Togyz Enlik",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-02T12:42:32+00:00"
  },
  "astana:tolar mebel": {
   "name": "TOLAR.MEBEL",
@@ -84301,6 +84317,20 @@
   "v": 3,
   "checked_at": "2026-11-03T11:44:54+00:00"
  },
+ "astana:инженерная компания нобель": {
+  "name": "Инженерная Компания Нобель",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T12:42:32+00:00",
+  "instagram": "iknobel.kz",
+  "website": "https://www.iknobel.kz/",
+  "source": "https://www.iknobel.kz",
+  "avatar_checked_at": "2027-01-02T12:42:32+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "astana:инжинерные сети казахстан": {
   "name": "Инжинерные Сети Казахстан",
   "city": "astana",
@@ -90452,6 +90482,15 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-06T01:44:25+00:00"
+ },
+ "astana:семейная баня на дровах рахман булагы": {
+  "name": "Семейная баня на дровах Рахман булагы",
+  "city": "astana",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T12:42:32+00:00",
+  "instagram": "rakhman_bulagy.kz",
+  "source": "https://2gis.kz/astana/firm/70000001051280737"
  },
  "astana:семейное кафе izmir": {
   "name": "семейное кафе IZMIR",
@@ -98824,6 +98863,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-07T00:44:13+00:00"
+ },
+ "atyrau:итальянской": {
+  "name": "Итальянской",
+  "city": "atyrau",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-02T12:42:32+00:00"
  },
  "atyrau:казах кенсе": {
   "name": "Казах Кенсе",
@@ -120767,6 +120813,13 @@
   "instagram": "krendel_coffee_pvl",
   "source": "https://2gis.kz/pavlodar/firm/70000001050835447"
  },
+ "pavlodar:крк транс": {
+  "name": "КРК-Транс",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-02T12:42:32+00:00"
+ },
  "pavlodar:кровельный центр": {
   "name": "Кровельный центр",
   "city": "pavlodar",
@@ -135373,6 +135426,13 @@
   "v": 3,
   "checked_at": "2026-11-07T11:45:05+00:00"
  },
+ "shymkent:кузьмин и а": {
+  "name": "Кузьмин И.А.",
+  "city": "shymkent",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-02T12:42:32+00:00"
+ },
  "shymkent:курбеева виктория ивановна": {
   "name": "КУРБЕЕВА ВИКТОРИЯ ИВАНОВНА",
   "city": "shymkent",
@@ -138533,6 +138593,15 @@
    "website"
   ]
  },
+ "taraz:logo_natizhe": {
+  "name": "Logo_Natizhe",
+  "city": "taraz",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T12:42:32+00:00",
+  "instagram": "logo_natizhe",
+  "source": "https://2gis.kz/taraz/firm/70000001117783087"
+ },
  "taraz:lpp kazakhstan лпп казахстан": {
   "name": "LPP Kazakhstan (ЛПП Казахстан)",
   "city": "taraz",
@@ -141354,6 +141423,15 @@
   "checked_at": "2026-11-05T13:44:20+00:00",
   "instagram": "brew.uralsk",
   "source": "https://2gis.kz/uralsk/firm/70000001100733016"
+ },
+ "uralsk:buqet": {
+  "name": "BUQET",
+  "city": "uralsk",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T12:42:32+00:00",
+  "instagram": "buqet.kz",
+  "source": "https://2gis.kz/uralsk/firm/70000001089266307"
  },
  "uralsk:burger hub": {
   "name": "BURGER HUB",

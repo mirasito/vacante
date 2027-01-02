@@ -42903,6 +42903,13 @@
   "v": 3,
   "checked_at": "2026-12-15T10:44:00+00:00"
  },
+ "almaty:вавилон": {
+  "name": "ВАВИЛОН",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-02T13:42:12+00:00"
+ },
  "almaty:вадим": {
   "name": "Вадим",
   "city": "almaty",
@@ -122833,6 +122840,13 @@
   "v": 3,
   "checked_at": "2026-12-01T14:43:35+00:00"
  },
+ "pavlodar:этажи пв": {
+  "name": "ИП Этажи ПВ",
+  "city": "pavlodar",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-02T13:42:12+00:00"
+ },
  "pavlodar:юсифов арис гусейн оглы": {
   "name": "ИП ЮСИФОВ АРИС ГУСЕЙН ОГЛЫ",
   "city": "pavlodar",
@@ -123184,7 +123198,7 @@
   "instagram": "centrpetro.kz",
   "website": "http://centrpetro.kz/",
   "source": "https://2gis.kz/petropavlovsk/firm/70000001040619473",
-  "avatar_checked_at": "2026-12-26T12:42:40+00:00",
+  "avatar_checked_at": "2027-01-02T13:42:12+00:00",
   "avatar_tried": [
    "website"
   ]

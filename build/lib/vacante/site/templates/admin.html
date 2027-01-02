@@ -1,0 +1,1790 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Админка vacante.kz</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
+<style>
+:root {
+  --ink: #1d1d1f; --quiet: #6b6b70; --line: #e4e4e7; --bg: #ffffff; --soft: #f5f5f7;
+  --accent: #0a8ff0; --pill: #e3f1fd; --ok: #1f8a4c; --ok-bg: #e2f4ea; --dup: #8a6d1f; --dup-bg: #f7efd8;
+  --bad: #b3261e; --bad-bg: #fbe6e4;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #f2f2f3; --quiet: #a1a1a8; --line: #2c2c30; --bg: #0f0f10; --soft: #1a1a1d; --pill: #12304a;
+    --ok: #6fd39a; --ok-bg: #143322; --dup: #e2c56f; --dup-bg: #332a12; --bad: #f28b82; --bad-bg: #3a1a18; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 16px; }
+h1 { margin: 0; font-size: 24px; letter-spacing: -0.3px; }
+h2 { font-size: 19px; margin: 32px 0 10px; }
+.quiet { color: var(--quiet); font-size: 13px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.tile { background: var(--soft); border-radius: 12px; padding: 12px 14px; }
+.tile b { display: block; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tile span { color: var(--quiet); font-size: 13px; }
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; color: var(--quiet); font-weight: 600; white-space: nowrap; background: var(--soft); }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--ink); }
+td.n, th.n { text-align: right; white-space: nowrap; }
+td.nowrap { white-space: nowrap; }
+.row-link { cursor: pointer; }
+.row-link:hover td { background: var(--soft); }
+.err { color: var(--bad); font-weight: 600; }
+.badge { display: inline-block; border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.badge.accepted { color: var(--ok); background: var(--ok-bg); }
+.badge.duplicate { color: var(--dup); background: var(--dup-bg); }
+.badge.rejected, .badge.gone { color: var(--bad); background: var(--bad-bg); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.filters select, .filters input, .seg button { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+.filters input { min-width: 200px; flex: 1; }
+.filters select { max-width: 100%; text-overflow: ellipsis; }
+.seg { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.seg button { cursor: pointer; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.list li:last-child { border-bottom: 0; }
+.list .num { font-variant-numeric: tabular-nums; color: var(--quiet); white-space: nowrap; }
+.list li.click { cursor: pointer; }
+.list li.click:hover { color: var(--accent); }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.card h3 { margin: 0 0 4px; font-size: 16px; }
+.snippet { color: var(--quiet); font-size: 13px; }
+.more { margin-top: 10px; font: inherit; font-weight: 600; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+.more[hidden] { display: none; }
+#loading { padding: 40px 0; color: var(--quiet); }
+#login { max-width: 360px; display: grid; gap: 12px; padding: 24px 0; }
+#login[hidden] { display: none; }
+#login input[type="password"] { font: inherit; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+#login input[type="password"]:focus { outline: none; border-color: var(--accent); }
+#login label { display: flex; align-items: center; gap: 8px; }
+#login button { font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+#login button:disabled { opacity: 0.6; cursor: default; }
+#logout { font: inherit; font-size: 13px; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; margin-left: auto; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; }
+.tabs button { flex: none; }
+.tabs button { font: inherit; font-weight: 600; color: var(--quiet); background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; cursor: pointer; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.links a { margin-right: 8px; white-space: nowrap; }
+.crm-status { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; padding: 3px 6px; }
+.crm-note { font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; padding: 3px 6px; width: 100%; min-width: 140px; margin-top: 4px; }
+.pill-direct { color: var(--ok); background: var(--ok-bg); }
+.emp-row { cursor: pointer; }
+.emp-row:hover td, .emp-row:focus td { background: var(--line); }
+.emp-ava { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--line); display: inline-grid; place-items: center; font-weight: 700; color: var(--quiet); vertical-align: middle; margin-right: 8px; flex: none; }
+.emp-name { display: flex; align-items: center; }
+#emp-card[hidden], #sk-card[hidden] { display: none; }
+#chat-card[hidden], #bot-card[hidden] { display: none; }
+#chat-card, #bot-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 12px 0 20px; }
+#chat-card .head, #bot-card .head { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.msgs { display: flex; flex-direction: column; gap: 6px; max-height: 70vh; overflow-y: auto; padding: 4px 0; margin-top: 12px; }
+.msg { max-width: min(80%, 560px); padding: 8px 12px; border-radius: 14px; background: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.out { align-self: flex-end; background: var(--pill); }
+.msg .meta { display: block; font-size: 12px; color: var(--quiet); margin-top: 2px; }
+.msg.gone { opacity: .65; font-style: italic; }
+.wait { color: var(--bad); font-weight: 600; white-space: nowrap; }
+#sk-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 12px 0 20px; }
+#sk-card .head { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+#sk-card .media img, #sk-card .media video { width: 140px; height: 140px; object-fit: cover; border-radius: 12px; display: block; }
+#sk-card .media video { border-radius: 50%; }
+#sk-card dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 12px 0; }
+#sk-card dt { color: var(--quiet); }
+#sk-card dd { margin: 0; }
+#sk tbody tr { cursor: pointer; }
+#emp-card { border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 12px 0 20px; }
+#emp-card .head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#emp-card .head h3 { margin: 0; font-size: 20px; }
+#emp-card .close { margin-left: auto; }
+.venue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+.venue { border: 1px solid var(--line); border-radius: 12px; padding: 12px; min-width: 0; }
+.venue h4 { margin: 0; font-size: 15px; }
+.venue ul { list-style: none; padding: 0; margin: 8px 0 0; font-size: 13.5px; }
+.venue li { padding: 4px 0; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; gap: 8px; }
+.venue li span:last-child { color: var(--quiet); white-space: nowrap; }
+.venue details { margin-top: 6px; font-size: 13.5px; }
+.emp-ava.big { width: 56px; height: 56px; font-size: 22px; }
+#emp-card h4 { margin: 18px 0 8px; font-size: 15px; }
+#emp-card .about { margin: 10px 0 0; font-size: 14px; white-space: pre-line; }
+.emp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 24px; }
+.work { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; align-items: end; margin: 8px 0; }
+.work .wide { grid-column: 1 / -1; }
+.fld { display: grid; gap: 2px; font-size: 12px; color: var(--quiet); min-width: 0; }
+.fld input, .fld select, .fld textarea, .act-form input, .act-form select, .vmove input, #emp-merge input { font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 8px; padding: 5px 8px; min-width: 0; width: 100%; box-sizing: border-box; }
+.act { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; white-space: nowrap; }
+.act.ok { color: #fff; background: var(--accent); border-color: var(--accent); }
+.act:hover { border-color: var(--accent); }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.venue.pending { border-color: var(--dup); background: var(--dup-bg); }
+.review { margin-top: 8px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 8px; }
+.photos figure { margin: 0; position: relative; }
+.photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; }
+.photos .x { position: absolute; top: 2px; right: 2px; border: 0; border-radius: 50%; width: 20px; height: 20px; line-height: 18px; padding: 0; background: rgba(0,0,0,.6); color: #fff; cursor: pointer; }
+.vform, .vmove { margin-top: 8px; display: grid; gap: 6px; }
+.pick { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; font-size: 13px; }
+.plain { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+.plain li { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.venues-head { display: flex; align-items: center; gap: 12px; }
+.venues-head h4 { margin-right: auto !important; }
+.act-form { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.act-form select { width: auto; }
+.act-form input { flex: 1 1 220px; width: auto; }
+.vform[hidden], .vmove[hidden], .work[hidden] { display: none; }
+#emp-card details > summary { cursor: pointer; font-weight: 600; margin-top: 10px; }
+@media (max-width: 640px) {
+  .wrap { padding: 12px; }
+  .tile b { font-size: 22px; }
+  .filters input { min-width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" data-root="{{ root }}">
+<header>
+  <h1>Админка vacante.kz</h1>
+  <span class="quiet" id="updated"></span>
+  <button type="button" id="logout" hidden>Выйти</button>
+</header>
+<p id="loading">Загружаю данные…</p>
+<form id="login" hidden>
+  <input type="text" name="username" value="admin" autocomplete="username" hidden>
+  <input type="password" id="password" autocomplete="current-password" placeholder="Пароль" aria-label="Пароль" required>
+  <label class="quiet"><input type="checkbox" id="remember"> Запомнить на этом устройстве</label>
+  <button type="submit">Войти</button>
+  <p class="err" id="login-error" hidden>Неверный пароль</p>
+</form>
+<div id="app" hidden>
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="stats" aria-selected="true">Сбор и посты</button>
+    <button type="button" role="tab" data-tab="funnel" aria-selected="false">Воронка</button>
+    <button type="button" role="tab" data-tab="sk" aria-selected="false">Соискатели</button>
+    <button type="button" role="tab" data-tab="chats" aria-selected="false">Чаты</button>
+    <button type="button" role="tab" data-tab="bot" aria-selected="false">Переписка бота</button>
+    <button type="button" role="tab" data-tab="emp" aria-selected="false">Работодатели</button>
+    <button type="button" role="tab" data-tab="crm" aria-selected="false">CRM заведений</button>
+    <button type="button" role="tab" data-tab="jobs" aria-selected="false">Работодатели в боте</button>
+    <button type="button" role="tab" data-tab="reports" aria-selected="false">Жалобы<span id="reports-badge"></span></button>
+    <button type="button" role="tab" data-tab="survey" aria-selected="false">Опрос</button>
+    <button type="button" role="tab" data-tab="logins" aria-selected="false">Входы</button>
+  </nav>
+  <div id="tab-stats">
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Источники</h2>
+  <p class="quiet">Посты за последние две недели. Нажмите на канал, чтобы увидеть его посты ниже. «Принято»: стали карточкой на сайте, «Дубли»: та же вакансия уже была из другого поста.</p>
+  <div class="scroll"><table id="sources">
+    <thead><tr>
+      <th data-sort="name">Канал</th><th data-sort="city">Город</th>
+      <th class="n" data-sort="posts">Постов</th><th class="n" data-sort="accepted">Принято</th>
+      <th class="n" data-sort="duplicate">Дубли</th><th class="n" data-sort="rejected">Отброшено</th>
+      <th class="n" data-sort="rate">% принятых</th><th class="n" data-sort="on_site">На сайте</th>
+      <th data-sort="last_post_at">Последний пост</th><th data-sort="checked_at">Проверен</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table></div>
+
+  <div class="cols">
+    <section>
+      <h2>Почему отброшены</h2>
+      <ul class="list" id="reasons"></ul>
+    </section>
+    <section>
+      <h2>На сайте по городам</h2>
+      <ul class="list" id="by-city"></ul>
+    </section>
+    <section>
+      <h2>По сферам</h2>
+      <ul class="list" id="by-category"></ul>
+    </section>
+  </div>
+
+  <h2 id="posts-title">Посты</h2>
+  <div class="filters">
+    <div class="seg" id="status">
+      <button type="button" data-v="" aria-pressed="true">Все</button>
+      <button type="button" data-v="accepted" aria-pressed="false">Приняты</button>
+      <button type="button" data-v="duplicate" aria-pressed="false">Дубли</button>
+      <button type="button" data-v="rejected" aria-pressed="false">Отброшены</button>
+    </div>
+    <select id="channel" aria-label="Канал"><option value="">Все каналы</option></select>
+    <select id="reason" aria-label="Причина"><option value="">Любая причина</option></select>
+    <input id="q" type="search" placeholder="Поиск по должности и тексту" aria-label="Поиск">
+  </div>
+  <p class="quiet" id="posts-count"></p>
+  <div class="scroll"><table id="posts">
+    <thead><tr><th>Когда</th><th>Канал</th><th>Решение</th><th>Пост</th><th>Ссылки</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <button type="button" class="more" id="more" hidden>Показать ещё</button>
+
+  <h2>Автопостинг в свои каналы</h2>
+  <div class="cols" id="autopost"></div>
+
+  <h2>Бот @vacantekz_bot</h2>
+  <div id="bot"></div>
+  </div>
+
+  <div id="tab-crm" hidden>
+  <p class="quiet">Заведения из вакансий на сайте и их публичные каналы, которые нашёл агент «Заведения»: сайт, Instagram, Telegram, а также поиск в 2ГИС, где есть телефон заведения. Пишите от себя и по одному: массовая рассылка без согласия — это спам. Статус и заметки сохраняются на сервере и видны на всех ваших устройствах, дата последнего контакта ставится при смене статуса.</p>
+  <p class="err" id="crm-offline" hidden></p>
+  <div class="filters">
+    <div class="seg" id="crm-has">
+      <button type="button" data-v="" aria-pressed="true">Все</button>
+      <button type="button" data-v="links" aria-pressed="false">Есть сайт или соцсети</button>
+      <button type="button" data-v="todo" aria-pressed="false">Ещё не писал</button>
+    </div>
+    <select id="crm-city" aria-label="Город"><option value="">Все города</option></select>
+    <input id="crm-q" type="search" placeholder="Поиск по названию и должностям" aria-label="Поиск заведений">
+    <button type="button" class="more" id="crm-csv" style="margin:0">Скачать CSV</button>
+  </div>
+  <p class="quiet" id="crm-count"></p>
+  <div class="scroll"><table id="crm">
+    <thead><tr><th>Заведение</th><th>Город</th><th class="n">Вакансий</th><th>Последняя</th><th>Кого ищут</th><th>Каналы</th><th>Статус, контакт</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <button type="button" class="more" id="crm-more" hidden>Показать ещё</button>
+  </div>
+
+  <div id="tab-funnel" hidden>
+  <p class="quiet">Путь соискателя по источникам: открыл приложение → начал анкету → создал профиль (или отказался от анкеты и откликнулся без профиля, коротким текстом без ссылки) → отправил отклик → отправил со ссылкой на профиль → работодатель открыл ссылку («дошёл») → работодатель ответил. Источник — метка из ссылки запуска: <b>tg</b> — свои каналы, остальные — метки рекламы и видео, «—» — без метки. Открытия, начатые анкеты и отклики без профиля считаются обезличенно, по одному на человека в день. «Открыли» в итоге за период — люди, а не сумма дней: приложение само помнит на телефоне день прошлого открытия и сообщает серверу только, сколько дней прошло, поэтому тот, кто открывал приложение несколько дней подряд, считается один раз (сумма по дням — ниже серым). Человек — это телефон: с другого устройства или после очистки данных Telegram он посчитается заново. Начатые анкеты и отклики без профиля за период по-прежнему складываются по дням. Под числом — доля от предыдущего шага; если шаг больше предыдущего (откликаются и те, кто создал профиль раньше, и по нескольку раз), долю не пишем.</p>
+  <p class="quiet" id="funnel-returns" hidden></p>
+  <p class="err" id="funnel-error" hidden></p>
+  <div class="filters">
+    <div class="seg" id="funnel-days">
+      <button type="button" data-v="7" aria-pressed="true">7 дней</button>
+      <button type="button" data-v="30" aria-pressed="false">30 дней</button>
+    </div>
+  </div>
+  <div class="scroll"><table id="funnel">
+    <thead><tr><th>Источник</th><th class="num">Открыли</th><th class="num">Начали анкету</th><th class="num">Создали профиль</th><th class="num">Отклик без профиля</th><th class="num">Отправили отклик</th><th class="num">Со ссылкой</th><th class="num">Дошёл</th><th class="num">Ответили</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <h2>Полная анкета по шагам</h2>
+  <p class="quiet">Экраны анкеты из вкладки «Профиль» по порядку: сколько человек дошло до экрана, сколько прошло его дальше и сколько бросило анкету на нём (дошли, но не прошли; доля — от дошедших). Считаются и новые анкеты, и правка профиля, созданного короткой анкетой перед откликом (в правке экрана согласия нет); сама короткая анкета сюда не входит. Обезличенно, по одному на человека в день, все источники вместе. Шаг с домом обязательный и выделен.</p>
+  <div class="scroll"><table id="funnel-form">
+    <thead><tr><th>Шаг</th><th class="num">Дошли</th><th class="num">Прошли</th><th class="num">Бросили на шаге</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <h2>По дням</h2>
+  <div class="scroll"><table id="funnel-daily">
+    <thead><tr><th>День</th><th>Источник</th><th class="num">Открыли</th><th class="num">Начали анкету</th><th class="num">Создали профиль</th><th class="num">Отклик без профиля</th><th class="num">Отправили отклик</th><th class="num">Со ссылкой</th><th class="num">Дошёл</th><th class="num">Ответили</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <h2>Прямые кнопки связи</h2>
+  <p class="quiet">Нажатия на «WhatsApp», «Позвонить» и «Telegram» на сайте (web), под постами в каналах (tg) и в подборках бота (bot). «Не нашли контакт» — человек ушёл на исходный пост: номера в посте не оказалось или пост удалён. «Разместить вакансию» — работодатель на странице профиля кандидата (page) нажал кнопку размещения. «Роботы» — посетитель за день открыл кнопки больше чем у 15 разных вакансий: так обходит сайт программа под видом браузера, номер ей не отдаём. Считаются нажатия, а не люди.</p>
+  <div class="scroll"><table id="funnel-clicks">
+    <thead><tr><th>День</th><th>Откуда</th><th class="num">WhatsApp</th><th class="num">Позвонить</th><th class="num">Telegram</th><th class="num">Не нашли контакт</th><th class="num">Разместить вакансию</th><th class="num">Роботы</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  </div>
+
+  <div id="tab-sk" hidden>
+  <p class="quiet">Все, кто заполнил профиль в приложении: анкета, телефон, фото, кружок и отклики. Данные берутся прямо с сервера api.vacante.kz в Казахстане при открытии вкладки и на GitHub не хранятся; точка дома сюда не попадает. Нажмите на строку, чтобы открыть профиль. Открытие здесь человеку не приходит, в отличие от ссылки p.vacante.kz. «В базе» — человек разрешил показывать профиль работодателям базы. «Короткая анкета» — человек заполнил профиль при первом отклике: только город, телефон и профессии; опыт, график, места работы и навыки он добавляет потом сам в приложении.</p>
+  <p class="err" id="sk-error" hidden></p>
+  <div class="filters">
+    <div class="seg" id="sk-has">
+      <button type="button" data-v="" aria-pressed="true">Все</button>
+      <button type="button" data-v="sent" aria-pressed="false">С откликами</button>
+      <button type="button" data-v="full" aria-pressed="false">Полная анкета</button>
+      <button type="button" data-v="phone" aria-pressed="false">Есть телефон</button>
+      <button type="button" data-v="video" aria-pressed="false">Есть кружок</button>
+      <button type="button" data-v="looking" aria-pressed="false">Ищут сейчас</button>
+      <button type="button" data-v="base" aria-pressed="false">В базе</button>
+    </div>
+    <select id="sk-city" aria-label="Город"><option value="">Все города</option></select>
+    <input id="sk-q" type="search" placeholder="Имя, профессия или телефон" aria-label="Поиск соискателя">
+  </div>
+  <p class="quiet" id="sk-count">Загружаю…</p>
+  <section id="sk-card" hidden aria-live="polite"></section>
+  <div class="scroll"><table id="sk">
+    <thead><tr><th>Профиль создан</th><th>Имя</th><th>Город</th><th>Профессии</th><th>Телефон</th><th>Опыт, график</th><th class="n">Откликов</th><th>Кружок, фото</th><th>Заходил</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  </div>
+
+  <div id="tab-chats" hidden>
+  <p class="quiet">Личные чаты аккаунта @manager_vacante: бот @vacantekz_bot подключён к нему через Telegram Business → Чат-боты и сохраняет каждое сообщение. Хранятся только на сервере api.vacante.kz в Казахстане, сюда грузятся при открытии вкладки. На частые вопросы (цены, как разместить, ищу работу, оплата, жалоба) бот отвечает сразу, остальные раз в час смотрит ассистент. «Ждёт ответа»: последнее сообщение собеседника пока без ответа. Удалённые в Telegram сообщения остаются без текста.</p>
+  <p class="err" id="chats-error" hidden></p>
+  <p id="chats-conn" class="quiet"></p>
+  <div class="filters">
+    <div class="seg" id="chats-has">
+      <button type="button" data-v="" aria-pressed="true">Все</button>
+      <button type="button" data-v="waiting" aria-pressed="false">Ждут ответа</button>
+    </div>
+    <input id="chats-q" type="search" placeholder="Имя, @username или текст" aria-label="Поиск чата">
+  </div>
+  <p class="quiet" id="chats-count">Загружаю…</p>
+  <section id="chat-card" hidden aria-live="polite"></section>
+  <div class="scroll"><table id="chats">
+    <thead><tr><th>Последнее</th><th>Собеседник</th><th>Последнее сообщение</th><th class="n">Сообщений</th><th>Статус</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  </div>
+
+  <div id="tab-bot" hidden>
+  <p class="quiet">Переписка бота @vacantekz_bot с работодателями: что человек написал или нажал и что ответил бот. Пишется с 2 декабря 2026 года и только у тех, у кого есть вакансия в боте (модераторов не пишем). Хранится только на сервере api.vacante.kz в Казахстане, сюда грузится при открытии вкладки. Если работодатель пишет боту своими словами, бот пересылает сообщение в @manager_vacante: ответьте там на него (Ответить), и ответ придёт работодателю от бота. Ответить можно и здесь, в карточке. «Ждёт ответа»: написал своими словами, ответа менеджера пока нет.</p>
+  <p class="err" id="bot-error" hidden></p>
+  <p id="bot-conn" class="quiet"></p>
+  <div class="filters">
+    <div class="seg" id="bot-has">
+      <button type="button" data-v="" aria-pressed="true">Все</button>
+      <button type="button" data-v="waiting" aria-pressed="false">Ждут ответа</button>
+      <button type="button" data-v="payment" aria-pressed="false">Ждут оплаты</button>
+      <button type="button" data-v="draft" aria-pressed="false">Не дописали</button>
+    </div>
+    <input id="bot-q" type="search" placeholder="Имя, @username, № вакансии или текст" aria-label="Поиск переписки">
+  </div>
+  <p class="quiet" id="bot-count">Загружаю…</p>
+  <section id="bot-card" hidden aria-live="polite"></section>
+  <div class="scroll"><table id="botchats">
+    <thead><tr><th>Последнее</th><th>Работодатель</th><th>Вакансии</th><th>Последнее сообщение</th><th class="n">Сообщений</th><th>Статус</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  </div>
+
+  <div id="tab-emp" hidden>
+  <p class="quiet">Карточки работодателей: внутри каждой его заведения по городам с адресом, ссылками, телефонами и Telegram из постов его вакансий и ссылками на его объявления OLX, фото и вакансиями, которые сейчас на сайте, и архивом снятых. Сбор обновляет данные каждый час, ручные правки он не трогает. В карточке: статус и следующий шаг, история, профили работодателя в боте (/company), оплаты, склейка дублей. Отметка «с профиля кандидата»: работодатель нажал «разместить вакансию» на странице профиля соискателя и разместил вакансию в боте. Хранится только на сервере api.vacante.kz.</p>
+  <p class="err" id="emp-error" hidden></p>
+  <div class="filters">
+    <div class="seg" id="emp-has">
+      <button type="button" data-v="" aria-pressed="true">Все</button>
+      <button type="button" data-v="active" aria-pressed="false">С вакансиями сейчас</button>
+      <button type="button" data-v="many" aria-pressed="false">Несколько заведений</button>
+      <button type="button" data-v="links" aria-pressed="false">Есть сайт или соцсети</button>
+      <button type="button" data-v="contacts" aria-pressed="false">Есть телефон или Telegram</button>
+      <button type="button" data-v="profile" aria-pressed="false">Пришли с профиля кандидата</button>
+      <button type="button" data-v="todo" aria-pressed="false">Заявки и проверки<span id="emp-todo-n"></span></button>
+      <button type="button" data-v="next" aria-pressed="false">Шаг на сегодня</button>
+      <button type="button" data-v="paid" aria-pressed="false">В боте и платили</button>
+    </div>
+    <select id="emp-status" aria-label="Статус"><option value="">Все статусы</option></select>
+    <select id="emp-city" aria-label="Город"><option value="">Все города</option></select>
+    <input id="emp-q" type="search" placeholder="Поиск работодателя" aria-label="Поиск работодателя">
+  </div>
+  <p class="quiet" id="emp-count">Загружаю…</p>
+  <section id="emp-card" hidden aria-live="polite"></section>
+  <div class="scroll"><table id="emp">
+    <thead><tr><th>Работодатель</th><th>Статус</th><th>Города</th><th class="n">Заведений</th><th class="n">Вакансий сейчас</th><th class="n">Всего</th><th>Последняя</th><th>Источники</th><th class="n">Оплачено</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <button type="button" class="more" id="emp-more" hidden>Показать ещё</button>
+  </div>
+
+  <div id="tab-logins" hidden>
+  <p class="quiet">Попытки войти в админку на сервере api.vacante.kz за 30 дней: каждый неверный пароль и первый верный вход с адреса за шесть часов. После 10 неверных попыток за 15 минут адрес блокируется до конца этих 15 минут. Время — по Казахстану.</p>
+  <p class="err" id="logins-error" hidden></p>
+  <p id="logins-summary"></p>
+  <div class="scroll"><table id="logins-table"><thead><tr><th>Когда</th><th>Итог</th><th>Адрес</th><th>Браузер</th><th>Что открывали</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div id="tab-reports" hidden>
+  <p class="quiet">Жалобы соискателей на вакансии из приложения (кнопка «Пожаловаться» в карточке вакансии). Каждая сразу приходит модераторам в бот, а здесь хранится 180 дней. «Модераторам» — скольким модераторам бот её отправил. «От кого» открывает чат с человеком в Telegram. Время — по Казахстану.</p>
+  <p class="err" id="reports-error" hidden></p>
+  <p id="reports-summary"></p>
+  <div class="scroll"><table id="reports-table">
+    <thead><tr><th>Когда</th><th>Повод</th><th>Вакансия</th><th>Что написал</th><th>От кого</th><th class="n">Модераторам</th><th>Статус</th></tr></thead>
+    <tbody><tr><td colspan="7" class="quiet">Загружаю…</td></tr></tbody>
+  </table></div>
+  </div>
+
+  <div id="tab-survey" hidden>
+  <p class="quiet">Опрос соискателей: в боте один вопрос на человека за волну, по тому, где он сейчас (профиль без откликов, отклики без приглашений, пригласили, вышел на работу). В приложении — карточка «Что помешало откликнуться?» после окна отклика, закрытого без отправки: там только числа, без людей. Ответы своими словами видны только здесь, без имён и номеров.</p>
+  <p class="err" id="survey-error" hidden></p>
+  <p id="survey-summary"></p>
+  <h2>Бот</h2>
+  <div id="survey-bot"><p class="quiet">Загружаю…</p></div>
+  <h2>Приложение: «Что помешало откликнуться?»</h2>
+  <div id="survey-app"></div>
+  <h2>Своими словами</h2>
+  <div class="scroll"><table id="survey-texts"><thead><tr><th>Когда</th><th>Вопрос</th><th>Ответ кнопкой</th><th>Что написал</th></tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div id="tab-jobs" hidden>
+  <p class="quiet">Все, кто размещал вакансии через @vacantekz_bot: имя и @username из Telegram, как в карточке модерации «От: …». Данные берутся прямо из бота при открытии вкладки и на GitHub не хранятся. Черновики: человек начал анкету, но не отправил.</p>
+  <p class="err" id="jobs-error" hidden></p>
+  <p id="jobs-summary"></p>
+  <div class="scroll"><table id="jobs">
+    <thead><tr><th class="n">№</th><th>Отправитель</th><th>Компания</th><th>Вакансия</th><th>Город</th><th>Создана</th><th>Статус</th><th class="n">Отклики</th><th>Оплата</th></tr></thead>
+    <tbody><tr><td colspan="9" class="quiet">Загружаю…</td></tr></tbody>
+  </table></div>
+  </div>
+</div>
+</div>
+{% raw %}
+<script>
+(function () {
+  const ROOT = document.querySelector(".wrap").dataset.root;
+  const STATUS = { accepted: "Принят", duplicate: "Дубль", rejected: "Отброшен", gone: "Пропал" };
+  const PAGE = 100;
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const num = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  const pct = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "—");
+  // Время Казахстана, UTC+5
+  function when(iso) {
+    if (!iso) return "—";
+    const d = new Date(new Date(iso).getTime() + 5 * 3600e3);
+    const p = (n) => String(n).padStart(2, "0");
+    return `${p(d.getUTCDate())}.${p(d.getUTCMonth() + 1)} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`;
+  }
+  function ago(iso, now) {
+    if (!iso) return "нет постов";
+    const h = Math.floor((now - new Date(iso)) / 3600e3);
+    if (h < 1) return "меньше часа назад";
+    if (h < 24) return `${h} ч назад`;
+    return `${Math.floor(h / 24)} дн назад`;
+  }
+
+  // Данные зашифрованы паролем владельца (vacante/site/admin.py, seal): AES-GCM, ключ из PBKDF2-SHA256
+  const SAVED = "vacante-admin-password";
+  const stores = () => [window.localStorage, window.sessionStorage];
+  function savedPassword() {
+    for (const s of stores()) { try { const p = s.getItem(SAVED); if (p) return p; } catch (e) { /* хранилище закрыто */ } }
+    return null;
+  }
+  function forget() { for (const s of stores()) { try { s.removeItem(SAVED); } catch (e) { /* хранилище закрыто */ } } }
+  function remember(password, always) {
+    forget();
+    try { (always ? localStorage : sessionStorage).setItem(SAVED, password); } catch (e) { /* без запоминания */ }
+  }
+  // base64 → байты. Uint8Array.from(atob(s), fn) на 7 МБ занимал ~2 с, встроенный fromBase64 — десятки мс
+  function bytes(s) {
+    if (Uint8Array.fromBase64) return Uint8Array.fromBase64(s);
+    const bin = atob(s), out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  // Ключ из пароля (PBKDF2, ~0,5 с) считаем один раз на соль: основной файл и CRM зашифрованы одним ключом
+  const keys = new Map();
+  function keyFor(box, password) {
+    const id = `${box.salt}:${box.iter}:${password}`;
+    if (!keys.has(id)) {
+      keys.set(id, (async () => {
+        const secret = new TextEncoder().encode(password.normalize("NFKC"));
+        const base = await crypto.subtle.importKey("raw", secret, "PBKDF2", false, ["deriveKey"]);
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: bytes(box.salt), iterations: box.iter, hash: "SHA-256" },
+          base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      })().catch((e) => { keys.delete(id); throw e; }));
+    }
+    return keys.get(id);
+  }
+  // Формат 2 (vacante/site/admin.py, seal): JSON сжат gzip до шифрования, распаковывает браузер
+  async function unseal(box, password) {
+    const key = await keyFor(box, password);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(box.iv) }, key, bytes(box.data));
+    const text = box.zip === "gzip"
+      ? await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+      : new TextDecoder().decode(plain);
+    return JSON.parse(text);
+  }
+  async function loadSealed(name) {
+    const r = await fetch(name, { cache: "no-store" });
+    if (r.status === 404) throw new Error("Пароль для админки ещё не задан: добавьте секрет ADMIN_PASSWORD в настройках репозитория.");
+    if (!r.ok) throw new Error("Не удалось загрузить данные: " + r.status);
+    return r.json();
+  }
+  let adminPassword = "";
+  function showData(data, password) {
+    adminPassword = password;
+    $("#login").hidden = true;
+    $("#logout").hidden = false;
+    render(data);
+  }
+  function askPassword(box) {
+    $("#loading").hidden = true;
+    const form = $("#login");
+    form.hidden = false;
+    $("#password").focus();
+    form.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const password = $("#password").value;
+      const button = form.querySelector("button");
+      button.disabled = true;
+      button.textContent = "Проверяю…";
+      $("#login-error").hidden = true;
+      try {
+        const data = await unseal(box, password);
+        remember(password, $("#remember").checked);
+        showData(data, password);
+      } catch (e) {
+        $("#login-error").hidden = false;
+        $("#password").select();
+      } finally {
+        button.disabled = false;
+        button.textContent = "Войти";
+      }
+    });
+  }
+  $("#logout").addEventListener("click", () => { forget(); location.reload(); });
+
+  loadSealed("sealed-main.json").then(async (box) => {
+    const saved = savedPassword();
+    if (saved) {
+      try { return showData(await unseal(box, saved), saved); } catch (e) { forget(); }  // пароль сменили
+    }
+    askPassword(box);
+  }).catch((e) => {
+    $("#loading").textContent = e.message;
+  });
+
+  // Вакансии, которые работодатели разместили через бота: по статусам и отклики
+  // Рассылка подборок за последние сутки: часовые запуски из update.yml (vacante/__main__.py, digest_runs)
+  function digestLine(runs) {
+    if (!runs || !runs.length) return `<p class="quiet">О рассылке подборок данных пока нет: они появятся после следующего часового обновления.</p>`;
+    const day = runs.filter((r) => Date.now() - new Date(r.at) < 86400000);
+    const sum = (k) => day.reduce((a, r) => a + (r[k] || 0), 0);
+    const last = runs[runs.length - 1];
+    return `<p class="quiet">Подборки за сутки: отправлено сообщений ${num(sum("sent"))}, ошибок ${num(sum("failed"))}, заблокировали бота ${num(sum("blocked"))}. Последний запуск ${when(last.at)}: новых вакансий ${num(last.new)}, сообщений ${num(last.sent)}.</p>`;
+  }
+  function jobsLine(jobs) {
+    if (!jobs) return "";
+    const n = (k) => num(jobs[k] || 0);
+    return `<p>Вакансии от работодателей: ждут оплаты ${n("payment")}, на проверке ${n("pending")}, опубликовано ${n("approved")}, ` +
+      `закрыто ${n("closed")}, отклонено ${n("rejected")}. Откликов: ${n("applications")}. ` +
+      (jobs.paid ? `<b>Оплат (размещение и «🔥 Срочно»): ${n("paid")} на ${n("revenue")} ₸.</b> ` : "") +
+      `<span class="quiet">Проверять в боте командой /admin.</span></p>` + shiftsLine(jobs.shifts);
+  }
+
+  // Смены (bot/src/shift.js): разместили → попросились → взяли → пришли, всего и за 7 дней
+  function shiftsLine(s) {
+    if (!s) return "";
+    const row = (label, r) => `<tr><td>${label}</td><td class="n">${num(r.posted)}</td><td class="n">${num(r.published)}</td>` +
+      `<td class="n">${num(r.asked)}</td><td class="n">${num(r.confirmed)}</td><td class="n">${num(r.cancelled)}</td>` +
+      `<td class="n">${num(r.came)}</td><td class="n">${num(r.missed)}</td>` +
+      `<td class="n">${r.came + r.missed ? Math.round((100 * r.came) / (r.came + r.missed)) + "%" : "—"}</td></tr>`;
+    return `<h3>Смены</h3>
+      <p class="quiet">Подписаны на смены и подработку: ${num(s.subscribers)}. Сейчас открыто смен: ${num(s.all.live)}.</p>
+      <div class="scroll"><table><thead><tr><th></th><th class="n">Разместили</th><th class="n">Опубликовали</th>
+      <th class="n">«Беру смену»</th><th class="n">Взяли</th><th class="n">Отменили</th><th class="n">Пришли</th>
+      <th class="n">Не пришли</th><th class="n">Явка</th></tr></thead>
+      <tbody>${row("За 7 дней", s.week)}${row("Всего", s.all)}</tbody></table></div>`;
+  }
+
+  function render(data) {
+    const now = new Date(data.generated_at);
+    $("#updated").textContent = "обновлено " + when(data.generated_at) + " по Астане, раз в час вместе со сбором";
+    const t = data.totals;
+    const subs = data.bot ? data.bot.subscribers.reduce((a, r) => a + r.active, 0) : null;
+    const tiles = [
+      [num(t.on_site), "вакансий на сайте"],
+      [num(t.new_24h), "новых за сутки"],
+      [num(t.posts), "постов проверено за 2 недели"],
+      [`${num(t.accepted)} <small class="quiet">${pct(t.accepted, t.posts)}</small>`, "принято"],
+      [num(t.duplicate), "дублей склеено"],
+      [num(t.rejected), "отброшено"],
+      [`${t.channels}`, `каналов${t.errors ? `, <span class="err">${t.errors} с ошибкой</span>` : ""}${t.silent ? `, ${t.silent} молчат 3+ дн` : ""}`],
+    ];
+    if (subs !== null) tiles.push([num(subs), "подписчиков бота"]);
+    tiles.push([num(t.direct || 0), "на сайте от работодателей"]);
+    if (t.shifts !== undefined) tiles.push([`${num(t.shifts)} <small class="quiet">${num(t.shift_slots || 0)} на день</small>`, "смен и подработки на сайте"]);
+    $("#tiles").innerHTML = tiles.map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("");
+
+    // Источники
+    const sources = data.sources.map((s) => ({ ...s, rate: s.posts ? s.accepted / s.posts : -1 }));
+    let sortKey = "accepted", sortDir = -1;
+    function drawSources() {
+      const rows = [...sources].sort((a, b) => {
+        const x = a[sortKey] ?? "", y = b[sortKey] ?? "";
+        return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
+      });
+      $("#sources tbody").innerHTML = rows.map((s) => `
+        <tr class="row-link" data-ch="${esc(s.name)}">
+          <td><a href="https://t.me/s/${esc(s.name)}" target="_blank" rel="noopener" title="Открыть канал">@${esc(s.name)}</a></td>
+          <td>${esc(s.city)}</td>
+          <td class="n">${s.posts}</td><td class="n">${s.accepted}</td><td class="n">${s.duplicate}</td><td class="n">${s.rejected}</td>
+          <td class="n">${pct(s.accepted, s.posts)}</td><td class="n">${s.on_site}</td>
+          <td class="nowrap">${ago(s.last_post_at, now)}</td>
+          <td class="nowrap">${s.error ? `<span class="err">ошибка: ${esc(s.error)}</span>` : when(s.checked_at)}</td>
+        </tr>`).join("");
+    }
+    document.querySelectorAll("#sources th[data-sort]").forEach((th) => th.addEventListener("click", () => {
+      const k = th.dataset.sort;
+      sortDir = k === sortKey ? -sortDir : (["name", "city"].includes(k) ? 1 : -1);
+      sortKey = k;
+      drawSources();
+    }));
+    $("#sources tbody").addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const tr = e.target.closest("tr[data-ch]");
+      if (!tr) return;
+      $("#channel").value = tr.dataset.ch;
+      drawPosts(true);
+      $("#posts-title").scrollIntoView({ behavior: "smooth" });
+    });
+    drawSources();
+
+    // Причины и разрезы
+    $("#reasons").innerHTML = data.reasons.length
+      ? data.reasons.map((r) => `<li class="click" data-reason="${esc(r.code)}"><span>${esc(r.label)}</span><span class="num">${num(r.count)}</span></li>`).join("")
+      : `<li class="quiet">Пока ничего не отброшено</li>`;
+    $("#reasons").addEventListener("click", (e) => {
+      const li = e.target.closest("li[data-reason]");
+      if (!li) return;
+      setStatus("rejected");
+      $("#reason").value = li.dataset.reason;
+      drawPosts(true);
+      $("#posts-title").scrollIntoView({ behavior: "smooth" });
+    });
+    const list = (pairs) => pairs.map(([k, n]) => `<li><span>${esc(k)}</span><span class="num">${num(n)}</span></li>`).join("");
+    $("#by-city").innerHTML = list(data.by_city);
+    $("#by-category").innerHTML = list(data.by_category);
+
+    // Посты
+    const posts = data.posts;
+    for (const s of [...data.sources].sort((a, b) => a.name.localeCompare(b.name))) {
+      $("#channel").insertAdjacentHTML("beforeend", `<option value="${esc(s.name)}">@${esc(s.name)} (${s.posts})</option>`);
+    }
+    for (const r of data.reasons) {
+      $("#reason").insertAdjacentHTML("beforeend", `<option value="${esc(r.code)}">${esc(r.label)} (${r.count})</option>`);
+    }
+    let status = "", shown = PAGE;
+    function setStatus(v) {
+      status = v;
+      document.querySelectorAll("#status button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+    }
+    function filtered() {
+      const ch = $("#channel").value, reason = $("#reason").value, q = $("#q").value.trim().toLowerCase();
+      return posts.filter((p) =>
+        (!status || p.status === status || (status === "rejected" && p.status === "gone")) &&
+        (!ch || p.channel === ch) &&
+        (!reason || (p.reason || "gone") === reason) &&
+        (!q || `${p.title || ""} ${p.snippet}`.toLowerCase().includes(q)));
+    }
+    function drawPosts(reset) {
+      if (reset) shown = PAGE;
+      const rows = filtered();
+      $("#posts-count").textContent = `Найдено: ${num(rows.length)}`;
+      $("#posts tbody").innerHTML = rows.slice(0, shown).map((p) => {
+        const label = p.status === "rejected" || p.status === "gone"
+          ? (data.reasons.find((r) => r.code === (p.reason || "gone")) || {}).label || "" : "";
+        const target = p.vacancy ? `<a href="${ROOT}/v/${esc(p.vacancy)}/" target="_blank">${p.status === "duplicate" ? "карточка" : "на сайте"}</a> · ` : "";
+        return `<tr>
+          <td class="nowrap">${when(p.posted_at)}</td>
+          <td class="nowrap">@${esc(p.channel)}</td>
+          <td><span class="badge ${p.status}">${STATUS[p.status] || p.status}</span>${label ? `<div class="snippet">${esc(label)}</div>` : ""}</td>
+          <td>${p.title ? `<b>${esc(p.title)}</b><div class="snippet">${esc(p.snippet)}</div>` : esc(p.snippet)}</td>
+          <td class="nowrap">${target}<a href="${esc(p.url)}" target="_blank" rel="noopener">пост</a></td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="5" class="quiet">Ничего не найдено</td></tr>`;
+      $("#more").hidden = rows.length <= shown;
+    }
+    document.querySelectorAll("#status button").forEach((b) => b.addEventListener("click", () => { setStatus(b.dataset.v); drawPosts(true); }));
+    ["#channel", "#reason"].forEach((s) => $(s).addEventListener("change", () => drawPosts(true)));
+    $("#q").addEventListener("input", () => drawPosts(true));
+    $("#more").addEventListener("click", () => { shown += PAGE; drawPosts(false); });
+    drawPosts(true);
+
+    // Автопостинг. Охват: сколько подписчиков и сколько просмотров набирает пост за сутки, по дням
+    const reach = (rows) => {
+      const last = rows[rows.length - 1];
+      if (!last) return "";
+      const seen = (r) => r.views == null ? "—" : `${num(r.views)}${r.share == null ? "" : ` (${String(r.share).replace(".", ",")}%)`}`;
+      const days = rows.slice(-14).reverse().map((r) =>
+        `<tr><td>${esc(r.on.slice(8))}.${esc(r.on.slice(5, 7))}</td><td class="n">${r.subscribers == null ? "—" : num(r.subscribers)}</td><td class="n">${seen(r)}</td><td class="n">${num(r.posts)}</td></tr>`).join("");
+      return `<p>Подписчиков: <b>${last.subscribers == null ? "—" : num(last.subscribers)}</b>, пост за сутки видят: <b>${seen(last)}</b></p>
+        <details><summary class="quiet">По дням</summary><table><thead><tr><th>День</th><th class="n">Подписчиков</th><th class="n">Видят пост</th><th class="n">Постов в замере</th></tr></thead><tbody>${days}</tbody></table></details>`;
+    };
+    $("#autopost").innerHTML = data.autopost.map((a) => `
+      <div class="card">
+        <h3><a href="${esc(a.channel)}" target="_blank" rel="noopener">${esc(a.city)}</a></h3>
+        <p class="quiet">Опубликовано: ${num(a.count)}${a.capped ? "+" : ""}${a.last_at ? `, последний пост ${when(a.last_at)}` : ""}</p>
+        ${reach(a.reach)}
+        <ul class="list">${a.recent.map((r) => `<li><span>${r.live ? `<a href="${ROOT}/v/${esc(r.id)}/" target="_blank">${esc(r.title)}</a>` : esc(r.title)}</span></li>`).join("") || `<li class="quiet">Пока ничего</li>`}</ul>
+      </div>`).join("");
+
+    // Бот
+    if (data.bot) {
+      const rows = data.bot.subscribers;
+      const total = rows.reduce((a, r) => a + r.total, 0);
+      $("#bot").innerHTML = `
+        <p class="quiet">Активных подписчиков: ${num(subs)} из ${num(total)} начавших. Обновлено ${when(data.bot.updated_at)}.</p>
+        ${digestLine(data.bot.digest_runs)}
+        ${jobsLine(data.bot.jobs)}
+        <ul class="list">${rows.map((r) => `<li><span>${esc(r.city)}</span><span class="num">активных: ${num(r.active)} из ${num(r.total)}</span></li>`).join("") || `<li class="quiet">Пока никого</li>`}</ul>`;
+    } else {
+      $("#bot").innerHTML = `<p class="quiet">Данных о подписчиках пока нет: они появятся после следующего часового обновления.</p>`;
+    }
+
+    // CRM заведений (6 000+ строк) — отдельным файлом, грузим при первом открытии вкладки
+    let crmLoaded = false;
+    const loadCrm = async () => {
+      $("#crm-count").textContent = "Загружаю заведения…";
+      let rows;
+      try {
+        rows = data.crm || await unseal(await loadSealed(data.crm_sealed), adminPassword);
+      } catch (e) {
+        crmLoaded = false;
+        $("#crm-count").textContent = `Не удалось загрузить заведения (${e.message}). Откройте вкладку ещё раз.`;
+        return;
+      }
+      renderCrm(rows, now, data.crm_api);
+    };
+    let jobsLoaded = false, empLoaded = false, funnelLoaded = false, skLoaded = false, loginsLoaded = false, chatsLoaded = false, botLoaded = false, surveyLoaded = false;
+    // Жалобы грузим сразу: число новых видно на вкладке, не открывая её
+    if (data.reports_api) renderReports(data.reports_api);
+    document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+      for (const tab of ["stats", "funnel", "sk", "chats", "bot", "emp", "crm", "jobs", "reports", "survey", "logins"]) $("#tab-" + tab).hidden = b.dataset.tab !== tab;
+      if (b.dataset.tab === "funnel" && !funnelLoaded && data.funnel_api) { funnelLoaded = true; renderFunnel(data.funnel_api); }
+      if (b.dataset.tab === "sk" && !skLoaded && data.seekers_api) { skLoaded = true; renderSeekers(data.seekers_api); }
+      if (b.dataset.tab === "chats" && !chatsLoaded && data.chats_api) { chatsLoaded = true; renderChats(data.chats_api); }
+      if (b.dataset.tab === "bot" && !botLoaded && data.botchats_api) { botLoaded = true; renderBotChats(data.botchats_api); }
+      if (b.dataset.tab === "logins" && !loginsLoaded && data.logins_api) { loginsLoaded = true; renderLogins(data.logins_api); }
+      if (b.dataset.tab === "survey" && !surveyLoaded && data.survey_api) { surveyLoaded = true; renderSurvey(data.survey_api); }
+      if (b.dataset.tab === "jobs" && !jobsLoaded && data.jobs_api) { jobsLoaded = true; renderJobs(data.jobs_api, data.cities || {}); }
+      if (b.dataset.tab === "crm" && !crmLoaded) { crmLoaded = true; loadCrm(); }
+      if (b.dataset.tab === "emp" && !empLoaded && data.employers_api) { empLoaded = true; renderEmployers(data.employers_api, data.cities || {}, data.crm_api); }
+    }));
+
+    $("#loading").hidden = true;
+    $("#app").hidden = false;
+  }
+
+  // Воронка соискателей: числа считает сервер в Казахстане (server/src/funnel.ts), вход тем же ключом, что у CRM
+  const FUNNEL_STEPS = ["opened", "profile_started", "profile_done", "sent_plain", "sent", "sent_with_link", "reached", "answered"];
+  // От какого шага считать долю: «со ссылкой» и «дошёл» — от отправленных и от отправленных со ссылкой
+  const FUNNEL_BASE = { profile_started: "opened", profile_done: "profile_started", sent_plain: "profile_started", sent: "profile_done", sent_with_link: "sent", reached: "sent_with_link", answered: "reached" };
+  function funnelCells(r, share) {
+    return FUNNEL_STEPS.map((f) => {
+      const base = FUNNEL_BASE[f] ? r[FUNNEL_BASE[f]] : 0;
+      // Больше 100% не пишем: откликаются и те, кто создал профиль раньше периода, и по нескольку раз
+      let part = share && base > 0 && r[f] <= base ? `<br><span class="quiet">${Math.round((r[f] / base) * 100)}%</span>` : "";
+      // Итог за период: «Открыли» — люди; сумму открытий по дням показываем рядом, если она другая
+      if (share && f === "opened" && r.opened_daily > r.opened) part = `<br><span class="quiet">по дням: ${num(r.opened_daily)}</span>`;
+      return `<td class="num">${num(r[f])}${part}</td>`;
+    }).join("");
+  }
+  // Экраны анкеты (app/src/profile/Wizard.tsx), порядок задаёт сервер; q_ — короткая анкета после отклика
+  const FORM_SCREENS = { consent: "Согласие", place: "Имя и город", phone: "Телефон", roles: "Профессии", experience: "Опыт", employment: "График", pay: "Зарплата", home: "Где вы живёте (дом)", start: "Когда выйдете", q_consent: "Короткая: согласие", q_place: "Короткая: имя и город", q_phone: "Короткая: телефон", q_roles: "Короткая: профессии" };
+  function formRows(form) {
+    const share = (n, of) => (of > 0 ? `<br><span class="quiet">${Math.round((n / of) * 100)}%</span>` : "");
+    return form.map((r, i) => {
+      const left = Math.max(0, r.reached - r.passed);
+      const name = FORM_SCREENS[r.screen] || r.screen;
+      const mark = r.screen === "home";
+      return `<tr${mark ? ' style="font-weight:700"' : ""}><td>${i + 1}. ${esc(name)}${mark ? " ★" : ""}</td><td class="num">${num(r.reached)}</td><td class="num">${num(r.passed)}${share(r.passed, r.reached)}</td><td class="num">${num(left)}${share(left, r.reached)}</td></tr>`;
+    }).join("");
+  }
+  async function renderFunnel(api) {
+    const load = async (days) => {
+      $("#funnel-error").hidden = true;
+      let data;
+      try { data = await crmFetch(`${api}?days=${days}`); } catch (e) {
+        $("#funnel-error").hidden = false;
+        $("#funnel-error").textContent = `Сервер не ответил (${e.message}). Попробуйте позже.`;
+        return;
+      }
+      const empty = (cols) => `<tr><td colspan="${cols}" class="quiet">За этот период данных пока нет</td></tr>`;
+      $("#funnel tbody").innerHTML = data.sources.length
+        ? [...data.sources, data.total].map((r) => `<tr><td>${r === data.total ? "<b>Всего</b>" : esc(r.source)}</td>${funnelCells(r, true)}</tr>`).join("")
+        : empty(9);
+      // С какого дня приложение сообщает о повторных открытиях: за более ранние дни периода итог завышен
+      const from = new Date(Date.now() + 5 * 3600000 - (days - 1) * 86400000).toISOString().slice(0, 10);
+      const since = data.returns_since;
+      $("#funnel-returns").hidden = !!since && since <= from;
+      $("#funnel-returns").textContent = since
+        ? `Повторные открытия отмечаются с ${since}: за более ранние дни периода «Открыли» — сумма по дням, итог завышен.`
+        : "Повторные открытия ещё не отмечались: «Открыли» в итоге пока равно сумме по дням.";
+      const form = data.form || [];
+      $("#funnel-form tbody").innerHTML = form.some((r) => r.reached || r.passed) ? formRows(form) : empty(4);
+      $("#funnel-daily tbody").innerHTML = data.rows.length
+        ? data.rows.map((r) => `<tr><td>${esc(r.day)}</td><td>${esc(r.source)}</td>${funnelCells(r, false)}</tr>`).join("")
+        : empty(10);
+      // Нажатия на прямые кнопки связи: строки сервера (день, источник, вид) сводим в строку на день и источник
+      const clicks = new Map();
+      for (const c of data.clicks || []) {
+        const key = c.day + "|" + c.source;
+        if (!clicks.has(key)) clicks.set(key, { day: c.day, source: c.source, wa: 0, call: 0, tg: 0, miss: 0, post: 0, robot: 0 });
+        clicks.get(key)[c.kind] = c.n;
+      }
+      $("#funnel-clicks tbody").innerHTML = clicks.size
+        ? [...clicks.values()].map((r) => `<tr><td>${esc(r.day)}</td><td>${esc(r.source)}</td>${["wa", "call", "tg", "miss", "post", "robot"].map((k) => `<td class="num">${num(r[k])}</td>`).join("")}</tr>`).join("")
+        : empty(8);
+    };
+    $("#funnel-days").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      $("#funnel-days").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      load(b.dataset.v);
+    }));
+    await load(7);
+  }
+
+  // CRM: статусы и заметки на сервере (воркер бота, bot/src/crm.js), ключ доступа из пароля админки.
+  // Если сервер недоступен, отметки временно копятся в этом браузере и уходят на сервер при следующем входе.
+  const CRM_KEY = "vacante-admin-crm";
+  const CRM_STATUS = { "": "Не писал", sent: "Написал", replied: "Ответил", client: "Клиент", no: "Отказ" };
+  function crmLocal() { try { return JSON.parse(localStorage.getItem(CRM_KEY) || "{}"); } catch (e) { return {}; } }
+  function crmLocalSave(marks) {
+    try { Object.keys(marks).length ? localStorage.setItem(CRM_KEY, JSON.stringify(marks)) : localStorage.removeItem(CRM_KEY); } catch (e) { /* без сохранения */ }
+  }
+  async function crmAuth() {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("crm:" + adminPassword.normalize("NFKC")));
+    return "Bearer " + [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  async function crmFetch(api, body, method) {
+    const headers = { Authorization: await crmAuth() };
+    const init = { method: method || (body ? "POST" : "GET"), headers };
+    if (body instanceof Blob) { headers["Content-Type"] = body.type || "image/jpeg"; init.body = body; }
+    else if (body) { headers["Content-Type"] = "application/json"; init.body = JSON.stringify(body); }
+    const r = await fetch(api, init);
+    if (!r.ok) {
+      let text = "";
+      try { text = (await r.json()).error || ""; } catch (e) { /* не JSON */ }
+      throw new Error(r.status === 403 ? "сервер не принял пароль" : r.status === 503 ? "на сервере не задан пароль админки" : text || "ошибка " + r.status);
+    }
+    return r.json();
+  }
+
+  // Соискатели с профилем (server/src/admin-seekers.ts): список, карточка, фото и кружок тем же ключом, что у CRM
+  async function crmBlob(url) {
+    const r = await fetch(url, { headers: { Authorization: await crmAuth() } });
+    if (!r.ok) throw new Error("ошибка " + r.status);
+    return URL.createObjectURL(await r.blob());
+  }
+  // Журнал входов в админку (server/src/admin-logins.ts)
+  async function renderLogins(api) {
+    let rows;
+    try {
+      rows = (await crmFetch(api)).logins;
+    } catch (e) {
+      $("#logins-error").hidden = false;
+      $("#logins-error").textContent = `Сервер не ответил (${e.message}). Если вкладка новая, сервер ещё выкладывается: попробуйте через 10 минут.`;
+      return;
+    }
+    const label = { ok: "✅ вошёл", wrong: "❌ неверный пароль", blocked: "⛔ заблокирован" };
+    const wrong = rows.filter((r) => r.result !== "ok");
+    const ips = new Set(wrong.map((r) => r.ip));
+    $("#logins-summary").textContent = wrong.length
+      ? `Неудачных попыток: ${num(wrong.length)} с ${num(ips.size)} адресов.`
+      : "Неудачных попыток не было.";
+    const when = (iso) => new Date(iso).toLocaleString("ru-RU", { timeZone: "Asia/Almaty", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    $("#logins-table tbody").innerHTML = rows.map((r) =>
+      `<tr><td>${esc(when(r.at))}</td><td>${label[r.result] || esc(r.result)}</td><td>${esc(r.ip)}</td><td>${esc(r.ua)}</td><td>${esc(r.path)}</td></tr>`).join("")
+      || `<tr><td colspan="5" class="quiet">Записей пока нет</td></tr>`;
+  }
+  // Опрос соискателей (server/src/survey.ts): подписи вопросов и ответов — как в боте (server/src/reminder-bot.ts)
+  // и в карточке приложения (app/src/SurveyCard.tsx)
+  const SURVEY_Q = {
+    not_applied: "Профиль есть, откликов нет: что мешает?",
+    applied: "Откликался: что помогло бы быстрее получить приглашение?",
+    invited: "Пригласили: вакансия совпала с тем, что сказали?",
+    hired: "Вышел на работу: что больше всего помогло?",
+    sheet_close: "Закрыл окно отклика: что помешало?",
+  };
+  const SURVEY_A = {
+    none_fit: "Нет подходящих вакансий", far: "Далеко от дома", pay: "Мало платят / зарплата другая", how: "Непонятно, как откликнуться",
+    shy: "Неловко писать первым", look: "Пока просто смотрю", more_near: "Больше вакансий рядом", answers: "Чтобы работодатели отвечали",
+    what_write: "Подсказка / не знаю, что написать", trusted: "Проверенные работодатели", profile: "Помощь с профилем / профиль",
+    ok: "Всё и так хорошо", match: "Да, всё совпало", terms: "График или условия другие", closed: "Вакансию уже закрыли",
+    skipped: "Не пошёл на собеседование", near: "Вакансии рядом с домом", fast: "Быстрый отклик", reminders: "Напоминания",
+    digest: "Подборка в боте", other: "Другое", not_fit: "Вакансия не подошла", no_answer: "Всё равно не ответят",
+    no_whatsapp: "Нет номера или WhatsApp", later: "Откликнусь позже", "": "только словами",
+  };
+  function surveyBlocks(rows) {
+    const by = {};
+    for (const r of rows) (by[r.segment] ||= []).push(r);
+    return Object.entries(by).map(([seg, list]) => {
+      const total = list.reduce((s, r) => s + r.n, 0);
+      return `<p><b>${esc(SURVEY_Q[seg] || seg)}</b> <span class="quiet">ответов: ${num(total)}</span></p>
+        <ul class="list">${list.map((r) => `<li><span>${esc(SURVEY_A[r.answer] ?? r.answer)}</span><span class="num">${num(r.n)} · ${Math.round((r.n / total) * 100)}%</span></li>`).join("")}</ul>`;
+    }).join("") || `<p class="quiet">Ответов пока нет</p>`;
+  }
+  async function renderSurvey(api) {
+    let d;
+    try {
+      d = await crmFetch(api);
+    } catch (e) {
+      $("#survey-error").hidden = false;
+      $("#survey-error").textContent = `Сервер не ответил (${e.message}). Если вкладка новая, сервер ещё выкладывается: попробуйте через 10 минут.`;
+      $("#survey-bot").innerHTML = "";
+      return;
+    }
+    const answered = d.bot.filter((r) => r.answer).reduce((s, r) => s + r.n, 0);
+    $("#survey-summary").textContent = `Волна ${d.wave.from} — ${d.wave.until}: вопрос в боте ушёл ${num(d.sent)} людям, ответили кнопкой ${num(answered)}, своими словами ${num(d.texts.length)}.`;
+    $("#survey-bot").innerHTML = surveyBlocks(d.bot);
+    $("#survey-app").innerHTML = surveyBlocks(d.app);
+    const when = (iso) => new Date(iso).toLocaleString("ru-RU", { timeZone: "Asia/Almaty", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    $("#survey-texts tbody").innerHTML = d.texts.map((r) =>
+      `<tr><td class="nowrap">${esc(when(r.at))}</td><td>${esc(SURVEY_Q[r.segment] || r.segment)}</td><td>${esc(SURVEY_A[r.answer] ?? r.answer)}</td><td>${esc(r.text)}</td></tr>`).join("")
+      || `<tr><td colspan="4" class="quiet">Пока никто не написал</td></tr>`;
+  }
+  // Жалобы соискателей на вакансии (server/src/reports.ts): список и отметка «Разобрано» тем же ключом, что у CRM
+  const REPORT_REASON = {
+    fraud: "Мошенничество", prepay: "Просят предоплату", contacts: "Не отвечают по контактам",
+    closed: "Вакансия уже закрыта", wrong: "Неверные данные", other: "Другое",
+  };
+  async function renderReports(api) {
+    let rows;
+    try {
+      rows = (await crmFetch(api)).reports;
+    } catch (e) {
+      $("#reports-error").hidden = false;
+      $("#reports-error").textContent = `Сервер не ответил (${e.message}). Если вкладка новая, сервер ещё выкладывается: попробуйте через 10 минут.`;
+      $("#reports-table tbody").innerHTML = "";
+      return;
+    }
+    const when = (iso) => new Date(iso).toLocaleString("ru-RU", { timeZone: "Asia/Almaty", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    const draw = () => {
+      const fresh = rows.filter((r) => r.status === "new").length;
+      $("#reports-badge").textContent = fresh ? ` · ${num(fresh)}` : "";
+      $("#reports-summary").textContent = rows.length
+        ? `Жалоб: ${num(rows.length)}, из них не разобрано: ${num(fresh)}.`
+        : "Жалоб пока не было.";
+      $("#reports-table tbody").innerHTML = rows.map((r) => {
+        const href = r.url || `${ROOT}/v/${encodeURIComponent(r.vacancy_id)}/`;
+        const title = `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(r.title || r.vacancy_id)}</a>${r.employer ? `<div class="snippet">${esc(r.employer)}</div>` : ""}`;
+        const sent = r.delivered === null ? `<span class="quiet">бот не ответил</span>` : num(r.delivered);
+        const done = r.status === "done";
+        return `<tr>
+          <td class="nowrap">${esc(when(r.at))}</td>
+          <td>${esc(REPORT_REASON[r.reason] || r.reason)}</td>
+          <td>${title}</td>
+          <td>${r.text ? esc(r.text) : `<span class="quiet">—</span>`}</td>
+          <td><a href="tg://user?id=${encodeURIComponent(r.tg_id)}">написать</a></td>
+          <td class="n">${sent}</td>
+          <td class="nowrap">${done ? `✅ Разобрано${r.done_at ? `<div class="snippet">${esc(when(r.done_at))}</div>` : ""}` : "🆕 Новая"}
+            <div style="margin-top:4px"><button type="button" class="act${done ? "" : " ok"}" data-report="${r.id}" data-status="${done ? "new" : "done"}">${done ? "Вернуть в новые" : "Разобрано"}</button></div></td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="7" class="quiet">Жалоб пока не было</td></tr>`;
+    };
+    draw();
+    $("#reports-table tbody").addEventListener("click", async (ev) => {
+      const btn = ev.target.closest("button[data-report]");
+      if (!btn) return;
+      btn.disabled = true;
+      try {
+        await crmFetch(`${api}/${btn.dataset.report}`, { status: btn.dataset.status });
+        const row = rows.find((r) => String(r.id) === btn.dataset.report);
+        row.status = btn.dataset.status;
+        row.done_at = row.status === "done" ? new Date().toISOString() : null;
+        draw();
+      } catch (e) {
+        btn.disabled = false;
+        $("#reports-error").hidden = false;
+        $("#reports-error").textContent = `Не сохранилось: ${e.message}`;
+      }
+    });
+  }
+  const waLink = (raw) => (raw ? `https://wa.me/${raw.replace(/\D/g, "")}` : "");
+  async function renderSeekers(api) {
+    let rows;
+    try {
+      rows = (await crmFetch(api)).seekers;
+    } catch (e) {
+      $("#sk-error").hidden = false;
+      $("#sk-error").textContent = `Сервер не ответил (${e.message}). Если вкладка новая, сервер ещё выкладывается: попробуйте через 10 минут.`;
+      $("#sk-count").textContent = "";
+      return;
+    }
+    const now = Date.now();
+    let has = "", open = null, urls = [];
+    const cities = [...new Set(rows.map((r) => r.city))].sort();
+    $("#sk-city").innerHTML += cities.map((c) => `<option>${esc(c)}</option>`).join("");
+    const day = (iso) => (iso ? new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "short", timeZone: "Asia/Almaty" }) : "—");
+    const draw = () => {
+      const q = $("#sk-q").value.trim().toLowerCase();
+      const qd = q.replace(/\D/g, "");
+      const city = $("#sk-city").value;
+      const list = rows.filter((r) => {
+        if (city && r.city !== city) return false;
+        if (has === "sent" && !r.sent) return false;
+        if (has === "full" && !r.full && !(r.jobs || []).length) return false;
+        if (has === "phone" && !r.phone) return false;
+        if (has === "video" && r.video === null) return false;
+        if (has === "looking" && !r.looking) return false;
+        if (has === "base" && !r.base) return false;
+        if (!q) return true;
+        const text = [r.name, ...r.roles, ...(r.jobs || []).map((j) => j.place + " " + j.role)].join(" ").toLowerCase();
+        return text.includes(q) || (qd.length >= 3 && (r.phone_raw || "").includes(qd));
+      });
+      $("#sk-count").textContent = `Профилей: ${num(list.length)} из ${num(rows.length)}, с откликами: ${num(list.filter((r) => r.sent).length)}, с телефоном: ${num(list.filter((r) => r.phone).length)}`;
+      $("#sk tbody").innerHTML = list.length ? list.map((r) => `<tr data-id="${r.id}">
+        <td>${esc(day(r.created_at))}</td>
+        <td><b>${esc(r.name)}</b>${r.looking ? ` <span class="quiet">· ищет сейчас</span>` : ""}</td>
+        <td>${esc(r.city)}${r.district ? `<br><span class="quiet">${esc(r.district)}</span>` : ""}</td>
+        <td>${esc(r.roles.join(", "))}</td>
+        <td>${r.phone ? `<a href="tel:${esc(r.phone_raw)}">${esc(r.phone)}</a> · <a href="${esc(waLink(r.phone_raw))}" target="_blank" rel="noopener">WA</a>` : `<span class="quiet">нет</span>`}</td>
+        <td>${r.full ? esc([r.experience, r.employment].filter(Boolean).join("; ")) : `<span class="quiet">короткая анкета</span>`}${(r.jobs || []).length ? `<br><span class="quiet">мест работы: ${num(r.jobs.length)}</span>` : ""}</td>
+        <td class="n">${num(r.sent)}${r.invited ? `<br><span class="quiet">приглашений: ${num(r.invited)}</span>` : ""}</td>
+        <td>${[r.video !== null ? `🎥 ${r.video} с` : "", r.photo ? "📷" : ""].filter(Boolean).join(" ") || `<span class="quiet">—</span>`}</td>
+        <td>${esc(ago(r.seen_at, now))}</td>
+      </tr>`).join("") : `<tr><td colspan="9" class="quiet">Никого не нашлось</td></tr>`;
+    };
+    const close = () => {
+      for (const u of urls) URL.revokeObjectURL(u);
+      urls = [];
+      open = null;
+      $("#sk-card").hidden = true;
+    };
+    const card = async (r) => {
+      close();
+      open = r.id;
+      const line = (label, value) => (value ? `<dt>${esc(label)}</dt><dd>${value}</dd>` : "");
+      // Поля анкеты видны всегда: пустое значит «человек не заполнил», а не «админка не показывает»
+      const field = (label, value) => `<dt>${esc(label)}</dt><dd>${value || `<span class="quiet">не заполнено</span>`}</dd>`;
+      const kind = r.full
+        ? `полная, профиль заполнен на ${num(r.strength)}%`
+        : `короткая, заполнена при отклике (город, телефон, профессии) · профиль заполнен на ${num(r.strength)}%`;
+      const jobs = (r.jobs || []).map((j) => `${esc(j.role)} — ${esc(j.place)}${j.term ? ` <span class="quiet">(${esc(j.term)})</span>` : ""}`).join("<br>");
+      $("#sk-card").hidden = false;
+      $("#sk-card").innerHTML = `
+        <div class="head">
+          <div class="media" id="sk-media"></div>
+          <div style="flex:1;min-width:220px">
+            <h2 style="margin:0">${esc(r.name)}</h2>
+            <p class="quiet" style="margin:4px 0">${esc(r.city)}${r.district ? ", " + esc(r.district) : ""} · ${esc(r.roles.join(", "))}</p>
+            <p style="margin:4px 0">${r.phone ? `<a href="tel:${esc(r.phone_raw)}">${esc(r.phone)}</a> · <a href="${esc(waLink(r.phone_raw))}" target="_blank" rel="noopener">WhatsApp</a>` : `<span class="quiet">Телефона нет</span>`}</p>
+          </div>
+          <button type="button" class="more" id="sk-close" style="margin:0">Закрыть</button>
+        </div>
+        <dl>
+          ${line("Анкета", esc(kind))}
+          ${field("Где работал", jobs)}
+          ${field("Опыт", esc(r.experience))}
+          ${field("Навыки", esc((r.skills || []).join(", ")))}
+          ${field("График", esc(r.employment))}
+          ${field("Зарплата", esc(r.pay))}
+          ${field("Выйдет", esc(r.start))}
+          ${field("Языки", esc(r.languages))}
+          ${field("Документы", esc(r.documents))}
+          ${line("Пробная смена", r.trial ? "готов" : "")}
+          ${field("О себе", esc(r.about))}
+          ${line("Ищет сейчас", r.looking ? "да" : "")}
+          ${line("Дом указан", r.home ? "да (точку видит только сам человек)" : "")}
+          ${line("В базе для работодателей", r.base ? "да" : "нет")}
+          ${line("Язык приложения", r.lang === "kk" ? "казахский" : "русский")}
+          ${line("Откуда пришёл", esc(r.source))}
+          ${line("Профиль создан", esc(when(r.created_at)))}
+          ${line("Анкета изменена", esc(when(r.updated_at)))}
+          ${line("Последний вход", esc(when(r.seen_at)))}
+        </dl>
+        <h3>Отклики</h3>
+        <div id="sk-apps" class="quiet">${r.sent || r.invited ? "Загружаю…" : "Откликов пока нет"}</div>`;
+      $("#sk-close").addEventListener("click", close);
+      $("#sk-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      const base = api + "/" + r.id;
+      if (r.photo) crmBlob(base + "/photo.jpg").then((u) => { if (open !== r.id) return URL.revokeObjectURL(u); urls.push(u); $("#sk-media").insertAdjacentHTML("beforeend", `<img src="${u}" alt="Фото">`); }).catch(() => {});
+      if (r.video !== null) crmBlob(base + "/video.mp4").then((u) => { if (open !== r.id) return URL.revokeObjectURL(u); urls.push(u); $("#sk-media").insertAdjacentHTML("beforeend", `<video src="${u}" controls playsinline preload="metadata" style="margin-top:8px"></video>`); }).catch(() => {});
+      try {
+        const apps = (await crmFetch(base + "/applications")).applications;
+        if (open !== r.id) return;
+        $("#sk-apps").classList.remove("quiet");
+        $("#sk-apps").innerHTML = apps.length ? `<div class="scroll"><table><thead><tr><th>Когда</th><th>Вакансия</th><th>Работодатель</th><th>Как</th><th>Этап</th></tr></thead><tbody>${apps.map((a) => `<tr>
+          <td>${esc(day(a.sent_at || a.created_at))}</td>
+          <td>${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>` : esc(a.title)}</td>
+          <td>${esc(a.employer || "—")}</td><td>${esc(a.method || "—")}</td><td>${esc(a.stage)}</td></tr>`).join("")}</tbody></table></div>` : `<span class="quiet">Откликов пока нет</span>`;
+      } catch (e) {
+        if (open === r.id) $("#sk-apps").textContent = `Не удалось загрузить отклики (${e.message})`;
+      }
+    };
+    $("#sk-has").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      $("#sk-has").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      has = b.dataset.v;
+      draw();
+    }));
+    $("#sk-city").addEventListener("change", draw);
+    $("#sk-q").addEventListener("input", draw);
+    $("#sk tbody").addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const tr = e.target.closest("tr[data-id]");
+      const r = tr && rows.find((x) => String(x.id) === tr.dataset.id);
+      if (r) card(r);
+    });
+    draw();
+  }
+
+  // Чаты @manager_vacante (server/src/business.ts): список и переписка тем же ключом, что у CRM
+  const CHAT_AUTHOR = { client: "", owner: "Менеджер", auto: "🤖 Автоответ", agent: "🤖 Ассистент", bot: "Бот" };
+  const CHAT_KIND = { photo: "📷 Фото", voice: "🎤 Голосовое", video: "🎬 Видео", video_note: "⭕ Кружок", audio: "🎵 Аудио", document: "📎 Файл", sticker: "Стикер", contact: "👤 Контакт", location: "📍 Место", other: "Сообщение" };
+  const chatText = (m) => [m.kind && m.kind !== "text" ? CHAT_KIND[m.kind] || m.kind : "", m.text].filter(Boolean).join(" ");
+  async function renderChats(api) {
+    let data;
+    try {
+      data = await crmFetch(api);
+    } catch (e) {
+      $("#chats-error").hidden = false;
+      $("#chats-error").textContent = `Сервер не ответил (${e.message}). Если вкладка новая, сервер ещё выкладывается: попробуйте через 10 минут.`;
+      $("#chats-count").textContent = "";
+      return;
+    }
+    const rows = data.chats;
+    const now = Date.now();
+    const conn = data.connections.find((c) => c.enabled);
+    $("#chats-conn").textContent = conn
+      ? `Подключён аккаунт ${conn.owner}${conn.can_reply ? ", бот может отвечать" : ", но права отвечать нет: включите его в Telegram Business → Чат-боты"}. Обновлено ${when(conn.updated_at)}.`
+      : "Бот ещё не подключён: в Telegram аккаунта @manager_vacante откройте Настройки → Telegram для бизнеса → Чат-боты и укажите @vacantekz_bot.";
+    let has = "", open = null;
+    const tgLink = (r) => (r.username ? `https://t.me/${encodeURIComponent(r.username)}` : `tg://user?id=${r.chat_id}`);
+    const draw = () => {
+      const q = $("#chats-q").value.trim().toLowerCase();
+      const list = rows.filter((r) => {
+        if (has === "waiting" && !r.waiting) return false;
+        if (!q) return true;
+        return [r.name, r.username || "", r.last.text].join(" ").toLowerCase().includes(q);
+      });
+      $("#chats-count").textContent = `Чатов: ${num(list.length)} из ${num(rows.length)}, ждут ответа: ${num(rows.filter((r) => r.waiting).length)}`;
+      $("#chats tbody").innerHTML = list.length ? list.map((r) => `<tr data-id="${r.id}" class="row-link">
+        <td>${esc(ago(r.last_at, now))}</td>
+        <td><b>${esc(r.name || "Без имени")}</b>${r.username ? `<br><span class="quiet">@${esc(r.username)}</span>` : ""}</td>
+        <td>${r.last.author && r.last.author !== "client" ? `<span class="quiet">${esc(CHAT_AUTHOR[r.last.author] || r.last.author)}:</span> ` : ""}${esc(chatText(r.last))}</td>
+        <td class="n">${num(r.count)}</td>
+        <td>${r.waiting ? `<span class="wait">Ждёт ответа</span>` : `<span class="quiet">Отвечено</span>`}</td>
+      </tr>`).join("") : `<tr><td colspan="5" class="quiet">${rows.length ? "Ничего не нашлось" : "Чатов пока нет"}</td></tr>`;
+    };
+    const close = () => { open = null; $("#chat-card").hidden = true; };
+    const card = async (r) => {
+      open = r.id;
+      $("#chat-card").hidden = false;
+      $("#chat-card").innerHTML = `
+        <div class="head">
+          <div style="flex:1;min-width:220px">
+            <h2 style="margin:0">${esc(r.name || "Без имени")}</h2>
+            <p class="quiet" style="margin:4px 0">${r.username ? "@" + esc(r.username) + " · " : ""}<a href="${esc(tgLink(r))}" target="_blank" rel="noopener">Открыть в Telegram</a> · первое сообщение ${esc(when(r.created_at))}${r.lang === "kk" ? " · пишет по-казахски" : ""}</p>
+          </div>
+          <button type="button" class="more" id="chat-close" style="margin:0">Закрыть</button>
+        </div>
+        <div class="msgs" id="chat-msgs"><p class="quiet">Загружаю…</p></div>`;
+      $("#chat-close").addEventListener("click", close);
+      $("#chat-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      try {
+        const { messages } = await crmFetch(api + "/" + r.id);
+        if (open !== r.id) return;
+        $("#chat-msgs").innerHTML = messages.map((m) => {
+          const who = CHAT_AUTHOR[m.author];
+          const meta = [who, when(m.at), m.edited_at ? "изменено" : "", m.deleted_at ? "удалено в Telegram" : ""].filter(Boolean).join(" · ");
+          return `<div class="msg${m.author === "client" ? "" : " out"}${m.deleted_at ? " gone" : ""}">${esc(chatText(m)) || "<span class=\"quiet\">без текста</span>"}<span class="meta">${esc(meta)}</span></div>`;
+        }).join("") || `<p class="quiet">Сообщений нет</p>`;
+        $("#chat-msgs").scrollTop = $("#chat-msgs").scrollHeight;
+      } catch (e) {
+        if (open === r.id) $("#chat-msgs").textContent = `Не удалось загрузить переписку (${e.message})`;
+      }
+    };
+    $("#chats-has").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      $("#chats-has").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      has = b.dataset.v;
+      draw();
+    }));
+    $("#chats-q").addEventListener("input", draw);
+    $("#chats tbody").addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const tr = e.target.closest("tr[data-id]");
+      const r = tr && rows.find((x) => String(x.id) === tr.dataset.id);
+      if (r) card(r);
+    });
+    draw();
+  }
+
+  // Переписка бота с работодателями (server/src/botchats.ts): список, переписка и ответ тем же ключом, что у CRM
+  const BOT_AUTHOR = { employer: "", bot: "Бот", manager: "💬 Менеджер" };
+  // cancelled: отменил анкету (пустую бот удаляет, заполненную хранит для одного напоминания), seeker: нажал «Я ищу работу» (bot/src/botlog.js)
+  const BOT_STATUS = { draft: "черновик", payment: "ждёт оплаты", pending: "на проверке", approved: "опубликована", rejected: "отклонена", closed: "закрыта", cancelled: "отменил анкету", seeker: "оказался соискателем" };
+  const BOT_STEP = { title: "должность", city: "город", company: "название", salary: "зарплата", schedule: "график", address: "адрес", details: "описание", date: "дата", time: "время" };
+  const botText = (m) => m.kind === "button" ? `🔘 Нажал «${m.text}»` : m.kind === "edit" ? `✏️ ${m.text}` : chatText(m);
+  const botJob = (j) => `№${j.id}${j.title ? " " + j.title : ""}${j.kind === "shift" ? " (смена)" : ""}: ${BOT_STATUS[j.status] || j.status}${j.status === "draft" && j.step ? `, вопрос «${BOT_STEP[j.step] || j.step}»` : ""}${j.pro ? ", Про" : ""}`;
+  async function renderBotChats(api) {
+    let data;
+    try {
+      data = await crmFetch(api);
+    } catch (e) {
+      $("#bot-error").hidden = false;
+      $("#bot-error").textContent = `Сервер не ответил (${e.message}). Если вкладка новая, сервер ещё выкладывается: попробуйте через 10 минут.`;
+      $("#bot-count").textContent = "";
+      return;
+    }
+    const rows = data.chats;
+    const now = Date.now();
+    $("#bot-conn").textContent = data.connected
+      ? "Сообщения своими словами бот пересылает в @manager_vacante."
+      : "@manager_vacante не подключён к боту (вкладка «Чаты»): сообщения своими словами бот не пересылает, а отвечает подсказкой. Ответить можно здесь.";
+    let has = "", open = null;
+    const tgLink = (r) => (r.username ? `https://t.me/${encodeURIComponent(r.username)}` : `tg://user?id=${r.chat_id}`);
+    const draw = () => {
+      const q = $("#bot-q").value.trim().toLowerCase().replace(/^№/, "");
+      const list = rows.filter((r) => {
+        if (has === "waiting" && !r.waiting) return false;
+        if ((has === "payment" || has === "draft") && !r.jobs.some((j) => j.status === has)) return false;
+        if (!q) return true;
+        return [r.name, r.username || "", r.last.text, ...r.jobs.map((j) => `${j.id} ${j.title || ""}`)].join(" ").toLowerCase().includes(q);
+      });
+      $("#bot-count").textContent = `Работодателей: ${num(list.length)} из ${num(rows.length)}, ждут ответа: ${num(rows.filter((r) => r.waiting).length)}`;
+      $("#botchats tbody").innerHTML = list.length ? list.map((r) => `<tr data-id="${r.id}" class="row-link">
+        <td>${esc(ago(r.last_at, now))}</td>
+        <td><b>${esc(r.name || "Без имени")}</b>${r.username ? `<br><span class="quiet">@${esc(r.username)}</span>` : ""}</td>
+        <td>${r.jobs.slice(0, 3).map((j) => esc(botJob(j))).join("<br>")}</td>
+        <td>${r.last.author && r.last.author !== "employer" ? `<span class="quiet">${esc(BOT_AUTHOR[r.last.author] || r.last.author)}:</span> ` : ""}${esc(botText(r.last))}</td>
+        <td class="n">${num(r.count)}</td>
+        <td>${r.waiting ? `<span class="wait">Ждёт ответа</span>` : ""}</td>
+      </tr>`).join("") : `<tr><td colspan="6" class="quiet">${rows.length ? "Ничего не нашлось" : "Переписки пока нет: она появится, когда работодатель что-то напишет боту"}</td></tr>`;
+    };
+    const close = () => { open = null; $("#bot-card").hidden = true; };
+    const show = (messages) => {
+      $("#bot-msgs").innerHTML = messages.map((m) => {
+        const meta = [BOT_AUTHOR[m.author], when(m.at)].filter(Boolean).join(" · ");
+        const buttons = m.buttons ? `<span class="meta">Кнопки: ${esc(m.buttons)}</span>` : "";
+        return `<div class="msg${m.author === "employer" ? "" : " out"}">${esc(botText(m)) || "<span class=\"quiet\">без текста</span>"}${buttons}<span class="meta">${esc(meta)}</span></div>`;
+      }).join("") || `<p class="quiet">Сообщений нет</p>`;
+      $("#bot-msgs").scrollTop = $("#bot-msgs").scrollHeight;
+    };
+    const card = async (r) => {
+      open = r.id;
+      $("#bot-card").hidden = false;
+      $("#bot-card").innerHTML = `
+        <div class="head">
+          <div style="flex:1;min-width:220px">
+            <h2 style="margin:0">${esc(r.name || "Без имени")}</h2>
+            <p class="quiet" style="margin:4px 0">${r.username ? "@" + esc(r.username) + " · " : ""}<a href="${esc(tgLink(r))}" target="_blank" rel="noopener">Открыть в Telegram</a> · в переписке с ${esc(when(r.created_at))}</p>
+            <p style="margin:4px 0">${r.jobs.map((j) => esc(botJob(j))).join("<br>")}</p>
+          </div>
+          <button type="button" class="more" id="bot-close" style="margin:0">Закрыть</button>
+        </div>
+        <div class="msgs" id="bot-msgs"><p class="quiet">Загружаю…</p></div>
+        <form id="bot-reply" style="margin-top:12px">
+          <label class="fld"><span>Ответ работодателю от бота (придёт с подписью «💬 Менеджер vacante.kz»)</span><textarea name="text" rows="3" maxlength="3500" required></textarea></label>
+          <button type="submit" class="more">Отправить</button> <span class="quiet" id="bot-reply-status"></span>
+        </form>`;
+      $("#bot-close").addEventListener("click", close);
+      $("#bot-reply").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const text = form.text.value.trim();
+        if (!text) return;
+        form.querySelector("button").disabled = true;
+        $("#bot-reply-status").textContent = "Отправляю…";
+        try {
+          const d = await crmFetch(api + "/" + r.id + "/reply", { text });
+          form.text.value = "";
+          $("#bot-reply-status").textContent = "✅ Отправлено";
+          r.waiting = false;
+          r.last = { author: "manager", kind: "text", text };
+          if (open === r.id) show(d.messages);
+          draw();
+        } catch (err) {
+          $("#bot-reply-status").textContent = `Не отправлено: ${err.message}`;
+        } finally {
+          form.querySelector("button").disabled = false;
+        }
+      });
+      $("#bot-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      try {
+        const { messages } = await crmFetch(api + "/" + r.id);
+        if (open === r.id) show(messages);
+      } catch (e) {
+        if (open === r.id) $("#bot-msgs").textContent = `Не удалось загрузить переписку (${e.message})`;
+      }
+    };
+    $("#bot-has").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      $("#bot-has").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      has = b.dataset.v;
+      draw();
+    }));
+    $("#bot-q").addEventListener("input", draw);
+    $("#botchats tbody").addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      const tr = e.target.closest("tr[data-id]");
+      const r = tr && rows.find((x) => String(x.id) === tr.dataset.id);
+      if (r) card(r);
+    });
+    draw();
+  }
+
+  // Работодатели из бота (bot/src/crm.js, /api/jobs): время в D1 в UTC вида «2026-11-01 13:27:32»
+  const JOB_STATUS = { draft: "Черновик", payment: "Ждёт оплаты", pending: "На проверке", approved: "Опубликована", rejected: "Отклонена", closed: "Закрыта" };
+  const sqlTime = (t) => (t ? t.replace(" ", "T") + "Z" : null);
+  function sender(j) {
+    const name = j.employer_name || "без имени";
+    const m = name.match(/@([A-Za-z0-9_]{4,})\)?$/);
+    const href = m ? `https://t.me/${m[1]}` : `tg://user?id=${encodeURIComponent(j.employer_chat)}`;
+    // came_from = profile: работодатель пришёл со страницы профиля кандидата — тёплый контакт
+    return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(name)}</a>${j.came_from === "profile" ? ` <span class="quiet">· пришёл с профиля кандидата</span>` : ""}`;
+  }
+  async function renderJobs(api, cities) {
+    let jobs;
+    try {
+      jobs = (await crmFetch(api)).jobs;
+    } catch (e) {
+      $("#jobs-error").hidden = false;
+      $("#jobs-error").textContent = `Не удалось загрузить из бота (${e.message}). Если вкладка новая, бот ещё не перевыложен: Actions → «Бот» → Run workflow.`;
+      $("#jobs tbody").innerHTML = "";
+      return;
+    }
+    const people = new Set(jobs.map((j) => j.employer_chat));
+    const sent = jobs.filter((j) => j.status !== "draft");
+    $("#jobs-summary").textContent = `Отправителей: ${num(people.size)}. Вакансий отправлено: ${num(sent.length)}, черновиков: ${num(jobs.length - sent.length)}.`;
+    $("#jobs tbody").innerHTML = jobs.map((j) => {
+      const live = j.status === "approved";
+      const title = j.title ? (live ? `<a href="${ROOT}/v/bot-${j.id}/" target="_blank">${esc(j.title)}</a>` : esc(j.title)) : `<span class="quiet">—</span>`;
+      const boost = j.boost_until && sqlTime(j.boost_until) > new Date().toISOString() ? `<div class="snippet">🔥 до ${when(sqlTime(j.boost_until))}</div>` : "";
+      return `<tr>
+        <td class="n">${j.id}</td>
+        <td>${sender(j)}</td>
+        <td>${esc(j.company || "—")}</td>
+        <td>${title}${j.salary ? `<div class="snippet">${esc(j.salary)}</div>` : ""}</td>
+        <td class="nowrap">${esc(cities[j.city] || j.city || "—")}</td>
+        <td class="nowrap">${when(sqlTime(j.created_at))}</td>
+        <td>${j.cancelled_at ? "Отменил анкету" : JOB_STATUS[j.status] || esc(j.status)}${j.decided_by ? `<div class="snippet">${esc(j.decided_by)}</div>` : ""}</td>
+        <td class="n">${num(j.applications || 0)}</td>
+        <td class="nowrap">${j.paid ? num(j.paid) + " ₸" : "—"}${boost}</td>
+      </tr>`;
+    }).join("") || `<tr><td colspan="9" class="quiet">Пока никто не размещал</td></tr>`;
+  }
+
+
+  // Работодатели: список и карточки с сервера api.vacante.kz (server/src/crm.ts), ключ тот же, что у CRM заведений.
+  // Карточку можно править: поля, статус и следующий шаг, история, заведения с фото, склейка, заявки из бота.
+  const SOURCE = { hh: "hh.kz", telegram: "Telegram", olx: "OLX", bot: "наш бот" };
+  const EMP_STATUS = { "": "Не писали", sent: "Написали", replied: "Ответили", client: "Клиент", no: "Отказ" };
+  const ACT_ICON = { note: "📝", call: "📞", message: "💬", status: "🏷️", venue: "🏠", merge: "🔗", member: "👤", payment: "💳" };
+  const PAY_KIND = { post: "размещение", boost: "«Срочно»" };
+  const PAY_STATUS = { confirmed: "оплачено", pending: "ждёт проверки", rejected: "отклонено" };
+  const EMP_FIELDS = [
+    ["name", "Название"], ["legal_name", "Юрлицо"], ["bin", "БИН"], ["category", "Сфера"],
+    ["website", "Сайт"], ["instagram", "Instagram"], ["telegram", "Telegram"],
+  ];
+  const VENUE_FIELDS = [["name", "Название"], ["address", "Адрес"], ["instagram", "Instagram"], ["telegram", "Telegram"], ["website", "Сайт"], ["twogis", "Ссылка 2ГИС"]];
+
+  // Фото уменьшаем в браузере до 1280 точек по длинной стороне и отправляем JPEG: сервер уберёт метаданные
+  async function photoJpeg(file) {
+    const img = await createImageBitmap(file);
+    const scale = Math.min(1, 1280 / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * scale);
+    canvas.height = Math.round(img.height * scale);
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    return new Promise((ok, bad) => canvas.toBlob((b) => (b ? ok(b) : bad(new Error("не получилось сжать фото"))), "image/jpeg", 0.85));
+  }
+
+  async function renderEmployers(api, cities, marksApi) {
+    const city = (slug) => cities[slug] || "Весь Казахстан";
+    const fail = (e) => { $("#emp-error").hidden = false; $("#emp-error").textContent = `Сервер не ответил (${e.message}). Попробуйте позже.`; $("#emp-count").textContent = ""; };
+    const call = (path, method, body) => crmFetch(`${api}${path}`, body, method);
+    let rows, marks = {};
+    try { rows = (await crmFetch(api)).employers; } catch (e) { fail(e); return; }
+    try { marks = (await crmFetch(marksApi)).marks; } catch (e) { /* статусы старой CRM покажем, когда воркер ответит */ }
+    const sortRows = () => rows.sort((a, b) => (b.claims + b.pending_venues) - (a.claims + a.pending_venues) ||
+      b.active - a.active || b.venues - a.venues || String(b.last_posted).localeCompare(String(a.last_posted)));
+    sortRows();
+    for (const c of [...new Set(rows.flatMap((r) => r.cities))].sort((a, b) => city(a).localeCompare(city(b)))) {
+      $("#emp-city").insertAdjacentHTML("beforeend", `<option value="${esc(c)}">${esc(city(c))}</option>`);
+    }
+    for (const [k, label] of Object.entries(EMP_STATUS)) $("#emp-status").insertAdjacentHTML("beforeend", `<option value="${k || "none"}">${esc(label)}</option>`);
+    const today = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10); // по времени Казахстана
+    let has = "", shown = PAGE, current = null;
+    const initial = (name) => esc((String(name).match(/[\p{L}\p{N}]/u) || ["?"])[0].toUpperCase());
+    const ava = (src, name, big) => src
+      ? `<img class="emp-ava${big ? " big" : ""}" src="${esc(src)}" alt="" loading="lazy">`
+      : `<span class="emp-ava${big ? " big" : ""}">${initial(name)}</span>`;
+    const venueAva = (v) => (v.avatar ? `${ROOT}/venues/${v.avatar}` : (v.photos && v.photos[0] ? v.photos[0].url : null));
+    const rowAva = (r) => (r.avatar ? `${ROOT}/venues/${r.avatar}` : r.logo);
+    const href = (kind, value) => kind === "instagram" ? `https://www.instagram.com/${value}/` : kind === "telegram" ? `https://t.me/${value}` : value;
+    const links = (r) => [
+      r.website && `<a href="${esc(r.website)}" target="_blank" rel="noopener">сайт</a>`,
+      r.instagram && `<a href="${esc(href("instagram", r.instagram))}" target="_blank" rel="noopener">Instagram</a>`,
+      r.telegram && `<a href="${esc(href("telegram", r.telegram))}" target="_blank" rel="noopener">Telegram</a>`,
+      r.twogis && `<a href="${esc(r.twogis)}" target="_blank" rel="noopener">2ГИС</a>`,
+    ].filter(Boolean).join("");
+    // Контакты заведения из постов его вакансий: сами номера и имена текстом, чтобы их можно было скопировать
+    // У вакансий OLX номер есть, только если автор написал его в тексте объявления; номер за кнопкой OLX мы
+    // не открываем, поэтому способ связи — само объявление (kind = olx, ссылка на него)
+    const CONTACT_KIND = { whatsapp: "WhatsApp", phone: "Телефон", telegram: "Telegram", olx: "OLX" };
+    const phoneText = (p) => p.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, "+7 $1 $2 $3 $4");
+    const contactValue = (c) => c.kind === "olx"
+      ? `<a href="${esc(c.value)}" target="_blank" rel="noopener">написать или позвонить через объявление</a>`
+      : `<b style="user-select:all">${esc(c.kind === "telegram" ? "@" + c.value : phoneText(c.value))}</b>`;
+    const contacts = (list) => (list || []).map((c) =>
+      `<div class="snippet">${CONTACT_KIND[c.kind] || esc(c.kind)}: ${contactValue(c)} <span class="quiet">· ${esc(c.title)}, ${day(c.seen_at)}</span></div>`).join("");
+    // Работодатель пришёл со страницы профиля кандидата (кнопка «разместить вакансию» на p.vacante.kz): тёплый контакт
+    const FROM_PROFILE = `<span class="badge accepted" title="Нажал «разместить вакансию» на странице профиля соискателя и разместил вакансию в боте">с профиля кандидата</span>`;
+    const plural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? one : a >= 2 && a <= 4 && (b < 12 || b > 14) ? few : many; };
+    const day = (iso) => (iso ? new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "short", timeZone: "Asia/Almaty" }) : "");
+
+    function filtered() {
+      const c = $("#emp-city").value, s = $("#emp-status").value, q = $("#emp-q").value.trim().toLowerCase();
+      return rows.filter((r) => (!c || r.cities.includes(c)) &&
+        (!s || (s === "none" ? !r.status : r.status === s)) &&
+        (has !== "active" || r.active > 0) && (has !== "many" || r.venues > 1) &&
+        (has !== "links" || r.website || r.instagram || r.telegram) &&
+        (has !== "contacts" || r.contacts > 0) &&
+        (has !== "profile" || r.from_profile > 0) &&
+        (has !== "todo" || r.claims > 0 || r.pending_venues > 0) &&
+        (has !== "next" || (r.next_at && r.next_at <= today)) &&
+        (has !== "paid" || r.paid > 0 || r.members > 0) &&
+        (!q || r.name.toLowerCase().includes(q)));
+    }
+    function draw(reset) {
+      if (reset) shown = PAGE;
+      const list = filtered();
+      const todo = rows.filter((r) => r.claims > 0 || r.pending_venues > 0).length;
+      $("#emp-todo-n").textContent = todo ? ` (${num(todo)})` : "";
+      $("#emp-count").textContent = `Работодателей: ${num(list.length)} из ${num(rows.length)}. Заведений: ${num(list.reduce((a, r) => a + r.venues, 0))}.`;
+      $("#emp tbody").innerHTML = list.slice(0, shown).map((r) => {
+        const flags = [
+          r.claims ? `<span class="badge duplicate">заявка</span>` : "",
+          r.pending_venues ? `<span class="badge duplicate">заведение на проверке</span>` : "",
+          r.members ? `<span class="badge accepted" title="Есть профиль в боте">в боте</span>` : "",
+          r.from_profile ? FROM_PROFILE : "",
+        ].join(" ");
+        const next = r.next_at ? `<div class="snippet${r.next_at <= today ? " err" : ""}">шаг ${esc(day(r.next_at + "T12:00:00Z"))}</div>` : "";
+        return `<tr class="emp-row" tabindex="0" data-id="${r.id}">
+          <td><span class="emp-name">${ava(rowAva(r), r.name)}<span><b>${esc(r.name)}</b> ${flags}</span></span></td>
+          <td class="nowrap">${r.status ? esc(EMP_STATUS[r.status] || r.status) : `<span class="quiet">—</span>`}${next}</td>
+          <td>${esc(r.cities.map(city).join(", "))}</td>
+          <td class="n">${num(r.venues)}</td>
+          <td class="n">${num(r.active)}</td>
+          <td class="n">${num(r.total)}</td>
+          <td class="nowrap">${r.last_posted ? when(r.last_posted) : "—"}</td>
+          <td>${esc(r.sources.map((x) => SOURCE[x] || x).join(", ")) || `<span class="quiet">снято</span>`}</td>
+          <td class="n">${r.paid ? num(r.paid) + " ₸" : "—"}</td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="9" class="quiet">Ничего не найдено</td></tr>`;
+      $("#emp-more").hidden = list.length <= shown;
+    }
+    // Строка списка после правки карточки: без перезагрузки всего списка
+    function syncRow(card) {
+      const r = rows.find((x) => x.id === card.employer.id);
+      if (!r) return;
+      const e = card.employer, live = card.venues.filter((v) => v.review !== "rejected");
+      Object.assign(r, {
+        name: e.name, status: e.status, next_at: e.next_at, note: e.note, venues: live.length,
+        cities: [...new Set(live.map((v) => v.city).filter(Boolean))],
+        claims: card.members.filter((m) => !m.confirmed_at && !m.rejected_at).length,
+        members: card.members.filter((m) => m.confirmed_at).length,
+        pending_venues: card.venues.filter((v) => v.review === "pending").length,
+        paid: card.payments.filter((p) => p.status === "confirmed").reduce((a, p) => a + p.amount, 0),
+        from_profile: e.from_profile || 0,
+        logo: e.hh && e.hh.logo, website: e.website || r.website, instagram: e.instagram || r.instagram, telegram: e.telegram || r.telegram,
+      });
+      draw(false);
+    }
+
+    const viaProfile = (v) => (v.came_from === "profile" ? ` <span class="quiet">· с профиля кандидата</span>` : "");
+    const vacancy = (v) => `<li><span><a href="${ROOT}/v/${esc(v.id)}/" target="_blank">${esc(v.title)}</a>${v.salary ? ` · ${esc(v.salary)}` : ""}${viaProfile(v)}</span><span>${esc(SOURCE[v.source] || v.source)} · ${when(v.posted_at)}</span></li>`;
+    const archived = (v) => `<li><span>${esc(v.title)}${v.salary ? ` · ${esc(v.salary)}` : ""}${viaProfile(v)}</span><span>${esc(SOURCE[v.source] || v.source)} · снята ${when(v.last_seen)}</span></li>`;
+    const field = (name, label, value, attrs = "") => `<label class="fld"><span>${esc(label)}</span><input name="${name}" value="${esc(value || "")}" ${attrs}></label>`;
+    const cityOptions = (sel) => `<option value="">Весь Казахстан</option>` + Object.entries(cities)
+      .sort((a, b) => a[1].localeCompare(b[1])).map(([k, n]) => `<option value="${esc(k)}"${k === sel ? " selected" : ""}>${esc(n)}</option>`).join("");
+    const formData = (form) => Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v).trim()]));
+
+    function venueCard(v) {
+      const m = marks[v.key] || {};
+      const review = v.review === "pending"
+        ? `<div class="review">Добавил работодатель в боте, ждёт проверки
+             <button type="button" class="act ok" data-do="approve">Одобрить</button>
+             <button type="button" class="act" data-do="reject">Отклонить</button></div>`
+        : v.review === "rejected" ? `<div class="snippet err">Отклонено</div>` : "";
+      const who = v.added_by === "employer" ? "добавил работодатель" : v.added_by === "admin" ? "добавили вручную" : "";
+      return `<article class="venue${v.review === "pending" ? " pending" : ""}" data-vid="${v.id}">
+        <div class="emp-name">${ava(venueAva(v), v.name)}<div><h4>${esc(v.name)}${v.from_profile ? " " + FROM_PROFILE : ""}</h4><div class="snippet">${esc(city(v.city))}${v.address ? ", " + esc(v.address) : ""}${who ? ` · ${who}` : ""}</div></div></div>
+        ${review}
+        <div class="links" style="margin-top:6px">${links(v) || `<span class="quiet">ссылок пока нет</span>`}</div>
+        ${contacts(v.contacts) || `<div class="snippet quiet">Телефона и Telegram из вакансий пока нет</div>`}
+        ${m.status ? `<div class="snippet">Старая CRM: ${esc(CRM_STATUS[m.status] || m.status)}${m.note ? " · " + esc(m.note) : ""}</div>` : ""}
+        ${v.photos.length ? `<div class="photos">${v.photos.map((p) => `<figure><a href="${esc(p.url)}" target="_blank"><img src="${esc(p.url)}" alt="" loading="lazy"></a><button type="button" class="x" data-do="unphoto" data-mid="${p.id}" aria-label="Удалить фото">×</button></figure>`).join("")}</div>` : ""}
+        <ul>${v.vacancies.map(vacancy).join("") || `<li><span class="quiet">Сейчас вакансий нет</span><span></span></li>`}</ul>
+        ${v.archived ? `<details><summary>Снятые: ${num(v.archived)}</summary><ul>${v.archive.map(archived).join("")}</ul></details>` : ""}
+        <div class="tools">
+          <button type="button" class="act" data-do="vedit">Править</button>
+          <label class="act">Фото<input type="file" accept="image/*" data-do="photo" hidden></label>
+          <button type="button" class="act" data-do="move">Перенести</button>
+          <button type="button" class="act" data-do="remove">Убрать</button>
+        </div>
+        <form class="vform" hidden>
+          ${VENUE_FIELDS.map(([f, l]) => field(f, l, v[f])).join("")}
+          <label class="fld"><span>Город</span><select name="city">${cityOptions(v.city)}</select></label>
+          <div class="tools"><button class="act ok">Сохранить</button><button type="button" class="act" data-do="vcancel">Отмена</button></div>
+        </form>
+        <div class="vmove" hidden>
+          <input type="search" placeholder="К какому работодателю" aria-label="Работодатель">
+          <ul class="pick"></ul>
+        </div>
+      </article>`;
+    }
+
+    function drawCard(card) {
+      current = card;
+      syncRow(card);
+      const box = $("#emp-card");
+      const { employer: e, venues, members, activities, payments } = card;
+      const live = venues.filter((v) => v.review !== "rejected");
+      const active = live.reduce((a, v) => a + v.vacancies.length, 0);
+      const cover = e.hh && e.hh.logo ? e.hh.logo : venueAva(live.find((v) => venueAva(v)) || {});
+      const paid = payments.filter((p) => p.status === "confirmed");
+      const revenue = paid.reduce((a, p) => a + p.amount, 0);
+      const statusOpts = Object.entries(EMP_STATUS).map(([k, l]) => `<option value="${k}"${k === e.status ? " selected" : ""}>${esc(l)}</option>`).join("");
+      const memberRow = (m) => {
+        const state = m.confirmed_at ? `<span class="badge accepted">подтверждён ${esc(day(m.confirmed_at))}</span>`
+          : m.rejected_at ? `<span class="badge rejected">отклонён</span>`
+          : `<span class="badge duplicate">заявка ${esc(day(m.claimed_at))}</span>`;
+        const name = m.name || "без имени";
+        const tg = (name.match(/@([A-Za-z0-9_]{4,})\)?$/) || [])[1];
+        const who = `<a href="${esc(tg ? `https://t.me/${tg}` : `tg://user?id=${m.tg_chat}`)}" target="_blank" rel="noopener">${esc(name)}</a>`;
+        const btn = !m.confirmed_at ? `<button type="button" class="act ok" data-do="confirm" data-mid="${m.id}">Подтвердить</button>` : "";
+        const no = !m.rejected_at ? `<button type="button" class="act" data-do="deny" data-mid="${m.id}">${m.confirmed_at ? "Отвязать" : "Отклонить"}</button>` : "";
+        return `<li><span>${who} ${state}</span><span>${btn} ${no}</span></li>`;
+      };
+      box.innerHTML = `<div class="head">${ava(cover, e.name, true)}<div><h3>${esc(e.name)}${e.from_profile ? " " + FROM_PROFILE : ""}</h3>
+          <div class="snippet">${num(live.length)} ${plural(live.length, "заведение", "заведения", "заведений")} · вакансий сейчас: ${num(active)} · в базе с ${when(e.first_seen)}${e.legal_name ? ` · ${esc(e.legal_name)}` : ""}${e.bin ? ` · БИН ${esc(e.bin)}` : ""}</div>
+          <div class="links">${links(e)}${e.hh ? `<a href="https://hh.kz/employer/${esc(e.hh.id)}" target="_blank" rel="noopener">hh.kz</a>` : ""}${e.hh && e.hh.site && e.hh.site !== e.website ? `<a href="${esc(e.hh.site)}" target="_blank" rel="noopener">сайт по hh</a>` : ""}</div></div>
+          <button type="button" class="more close" id="emp-close">Закрыть</button></div>
+        ${e.about || (e.hh && e.hh.about) ? `<p class="about">${esc(e.about || e.hh.about)}${!e.about ? ` <span class="quiet">(описание с hh.kz)</span>` : ""}</p>` : ""}
+        <div class="emp-cols">
+          <section>
+            <h4>Работа с компанией</h4>
+            <form id="emp-work" class="work">
+              <label class="fld"><span>Статус</span><select name="status">${statusOpts}</select></label>
+              <label class="fld"><span>Следующий шаг</span><input type="date" name="next_at" value="${esc(e.next_at || "")}"></label>
+              <label class="fld wide"><span>Заметка</span><input name="note" value="${esc(e.note || "")}" maxlength="1000"></label>
+              <button class="act ok">Сохранить</button>
+            </form>
+            <details id="emp-edit"><summary>Данные компании${e.edited.length ? ` <span class="quiet">(поправлено: ${e.edited.length})</span>` : ""}</summary>
+              <form class="work">
+                ${EMP_FIELDS.map(([f, l]) => field(f, l, f === "name" ? (e.edited.includes("name") ? e.name : "") : e[f], f === "name" ? `placeholder="${esc(e.auto_name)}"` : f === "bin" ? `inputmode="numeric" maxlength="12"` : "")).join("")}
+                <label class="fld wide"><span>Описание</span><textarea name="about" rows="3" maxlength="2000">${esc(e.about || "")}</textarea></label>
+                <p class="quiet wide">Пустое поле возвращает то, что пришло со сбора. Ручные правки сбор не перезаписывает.</p>
+                <button class="act ok">Сохранить</button>
+              </form>
+            </details>
+            <details id="emp-merge"><summary>Склеить с другим работодателем</summary>
+              <p class="quiet">Все заведения, история и оплаты этой карточки перейдут в выбранную, а её название будет вести туда же при следующих сборах.</p>
+              <input type="search" placeholder="Название работодателя" aria-label="Работодатель для склейки">
+              <ul class="pick"></ul>
+            </details>
+          </section>
+          <section>
+            <h4>Профили в боте</h4>
+            <ul class="plain">${members.map(memberRow).join("") || `<li class="quiet">Пока никто не привязал компанию в боте (команда /company)</li>`}</ul>
+            <h4>Оплаты${revenue ? `: ${num(revenue)} ₸` : ""}</h4>
+            <ul class="plain">${payments.map((p) => `<li><span>${num(p.amount)} ₸ · ${esc(PAY_KIND[p.kind] || p.kind)} · <a href="${ROOT}/v/bot-${esc(p.job_id)}/" target="_blank">№${esc(p.job_id)}</a></span><span class="quiet">${esc(PAY_STATUS[p.status] || p.status)}${p.at ? " · " + when(p.at) : ""}</span></li>`).join("") || `<li class="quiet">Оплат пока нет</li>`}</ul>
+          </section>
+        </div>
+        <div class="venues-head"><h4>Заведения</h4><button type="button" class="act ok" id="emp-addv">+ Добавить заведение</button></div>
+        <form id="emp-newv" class="work" hidden>
+          ${VENUE_FIELDS.map(([f, l]) => field(f, l, "", f === "name" ? "required" : "")).join("")}
+          <label class="fld"><span>Город</span><select name="city">${cityOptions(live[0] ? live[0].city : "")}</select></label>
+          <button class="act ok">Добавить</button>
+        </form>
+        <div class="venue-grid">${live.map(venueCard).join("") || `<p class="quiet">Заведений нет</p>`}</div>
+        ${venues.length > live.length ? `<details><summary class="quiet">Отклонённые: ${venues.length - live.length}</summary><div class="venue-grid">${venues.filter((v) => v.review === "rejected").map(venueCard).join("")}</div></details>` : ""}
+        <h4>История</h4>
+        <form id="emp-act" class="act-form">
+          <select name="kind" aria-label="Что было"><option value="note">📝 Заметка</option><option value="call">📞 Звонок</option><option value="message">💬 Сообщение</option></select>
+          <input name="text" placeholder="Что было, о чём договорились" aria-label="Запись" maxlength="1000" required>
+          <button class="act ok">Записать</button>
+        </form>
+        <ul class="plain timeline">${activities.map((a) => `<li><span>${ACT_ICON[a.kind] || "•"} ${esc(a.text)}</span><span class="quiet">${when(a.at)}${a.by && a.by !== "admin" ? ` · ${a.by === "employer" ? "из бота" : "сбор"}` : ""}</span></li>`).join("") || `<li class="quiet">Пока пусто</li>`}</ul>
+        <p class="err" id="emp-card-err" hidden></p>`;
+      wireCard(box, e.id);
+    }
+
+    // Поиск работодателя среди загруженных: для склейки и переноса заведения
+    function picker(input, list, exclude, onPick) {
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        const found = q.length < 2 ? [] : rows.filter((r) => r.id !== exclude && r.name.toLowerCase().includes(q)).slice(0, 8);
+        list.innerHTML = found.map((r) => `<li><button type="button" class="act" data-pick="${r.id}">${esc(r.name)}</button> <span class="quiet">${esc(r.cities.map(city).join(", "))} · ${num(r.venues)} зав.</span></li>`).join("");
+      });
+      list.addEventListener("click", (ev) => {
+        const b = ev.target.closest("[data-pick]");
+        if (b) onPick(rows.find((r) => r.id === Number(b.dataset.pick)));
+      });
+    }
+
+    function wireCard(box, id) {
+      const err = (e) => { const p = $("#emp-card-err"); p.hidden = false; p.textContent = `Не сохранилось: ${e.message}`; p.scrollIntoView({ block: "nearest" }); };
+      const run = async (fn) => { try { drawCard(await fn()); } catch (e) { err(e); } };
+      $("#emp-close").addEventListener("click", () => { box.hidden = true; current = null; });
+      $("#emp-work").addEventListener("submit", (ev) => { ev.preventDefault(); run(() => call(`/${id}`, "PATCH", formData(ev.target))); });
+      box.querySelector("#emp-edit form").addEventListener("submit", (ev) => { ev.preventDefault(); run(() => call(`/${id}`, "PATCH", formData(ev.target))); });
+      $("#emp-act").addEventListener("submit", (ev) => { ev.preventDefault(); run(() => call(`/${id}/activities`, "POST", formData(ev.target))); });
+      $("#emp-addv").addEventListener("click", () => { $("#emp-newv").hidden = !$("#emp-newv").hidden; });
+      $("#emp-newv").addEventListener("submit", (ev) => { ev.preventDefault(); run(() => call(`/${id}/venues`, "POST", formData(ev.target))); });
+      const merge = box.querySelector("#emp-merge");
+      picker(merge.querySelector("input"), merge.querySelector(".pick"), id, async (target) => {
+        if (!confirm(`Склеить «${current.employer.name}» с «${target.name}»? Карточка «${current.employer.name}» исчезнет, всё перейдёт в «${target.name}».`)) return;
+        try {
+          const card = await call(`/${id}/merge`, "POST", { into: target.id });
+          rows = rows.filter((r) => r.id !== id);
+          drawCard(card);
+        } catch (e) { err(e); }
+      });
+      box.querySelectorAll("[data-do=confirm],[data-do=deny]").forEach((b) => b.addEventListener("click", () =>
+        run(() => call(`/members/${b.dataset.mid}`, "POST", { action: b.dataset.do === "confirm" ? "confirm" : "reject" }))));
+      box.querySelectorAll("article.venue").forEach((art) => {
+        const vid = art.dataset.vid;
+        const patch = (data) => run(() => call(`/venues/${vid}`, "PATCH", data));
+        const on = (what, fn) => { const el = art.querySelector(`[data-do=${what}]`); if (el) el.addEventListener(el.type === "file" ? "change" : "click", fn); };
+        on("approve", () => patch({ review: "approved" }));
+        on("reject", () => patch({ review: "rejected" }));
+        on("remove", () => { if (confirm("Убрать заведение из карточки? Вакансии по нему перестанут сюда попадать.")) patch({ removed: true }); });
+        on("vedit", () => { art.querySelector(".vform").hidden = false; });
+        on("vcancel", () => { art.querySelector(".vform").hidden = true; });
+        on("move", () => { const m = art.querySelector(".vmove"); m.hidden = !m.hidden; m.querySelector("input").focus(); });
+        // Только изменённые поля: остальные продолжают обновляться со сбора
+        art.querySelector(".vform").addEventListener("submit", (ev) => {
+          ev.preventDefault();
+          const changed = Object.fromEntries([...ev.target.elements].filter((el) => el.name && (el.tagName === "SELECT"
+            ? !el.options[el.selectedIndex].defaultSelected : el.value !== el.defaultValue)).map((el) => [el.name, el.value.trim()]));
+          if (Object.keys(changed).length) patch(changed); else art.querySelector(".vform").hidden = true;
+        });
+        picker(art.querySelector(".vmove input"), art.querySelector(".vmove .pick"), id, (target) => {
+          if (confirm(`Перенести заведение к «${target.name}»?`)) {
+            run(async () => { await call(`/venues/${vid}`, "PATCH", { employer_id: target.id }); return call(`/${id}`); });
+          }
+        });
+        on("photo", async (ev) => {
+          const file = ev.target.files[0];
+          if (!file) return;
+          run(async () => call(`/venues/${vid}/photo`, "PUT", await photoJpeg(file)));
+        });
+        art.querySelectorAll("[data-do=unphoto]").forEach((b) => b.addEventListener("click", () => {
+          if (confirm("Удалить фото?")) run(() => call(`/media/${b.dataset.mid}`, "DELETE"));
+        }));
+      });
+    }
+
+    async function open(id) {
+      const box = $("#emp-card");
+      box.hidden = false;
+      box.innerHTML = `<p class="quiet">Загружаю карточку…</p>`;
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+      try { drawCard(await call(`/${id}`)); } catch (e) { box.innerHTML = `<p class="err">Карточка не загрузилась (${esc(e.message)})</p>`; }
+    }
+    $("#emp tbody").addEventListener("click", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr) open(tr.dataset.id); });
+    $("#emp tbody").addEventListener("keydown", (e) => { const tr = e.target.closest("tr[data-id]"); if (tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(tr.dataset.id); } });
+    document.querySelectorAll("#emp-has button").forEach((b) => b.addEventListener("click", () => {
+      has = b.dataset.v;
+      document.querySelectorAll("#emp-has button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      draw(true);
+    }));
+    $("#emp-city").addEventListener("change", () => draw(true));
+    $("#emp-status").addEventListener("change", () => draw(true));
+    $("#emp-q").addEventListener("input", () => draw(true));
+    $("#emp-more").addEventListener("click", () => { shown += PAGE; draw(false); });
+    draw(true);
+  }
+
+  async function renderCrm(rows, now, api) {
+    let marks = {}, online = false;
+    const offline = (msg) => {
+      online = false;
+      $("#crm-offline").hidden = false;
+      $("#crm-offline").textContent = `Сервер CRM недоступен (${msg}): отметки пока сохраняются только в этом браузере.`;
+    };
+    try {
+      marks = (await crmFetch(api)).marks;
+      online = true;
+      // Отметки, сделанные без сервера, отправляем и забываем локально
+      const pending = crmLocal();
+      for (const [venue, m] of Object.entries(pending)) {
+        marks[venue] = await crmFetch(api, { venue, status: m.status || "", note: m.note || "" });
+        delete pending[venue];
+      }
+      crmLocalSave(pending);
+    } catch (e) {
+      offline(e.message);
+      marks = { ...marks, ...crmLocal() };
+    }
+    let has = "", shown = PAGE;
+    for (const c of [...new Set(rows.map((r) => r.city))].sort()) {
+      $("#crm-city").insertAdjacentHTML("beforeend", `<option>${esc(c)}</option>`);
+    }
+    const links = (r) => [
+      r.website && `<a href="${esc(r.website)}" target="_blank" rel="noopener">сайт</a>`,
+      r.instagram && `<a href="https://www.instagram.com/${esc(r.instagram)}/" target="_blank" rel="noopener">Instagram</a>`,
+      r.telegram && `<a href="https://t.me/${esc(r.telegram)}" target="_blank" rel="noopener">Telegram</a>`,
+      r.twogis && `<a href="${esc(r.twogis)}" target="_blank" rel="noopener">2ГИС</a>`,
+    ].filter(Boolean).join("");
+    function filtered() {
+      const city = $("#crm-city").value, q = $("#crm-q").value.trim().toLowerCase();
+      return rows.filter((r) =>
+        (!city || r.city === city) &&
+        (has !== "links" || r.website || r.instagram || r.telegram) &&
+        (has !== "todo" || !(marks[r.key] || {}).status) &&
+        (!q || `${r.name} ${r.titles.join(" ")}`.toLowerCase().includes(q)));
+    }
+    function draw(reset) {
+      if (reset) shown = PAGE;
+      const list = filtered();
+      const sent = Object.values(marks).filter((m) => m.status).length;
+      $("#crm-count").textContent = `Заведений: ${num(list.length)} из ${num(rows.length)}. Отмечено: ${num(sent)}.`;
+      $("#crm tbody").innerHTML = list.slice(0, shown).map((r) => {
+        const m = marks[r.key] || {};
+        return `<tr data-key="${esc(r.key)}">
+          <td><b>${esc(r.name)}</b>${r.direct ? ` <span class="badge pill-direct">в боте</span>` : ""}</td>
+          <td class="nowrap">${esc(r.city)}</td>
+          <td class="n"><a href="${ROOT}/v/${esc(r.vacancy)}/" target="_blank">${r.count}</a></td>
+          <td class="nowrap">${ago(r.last_at, now)}</td>
+          <td>${esc(r.titles.join(", "))}<div class="snippet">${esc(r.categories.join(", "))}</div></td>
+          <td class="links">${links(r) || `<span class="quiet">ищем</span>`}</td>
+          <td><select class="crm-status" aria-label="Статус">${Object.entries(CRM_STATUS).map(([v, t]) =>
+              `<option value="${v}"${(m.status || "") === v ? " selected" : ""}>${t}</option>`).join("")}</select>
+            ${m.contacted_at ? `<div class="snippet">контакт ${when(m.contacted_at)}</div>` : ""}
+            <input class="crm-note" placeholder="Заметка" aria-label="Заметка" value="${esc(m.note || "")}"></td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="7" class="quiet">Ничего не найдено</td></tr>`;
+      $("#crm-more").hidden = list.length <= shown;
+    }
+    async function update(venue, patch) {
+      const at = new Date().toISOString();
+      const local = { ...(marks[venue] || {}), ...patch, updated_at: at };
+      if ("status" in patch && patch.status) local.contacted_at = at;
+      marks[venue] = local;
+      if (online) {
+        try { marks[venue] = await crmFetch(api, { venue, ...patch }); return; } catch (e) { offline(e.message); }
+      }
+      const pending = crmLocal();
+      pending[venue] = local;
+      crmLocalSave(pending);
+    }
+    $("#crm tbody").addEventListener("change", async (e) => {
+      const tr = e.target.closest("tr[data-key]");
+      if (!tr) return;
+      if (e.target.matches(".crm-status")) { await update(tr.dataset.key, { status: e.target.value }); draw(false); }
+      if (e.target.matches(".crm-note")) await update(tr.dataset.key, { note: e.target.value });
+    });
+    document.querySelectorAll("#crm-has button").forEach((b) => b.addEventListener("click", () => {
+      has = b.dataset.v;
+      document.querySelectorAll("#crm-has button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      draw(true);
+    }));
+    $("#crm-city").addEventListener("change", () => draw(true));
+    $("#crm-q").addEventListener("input", () => draw(true));
+    $("#crm-more").addEventListener("click", () => { shown += PAGE; draw(false); });
+    $("#crm-csv").addEventListener("click", () => {
+      // Ячейка с = + - @ в начале Excel считает формулой: такие названия заведений и заметки начинаем с '
+      const cell = (v) => {
+        const text = String(v ?? "");
+        return `"${(/^[=+\-@\t\r]/.test(text) ? "'" + text : text).replace(/"/g, '""')}"`;
+      };
+      const head = ["Заведение", "Город", "Вакансий", "Последняя вакансия", "Кого ищут", "Сайт", "Instagram", "Telegram", "2ГИС", "Статус", "Заметка", "Последний контакт"];
+      const lines = filtered().map((r) => {
+        const m = marks[r.key] || {};
+        return [r.name, r.city, r.count, when(r.last_at), r.titles.join(", "), r.website,
+          r.instagram && `https://www.instagram.com/${r.instagram}/`, r.telegram && `https://t.me/${r.telegram}`,
+          r.twogis, CRM_STATUS[m.status || ""], m.note, m.contacted_at ? when(m.contacted_at) : ""].map(cell).join(",");
+      });
+      const blob = new Blob(["\ufeff" + [head.map(cell).join(","), ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "vacante-crm.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    draw(true);
+  }
+})();
+</script>
+{% endraw %}
+</body>
+</html>

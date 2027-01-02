@@ -1,0 +1,423 @@
+{% extends "base.html" %}
+{# Главная (page пустой) говорит, что это за сайт и для кого; пока вакансий нет, у неё обычные заголовок и описание списка #}
+{% block title %}{% if page or not total %}{{ heading }} — {{ total }} {{ total | plural("вакансия", "вакансии", "вакансий") }}{% else %}{{ t("{heading}: {total} {vacancies} — без опыта, подработка и смены", heading=heading, total=total, vacancies=total | plural("вакансия", "вакансии", "вакансий")) }}{% endif %} | vacante.kz{% endblock %}
+{% block description %}{% if page or not total %}{{ t("{heading}: свежие вакансии с зарплатой, графиком и условиями, сейчас {total}. Обновляется каждый час.", heading=heading, total=total) }}{% else %}{{ t("vacante.kz — {total} {vacancies} для официантов, поваров, продавцов, курьеров и других рабочих профессий в Алматы, Астане и других городах Казахстана. Есть работа без опыта, подработка и смены. Список обновляется каждый час.", total=total, vacancies=total | plural("вакансия", "вакансии", "вакансий")) }}{% endif %}{% endblock %}
+{% block head %}{% if ld %}<script type="application/ld+json">{{ ld | safe }}</script>{% endif %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{{ heading }}</h1>
+  {% if fresh %}<p class="pay-stats">{{ fresh }}</p>{% endif %}
+  <div class="search" role="search">
+    <input id="q" type="search" placeholder="{{ t("Должность, например «официант»") }}" aria-label="{{ t("Поиск по должности") }}" autocomplete="off">
+  </div>
+  {% set tail = SHIFTS ~ "/" if shifts_page else "" %}
+  <nav class="chips" id="cities" aria-label="{{ t("Города") }}">
+    <a class="chip{% if not city %} on{% endif %}"{% if not city %} aria-current="page"{% endif %} href="{{ home }}/{{ tail }}">{{ t("Все города") }}</a>
+    {% for slug, n in city_counts[:8] %}
+    <a class="chip{% if city == slug %} on{% endif %}"{% if city == slug %} aria-current="page"{% endif %} href="{{ home }}/{{ slug }}/{% if slug in shift_cities %}{{ tail }}{% endif %}">{{ city_name(slug) }}{% if not shifts_page %} <small>{{ n }}</small>{% endif %}</a>
+    {% endfor %}
+  </nav>
+  {% set show_shifts = not category and (not city or city in shift_cities) %}
+  {% set has_map = vacancies | selectattr("lat") | first %}
+  {% if show_shifts or has_map %}
+  <div class="chips">
+    {# Та же карта, что «На карте» над списком: здесь её видно сразу, рядом с поиском. Первой в ряду: на телефоне
+       обе кнопки в ширину не помещаются, и карта второй была видна только наполовину #}
+    {% if has_map %}<button type="button" id="map-chip" class="chip map-chip" hidden>{{ icon("map") }} {{ t("Вакансии на карте") }}</button>{% endif %}
+    {% if show_shifts %}
+    <nav aria-label="{{ t("Подработка и смены") }}">
+      <a class="chip shifts{% if shifts_page %} on{% endif %}"{% if shifts_page %} aria-current="page"{% endif %} href="{{ home }}/{% if city %}{{ city }}/{% endif %}{% if not shifts_page %}{{ SHIFTS }}/{% endif %}">{{ icon("zap") }} {{ t("Подработка и смены") }}</a>
+    </nav>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if category %}
+  <nav class="chips" aria-label="{{ t("Сферы") }}">
+    {% for cat, n in category_counts %}
+    <a class="chip{% if category == cat %} on{% endif %}"{% if category == cat %} aria-current="page"{% endif %} href="{{ home }}/{{ city }}/{{ cat }}/">{{ cat_name(cat) }} <small>{{ n }}</small></a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+</section>
+{% if city and channels.get(city) %}
+<a class="subscribe" href="{{ channels[city] }}">{% if channel_sphere(city) == "horeca" %}{{ t("Вакансии кафе и ресторанов в {where} каждый день в Telegram →", where=city_in(city), city=city_name(city)) }}{% else %}{{ t("Новые вакансии в {where} каждый день в Telegram →", where=city_in(city), city=city_name(city)) }}{% endif %}</a>
+{% endif %}
+{% if vacancies %}
+<div class="filters selects">
+  <select id="sort" aria-label="{{ t("Сортировка") }}">
+    <option value="new">{{ t("По новизне") }}</option>
+    <option value="pay">{{ t("По зарплате") }}</option>
+  </select>
+  <select id="fresh" aria-label="{{ t("Свежесть") }}">
+    <option value="" data-label="{{ t("За всё время") }}">{{ t("За всё время") }}</option>
+    <option value="0" data-label="{{ t("За сегодня") }}">{{ t("За сегодня") }}</option>
+    <option value="2" data-label="{{ t("За 3 дня") }}">{{ t("За 3 дня") }}</option>
+    <option value="6" data-label="{{ t("За неделю") }}">{{ t("За неделю") }}</option>
+  </select>
+  {% if not category %}
+  <select id="cat" aria-label="{{ t("Сфера") }}">
+    <option value="" data-label="{{ t("Все сферы") }}">{{ t("Все сферы") }}</option>
+    {% for cat, n in category_counts %}
+    <option value="{{ cat }}" data-label="{{ cat_name(cat) }}">{{ cat_name(cat) }}</option>
+    {% endfor %}
+  </select>
+  {% endif %}
+  <select id="pay" aria-label="{{ t("Зарплата") }}">
+    <option value="0">{{ t("Любая зарплата") }}</option>
+    {% for amount in [200000, 300000, 400000] %}
+    <option value="{{ amount }}">{{ t("от {amount} ₸ в месяц", amount=money(amount)) }}</option>
+    {% endfor %}
+  </select>
+</div>
+<div class="filters perks">
+  <button type="button" class="toggle" data-perk="salary" aria-pressed="false">{{ t("С зарплатой") }}</button>
+  {% for name in FILTER_PERKS %}
+  <button type="button" class="toggle" data-perk="{{ name }}" aria-pressed="false">{{ perk(name) }}</button>
+  {% endfor %}
+</div>
+<p id="pay-note" class="note" hidden>{{ t("Зарплату сравниваем в тенге в месяц: смену считаем как 22 смены в месяц, час как 176 часов.") }}</p>
+{% endif %}
+<div class="count-row">
+<p class="count">{{ t("Результаты:") }} <span id="count">{{ total }}</span></p>
+{# Список или карта: кнопки показывает скрипт, без него карты нет. Карту предлагаем, если у вакансий списка есть точки #}
+{% if has_map %}
+<div id="views" class="views" role="group" aria-label="{{ t("Как показать вакансии") }}" hidden>
+  <button type="button" id="as-list" aria-pressed="true">{{ t("Списком") }}</button>
+  <button type="button" id="as-map" aria-pressed="false">{{ icon("map") }} {{ t("На карте") }}</button>
+</div>
+{% endif %}
+</div>
+{# Поиск с опечатками (static/typos.js): какое слово искали вместо набранного #}
+<p id="fix" class="note" hidden>{{ t("Исправили опечатку, ищем:") }} <b id="fix-q"></b></p>
+{# Скринридер слышит итог поиска и фильтров: «Результаты: N» или «Ничего не нашлось» (видимый счётчик меняется молча) #}
+<p id="status" class="sr-only" role="status"></p>
+<h2 class="sr-only">{{ t("Вакансии") }}</h2>
+<div id="list" class="list"{% if cards %} data-src="{{ cards }}" data-total="{{ total }}"{% if ids %} data-ids="{{ ids }}"{% endif %}{% endif %}>
+{% for v in vacancies[:PAGE_SIZE] %}
+{% include "_card.html" %}
+{% else %}
+<p class="empty">{{ t("Пока нет вакансий. Загляните через час: сборщик обновляет список каждый час.") }}</p>
+{% endfor %}
+</div>
+{% if total > PAGE_SIZE %}<button type="button" id="more" class="show-more">{{ t("Показать ещё") }}</button>{% endif %}
+<p id="none" class="empty" hidden>{{ t("Ничего не нашлось. Попробуйте убрать часть фильтров.") }}</p>
+<p id="failed" class="empty" hidden>{{ t("Не удалось загрузить все вакансии: проверьте интернет и попробуйте ещё раз.") }}</p>
+{% if has_map %}
+{# Карта вакансий: библиотека (static/leaflet.js) и сам скрипт карты (static/map.js) грузятся, только когда её открыли.
+   Под картой — вакансии той части карты, что на экране: это и поиск по месту, и замена карты для скринридера #}
+<section id="map-view" class="map-view" hidden aria-label="{{ t("Вакансии на карте") }}" data-tiles="{{ MAP_TILES }}"
+  data-css="{{ root }}/static/leaflet.css" data-js="{{ root }}/static/leaflet.js" data-app="{{ root }}/static/map.js">
+  <div id="map" class="map"></div>
+  <p id="map-note" class="note"></p>
+  {# Карта города — только его вакансии. Остальные города стоят на ней метками (static/map.js), а ссылка ниже
+     ведёт на карту всей страны: иначе казалось, что в других городах вакансий на карте нет #}
+  {% if city %}
+  <p class="note map-country">{{ t("На карте только {city}.", city=city_name(city)) }} <a href="{{ home }}/{{ tail }}#map">{{ t("Все города на карте →") }}</a></p>
+  <script type="application/json" id="map-cities">[{% for slug, n in all_cities if slug != city and slug in CITY_CENTRES and (not shifts_page or slug in shift_cities) %}{% if not loop.first %},{% endif %}{{ {"name": city_name(slug), "n": none if shifts_page else n, "at": CITY_CENTRES[slug], "url": home ~ "/" ~ slug ~ "/" ~ tail ~ "#map"} | tojson }}{% endfor %}]</script>
+  {% endif %}
+  <div class="map-head"><h2 id="map-head" aria-live="polite"></h2><button type="button" id="map-all" class="toggle" hidden>{{ t("Показать все на карте") }}</button></div>
+  <div id="map-list" class="list"></div>
+  <button type="button" id="map-more" class="show-more" hidden>{{ t("Показать ещё") }}</button>
+  <script type="application/json" id="map-texts">{{ {
+    "near": t("Рядом со мной"), "locating": t("Ищем, где вы…"), "you": t("Вы здесь"),
+    "locFailed": t("Не удалось узнать, где вы: разрешите браузеру доступ к геопозиции."),
+    "private": t("Где вы, видно только вам: мы это место не сохраняем и никуда не отправляем."),
+    "onMap": t("На карте {shown} из {total}: у остальных в объявлении нет адреса."),
+    "allOnMap": t("Все {total} на карте."),
+    "inArea": t("В этой части карты: {n}"), "here": t("По этому адресу: {n}"), "none": t("В этой части карты вакансий нет"),
+    "approx": t("Адрес примерный: середина улицы или микрорайона"),
+    "rest": t("Ещё {n} — списком под картой"), "loading": t("Загружаем карту…"),
+    "failed": t("Не удалось загрузить карту: проверьте интернет и попробуйте ещё раз."),
+    "zoomIn": t("Приблизить"), "zoomOut": t("Отдалить"), "back": t("Все вакансии этой части карты"),
+    "city": t("{city}: карта вакансий"),
+  } | tojson }}</script>
+</section>
+{% endif %}
+{# Зарплаты по списку — под ним: на телефоне три абзаца над поиском отодвигали первую вакансию за экран #}
+{% if shift_stats or stats %}
+<section class="pay-block">
+  {% if shift_stats %}<p class="pay-stats">{{ t("Оплата за смену по {n} {vacancies}: в среднем {median} ₸, обычно от {low} до {high} ₸.", n=shift_stats[0], vacancies=shift_stats[0] | plural("вакансии", "вакансиям", "вакансиям"), median=money(shift_stats[1]), low=money(shift_stats[2]), high=money(shift_stats[3])) }}</p>{% endif %}
+  {% if stats %}<p class="pay-stats">{{ t("Зарплата по {n} {vacancies} с месячной оплатой: в среднем {median} ₸, обычно от {low} до {high} ₸ в месяц.", n=stats[0], vacancies=stats[0] | plural("вакансии", "вакансиям", "вакансиям"), median=money(stats[1]), low=money(stats[2]), high=money(stats[3])) }}</p>{% endif %}
+</section>
+{% endif %}
+<p class="more">{{ t("Ещё вакансии") }}{% if city %} {{ t("в городе {city}", city=city_name(city)) }}{% endif %}:
+  {% for name, url in more_links(city, category) %}<a href="{{ url }}" rel="nofollow noopener" target="_blank">{{ name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
+</p>
+{% if shifts_page %}
+<a class="employer" href="{{ shift_post_url }}" rel="nofollow">{{ t("Работодателям: нужны люди на смену сегодня или завтра? Разместите смену через бота: кандидаты нажмут «Беру смену», а вы подтвердите →") }}</a>
+{% endif %}
+<a class="employer" href="{{ root }}{{ form_url }}site_list" rel="nofollow">{{ t("Нанимаете? Разместите вакансию прямо здесь: она появится в этом списке, в приложении и в подборках соискателям →") }}</a>
+{% if city and not category and category_counts %}
+<nav class="by-category" aria-label="{{ t("Вакансии по сферам") }}">
+  <h2>{{ t("Вакансии по сферам") }}</h2>
+  {% for cat, n in category_counts %}
+  <a href="{{ home }}/{{ city }}/{{ cat }}/">{{ cat_name(cat) }} <small>{{ n }}</small></a>
+  {% endfor %}
+</nav>
+{% endif %}
+{% if professions %}
+<nav class="by-category" aria-label="{{ t("Вакансии по профессиям") }}">
+  <h2>{{ t("Вакансии по профессиям") }}</h2>
+  {% for prof, n in professions %}
+  <a href="{{ home }}/{{ city }}/{{ prof }}/"{% if prof == profession %} aria-current="page"{% endif %}>{{ prof_name(prof) }} <small>{{ n }}</small></a>
+  {% endfor %}
+</nav>
+{% endif %}
+<script defer src="{{ root }}/static/typos.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const q = $('q'), pay = $('pay'), fresh = $('fresh'), cat = $('cat'), sort = $('sort'), list = $('list');
+  // Фильтры-переключатели — только кнопки с data-perk: «Показать все на карте» тоже .toggle (вид), но не фильтр
+  const more = $('more'), toggles = [...document.querySelectorAll('.toggle[data-perk]')];
+  const STEP = {{ PAGE_SIZE }};
+  // Карточки: в странице первые STEP, весь список в cards.json (data-src). Его грузим, только когда нужен:
+  // поиск, фильтр, сортировка или «Показать ещё»
+  let items = [...list.querySelectorAll('.card')].map((c, i) => ({
+    i, html: c.outerHTML, posted: Date.parse(c.dataset.posted), pay: +c.dataset.pay, sortPay: +(c.dataset.sortPay || c.dataset.pay), cat: c.dataset.category,
+    perks: c.dataset.perks.split('|'), search: c.dataset.search,
+    lat: c.dataset.lat ? +c.dataset.lat : null, lon: c.dataset.lon ? +c.dataset.lon : null, approx: !!c.dataset.approx,
+  }));
+  if (!items.length) return;
+  // shown: сколько карточек нужно показать, drawn: сколько их уже на странице
+  // failed: полный список не загрузился (обрыв сети); «Показать ещё» и новый ввод пробуют снова
+  let full = !list.dataset.src, loading = null, shown = STEP, drawn = items.length, failed = false;
+  function load() {
+    if (full) return Promise.resolve();
+    if (!loading) {
+      failed = false;
+      list.setAttribute('aria-busy', 'true');
+      loading = fetch(list.dataset.src).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((rows) => {
+        // Страница сферы или профессии берёт из файла города только свои вакансии, в своём порядке
+        const ids = list.dataset.ids ? list.dataset.ids.split(' ') : null;
+        const byId = new Map(rows.map((r) => [r[0], r]));
+        const mine = ids ? ids.map((id) => byId.get(id)).filter(Boolean) : rows;
+        // Точка на карте в конце строки, если она есть (build.map_point): широта, долгота, 1 — примерная
+        items = mine.map(([, html, posted, pay, cat, perks, search, lat, lon, approx], i) => ({
+          i, html, posted: Date.parse(posted), pay, cat, perks: perks.split('|'), search,
+          lat: lat ?? null, lon: lon ?? null, approx: !!approx,
+        }));
+        full = true;
+        typo = null;
+      }).catch(() => { loading = null; failed = true; }).finally(() => list.removeAttribute('aria-busy'));
+    }
+    return loading;
+  }
+  // Начало дня по времени Казахстана (UTC+5) days дней назад: «за сегодня» значит с полуночи
+  const DAY = 864e5, KZ = 5 * 3600e3;
+  const since = (days) => { const local = Date.now() + KZ; return local - (local % DAY) - KZ - days * DAY; };
+
+  // Опечатки исправляем по словам всего списка, поэтому только когда он загружен целиком
+  let typo = null;
+  function fix(w) {
+    if (!full || !window.vacanteTypos) return w;
+    if (!typo) typo = window.vacanteTypos(items.map((d) => d.search));
+    return typo(w);
+  }
+  function state() {
+    const typed = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const words = typed.map(fix);
+    return {
+      words,
+      fixed: words.some((w, k) => w !== typed[k]) ? words.join(' ') : '',
+      min: pay ? +pay.value : 0,
+      fresh: fresh ? fresh.value : '',
+      // Порог свежести считаем один раз на ввод, а не на каждую карточку
+      edge: fresh && fresh.value !== '' ? since(+fresh.value) : null,
+      cat: cat ? cat.value : '',
+      need: toggles.filter((t) => t.getAttribute('aria-pressed') === 'true').map((t) => t.dataset.perk),
+      byPay: !!sort && sort.value === 'pay',
+    };
+  }
+  const blank = (s) => !s.words.length && !s.min && !s.fresh && !s.cat && !s.need.length && !s.byPay;
+  // Слова, зарплата и условия: всё, кроме свежести и сферы
+  function basic(d, s) {
+    return s.words.every((w) => d.search.includes(w)) && d.pay >= s.min
+      && s.need.every((p) => (p === 'salary' ? d.pay > 0 : d.perks.includes(p)));
+  }
+  const fresher = (d, edge) => edge === null || d.posted >= edge;
+  const fits = (d, s) => basic(d, s) && fresher(d, s.edge) && (s.cat === '' || d.cat === s.cat);
+  // Умные подсказки: сколько вакансий даст каждый вариант свежести и сферы при остальных фильтрах;
+  // пустые варианты гаснут. Один проход по карточкам на все варианты сразу: раньше было по проходу
+  // на вариант (13 штук), и на телефоне каждая буква в поиске ждала по 300–500 ms
+  function counts(s) {
+    const fo = fresh ? [...fresh.options] : [];
+    const edges = fo.map((o) => (o.value === '' ? null : since(+o.value)));
+    const byFresh = edges.map(() => 0), byCat = new Map();
+    let anyCat = 0;
+    for (const d of items) {
+      if (!basic(d, s)) continue;
+      if (s.cat === '' || d.cat === s.cat) for (let k = 0; k < edges.length; k++) if (fresher(d, edges[k])) byFresh[k]++;
+      if (fresher(d, s.edge)) { anyCat++; byCat.set(d.cat, (byCat.get(d.cat) || 0) + 1); }
+    }
+    const label = (select, o, n) => {
+      o.textContent = `${o.dataset.label} · ${n}`;
+      o.disabled = n === 0 && o.value !== select.value;
+    };
+    fo.forEach((o, k) => label(fresh, o, byFresh[k]));
+    if (cat) for (const o of cat.options) label(cat, o, o.value === '' ? anyCat : byCat.get(o.value) || 0);
+  }
+  function save() {
+    // В адресе меняем только свои параметры. Чужие (utm_source из ChatGPT и своих ссылок в Telegram, yclid, gclid)
+    // и якорь остаются: этот код работает раньше Метрики, и без них визит записывался без источника
+    const p = new URLSearchParams(location.search);
+    for (const own of ['q', 'sort', 'fresh', 'cat', 'pay', 'perks']) p.delete(own);
+    if (q.value.trim()) p.set('q', q.value.trim());
+    if (sort && sort.value !== 'new') p.set('sort', sort.value);
+    if (fresh && fresh.value) p.set('fresh', fresh.value);
+    if (cat && cat.value) p.set('cat', cat.value);
+    if (pay && +pay.value) p.set('pay', pay.value);
+    const need = state().need;
+    if (need.length) p.set('perks', need.join(','));
+    const qs = p.toString();
+    history.replaceState(null, '', (qs ? `?${qs}` : location.pathname) + location.hash);
+  }
+  // append: «Показать ещё» дописывает новые карточки, не пересобирая уже показанные
+  // (иначе каждое следующее нажатие тормозило сильнее, двадцатое до 0.9 s)
+  function render(append = false) {
+    const s = state();
+    const hits = items.filter((d) => fits(d, s));
+    if (s.byPay) hits.sort((x, y) => (y.sortPay - x.sortPay) || (x.i - y.i));  // по нижней границе; без зарплаты в конце, внутри по новизне
+    // Пока весь список не загружен, на странице только первые карточки, а всего их data-total.
+    // Не загрузился, а поиск или фильтр уже есть: честно считаем то, что нашлось среди показанных
+    const n = full || (failed && !blank(s)) ? hits.length : +list.dataset.total;
+    const html = hits.slice(append ? drawn : 0, shown).map((d) => d.html).join('');
+    if (append) list.insertAdjacentHTML('beforeend', html);
+    else {
+      list.innerHTML = html;
+      if (full) counts(s);
+    }
+    drawn = Math.min(shown, hits.length);
+    $('count').textContent = n;
+    $('fix').hidden = !s.fixed;
+    $('fix-q').textContent = s.fixed;
+    $('none').hidden = n > 0 || failed;
+    $('failed').hidden = !failed;
+    // Объявляем, когда человек перестал печатать, иначе скринридер перебивает сам себя на каждой букве
+    clearTimeout(said);
+    said = setTimeout(() => {
+      const fixed = s.fixed ? ` ${$('fix').textContent.trim()}` : '';
+      $('status').textContent = (failed ? $('failed').textContent : n ? $('count').parentElement.textContent.trim() : $('none').textContent) + fixed;
+    }, 700);
+    if (more) more.hidden = !failed && n <= shown;
+    if (pay) $('pay-note').hidden = !(+pay.value || s.byPay);
+    // На карте те же вакансии, что нашлись бы списком: поиск, фильтры и сортировка общие
+    if (mapOn) {
+      if (more) more.hidden = true;
+      $('none').hidden = true;
+      if (window.vacanteMap && full) window.vacanteMap.update(hits);
+    }
+    save();
+  }
+  // Номер последнего ввода: пока грузится список, человек успевает набрать слово целиком,
+  // и рисовать после загрузки нужно только последний ввод, а не каждую букву подряд
+  let turn = 0, said = 0, mapOn = false;
+  async function apply() {
+    const mine = ++turn;
+    shown = STEP;
+    if (!blank(state())) await load();
+    if (mine === turn) render();
+  }
+  // Фильтры из адреса страницы: ссылкой с ними можно поделиться
+  const saved = new URLSearchParams(location.search);
+  const pick = (select, value) => {
+    if (select && value !== null && [...select.options].some((o) => o.value === value)) select.value = value;
+  };
+  q.value = saved.get('q') || '';
+  pick(sort, saved.get('sort'));
+  pick(fresh, saved.get('fresh'));
+  pick(cat, saved.get('cat'));
+  pick(pay, saved.get('pay'));
+  const perks = (saved.get('perks') || '').split(',');
+  for (const t of toggles) t.setAttribute('aria-pressed', perks.includes(t.dataset.perk));
+
+  q.addEventListener('input', apply);
+  for (const el of [pay, fresh, cat, sort]) if (el) el.addEventListener('change', apply);
+  for (const t of toggles) t.addEventListener('click', () => {
+    t.setAttribute('aria-pressed', t.getAttribute('aria-pressed') !== 'true');
+    apply();
+  });
+  // С клавиатуры (Enter или пробел на кнопке) фокус переходит на первую новую карточку:
+  // карточки встают перед кнопкой, и без этого следующий Tab уводил со списка
+  const focusFrom = (from, keys) => { if (keys && list.children[from]) list.children[from].focus(); };
+  if (more) more.addEventListener('click', async (e) => {
+    const mine = ++turn, from = drawn, keys = e.detail === 0;
+    shown += STEP;
+    if (full) return (render(true), focusFrom(from, keys));
+    // Весь список ещё грузится (на главной это несколько мегабайт): сразу ставим заглушки на место
+    // будущих карточек, иначе кнопка и подвал прыгают вниз через секунды после нажатия
+    const n = Math.min(STEP, +list.dataset.total - list.querySelectorAll('.card').length);
+    list.insertAdjacentHTML('beforeend', '<div class="card skeleton" aria-hidden="true"></div>'.repeat(Math.max(0, n)));
+    await load();
+    if (mine !== turn) return;  // пока грузилось, было новое нажатие или фильтр: нарисует оно
+    if (!full) shown = STEP;  // не загрузилось: остаёмся на первых карточках, кнопку можно нажать снова
+    render();
+    focusFrom(from, keys && full);
+  });
+  // Список или карта. Карта в адресе после #: «#map» или «#map=<id вакансии>» (ссылка «На карте» со страницы вакансии).
+  // Якорь, а не параметр: поисковик не считает такие адреса отдельными страницами
+  const views = $('views'), box = $('map-view');
+  let mapLib = null, viewTurn = 0;
+  function loadMap() {
+    if (!mapLib) {
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = box.dataset.css;
+      document.head.append(css);
+      const add = (src) => new Promise((ok, fail) => {
+        const el = document.createElement('script');
+        el.src = src;
+        el.onload = ok;
+        el.onerror = fail;
+        document.head.append(el);
+      });
+      mapLib = add(box.dataset.js).then(() => add(box.dataset.app)).catch((e) => { mapLib = null; throw e; });
+    }
+    return mapLib;
+  }
+  async function show(onMap, focus, scroll) {
+    const mine = ++viewTurn;
+    mapOn = onMap;
+    $('as-list').setAttribute('aria-pressed', !onMap);
+    $('as-map').setAttribute('aria-pressed', onMap);
+    $('map-chip').setAttribute('aria-pressed', onMap);
+    list.hidden = onMap;
+    box.hidden = !onMap;
+    if (more && onMap) more.hidden = true;
+    // Карта ниже фильтров: на телефоне её не видно с первого экрана, поэтому прокручиваем к ней
+    if (onMap && scroll) views.parentElement.scrollIntoView({ behavior: scroll, block: 'start' });
+    const hash = onMap ? (focus ? `#map=${focus}` : '#map') : '';
+    if (location.hash !== hash) history.replaceState(null, '', location.pathname + location.search + hash);
+    // Другой город из ряда над поиском открывается так же: картой, если смотрели карту
+    document.querySelectorAll('#cities a').forEach((a) => { a.hash = onMap ? 'map' : ''; });
+    if (!onMap) return render();
+    $('map-note').textContent = JSON.parse($('map-texts').textContent).loading;
+    // Цель «map» видна в Метрике, только если её завели в интерфейсе; параметр визита ui=map виден всегда:
+    // по нему ежедневный отчёт (vacante/report.py) считает, сколько людей открыли карту на сайте
+    if (typeof window.ym === 'function') {
+      window.ym({{ metrika_id or 0 }}, 'reachGoal', 'map');
+      window.ym({{ metrika_id or 0 }}, 'params', { ui: 'map' });
+    }
+    let ok = true;
+    await Promise.all([loadMap(), load()]).catch(() => { ok = false; });
+    if (mine !== viewTurn) return;  // пока грузилось, вернулись к списку
+    if (!ok || !full) {
+      $('map-note').textContent = JSON.parse($('map-texts').textContent).failed;
+      return;
+    }
+    window.vacanteMap.open(box, focus);
+    render();
+  }
+  if (views && box) {
+    views.hidden = false;
+    $('map-chip').hidden = false;
+    $('as-list').addEventListener('click', () => show(false));
+    $('as-map').addEventListener('click', () => show(true));
+    $('map-chip').addEventListener('click', () => show(true, null, 'smooth'));
+    const at = /^#map(?:=([\w-]+))?$/.exec(location.hash);
+    if (at) return show(true, at[1], 'auto');
+  }
+  if (full || !blank(state())) apply();
+})();
+</script>
+{% endblock %}

@@ -17357,6 +17357,15 @@
   "v": 3,
   "checked_at": "2026-11-12T06:44:11+00:00"
  },
+ "almaty:dala motors": {
+  "name": "Dala Motors",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T05:42:43+00:00",
+  "instagram": "dala_motors",
+  "source": "https://2gis.kz/almaty/firm/70000001119840660"
+ },
  "almaty:dalex development": {
   "name": "DALEX DEVELOPMENT",
   "city": "almaty",
@@ -61709,6 +61718,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-19T05:44:05+00:00"
+ },
+ "astana:arna cosmo": {
+  "name": "Arna Cosmo",
+  "city": "astana",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-02T05:42:43+00:00"
  },
  "astana:arnau": {
   "name": "Arnau",
@@ -106931,6 +106947,13 @@
   "v": 3,
   "checked_at": "2026-11-24T17:42:46+00:00"
  },
+ "karaganda:рензо": {
+  "name": "Рензо",
+  "city": "karaganda",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-02T05:42:43+00:00"
+ },
  "karaganda:ресторан empire city": {
   "name": "Ресторан «Empire City»",
   "city": "karaganda",
@@ -124149,6 +124172,13 @@
   "status": "none",
   "v": 3,
   "checked_at": "2026-11-04T03:44:25+00:00"
+ },
+ "petropavlovsk:исакова": {
+  "name": "Исакова",
+  "city": "petropavlovsk",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-02T05:42:43+00:00"
  },
  "petropavlovsk:кавказские шашлыки": {
   "name": "Кавказские шашлыки",

@@ -782,7 +782,7 @@ def _not_vacancy_reason(text: str, low: str) -> str | None:
         return "scam"
     if not any(rx.search(low) for rx, _, _ in _PROFESSIONS + _FALLBACK):
         return "no_profession"
-    if not HIRING.search(low) and parse_salary(text, any_period=True)[0] is None:
+    if not HIRING.search(low) and parse_salary(text, any_period=True)[2] is None:
         return "no_hiring"
     return None
 

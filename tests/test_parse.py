@@ -4541,3 +4541,15 @@ def test_small_sum_is_hourly_only_when_hour_is_named(text, expected):
 ])
 def test_kazakh_up_to_is_a_maximum(text, expected):
     assert parse_salary(text) == expected
+
+
+# Технолог 02.01: пост без слова про наём принимаем по сумме, и «до N» — тоже сумма (замечание Codex к #384)
+@pytest.mark.parametrize("text, title, salary_max", [
+    ("Сатушы\n250 000 теңгеге дейін", "Продавец", 250_000),
+    ("Стань курьером сервиса Еда в Яндекс Go\nЧто тебя ждёт\n💰 Доход до 760 000 ₸ в месяц\n🎁 100% чаевых — без комиссий",
+     "Курьер", 760_000),
+])
+def test_upper_bound_only_is_still_a_payment(text, title, salary_max):
+    vacancy, why = explain(post(text))
+    assert why is None
+    assert (vacancy.title, vacancy.salary_min, vacancy.salary_max) == (title, None, salary_max)

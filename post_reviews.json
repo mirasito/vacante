@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T16:58:13+00:00",
+ "updated_at": "2027-01-02T17:58:07+00:00",
  "reviews": {
   "hh-138787637": {
    "verdict": "approve",
@@ -16676,50 +16676,6 @@
     "employer": null,
     "schedule": "2/2, по 10 часов",
     "address": "пр. Каныша Сатпаева, 51"
-   }
-  },
-  "rabota4almaty-7488": {
-   "verdict": "approve",
-   "at": "2026-12-19T17:57:42+00:00",
-   "fields": {
-    "title": "Кухонный работник",
-    "salary_min": 20000,
-    "salary_max": null,
-    "salary_period": "day",
-    "schedule": "08:00–22:00",
-    "address": "угол ул. Саина и ул. Шаляпина, Ауэзовский район",
-    "perks": [
-     "Питание",
-     "Жильё",
-     "Ежедневная оплата"
-    ]
-   }
-  },
-  "rabota4shymkent-5213": {
-   "verdict": "approve",
-   "at": "2026-12-19T17:57:42+00:00",
-   "fields": {
-    "title": "Мойщик ковров",
-    "schedule": "09:00–18:00",
-    "address": "ул. Шолохова, 121"
-   }
-  },
-  "rabota4shymkent-5214": {
-   "verdict": "reject",
-   "at": "2026-12-19T17:57:42+00:00",
-   "reason": "Вахта, место работы не указано (адрес — офис в Шымкенте)"
-  },
-  "rabota4pavlodar-2399": {
-   "verdict": "reject",
-   "at": "2026-12-19T17:57:42+00:00",
-   "reason": "Зарплата не указана: «минималка по закону, точную сумму уточняйте»"
-  },
-  "rabota4pavlodar-2398": {
-   "verdict": "approve",
-   "at": "2026-12-19T17:57:42+00:00",
-   "fields": {
-    "title": "Водитель грузового автомобиля",
-    "employer": "ИП Мендыбаева"
    }
   },
   "rabota4shymkent-5216": {
@@ -38823,6 +38779,75 @@
    "verdict": "reject",
    "at": "2027-01-02T16:58:13+00:00",
    "reason": "Мало сведений: нет зарплаты и названия, непонятно, что за заведение"
+  },
+  "rabota4astana-8205": {
+   "verdict": "approve",
+   "at": "2027-01-02T17:58:07+00:00",
+   "fields": {
+    "title": "Продавец сотовых аксессуаров",
+    "employer": null,
+    "address": "пр. Улы Дала, 47 (левый берег)"
+   }
+  },
+  "rabota4almaty-7783": {
+   "verdict": "approve",
+   "at": "2027-01-02T17:58:07+00:00",
+   "fields": {
+    "title": "Повар холодного цеха",
+    "employer": "Ресторан «Little Brazil»"
+   }
+  },
+  "rabota4shymkent-5451": {
+   "verdict": "approve",
+   "at": "2027-01-02T17:58:07+00:00",
+   "fields": {
+    "title": "Бармен",
+    "employer": "Спа «Euphoria»",
+    "schedule": "сменный график",
+    "address": "мкр. Отырар, 9/9"
+   }
+  },
+  "rabota4aktobe-2859": {
+   "verdict": "approve",
+   "at": "2027-01-02T17:58:07+00:00",
+   "fields": {
+    "title": "Водитель самосвала Howo с прицепом",
+    "schedule": "вахта или постоянная работа",
+    "address": "11-й мкр."
+   }
+  },
+  "rabota4atyrau-2751": {
+   "verdict": "approve",
+   "at": "2027-01-02T17:58:07+00:00",
+   "fields": {
+    "title": "Горничная, прачка",
+    "address": "пр. Азаттык, 1"
+   }
+  },
+  "hh-141173448": {
+   "verdict": "approve",
+   "at": "2027-01-02T17:58:07+00:00",
+   "fields": {
+    "title": "Администратор цветочного магазина",
+    "schedule": "5/2, по 10 часов"
+   }
+  },
+  "hh-141173446": {
+   "verdict": "approve",
+   "at": "2027-01-02T17:58:07+00:00",
+   "fields": {
+    "title": "Менеджер по продажам цветов и подарков",
+    "employer": null,
+    "address": "пр. Нурсултана Назарбаева, 25/1"
+   }
+  },
+  "rabotapetropavlovsk1-112136": {
+   "verdict": "approve",
+   "at": "2027-01-02T17:58:07+00:00",
+   "fields": {
+    "title": "Менеджер пункта выдачи",
+    "employer": "Jana Post"
+   }
   }
  }
 }

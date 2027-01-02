@@ -20736,6 +20736,13 @@
   "avatar": "3eff1c40182b8c56.jpg",
   "avatar_source": "website"
  },
+ "almaty:funky cafe": {
+  "name": "Funky Cafe",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-02T08:41:32+00:00"
+ },
  "almaty:funsim international": {
   "name": "Funsim international",
   "city": "almaty",
@@ -120802,6 +120809,20 @@
   "avatar": "cda222f1bf0f48f1.jpg",
   "avatar_source": "website"
  },
+ "pavlodar:ланжоу": {
+  "name": "Ланжоу",
+  "city": "pavlodar",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T08:41:32+00:00",
+  "instagram": "lanzhou_pavlodar",
+  "website": "https://lanzhou.kz/",
+  "source": "https://2gis.kz/pavlodar/firm/70000001047458509",
+  "avatar_checked_at": "2027-01-02T08:41:32+00:00",
+  "avatar_tried": [
+   "website"
+  ]
+ },
  "pavlodar:лбр тех": {
   "name": "ЛБР-Тех",
   "city": "pavlodar",
@@ -121935,6 +121956,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "pavlodar:сеть ресторанов": {
+  "name": "Сеть ресторанов",
+  "city": "pavlodar",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-02T08:41:32+00:00"
  },
  "pavlodar:сибирский лес": {
   "name": "Сибирский Лес",

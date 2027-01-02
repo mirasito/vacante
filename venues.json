@@ -1745,6 +1745,15 @@
   "instagram": "nazy_flowers_aktau",
   "source": "https://2gis.kz/aktau/firm/70000001059655234"
  },
+ "aktau:neo": {
+  "name": "NEO",
+  "city": "aktau",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T07:42:31+00:00",
+  "instagram": "neo_aktau_ozen",
+  "source": "https://2gis.kz/aktau/firm/70000001102208106"
+ },
  "aktau:nevo": {
   "name": "NEVO",
   "city": "aktau",
@@ -32377,6 +32386,13 @@
    "website"
   ]
  },
+ "almaty:rommy": {
+  "name": "Rommy",
+  "city": "almaty",
+  "status": "none",
+  "v": 3,
+  "checked_at": "2027-01-02T07:42:31+00:00"
+ },
  "almaty:rossa flowers": {
   "name": "Rossa Flowers",
   "city": "almaty",
@@ -37977,6 +37993,15 @@
   "v": 3,
   "checked_at": "2026-11-14T04:41:21+00:00"
  },
+ "almaty:workout": {
+  "name": "Workout",
+  "city": "almaty",
+  "status": "found",
+  "v": 3,
+  "checked_at": "2027-01-02T07:42:31+00:00",
+  "instagram": "workoutgym.kz",
+  "source": "https://2gis.kz/almaty/firm/70000001031662234"
+ },
  "almaty:workout kazakhstan": {
   "name": "WORKOUT KAZAKHSTAN",
   "city": "almaty",
@@ -38747,6 +38772,13 @@
   "avatar_tried": [
    "website"
   ]
+ },
+ "almaty:абдуллаева б м": {
+  "name": "АБДУЛЛАЕВА Б.М.",
+  "city": "almaty",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-02T07:42:31+00:00"
  },
  "almaty:абдыкадырова г и": {
   "name": "Абдыкадырова Г.И.",
@@ -137486,6 +137518,13 @@
   ],
   "avatar": "82750bc59cce7879.jpg",
   "avatar_source": "website"
+ },
+ "taldykorgan:есболатулы": {
+  "name": "Есболатулы",
+  "city": "taldykorgan",
+  "status": "skip",
+  "v": 3,
+  "checked_at": "2027-01-02T07:42:31+00:00"
  },
  "taldykorgan:жасар сауда": {
   "name": "Жасар-Сауда",
